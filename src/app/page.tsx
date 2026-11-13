@@ -32,10 +32,6 @@ import {
   ChevronLeft,
   ChevronRight,
   MessageSquare,
-  Lock,
-  ExternalLink,
-  Play,
-  Check,
 } from 'lucide-react';
 
 interface TopicItem {
@@ -54,7 +50,6 @@ export default function HomePage() {
   const turntableContainerRef = useRef<HTMLDivElement | null>(null);
   const [selectedTopic, setSelectedTopic] = useState<TopicItem | null>(null);
   const [activePillar, setActivePillar] = useState<number>(0);
-  const [activeSimCase, setActiveSimCase] = useState<number>(0);
   const [activeDivision, setActiveDivision] = useState<number>(0);
   const [desktopQueryInput, setDesktopQueryInput] = useState<string>('');
 
@@ -284,75 +279,6 @@ export default function HomePage() {
     },
   ];
 
-  const simulationCases = [
-    {
-      id: 'work',
-      title: t('বকেয়া বেতন ও শ্রম অধিকার', 'Unpaid Wages & Labour Rights'),
-      badge: t('শ্রম আইন', 'LABOUR'),
-      query: t(
-        'আমার মালিক দুই মাস ধরে বেতন দিচ্ছে না। আমি কীভাবে আইনি পদক্ষেপ নেব?',
-        'My employer has not paid my salary for two months. How do I take legal steps?'
-      ),
-      statute: t('বাংলাদেশ শ্রম আইন, ২০০৬', 'Bangladesh Labour Act, 2006'),
-      section: t('ধারা ১২৩ (মজুরি পরিশোধের সময়সীমা)', 'Section 123 (Time for payment of wages)'),
-      statuteQuote: t(
-        'মজুরি মেয়াদের শেষ তারিখের পরবর্তী ৭ কর্মদিবসের মধ্যে প্রত্যেক শ্রমিকের সমুদয় মজুরি পরিশোধ করিতে হইবে।',
-        'Wages of every worker shall be paid before the expiry of the seventh working day after the last day of wage period.'
-      ),
-      checklist: [
-        t('হাজিরা খাতা, নিয়োগপত্র বা বেতন রসিদের ছবি বা প্রমাণ সংগ্রহ', 'Preserve attendance records, ID card, or salary receipts'),
-        t('কলকারখানা পরিদর্শন (DIFE) সরকারি হটলাইন ১৬১০৪-এ তাৎক্ষণিক অভিযোগ', 'Call DIFE Labour Inspector Helpline (16104) to register complaint'),
-        t('শ্রম আদালতের নির্ধারিত ৬০ দিনের নোটিশ ও প্রমিত অভিযোগ খসড়া', 'Serve statutory formal notice & file petition with Labour Court'),
-      ],
-      draftName: t('শ্রম পরিদর্শকের নিকট প্রমিত অভিযোগপত্র', 'DIFE Formal Labour Inspector Complaint'),
-      askPrompt: 'আমার মালিক দুই মাসের বেতন দেয়নি। কী কী বিষয় জানা দরকার?',
-    },
-    {
-      id: 'gd',
-      title: t('হুমকি ও পুলিশ জিডি (GD)', 'Threats & Police General Diary'),
-      badge: t('ফৌজদারি ও সাইবার', 'CRIMINAL & CYBER'),
-      query: t(
-        'আমাকে ফোনে ও অনলাইনে হুমকি দেওয়া হচ্ছে। আমি কি থানায় জিডি করতে পারব?',
-        'I am receiving threatening calls and online messages. How do I file a GD?'
-      ),
-      statute: t('দণ্ডবিধি, ১৮৬০ ও সাইবার বিধান', 'Penal Code, 1860 & Cyber Law'),
-      section: t('ধারা ৫০৩ ও ৫০৭ (ফৌজদারি ভীতি প্রদর্শন)', 'Sections 503 & 507 (Criminal Intimidation)'),
-      statuteQuote: t(
-        'কোনো ব্যক্তি যদি অপর কোনো ব্যক্তির ক্ষতি সাধনের ভীতি প্রদর্শন করে, তবে তা অপরাধমূলক ভীতি প্রদর্শন হিসেবে গণ্য হইবে।',
-        'Whoever threatens another with injury to person, reputation or property commits criminal intimidation.'
-      ),
-      checklist: [
-        t('হুমকির তারিখ, সুনির্দিষ্ট সময় ও অডিও/স্ক্রিনশট সংরক্ষণ', 'Log exact call timestamps, preserve audio & message screenshots'),
-        t('এখতিয়ারভুক্ত থানায় গিয়ে ভারপ্রাপ্ত কর্মকর্তার (OC) বরাবরে সাধারণ ডায়েরি', 'Submit structured petition to Officer-in-Charge (OC) at local Thana'),
-        t('তাৎক্ষণিক নিরাপত্তার প্রয়োজনে জাতীয় জরুরি সেবা ৯৯৯ এ যোগাযোগ', 'Call National Emergency Service (999) if in imminent physical danger'),
-      ],
-      draftName: t('থানায় দাখিলের উপযোগী সাধারণ ডায়েরি (GD) আবেদন', 'Print-Ready Police General Diary (GD) Petition'),
-      askPrompt: 'আমাকে অপরিচিত নম্বর থেকে হুমকি দেওয়া হচ্ছে। জিডি কীভাবে করব?',
-    },
-    {
-      id: 'consumer',
-      title: t('ভোক্তা অধিকার ও প্রতারণা', 'Consumer Rights & Fraud'),
-      badge: t('ভোক্তা অধিকার', 'CONSUMER'),
-      query: t(
-        'অনলাইন শপে অগ্রিম টাকা দিয়ে পণ্য পাইনি, পেজটি আমাকে ব্লক করেছে। প্রতিকার কী?',
-        'I paid an online shop in advance but never received the item. What is the legal remedy?'
-      ),
-      statute: t('ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯', 'Consumers’ Right Protection Act, 2009'),
-      section: t('ধারা ৪০, ৪৪ ও ৪৫ (প্রতারণামূলক বিক্রয়)', 'Sections 40, 44 & 45 (Deceptive Practices)'),
-      statuteQuote: t(
-        'কোনো ব্যক্তি প্রতিশ্রুত পণ্য প্রদান না করিলে বা মিথ্যা প্রতিশ্রুতি দিলে তিনি অর্থদণ্ড ও কারাদণ্ডে দণ্ডনীয় হইবেন।',
-        'Failure to deliver promised goods or deceptive promises constitutes a punishable statutory offence.'
-      ),
-      checklist: [
-        t('অর্থ পাঠানোর ৩০ দিনের মধ্যে অভিযোগ দাখিল নিশ্চিতকরণ', 'File claim strictly within the statutory 30-day limitation window'),
-        t('বিকাশ/নগদ পেমেন্ট ট্রানজেকশন আইডি ও চ্যাট হিস্ট্রি প্রিন্ট', 'Preserve bKash/Nagad transaction slips, invoice, and conversation history'),
-        t('জাতীয় ভোক্তা অধিদপ্তরে (DNCRP) ২৫% সরকারি ক্ষতিপূরণসহ দাবি', 'Submit formal petition to DNCRP claiming statutory 25% penalty share'),
-      ],
-      draftName: t('ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে আইনি অভিযোগ', 'Formal DNCRP Consumer Protection Petition'),
-      askPrompt: 'অনলাইন দোকানে টাকা দিয়েছি কিন্তু পণ্য পাইনি। কোন আইন প্রাসঙ্গিক হতে পারে?',
-    },
-  ];
-
   const lawyerDivisions = [
     {
       id: 'dhaka',
@@ -416,7 +342,7 @@ export default function HomePage() {
       <main className="flex-1">
         {/* ========================================================
             HERO SECTION: 12-Column Split Screen
-            Desktop: Left Copy & Obsidian Glass Prompt Launcher, Right Live Legal Reasoning Simulator
+            Desktop: Left Copy & Obsidian Glass Prompt Launcher, Right 3D Turntable Scales of Justice
             Mobile: Full focus on Headline, 3-Step Micro Banner & Obsidian Glass Action
             ======================================================== */}
         <section
@@ -720,112 +646,9 @@ export default function HomePage() {
 
               </div>
 
-              {/* RIGHT 6 COLUMNS: Interactive Legal Reasoning Simulator (Desktop & Tablet) */}
+              {/* RIGHT 6 COLUMNS: 3D Turntable Scales of Justice (Desktop/Laptop Only - Hidden on Mobile) */}
               <div className="hidden lg:flex lg:col-span-6 items-center justify-center py-2 px-1">
-                <div className="w-full max-w-lg rounded-3xl border border-border-light bg-surface-cardLight p-6 shadow-md space-y-4 hover:border-accent-light/40 transition-all">
-                  
-                  {/* Simulator Header */}
-                  <div className="flex items-center justify-between pb-3 border-b border-border-light/70">
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span className="font-cinzel text-xs font-bold tracking-wider text-accent-light uppercase">
-                        {t('লিগ্যাল রিজনিং সিমুলেটর', 'LEGAL REASONING SIMULATOR')}
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-hind font-bold text-secondary-light bg-surface-light border border-border-light px-2.5 py-0.5 rounded-full">
-                      {t('লাইভ প্রিভিউ', 'LIVE PREVIEW')}
-                    </span>
-                  </div>
-
-                  {/* Case Switcher Tabs */}
-                  <div className="flex items-center gap-1.5 p-1 rounded-xl bg-surface-light border border-border-light">
-                    {simulationCases.map((sim, idx) => (
-                      <button
-                        key={sim.id}
-                        type="button"
-                        onClick={() => setActiveSimCase(idx)}
-                        className={`flex-1 py-1.5 px-2 text-center text-xs font-hind font-semibold rounded-lg transition-all cursor-pointer ${
-                          activeSimCase === idx
-                            ? 'bg-[#141210] text-white shadow-xs font-bold'
-                            : 'text-secondary-light hover:text-primary-light'
-                        }`}
-                      >
-                        {sim.badge}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Active Simulation Content */}
-                  {(() => {
-                    const sim = simulationCases[activeSimCase];
-                    return (
-                      <div className="space-y-3.5 animate-in fade-in duration-200">
-                        
-                        {/* Step 1: Citizen Query Speech Bubble */}
-                        <div className="p-3.5 rounded-2xl bg-surface-light/80 border border-border-light/80 space-y-1">
-                          <div className="flex items-center gap-1.5 text-[10px] font-bold text-secondary-light uppercase font-cinzel">
-                            <MessageSquare className="h-3 w-3 text-accent-light" />
-                            <span>{t('নাগরিকের প্রশ্ন (Citizen Input)', 'CITIZEN INQUIRY')}</span>
-                          </div>
-                          <p className="text-xs font-medium text-primary-light font-hind italic">
-                            &ldquo;{sim.query}&rdquo;
-                          </p>
-                        </div>
-
-                        {/* Step 2: Statutory Grounding Citation */}
-                        <div className="p-3.5 rounded-2xl bg-accent-light/[0.06] border border-accent-light/25 space-y-1.5">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-1.5 text-[10px] font-bold text-accent-light uppercase font-cinzel">
-                              <ShieldCheck className="h-3.5 w-3.5" />
-                              <span>{t('বাংলাদেশ কোড গেজেট ধারা', 'STATUTORY SECTION')}</span>
-                            </div>
-                            <span className="text-[10px] font-bold text-accent-light font-hind bg-white px-2 py-0.5 rounded border border-accent-light/20">
-                              {t('যাচাইকৃত', 'VERIFIED')}
-                            </span>
-                          </div>
-                          <div className="text-xs font-bold text-primary-light font-anek">
-                            {sim.statute} • <span className="text-accent-light">{sim.section}</span>
-                          </div>
-                          <p className="text-[11px] text-secondary-light font-hind leading-relaxed">
-                            {sim.statuteQuote}
-                          </p>
-                        </div>
-
-                        {/* Step 3: Action Checklist Preview */}
-                        <div className="space-y-1.5 pt-1">
-                          <span className="text-[10px] font-bold text-secondary-light uppercase font-cinzel tracking-wider block">
-                            {t('করণীয় পদক্ষেপের চেকলিস্ট', 'ACTION CHECKLIST STEPS')}
-                          </span>
-                          <div className="space-y-1.5">
-                            {sim.checklist.map((item, cIdx) => (
-                              <div key={cIdx} className="flex items-start gap-2 text-xs font-hind text-secondary-light">
-                                <CheckCircle2 className="h-3.5 w-3.5 text-accent-light shrink-0 mt-0.5" />
-                                <span className="text-[11px] leading-tight">{item}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Step 4: Ready Draft & Action */}
-                        <div className="pt-2 border-t border-border-light flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5 text-[11px] font-hind text-secondary-light truncate">
-                            <FileText className="h-3.5 w-3.5 text-accent-light shrink-0" />
-                            <span className="truncate">{sim.draftName}</span>
-                          </div>
-                          <Link
-                            href={`/ask?prompt=${encodeURIComponent(sim.askPrompt)}`}
-                            className="px-3.5 py-1.5 rounded-xl bg-[#141210] hover:bg-[#231F1C] text-white text-xs font-bold font-hind flex items-center gap-1 shrink-0 transition-colors shadow-xs"
-                          >
-                            <span>{t('সহকারীর সাহায্য নিন', 'Ask AI Now')}</span>
-                            <ArrowRight className="h-3 w-3" />
-                          </Link>
-                        </div>
-
-                      </div>
-                    );
-                  })()}
-
-                </div>
+                <TurntableScales containerRef={turntableContainerRef} />
               </div>
 
             </div>
