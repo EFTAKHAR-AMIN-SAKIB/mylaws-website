@@ -170,6 +170,19 @@ export async function verifyFirebaseToken(idToken: string): Promise<VerifiedUser
 }
 
 /**
+ * The synthetic accounts that local development and tests map to when there is no real sign-in.
+ * They must never read or write the live database: `next dev` and test runs share the production
+ * D1 credentials in .env, and earlier runs left hundreds of rows there. In production these uids
+ * cannot be minted (verifyFirebaseToken rejects test tokens), so this never applies to real users.
+ */
+const SYNTHETIC_TEST_UIDS = new Set(['test_uid_123', 'test_uid_staging_123']);
+export function isSyntheticTestUid(uid: string): boolean {
+  const isProduction =
+    process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' || process.env.VERCEL_ENV === 'production';
+  return !isProduction && SYNTHETIC_TEST_UIDS.has(uid);
+}
+
+/**
  * Upsert user into Cloudflare D1
  */
 export async function upsertD1User(user: {
@@ -179,6 +192,7 @@ export async function upsertD1User(user: {
   photoURL?: string | null;
   provider?: string | null;
 }): Promise<boolean> {
+  if (isSyntheticTestUid(user.id)) return true;
   const now = new Date().toISOString();
   const dateStr = bangladeshDateString();
 
@@ -227,6 +241,7 @@ export async function getUserQuotaStatus(
   userId: string,
   dailyLimit = DEFAULT_DAILY_LIMIT
 ): Promise<UserQuotaStatus> {
+  if (isSyntheticTestUid(userId)) return { dailyLimit, usedToday: 0, remaining: dailyLimit, canQuery: true };
   const todayStr = bangladeshDateString();
 
   const rows = await queryD1<any>(
@@ -274,6 +289,7 @@ export async function consumeQuotaAndRecordQuery(params: {
   quota: UserQuotaStatus;
 }> {
   const limit = params.dailyLimit || DEFAULT_DAILY_LIMIT;
+  if (isSyntheticTestUid(params.userId)) return { allowed: true, quota: { dailyLimit: limit, usedToday: 0, remaining: limit, canQuery: true } };
   const now = new Date().toISOString();
   const todayStr = bangladeshDateString();
   const consumeParams = [todayStr, todayStr, now, params.userId, todayStr, limit];

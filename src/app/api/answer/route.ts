@@ -27,6 +27,7 @@ import {
   verifyFirebaseToken,
   getUserQuotaStatus,
   consumeQuotaAndRecordQuery,
+  isSyntheticTestUid,
   wantsHistorySaved,
 } from '@/lib/userDb';
 import type { AnswerRequest, AnswerResult, FactValue } from '@/types/contracts';
@@ -122,9 +123,8 @@ export async function POST(req: NextRequest) {
     }
 
     const isLocalTestRunner = (process.env.NODE_ENV === 'test' || process.env.VITEST === 'true') && !isProduction;
-    const isSyntheticTestAccount =
-      isLocalTestRunner &&
-      (verifiedUser.uid === 'test_uid_123' || verifiedUser.uid === 'test_uid_staging_123');
+    // Local dev and test runs (never production) map to synthetic accounts that must not touch live D1.
+    const isSyntheticTestAccount = isSyntheticTestUid(verifiedUser.uid);
 
     // 2. Check User Daily Quota in Cloudflare D1 (30 queries/day for all users)
     const DAILY_LIMIT = parseInt(process.env.DAILY_QUERY_LIMIT || '30', 10);
