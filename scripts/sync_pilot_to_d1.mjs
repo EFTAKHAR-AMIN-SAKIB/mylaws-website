@@ -36,6 +36,9 @@ async function sync() {
     { name: 'corpus_version', type: 'TEXT' },
     { name: 'review_status', type: 'TEXT' },
     { name: 'legal_status', type: 'TEXT' },
+    { name: 'primary_category', type: 'TEXT' },
+    { name: 'applicable_scope', type: 'TEXT' },
+    { name: 'model_digest', type: 'TEXT' },
   ];
 
   for (const col of requiredCols) {
@@ -56,16 +59,13 @@ async function sync() {
     );
   `);
 
-  // Load canonical data
-  const moduleData = await import(
-    'file:///' + path.join(workspaceDir, 'src/data/legal.generated.ts').replace(/\\/g, '/')
-  );
-  const versionInfo = JSON.parse(fs.readFileSync(path.join(workspaceDir, 'src/data/corpus/version.json'), 'utf8'));
-  const provisions = moduleData.provisions;
-  const acts = moduleData.canonicalActs || moduleData.acts || [];
-  const CORPUS_VERSION = versionInfo.corpusVersion;
-  const CORPUS_PUBLISHED_AT = versionInfo.publishedAt;
-  const CORPUS_HASH = versionInfo.contentHash;
+  // Load canonical compiled pack directly (Node-safe JSON)
+  const pack = JSON.parse(fs.readFileSync(path.join(workspaceDir, 'public/packs/mylaws_corpus_latest.json'), 'utf8'));
+  const provisions = pack.provisions || [];
+  const acts = pack.acts || [];
+  const CORPUS_VERSION = pack.version;
+  const CORPUS_PUBLISHED_AT = pack.publishedAt;
+  const CORPUS_HASH = pack.contentHash;
 
   console.log(`2. Syncing ${acts.length} acts into D1 table "acts"...`);
   for (const act of acts) {
@@ -95,8 +95,9 @@ async function sync() {
           id, act_id, section_number, title_bn, title_en,
           verbatim_quote_bn, plain_explanation_bn, plain_explanation_en,
           caution_bn, caution_en, bdlaws_url, category,
-          categories, content_hash, corpus_version, review_status, legal_status
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          categories, content_hash, corpus_version, review_status, legal_status,
+          primary_category, applicable_scope, model_digest
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           p.id,
           p.actId || p.act.en,
@@ -115,12 +116,31 @@ async function sync() {
           CORPUS_VERSION,
           p.reviewStatus || 'auto_checked',
           p.legalStatus || 'active',
+          p.primaryCategory || p.category,
+          p.applicableScope || 'private_dispute',
+          p.modelDigest ? JSON.stringify(p.modelDigest) : null,
         ]
       )
     ));
     process.stdout.write(`  Synced ${Math.min(i + batchSize, provisions.length)} / ${provisions.length}\r`);
   }
   console.log(`\nAll ${provisions.length} provisions synced successfully!`);
+
+  // Prune any orphaned provisions/acts removed from canonical corpus (e.g. empty omitted stubs)
+  const existingProvRows = await executeSql('SELECT id FROM provisions');
+  const canonicalProvIds = new Set(provisions.map(p => p.id));
+  const staleProvIds = existingProvRows.map(r => r.id).filter(id => !canonicalProvIds.has(id));
+  for (const staleId of staleProvIds) {
+    console.log(`Pruning removed provision from D1: ${staleId}`);
+    await executeSql('DELETE FROM provisions WHERE id = ?', [staleId]);
+  }
+  const existingActRows = await executeSql('SELECT id FROM acts');
+  const canonicalActIds = new Set(acts.map(a => a.id));
+  const staleActIds = existingActRows.map(r => r.id).filter(id => !canonicalActIds.has(id));
+  for (const staleId of staleActIds) {
+    console.log(`Pruning removed act from D1: ${staleId}`);
+    await executeSql('DELETE FROM acts WHERE id = ?', [staleId]);
+  }
 
   console.log('4. Recording published corpus release metadata...');
   await executeSql(

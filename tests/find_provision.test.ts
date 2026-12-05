@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { findProvision } from '../src/components/SourceDrawer';
+import { registerProvisions } from '../src/lib/provisionClientCache';
+import { provisions } from '../src/data/legal';
+
+// In the browser the store is filled from /api/answer results and /api/sources; here we load the full corpus.
+registerProvisions(provisions);
 
 describe('Provision Resolver & Citation Integrity', () => {
   it('resolves family-court-2023-5 and case variations to Section 5', () => {

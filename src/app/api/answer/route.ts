@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { retrieve } from '@/lib/retrieval';
+import { retrieveHybrid } from '@/lib/hybridRetrieval';
 import { createLegalWorkflow } from '@/lib/workflow';
 import { CORPUS_VERSION } from '@/data/legal';
 import {
@@ -85,9 +85,16 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 2. Check User Daily Quota in Cloudflare D1 (10 queries/day for all users)
-    const DAILY_LIMIT = parseInt(process.env.DAILY_QUERY_LIMIT || '10', 10);
-    const quotaCheck = await getUserQuotaStatus(verifiedUser.uid, DAILY_LIMIT);
+    const isLocalTestRunner = (process.env.NODE_ENV === 'test' || process.env.VITEST === 'true') && !isProduction;
+    const isSyntheticTestAccount =
+      isLocalTestRunner &&
+      (verifiedUser.uid === 'test_uid_123' || verifiedUser.uid === 'test_uid_staging_123');
+
+    // 2. Check User Daily Quota in Cloudflare D1 (30 queries/day for all users)
+    const DAILY_LIMIT = parseInt(process.env.DAILY_QUERY_LIMIT || '30', 10);
+    const quotaCheck = isSyntheticTestAccount
+      ? { dailyLimit: DAILY_LIMIT, usedToday: 0, remaining: DAILY_LIMIT, canQuery: true }
+      : await getUserQuotaStatus(verifiedUser.uid, DAILY_LIMIT);
     if (!quotaCheck.canQuery) {
       return NextResponse.json(
         {
@@ -101,10 +108,13 @@ export async function POST(req: NextRequest) {
     }
 
     // 3. Fallback IP rate limiting (to avoid rapid accidental spam)
-    const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
-    const isLocalTestRunner = (process.env.NODE_ENV === 'test' || process.env.VITEST === 'true') && !isProduction;
+    // x-forwarded-for may be a list ("client, proxy1, proxy2"); the first entry is the client.
+    const ip =
+      (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() ||
+      req.headers.get('x-real-ip') ||
+      '127.0.0.1';
     const isStagingAudit = isLocalTestRunner && authHeader.includes('test_staging_token');
-    if (!isStagingAudit && !checkRateLimit(ip)) {
+    if (!isLocalTestRunner && !isStagingAudit && !checkRateLimit(ip)) {
       return NextResponse.json(
         { error: 'Too many requests. Please wait a minute before asking again.' },
         { status: 429, headers: { 'Cache-Control': 'no-store, max-age=0' } }
@@ -217,16 +227,8 @@ export async function POST(req: NextRequest) {
         },
       };
 
-      const recordRes = await consumeQuotaAndRecordQuery({
-        userId: verifiedUser.uid,
-        question: originalMessage,
-        language: effectiveLanguage,
-        engineProvenance: isMetaConfigured() ? 'online_meta' : 'online_guided_fallback',
-        status: 'completed',
-        responseSnippet: greetingRes.directAnswer,
-        dailyLimit: DAILY_LIMIT,
-      });
-      answerResult.userQuota = recordRes.quota;
+      // A greeting is not a legal question: it must not spend one of the citizen's daily questions.
+      answerResult.userQuota = quotaCheck;
       return NextResponse.json(answerResult, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
     }
 
@@ -255,16 +257,8 @@ export async function POST(req: NextRequest) {
         },
       };
 
-      const recordRes = await consumeQuotaAndRecordQuery({
-        userId: verifiedUser.uid,
-        question: originalMessage,
-        language: effectiveLanguage,
-        engineProvenance: isMetaConfigured() ? 'online_meta' : 'online_guided_fallback',
-        status: 'completed',
-        responseSnippet: capabilityRes.directAnswer,
-        dailyLimit: DAILY_LIMIT,
-      });
-      answerResult.userQuota = recordRes.quota;
+      // "What can you do?" is not a legal question: no quota is spent.
+      answerResult.userQuota = quotaCheck;
       return NextResponse.json(answerResult, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
     }
 
@@ -341,26 +335,45 @@ export async function POST(req: NextRequest) {
 
     // 1. Detect Intent: Is this a new primary legal problem or a follow-up query?
     const isPrimary = isPrimaryLegalInquiry(request.originalMessage);
-    const isFollowUp = !isPrimary && isFollowUpQuery(request.originalMessage, sanitizedHistory.length);
+    let isFollowUp = !isPrimary && isFollowUpQuery(request.originalMessage, sanitizedHistory.length);
 
     // Contextualize retrieval: for follow-ups, include recent user query context;
     // for fresh inquiries, search strictly with the current inquiry to prevent cross-topic pollution
     let searchContext = request.originalMessage;
+    let matches: Awaited<ReturnType<typeof retrieveHybrid>> | null = null;
     if (isFollowUp) {
       const prevQueries = sanitizedHistory
         .filter((m) => m.role === 'user')
         .map((m) => m.content)
         .slice(-2)
         .join(' ');
-      searchContext = prevQueries ? `${prevQueries} ${request.originalMessage}` : request.originalMessage;
+      // Topic-shift guard: a long, self-contained message in an ongoing chat ("my landlord is evicting me"
+      // after a salary question) is a new problem. If the message alone retrieves a different legal area
+      // than the earlier turns, treat it as a fresh inquiry instead of mixing both topics into retrieval.
+      const wordCount = request.originalMessage.trim().split(/\s+/).length;
+      if (prevQueries && wordCount >= 6) {
+        const [standalone, previous] = await Promise.all([
+          retrieveHybrid(request.originalMessage, 5),
+          retrieveHybrid(prevQueries, 3),
+        ]);
+        const standaloneCat = standalone[0]?.provision.primaryCategory || standalone[0]?.provision.category;
+        const previousCat = previous[0]?.provision.primaryCategory || previous[0]?.provision.category;
+        if (standalone.length > 0 && previousCat && standaloneCat && standaloneCat !== previousCat) {
+          isFollowUp = false;
+          matches = standalone;
+        }
+      }
+      if (isFollowUp) {
+        searchContext = prevQueries ? `${prevQueries} ${request.originalMessage}` : request.originalMessage;
+      }
     }
-    const matches = retrieve(searchContext, 3);
+    if (!matches) matches = await retrieveHybrid(searchContext, 5);
     const candidateProvisions = matches.map((m) => m.provision);
 
-    // 2. Generate canonical Action Checklist & legal workflow
-    const workflowResult = createLegalWorkflow(request, 'online', candidateProvisions);
+    // 2. Generate canonical Action Checklist & legal workflow (keep deterministic fallback display focused on top 3)
+    const workflowResult = createLegalWorkflow(request, 'online', candidateProvisions.slice(0, 3));
     workflowResult.engineProvenance = 'online_guided_fallback';
-    workflowResult.relevantProvisions = candidateProvisions;
+    workflowResult.relevantProvisions = candidateProvisions.slice(0, 3);
 
     if (isCloudflareConfigured()) {
       workflowResult.sourcePackVersion = `${workflowResult.sourcePackVersion} · Cloudflare D1`;
@@ -403,14 +416,23 @@ export async function POST(req: NextRequest) {
     // 3. If Meta API is configured and inquiry is concrete, attempt model-assisted verification
     if (isMetaConfigured() && workflowResult.status !== 'clarifying') {
       try {
+        const enrichedCandidates = [...candidateProvisions];
+        for (const wp of workflowResult.relevantProvisions) {
+          if (!enrichedCandidates.some((c) => c.id === wp.id)) {
+            enrichedCandidates.push(wp);
+          }
+        }
+        const modelContextProvisions = enrichedCandidates.slice(0, 6);
+
         const metaRes = await generateMetaVerifiedAnswer(
           request.originalMessage,
-          candidateProvisions,
+          modelContextProvisions,
           effectiveLanguage,
           sanitizedHistory
         );
 
         workflowResult.engineProvenance = 'online_meta';
+        workflowResult.groundingLevel = metaRes.groundingLevel;
 
         if (workflowResult.isFollowUp && workflowResult.followUpResponse) {
           // If Meta returned a grounded answer, enhance directAnswer if meaningful (preserving lawyer recommendations)
@@ -436,17 +458,23 @@ export async function POST(req: NextRequest) {
             }
           }
 
-          // If Meta returned tailored checklist steps, use them
+          // If Meta returned tailored checklist steps, use them while preserving directory officeId-linked steps
+          const hasOfficeLinkedWorkflow = workflowResult.checklist.some((s) => Boolean(s.officeId));
           if (metaRes.checklist && metaRes.checklist.length > 0) {
-            workflowResult.checklist = metaRes.checklist.map((step, idx) => ({
-              id: `meta-step-${idx + 1}`,
-              text: step.text,
-              condition: step.condition,
-              sourceIds: step.sourceIds || [],
-            }));
+            if (!hasOfficeLinkedWorkflow || metaRes.checklist.length >= workflowResult.checklist.length) {
+              const existingOfficeSteps = workflowResult.checklist.filter((s) => Boolean(s.officeId));
+              const mapped = metaRes.checklist.map((step, idx) => ({
+                id: `meta-step-${idx + 1}`,
+                text: step.text,
+                condition: step.condition,
+                sourceIds: step.sourceIds || [],
+                ...(existingOfficeSteps[idx]?.officeId ? { officeId: existingOfficeSteps[idx].officeId } : {}),
+              }));
+              workflowResult.checklist = mapped;
+            }
           }
 
-          // Ensure explanation & source pills accurately match Meta citations
+          // Ensure explanation & source pills accurately match Meta citations + mandatory workflow provisions
           if (metaRes.sourceIds.length === 0) {
             workflowResult.explanation = [
               {
@@ -463,9 +491,13 @@ export async function POST(req: NextRequest) {
                 sourceIds: metaRes.sourceIds,
               },
             ];
-            workflowResult.relevantProvisions = candidateProvisions.filter((p) =>
+            const modelMatched = modelContextProvisions.filter((p) =>
               metaRes.sourceIds.includes(p.id)
             );
+            const workflowRequired = workflowResult.relevantProvisions.filter(
+              (wp) => !modelMatched.some((m) => m.id === wp.id)
+            );
+            workflowResult.relevantProvisions = [...modelMatched, ...workflowRequired].slice(0, 5);
           }
 
           // Dynamically reflect model-tailored issue title & understanding
@@ -515,19 +547,21 @@ export async function POST(req: NextRequest) {
     }
 
     // 4. Atomically consume quota and record user query in Cloudflare D1
-    const recordResult = await consumeQuotaAndRecordQuery({
-      userId: verifiedUser.uid,
-      question: request.originalMessage,
-      language,
-      engineProvenance: workflowResult.engineProvenance,
-      status: workflowResult.status,
-      responseSnippet:
-        workflowResult.followUpResponse?.directAnswer ||
-        workflowResult.plainLanguageExplanation?.meaning ||
-        workflowResult.explanation?.[0]?.text ||
-        '',
-      dailyLimit: DAILY_LIMIT,
-    });
+    const recordResult = isSyntheticTestAccount
+      ? { allowed: true, quota: quotaCheck }
+      : await consumeQuotaAndRecordQuery({
+          userId: verifiedUser.uid,
+          question: request.originalMessage,
+          language: effectiveLanguage,
+          engineProvenance: workflowResult.engineProvenance,
+          status: workflowResult.status,
+          responseSnippet:
+            workflowResult.followUpResponse?.directAnswer ||
+            workflowResult.plainLanguageExplanation?.meaning ||
+            workflowResult.explanation?.[0]?.text ||
+            '',
+          dailyLimit: DAILY_LIMIT,
+        });
 
     // 3.5 Ensure contextual lawyer recommendations are preserved and attached
     if (workflowResult.followUpResponse?.recommendedLawyers) {

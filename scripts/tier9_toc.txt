@@ -1,0 +1,381 @@
+=== ACT 1710 | সাইবার সুরক্ষা আইন, ২০২৬ ===
+https://bdlaws.minlaw.gov.bd/act-1710/section-57942.html | ১। সংক্ষিপ্ত শিরোনাম ও প্রবর্তন
+https://bdlaws.minlaw.gov.bd/act-1710/section-57943.html | ২। সংজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57944.html | ৩। আইনের প্রযোজ্যতা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57945.html | ৪। আইনের অতিরাষ্ট্রিক প্রয়োগ
+https://bdlaws.minlaw.gov.bd/act-1710/section-57946.html | ৫। এজেন্সি গঠন, কার্যালয়, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1710/section-57947.html | ৬। মহাপরিচালক ও পরিচালকগণের নিয়োগ, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1710/section-57948.html | ৭। এজেন্সির জনবল
+https://bdlaws.minlaw.gov.bd/act-1710/section-57949.html | ৮। কতিপয় তথ্য-উপাত্ত অপসারণ বা ব্লক করিবার ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57950.html | ৯। কম্পিউটার ইমার্জেন্সি রেসপন্স টিম
+https://bdlaws.minlaw.gov.bd/act-1710/section-57951.html | ১০। ডিজিটাল ফরেনসিক ল্যাব
+https://bdlaws.minlaw.gov.bd/act-1710/section-57952.html | ১১। ডিজিটাল ফরেনসিক ল্যাবের মান নিয়ন্ত্রণ
+https://bdlaws.minlaw.gov.bd/act-1710/section-57953.html | ১২। জাতীয় সাইবার সুরক্ষা কাউন্সিল
+https://bdlaws.minlaw.gov.bd/act-1710/section-57954.html | ১৩। কাউন্সিলের ক্ষমতা, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1710/section-57955.html | ১৪। কাউন্সিলের সভা, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1710/section-57956.html | ১৫। গুরুত্বপূর্ণ তথ্য পরিকাঠামো
+https://bdlaws.minlaw.gov.bd/act-1710/section-57957.html | ১৬। গুরুত্বপূর্ণ তথ্য পরিকাঠামোর নিরাপত্তা পরিবীক্ষণ, পরিদর্শন ও নিরীক্ষা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57958.html | ১৭। গুরুত্বপূর্ণ তথ্য পরিকাঠামোতে বে-আইনি প্রবেশ বা হ্যাকিং, ইত্যাদির দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1710/section-57959.html | ১৮। কম্পিউটার, ডিজিটাল ডিভাইস, কম্পিউটার সিস্টেম ইত্যাদিতে বে-আইনি প্রবেশ ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1710/section-57960.html | ১৯। কম্পিউটার, কম্পিউটার সিস্টেম ও সাইবার স্পেসের ভৌত অবকাঠামো ইত্যাদির ক্ষতিসাধন ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1710/section-57961.html | ২০। [বিলুপ্ত]
+https://bdlaws.minlaw.gov.bd/act-1710/section-57962.html | ২১। সাইবার স্পেসে জালিয়াতির অপরাধ ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1710/section-57963.html | ২২। সাইবার স্পেসে প্রতারণার অপরাধ ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1710/section-57964.html | ২৩। সাইবার সন্ত্রাসী কার্য সংঘটনের অপরাধ ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1710/section-57965.html | ২৪। আইনানুগ কর্তৃত্ব বহির্ভূত ই-ট্রানজেকশনের অপরাধ ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1710/section-57966.html | ২৫। যৌন হয়রানি, ব্ল্যাকমেইলিং বা অশ্লীল বিষয়বস্তু প্রকাশ সংক্রান্ত অপরাধ ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1710/section-57967.html | ২৬। সাইবার স্পেসে ধর্মীয় বা জাতিগত বিষয়ে সহিংসতা, ঘৃণা ও বিদ্বেষমূলক তথ্য প্রকাশ ইত্যাদির অপরাধ ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1710/section-57968.html | ২৭। অপরাধ সংঘটনে সহায়তা ও উহার দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1710/section-57969.html | ২৮। মিথ্যা মামলা, অভিযোগ দায়ের, ইত্যাদির অপরাধ ও দন্ড
+https://bdlaws.minlaw.gov.bd/act-1710/section-57970.html | ২৯। কোম্পানি কর্তৃক অপরাধ সংঘটন
+https://bdlaws.minlaw.gov.bd/act-1710/section-57971.html | ৩০। ক্ষতিপূরণের আদেশ দানের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57972.html | ৩১। তদন্ত, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1710/section-57973.html | ৩২। তদন্তের সময়সীমা, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1710/section-57974.html | ৩৩। তদন্তকারী অফিসারের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57975.html | ৩৪। পরোয়ানার মাধ্যমে তল্লাশি ও জব্দ
+https://bdlaws.minlaw.gov.bd/act-1710/section-57976.html | ৩৫। বেআইনি প্রবেশ বা অনুপ্রবেশ বা হ্যাকিং এর ক্ষেত্রে পরোয়ানা ব্যতিরেকে তল্লাশি, জব্দ ও গ্রেফতার
+https://bdlaws.minlaw.gov.bd/act-1710/section-58239.html | ৩৬। তথ্য সংরক্ষণ
+https://bdlaws.minlaw.gov.bd/act-1710/section-57977.html | ৩৭। কম্পিউটারের সাধারণ ব্যবহার ব্যাহত না করা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57978.html | ৩৮। তদন্তে সহায়তা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57979.html | ৩৯। তদন্তে প্রাপ্ত তথ্যের গোপনীয়তা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57980.html | ৪০। মামলা দায়ের ও অপরাধ বিচারার্থ গ্রহণ, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1710/section-57981.html | ৪১। অপরাধের বিচার ও আপিল
+https://bdlaws.minlaw.gov.bd/act-1710/section-57982.html | ৪২। ফৌজদারি কার্যবিধি, Evidence Act ও তথ্য ও যোগাযোগ প্রযুক্তি আইনের প্রয়োগ
+https://bdlaws.minlaw.gov.bd/act-1710/section-57983.html | ৪৩। সাক্ষ্যগত মুল্য
+https://bdlaws.minlaw.gov.bd/act-1710/section-57984.html | ৪৪। বিশেষজ্ঞ মতামত গ্রহণ, প্রশিক্ষণ, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1710/section-57985.html | ৪৫। মামলা নিষ্পত্তির জন্য নির্ধারিত সময়সীমা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57986.html | ৪৬। অপরাধের আমলযোগ্যতা, জামিনযোগ্যতা ও আপোসযোগ্যতা ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1710/section-57987.html | ৪৭। বাজেয়াপ্তি
+https://bdlaws.minlaw.gov.bd/act-1710/section-57988.html | ৪৮। আঞ্চলিক ও আন্তর্জাতিক সহযোগিতা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57989.html | ৪৯। বিধি প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1710/section-57990.html | ৫০। ২০২৩ সনের ৩৯ নং আইনের রহিতকরণ ও হেফাজত
+https://bdlaws.minlaw.gov.bd/act-1710/section-57991.html | ৫১। রহিতকরণ ও হেফাজত
+https://bdlaws.minlaw.gov.bd/act-1710/section-57992.html | ৫২। ইংরেজিতে অনূদিত পাঠ প্রকাশ
+
+=== ACT 1271 | সরকারি চাকরি আইন, ২০১৮ ===
+https://bdlaws.minlaw.gov.bd/act-1271/section-48109.html | ১। সংক্ষিপ্ত শিরোনাম, প্রয়োগ ও প্রবর্তন
+https://bdlaws.minlaw.gov.bd/act-1271/section-48110.html | ২। সংজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48113.html | ৩। আইনের প্রাধান্য
+https://bdlaws.minlaw.gov.bd/act-1271/section-48114.html | ৪। চাকরি সম্পর্কিত অন্যান্য বিধানের শর্তসাপেক্ষ কার্যকারিতা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48115.html | ৫। প্রজাতন্ত্রের কর্ম এবং কর্মবিভাগ সৃজন ও পুনর্গঠন
+https://bdlaws.minlaw.gov.bd/act-1271/section-48116.html | ৬। সরকারের নিয়ন্ত্রণ ও এখতিয়ার
+https://bdlaws.minlaw.gov.bd/act-1271/section-48117.html | ৭। নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48118.html | ৮। পদোন্নতি
+https://bdlaws.minlaw.gov.bd/act-1271/section-48119.html | ৯। শিক্ষানবিসকাল ও চাকরি স্থায়ীকরণ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48120.html | ১০। প্রেষণ ও লিয়েন
+https://bdlaws.minlaw.gov.bd/act-1271/section-48121.html | ১১। বদলি, পদায়ন ও কর্মস্থল নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48122.html | ১২। বৈদেশিক বা বেসরকারি চাকরি গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48123.html | ১৩। জ্যেষ্ঠতা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48124.html | ১৪। উদ্বৃত্ত সরকারি কর্মচারী আত্তীকরণ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48125.html | ১৫। বেতন, ভাতা ও সুবিধাদি নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48126.html | ১৬। ছুটি
+https://bdlaws.minlaw.gov.bd/act-1271/section-48127.html | ১৭। প্রশিক্ষণ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48128.html | ১৮। কর্মজীবন পরিকল্পনা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48129.html | ১৯। কর্ম-মূল্যায়ন
+https://bdlaws.minlaw.gov.bd/act-1271/section-48132.html | ২০। প্রতিষ্ঠানভিত্তিক মূল্যায়ন
+https://bdlaws.minlaw.gov.bd/act-1271/section-48133.html | ২১। চাকরি বহি, চাকরি-বৃত্তান্ত, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1271/section-48148.html | ২২। কল্যাণমূলক ব্যবস্থা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48151.html | ২৩। কল্যাণ তহবিল, ভবিষ্য তহবিল, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1271/section-48152.html | ২৪। আইনি সহায়তা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48153.html | ২৫। নির্ধারিত সময়ে সরকারি সেবা প্রদান
+https://bdlaws.minlaw.gov.bd/act-1271/section-48154.html | ২৬। প্রতিকার ও আপিল
+https://bdlaws.minlaw.gov.bd/act-1271/section-48155.html | ২৭। প্রণোদনা, পুরস্কার, স্বীকৃতি ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1271/section-48156.html | ২৮। সরকারি কর্মচারীগণের অনুসরণীয় নীতি ও মানদণ্ড প্রণয়ন
+https://bdlaws.minlaw.gov.bd/act-1271/section-48157.html | ২৯। নিয়মিত উপস্থিতির ব্যত্যয়ে বেতন কর্তন
+https://bdlaws.minlaw.gov.bd/act-1271/section-48158.html | ৩০। আচরণ ও শৃঙ্খলা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48159.html | ৩১। বিভাগীয় কার্যধারা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48160.html | ৩২। দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1271/section-48161.html | ৩৩। ক্ষতিপূরণ আদায়ের পদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-1271/section-48162.html | ৩৪। আপিল
+https://bdlaws.minlaw.gov.bd/act-1271/section-48163.html | ৩৫। রাষ্ট্রপতি কর্তৃক প্রদত্ত আদেশ আপিলযোগ্য নয়
+https://bdlaws.minlaw.gov.bd/act-1271/section-48164.html | ৩৬। পুনর্বিবেচনা (review)
+https://bdlaws.minlaw.gov.bd/act-1271/section-48165.html | ৩৭। পুনঃরীক্ষণ (revision)
+https://bdlaws.minlaw.gov.bd/act-1271/section-54750.html | ৩৭ক। সরকারি কর্মচারীদের আচরণ ও দণ্ড সংক্রান্ত বিশেষ বিধান
+https://bdlaws.minlaw.gov.bd/act-1271/section-48166.html | ৩৮। বরখাস্তকৃত কর্মচারীর পুনরায় নিয়োগের ক্ষেত্রে নিষেধাজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48167.html | ৩৯। সাময়িক বরখাস্ত
+https://bdlaws.minlaw.gov.bd/act-1271/section-48168.html | ৪০। বিদেশি রাষ্ট্রের নাগরিকত্ব গ্রহণ করিবার কারণে চাকরির অবসান
+https://bdlaws.minlaw.gov.bd/act-1271/section-48169.html | ৪১। ফৌজদারি অপরাধে অভিযুক্ত কর্মচারীর ক্ষেত্রে ব্যবস্থাদি
+https://bdlaws.minlaw.gov.bd/act-1271/section-48170.html | ৪২। ফৌজদারি মামলায় দণ্ডিত কর্মচারীর ক্ষেত্রে ব্যবস্থা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48171.html | ৪৩। সরকারি কর্মচারীর অবসর গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48172.html | ৪৪। ঐচ্ছিক অবসর গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48173.html | ৪৫। সরকার কর্তৃক অবসর প্রদান
+https://bdlaws.minlaw.gov.bd/act-1271/section-48174.html | ৪৬। অক্ষমতাজনিত অবসর
+https://bdlaws.minlaw.gov.bd/act-1271/section-48175.html | ৪৭। অবসর-উত্তর ছুটি
+https://bdlaws.minlaw.gov.bd/act-1271/section-48176.html | ৪৮। অবসর গ্রহণকারী সরকারি কর্মচারীকে পুনঃনিয়োগের ক্ষেত্রে বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48177.html | ৪৯। অবসর গ্রহণকারী সরকারি কর্মচারীকে চুক্তিভিত্তিক নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48178.html | ৫০। অবসর সুবিধা, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1271/section-48179.html | ৫১। অবসর সুবিধা স্থগিত, প্রত্যাহার ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1271/section-48180.html | ৫২। অবসরপ্রাপ্ত কর্মচারী কর্তৃপক্ষের নিয়ন্ত্রণমুক্ত
+https://bdlaws.minlaw.gov.bd/act-1271/section-48181.html | ৫৩। চাকরি হইতে ইস্তফা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48182.html | ৫৪। আউটসোর্সিং এর মাধ্যমে সেবা গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48183.html | ৫৫। সীমাবদ্ধতা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48184.html | ৫৬। কমিশনের পরামর্শ গ্রহণের অপ্রয়োজনীয়তা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48185.html | ৫৭। বেতন, ভাতা, ইত্যাদি সম্পর্কিত বিষয়ে প্রদত্ত আদেশ পুনর্বিবেচনা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48186.html | ৫৮। বেতন, ভাতা, ইত্যাদি সম্পর্কিত বিষয়ে প্রদত্ত আদেশের বিরুদ্ধে আপিল
+https://bdlaws.minlaw.gov.bd/act-1271/section-48187.html | ৫৯। বিধি প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1271/section-48188.html | ৬০। অসুবিধা দূরীকরণ
+https://bdlaws.minlaw.gov.bd/act-1271/section-48189.html | ৬১। রহিতকরণ ও হেফাজত
+https://bdlaws.minlaw.gov.bd/act-1271/section-48190.html | ৬২। ইংরেজিতে অনূদিত পাঠ প্রকাশ
+
+=== ACT 157 | The Partnership Act, 1932 ===
+https://bdlaws.minlaw.gov.bd/act-157/section-5453.html | 1. Short title, extent and commencement
+https://bdlaws.minlaw.gov.bd/act-157/section-5454.html | 2. Definitions
+https://bdlaws.minlaw.gov.bd/act-157/section-5455.html | 3. Application of provisions of Act IX of 1872
+https://bdlaws.minlaw.gov.bd/act-157/section-5507.html | 4. Definition of "partnership", "partner", "firm" and "firm name"
+https://bdlaws.minlaw.gov.bd/act-157/section-5508.html | 5. Partnership not created by status
+https://bdlaws.minlaw.gov.bd/act-157/section-5509.html | 6. Mode of determining existence of partnership
+https://bdlaws.minlaw.gov.bd/act-157/section-5510.html | 7. Partnership at will
+https://bdlaws.minlaw.gov.bd/act-157/section-5511.html | 8. Particular partnership
+https://bdlaws.minlaw.gov.bd/act-157/section-5522.html | 9. General duties of partners
+https://bdlaws.minlaw.gov.bd/act-157/section-5523.html | 10. Duty to indemnify for loss caused by fraud
+https://bdlaws.minlaw.gov.bd/act-157/section-5524.html | 11.Determination of rights and duties of partners by contract between the partners
+https://bdlaws.minlaw.gov.bd/act-157/section-34627.html | Agreements in restraint of trade
+https://bdlaws.minlaw.gov.bd/act-157/section-5525.html | 12. The conduct of the business
+https://bdlaws.minlaw.gov.bd/act-157/section-5526.html | 13. Mutual rights and liabilities
+https://bdlaws.minlaw.gov.bd/act-157/section-5527.html | 14. The property of the firm
+https://bdlaws.minlaw.gov.bd/act-157/section-5528.html | 15. Application of the property of the firm
+https://bdlaws.minlaw.gov.bd/act-157/section-5529.html | 16. Personal profits earned by partners
+https://bdlaws.minlaw.gov.bd/act-157/section-5530.html | 17. Rights and duties of partners after a change in the firm,
+https://bdlaws.minlaw.gov.bd/act-157/section-34629.html | after the expiry of the term of the firm, and
+https://bdlaws.minlaw.gov.bd/act-157/section-34630.html | where additional undertakings are carried out
+https://bdlaws.minlaw.gov.bd/act-157/section-5532.html | 18. Partner to be agent of the firm
+https://bdlaws.minlaw.gov.bd/act-157/section-5533.html | 19. Implied authority of partner as agent of the firm
+https://bdlaws.minlaw.gov.bd/act-157/section-5534.html | 20. Extension and restriction of partner's implied authority
+https://bdlaws.minlaw.gov.bd/act-157/section-5535.html | 21. Partner's authority in an emergency
+https://bdlaws.minlaw.gov.bd/act-157/section-5536.html | 22. Mode of doing act to bind firm
+https://bdlaws.minlaw.gov.bd/act-157/section-5537.html | 23. Effect of admissions by a partner
+https://bdlaws.minlaw.gov.bd/act-157/section-5538.html | 24. Effect of notice to acting partner
+https://bdlaws.minlaw.gov.bd/act-157/section-5539.html | 25. Liability of a partner for acts of the firm
+https://bdlaws.minlaw.gov.bd/act-157/section-5540.html | 26. Liability of the firm for wrongful acts of a partner
+https://bdlaws.minlaw.gov.bd/act-157/section-5541.html | 27. Liability of firm for misapplication by partners
+https://bdlaws.minlaw.gov.bd/act-157/section-5542.html | 28. Holding out
+https://bdlaws.minlaw.gov.bd/act-157/section-5543.html | 29. Rights of transferee of a partner's interest
+https://bdlaws.minlaw.gov.bd/act-157/section-5544.html | 30. Minors admitted to the benefits of partnership
+https://bdlaws.minlaw.gov.bd/act-157/section-5549.html | 31. Introduction of a partner
+https://bdlaws.minlaw.gov.bd/act-157/section-5550.html | 32. Retirement of a partner
+https://bdlaws.minlaw.gov.bd/act-157/section-25241.html | 33. Expulsion of a partner
+https://bdlaws.minlaw.gov.bd/act-157/section-25242.html | 34. Insolvency of a partner
+https://bdlaws.minlaw.gov.bd/act-157/section-25243.html | 35. Liability of estate of deceased partner
+https://bdlaws.minlaw.gov.bd/act-157/section-25244.html | 36. Rights of outgoing partner to carry on competing business
+https://bdlaws.minlaw.gov.bd/act-157/section-34623.html | Agreements in restraint of trade
+https://bdlaws.minlaw.gov.bd/act-157/section-25249.html | 37. Right of outgoing partner in certain cases to share subsequent profits
+https://bdlaws.minlaw.gov.bd/act-157/section-25250.html | 38. Revocation of continuing guarantee by change in firm
+https://bdlaws.minlaw.gov.bd/act-157/section-5569.html | 39. Dissolution of a firm
+https://bdlaws.minlaw.gov.bd/act-157/section-5570.html | 40. Dissolution by agreement
+https://bdlaws.minlaw.gov.bd/act-157/section-5571.html | 41. Compulsory dissolution
+https://bdlaws.minlaw.gov.bd/act-157/section-5572.html | 42. Dissolution on the happening of certain contingencies
+https://bdlaws.minlaw.gov.bd/act-157/section-5573.html | 43. Dissolution by notice of partnership at will
+https://bdlaws.minlaw.gov.bd/act-157/section-5574.html | 44. Dissolution by the Court
+https://bdlaws.minlaw.gov.bd/act-157/section-5575.html | 45. Liability for acts of partners done after dissolution
+https://bdlaws.minlaw.gov.bd/act-157/section-5576.html | 46. Right of partners to have business wound up after dissolution
+https://bdlaws.minlaw.gov.bd/act-157/section-25252.html | 47. Continuing authority of partners for purposes of winding up
+https://bdlaws.minlaw.gov.bd/act-157/section-25253.html | 48. Mode of settlement of accounts between partners
+https://bdlaws.minlaw.gov.bd/act-157/section-25254.html | 49. Payment of firm debts and of separate debts
+https://bdlaws.minlaw.gov.bd/act-157/section-25255.html | 50. Personal profits earned after dissolution
+https://bdlaws.minlaw.gov.bd/act-157/section-25256.html | 51. Return of premium on premature dissolution
+https://bdlaws.minlaw.gov.bd/act-157/section-25257.html | 52. Rights where partnership contract is rescinded for fraud or misrepresentation
+https://bdlaws.minlaw.gov.bd/act-157/section-25258.html | 53. Rights to restrain from use of firm name or firm property
+https://bdlaws.minlaw.gov.bd/act-157/section-25259.html | 54. Agreements in restraint of trade
+https://bdlaws.minlaw.gov.bd/act-157/section-25260.html | 55. Sale of goodwill after dissolution
+https://bdlaws.minlaw.gov.bd/act-157/section-34631.html | Rights of buyer and seller of goodwill
+https://bdlaws.minlaw.gov.bd/act-157/section-34632.html | Agreements in restraint of trade
+https://bdlaws.minlaw.gov.bd/act-157/section-5598.html | 56. [Omitted]
+https://bdlaws.minlaw.gov.bd/act-157/section-5599.html | 57. Appointment of Registrars
+https://bdlaws.minlaw.gov.bd/act-157/section-5600.html | 58. Application for registration
+https://bdlaws.minlaw.gov.bd/act-157/section-5601.html | 59. Registration
+https://bdlaws.minlaw.gov.bd/act-157/section-5602.html | 60. Recording or alterations in firm name and principal place of business
+https://bdlaws.minlaw.gov.bd/act-157/section-5603.html | 61. Noting of closing and opening of branches
+https://bdlaws.minlaw.gov.bd/act-157/section-5604.html | 62. Noting of changes in names and addresses of partners
+https://bdlaws.minlaw.gov.bd/act-157/section-5605.html | 63. Recording of changes in and dissolution of a firm
+https://bdlaws.minlaw.gov.bd/act-157/section-35040.html | Recording of withdrawal of a minor
+https://bdlaws.minlaw.gov.bd/act-157/section-25273.html | 64. Rectification of mistakes
+https://bdlaws.minlaw.gov.bd/act-157/section-25274.html | 65. Amendment of Register by order of Court
+https://bdlaws.minlaw.gov.bd/act-157/section-25275.html | 66. Inspection of Register and filed documents
+https://bdlaws.minlaw.gov.bd/act-157/section-25276.html | 67. Grant of copies
+https://bdlaws.minlaw.gov.bd/act-157/section-25277.html | 68. Rules of evidence
+https://bdlaws.minlaw.gov.bd/act-157/section-25278.html | 69. Effect of non-registration
+https://bdlaws.minlaw.gov.bd/act-157/section-25279.html | 70. Penalty for furnishing false particulars
+https://bdlaws.minlaw.gov.bd/act-157/section-25280.html | 71. Power to make rules
+https://bdlaws.minlaw.gov.bd/act-157/section-5617.html | 72. Mode of giving public notice
+https://bdlaws.minlaw.gov.bd/act-157/section-5618.html | 73. [Repealed]
+https://bdlaws.minlaw.gov.bd/act-157/section-5619.html | 74. Savings
+
+=== ACT 1736 | জাতীয় মানবাধিকার কমিশন আইন, ২০২৬ ===
+https://bdlaws.minlaw.gov.bd/act-1736/section-59562.html | ১। সংক্ষিপ্ত শিরোনাম ও প্রবর্তন
+https://bdlaws.minlaw.gov.bd/act-1736/section-59563.html | ২। সংজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59564.html | ৩। জাতীয় মানবাধিকার কমিশন প্রতিষ্ঠা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59565.html | ৪। কমিশনের কার্যালয়
+https://bdlaws.minlaw.gov.bd/act-1736/section-59566.html | ৫। কমিশন গঠন
+https://bdlaws.minlaw.gov.bd/act-1736/section-59567.html | ৬। চেয়ারপার্সন ও কমিশনারগণের নিয়োগ, মেয়াদ, পদত্যাগ ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1736/section-59570.html | ৭। বাছাই কমিটি
+https://bdlaws.minlaw.gov.bd/act-1736/section-59572.html | ৮। চেয়ারপার্সন ও কমিশনার নিয়োগ বিষয়ক সুপারিশ
+https://bdlaws.minlaw.gov.bd/act-1736/section-59574.html | ৯। চেয়ারপার্সন ও কমিশনারের অপসারণ
+https://bdlaws.minlaw.gov.bd/act-1736/section-59576.html | ১০। কমিশনার পদে শূন্যতার কারণে কার্য বা কার্যধারা অবৈধ না হওয়া
+https://bdlaws.minlaw.gov.bd/act-1736/section-59578.html | ১১। কমিশনারগণের বেতন, ভাতা, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1736/section-59580.html | ১২। কমিশনের সভা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59582.html | ১৩। কমিশনের কার্যাবলি
+https://bdlaws.minlaw.gov.bd/act-1736/section-59584.html | ১৪। অভিযোগ গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-1736/section-59586.html | ১৫। অভিযোগের তদন্ত
+https://bdlaws.minlaw.gov.bd/act-1736/section-59589.html | ১৬। অভিযোগ নিষ্পত্তি
+https://bdlaws.minlaw.gov.bd/act-1736/section-59591.html | ১৭। মধ্যস্থতা ও সমঝোতা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59592.html | ১৮। অন্তর্বর্তীকালীন আদেশ প্রদানের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59595.html | ১৯। শৃঙ্খলা-বাহিনীর ক্ষেত্রে অনুসরণীর পদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-1736/section-59598.html | ২০। সুপ্রীম কোর্ট হইতে রেফারেন্স
+https://bdlaws.minlaw.gov.bd/act-1736/section-59601.html | ২১। পরিদর্শন, তদন্ত ইত্যাদি সম্পর্কিত ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59604.html | ২২। কমিশনের নিকট সাক্ষ্য প্রদানকারী ব্যক্তির সুযোগ-সুবিধা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59606.html | ২৩। সমন জারি
+https://bdlaws.minlaw.gov.bd/act-1736/section-59609.html | ২৪। ক্ষতিপুরণ আদায়ের পদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-1736/section-59611.html | ২৫। কমিশনের বার্ষিক প্রতিবেদন
+https://bdlaws.minlaw.gov.bd/act-1736/section-59612.html | ২৬। ক্ষতিগ্রস্ত ব্যক্তি, তথ্য প্রকাশকারী ও সাক্ষীর গোপনীয়তা ও সুরক্ষা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59614.html | ২৭। কমিশনের আদেশ প্রতিপালনে বাধ্যবাধকতা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59617.html | ২৮। বিচারাধীন বিষয় সম্পর্কে গৃহীতব্য ব্যবস্থা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59619.html | ২৯। কমিশনের সিদ্ধান্তের পুনর্বিবেচনা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59621.html | ৩০। কমিশনের কর্মকর্তা ও কর্মচারী
+https://bdlaws.minlaw.gov.bd/act-1736/section-59623.html | ৩১। কমিশনে ইন্টার্নশিপ
+https://bdlaws.minlaw.gov.bd/act-1736/section-59624.html | ৩২। কমিশনের তদন্ত দল
+https://bdlaws.minlaw.gov.bd/act-1736/section-59627.html | ৩৩। জাতীয় প্রতিরোধ ব্যবস্থা ইউনিট
+https://bdlaws.minlaw.gov.bd/act-1736/section-59633.html | ৩৪। মানবাধিকার কমিশন তহবিল
+https://bdlaws.minlaw.gov.bd/act-1736/section-59634.html | ৩৫। কমিশনের আর্থিক স্বাধীনতা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59635.html | ৩৬। হিসাব রক্ষণ ও নিরীক্ষা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59636.html | ৩৭। ক্ষমতা অর্পণ
+https://bdlaws.minlaw.gov.bd/act-1736/section-59637.html | ৩৮। কমিশনের সুরক্ষা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59638.html | ৩৯। স্বার্থের সংঘাতের ক্ষেত্রে পদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-1736/section-59639.html | ৪০। প্রবিধান প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1736/section-59640.html | ৪১। রহিতকরণ ও হেফাজত
+https://bdlaws.minlaw.gov.bd/act-1736/section-59641.html | ৪২। ইংরেজিতে অনূদিত পাঠ প্রকাশ
+
+=== ACT 1024 | স্থানীয় সরকার (পৌরসভা) আইন, ২০০৯ ===
+https://bdlaws.minlaw.gov.bd/act-1024/section-39544.html | ১৷ সংক্ষিপ্ত শিরোনাম প্রয়োগ ও প্রবর্তন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39545.html | ২৷ সংজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39540.html | ৩৷ শহর এলাকা ঘোষণা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39543.html | ৪৷ পৌরসভা প্রতিষ্ঠা, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39541.html | ৫৷ প্রশাসনিক ইউনিট হিসাবে পৌরসভা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39542.html | ৬৷ পৌরসভা গঠন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39539.html | ৭৷ পরিষদে মহিলা প্রতিনিধিত্ব
+https://bdlaws.minlaw.gov.bd/act-1024/section-39538.html | ৮৷ পৌরসভার মেয়াদ, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39535.html | ৯৷ পৌরসভার নামকরণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39536.html | ১০৷ পৌরসভার শ্রেণীবিন্যাস
+https://bdlaws.minlaw.gov.bd/act-1024/section-39537.html | ১১৷ পৌরসভার বিলুপ্তি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39532.html | ১২৷ মেয়র ও কাউন্সিলরগণের সম্মানী ও অন্যান্য সুবিধা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39533.html | ১৩৷ পৌর এলাকাকে ওয়ার্ডে বিভক্তিকরণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39534.html | ১৪৷ ওয়ার্ড কমিটি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39531.html | ১৫৷ সীমানা নির্ধারণ কর্মকর্তা নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39530.html | ১৬৷ ওয়ার্ডের সীমানা নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39528.html | ১৭৷ ভোটার তালিকা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39529.html | ১৮৷ ভোটাধিকার
+https://bdlaws.minlaw.gov.bd/act-1024/section-39527.html | ১৯৷ মেয়র এবং কাউন্সিলরগণের যোগ্যতা ও অযোগ্যতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39525.html | ২০৷ নির্বাচনের সময়, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1024/section-44588.html | ২০।ক [বিলুপ্ত]
+https://bdlaws.minlaw.gov.bd/act-1024/section-39526.html | ২১৷ নির্বাচন পরিচালনা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39523.html | ২২৷ নির্বাচনী ফলাফল প্রকাশ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39524.html | ২৩৷ নির্বাচনী দরখাস্ত দাখিল
+https://bdlaws.minlaw.gov.bd/act-1024/section-39522.html | ২৪৷ নির্বাচন ট্রাইব্যুনাল ও নির্বাচন আপিল ট্রাইব্যুনাল গঠন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39512.html | ২৫৷ নির্বাচনী দরখাস্ত, আপিল নিষ্পত্তি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39513.html | ২৬৷ নির্বাচনী দরখাস্ত স্থানান্তর
+https://bdlaws.minlaw.gov.bd/act-1024/section-39514.html | ২৭৷ শপথ বা ঘোষণা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39497.html | ২৮৷ সম্পত্তি সম্পর্কিত ঘোষণা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39498.html | ২৯৷ একাধিক পদে প্রার্থিতায় বাধা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39499.html | ৩০৷ মেয়র ও কাউন্সিলরের পদত্যাগ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39500.html | ৩১৷ মেয়র ও কাউন্সিলরের সাময়িক বরখাস্ত
+https://bdlaws.minlaw.gov.bd/act-1024/section-39502.html | ৩২৷ মেয়র ও কাউন্সিলর অপসারণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-54158.html | ৩২ক। বিশেষ পরিস্থিতিতে মেয়র ও কাউন্সিলরগণের অপসারণের ক্ষেত্রে সরকার এর ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39521.html | ৩৩৷ মেয়র এবং কাউন্সিলরের পদ শূন্য হওয়া এবং পুনঃনির্বাচন।
+https://bdlaws.minlaw.gov.bd/act-1024/section-39520.html | ৩৪৷ মেয়রের দায়িত্ব ও দলিল দস্তাবেজ হস্তান্তর
+https://bdlaws.minlaw.gov.bd/act-1024/section-39519.html | ৩৫৷ মেয়র ও কাউন্সিলরের সদস্যপদ পুনর্বহাল
+https://bdlaws.minlaw.gov.bd/act-1024/section-39517.html | ৩৬৷ ব্যত্যয়ের দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1024/section-39518.html | ৩৭৷ মেয়র ও কাউন্সিলরের অধিকার ও দায়বদ্ধতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39516.html | ৩৮৷ অনাস্থা প্রস্তাব
+https://bdlaws.minlaw.gov.bd/act-1024/section-39507.html | ৩৯৷ মেয়র ও কাউন্সিলরের অনুপস্থিতির ছুটি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39508.html | ৪০৷ মেয়রের প্যানেল
+https://bdlaws.minlaw.gov.bd/act-1024/section-39509.html | ৪১৷ পদত্যাগ, অপসারণ, ইত্যাদি গেজেটে প্রকাশ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39510.html | ৪২৷ অবস্থা বিশেষে প্রশাসক নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1024/section-54159.html | ৪২ক। বিশেষ পরিস্থিতিতে প্রশাসক নিয়োগের ক্ষেত্রে সরকার এর ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39511.html | ৪৩৷ কতিপয় ব্যক্তি কাউন্সিলর বিবেচিত হইবেন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39504.html | ৪৪৷ পৌরসভার সম্পত্তি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39505.html | ৪৫৷ রাস্তার নিকটবর্তী জমির অধিগ্রহণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39506.html | ৪৬৷ সম্পত্তি ব্যবস্থাপনা৷
+https://bdlaws.minlaw.gov.bd/act-1024/section-39503.html | ৪৭৷ দায়দেনা আদায়
+https://bdlaws.minlaw.gov.bd/act-1024/section-39492.html | ৪৮৷ চুক্তি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39494.html | ৪৯৷ পরিষদ বাতিল ও পুনঃনির্বাচন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39491.html | ৫০৷ পৌরসভার দায়িত্ব ও কার্যাবলী
+https://bdlaws.minlaw.gov.bd/act-1024/section-39490.html | ৫১৷ সরকার কর্তৃক প্রদত্ত কার্যাবলী
+https://bdlaws.minlaw.gov.bd/act-1024/section-39489.html | ৫২৷ পৌরসভার বার্ষিক প্রতিবেদন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39487.html | ৫৩৷ নাগরিক সনদ প্রকাশ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39486.html | ৫৪৷ উন্নততর তথ্য প্রযুক্তির ব্যবহার ও সুশাসন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39488.html | ৫৫। পৌরসভা কর্তৃক স্থায়ী কমিটি গঠন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39484.html | ৫৬। স্থায়ী কমিটির কার্যাবলী
+https://bdlaws.minlaw.gov.bd/act-1024/section-39483.html | ৫৭। সভায় নাগরিকগণের উপস্থিতি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39485.html | ৫৮। পৌরসভার মেয়র এবং কাউন্সিলরগণের স্বার্থজনিত বিষয়াদি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39479.html | ৫৯। পৌর এলাকার সমন্বিত উন্নয়ন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39480.html | ৬০। পূর্ত কাজ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39481.html | ৬১। নথিপত্র, প্রতিবেদন, ইত্যাদি সংরক্ষণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39482.html | ৬২। নির্বাহী ক্ষমতা ও কার্য পরিচালনা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39478.html | ৬৩। পরিষদের সভা ও কার্য সম্পাদন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39477.html | ৬৪। স্থায়ী কমিটির মতামত ও সিদ্ধান্ত বিবেচনা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39474.html | ৬৫। কাউন্সিলরগণের ব্যক্তিগত আর্থিক সংশ্লিষ্টতা বিষয়ক
+https://bdlaws.minlaw.gov.bd/act-1024/section-39475.html | ৬৬। [পৌর নির্বাহী কর্মকর্তা] বা প্রধান নির্বাহী কর্মকর্তার সভায় অংশগ্রহণ।
+https://bdlaws.minlaw.gov.bd/act-1024/section-39476.html | ৬৭। জনগুরুত্বপূর্ণ বিষয়ে আলোচনা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39467.html | ৬৮। কাউন্সিলরগণের তথ্য জানিবার অধিকার
+https://bdlaws.minlaw.gov.bd/act-1024/section-39468.html | ৬৯। সভার কার্যবিবরণী লিপিবদ্ধকরণ, সংরক্ষণ ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39469.html | ৭০। কার্যসম্পাদন সংক্রান্ত বিধি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39470.html | ৭১। গৃহীত সিদ্ধান্তের বৈধতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39471.html | ৭২। পৌরসভার চাকুরী
+https://bdlaws.minlaw.gov.bd/act-1024/section-39465.html | ৭৩। পৌরসভার কর্মকর্তা ও কর্মচারী
+https://bdlaws.minlaw.gov.bd/act-1024/section-39473.html | ৭৪। প্রধান নির্বাহী কর্মকর্তা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39472.html | ৭৫। সরকারি কর্মকর্তা ও কর্মচারীগণের পৌরসভায় ন্যস্তকরণে সরকারের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39466.html | ৭৬। ভবিষ্য তহবিল, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39463.html | ৭৭। চাকুরি সংক্রান্ত বিষয়াদি নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39464.html | ৭৮। পৌরসভার নির্বাচিত প্রতিনিধি ও পৌরসভার কর্মকর্তা কর্মচারীগণের সম্পর্ক
+https://bdlaws.minlaw.gov.bd/act-1024/section-39459.html | ৭৯৷ টিউটোরিয়াল স্কুল, কোচিং সেন্টার, প্রাইভেট হাসপাতাল, প্যারামেডিক্যাল ইনস্টিটিউট, ইত্যাদি নিবন্ধিকরণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39456.html | ৮০। নিবন্ধিকরণে ব্যর্থতার দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1024/section-39457.html | ৮১। পৌরসভা কর্তৃক ফিস আদায়
+https://bdlaws.minlaw.gov.bd/act-1024/section-39458.html | ৮২। পুনঃনিবন্ধিকরণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39460.html | ৮৩৷ নথিপত্র তলব করিবার ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39461.html | ৮৪। সরকারের নির্ধারিত কর্মকর্তার পরিদর্শনের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39462.html | ৮৫। সরকার কর্তৃক পৌরসভাকে নির্দেশ প্রদানের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39453.html | ৮৬। পৌরসভার কর্মকাণ্ড সম্পর্কিত ক্ষমতা প্রয়োগ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39454.html | ৮৭৷ সরকারের দিক নির্দেশনা প্রদান এবং তদন্ত করিবার ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39455.html | ৮৮। পৌরসভাকে কোন বিষয়ে ব্যবস্থা গ্রহণের নির্দেশ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39451.html | ৮৯। তহবিলের উৎস
+https://bdlaws.minlaw.gov.bd/act-1024/section-39452.html | ৯০। আরোপিত ব্যয়
+https://bdlaws.minlaw.gov.bd/act-1024/section-39448.html | ৯১। সংরক্ষণ, বিনিয়োগ এবং বিশেষ তহবিল গঠন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39450.html | ৯২। বাজেট
+https://bdlaws.minlaw.gov.bd/act-1024/section-39444.html | ৯৩। হিসাব
+https://bdlaws.minlaw.gov.bd/act-1024/section-39445.html | ৯৪। নিরীক্ষা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39446.html | ৯৫৷ অবকাঠামোগত সেবামূলক প্রকল্প
+https://bdlaws.minlaw.gov.bd/act-1024/section-39447.html | ৯৬। বেসরকারি খাতের অংশগ্রহণ সংক্রান্ত চুক্তির ধরণ বা প্রকার
+https://bdlaws.minlaw.gov.bd/act-1024/section-39438.html | ৯৭। পৌরসভা বা অন্যান্য প্রতিষ্ঠানের কার্যাবলী
+https://bdlaws.minlaw.gov.bd/act-1024/section-39439.html | ৯৮। পৌর করারোপণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39440.html | ৯৯। প্রজ্ঞাপন ও কর প্রবর্তন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39441.html | ১০০। আদর্শ কর তফসিল
+https://bdlaws.minlaw.gov.bd/act-1024/section-39442.html | ১০১। কর আরোপের ক্ষেত্রে নির্দেশনাবলী
+https://bdlaws.minlaw.gov.bd/act-1024/section-39435.html | ১০২। কর সংক্রান্ত দায়
+https://bdlaws.minlaw.gov.bd/act-1024/section-39436.html | ১০৩। কর সংগ্রহ ও আদায়
+https://bdlaws.minlaw.gov.bd/act-1024/section-39437.html | ১০৪। মূল্যায়ন, কর নির্ধারণ, ইত্যাদির বিরুদ্ধে দরখাস্ত
+https://bdlaws.minlaw.gov.bd/act-1024/section-39430.html | ১০৫। বেতনাদি হইতে কর কর্তন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39431.html | ১০৬। যৌথ কমিটি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39432.html | ১০৭। পৌরসভা ও স্থানীয় পরিষদের মধ্যে বিরোধ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39433.html | ১০৮। অপরাধ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39434.html | ১০৯। শাস্তি
+https://bdlaws.minlaw.gov.bd/act-1024/section-39427.html | ১১০। অপরাধের আপোষ রফা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39428.html | ১১১। অপরাধ বিচারার্থে গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39429.html | ১১২। তথ্য প্রাপ্তির অধিকার
+https://bdlaws.minlaw.gov.bd/act-1024/section-39426.html | ১১৩। পৌরসভাকে পুলিশের সহযোগিতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39423.html | ১১৪। পৌর পুলিশ নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39449.html | ১১৫। পৌর এলাকার জনগণের সহিত মতবিনিময়
+https://bdlaws.minlaw.gov.bd/act-1024/section-40767.html | ১১৬। প্রশিক্ষণ প্রতিষ্ঠান
+https://bdlaws.minlaw.gov.bd/act-1024/section-39420.html | ১১৭। সীমানা লংঘন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39419.html | ১১৮। আপিল আদেশ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39418.html | ১১৯। স্থায়ী আদেশ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39417.html | ১২০। বিধি প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39413.html | ১২১। প্রবিধান প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39414.html | ১২২। উপ-আইন প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1024/section-39415.html | ১২৩। ক্ষমতা অর্পণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39416.html | ১২৪। লাইসেন্স ও অনুমোদন
+https://bdlaws.minlaw.gov.bd/act-1024/section-39501.html | ১২৫। প্রকাশ্য রেকর্ড
+https://bdlaws.minlaw.gov.bd/act-1024/section-39515.html | ১২৬। জনসেবক
+https://bdlaws.minlaw.gov.bd/act-1024/section-39443.html | ১২৭। সরল বিশ্বাসে কৃতকার্য রক্ষণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39424.html | ১২৮। প্রথম নির্বাচনের জন্য পৌরসভা ও ওয়ার্ডসমূহ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39421.html | ১২৯। নির্ধারিত কতিপয় বিষয়
+https://bdlaws.minlaw.gov.bd/act-1024/section-39422.html | ১৩০। অসুবিধা দূরীকরণ
+https://bdlaws.minlaw.gov.bd/act-1024/section-39425.html | ১৩১। রহিতকরণ ও হেফাজত

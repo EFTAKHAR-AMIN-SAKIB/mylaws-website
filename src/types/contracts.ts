@@ -191,6 +191,11 @@ export interface AnswerResult {
   allowedDraftOptions: DocumentType[];
   relevantProvisions?: any[];
   isOutOfScope?: boolean;
+  /**
+   * 'statutory': the main explanation is backed by cited, verified provisions.
+   * 'general_guidance': no verified provision covered the question; the UI must say so.
+   */
+  groundingLevel?: 'statutory' | 'general_guidance';
   disclaimer?: string;
   followUpQuestion?: string;
   // Conversational Multi-turn Response

@@ -34,48 +34,61 @@ export async function queryD1<T = any>(
   const config = getCloudflareConfig();
   if (!config) return null;
 
-  try {
-    const res = await fetch(
-      `https://api.cloudflare.com/client/v4/accounts/${config.accountId}/d1/database/${config.databaseId}/query`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${config.token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ sql, params }),
-        signal: AbortSignal.timeout(timeoutMs),
+  const maxAttempts = 2;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${config.accountId}/d1/database/${config.databaseId}/query`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${config.token}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ sql, params }),
+          signal: AbortSignal.timeout(timeoutMs),
+        }
+      );
+
+      if (!res.ok) {
+        if (res.status >= 500 && attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, 250));
+          continue;
+        }
+        console.warn(`Cloudflare D1 query responded with status ${res.status}`);
+        return null;
       }
-    );
 
-    if (!res.ok) {
-      console.warn(`Cloudflare D1 query responded with status ${res.status}`);
+      const data = await res.json();
+      if (!data.success) {
+        console.warn('Cloudflare D1 query errors:', data.errors);
+        return null;
+      }
+
+      return (data.result?.[0]?.results as T[]) || [];
+    } catch (err) {
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 250));
+        continue;
+      }
+      console.warn('Cloudflare D1 query failed; using local fallback:', err);
       return null;
     }
-
-    const data = await res.json();
-    if (!data.success) {
-      console.warn('Cloudflare D1 query errors:', data.errors);
-      return null;
-    }
-
-    return (data.result?.[0]?.results as T[]) || [];
-  } catch (err) {
-    console.warn('Cloudflare D1 query failed; using local fallback:', err);
-    return null;
   }
+  return null;
 }
 
 /**
  * Fetch all provisions directly from Cloudflare D1 with instant fallback to local dataset
  */
-export async function fetchProvisionsFromD1(limit = 1000): Promise<Provision[]> {
+export async function fetchProvisionsFromD1(limit = 5000): Promise<Provision[]> {
   const rows = await queryD1<any>(
     'SELECT * FROM provisions ORDER BY id ASC LIMIT ?',
     [limit]
   );
 
-  if (!rows || rows.length === 0) {
+  // Guard against stale remote D1 snapshots returning fewer provisions than the compiled canonical corpus
+  if (!rows || rows.length < localProvisions.length) {
     return localProvisions;
   }
 
@@ -94,7 +107,9 @@ export async function fetchProvisionsFromD1(limit = 1000): Promise<Provision[]> 
     return {
       id: r.id,
       category: r.category || localMatch?.category || 'rights',
+      primaryCategory: localMatch?.primaryCategory || r.category || parsedCategories[0] || 'rights',
       categories: parsedCategories,
+      applicableScope: localMatch?.applicableScope,
       actId: r.act_id || localMatch?.actId,
       act: localMatch?.act || { bn: r.act_id, en: r.act_id },
       section: r.section_number,
@@ -102,10 +117,12 @@ export async function fetchProvisionsFromD1(limit = 1000): Promise<Provision[]> 
       quote: r.verbatim_quote_bn,
       sourceLanguage: localMatch?.sourceLanguage || 'bn',
       sourceUrl: r.bdlaws_url,
-      checkedOn: localMatch?.checkedOn || '2026-10-30',
+      checkedOn: localMatch?.checkedOn || '2026-12-03',
       versionNote: localMatch?.versionNote || { bn: '', en: '' },
       explanation: { bn: r.plain_explanation_bn, en: r.plain_explanation_en },
       caution: { bn: r.caution_bn || '', en: r.caution_en || '' },
+      modelDigest: localMatch?.modelDigest,
+      disambiguationGroup: localMatch?.disambiguationGroup,
       keywords: localMatch?.keywords || [],
       contentHash: r.content_hash || localMatch?.contentHash,
       reviewStatus: r.review_status || localMatch?.reviewStatus || 'auto_checked',

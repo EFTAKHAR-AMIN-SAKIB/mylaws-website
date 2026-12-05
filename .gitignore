@@ -15,6 +15,11 @@ dist/
 # Misc
 .DS_Store
 *.pem
+*.key
+*.apk
+!public/downloads/MyLaws-Production-Release.apk
+*.aab
+*.pdf
 public/frames_raw/
 
 # Local env files
@@ -29,8 +34,17 @@ public/frames_raw/
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel
-.env*
+# Flutter app artifacts & secrets (also covered by flutter-app/.gitignore)
+flutter-app/.dart_tool/
+flutter-app/build/
+flutter-app/.wrangler/
+flutter-app/android/.gradle/
+flutter-app/android/.kotlin/
+flutter-app/android/local.properties
+flutter-app/android/app/google-services.json
+flutter-app/scripts/node_modules/
+flutter-app/scripts/.env*
+flutter-app/scripts/worker_api/wrangler.toml
 
 # Temporary scrapes, test dumps & archives
 scripts/*.html
@@ -39,5 +53,4 @@ scripts/batch2_*.json
 src/data/legal.legacy.bak.ts
 
 backups/
-
 scratch/

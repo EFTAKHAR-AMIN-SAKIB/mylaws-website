@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig, configDefaults } from 'vitest/config';
 import { loadEnv } from 'vite';
 import path from 'path';
 
@@ -14,6 +14,7 @@ export default defineConfig(({ mode }) => {
       environment: 'node',
       env,
       testTimeout: 25000,
+      exclude: [...configDefaults.exclude, 'flutter-app/**'],
     },
   };
 });

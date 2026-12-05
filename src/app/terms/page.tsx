@@ -4,10 +4,13 @@ import React from 'react';
 import { useApp } from '@/components/AppContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import corpusVersion from '@/data/corpus/version.json';
 import { Scale, AlertCircle, FileCheck, HelpCircle } from 'lucide-react';
 
 export default function TermsPage() {
   const { lang, t } = useApp();
+  const provisionCount = corpusVersion.provisionCount;
+  const actCount = corpusVersion.actsCount;
 
   return (
     <div className="min-h-screen flex flex-col bg-bg-light text-primary-light transition-colors bg-parchment-grid">
@@ -25,7 +28,7 @@ export default function TermsPage() {
           </h1>
 
           <p className="text-xs text-secondary-light dark:text-secondary-dark">
-            {t('সর্বশেষ হালনাগাদ: ২৮ অক্টোবর ২০২৬', 'Last updated: 28 October 2026')}
+            {t('সর্বশেষ হালনাগাদ: ৪ ডিসেম্বর ২০২৬', 'Last updated: 4 December 2026')}
           </p>
         </div>
 
@@ -62,10 +65,9 @@ export default function TermsPage() {
               <span>{t('৩. আইনি তথ্যের সীমাবদ্ধতা ও পরিবর্তন', '3. Statutory Scope & Legislative Amendments')}</span>
             </h2>
             <p>
-              {t(
-                'MyLaws বর্তমানে বাংলাদেশ কোডের ৬টি নির্বাচিত আইনের ২৩টি ধারা উপস্থাপন করে। আইনসভায় পরবর্তী যেকোনো সংশোধনী, আদালতের নতুন নজির বা বিশেষ ব্যতিক্রমের কারণে বাস্তব প্রয়োগে পার্থক্য ঘটতে পারে।',
-                'MyLaws currently covers 23 selected provisions from 6 statutes. Subsequent statutory amendments or judicial precedents may impact real-world applications.'
-              )}
+              {lang === 'bn'
+                ? `MyLaws বর্তমানে বাংলাদেশ কোডের ${actCount}টি নির্বাচিত আইনের ${provisionCount.toLocaleString('en-US')}টি যাচাইকৃত ধারা ও নজির উপস্থাপন করে। আইনসভায় পরবর্তী যেকোনো সংশোধনী, আদালতের নতুন নজির বা বিশেষ ব্যতিক্রমের কারণে বাস্তব প্রয়োগে পার্থক্য ঘটতে পারে।`
+                : `MyLaws currently covers ${provisionCount.toLocaleString('en-US')} verified provisions across ${actCount} statutes from the Bangladesh Code. Subsequent statutory amendments or judicial precedents may impact real-world applications.`}
             </p>
           </div>
         </div>

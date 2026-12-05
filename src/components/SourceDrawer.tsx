@@ -1,8 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useApp } from './AppContext';
-import { provisions, type Provision } from '@/data/legal';
+import type { Provision } from '@/data/legal';
+import { fetchProvision, getCachedProvision } from '@/lib/provisionClientCache';
 import { X, ExternalLink, ShieldCheck, AlertCircle, Calendar } from 'lucide-react';
 
 interface SourceDrawerProps {
@@ -11,45 +12,39 @@ interface SourceDrawerProps {
 }
 
 
+/** Synchronous lookup in the browser provision store (populated from answers and /api/sources). */
 export function findProvision(sourceId: string | null | undefined): Provision | undefined {
-  if (!sourceId) return undefined;
-  const raw = sourceId.trim();
-  const lower = raw.toLowerCase();
-
-  // 1. Known alias mappings (takes precedence for legacy redirected citation keys)
-  const ALIAS_MAP: Record<string, string> = {
-    'family-court-2023-5': 'family-court-2023-5',
-    'family-court-2023-4': 'family-court-2023-5',
-    'family-court-5': 'family-court-2023-5',
-    'mflo-1961-9': 'mflo-9',
-    'mflo-9': 'mflo-9',
-    'land-crime-19-1': 'land-crime-19',
-    'cyber-pornography-8-2': 'pornography-8-2',
-    'const-33-arrest': 'constitution-33',
-  };
-
-  const aliasTarget = ALIAS_MAP[lower];
-  if (aliasTarget) {
-    const found = provisions.find((p) => p.id === aliasTarget || p.id.toLowerCase() === aliasTarget.toLowerCase());
-    if (found) return found;
-  }
-
-  // 2. Direct match (exact or case-insensitive)
-  let found = provisions.find((p) => p.id === raw || p.id.toLowerCase() === lower);
-  if (found) return found;
-
-  // 3. Fallback: stripped dashes/underscores
-  const stripped = lower.replace(/[-_]/g, '');
-  found = provisions.find((p) => p.id.toLowerCase().replace(/[-_]/g, '') === stripped);
-  return found;
+  return getCachedProvision(sourceId);
 }
 
 export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
   const { lang, t } = useApp();
+  const [provision, setProvision] = useState<Provision | undefined>(() => getCachedProvision(sourceId));
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!sourceId) {
+      setProvision(undefined);
+      return;
+    }
+    const cached = getCachedProvision(sourceId);
+    setProvision(cached);
+    if (!cached) {
+      setLoading(true);
+      fetchProvision(sourceId).then((p) => {
+        if (!cancelled) {
+          setProvision(p);
+          setLoading(false);
+        }
+      });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [sourceId]);
 
   if (!sourceId) return null;
-
-  const provision = findProvision(sourceId);
 
   return (
     <div

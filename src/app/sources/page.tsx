@@ -1,10 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useApp } from '@/components/AppContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { provisions, type Category } from '@/data/legal';
+import type { Category, Provision } from '@/data/legal';
+import corpusVersion from '@/data/corpus/version.json';
+import { registerProvisions } from '@/lib/provisionClientCache';
 import { SourceDrawer } from '@/components/SourceDrawer';
 import {
   BookOpen,
@@ -25,7 +27,7 @@ export default function SourcesPage() {
   const PAGE_SIZE = 24;
 
   const categories: Array<{ id: Category | 'all'; label: string }> = [
-    { id: 'all', label: t(`সকল বিষয় (${provisions.length}টি)`, `All Topics (${provisions.length})`) },
+    { id: 'all', label: t(`সকল বিষয় (${corpusVersion.provisionCount}টি)`, `All Topics (${corpusVersion.provisionCount})`) },
     { id: 'work', label: t('শ্রম ও কর্মসংস্থান', 'Employment & Labor') },
     { id: 'threats', label: t('হুমকি, হয়রানি ও জিডি', 'Threats, Harassment & GD') },
     { id: 'digital', label: t('সাইবার ও ডিজিটাল নিরাপত্তা', 'Cyber & Digital Security') },
@@ -45,29 +47,45 @@ export default function SourcesPage() {
     setCurrentPage(1);
   };
 
-  const filteredProvisions = provisions.filter((p) => {
-    const matchesCat =
-      selectedCategory === 'all' ||
-      (p.categories && p.categories.length > 0
-        ? p.categories.includes(selectedCategory)
-        : p.category === selectedCategory);
-    const term = searchTerm.toLowerCase().trim();
-    const matchesSearch =
-      !term ||
-      p.title.en.toLowerCase().includes(term) ||
-      p.title.bn.toLowerCase().includes(term) ||
-      p.act.en.toLowerCase().includes(term) ||
-      p.act.bn.toLowerCase().includes(term) ||
-      p.section.toLowerCase().includes(term) ||
-      p.quote.toLowerCase().includes(term);
-    return matchesCat && matchesSearch;
-  });
+  // Server-side search & pagination over the verified corpus (/api/sources). The browser downloads one
+  // page of results instead of the whole ~10 MB corpus.
+  const [paginatedProvisions, setPaginatedProvisions] = useState<Provision[]>([]);
+  const [totalMatches, setTotalMatches] = useState<number>(corpusVersion.provisionCount);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [debouncedTerm, setDebouncedTerm] = useState('');
 
-  const totalPages = Math.ceil(filteredProvisions.length / PAGE_SIZE) || 1;
-  const paginatedProvisions = filteredProvisions.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE
-  );
+  useEffect(() => {
+    const id = setTimeout(() => setDebouncedTerm(searchTerm.trim()), 300);
+    return () => clearTimeout(id);
+  }, [searchTerm]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const params = new URLSearchParams({ page: String(currentPage), pageSize: String(PAGE_SIZE) });
+    if (selectedCategory !== 'all') params.set('category', selectedCategory);
+    if (debouncedTerm) params.set('q', debouncedTerm);
+    setLoading(true);
+    setLoadError(false);
+    fetch(`/api/sources?${params.toString()}`, { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((data) => {
+        const list: Provision[] = Array.isArray(data.provisions) ? data.provisions : [];
+        registerProvisions(list);
+        setPaginatedProvisions(list);
+        setTotalMatches(typeof data.total === 'number' ? data.total : list.length);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (err?.name === 'AbortError') return;
+        setLoadError(true);
+        setLoading(false);
+      });
+    return () => controller.abort();
+  }, [currentPage, selectedCategory, debouncedTerm]);
+
+  const filteredProvisions = { length: totalMatches };
+  const totalPages = Math.ceil(totalMatches / PAGE_SIZE) || 1;
 
   return (
     <div className="min-h-screen flex flex-col bg-bg-light text-primary-light transition-colors bg-parchment-grid">
@@ -87,8 +105,8 @@ export default function SourcesPage() {
 
           <p className="font-hind text-xs sm:text-sm text-secondary-light leading-relaxed">
             {t(
-              `MyLaws কোনো অনুমাননির্ভর তথ্য বা কাল্পনিক আইনের উদ্ধৃতি প্রদান করে না। বর্তমান ভেরিফাইড ডাটাবেজে বাংলাদেশ সরকারের আইন মন্ত্রণালয়ের অফিশিয়াল পোর্টাল (bdlaws.minlaw.gov.bd) থেকে সংগৃহীত ৭টি মৌলিক ক্যাটাগরিতে নির্বাচিত ${provisions.length}টি প্রামাণ্য বিধান সংরক্ষিত রয়েছে। এটি সমগ্র বাংলাদেশ আইনের পূর্ণাঙ্গ ডাটাবেজ নয়, বরং সাধারণ নাগরিক অধিকার ও নিত্যদিনের আইনি বিরোধ সংক্রান্ত বাছাইকৃত গুরুত্বপূর্ণ বিধান।`,
-              `MyLaws does not hallucinate statutes. The current verified corpus contains ${provisions.length} selected provisions across 7 core legal categories from the official Bangladesh Code portal (bdlaws.minlaw.gov.bd). It covers selected citizen-facing statutory provisions, not the entire body of Bangladesh law.`
+              `MyLaws কোনো অনুমাননির্ভর তথ্য বা কাল্পনিক আইনের উদ্ধৃতি প্রদান করে না। বর্তমান ভেরিফাইড ডাটাবেজে বাংলাদেশ সরকারের আইন মন্ত্রণালয়ের অফিশিয়াল পোর্টাল (bdlaws.minlaw.gov.bd) থেকে সংগৃহীত ৭টি মৌলিক ক্যাটাগরিতে নির্বাচিত ${corpusVersion.provisionCount}টি প্রামাণ্য বিধান সংরক্ষিত রয়েছে। এটি সমগ্র বাংলাদেশ আইনের পূর্ণাঙ্গ ডাটাবেজ নয়, বরং সাধারণ নাগরিক অধিকার ও নিত্যদিনের আইনি বিরোধ সংক্রান্ত বাছাইকৃত গুরুত্বপূর্ণ বিধান।`,
+              `MyLaws does not hallucinate statutes. The current verified corpus contains ${corpusVersion.provisionCount} selected provisions across 7 core legal categories from the official Bangladesh Code portal (bdlaws.minlaw.gov.bd). It covers selected citizen-facing statutory provisions, not the entire body of Bangladesh law.`
             )}
           </p>
         </div>
@@ -180,8 +198,18 @@ export default function SourcesPage() {
           )}
         </div>
 
+        {(loading || loadError || paginatedProvisions.length === 0) && (
+          <p className="py-6 text-center text-sm text-secondary-light dark:text-secondary-dark" role="status" aria-live="polite">
+            {loading
+              ? t('আইনের ধারাগুলো লোড হচ্ছে…', 'Loading law sections…')
+              : loadError
+                ? t('ইন্টারনেট সংযোগে সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন।', 'Could not load sections. Please check your connection and try again.')
+                : t('এই শব্দে কোনো ধারা পাওয়া যায়নি। অন্য সহজ শব্দে খুঁজে দেখুন।', 'No sections match. Try a simpler word.')}
+          </p>
+        )}
+
         {/* Provisions Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ${loading ? 'opacity-60' : ''}`}>
           {paginatedProvisions.map((p) => (
             <div
               key={p.id}

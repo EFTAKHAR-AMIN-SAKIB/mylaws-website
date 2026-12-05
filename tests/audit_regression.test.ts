@@ -196,8 +196,12 @@ describe('Audit Regression & Acceptance Suite (Section 12 Verification)', () => 
     expect(res.status).toBe(200);
     const data = await res.json();
     expect(data.provisions.length).toBeGreaterThan(0);
-    // All returned provisions must belong to category 'work'
-    expect(data.provisions.every((p: any) => p.category === 'work')).toBe(true);
+    // All returned provisions must belong to category 'work' (either primary category or multi-category tag)
+    expect(
+      data.provisions.every(
+        (p: any) => p.category === 'work' || (Array.isArray(p.categories) && p.categories.includes('work'))
+      )
+    ).toBe(true);
   });
 
   // 13. Prompt injection resistance in questions
@@ -251,7 +255,8 @@ describe('Audit Regression & Acceptance Suite (Section 12 Verification)', () => 
     const crypto = await import('crypto');
     const { androidReleaseManifest } = await import('../src/data/manifest');
 
-    const apkPath = path.resolve(process.cwd(), 'public/downloads/mylaws-v1-preview.apk');
+    const apkFileName = (androidReleaseManifest.apkUrl || '').replace(/^\/+/, '');
+    const apkPath = path.resolve(process.cwd(), 'public', apkFileName);
     expect(fs.existsSync(apkPath)).toBe(true);
 
     const stats = fs.statSync(apkPath);
@@ -265,7 +270,9 @@ describe('Audit Regression & Acceptance Suite (Section 12 Verification)', () => 
 
   // 16. Live Meta API verification with source-grounding safeguards
   it('connects to Meta AI model and returns verified answer when key is present', async () => {
-    if (!process.env.MODEL_API_KEY) {
+    // Live provider calls are opt-in: unit test runs (and CI) must not spend API quota or depend on
+    // third-party uptime. Run with RUN_LIVE_LLM_TESTS=true to exercise the real providers.
+    if (!process.env.MODEL_API_KEY || process.env.RUN_LIVE_LLM_TESTS !== 'true') {
       return;
     }
     const sampleSources = provisions.filter((p) => p.id === 'labour-123' || p.id === 'labour-124a');

@@ -420,13 +420,13 @@ export function createLegalWorkflow(
   const isLegalAid =
     /\b(legal\s*aid|16699|panel\s*lawyer|free\s*lawyer|government\s*lawyer|indigent|public\s*defender)\b/i.test(effectiveQuery) ||
     /লিগ্যাল\s*এইড|১৬৬৯৯|আইনগত\s*সহায়তা|আইনি\s*সহায়তা|বিনামূল্যে\s*(?:সরকারি\s*)?আইনজীবী|প্যানেল\s*আইনজীবী|অসচ্ছল|টাকার\s*অভাবে\s*আইনজীবী|সরকারি\s*আইনজীবী/u.test(effectiveQuery) ||
-    candidateProvisions.some((p) => p.id?.startsWith('legalaid-') && !/\b(arrest|without\s+warrant|lockup|24\s+hours|48\s+hours)\b/i.test(effectiveQuery) && !/গ্রেফতার|ওয়ারেন্ট|লকআপ|২৪ ঘণ্টা|৪৮ ঘণ্টা/u.test(effectiveQuery));
+    candidateProvisions.some((p) => p.id?.startsWith('legalaid-') && !/\b(arrest|without\s+warrant|lockup|24\s+hours|48\s+hours)\b/i.test(effectiveQuery) && !/গ্রেফতার|গ্রেপ্তার|ওয়ারেন্ট|পরোয়ানা|লকআপ|২৪ ঘণ্টা|৪৮ ঘণ্টা/u.test(effectiveQuery));
 
   const isRights =
     !isLegalAid &&
     (/\b(arrest|without\s+warrant|lockup|24\s+hours|48\s+hours|magistrate|remand|bail|custody|habeas|illegal\s+detention)\b/i.test(effectiveQuery) ||
-    /গ্রেফতার|ওয়ারেন্ট|ওয়ারেন্ট ছাড়া|লকআপ|২৪ ঘণ্টা|৪৮ ঘণ্টা|ম্যাজিস্ট্রেট|রিমান্ড|জামিন|হেবিয়াস করপাস|আটক|হাজত/u.test(effectiveQuery) ||
-    candidateProvisions.some((p) => (p.id === 'const-33-arrest' || p.id === 'crpc-61') && !/\b(jomi|land|baba|mara|property|khotian|mutation)\b/i.test(effectiveQuery) && !/জমি|বাবা|মারা|সম্পত্তি|খতিয়ান|নামজারি/u.test(effectiveQuery)));
+    /গ্রেফতার|গ্রেপ্তার|ওয়ারেন্ট|পরোয়ানা|ওয়ারেন্ট ছাড়া|পরোয়ানা ছাড়া|লকআপ|২৪ ঘণ্টা|৪৮ ঘণ্টা|ম্যাজিস্ট্রেট|রিমান্ড|জামিন|হেবিয়াস করপাস|আটক|হাজত/u.test(effectiveQuery) ||
+    candidateProvisions.some((p) => (p.id === 'const-33-arrest' || p.id === 'crpc-61' || p.id === 'crpc-46a' || p.id === 'crpc-54' || p.id === 'crpc-167a') && !/\b(jomi|land|baba|mara|property|khotian|mutation)\b/i.test(effectiveQuery) && !/জমি|বাবা|মারা|সম্পত্তি|খতিয়ান|নামজারি/u.test(effectiveQuery)));
 
   const isFamily =
     !isLegalAid && !isRights &&
@@ -2655,8 +2655,8 @@ export function createLegalWorkflow(
       problemSummary: {
         identifiedIssue: isBn ? 'পরোয়ানা ছাড়া গ্রেফতার ও ২৪ ঘণ্টার বেশি অবৈধ আটক' : 'Arrest Without Warrant & Unlawful Detention Beyond 24 Hours',
         understanding: isBn
-          ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: পরোয়ানা ছাড়া গ্রেফতার করে ২৪ ঘণ্টার বেশি (৪৮ ঘণ্টা) সময় ধরে ম্যাজিস্ট্রেটে হাজির না করে থানায় আটকে রাখা হয়েছে। এটি সংবিধান ও আইনের চরম লঙ্ঘন।'
-          : 'We have reviewed your situation: your brother was arrested without warrant and kept in lockup for 48 hours without being presented to a Magistrate. This is a direct constitutional and statutory violation.',
+          ? 'পরোয়ানা ছাড়া গ্রেফতার আর থানায় আটকে রাখা নিয়ে আপনি চিন্তিত, বুঝতে পারছি। আইন এখানে স্পষ্ট: গ্রেফতার হওয়া মানুষকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে হাজির করতে হয়।'
+          : 'You are worried about someone being arrested without a warrant and held at the police station. The law is clear here: an arrested person must be brought before a Magistrate within 24 hours.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -2664,8 +2664,8 @@ export function createLegalWorkflow(
           ? 'গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান (অনুচ্ছেদ ৩৩) ও ফৌজদারি কার্যবিধি (ধারা ৬১)'
           : 'Constitution of Bangladesh (Article 33) & Code of Criminal Procedure (Section 61)',
         meaning: isBn
-          ? 'সহজ কথায়, সংবিধানের ৩৩(২) অনুচ্ছেদ এবং ফৌজদারি কার্যবিধির ৬১ ধারা অনুযায়ী পরোয়ানা ছাড়া গ্রেফতারকৃত যে কোনো ব্যক্তিকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের আদালতে হাজির করা পুলিশের জন্য বাধ্যতামূলক। ম্যাজিস্ট্রেটের লিখিত অনুমতি ছাড়া কোনো নাগরিককে থানায় ২৪ ঘণ্টার বেশি আটকে রাখা বেআইনি। ৪৮ ঘণ্টা আটকে রাখা সরাসরি মৌলিক অধিকারের লঙ্ঘন। অবিলম্বে আদালতে আইনজীবী ও লিগ্যাল এইড (১৬৬৯৯) নিয়ে জামিনের পদক্ষেপ নিন।'
-          : 'In plain language, Article 33(2) of the Constitution and Section 61 of the CrPC mandate that any person arrested without a warrant must be produced before a Magistrate within 24 hours. Holding anyone in police lockup for 48 hours without court production is strictly illegal and an infringement of fundamental rights. Move an immediate bail petition before the Magistrate Court.',
+          ? 'সহজ কথায়, সংবিধানের ৩৩(২) অনুচ্ছেদ এবং ফৌজদারি কার্যবিধির ৬১ ধারা অনুযায়ী পরোয়ানা ছাড়া গ্রেফতারকৃত যে কোনো ব্যক্তিকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের আদালতে হাজির করা পুলিশের জন্য বাধ্যতামূলক। ম্যাজিস্ট্রেটের লিখিত অনুমতি ছাড়া কোনো নাগরিককে থানায় ২৪ ঘণ্টার বেশি আটকে রাখা বেআইনি। অবিলম্বে আদালতে আইনজীবী ও লিগ্যাল এইড (১৬৬৯৯) নিয়ে জামিনের পদক্ষেপ নিন।'
+          : 'In plain language, Article 33(2) of the Constitution and Section 61 of the CrPC mandate that any person arrested without a warrant must be produced before a Magistrate within 24 hours. Holding anyone in police custody beyond 24 hours without an order from a Magistrate is illegal and violates fundamental rights. Move an immediate bail petition before the Magistrate Court.',
         userRightsAndOptions: isBn
           ? [
               'সংবিধানের অনুচ্ছেদ ৩৩(২) অনুযায়ী ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের আদালতে সোপর্দ হওয়ার সাংবিধানিক অধিকার।',
@@ -2805,11 +2805,63 @@ export function createLegalWorkflow(
   // DOMAIN 9: CANDIDATE-PROVISIONS-GROUNDED FALLBACK
   // -------------------------------------------------------------
   if (candidateProvisions && candidateProvisions.length > 0) {
-    const topP = candidateProvisions[0];
+    const topP = candidateProvisions.find((p) => p.legalStatus !== 'repealed') || candidateProvisions[0];
+    const secondary = candidateProvisions.filter((p) => p.id !== topP.id).slice(0, 2);
     const topTitle = topP.title ? topP.title[isBn ? 'bn' : 'en'] : topP.id;
     const topAct = topP.act ? topP.act[isBn ? 'bn' : 'en'] : topP.actId || 'আইন';
     const topQuote = topP.quote || '';
     const topExplanation = topP.explanation ? topP.explanation[isBn ? 'bn' : 'en'] : '';
+    const forumHint = topP.modelDigest?.forum;
+    const deadlineHint = topP.modelDigest?.deadline;
+
+    const checklistSteps: ChecklistStep[] = [
+      {
+        id: 'step-retrieved-1',
+        text: isBn
+          ? `ঘটনা সম্পর্কিত যাবতীয় নথিপত্র এবং প্রমাণ সংরক্ষণ করুন (${topAct}-এর ${topP.section} অনুযায়ী)।`
+          : `Safeguard relevant records and supporting documents in accordance with ${topAct} (${topP.section}).`,
+        sourceIds: [topP.id],
+      },
+      ...(forumHint
+        ? [
+            {
+              id: 'step-retrieved-forum',
+              text: isBn
+                ? `প্রযোজ্য কর্তৃপক্ষ বা ফোরামে যোগাযোগ করুন: ${forumHint}${deadlineHint ? ` (সময়সীমা: ${deadlineHint})` : ''}।`
+                : `Approach the appropriate forum/authority: ${forumHint}${deadlineHint ? ` (Deadline: ${deadlineHint})` : ''}.`,
+              sourceIds: [topP.id],
+            },
+          ]
+        : []),
+      {
+        id: 'step-retrieved-2',
+        text: isBn
+          ? 'সরকারি জাতীয় আইনি সহায়তা হেল্পলাইনে (16699) যোগাযোগ করে আপনার এলাকার প্রযোজ্য সেবা সম্পর্কে বিনামূল্যে পরামর্শ নিন।'
+          : 'Contact National Legal Aid at 16699 to discover available governmental legal services in your area.',
+        sourceIds: ['constitution-27'],
+        officeId: nationalLegalAid.id,
+      },
+    ];
+
+    const rightsList: string[] = [
+      isBn
+        ? `${topAct} (${topP.section}) অনুযায়ী প্রযোজ্য আইনি প্রতিকার ও সুরক্ষার অধিকার।`
+        : `Statutory protection under ${topAct} (${topP.section}).`,
+      ...secondary.map((sp) => {
+        const sAct = sp.act ? sp.act[isBn ? 'bn' : 'en'] : sp.actId || '';
+        const sTitle = sp.title ? sp.title[isBn ? 'bn' : 'en'] : sp.id;
+        return isBn ? `সংশ্লিষ্ট বিধান: ${sAct} (${sp.section}) — ${sTitle}` : `Related: ${sAct} (${sp.section}) — ${sTitle}`;
+      }),
+      ...(forumHint
+        ? [isBn ? `আবেদন/বিচার ফোরাম: ${forumHint}` : `Competent Forum: ${forumHint}`]
+        : []),
+      ...(deadlineHint
+        ? [isBn ? `আইনি সময়সীমা: ${deadlineHint}` : `Statutory Deadline: ${deadlineHint}`]
+        : []),
+      isBn
+        ? 'সরকারি জাতীয় আইনি সহায়তা সংস্থা (16699) থেকে বিনামূল্যে পরামর্শ গ্রহণের সুযোগ।'
+        : 'Access to free government legal aid via 16699.',
+    ];
 
     return {
       schemaVersion: 1,
@@ -2826,23 +2878,7 @@ export function createLegalWorkflow(
           provenance: 'user_input',
         },
       ],
-      checklist: [
-        {
-          id: 'step-retrieved-1',
-          text: isBn
-            ? `ঘটনা সম্পর্কিত যাবতীয় নথিপত্র এবং প্রমাণ সংরক্ষণ করুন (${topAct} এর ${topP.section} অনুযায়ী)।`
-            : `Safeguard relevant records and supporting documents in accordance with ${topAct} (${topP.section}).`,
-          sourceIds: [topP.id],
-        },
-        {
-          id: 'step-retrieved-2',
-          text: isBn
-            ? 'সরকারি জাতীয় আইনি সহায়তা হেল্পলাইনে (১৬৬৯৯) যোগাযোগ করে আপনার এলাকার প্রযোজ্য সেবা সম্পর্কে বিনামূল্যে পরামর্শ নিন।'
-            : 'Contact National Legal Aid at 16699 to discover available governmental legal services in your area.',
-          sourceIds: ['constitution-27'],
-          officeId: nationalLegalAid.id,
-        },
-      ],
+      checklist: checklistSteps,
       explanation: [
         {
           text: topExplanation || (isBn
@@ -2850,9 +2886,15 @@ export function createLegalWorkflow(
             : `Under ${topAct} (${topP.section}): "${topQuote}"`),
           sourceIds: [topP.id],
         },
+        ...secondary.map((sp) => ({
+          text:
+            sp.explanation?.[isBn ? 'bn' : 'en'] ||
+            `${sp.act?.[isBn ? 'bn' : 'en'] || sp.actId} (${sp.section}): ${sp.title?.[isBn ? 'bn' : 'en'] || ''}`,
+          sourceIds: [sp.id],
+        })),
         {
           text: isBn
-            ? 'গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধানের অনুচ্ছেদ ৩১ অনুযায়ী প্রত্যেক নাগরিকের আইনানুযায়ী আচরণ পাওয়ার ও আইনের আশ্রয় লাভের অবিচ্ছেদ্য অধিকার রয়েছে।'
+            ? 'গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধানের অনুচ্ছেদ 31 অনুযায়ী প্রত্যেক নাগরিকের আইনানুযায়ী আচরণ পাওয়ার ও আইনের আশ্রয় লাভের অবিচ্ছেদ্য অধিকার রয়েছে।'
             : 'Article 31 of the Constitution establishes the inalienable right of every citizen to be treated only in accordance with law.',
           sourceIds: ['constitution-31'],
         },
@@ -2867,26 +2909,18 @@ export function createLegalWorkflow(
       problemSummary: {
         identifiedIssue: topTitle,
         understanding: isBn
-          ? `আমরা আপনার বিষয়টি পর্যালোচনা করেছি। এই সংক্রান্ত ঘটনায় ${topAct} প্রযোজ্য।`
-          : `We have reviewed your inquiry. The statutory provisions of ${topAct} apply to this matter.`,
+          ? `আমরা আপনার বিষয়টি পর্যালোচনা করেছি। এই সংক্রান্ত ঘটনায় ${topAct} (${topP.section}) প্রযোজ্য।`
+          : `We have reviewed your inquiry. The statutory provisions of ${topAct} (${topP.section}) apply to this matter.`,
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
         heading: `${topAct} (${topP.section})`,
-        meaning: topExplanation || (isBn ? topQuote : topQuote),
-        userRightsAndOptions: isBn
-          ? [
-              `${topAct} অনুযায়ী আইনি প্রতিকার ও সুরক্ষার অধিকার।`,
-              'সরকারি জাতীয় আইনি সহায়তা সংস্থা (১৬৬৯৯) থেকে বিনামূল্যে পরামর্শ গ্রহণের সুযোগ।'
-            ]
-          : [
-              `Statutory protection under ${topAct}.`,
-              'Access to free government legal aid via 16699.'
-            ],
+        meaning: topExplanation || topQuote,
+        userRightsAndOptions: rightsList,
         whatToDoNext: isBn
-          ? 'আপনার নথিপত্র সংগ্রহ করুন এবং জাতীয় আইনি সহায়তা হেল্পলাইনে (১৬৬৯৯) যোগাযোগ করুন।'
-          : 'Organize your documents and consult the National Legal Aid Hotline at 16699.'
-      }
+          ? `${forumHint ? `${forumHint}-এ ` : ''}প্রয়োজনীয় কাগজপত্র নিয়ে যোগাযোগ করুন এবং প্রয়োজনে 16699 হেল্পলাইনে কল করুন।`
+          : `Organize your documents${forumHint ? ` for ${forumHint}` : ''} and consult the National Legal Aid Hotline at 16699.`,
+      },
     };
   }
 

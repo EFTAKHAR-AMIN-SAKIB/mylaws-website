@@ -56,11 +56,11 @@ describe('Server & API Security Integrity', () => {
   });
 
   it('verifies honest Android release manifest metadata', () => {
-    expect(androidReleaseManifest.version).toBe('1.0.0-preview');
+    expect(androidReleaseManifest.version).toBe('1.1.0');
     expect(androidReleaseManifest.status).toBe('available');
     expect(androidReleaseManifest.minimumAndroidVersion).toContain('Android 8.0');
     expect(androidReleaseManifest.recommendedRam).toContain('4 GB');
     expect(androidReleaseManifest.sha256Checksum).toBeTruthy();
-    expect(androidReleaseManifest.fileSizeBytes).toBe(10335330);
+    expect(androidReleaseManifest.fileSizeBytes).toBe(78774876);
   });
 });
