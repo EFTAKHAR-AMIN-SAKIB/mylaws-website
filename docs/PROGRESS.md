@@ -293,20 +293,41 @@ Corpus now: **`2026.12.05-tier14-official-text-pass3`, hash `0d5d9cec…`**, 1,7
 | `flutter build apk --flavor prod --debug` | pass (rebuilt on the pass3 corpus) |
 | Preview APK (`--release`, debug-signed) | `public/downloads/MyLaws-1.1.0-preview-debug.apk`: bd.mylaws.frontend 1.1.0 / versionCode 2, Android Debug certificate, **75,763,519 bytes, SHA-256 `ca8564e7…ff76e`**. Bundled corpus `2026.12.05-tier14-official-text-pass3` / `0d5d9cec…` = web. Untracked (`*.apk`); it reaches Vercel only with a CLI deploy. |
 
-Production was **not** touched: the preview smoke test and the preview live check could not run (3b blocked), so 4b's conditions are not met. **Rollback point recorded anyway: `dpl_3aQsmCJQhxapYxSwT7BKWc7JTd7H`** (current production, 2026-11-24). No tag, no merge into `main`.
+At this point production had not been touched (3b was blocked). It was released later, see section 5.
+
+### 5. Preview, release and production (after Vercel and GitHub were fixed)
+
+- **Push:** `mylaws-a-to-z` pushed through Git Credential Manager. The `origin` URL no longer contains the pasted token (it was never used).
+- **Login copy** (`80b9281`): `/login` and the sign-in modal claimed "10 verified AI legal inquiries daily" and "100% statutory citations from official gazettes". Now "Up to 30 free AI questions a day" and "Answers cite sections from bdlaws.minlaw.gov.bd" (en + bn). `tests/auth_copy_claims.test.ts` pins it. `npm test`: **53 files, 388 passed**; tsc and lint clean.
+- **Preview** `dpl_DYP3GrhhGVa427K1QsAZ26Wsdzcd` (CLI deploy, includes the APK): smoke **12/12** (the 13th check, demo route 404, applies to production only), `/api/status` operational on pass3, APK HTTP 200 with the manifest size. Earlier preview `dpl_A3kWvNFUrPeSEPQNif8uKA2bNbf5`: cron **401** without and with a wrong secret, **200** with `CRON_SECRET`; real data after it: 11 users, 162 queries.
+- **3c live check on the preview** (20 questions: 7 bn, 7 Banglish, 6 en, 2 emergencies, 2 out of scope; sent from inside the signed-in page with the user's own token, history saving off; checked with `src/lib/grounding.ts` bundled unchanged, against the deployed corpus pack):
+
+| Measure | Result |
+|---|---|
+| Answered by the AI | **14/20** |
+| Fallback | **6/20 = 30%** (limit: more than 30%). All six are the deterministic clarifying question for wages/overtime (work-02, 10, 15, 03, 01, 09); the model is not called for those |
+| Validator rejections | **0** (runtime log stream: no `answer_rejected` / failover lines) |
+| Wrong language | **0** (strict: Bangla share > 0.6 for bn, < 0.05 for en) |
+| 999 in emergency answers | 2/2 |
+| Ungrounded numbers | **0**. The checker flagged "অনুচ্ছেদ 3.1.4" in cons-09: it is the clause of the cited `ecommerce-delivery-2021` (section field "Clause 3.1.4 & 3.1.5"); the 5/10/10-day rules are in its official text. A checker artefact (3.1.4 is read as 3.1 and 4), not an invented number |
+
+- **Release:** the user merged PR #2 into `main` (`7d36694`, tree identical to the tested branch). Tag **`release-2026-12-05`** pushed. The GitHub integration auto-deployed production from Git (`dpl_7U5LeNJsr1zPvqMsFkKh6tBeJPRr`): healthy, but without the APK (untracked), so `/downloads/…apk` returned 404 for about 15 minutes. Production was then redeployed from `main` with the CLI.
+- **Production now: `dpl_FbmYAHdxWhKytE2Cu3P8Uc94jZfX`** at https://mylaws-bd.vercel.app. Smoke `--production` **13/13** (incl. demo route 404). APK HTTP 200, 75,763,519 bytes, SHA-256 `ca8564e7…ff76e` = manifest. Cron 401 without the secret. Login page shows the corrected copy.
+- **5 live questions on production** (work-05 bn, emg-02 bn, cons-09 Banglish, work-04 en, oos-01 en): **5/5 AI**, 0 wrong language, 999 present in the emergency answer, 0 ungrounded numbers (cons-09: clauses 3.1.4/3.1.5, 5/10/10 days, s.45 and Act years 2009/2021 all from the cited sources).
+- **Rollback point: `dpl_3aQsmCJQhxapYxSwT7BKWc7JTd7H`** (production 2026-11-24). Not needed.
+- The test account used 25 of its 30 questions today.
 
 ## Open items / could not verify
-- **Vercel preview and production** (blocked, see 3b). To unblock: make the commit author's email a verified email of the Vercel account that owns the project (or deploy from the GitHub integration with a linked account), then run `npx vercel deploy`, `node scripts/smoke_deployment.mjs <preview-url>`, the cron check and the 20-question live check on the preview.
-- **Push** of `mylaws-a-to-z`: sign in once with Git Credential Manager (or `gh auth login`), remove the token from the `origin` URL, then push.
-- **Corpus text:** 73 `auto_checked` provisions and 9 paraphrased "verified" labour/children provisions listed in `docs/corpus_review/`. The full verified-text audit was still running; rerun `node scripts/audit_verified_text.mjs --status verified` to finish it.
-- **Semantic index:** 1,052/1,736; resume on a day with Gemini quota.
+- **Every push to `main` now deploys production from Git without the APK** (`*.apk` is not committed), so `/download` breaks until a CLI `--prod` deploy follows. Fix options: host the APK as a GitHub Release asset and point `apkUrl` there, or use Git LFS, or redeploy with the CLI after each merge.
+- **Corpus text:** 73 `auto_checked` provisions and 9 paraphrased "verified" labour/children provisions listed in `docs/corpus_review/`. The full verified-text audit stopped part-way (partial, uncommitted `docs/corpus_review/text_audit_verified_2026-12-05.json`); rerun `node scripts/audit_verified_text.mjs --status verified`.
+- **Semantic index:** 1,052/1,736 (61%), off; resume on a day with Gemini quota.
 - **Not checked:** the app on a real phone against the live API; screen-reader and contrast checks; the live LLM eval (`EVAL_LIVE=true`).
 - **AGP 9** will soon be required (AGP is 8.11.1).
 
 ## Decisions waiting for you
-1. **Rotate `MODEL_API_KEY`** (was stored in plain text on the retired Worker) and **revoke the GitHub token** pasted in chat; then remove it from the `origin` URL.
-2. **Unblock Vercel** (3b), then re-run 3b–4c. Production promote stays conditional on the preview passing.
-3. **Delete the remaining 559 test-shaped D1 users** (`test_uid_<uuid>`, `test_uid_suite`, `quota-test-user-*`) and their queries.
-4. **Release keystore** for a Play Store build (the APK is debug-signed).
-5. **Upstash / Vercel KV** for shared rate limiting.
-6. **D1 proxy** switch-over (plan above).
+1. **Rotate `MODEL_API_KEY`** (was stored in plain text on the retired Worker), **revoke the GitHub token** pasted in chat, and **change the test account's password** (it was pasted in chat).
+2. **Delete the remaining ~557 test-shaped D1 users** (`test_uid_<uuid>`, `test_uid_suite`, `quota-test-user-*`) and their queries.
+3. **Release keystore** for a Play Store build (the APK is debug-signed).
+4. **Upstash / Vercel KV** for shared rate limiting.
+5. **D1 proxy** switch-over (plan in 2c).
+6. **APK hosting** so Git deploys keep the download (see the first open item).
