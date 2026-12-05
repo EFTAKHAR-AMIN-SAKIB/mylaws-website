@@ -375,6 +375,7 @@ export function rejectionCategory(reason: string): string {
   if (/refund\/compensation/i.test(reason)) return 'fabricated_refund';
   if (/Ungrounded legal claims/i.test(reason)) return 'ungrounded_claim';
   if (/JSON/i.test(reason)) return 'malformed_json';
+  if (/requested language/i.test(reason)) return 'wrong_language';
   return 'other_rule';
 }
 
@@ -384,6 +385,21 @@ function correctionNote(reason: string): string {
     'Write the reply again. Every section number, deadline, amount, percentage and phone number must appear in allowedSources ' +
     '(or the helplines 999 and 16699); if you are not sure of a number, describe the step without it. Cite only ids from allowedSources.'
   );
+}
+
+/**
+ * A model answer must be in the language the citizen asked for. English answers may quote a Bangla
+ * term or office name; Bangla answers may carry English glosses (DIFE, DNCRP). Anything beyond that
+ * is the wrong language and is rejected like any other validator failure.
+ */
+export function answerLanguageMismatch(text: string, language: 'en' | 'bn'): string | null {
+  const bn = (text.match(/[\u0980-\u09FF]/g) || []).length;
+  const latin = (text.match(/[A-Za-z]/g) || []).length;
+  if (bn + latin < 20) return null;
+  const share = bn / (bn + latin);
+  if (language === 'en' && share > 0.5) return 'Answer is not in the requested language (English requested, reply is mostly Bangla)';
+  if (language === 'bn' && share < 0.5) return 'Answer is not in the requested language (Bangla requested, reply is mostly English)';
+  return null;
 }
 
 /** One line per rejection: provider, model and category only, never the question or the answer. */
@@ -861,6 +877,13 @@ Give 3-5 checklist steps, in the order the person should do them.`;
       if (!validation.isValid) {
         const reason = validation.reason || 'unknown';
         throw new AnswerRejectedError(rejectionCategory(reason), correctionNote(reason));
+      }
+      const wrongLanguage = answerLanguageMismatch(visibleText, language);
+      if (wrongLanguage) {
+        throw new AnswerRejectedError(
+          rejectionCategory(wrongLanguage),
+          `Your previous reply was rejected: ${wrongLanguage}. Write every field of the reply again in ${language === 'en' ? 'English' : 'Bangla'}, with the same sources.`
+        );
       }
 
       const validIds = parsed.sourceIds as string[];
