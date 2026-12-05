@@ -306,7 +306,7 @@ At this point production had not been touched (3b was blocked). It was released 
 |---|---|
 | Answered by the AI | **14/20** |
 | Fallback | **6/20 = 30%** (limit: more than 30%). All six are the deterministic clarifying question for wages/overtime (work-02, 10, 15, 03, 01, 09); the model is not called for those |
-| Validator rejections | **0** (runtime log stream: no `answer_rejected` / failover lines) |
+| Validator rejections | **0 that caused a fallback** (every fallback was a ~1 s clarifying answer with no model call). Retries that later succeeded are **not verified**: the runtime-log stream returned no lines on the preview and timed out on production |
 | Wrong language | **0** (strict: Bangla share > 0.6 for bn, < 0.05 for en) |
 | 999 in emergency answers | 2/2 |
 | Ungrounded numbers | **0**. The checker flagged "অনুচ্ছেদ 3.1.4" in cons-09: it is the clause of the cited `ecommerce-delivery-2021` (section field "Clause 3.1.4 & 3.1.5"); the 5/10/10-day rules are in its official text. A checker artefact (3.1.4 is read as 3.1 and 4), not an invented number |
