@@ -228,7 +228,7 @@ function LoginContent() {
                     </h2>
                     <p className="font-hind text-xs text-secondary-light mt-1">
                       {mode === 'signup'
-                        ? t('প্রতিদিন ১০টি ফ্রি প্রশ্ন পেতে নিবন্ধন করুন', 'Register for 10 free AI inquiries daily')
+                        ? t('প্রতিদিন সর্বোচ্চ ৩০টি বিনামূল্যে এআই প্রশ্নের জন্য নিবন্ধন করুন', 'Register for up to 30 free AI questions a day')
                         : mode === 'forgot'
                         ? t('আপনার ইমেইলে পাসওয়ার্ড পরিবর্তনের লিংক পাঠানো হবে', 'We will send a reset link to your email')
                         : t('আপনার একাউন্টে প্রবেশ করুন', 'Access your verified legal command center')}
@@ -465,7 +465,7 @@ function LoginContent() {
                   <div className="py-6 space-y-2.5 text-xs text-secondary-light hidden sm:block">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" />
-                      <span>{t('প্রতিদিন বিনামূল্যে ১০টি এআই আইনি বিশ্লেষণ', '10 verified AI legal inquiries daily')}</span>
+                      <span>{t('প্রতিদিন সর্বোচ্চ ৩০টি বিনামূল্যে এআই প্রশ্ন', 'Up to 30 free AI questions a day')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" />
@@ -473,7 +473,7 @@ function LoginContent() {
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" />
-                      <span>{t('গেজেট ও মূল ধারার শতভাগ নির্ভরযোগ্য রেফারেন্স', '100% statutory citations from official gazettes')}</span>
+                      <span>{t('উত্তরে bdlaws.minlaw.gov.bd-এর আইনের ধারার রেফারেন্স', 'Answers cite sections from bdlaws.minlaw.gov.bd')}</span>
                     </div>
                   </div>
 

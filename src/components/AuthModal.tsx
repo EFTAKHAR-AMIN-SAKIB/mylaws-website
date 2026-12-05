@@ -310,7 +310,7 @@ export function AuthModal() {
           <div className="mt-5 border-t border-slate-200 dark:border-slate-700/80 pt-4 text-[11px] text-slate-500 space-y-1.5">
             <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-              <span>{t('প্রতিদিন বিনামূল্যে ১০টি এআই আইনি বিশ্লেষণ', '10 free AI legal consultations daily')}</span>
+              <span>{t('প্রতিদিন সর্বোচ্চ ৩০টি বিনামূল্যে এআই প্রশ্ন', 'Up to 30 free AI questions a day')}</span>
             </div>
             <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
