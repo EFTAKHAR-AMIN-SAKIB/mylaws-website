@@ -9,9 +9,12 @@ auth and one D1 quota. No app code calls this Worker any more
 (`AppConfig.deprecatedWorkerApiBaseUrl` is kept only so old references compile, and is marked
 `@Deprecated`).
 
-**Status of the deployed Worker:** still deployed and unchanged. It has not been redeployed or
-deleted. Retiring it (removing the route or deleting the Worker) changes live infrastructure, so it
-needs the owner's explicit approval. Installed APKs from before this change may still call it. Check
-the Worker's request analytics before retiring it.
+**Status of the deployed Worker (2026-12-05):** retired with the owner's approval. The `mylaws-api`
+script was replaced by [`retired.js`](./retired.js), which answers **410 Gone** on every route and
+points to the website. It was uploaded with no bindings, so the Worker no longer has the D1 binding or
+the model key. The D1 database itself and the other Workers (`mylaws-app`, `mylaws-model-uploader`)
+were not changed. `index.js` stays here for reference; the script that was deployed before
+retirement was saved under `backups/` (not committed). APKs older than 1.1.0 that still call this
+Worker get the 410 message asking the user to update.
 
 Do not add features here. Fix answer behaviour in the website (`src/app/api/answer`, `src/lib/*`).
