@@ -451,13 +451,15 @@ export async function POST(req: NextRequest) {
         workflowResult.groundingLevel = metaRes.groundingLevel;
 
         if (workflowResult.isFollowUp && workflowResult.followUpResponse) {
-          // If Meta returned a grounded answer, enhance directAnswer if meaningful (preserving lawyer recommendations)
-          if (
-            metaRes.answer &&
-            metaRes.answer.length > 30 &&
-            !workflowResult.followUpResponse.recommendedLawyers
-          ) {
-            workflowResult.followUpResponse.directAnswer = metaRes.answer;
+          // A validated model answer replaces the template reply as a whole: its key points, next step and
+          // sources too, so the user never sees template claims beside a different, checked answer.
+          // (Lawyer recommendations, when there are any, stay with their own template text.)
+          const fu = workflowResult.followUpResponse;
+          if (metaRes.answer && metaRes.answer.length > 30 && !(fu.recommendedLawyers && fu.recommendedLawyers.length > 0)) {
+            fu.directAnswer = metaRes.answer;
+            fu.keyPoints = (metaRes.checklist || []).map((s) => s.text).filter(Boolean).slice(0, 3);
+            fu.suggestedNextStep = metaRes.whatToDoNext || undefined;
+            fu.sourceIds = metaRes.sourceIds;
           }
         } else {
           // Prepend verified claim to explanation

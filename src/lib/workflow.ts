@@ -1203,7 +1203,7 @@ function createLegalWorkflowCore(
         text: isBn
           ? 'নকল বা জাল পণ্যের ক্রয় রশিদ, আসল পণ্যের সাথে তুলনামূলক ছবি ও বিক্রেতার মেমো সংরক্ষণ করুন।'
           : 'Gather the purchase memo, comparison photos against the genuine product, and vendor receipts.',
-        sourceIds: ['consumer-50', 'penal-486'],
+        sourceIds: ['consumer-50'],
         condition: isBn ? 'নকল পণ্যের নমুনা ও মেমো সংরক্ষণ' : 'Preserve sample of counterfeit product and memo',
       });
     } else if (isShortMeasure) {

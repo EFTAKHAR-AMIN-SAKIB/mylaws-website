@@ -655,19 +655,19 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
         : 'The key differences between a Police GD (General Diary) and an FIR (First Information Report / Case):',
       keyPoints: isBn
         ? [
-            'জিডি (পুলিশ আইন ৪৪ ধারা): কোনো ঘটনা ঘটার আশঙ্কা, হুমকি, বা কোনো মূল্যবান বস্তু/কাগজ হারানোর ক্ষেত্রে বিষয়টি পুলিশকে আনুষ্ঠানিকভাবে রেকর্ডভুক্ত রাখার আবেদন। এতে পুলিশ আদালতের অনুমতি ছাড়া তদন্ত করতে পারে না।',
-            'এফআইআর বা মামলা (ফৌজদারি কার্যবিধি ১৫৪ ধারা): কোনো আমলযোগ্য (Cognizable) অপরাধ সংঘটিত হলে অপরাধীদের গ্রেপ্তার ও বিচারের জন্য সরাসরি মামলা রুজু করা হয়। পুলিশ আদালতের নির্দেশ ছাড়াই সাথে সাথে তদন্ত ও গ্রেপ্তারের ক্ষমতা পায়।',
-            'খরচ: থানায় জিডি বা এফআইআর দায়ের করতে কোনো সরকারি ফি লাগে না (সম্পূর্ণ বিনামূল্যে)।',
+            'জিডি (পুলিশ আইনের ৪৪ ধারা): থানার সাধারণ ডায়েরিতে ঘটনার রেকর্ড রাখা হয়, যেমন কিছু হারালে বা হুমকির আশঙ্কা থাকলে। আমলের অযোগ্য (non-cognizable) অপরাধে ম্যাজিস্ট্রেটের আদেশ ছাড়া পুলিশ তদন্ত করতে পারে না (ফৌজদারি কার্যবিধি ১৫৫ ধারা)।',
+            'এফআইআর বা মামলা (ফৌজদারি কার্যবিধি ১৫৪ ধারা): আমলযোগ্য (cognizable) অপরাধ হলে থানায় এজাহার দেওয়া হয়। এমন মামলায় পুলিশ ম্যাজিস্ট্রেটের আদেশ ছাড়াই তদন্ত করতে পারে (১৫৬ ধারা)।',
+            'যেটাই দিন, থানা থেকে রিসিভড কপি আর জিডি বা মামলার নম্বর নিয়ে রাখবেন।',
           ]
         : [
-            'General Diary / GD (Police Act Section 44): A formal record of lost articles, apprehension of danger, or non-cognizable matters. Police cannot investigate without Magistrate permission.',
-            'First Information Report / FIR (CrPC Section 154): Lodged when a cognizable criminal offense has occurred. Police have immediate statutory authority to investigate and arrest suspects.',
-            'Fee: Filing a GD or FIR at any Bangladesh police station is completely free of charge.',
+            'GD (Police Act, section 44): the police station records the matter in its general diary, for example a lost item or a threat. For a non-cognizable offence the police cannot investigate without a Magistrate\'s order (CrPC section 155).',
+            'FIR (CrPC section 154): for a cognizable offence, the information is recorded as a case. In such a case the police can investigate without a Magistrate\'s order (section 156).',
+            'Whichever you file, keep the receiving copy and the GD or case number.',
           ],
       suggestedNextStep: isBn
-        ? 'আপনার ঘটনাটি যদি চুরি বা হারানো হয় তবে জিডি প্রযোজ্য; আর যদি মারাত্মক আঘাত, জালিয়াতি বা ডাকাতি হয় তবে সরাসরি এজাহার দায়ের করতে হবে।'
-        : 'If you suffered loss or simple theft, a GD is standard; for severe assault or fraud, an FIR is required.',
-      sourceIds: ['police-44-gd', 'constitution-31'],
+        ? 'কিছু হারালে বা আশঙ্কা থাকলে জিডি; আর অপরাধ ঘটে গেলে এজাহার। কোনটা আপনার ক্ষেত্রে খাটে বুঝতে না পারলে ঘটনাটা একটু বলুন।'
+        : "Lost something or worried something will happen: a GD. A crime has happened: an FIR. Not sure which fits? Tell me what happened.",
+      sourceIds: ['police-44-gd', 'crpc-154', 'crpc-155', 'crpc-156'],
     };
   }
 
@@ -683,16 +683,14 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
 
     return {
       directAnswer: isBn
-        ? `বুঝলাম। তথ্যটি সংশোধন করে নিলাম (সংশোধিত তথ্য: ${updatedVal})। আপনার পরিবর্তিত তথ্যের আলোকে আইনি পদক্ষেপ ও প্রযোজ্য হিসাব সমন্বয় করা হয়েছে।`
-        : `Understood. I have updated the record to ${updatedVal}. Your guidance and calculations have been adjusted accordingly.`,
+        ? `বুঝলাম। তথ্যটি সংশোধন করে নিলাম (এখন: ${updatedVal})। এরপর থেকে এই সংখ্যাটাই ধরব।`
+        : `Got it, I've updated that to ${updatedVal}. I'll use this figure from now on.`,
       keyPoints: isBn
         ? [
-            `সংশোধিত তথ্য অনুযায়ী বকেয়া ও দাবির হিসাব হালনাগাদ করা হয়েছে।`,
-            `থানায় বা শ্রম দপ্তরে দাখিলের সময় এই সঠিক সংখ্যাটিই উল্লেখ করবেন।`,
+            `থানা বা অফিসে কাগজ জমা দেওয়ার সময় এই সঠিক সংখ্যাটাই লিখবেন।`,
           ]
         : [
-            `The financial computation has been updated based on your revised figure.`,
-            `Ensure this exact figure is reflected in your formal petition.`,
+            `Use this exact figure in anything you submit.`,
           ],
       suggestedNextStep: isBn
         ? 'আপনার আর কোনো সংশোধনী বা প্রশ্ন থাকলে জানাতে পারেন, অথবা চূড়ান্ত খসড়ায় যেতে পারেন।'
@@ -788,8 +786,8 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
               'Your National ID (NID) number.',
             ],
         suggestedNextStep: isBn
-          ? 'জিডি করার সাথে সাথে ১২১ নম্বরে কল করে চুরি যাওয়া সিমটি সাময়িকভাবে বন্ধ (Deactivate) রাখুন।'
-          : 'Call 121 immediately to block the SIM card.',
+          ? 'জিডির পাশাপাশি আপনার মোবাইল অপারেটরের হেল্পলাইনে ফোন করে সিমটা বন্ধ করিয়ে নিন।'
+          : 'Alongside the GD, call your mobile operator\'s helpline to block the SIM.',
         sourceIds: ['penal-379', 'police-44-gd'],
       };
     }
@@ -814,9 +812,9 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
               'Written messages or notices regarding unpaid dues.',
             ],
         suggestedNextStep: isBn
-          ? 'এসব প্রমাণের অনুলিপিসহ শ্রম আইনের ১৩২ ধারায় কলকারখানা অধিদপ্তরে (DIFE) আবেদন জমা দিন।'
-          : 'Submit these documents with your petition to the Department of Inspection for Factories and Establishments (DIFE).',
-        sourceIds: ['labour-123', 'labour-132'],
+          ? 'এসব কাগজের কপি নিয়ে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরে (DIFE) আপোষ মীমাংসার আবেদন করতে পারেন (শ্রম আইনের ১২৪ক ধারা)।'
+          : 'With copies of these, you can apply to DIFE for conciliation (Labour Act, section 124A).',
+        sourceIds: ['labour-123', 'labour-124a'],
       };
     }
   }
@@ -837,14 +835,12 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
           : 'In simple words: When a motorbike is stolen, the biggest risk is that thieves might commit other crimes with it or illegally sell it, putting you at legal liability. Filing an immediate police GD enables officers to broadcast a wireless alert (W/T message) to highway checkpoints and freeze the vehicle record in the BRTA database.',
         keyPoints: isBn
           ? [
-              '১. আপনি আইনিভাবে নিরাপদ থাকবেন (বাইক দিয়ে কোনো খারাপ কাজ হলে দায় আপনার ওপর আসবে না)।',
-              '২. ট্রাফিক পুলিশ ও চেকপোস্টে গাড়িটির নম্বর দ্রুত পৌঁছে যাবে।',
-              '৩. বিআরটিএ-তে গাড়ির ফাইল লক থাকায় চোরেরা অন্য কারও নামে মালিকানা বদল করতে পারবে না।',
+              '১. থানায় রেকর্ড থাকলে পরে বাইক নিয়ে কোনো ঝামেলা হলে দেখাতে পারবেন যে আগেই জানিয়েছিলেন।',
+              '২. পুলিশ চেকপোস্টে বাইকের নম্বর পাঠিয়ে খোঁজ করতে পারে।',
             ]
           : [
-              '1. Legal immunity: Protects you from liability if criminals misuse the vehicle.',
-              '2. Highway alert: Police checkposts and traffic units get notified immediately.',
-              '3. BRTA lock: Prevents unauthorized transfer of vehicle registration.',
+              '1. A police record lets you show you reported it early if the bike is misused later.',
+              '2. Police can send the number to checkposts to look for it.',
             ],
         suggestedNextStep: isBn
           ? 'আপনি চাইলে আমি এখনই আপনার তথ্যের ভিত্তিতে একটি রেডি-টু-প্রিন্ট জিডি দরখাস্ত তৈরি করে দিতে পারি।'
@@ -856,8 +852,8 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     if (issueType.includes('shop') || /dokan|maal|দোকান/i.test(fullContextText)) {
       return {
         directAnswer: isBn
-          ? 'সহজ করে বলি: দোকান বা ব্যবসাপ্রতিষ্ঠানের মালামাল চুরি সাধারণ চুরির চেয়ে অনেক বড় অপরাধ (দণ্ডবিধি ৩৮০ ধারা)। এতে সর্বোচ্চ ৭ বছরের সশ্রম জেল হতে পারে। আপনার দোকানের ট্রেড লাইসেন্স ও মালের রসিদ নিয়ে থানায় এফআইআর (এজাহার) করতে হবে, যাতে পুলিশ চোরাই মালামাল উদ্ধারে অভিযান চালাতে পারে।'
-          : 'Simply put: Theft from a commercial shop or warehouse is an aggravated offense under Section 380 of the Penal Code, punishable with up to 7 years imprisonment. Filing an FIR with your trade license and inventory vouchers enables police to raid and seize the stolen goods.',
+          ? 'সহজ করে বলি: দোকান বা গুদামের মতো মাল রাখার জায়গা থেকে চুরি দণ্ডবিধির ৩৮০ ধারার অপরাধ, যার শাস্তি সর্বোচ্চ ৭ বছর কারাদণ্ড ও জরিমানা। ট্রেড লাইসেন্স আর মালের রসিদ নিয়ে থানায় এজাহার দিন, তাহলে পুলিশ মাল উদ্ধারে কাজ শুরু করতে পারে।'
+          : 'Simply put: theft from a place used to keep property, like a shop or warehouse, falls under section 380 of the Penal Code, with up to 7 years\' imprisonment and a fine. File an FIR with your trade licence and stock receipts so the police can start recovering the goods.',
         keyPoints: isBn
           ? [
               'দোকানের তালা কাটার ছবি ও সিসিটিভি ফুটেজ সংরক্ষণ করুন।',
@@ -874,18 +870,18 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     if (issueType.includes('wage') || /beton|salary|বেতন/i.test(fullContextText)) {
       return {
         directAnswer: isBn
-          ? 'সহজ কথায়: শ্রম আইন অনুযায়ী মাস শেষ হওয়ার পরবর্তী ৭ কর্মদিবসের মধ্যে মালিককে আপনার বেতন পরিশোধ করতে হবে। বেতন আটকে রাখা সম্পূর্ণ বেআইনি। আপনি সরাসরি কলকারখানা পরিদর্শনে (DIFE) লিখিত নালিশ দিতে পারেন, যা সম্পূর্ণ বিনামূল্যে।'
-          : 'In plain language: Under Bangladesh Labour law, wages must be paid within 7 working days of wage period expiration. Withholding wages is illegal, and you can file a free formal grievance with DIFE.',
+          ? 'সহজ কথায়: শ্রম আইন অনুযায়ী মজুরির মেয়াদ শেষ হওয়ার পর ৭ কর্মদিবসের মধ্যে মালিককে বেতন দিতে হয়। না দিলে আপনি কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরে (DIFE) আপোষ মীমাংসার আবেদন করতে পারেন।'
+          : 'In plain words: under the Labour Act, wages must be paid within 7 working days after the wage period ends. If not, you can apply to DIFE for conciliation.',
         keyPoints: isBn
           ? [
-              'মালিকের কাছ থেকে পাওনা বেতনের নির্দিষ্ট মাস ও টাকার হিসাব প্রস্তুত করুন।',
-              'কলকারখানা অধিদপ্তরের শ্রম পরিদর্শকের কাছে লিখিত অভিযোগ দিন।',
+              'কোন কোন মাসের কত টাকা বাকি, একটা হিসাব লিখে রাখুন।',
+              'DIFE-র শ্রম পরিদর্শকের কাছে লিখিত আবেদন দিন।',
             ]
           : [
-              'Quantify exact unpaid months and monetary sum.',
-              'Lodge a petition before the DIFE labour inspector.',
+              'Write down which months are unpaid and how much.',
+              'Give a written application to the DIFE labour inspector.',
             ],
-        sourceIds: ['labour-123', 'labour-132'],
+        sourceIds: ['labour-123', 'labour-124a'],
       };
     }
   }
@@ -941,18 +937,18 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     if (issueType.includes('wage') || /beton|salary|বেতন/i.test(fullContextText)) {
       return {
         directAnswer: isBn
-          ? 'বকেয়া বেতনের জন্য আপনাকে প্রথমে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর স্থানীয় কার্যালয়ে শ্রম পরিদর্শকের কাছে যেতে হবে।'
-          : 'For unpaid wages, your primary destination is the local office of the Department of Inspection for Factories and Establishments (DIFE).',
+          ? 'বকেয়া বেতনের জন্য প্রথমে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরের (DIFE) স্থানীয় অফিসে শ্রম পরিদর্শকের কাছে যান।'
+          : 'For unpaid wages, start at the local office of DIFE (the factories and establishments inspection department).',
         keyPoints: isBn
           ? [
-              'কলকারখানা অধিদপ্তর (DIFE): শ্রম আইনের ১৩২ ধারায় সালিশ ও তদন্তের জন্য বিনামূল্যে অভিযোগ দায়ের করা যায়।',
-              'জাতীয় আইনগত সহায়তা (১৬৬৯৯): কোনো ফি ছাড়া সরকারি আইনজীবী পেতে কল করতে পারেন।',
+              'DIFE: শ্রম আইনের ১২৪ক ধারায় পাওনা আদায়ে আপোষ মীমাংসার আবেদন করা যায়।',
+              'টাকা না থাকলে জাতীয় আইনগত সহায়তা হেল্পলাইন ১৬৬৯৯-এ ফোন করে সরকারি আইনজীবী চাইতে পারেন।',
             ]
           : [
-              'DIFE Regional Office: Free conciliation and recovery proceedings.',
-              'National Legal Aid Helpline (16699): Free state-appointed attorney.',
+              'DIFE: you can apply for conciliation of your dues under section 124A of the Labour Act.',
+              "Can't afford a lawyer? Call the national legal aid helpline, 16699.",
             ],
-        sourceIds: ['labour-132', 'legalaid-16'],
+        sourceIds: ['labour-124a', 'legalaid-16'],
       };
     }
   }
@@ -970,18 +966,18 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
       keyPoints: isBn
         ? [
             '১. সার্কেল এএসপি বা পুলিশ সুপার (এসপি)-এর কাছে লিখিত প্রতিকার: থানার ঊর্ধ্বতন কর্মকর্তা (Circle ASP / SP)-এর দপ্তরে সরাসরি লিখিত অভিযোগ দাখিল করুন।',
-            '২. বিজ্ঞ জুডিশিয়াল ম্যাজিস্ট্রেট আদালতে সিআর মামলা (CR Case): ফৌজদারি কার্যবিধির ধারা ১৫৬(৩) বা ১৯০-এর আওতায় সরাসরি আদালতে মামলা দায়ের করতে পারেন। ম্যাজিস্ট্রেট নির্দেশ দিলে থানা তা এফআইআর হিসেবে নিতে বাধ্য।',
+            '২. আদালতে সিআর মামলা (CR case): সরাসরি ম্যাজিস্ট্রেটের কাছে নালিশ করতে পারেন (ফৌজদারি কার্যবিধি ১৯০ ধারা)। ১৯০ ধারার ক্ষমতাপ্রাপ্ত ম্যাজিস্ট্রেট পুলিশকে তদন্তের আদেশ দিতে পারেন (১৫৬(৩) ধারা)।',
             '৩. সরকারি আইনি সহায়তা (১৬৬৯৯): সরকারি খরচে আইনজীবী নিয়োগ করে আদালতে নালিশ দায়ের করতে ১৬৬৯৯ নম্বরে টোল-ফ্রি কল করুন।',
           ]
         : [
             '1. Escalate to Senior Officers: Submit a written grievance to the Circle ASP or Superintendent of Police (SP).',
-            '2. Lodge a Complaint (CR Case) in Court: File directly before the Judicial Magistrate under CrPC Section 156(3) or 190. The Magistrate has statutory authority to direct the police to record it as an FIR.',
-            '3. Free Legal Aid (16699): Call 16699 toll-free to obtain an appointed panel attorney to move the petition.',
+            '2. File a complaint (CR case) in court: go directly to the Magistrate (CrPC section 190). A Magistrate empowered under section 190 can order the police to investigate (section 156(3)).',
+            '3. Free legal aid (16699): call 16699 toll-free to ask for a government lawyer to file it for you.',
           ],
       suggestedNextStep: isBn
-        ? 'থানার ডিউটি অফিসারের বক্তব্য ও তারিখ নোট করে রাখুন, যা আদালতে উপস্থাপন করা যাবে।'
-        : 'Note down the date and duty officer details to support your court petition.',
-      sourceIds: ['police-44-gd', 'constitution-31'],
+        ? 'থানার ডিউটি অফিসারের নাম, তারিখ আর কী বলেছেন তা লিখে রাখুন; আদালতে কাজে লাগবে।'
+        : 'Write down the date, the duty officer\'s name and what they said; it helps in court.',
+      sourceIds: ['crpc-154', 'crpc-190', 'crpc-156', 'legalaid-16'],
     };
   }
 
@@ -996,18 +992,16 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     ) {
       return {
         directAnswer: isBn
-          ? 'দণ্ডবিধি ১৮৬০-এর ধারা ৩৭৯ অনুযায়ী সাধারণ চুরির শাস্তি সর্বোচ্চ ৩ বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড। তবে কোনো গ্যারেজ, বাড়ি বা ভবন থেকে তালা ভেঙে বাইক চুরি হলে ধারা ৩৮০ প্রযোজ্য হবে, যাতে সর্বোচ্চ ৭ বছর পর্যন্ত সশ্রম কারাদণ্ড ও অর্থদণ্ড হতে পারে।'
-          : 'Under Section 379 of the Penal Code 1860, theft is punishable with up to 3 years imprisonment or fine. If the bike was stolen from a locked garage, house, or building premises, Section 380 applies, carrying up to 7 years imprisonment and fine.',
+          ? 'দণ্ডবিধির ৩৭৯ ধারায় চুরির শাস্তি সর্বোচ্চ ৩ বছর কারাদণ্ড, বা জরিমানা, বা দুটোই। মানুষ থাকে বা মাল রাখা হয় এমন ভবন থেকে চুরি হলে ৩৮০ ধারা খাটে: সর্বোচ্চ ৭ বছর কারাদণ্ড, সাথে জরিমানা।'
+          : 'Under section 379 of the Penal Code, theft carries up to 3 years\' imprisonment, or a fine, or both. If it was stolen from a building used as a home or to keep property, section 380 applies: up to 7 years\' imprisonment and a fine.',
         keyPoints: isBn
           ? [
-              'রাস্তা বা উন্মুক্ত স্থান থেকে চুরি: দণ্ডবিধি ৩৭৯ ধারা (সর্বোচ্চ ৩ বছরের কারাদণ্ড বা জরিমানা)।',
-              'গ্যারেজ, বাড়ি বা প্রতিষ্ঠান থেকে তালা ভেঙে চুরি: দণ্ডবিধি ৩৮০ ধারা (সর্বোচ্চ ৭ বছরের সশ্রম কারাদণ্ড ও জরিমানা)।',
-              'পুলিশের ফৌজদারি কার্যবিধির আওতায় চোরাই যানবাহন জব্দ করে মূল মালিকের জিম্মায় (জিম্মানামা মূলে) ফিরিয়ে দেওয়ার আইনি এখতিয়ার রয়েছে।',
+              'রাস্তা বা খোলা জায়গা থেকে চুরি: দণ্ডবিধি ৩৭৯ ধারা (সর্বোচ্চ ৩ বছর কারাদণ্ড বা জরিমানা বা দুটোই)।',
+              'বাড়ি, গ্যারেজ বা মাল রাখার ভবন থেকে চুরি: দণ্ডবিধি ৩৮০ ধারা (সর্বোচ্চ ৭ বছর কারাদণ্ড ও জরিমানা)।',
             ]
           : [
-              'Theft from public roads/spaces: Penal Code Section 379 (up to 3 years imprisonment or fine).',
-              'Theft from inside garages, homes, or enclosed premises: Section 380 (up to 7 years rigorous imprisonment & fine).',
-              'Law enforcement is empowered under CrPC to seize recovered vehicles and restore them to the registered owner.',
+              'From a road or open place: Penal Code section 379 (up to 3 years, or fine, or both).',
+              'From a home, garage or building used to keep property: section 380 (up to 7 years and a fine).',
             ],
         sourceIds: ['penal-379', 'penal-380'],
       };
@@ -1020,23 +1014,21 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
           : 'Under Section 380 of the Penal Code 1860, theft committed in a shop, building, or warehouse is punishable with imprisonment for up to 7 years and fine.',
         keyPoints: isBn
           ? [
-              'এটি সাধারণ চুরির (ধারা ৩৭৯ - ৩ বছর) চেয়ে অনেক বেশি গুরুতর অপরাধ।',
-              'অপরাধ প্রমাণিত হলে বিজ্ঞ আদালত কারাদণ্ডের পাশাপাশি চোরাই মাল উদ্ধার বা সমপরিমাণ অর্থদণ্ড দিতে পারেন।',
+              'সাধারণ চুরির (৩৭৯ ধারা, সর্বোচ্চ ৩ বছর) চেয়ে এর শাস্তি বেশি।',
             ]
           : [
-              'Carries enhanced punishment compared to simple theft (Section 379 - 3 years).',
-              'The court may order restitution of recovered property alongside penal sentence.',
+              'This carries more than simple theft (section 379, up to 3 years).',
             ],
-        sourceIds: ['penal-380'],
+        sourceIds: ['penal-380', 'penal-379'],
       };
     }
 
     if (issueType.includes('assault') || /knife|আঘাত/i.test(fullContextText)) {
       return {
         directAnswer: isBn
-          ? 'দণ্ডবিধি অনুযায়ী মারধর বা মারাত্মক অস্ত্র দিয়ে জখম করার শাস্তি আঘাতের তীব্রতার ওপর নির্ভর করে ১ থেকে ৭ বছর পর্যন্ত কারাদণ্ড হতে পারে (ধারা ৩২৩/৩২৪)।'
-          : 'Under the Penal Code (Sections 323 & 324), voluntarily causing hurt by dangerous weapons carries imprisonment from 1 to 7 years, alongside financial penalties.',
-        sourceIds: ['penal-323'],
+          ? 'দণ্ডবিধির ৩২৩ ধারায় ইচ্ছাকৃতভাবে আঘাত করার শাস্তি সর্বোচ্চ ১ বছর কারাদণ্ড, বা ১০০০ টাকা পর্যন্ত জরিমানা, বা দুটোই। ছুরি বা অস্ত্রের মতো কিছু দিয়ে আঘাত করলে ৩২৪ ধারা খাটে: সর্বোচ্চ ৩ বছর কারাদণ্ড, বা জরিমানা, বা দুটোই।'
+          : 'Under section 323 of the Penal Code, voluntarily causing hurt carries up to 1 year\'s imprisonment, or a fine of up to 1000 taka, or both. With a weapon such as a knife, section 324 applies: up to 3 years, or a fine, or both.',
+        sourceIds: ['penal-323', 'penal-324'],
       };
     }
   }
@@ -1072,6 +1064,9 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     suggestedNextStep: isBn
       ? 'প্রয়োজনে আপনার পরিস্থিতি বিস্তারিত লিখতে পারেন বা যে কোনো স্পষ্টীকরণ প্রশ্ন করতে পারেন।'
       : 'You can type your specific situation or ask any clarifying questions directly.',
-    sourceIds: candidateSources.slice(0, 2).map((s) => s.id),
+    // The shop reply names Penal Code s.380; cite it so the reference is checkable.
+    sourceIds: hasShopContext && !hasVehicleContext
+      ? ['penal-380', ...candidateSources.slice(0, 1).map((s) => s.id).filter((id) => id !== 'penal-380')]
+      : candidateSources.slice(0, 2).map((s) => s.id),
   };
 }
