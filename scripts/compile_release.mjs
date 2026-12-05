@@ -20,6 +20,8 @@ function computeHash(p) {
     p.sourceUrl,
     p.effectiveDate,
     p.legalStatus,
+    // The digest is what the model reads; a digest change is a corpus change the app must pick up.
+    p.modelDigest ? JSON.stringify(p.modelDigest, Object.keys(p.modelDigest).sort()) : '',
   ].join('|');
   return sha256(payload);
 }
@@ -209,7 +211,23 @@ function inferDefaultForum(p) {
   }
   if (actId === 'act_tobacco_control_2005') return 'Mobile Court / Executive Magistrate / National Tobacco Control Cell';
   if (actId === 'act_sexual_harassment_guidelines_2009') return 'Institutional Sexual Harassment Complaint Committee / UGC / Helpline 109';
-  return 'Police Station (GD/FIR 999) or Competent Magistrate/Civil Court';
+  // No act-specific forum: say nothing rather than a generic "police or court" that is wrong for many
+  // acts (land acquisition compensation, food safety, copyright...). Consumers treat it as optional.
+  return null;
+}
+
+/** Placeholders older builds wrote into digests: a forum that fits no act in particular, and an
+ * "appliesWhen" that only repeats the section title and act name. Both are removed at compile time. */
+const GENERIC_FORUM = 'Police Station (GD/FIR 999) or Competent Magistrate/Civil Court';
+const TEMPLATED_APPLIES_WHEN = /\u09aa\u09cd\u09b0\u09af\u09cb\u099c\u09cd\u09af \u09b9\u09b2\u09c7\u0964\s*$/u;
+function stripDigestPlaceholders(d, p) {
+  const out = { ...d };
+  if (out.forum === GENERIC_FORUM || !out.forum) delete out.forum;
+  const title = p.title?.bn || '';
+  if (!out.appliesWhen || (TEMPLATED_APPLIES_WHEN.test(out.appliesWhen) && title && out.appliesWhen.startsWith(title))) {
+    delete out.appliesWhen;
+  }
+  return out;
 }
 
 function inferDoesNotApplyWhen(p) {
@@ -233,14 +251,11 @@ function inferDoesNotApplyWhen(p) {
 
 function buildModelDigest(p, act) {
   if (p.modelDigest && p.modelDigest.coreRuleBn && p.modelDigest.coreRuleEn) {
-    return p.modelDigest;
+    return stripDigestPlaceholders(p.modelDigest, p);
   }
   const coreRuleBn = truncateSentence(p.plainExplanation?.bn || p.title?.bn || '', 300);
   const coreRuleEn = truncateSentence(p.plainExplanation?.en || p.title?.en || '', 300);
-  const appliesWhen = truncateSentence(
-    p.title?.bn ? `${p.title.bn} (${act?.name?.bn || p.actId}) প্রযোজ্য হলে।` : p.title?.en || '',
-    180
-  );
+  // appliesWhen is written by hand per provision (refine_legacy_model_digests.mjs); a title is not one.
   const doesNotApplyWhen = inferDoesNotApplyWhen(p);
   const forum = inferDefaultForum(p);
   const cautionText = `${p.caution?.en || ''} ${p.caution?.bn || ''}`;
@@ -249,9 +264,8 @@ function buildModelDigest(p, act) {
   return {
     coreRuleBn,
     coreRuleEn,
-    appliesWhen,
     ...(doesNotApplyWhen ? { doesNotApplyWhen } : {}),
-    forum,
+    ...(forum ? { forum } : {}),
     ...(deadlineMatch ? { deadline: deadlineMatch[1] } : {}),
   };
 }
@@ -270,7 +284,7 @@ for (const p of provisions) {
 const sorted = [...provisions].sort((a, b) => a.id.localeCompare(b.id));
 const releaseHash = sha256(sorted.map(p => `${p.id}:${p.contentHash}`).join('||'));
 
-const CORPUS_VERSION = '2026.12.04-tier14-crpc26-acid-speedy-ata-mobile-spa-explosive-fire-food';
+const CORPUS_VERSION = '2026.12.05-tier14-digest-placeholders-removed';
 const PUBLISHED_AT = new Date().toISOString();
 
 // 3. Update provisions.json
@@ -307,9 +321,9 @@ export type ApplicableScope =
 export interface ModelDigest {
   coreRuleBn: string;
   coreRuleEn: string;
-  appliesWhen: string;
+  appliesWhen?: string;
   doesNotApplyWhen: string;
-  forum: string;
+  forum?: string;
   deadline?: string;
   bailable?: boolean | null;
   cognizable?: boolean | null;

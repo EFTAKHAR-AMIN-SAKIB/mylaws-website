@@ -73,11 +73,11 @@
     "limitations": [
       "Suits under Section 9 of the Specific Relief Act must be filed strictly within 6 months of dispossession; otherwise, regular title-based suits under Section 8 are required."
     ],
-    "sourcePackVersion": "2026.12.04-tier14-crpc26-acid-speedy-ata-mobile-spa-explosive-fire-food",
+    "sourcePackVersion": "2026.12.05-tier14-digest-placeholders-removed",
     "allowedDraftOptions": [],
     "problemSummary": {
       "identifiedIssue": "Unlawful Dispossession & Recovery of Possession",
-      "understanding": "We have analyzed your inquiry: your family was forcibly evicted from your ancestral house without court order or legal notice. Under Bangladesh law, this is strictly unlawful.",
+      "understanding": "You described a dispute over possession of land or a house. If someone is put out of their property without their consent and not through due legal process, the law gives ways to recover possession.",
       "additionalInfoNeeded": []
     },
     "plainLanguageExplanation": {
@@ -93,184 +93,187 @@
     "engineProvenance": "online_guided_fallback",
     "relevantProvisions": [
       {
-        "id": "sra-25",
+        "id": "rent-control-13",
         "category": "land",
         "primaryCategory": "land",
         "categories": [
-          "land",
-          "rights"
+          "land"
         ],
         "applicableScope": "private_dispute",
-        "actId": "act_specific_relief_1877",
+        "actId": "act_premises_rent_1991",
         "act": {
-          "en": "Specific Relief Act, 1877",
-          "bn": "সুনির্দিষ্ট প্রতিকার আইন, ১৮৭৭"
+          "en": "Premises Rent Control Act, 1991",
+          "bn": "বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১"
         },
-        "section": "Section 25",
+        "section": "Section 13",
         "title": {
-          "bn": "স্বত্বহীন ব্যক্তি কর্তৃক সম্পত্তি বিক্রয়ের চুক্তি কার্যকর না হওয়া (ধারা 25)",
-          "en": "Contracts to Sell Property by One Who Has No Title (Section 25)"
+          "bn": "ভাড়া আদায়ের লিখিত রসিদ প্রদান (ধারা 13)",
+          "en": "Landlord Obligation to Provide Signed Written Rent Receipt (Section 13)"
         },
-        "quote": "25. A contracts for the sale or letting of property, whether moveable or immoveable, cannot be specifically enforced in favour of a vendor or lessor-\n(a) who, knowing himself not to have any title to the property, has contracted to sell or let the same;\n(b) who, though he entered into the contract believing that he had a good title to the property, cannot, at the time fixed by the parties or by the Court for the completion of the sale or letting, give the purchaser or lessee a title free from reasonable doubt;\n(c) who, previous to entering into the contract, has made a settlement (though not founded on any valuable consideration) of the subject-matter of the contract.\nIllustrations\n(a) A, without C's authority, contracts to sell to B an estate which A knows to belong to C. A cannot enforce specific performance of this contract, even though C is willing to confirm it.\n(b) A bequeaths his land to trustees, declaring that they may sell it with the consent in writing of B. B gives a general prospective assent in writing to any sale which the trustees may make. The trustees then enter into a contract with C to sell him the land. C refuses to carry out the contract. The trustees cannot specifically enforce this contract, as, in the absence of B's consent to the particular sale to C, the title which they can give C is, as the law stands not free from reasonable doubt.\n(c) A, being in possession of certain land, contracts to sell it to Z. On inquiry it turns out that A claims the land as heir of B, who left the country several years before, and is generally believed to be dead, but of whose death there is no sufficient proof. A cannot compel Z specifically to perform the contract.\n(d) A, out of natural love and affection, makes a settlement of certain property on his brothers and their issue, and afterwards enters into a contract to sell property to a stranger. A cannot enforce specific performance of this contract so as to override the settlement, and thus prejudice the interest of the persons claiming under it.",
-        "sourceLanguage": "en",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-36/section-24753.html",
+        "quote": "১৩৷ (১) ভাড়াটিয়া কর্তৃক ভাড়া পরিশোধ করা হইলে বাড়ী-মালিক তত্ক্ষণাত্ ভাড়া প্রাপ্তির একটি রশিদ বিধি দ্বারা নির্ধারিত ফরমে স্বাক্ষর করিয়া ভাড়াটিয়াকে প্রদান করিবেন৷ \n(২) বাড়ী-মালিক ভাড়ার রশিদের একটি চেকমুড়ি সংরক্ষণ করিবেন৷",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30643.html",
         "checkedOn": "2026-11-01",
-        "effectiveDate": "1877-05-01",
+        "effectiveDate": "1991-03-23",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "6d4aae66ca36945ae1d3f83bba18d5dabed59a4a0c146c4816f8759f7ad31229",
+        "contentHash": "177f21b42acc4fac0f928aed626f3a5a513ed85ee9c6b5a932f26b4ec8af5596",
         "explanation": {
-          "bn": "বিক্রেতার যদি জমিতে কোনো বৈধ মালিকানা না থাকে বা সে যদি যুক্তিসঙ্গত সন্দেহমুক্ত নির্ভেজাল স্বত্ব দিতে ব্যর্থ হয়, তবে সে চুক্তি বলবত করাতে পারবে না।",
-          "en": "Bars a vendor from enforcing a contract of sale if he has no title to the property, or cannot give the purchaser a title free from reasonable doubt."
+          "bn": "ভাড়া পরিশোধ করার সাথে সাথে বাড়িওয়ালা স্বাক্ষরিত লিখিত ভাড়ার রসিদ দিতে আইনত বাধ্য, যাতে টাকার অঙ্ক ও মাসের উল্লেখ থাকবে।",
+          "en": "Mandates that the landlord must immediately issue a signed written rent receipt upon receiving rent payment, specifying period and amount."
         },
         "caution": {
-          "bn": "ক্রেতাকে কোনো অবস্থাতেই বিরোধপূর্ণ বা ত্রুটিযুক্ত মালিকানার জমি গ্রহণে বাধ্য করা যাবে না।",
-          "en": "Purchaser cannot be forced to accept a defective, encumbered, or litigious property title."
+          "bn": "রসিদ না দেওয়া ধারা ২৭ অনুযায়ী দণ্ডনীয় অপরাধ (দ্বিগুণ জরিমানা)। প্রমাণ ছাড়া নগদ টাকা পরিশোধ করবেন না; ব্যাংক বা এমএফএস ব্যবহার করুন।",
+          "en": "Failure to issue receipt is punishable under Section 27 with fine up to double rent. Always preserve written receipts or bank/MFS transfers."
         },
         "modelDigest": {
-          "coreRuleBn": "বিক্রেতার যদি জমিতে কোনো বৈধ মালিকানা না থাকে বা সে যদি যুক্তিসঙ্গত সন্দেহমুক্ত নির্ভেজাল স্বত্ব দিতে ব্যর্থ হয়, তবে সে চুক্তি বলবত করাতে পারবে না।",
-          "coreRuleEn": "Bars a vendor from enforcing a contract of sale if he has no title to the property, or cannot give the purchaser a title free from reasonable doubt.",
-          "appliesWhen": "স্বত্বহীন ব্যক্তি কর্তৃক সম্পত্তি বিক্রয়ের চুক্তি কার্যকর না হওয়া (ধারা 25) (সুনির্দিষ্ট প্রতিকার আইন, ১৮৭৭) প্রযোজ্য হলে।",
-          "forum": "Civil Court (Assistant Judge / Joint District Judge)",
-          "doesNotApplyWhen": "দেওয়ানি আদালতে স্থাবর সম্পত্তি দখল, দলিল বাতিল ও চুক্তি বলবতের প্রতিকার; দ্রুত ফৌজদারি জবরদখলের প্রতিকারের জন্য ভূমি অপরাধ আইন ২০২৩ বা CrPC ধারা ১৪৫ ভিন্ন প্রক্রিয়া।"
+          "coreRuleBn": "ভাড়া পরিশোধ করার সাথে সাথে বাড়িওয়ালা স্বাক্ষরিত লিখিত ভাড়ার রসিদ দিতে আইনত বাধ্য, যাতে টাকার অঙ্ক ও মাসের উল্লেখ থাকবে।",
+          "coreRuleEn": "Mandates that the landlord must immediately issue a signed written rent receipt upon receiving rent payment, specifying period and amount.",
+          "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
         },
         "keywords": [
-          "no title contract sale",
-          "title free from reasonable doubt",
-          "shottohin bikreta",
-          "স্বত্বহীন চুক্তি",
-          "নির্দিষ্ট প্রতিকার আইন ধারা ২৫",
-          "নির্দিষ্ট প্রতিকার আইন ধারা 25",
-          "specific relief act 25",
-          "sra 25",
-          "specific relief section 25",
-          "সুনির্দিষ্ট প্রতিকার",
-          "specific relief act 1877",
-          "civil court remedy"
+          "rent receipt mandatory",
+          "written rent receipt",
+          "bhara roshid",
+          "ভাড়ার রসিদ",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ১৩",
+          "rent-control-13",
+          "বাড়িওয়ালা প্রতি মাসে ভাড়া নিচ্ছে কিন্তু কোনো লিখিত রসিদ দেয় না",
+          "কোনো লিখিত রসিদ দেয় না",
+          "ভাড়া রসিদ দেয় না",
+          "রসিদ প্রদানের বাধ্যবাধকতা",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 13",
+          "premises rent act 13",
+          "rent control 13",
+          "বাড়িভাড়া ধারা 13",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন",
+          "tenant rights bangladesh",
+          "landlord tenant dispute",
+          "বাড়িভাড়া আইন"
         ],
         "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-36/section-24753.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-36/section-24753.html; স্থিতি: active."
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30643.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30643.html; স্থিতি: active."
         }
       },
       {
-        "id": "land-crime-22",
+        "id": "premises-rent-15",
         "category": "land",
         "primaryCategory": "land",
         "categories": [
-          "land",
-          "threats"
+          "land"
         ],
-        "applicableScope": "criminal_offense",
-        "actId": "act_land_crime_2023",
+        "applicableScope": "private_dispute",
+        "actId": "act_premises_rent_1991",
         "act": {
-          "en": "Land Crime Prevention and Redress Act, 2023",
-          "bn": "ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩"
+          "en": "Premises Rent Control Act, 1991",
+          "bn": "বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১"
         },
-        "section": "Section 22",
+        "section": "Section 15",
         "title": {
-          "bn": "মোবাইল কোর্ট কর্তৃক বিচার্য (ধারা 22)",
-          "en": "Jurisdiction of Mobile Court (Section 22)"
+          "bn": "নিয়ন্ত্রকের ক্ষমতা ও দায়িত্ব (মানসম্মত ভাড়া নির্ধারণ) (ধারা 15)",
+          "en": "Powers and Duties of Rent Controller in Fixing Standard Rent (Section 15)"
         },
-        "quote": "২২। এই আইনের ধারা ৪, ৫, ১৫ ও ১৭ এ বর্ণিত অপরাধ ব্যতীত অন্যান্য অপরাধসমূহ মোবাইল কোর্ট আইন, ২০০৯ (২০০৯ সনের ৫৯ নং আইন) এর তফসিলভুক্ত হওয়া সাপেক্ষে, মোবাইল কোর্ট কর্তৃক বিচার্য হইবে।",
+        "quote": "১৫৷ নিয়ন্ত্রক, বাড়ী-মালিক বা ভাড়াটিয়ার আবেদনের ভিত্তিতে, কোন বাড়ীর মানসম্মত ভাড়া নির্ধারণ করিবেন এবং এমনভাবে উহা নির্ধারণ করিবেন যেন উহার বাত্সরিক পরিমাণ বিধি দ্বারা নির্ধারিত পদ্ধতিতে স্থিরকৃত উক্ত বাড়ীর বাজার মূল্যের ১৫% শতাংশের সমান হয় :\nতবে শর্ত থাকে যে, যেক্ষেত্রে মানসম্মত ভাড়ার পরিমাণ Premises Rent Control Ordinance, 1986 (XXII of 1986) এর অধীন নির্ধারণ করা হইয়াছে সেক্ষেত্রে অনুরূপভাবে নির্ধারিত মানসম্মত ভাড়া, নিয়ন্ত্রক কর্তৃক সংশোধন বা পরিবর্তন না করা পর্যন্ত, এই ধারার অধীন নির্ধারিত মানসম্মত ভাড়া হিসাবে গণ্য হইবে৷",
         "sourceLanguage": "bn",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1454/section-52786.html",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30645.html",
         "checkedOn": "2026-11-01",
-        "effectiveDate": "2023-09-18",
+        "effectiveDate": "1991-03-23",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "d30abfc4832c3c25883f4773d46ade89db30fc7cfd63b26c3e87f07573d58e18",
+        "contentHash": "daab3f7098f508501478961bc9d874a54c850a8edf0942f52487b661c777d7e6",
         "explanation": {
-          "bn": "মোবাইল কোর্ট আইন ২০০৯-এর আওতায় ধারা ৪, ৫, ১৫ ও ১৭ ব্যতীত এই আইনের অন্যান্য সকল অপরাধ নির্বাহী ম্যাজিস্ট্রেট পরিচালিত মোবাইল কোর্টে বিচারযোগ্য।",
-          "en": "Authorizes Mobile Courts under the Mobile Court Act, 2009 to summarily try all offenses under this Act EXCEPT Sections 4, 5, 15, and 17."
+          "bn": "বাড়িওয়ালা বা ভাড়াটিয়ার আবেদনের প্রেক্ষিতে কন্ট্রোলার জমির মূল্য ও নির্মাণ ব্যয়ের সর্বোচ্চ ১৫% বার্ষিক হারে মানসম্মত ভাড়া নির্ধারণ করেন।",
+          "en": "Empowers the Controller, on application by landlord or tenant, to fix the standard rent of premises based on 15% per annum of market value plus taxes."
         },
         "caution": {
-          "bn": "গুরুতর ভূমি জালিয়াতি (ধারা ৫), ভূমি প্রতারণা (ধারা ৪), আদেশ অমান্য (ধারা ১৫) ও পুনঃসংঘটন (ধারা ১৭) মোবাইল কোর্টের বিচার্য নয়; এগুলো নিয়মিত বিচারিক আদালতে দায়ের করতে হবে।",
-          "en": "Sections 4 (fraud), 5 (forgery), 15 (disobedience), and 17 (repeat offense) CANNOT be tried by Mobile Courts and must proceed before Judicial Magistrates."
+          "bn": "মানসম্মত ভাড়া নির্ধারণের জন্য কন্ট্রোলার আদালতে আরজি দাখিল করতে হয়। আবেদন বিচারাধীন থাকা অবস্থায় উচ্ছেদ করা যায় না।",
+          "en": "Application must be formally filed before Rent Controller. Standard rent determination stays arbitrary eviction."
         },
         "modelDigest": {
-          "coreRuleBn": "মোবাইল কোর্ট আইন ২০০৯-এর আওতায় ধারা ৪, ৫, ১৫ ও ১৭ ব্যতীত এই আইনের অন্যান্য সকল অপরাধ নির্বাহী ম্যাজিস্ট্রেট পরিচালিত মোবাইল কোর্টে বিচারযোগ্য।",
-          "coreRuleEn": "Authorizes Mobile Courts under the Mobile Court Act, 2009 to summarily try all offenses under this Act EXCEPT Sections 4, 5, 15, and 17.",
-          "appliesWhen": "মোবাইল কোর্ট কর্তৃক বিচার্য (ধারা 22) (ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩) প্রযোজ্য হলে।",
-          "forum": "Executive Magistrate / Land Court / AC Land",
-          "doesNotApplyWhen": "ভূমি জালিয়াতি, অবৈধ দখল ও টপসয়েল কর্তনের ফৌজদারি ও প্রশাসনিক প্রতিকার; জমির স্বত্ব ঘোষণা, দলিল বাতিল বা বাটোয়ারা দেওয়ানি আদালতে (এসআরএ/সিপিসি) নিষ্পত্তি হয়।"
+          "coreRuleBn": "বাড়িওয়ালা বা ভাড়াটিয়ার আবেদনের প্রেক্ষিতে কন্ট্রোলার জমির মূল্য ও নির্মাণ ব্যয়ের সর্বোচ্চ ১৫% বার্ষিক হারে মানসম্মত ভাড়া নির্ধারণ করেন।",
+          "coreRuleEn": "Empowers the Controller, on application by landlord or tenant, to fix the standard rent of premises based on 15% per annum of market value plus taxes.",
+          "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
         },
         "keywords": [
-          "mobile court land crimes",
-          "executive magistrate mobile court",
-          "summary land trial",
-          "মোবাইল কোর্ট বিচার্য",
-          "ভূমি অপরাধ আইন ধারা ২২",
-          "ভূমি অপরাধ আইন ধারা 22",
-          "land crime act 22",
-          "land crime 22",
-          "ভূমি অপরাধ ধারা 22",
-          "land crime act 2023",
-          "ভূমি অপরাধ আইন"
+          "fixing standard rent controller",
+          "15 percent market value rent",
+          "manshommoto bhara nirdharon",
+          "মানসম্মত ভাড়া নির্ধারণ",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ১৫",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 15",
+          "premises rent act 15",
+          "rent control 15",
+          "বাড়িভাড়া ধারা 15",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন",
+          "tenant rights bangladesh",
+          "landlord tenant dispute",
+          "বাড়িভাড়া আইন"
         ],
         "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-1454/section-52786.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-1454/section-52786.html; স্থিতি: active."
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30645.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30645.html; স্থিতি: active."
         }
       },
       {
-        "id": "land-crime-2",
+        "id": "premises-rent-27",
         "category": "land",
         "primaryCategory": "land",
         "categories": [
-          "land",
-          "threats"
+          "land"
         ],
-        "applicableScope": "criminal_offense",
-        "actId": "act_land_crime_2023",
+        "applicableScope": "private_dispute",
+        "actId": "act_premises_rent_1991",
         "act": {
-          "en": "Land Crime Prevention and Redress Act, 2023",
-          "bn": "ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩"
+          "en": "Premises Rent Control Act, 1991",
+          "bn": "বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১"
         },
-        "section": "Section 2",
+        "section": "Section 27",
         "title": {
-          "bn": "সংজ্ঞা (ধারা 2)",
-          "en": "Definitions of Land, Deeds, and Fraud (Section 2)"
+          "bn": "রশিদ প্রদানে ব্যর্থতার দণ্ড (ধারা 27)",
+          "en": "Penalty for Failure to Issue Rent Receipt (Section 27)"
         },
-        "quote": "২। (১) বিষয় বা প্রসঙ্গের পরিপন্থি কোনো কিছু না থাকিলে, এই আইনে-\n(১) “এক্সিকিউটিভ ম্যাজিস্ট্রেট” অর্থ Code of Criminal Procedure, 1898 (Act No. V of 1898 ) এর section 6 এর sub-section (2) এর clause (b) এ বর্ণিত Executive Magistrate;\n(২) “কর্তৃপক্ষ” অর্থে জেলা প্রশাসক, এক্সিকিউটিভ ম্যাজিস্ট্রেট, ক্ষমতাপ্রাপ্ত আদালত বা অন্য কোনো কর্মকর্তাও ইহার অন্তর্ভুক্ত হইবে;\n(৩) “জেলা প্রশাসক” অর্থে জেলা প্রশাসক এবং অতিরিক্ত জেলা প্রশাসক বা, ক্ষেত্রমত, জেলা প্রশাসক কর্তৃক ক্ষমতাপ্রাপ্ত অন্য কোনো কর্মকর্তাও ইহার অন্তর্ভুক্ত হইবেন;\n(৪) “জেলা ম্যাজিস্ট্রেট” অর্থ Code of Criminal Procedure, 1898 (Act No. V of 1898) এর section 10 এ বর্ণিত District Magistrate;\n(৫) “দলিল” অর্থে ভূমির মালিকানা হস্তান্তর বা বণ্টনের উদ্দেশ্যে সম্পাদিত বা কৃত যে কোনো দলিল, বায়না দলিল, রসিদ, আম মোক্তারনামা, নকশা, স্কেচ, ম্যাপ, হাত নকশা, খতিয়ান, ডুপ্লিকেট কার্বন রসিদ, ভূমি উন্নয়ন কর পরিশোধের দাখিলা, বরাদ্দপত্র, ছাড়পত্র, অনাপত্তিপত্র, এফিডেভিট এবং এতদ্সংক্রান্ত অন্য কোনো দলিলও ইহার অন্তর্ভুক্ত হইবে;\n(৬) “ফৌজদারি আদালত” অর্থ Code of Criminal Procedure, 1898 (Act No. V of 1898) এর অধীন পরিচালিত যে কোনো শ্রেণির জুডিসিয়াল ম্যাজিস্ট্রেট আদালত;\n(৭) “ফৌজদারি কার্যবিধি” অর্থ Code of Criminal Procedure, 1898 (Act No. V of 1898);\n(৮) “বিধি” অর্থ এই আইনের অধীন প্রণীত বিধি;\n(৯) “ব্যক্তি” অর্থে যে কোনো ব্যক্তি, প্রতিষ্ঠান, সংস্থা, কোম্পানি, অংশীদারি কারবার, ফার্ম, সমিতি বা সংঘও ইহার অন্তর্ভুক্ত হইবে;\n(১০) “ভূমি” অর্থ State Acquisition and Tenancy Act, 1950 (Act No. XXVIII of 1951) এর section 2 (16) এ সংজ্ঞায়িত Land;\n(১১) “সরকারি স্বার্থযুক্ত ভূমি” অর্থ এইরূপ ভূমি যাহাতে, সরকার, জেলা প্রশাসক বা অন্য কোনো সরকারি, স্বায়ত্তশাসিত, সংবিধিবদ্ধ সংস্থা বা কোনো স্থানীয় সরকার প্রতিষ্ঠানের স্বত্ব বা স্বার্থ রহিয়াছে।\n(২) এই আইনে ব্যবহৃত যে সকল শব্দ বা অভিব্যক্তির সংজ্ঞা প্রদান করা হয় নাই, সেই সকল শব্দ বা অভিব্যক্তি, ক্ষেত্রমত, Survey Act, 1875 (Act No. V of 1875), Transfer of Property Act, 1882 (Act No. IV of 1882 ), Non-Agricultural Tenancy Act, 1949 (Act No. XXIII of 1949) এবং State Acquisition and Tenancy Act, 1950 (Act No. XXVIII of 1950) এ যেই অর্থে ব্যবহৃত হইয়াছে সেই অর্থে প্রযোজ্য হইবে।",
+        "quote": "২৭৷ যদি কোন বাড়ী-মালিক ধারা ১৩ এর বিধান অনুসারে ভাড়াটিয়াকে ভাড়া গ্রহণের লিখিত রশিদ প্রদানে অস্বীকার করেন বা ব্যর্থ হন, তাহা হইলে তিনি ভাড়াটিয়ার অভিযোগের ভিত্তিতে, আদায়কৃত টাকার দ্বিগুণ অর্থদণ্ডে দণ্ডনীয় হইবেন৷",
         "sourceLanguage": "bn",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1454/section-52766.html",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30657.html",
         "checkedOn": "2026-11-01",
-        "effectiveDate": "2023-09-18",
+        "effectiveDate": "1991-03-23",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "a574d8c9bc29d4af1cb53c30b0e2cad78b7fff72ae71e847a7eea11dd7e3df76",
+        "contentHash": "61a6969cc7832fa600738e4c2a511e98714d3ef69d56f93a157847174333588b",
         "explanation": {
-          "bn": "এই আইনে ব্যবহৃত ভূমি, দলিল, প্রতারণা, জালিয়াতি, অবৈধ দখল, নির্বাহী ম্যাজিস্ট্রেট ও উপযুক্ত দেওয়ানি আদালতের সুস্পষ্ট সংজ্ঞায়ন।",
-          "en": "Defines key statutory terms including land, document/deed, fraud, forgery, illegal possession, Executive Magistrate, and competent civil court."
+          "bn": "ধারা ১৩ অনুযায়ী ভাড়া গ্রহণের লিখিত রসিদ দিতে অস্বীকৃতি বা ব্যর্থ হলে বাড়িওয়ালাকে গৃহীত ভাড়ার দ্বিগুণ পর্যন্ত অর্থদণ্ডে দণ্ডিত করা যাবে।",
+          "en": "Punishes a landlord who fails or refuses to issue a signed written rent receipt under Section 13, with fine up to double the amount received."
         },
         "caution": {
-          "bn": "আইনি কার্যধারা দায়েরের সময় সংজ্ঞার সুনির্দিষ্ট পরিভাষা অনুযায়ী অভিযোগ গঠন করতে হবে।",
-          "en": "Legal complaints must conform to the statutory definitions established under this Section."
+          "bn": "ধারা ২৯ অনুযায়ী রসিদ না দেওয়ার ৬ মাসের মধ্যে কন্ট্রোলারের নিকট লিখিত অভিযোগ দাখিল করতে হবে।",
+          "en": "Statutory limitation: file complaint before Rent Controller within 6 months of refusal under Section 29."
         },
         "modelDigest": {
-          "coreRuleBn": "এই আইনে ব্যবহৃত ভূমি, দলিল, প্রতারণা, জালিয়াতি, অবৈধ দখল, নির্বাহী ম্যাজিস্ট্রেট ও উপযুক্ত দেওয়ানি আদালতের সুস্পষ্ট সংজ্ঞায়ন।",
-          "coreRuleEn": "Defines key statutory terms including land, document/deed, fraud, forgery, illegal possession, Executive Magistrate, and competent civil court.",
-          "appliesWhen": "সংজ্ঞা (ধারা 2) (ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩) প্রযোজ্য হলে।",
-          "forum": "Executive Magistrate / Land Court / AC Land",
-          "doesNotApplyWhen": "ভূমি জালিয়াতি, অবৈধ দখল ও টপসয়েল কর্তনের ফৌজদারি ও প্রশাসনিক প্রতিকার; জমির স্বত্ব ঘোষণা, দলিল বাতিল বা বাটোয়ারা দেওয়ানি আদালতে (এসআরএ/সিপিসি) নিষ্পত্তি হয়।"
+          "coreRuleBn": "ধারা ১৩ অনুযায়ী ভাড়া গ্রহণের লিখিত রসিদ দিতে অস্বীকৃতি বা ব্যর্থ হলে বাড়িওয়ালাকে গৃহীত ভাড়ার দ্বিগুণ পর্যন্ত অর্থদণ্ডে দণ্ডিত করা যাবে।",
+          "coreRuleEn": "Punishes a landlord who fails or refuses to issue a signed written rent receipt under Section 13, with fine up to double the amount received.",
+          "deadline": "6 months",
+          "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
         },
         "keywords": [
-          "land crime definitions",
-          "bhumi songga",
-          "dalil jaliati songga",
-          "ভূমি সংজ্ঞা",
-          "ভূমি অপরাধ আইন ধারা ২",
-          "ভূমি অপরাধ আইন ধারা 2",
-          "land crime act 2",
-          "land crime 2",
-          "ভূমি অপরাধ ধারা 2",
-          "land crime act 2023",
-          "ভূমি অপরাধ আইন"
+          "penalty failure issue receipt",
+          "rent receipt refusal fine",
+          "roshid na deyar dondo",
+          "রসিদ না দেওয়ার দণ্ড",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ২৭",
+          "ভাড়া রসিদ জরিমানা",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 27",
+          "premises rent act 27",
+          "rent control 27",
+          "বাড়িভাড়া ধারা 27",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন",
+          "tenant rights bangladesh",
+          "landlord tenant dispute",
+          "বাড়িভাড়া আইন"
         ],
         "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-1454/section-52766.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-1454/section-52766.html; স্থিতি: active."
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30657.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30657.html; স্থিতি: active."
         }
       },
       {
@@ -300,7 +303,7 @@
         "effectiveDate": "1877-05-01",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "6169fc277eac9bf9e39c2902086d7575eb85e01901cd6975378a6a8fa4a64bd3",
+        "contentHash": "e16c1ef689e3d1b773f0f83fe674e325408236119d5f69d0585c2fdc6d141718",
         "explanation": {
           "bn": "আইনবহির্ভূতভাবে বা বিনা সম্মতিতে জোরপূর্বক বেদখলকৃত ব্যক্তি মালিকানা প্রমাণ না করেই কেবল পূর্ববর্তী দখল প্রমাণের মাধ্যমে দখল ফিরে পাওয়ার সংক্ষিপ্ত মামলা করতে পারেন।",
           "en": "Provides a summary civil remedy allowing any person dispossessed without consent otherwise than in due course of law to recover possession without proving title."
@@ -364,7 +367,7 @@
         "effectiveDate": "1877-05-01",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "ba5f702210d2084e4d5319e7daf4920398653f2a967e3197ca2b53b3e1ae6911",
+        "contentHash": "9f62bac2823e8adee48b8e459743f759676c65db9d4d2634b1f264c91566e2cd",
         "explanation": {
           "bn": "মালিকানা স্বত্বের অধিকারী ব্যক্তি সিপিসির বিধান অনুযায়ী উপযুক্ত দেওয়ানি আদালতে স্বত্ব সাব্যস্তপূর্বক জমির দখল পুনরুদ্ধারের মামলা করতে পারেন।",
           "en": "Authorizes a person entitled to the possession of specific immovable property to recover it in the manner prescribed by the Code of Civil Procedure (CPC) based on title."

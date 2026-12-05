@@ -57,3 +57,6 @@ scratch/
 
 # Eval: only named baselines (before/after) are committed
 tests/eval/reports/latest.json
+
+# bdlaws page cache (scripts/review_auto_checked.mjs)
+.cache/

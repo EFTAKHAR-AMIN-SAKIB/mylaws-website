@@ -76,13 +76,13 @@
     "limitations": [
       "ধারা ৬০ অনুযায়ী ঘটনার ৩০ দিন অতিক্রান্ত হলে ভোক্তা অধিদপ্তরে অভিযোগ দায়ের করা যায় না।"
     ],
-    "sourcePackVersion": "2026.12.04-tier14-crpc26-acid-speedy-ata-mobile-spa-explosive-fire-food",
+    "sourcePackVersion": "2026.12.05-tier14-digest-placeholders-removed",
     "allowedDraftOptions": [
       "dncrp"
     ],
     "problemSummary": {
       "identifiedIssue": "মেয়াদোত্তীর্ণ ওষুধ বিক্রয় ও ভোক্তা অধিকার লঙ্ঘন",
-      "understanding": "আমরা আপনার বিষয়টি পর্যালোচনা করেছি: ফার্মেসি থেকে মেয়াদোত্তীর্ণ ওষুধ বিক্রয় করা হয়েছে। ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯ অনুযায়ী এটি সরাসরি শাস্তিযোগ্য অপরাধ এবং আপনি প্রতিকার পাওয়ার অধিকারী।",
+      "understanding": "আপনি মেয়াদোত্তীর্ণ ওষুধ বা পণ্য বিক্রি নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯ অনুযায়ী মেয়াদোত্তীর্ণ পণ্য বা ওষুধ বিক্রি শাস্তিযোগ্য অপরাধ, এবং ক্রেতা হিসেবে আপনি অভিযোগ করতে পারেন।",
       "additionalInfoNeeded": []
     },
     "plainLanguageExplanation": {
@@ -132,7 +132,7 @@
         "effectiveDate": "2009-04-06",
         "legalStatus": "active",
         "reviewStatus": "auto_checked",
-        "contentHash": "c7012c7864124ab8a91ad92c688c9df75be33f0a22d37b2fd0435ef6a114233b",
+        "contentHash": "67f4a721d17b60c1ac30d9e8fb95ff969d1119679405f7b12b5ec6f452554970",
         "explanation": {
           "bn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৫১ ধারা অনুযায়ী মেয়াদোত্তীর্ণ যেকোনো খাদ্যপণ্য, ওষুধ বা সামগ্রী বিক্রয় বা বিক্রয়ের প্রস্তাব করা একটি অপরাধ, যাতে অনূর্ধ্ব ১ বছর কারাদণ্ড বা অনধিক ৫০,০০০ টাকা অর্থদণ্ড অথবা উভয় দণ্ড হতে পারে।",
           "en": "Under Section 51 of the Consumer Rights Protection Act 2009, selling or offering for sale any expired commodity or medicine is a punishable offense carrying imprisonment for up to 1 year or a fine up to 50,000 Taka, or both."
@@ -189,7 +189,7 @@
         "effectiveDate": "2023-09-18",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "344aabe533a1118db8cd49c20734b1a970beffc98bc066b3c9b4cf70e62f7000",
+        "contentHash": "832a17e35fc1c0f4de28cfa795f6e751016a33d41f865826b2a80bf1f355bd23",
         "explanation": {
           "en": "Strictly prohibits selling, stocking, or displaying: (a) Government medicines, (b) expired or government-banned medicines, (c) physician sample medicines, and (d) antibiotics or non-OTC medicines without a registered doctor’s prescription.",
           "bn": "ধারা ৪০ অনুযায়ী ৪ ধরনের ঔষধ বিক্রি, মজুদ বা প্রদর্শন নিষিদ্ধ: (ক) সরকারি হাসপাতালের বিনামূল্যের ঔষধ, (খ) মেয়াদোত্তীর্ণ ও নিষিদ্ধ ঔষধ, (গ) ফিজিশিয়ান স্যাম্পল, এবং (ঘ) OTC তালিকাভুক্ত ঔষধ ছাড়া রেজিস্টার্ড ডাক্তারের প্রেসক্রিপশন ব্যতীত এন্টিবায়োটিক বা অন্যান্য প্রেসক্রিপশন ঔষধ।"
@@ -247,7 +247,7 @@
         "effectiveDate": "2023-09-18",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "c033837763cba6f638fe2af07307a9c852d503413f8ec9dd2dab2088a0cab8fc",
+        "contentHash": "6b128da49377df5aa3dae5367016d99c967e725bacd2b0d31f36eedba564d849",
         "explanation": {
           "en": "Authorizes Executive Magistrates under the Mobile Court Act, 2009 to take instant summary cognizance and penalize scheduled offences under the Drugs and Cosmetics Act, 2023 on the spot.",
           "bn": "ধারা ৬৩ অনুযায়ী মোবাইল কোর্ট আইন, ২০০৯-এর অধীনে নির্বাহী ম্যাজিস্ট্রেট ঘটনাস্থলেই তাৎক্ষণিকভাবে নকল, ভেজাল, মেয়াদোত্তীর্ণ বা লাইসেন্সহীন ঔষধ ও কসমেটিকস্ বিক্রয়ের বিচার ও দণ্ড দিতে পারেন।"
@@ -301,7 +301,7 @@
         "effectiveDate": "2009-04-06",
         "legalStatus": "active",
         "reviewStatus": "auto_checked",
-        "contentHash": "5cc3be2ee136762e5c202d0e25d83f612e28b2e053fcde957c69925ec3d4b5ed",
+        "contentHash": "4050e18ff8d898007f0b330b468dfa1d506baa571883796f25b092dbe3e2dd99",
         "explanation": {
           "bn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৬০ ধারা অনুযায়ী প্রতারণা বা ঘটনার কারণ উদ্ভব হওয়ার তারিখ থেকে অবশ্যই ৩০ দিনের মধ্যে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে লিখিত অভিযোগ দায়ের করতে হবে। ৩০ দিন অতিক্রান্ত হলে কোনো অভিযোগ গ্রহণযোগ্য হবে না।",
           "en": "Under Section 60 of the Consumer Rights Protection Act 2009, an administrative complaint must be formally submitted to the Directorate of National Consumer Rights Protection within 30 days from the occurrence of the grievance; otherwise, it is time-barred."
@@ -361,7 +361,7 @@
         "effectiveDate": "2009-01-01",
         "legalStatus": "active",
         "reviewStatus": "auto_checked",
-        "contentHash": "f36547454bcb2750432c234671d0ca9cba261e303d45f906fbb39fcd2c741f29",
+        "contentHash": "7f58d9c4cc60d1197f411e43155cd92d380d203894101e51814fb7292edeedeb",
         "explanation": {
           "bn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৭৬ ধারা অনুযায়ী যেকোনো ভোক্তা সরাসরি মহাপরিচালক বরাবরে লিখিত অভিযোগ দিতে পারেন। তদন্তে অভিযোগ প্রমাণিত হয়ে প্রশাসনিকভাবে জরিমানা আদায় হলে জরিমানার শতকরা ২৫ ভাগ অর্থ তাৎক্ষণিকভাবে অভিযোগকারীকে পুরস্কার হিসেবে প্রদান করা হয়।",
           "en": "Under Section 76 of the Consumer Rights Protection Act 2009, any consumer may submit a written complaint to the Director General. Upon realization of administrative fines, 25% of the fine is paid directly to the complainant as a statutory incentive."

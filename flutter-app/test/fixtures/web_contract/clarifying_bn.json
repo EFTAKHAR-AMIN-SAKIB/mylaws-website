@@ -83,7 +83,7 @@
       },
       {
         "id": "step-wage-preserve-2",
-        "text": "আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কার্যদিবস অথবা চাকরি শেষের ৩০ কার্যদিবস)।",
+        "text": "আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কার্যদিবস; ১০০০-এর বেশি শ্রমিক থাকলে ১০ কার্যদিবস)।",
         "sourceIds": [
           "labour-123"
         ],
@@ -117,7 +117,7 @@
     "limitations": [
       "কর্মস্থলের ধরন ও এলাকা নিশ্চিত না হওয়া পর্যন্ত নির্দিষ্ট আঞ্চলিক দপ্তর বা প্রমিত খসড়া চূড়ান্ত করা সম্ভব নয়।"
     ],
-    "sourcePackVersion": "2026.12.04-tier14-crpc26-acid-speedy-ata-mobile-spa-explosive-fire-food",
+    "sourcePackVersion": "2026.12.05-tier14-digest-placeholders-removed",
     "allowedDraftOptions": [
       "dife"
     ],
@@ -176,7 +176,7 @@
         "effectiveDate": "2006-01-01",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "a6a72045b9dc58f769d3c8e6cbbe433de8c17ff3ea346da64b704f78c66d01a5",
+        "contentHash": "935eecd9f275f3037886c39805b8a76755f259d33e18f1e678c7807cc326dbd8",
         "explanation": {
           "bn": "মজুরি মেয়াদের পরবর্তী ৭ কার্যদিবসের মধ্যে (১০০০-এর বেশি শ্রমিক থাকলে ১০ দিনের মধ্যে) মালিককে বকেয়া মজুরি পরিশোধ করতে হবে। বিলম্ব করা শ্রম আইনের সুস্পষ্ট লঙ্ঘন।",
           "en": "Section 123 imposes a strict statutory deadline: wages must be paid within 7 working days after the wage period ends (10 working days if the establishment has 1,000+ workers)."
@@ -235,7 +235,7 @@
         "effectiveDate": "2006-01-01",
         "legalStatus": "active",
         "reviewStatus": "auto_checked",
-        "contentHash": "970b2b3263aa6e3a6e34f35b9c0d300669652d5f3847e464bd6ae9f204d74280",
+        "contentHash": "4ef2035b422bf2439fd6e970a6b9bcbc04e4f9180a94c52197e7d87778acb935",
         "explanation": {
           "bn": "সরকার কর্তৃক ঘোষিত ন্যূনতম মজুরির চেয়ে কম বেতন দেওয়া ফৌজদারি অপরাধ। কোনো মালিক গেজেটকৃত মজুরির চেয়ে কম দিলে ১ বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ডে দণ্ডিত হতে পারেন।",
           "en": "Employers in sectors governed by Minimum Wage Board gazettes (e.g. RMG, transport, tannery) cannot pay less than the gazetted minimum wage. Paying less is punishable with up to 1 year imprisonment or fines."
@@ -247,7 +247,6 @@
         "modelDigest": {
           "coreRuleBn": "সরকার কর্তৃক ঘোষিত ন্যূনতম মজুরির চেয়ে কম বেতন দেওয়া ফৌজদারি অপরাধ। কোনো মালিক গেজেটকৃত মজুরির চেয়ে কম দিলে ১ বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ডে দণ্ডিত হতে পারেন।",
           "coreRuleEn": "Employers in sectors governed by Minimum Wage Board gazettes (e.g. RMG, transport, tannery) cannot pay less than the gazetted minimum wage. Paying less is punishable with up to 1 year imprisonment or fines.",
-          "appliesWhen": "ন্যূনতম মজুরি প্রদান ও কম মজুরি দেওয়ার শাস্তি (বাংলাদেশ শ্রম আইন, ২০০৬) প্রযোজ্য হলে।",
           "doesNotApplyWhen": "Not for EPZ factory workers (use EPZ Labour Act 2019) or govt civil servants (Administrative Tribunal).",
           "forum": "DIFE Helpline 16104 / Labour Court"
         },
@@ -291,7 +290,7 @@
         "effectiveDate": "2006-10-11",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "0112b142570a43eb24b9cb1c4de08fd3390875107bce8397b74682edac570450",
+        "contentHash": "3d4d0aa6f4d60a8ab01f790fe87d94ee90bef721d6ba2783f000c152485ef18a",
         "explanation": {
           "bn": "শ্রম আইন ২০০৬-এর ১২২ ধারা অনুযায়ী মজুরি পরিশোধের সময়কাল সর্বোচ্চ ১ মাস হতে পারে। মালিক কোনো অবস্থাতেই ১ মাসের বেশি সময় ধরে মজুরি পুঞ্জীভূত বা বকেয়া রাখতে পারবেন না।",
           "en": "Under Section 122 of the Labour Act 2006, wage periods must be explicitly fixed and cannot exceed one month in duration."
@@ -303,7 +302,6 @@
         "modelDigest": {
           "coreRuleBn": "শ্রম আইন ২০০৬-এর ১২২ ধারা অনুযায়ী মজুরি পরিশোধের সময়কাল সর্বোচ্চ ১ মাস হতে পারে। মালিক কোনো অবস্থাতেই ১ মাসের বেশি সময় ধরে মজুরি পুঞ্জীভূত বা বকেয়া রাখতে পারবেন না।",
           "coreRuleEn": "Under Section 122 of the Labour Act 2006, wage periods must be explicitly fixed and cannot exceed one month in duration.",
-          "appliesWhen": "মজুরি মেয়াদ নির্ধারণ: সর্বোচ্চ ১ মাস (ধারা ১২২) (বাংলাদেশ শ্রম আইন, ২০০৬) প্রযোজ্য হলে।",
           "doesNotApplyWhen": "Not for EPZ factory workers (use EPZ Labour Act 2019) or govt civil servants (Administrative Tribunal).",
           "forum": "DIFE Helpline 16104 / Labour Court",
           "deadline": "7 working days"
@@ -347,7 +345,7 @@
         "effectiveDate": "2006-01-01",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "21d32abad9a58309bda361e33e285acb718b5bd20aad117a0cf1dbc0e8ff9882",
+        "contentHash": "19f32cd2a98a81ea4c2e8b45c4437bc64a6207aa7c01cced2f81d2c797184662",
         "explanation": {
           "bn": "বকেয়া বেতন বা সার্ভিস বেনিফিট নিয়ে বিরোধ দেখা দিলে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) উভয় পক্ষকে ডেকে বাধ্যতামূলক মধ্যস্থতার মাধ্যমে দ্রুত পাওনা আদায়ের উদ্যোগ নেয়।",
           "en": "Section 124A enables government labor officers (DIFE) to conciliate disputes regarding unpaid wages or dues, summoning employers for speedy amicable settlement without initial court litigation."
@@ -359,7 +357,6 @@
         "modelDigest": {
           "coreRuleBn": "বকেয়া বেতন বা সার্ভিস বেনিফিট নিয়ে বিরোধ দেখা দিলে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) উভয় পক্ষকে ডেকে বাধ্যতামূলক মধ্যস্থতার মাধ্যমে দ্রুত পাওনা আদায়ের উদ্যোগ নেয়।",
           "coreRuleEn": "Section 124A enables government labor officers (DIFE) to conciliate disputes regarding unpaid wages or dues, summoning employers for speedy amicable settlement without initial court litigation.",
-          "appliesWhen": "মজুরি ও পাওনার বিরোধে কলকারখানা পরিদর্শকের মধ্যস্থতা (বাংলাদেশ শ্রম আইন, ২০০৬) প্রযোজ্য হলে।",
           "doesNotApplyWhen": "Not for EPZ factory workers (use EPZ Labour Act 2019) or govt civil servants (Administrative Tribunal).",
           "forum": "DIFE Helpline 16104 / Labour Court"
         },
@@ -403,7 +400,7 @@
         "effectiveDate": "2006-10-11",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "fdcb6fb624839df052ef6bcc86ed98b256314b8dff2e9e6d491a3638bd4394c2",
+        "contentHash": "6f5de1d32bb6bc1165bf52011a958fdef98ea86a7fe20b96a79677129846ea74",
         "explanation": {
           "en": "Verbatim consolidated s.132: where unlawful wage deductions, unpaid wages, or delayed gratuity or provident fund (PF) dues occur, the worker, heirs/legal representative, or an Inspector may apply to the Labour Court within 12 MONTHS (condonable on sufficient cause), and the Court may order full payment PLUS up to 25% compensation (barring bona fide disputes/emergencies/worker default).",
           "bn": "ধারা ১৩২ অনুযায়ী বেআইনি মজুরি কর্তন, বকেয়া মজুরি অথবা গ্র্যাচুইটি ও ভবিষ্য তহবিল (PF) প্রদানে বিলম্ব হলে শ্রমিক, তার ওয়ারিশ বা পরিদর্শক ১২ (বার) মাসের মধ্যে শ্রম আদালতে আবেদন করতে পারবেন এবং আদালত মূল পাওনার পাশাপাশি ২৫% পর্যন্ত ক্ষতিপূরণের আদেশ দিতে পারবেন।"

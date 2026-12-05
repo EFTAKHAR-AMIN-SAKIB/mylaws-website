@@ -4,7 +4,7 @@ import { canonicalProvisions, canonicalActs, CORPUS_VERSION } from '../src/data/
 
 describe('Tier-1 Corpus Structure & Collision-Free Retrieval', () => {
   it('enforces primaryCategory, applicableScope, and compact modelDigest across all provisions', () => {
-    expect(CORPUS_VERSION).toBe('2026.12.04-tier14-crpc26-acid-speedy-ata-mobile-spa-explosive-fire-food');
+    expect(CORPUS_VERSION).toBe('2026.12.05-tier14-digest-placeholders-removed');
     expect(canonicalActs.length).toBeGreaterThanOrEqual(115);
     expect(canonicalProvisions.length).toBeGreaterThanOrEqual(1736);
 
@@ -19,7 +19,13 @@ describe('Tier-1 Corpus Structure & Collision-Free Retrieval', () => {
       expect(p.modelDigest!.coreRuleEn.length).toBeGreaterThan(10);
       expect(p.modelDigest!.coreRuleEn.length).toBeLessThanOrEqual(400);
       expect(p.modelDigest!.doesNotApplyWhen?.length).toBeGreaterThan(10);
-      expect(p.modelDigest!.forum.length).toBeGreaterThan(3);
+      // A forum is stated only where one fits the act; the generic "police or court" placeholder and an
+      // appliesWhen that only repeats the title were removed from the corpus (2026-12-05) and must not return.
+      if (p.modelDigest!.forum !== undefined) expect(p.modelDigest!.forum.length).toBeGreaterThan(3);
+      expect(p.modelDigest!.forum).not.toBe('Police Station (GD/FIR 999) or Competent Magistrate/Civil Court');
+      if (p.title?.bn && p.modelDigest!.appliesWhen) {
+        expect(p.modelDigest!.appliesWhen.startsWith(p.title.bn) && /প্রযোজ্য হলে।s*$/u.test(p.modelDigest!.appliesWhen)).toBe(false);
+      }
 
       const bare = (p.keywords || []).filter((k) => bareSectionRegex.test(k.trim()));
       expect(bare).toEqual([]);

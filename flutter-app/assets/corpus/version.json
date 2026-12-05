@@ -1,7 +1,7 @@
 {
-  "corpusVersion": "2026.12.04-tier14-crpc26-acid-speedy-ata-mobile-spa-explosive-fire-food",
-  "publishedAt": "2026-12-04T04:06:19.480Z",
-  "contentHash": "acb6fc7925d3e838fb93693cf285c0fd634857a83df173f9d7a4ab00ba6c0c89",
+  "corpusVersion": "2026.12.05-tier14-digest-placeholders-removed",
+  "publishedAt": "2026-12-05T07:38:22.386Z",
+  "contentHash": "fc52e80f9db325a2ab5ed9761a5bf22483c9c7cfc4c3e9b8df55aecfa0a39744",
   "provisionCount": 1736,
   "actsCount": 115
 }

@@ -722,7 +722,8 @@ export function cleanDigestForModel(
   };
   if (d.appliesWhen && !TEMPLATED_APPLIES_WHEN.test(d.appliesWhen)) out.appliesWhen = d.appliesWhen;
   if (d.doesNotApplyWhen) out.doesNotApplyWhen = d.doesNotApplyWhen;
-  if (d.forum && !GENERIC_FORUM_PATTERNS.some((re) => re.test(d.forum.trim()))) out.forum = d.forum;
+  const forum = d.forum;
+  if (forum && !GENERIC_FORUM_PATTERNS.some((re) => re.test(forum.trim()))) out.forum = forum;
   if (d.deadline) out.deadline = d.deadline;
   return out;
 }
