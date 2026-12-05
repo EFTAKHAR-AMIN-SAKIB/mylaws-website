@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import '../../domain/models/source_record.dart';
+import '../utils/json_isolate.dart';
 
 /// Comprehensive authoritative catalog of Bangladesh statutory provisions
 /// grounded directly in the official Bangladesh Code (bdlaws.minlaw.gov.bd),
@@ -1922,7 +1923,7 @@ class LegalProvisionsCatalog {
           await rootBundle.loadString('assets/corpus/provisions.json');
 
       final List<dynamic> actsList = jsonDecode(actsRaw);
-      final List<dynamic> provList = jsonDecode(provRaw);
+      final List<dynamic> provList = await decodeJsonOffMain(provRaw) as List<dynamic>;
 
       final actMap = <String, Map<String, String>>{};
       for (final a in actsList) {

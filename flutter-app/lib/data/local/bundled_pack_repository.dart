@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
+import '../../core/utils/json_isolate.dart';
 import '../../domain/models/pack_state.dart';
 import '../../domain/repositories/pack_repository.dart';
 
@@ -47,7 +48,7 @@ class BundledPackRepository implements PackRepository {
     final provRaw = await _bundle.loadString('assets/corpus/provisions.json');
     final actsRaw = await _bundle.loadString('assets/corpus/acts.json');
     final version = jsonDecode(versionRaw) as Map<String, dynamic>;
-    final provisions = jsonDecode(provRaw) as List<dynamic>;
+    final provisions = await decodeJsonOffMain(provRaw) as List<dynamic>;
     final acts = jsonDecode(actsRaw) as List<dynamic>;
 
     final categories = <String>{};

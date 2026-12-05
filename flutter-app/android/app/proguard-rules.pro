@@ -11,3 +11,9 @@
 -keep class io.flutter.util.** { *; }
 -keep class io.flutter.view.** { *; }
 -keep class io.flutter.embedding.** { *; }
+
+# Referenced by the Flutter embedding (deferred components) but not used by this app.
+-dontwarn com.google.android.play.core.**
+# Compile-time annotations referenced by Tink (flutter_secure_storage).
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn javax.annotation.**
