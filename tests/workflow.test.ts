@@ -144,7 +144,9 @@ describe('Action Checklist & Legal Workflow Engine', () => {
     expect(res.checklist[0].id).toBe('step-theft-1');
     expect(res.checklist[0].text).toContain('IMEI');
     expect(res.checklist[1].id).toBe('step-theft-2');
-    expect(res.checklist[1].text).toContain('121');
+    expect(res.checklist[1].text).toMatch(/helpline|customer care/i);
+    expect(res.checklist[1].text).toMatch(/SIM/);
+    expect(res.checklist[1].text).not.toMatch(/\b121\b/);
     expect(res.checklist[2].id).toBe('step-theft-3');
     expect(res.checklist[2].sourceIds).toContain('police-44-gd');
     expect(res.checklist[3].id).toBe('step-theft-4');
@@ -313,7 +315,6 @@ describe('Action Checklist & Legal Workflow Engine', () => {
     
     // Understanding should be warm & conversational, addressing bike theft
     expect(res.problemSummary?.understanding).toContain('বাইক');
-    expect(res.problemSummary?.understanding).toContain('বিআরটিএ');
     expect(res.problemSummary?.understanding).not.toContain('মোবাইল');
     expect(res.problemSummary?.understanding).not.toContain('আইএমইআই');
     expect(res.problemSummary?.understanding).not.toContain('সিম');
@@ -555,7 +556,8 @@ describe('Action Checklist & Legal Workflow Engine', () => {
     expect(res.status).toBe('completed');
     expect(res.problemSummary?.identifiedIssue).toContain('বিনামূল্যে সরকারি আইনি সহায়তা ও প্যানেল আইনজীবী প্রাপ্তি');
     expect(res.problemSummary?.identifiedIssue).not.toContain('গ্রেফতার');
-    expect(res.problemSummary?.understanding).toContain('সরকারি খরচে আইনজীবী ও আইনি সহায়তার উপায় জানতে চেয়েছেন');
+    expect(res.problemSummary?.understanding).toContain('সরকারি খরচে আইনজীবী বা আইনি');
+    expect(res.problemSummary?.understanding).toMatch(/২০০০/);
     expect(res.checklist.length).toBe(4);
     expect(res.checklist.some((s) => s.officeId === 'bd-national-legal-aid')).toBe(true);
     const stepSourceIds = res.checklist.flatMap((s) => s.sourceIds || []);

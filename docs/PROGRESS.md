@@ -41,7 +41,7 @@ Known repo hygiene issue (not changed, needs owner action): the git `origin` rem
 
 ---
 
-## Phase 2 — Honesty and security (app side done; workflow templates next)
+## Phase 2 — Honesty and security (done)
 
 **One backend for web and app (web side, commit `44903c5`).**
 - New `DELETE /api/user/account`: verifies the Firebase ID token, deletes the D1 rows (`user_queries`, then `users`), then deletes the Firebase user with the user's own ID token. 503 if D1 fails (Firebase untouched), 409 `requires_recent_login`, 502 if Firebase refuses. Verified: `tests/account_delete.test.ts` (5 tests, stubbed fetch).
@@ -67,7 +67,38 @@ Verified: `flutter analyze` → no issues; `flutter test` → **168 passed**. Ne
 
 Not verified yet: a device run against the live API with a real Firebase key (needs the key as a dart-define, which I don't have and won't ask for in chat), and Google sign-in on a device.
 
-Remaining in Phase 2: rewrite the overfit `workflow.ts` templates plus a no-assumed-facts test; Worker deprecation note; secrets doc for `FIREBASE_WEB_API_KEY` / `API_BASE_URL`.
+Worker deprecation notes (`flutter-app/scripts/worker*/DEPRECATED.md`) and the secrets doc (`FIREBASE_WEB_API_KEY`, `API_BASE_URL`) are done (commit `d4f874c`). The Worker is still deployed and unchanged; retiring it needs approval.
+
+**Workflow templates (done).** A probe sent 18 everyday questions through `retrieveHybrid` + `createLegalWorkflow`, the same path `/api/answer` uses. The templates were worse than "overfit":
+- "My neighbour hit me", "My landlord is asking me to leave", "how do I get my father's land in my name" and "Someone is cutting soil…" all got *"your family was forcibly evicted from your ancestral house without court order"*. Cause: land routing fired on any retrieved land-category provision.
+- A wife's dower question told a husband *"the husband has refused maintenance and dower"*.
+- A photo threat became *"extortion via social media… non-bailable"*. Assault always said *"knife… on the street"*; a stolen car was a "bike".
+- Unsourced numbers: Labour Act s.123 "30 working days on termination" (the corpus text has 7 and 10), operator hotline "121", and CrPC 154/54, Penal 324/380 named but not cited.
+- Four cited IDs were web-only aliases (`const-33-arrest`, `mflo-1961-9`, `cyber-pornography-8-2`, `land-crime-19-1`) that the app cannot open.
+
+Fixes in `src/lib/workflow.ts`:
+- Every summary now says what the citizen asked about and what the law says, in conditional form.
+- Weapon and vehicle words echo the citizen's own words.
+- Land templates require the citizen to raise a land matter (possession dispute, inheritance or mutation, soil cutting).
+- Assault and consumer intent understands everyday words ("hit", "slapped", "past its date", "মেয়াদ নেই", "less rice than I paid for").
+- The cited IDs are canonical and every number has a citation.
+
+Verified by the new `tests/workflow_no_assumed_facts.test.ts` (22 realistic bn, en and Banglish questions, including a follow-up). It checks that:
+- `findUngroundedClaims` finds nothing against the cited provisions;
+- no fact-asserting summary form appears;
+- no assumed fact appears unless the citizen said it (brother, 48 hours, 3 months, husband refused, evicted, knife, street, bike, father died, hack, Facebook, dredger, extortion);
+- every cited ID exists in the corpus;
+- routing is correct.
+
+Five assertions in `tests/workflow.test.ts` pinned the removed unsourced wording (`121`, the BRTA "lock" claim, the old legal-aid sentence). They now assert the behaviour instead: block the SIM through the operator with no invented number; the summary names the bike the user mentioned; the legal-aid route.
+
+Full web suite: **280 passed**, 1 skipped (opt-in live test); `tsc` and lint are clean.
+
+Left for Phase 3 (known gaps the probe showed):
+- Landlord eviction still retrieves Land Crime Act s.22, not the Premises Rent Control Act.
+- "My neighbour hit me" now routes to assault but asks for details first.
+- `isRights` still checks the dead alias `const-33-arrest` on retrieval candidates. Left unchanged on purpose, because making it live changes routing; to be evaluated with the eval set.
+
 
 ---
 

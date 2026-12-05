@@ -45,8 +45,8 @@ export function isWorkQuestion(text: string): boolean {
 
 export function isAssaultOrInjuryQuestion(text: string): boolean {
   return (
-    /\b(assault|beating|attack|attacked|stab|stabbed|stabbing|knife|churi\s+diye|blade|injured|injury|hurt|wound|wounded|mardhor|marpit|marpeet|aghat)\b/i.test(text) ||
-    /মারধর|আঘাত|কুপিয়েছে|কুপিয়ে|ছুরি\s*দিয়ে|চাকু|জখম|রক্তাক্ত|শারীরিক\s*নির্যাতন|হামলা|মারামারি|ছুরিকাঘাত/u.test(text)
+    /\b(assault|beating|attack|attacked|stab|stabbed|stabbing|knife|churi\s+diye|blade|injured|injury|hurt|wound|wounded|mardhor|marpit|marpeet|aghat|marse|mereche|beat|beaten|hit|hits|hitting|punch|punched|slap|slapped)\b/i.test(text) ||
+    /মারধর|আঘাত|কুপিয়েছে|কুপিয়ে|ছুরি\s*দিয়ে|চাকু|জখম|রক্তাক্ত|শারীরিক\s*নির্যাতন|হামলা|মারামারি|ছুরিকাঘাত|মেরেছে|থাপ্প(?:ড়|ড়)|ঘুষি/u.test(text)
   );
 }
 
@@ -72,8 +72,9 @@ export function isGdQuestion(text: string): boolean {
 
 export function isConsumerQuestion(text: string): boolean {
   return (
-    /\b(consumer|mrp|overcharge|expired|fake|refund|delivery|online\s+shop|fraud|cheating|dncrp)\b/i.test(text) ||
-    /ভোক্তা|অতিরিক্ত\s*দাম|মেয়াদোত্তীর্ণ|মেয়াদোত্তীর্ণ|ডেলিভারি|টাকা\s*ফেরত|নকল|ভেজাল|ওজনে\s*কম|পণ্য|প্রতারণা/u.test(text)
+    /\b(consumer|mrp|overcharge|expired|fake|refund|delivery|online\s+shop|fraud|cheating|dncrp|expiry|underweight|short\s*weight|short\s*measure)\b/i.test(text) ||
+    /\bpast\s+(?:its|the)\s+(?:expiry\s+)?date\b|\bless\b[\w\s]{0,20}\bthan\s+(?:i|we)\s+paid\b/i.test(text) ||
+    /মে(?:য়|য়)াদ\s*(?:নেই|শেষ|পার)|ভোক্তা|অতিরিক্ত\s*দাম|মেয়াদোত্তীর্ণ|মেয়াদোত্তীর্ণ|ডেলিভারি|টাকা\s*ফেরত|নকল|ভেজাল|ওজনে\s*কম|পণ্য|প্রতারণা/u.test(text)
   );
 }
 
@@ -115,6 +116,14 @@ export function isAmbiguousOrVagueQuery(text: string): boolean {
 
   return false;
 }
+
+// What the citizen must actually say for a land template to apply (see isLand below).
+const INHERITANCE_MUTATION_RE =
+  /বাবা\s*মারা|পিতা\s*মারা|মা\s*মারা|মারা\s*গেছেন?|ওয়ারিশ|ওয়ারিশান|নামজারি|মিউটেশন|উত্তরাধিকার|খতিয়ান\s*সংশোধন|বণ্টননামা|\b(?:inheritance|inherited|mutation|heirs?|successors?|passed\s*away|deceased)\b|\b(?:father|mother|parent)(?:['’]s|s)?\s+(?:land|property|plot)\b|\b(?:land|property|plot)\s+(?:in|into|to)\s+(?:my|our)\s+names?\b|\b(?:mara\s*geche|mara\s*gese|babar\s*jomi|mayer\s*jomi|jomi\s*nijer\s*name|namjari|warish|oarish)\b/i;
+const SOIL_CUTTING_RE =
+  /মাটি\s*কাটা|মাটি\s*কেটে|ড্রেজার|টপসয়েল|মাটি\s*ভরাট|বালু\s*ভরাট|\bsoil\s*cutting\b|\bcutting\s+(?:the\s+)?(?:top\s*)?soil\b|\bsoil\s+(?:is\s+being\s+|being\s+)?(?:cut|dug|excavated|removed)\b|\bdredg|\btopsoil\b|\bmati\s*kat/i;
+const POSSESSION_DISPUTE_RE =
+  /\b(?:dispossess\w*|evict\w*|kicked\s+(?:us\s+|me\s+)?out|encroach\w*|demolish\w*|demolition|(?:land|property)\s*grab\w*|grab\w*\s+(?:our|my|the)\s+(?:land|property|plot)|(?:take|took|taking|seize\w*|occup(?:y|ied|ying))\s+(?:away\s+)?(?:our|my|the)\s+(?:land|property|house|home|plot)|(?:land|property|house|plot)\s+(?:dispute|possession)|possession\s+of\s+(?:the\s+|our\s+|my\s+)?(?:land|property|house|plot))\b|দখল|বেদখল|উচ্ছেদ|বাস্তুচ্যুত|জোর\s*করে\s*(?:জমি|বাড়ি)|\b(?:dokhol|dakhal|uchhed|ucched)\b/i;
 
 export function createLegalWorkflow(
   request: AnswerRequest,
@@ -434,11 +443,15 @@ export function createLegalWorkflow(
       /দেনমোহর|ভরণপোষণ|ডিভোর্স|তালাক|পারিবারিক সহিংসতা|যৌতুক|বাবার বাড়ি|অপ্রাপ্তবয়স্ক|হেফাজত|স্ত্রী|স্বামী/u.test(effectiveQuery) ||
       candidateProvisions.some((p) => p.category === 'family' || p.categories?.includes('family')));
 
+  // Land templates apply only when the citizen raises a land matter (a possession dispute,
+  // inheritance/mutation or soil cutting). A retrieval hit alone, e.g. an easement section for
+  // "my neighbour hit me", must not put them into a land template that assumes an eviction.
+  const isInheritanceMutationQuery = INHERITANCE_MUTATION_RE.test(effectiveQuery);
+  const isSoilCuttingQuery = SOIL_CUTTING_RE.test(effectiveQuery);
+  const isPossessionDisputeQuery = POSSESSION_DISPUTE_RE.test(effectiveQuery);
   const isLand =
     !isLegalAid && !isRights && !isFamily &&
-    (/\b(land|property|topsoil|dredg|dispossess|evict|evicted|kicked\s*out|ancestral\s+house|homestead|deed|khotian|tenant|rent|demolition|possession)\b/i.test(effectiveQuery) ||
-      /কৃষিজমি|মাটি কাটা|ড্রেজার|টপসয়েল|ভরাট|দখল|বেদখল|উচ্ছেদ|খতিয়ান|দলিল|বাস্তুচ্যুত|বাড়িভাড়া|ভাড়াটিয়া|বসতবাড়ি|পৈতৃক/u.test(effectiveQuery) ||
-      (!/বাবার বাড়ি/u.test(effectiveQuery) && candidateProvisions.some((p) => p.category === 'land' || (p.categories?.includes('land') && p.actId?.includes('land')))));
+    (isInheritanceMutationQuery || isSoilCuttingQuery || isPossessionDisputeQuery);
 
   const isDigital =
     !isLegalAid && !isRights && !isFamily && !isLand &&
@@ -539,8 +552,8 @@ export function createLegalWorkflow(
         {
           id: 'step-wage-preserve-2',
           text: isBn
-            ? 'আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কার্যদিবস অথবা চাকরি শেষের ৩০ কার্যদিবস)।'
-            : 'Confirm whether the statutory payment deadline has lapsed (7 working days after wage period, or 30 working days upon termination).',
+            ? 'আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কার্যদিবস; ১০০০-এর বেশি শ্রমিক থাকলে ১০ কার্যদিবস)।'
+            : 'Confirm whether the statutory payment deadline has lapsed (7 working days after the wage period ends; 10 working days where more than 1,000 workers are employed).',
           sourceIds: ['labour-123'],
           condition: isBn ? 'ধারা ১২৩ এর সময়সীমা প্রযোজ্য' : 'Statutory time limits under Section 123 apply',
         },
@@ -708,8 +721,8 @@ export function createLegalWorkflow(
         problemSummary: {
           identifiedIssue: isBn ? 'ইপিজেড (EPZ) শ্রম অধিকার ও পাওনা' : 'EPZ Employment Rights & Wage Arrears',
           understanding: isBn
-            ? 'আপনি ইপিজেড কারখানায় কর্মরত ছিলেন এবং বকেয়া মজুরি দাবি করছেন। ইপিজেড প্রতিষ্ঠানগুলোর ক্ষেত্রে বাংলাদেশ ইপিজেড শ্রম আইন ২০১৯ প্রযোজ্য।'
-            : 'You were employed in an EPZ factory with wage arrears. EPZ establishments are governed by the specialized Bangladesh EPZ Labour Act 2019.',
+            ? 'আপনি ইপিজেড (EPZ)-এর কাজের কথা উল্লেখ করেছেন। ইপিজেড প্রতিষ্ঠানগুলোর ক্ষেত্রে বাংলাদেশ ইপিজেড শ্রম আইন, ২০১৯ প্রযোজ্য।'
+            : 'You mentioned work in an EPZ. EPZ establishments are governed by the Bangladesh EPZ Labour Act 2019.',
           additionalInfoNeeded: [],
         },
         plainLanguageExplanation: {
@@ -793,8 +806,8 @@ export function createLegalWorkflow(
         problemSummary: {
           identifiedIssue: isBn ? 'সরকারি চাকুরিজীবীদের চাকরি ও পাওনা বিধিমালা' : 'Civil Service Employment & Pay Regulations',
           understanding: isBn
-            ? 'আপনি সরকারি বা স্বায়ত্তশাসিত প্রতিষ্ঠানে কর্মরত। সরকারি কর্মচারীদের পাওনা ও চাকরির বিরোধ সাধারণ শ্রম আইনের পরিবর্তে সরকারি চাকরি বিধিমালা দ্বারা নিয়ন্ত্রিত হয়।'
-            : 'You are employed in government service. Civil service pay disputes fall under public service regulations and Administrative Tribunals.',
+            ? 'আপনি সরকারি বা স্বায়ত্তশাসিত প্রতিষ্ঠানের চাকরির কথা উল্লেখ করেছেন। সরকারি কর্মচারীদের পাওনা ও চাকরির বিরোধ সাধারণ শ্রম আইনের পরিবর্তে সরকারি চাকরি বিধিমালা দ্বারা নিয়ন্ত্রিত হয়।'
+            : 'You mentioned government service. Civil service pay disputes fall under public service rules and the Administrative Tribunal, not the general Labour Act.',
           additionalInfoNeeded: [],
         },
         plainLanguageExplanation: {
@@ -835,8 +848,8 @@ export function createLegalWorkflow(
       {
         id: 'step-wage-2',
         text: isBn
-          ? 'আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কার্যদিবস অথবা চাকরি শেষের ৩০ কার্যদিবস)।'
-          : 'Confirm whether the statutory payment deadline has lapsed (7 working days after wage period, or 30 working days upon termination).',
+          ? 'আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কার্যদিবস; ১০০০-এর বেশি শ্রমিক থাকলে ১০ কার্যদিবস)।'
+          : 'Confirm whether the statutory payment deadline has lapsed (7 working days after the wage period ends; 10 working days where more than 1,000 workers are employed).',
         sourceIds: ['labour-123'],
         condition: isBn ? 'ধারা ১২৩ এর সময়সীমা প্রযোজ্য' : 'Statutory time limits under Section 123 apply',
       },
@@ -862,8 +875,8 @@ export function createLegalWorkflow(
     const explanation: Claim[] = [
       {
         text: isBn
-          ? 'বাংলাদেশ শ্রম আইন, ২০০৬-এর ধারা ১২৩ অনুযায়ী নিয়মিত মজুরি মজুরিকাল শেষ হওয়ার পরবর্তী ৭ কার্যদিবসের মধ্যে পরিশোধ বাধ্যতামূলক। চাকরি অবসানের ক্ষেত্রে তা ৩০ কার্যদিবসের মধ্যে দিতে হয়।'
-          : 'Under Section 123 of the Bangladesh Labour Act 2006, wages must be paid within 7 working days following the end of the wage period (or 30 working days upon termination).',
+          ? 'বাংলাদেশ শ্রম আইন, ২০০৬-এর ধারা ১২৩ অনুযায়ী মজুরিকাল শেষ হওয়ার পরবর্তী ৭ কার্যদিবসের মধ্যে মজুরি পরিশোধ বাধ্যতামূলক (১০০০-এর বেশি শ্রমিক থাকলে ১০ কার্যদিবস)।'
+          : 'Under Section 123 of the Bangladesh Labour Act 2006, wages must be paid within 7 working days after the wage period ends (10 working days where more than 1,000 workers are employed).',
         sourceIds: ['labour-123'],
       },
       {
@@ -910,8 +923,8 @@ export function createLegalWorkflow(
       problemSummary: {
         identifiedIssue: isBn ? 'বকেয়া মজুরি ও শ্রম অধিকারের লঙ্ঘন' : 'Unpaid Wages & Statutory Labour Rights Violation',
         understanding: isBn
-          ? 'আমরা আপনার পরিস্থিতিটি যত্নসহকারে বিশ্লেষণ করেছি: আপনি কর্মস্থলে শ্রম দেওয়ার পর নির্ধারিত সময়ে আপনার বকেয়া মজুরি পাননি। এটি বাংলাদেশ শ্রম আইন অনুযায়ী একটি মৌলিক অধিকারের লঙ্ঘন এবং আপনি আপনার সম্পূর্ণ পাওনা আদায়ে আইনি পদক্ষেপ নেওয়ার পূর্ণ অধিকারী।'
-          : 'We have analyzed your situation: you have rendered work but your employer has failed to pay your wages on time. Under the Bangladesh Labour Act 2006, this is an actionable violation.',
+          ? 'আপনি বকেয়া মজুরি নিয়ে জানতে চেয়েছেন। বাংলাদেশ শ্রম আইন, ২০০৬ অনুযায়ী মজুরি নির্ধারিত সময়ের মধ্যে পরিশোধ করতে হয়; সময়মতো না পেলে পাওনা আদায়ে আপনি আইনি পদক্ষেপ নিতে পারেন।'
+          : 'You asked about unpaid wages. Under the Bangladesh Labour Act 2006, wages must be paid within a set time; if they are not, you can take legal steps to recover what you are owed.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -958,12 +971,12 @@ export function createLegalWorkflow(
   // DOMAIN 2: CONSUMER FRAUD, EXPIRED MEDICINE & STATUTORY REMEDIES
   // -------------------------------------------------------------
   if (isConsumer) {
-    const isExpired = /মেয়াদোত্তীর্ণ|মেয়াদ উত্তীর্ণ|তারিখ পার|date\s*over|expired|ঔষধ|ওষুধ|medicine|ফার্মেসি/i.test(effectiveQuery);
+    const isExpired = /মে(?:য়|য়)াদ\s*(?:নেই|শেষ|পার)|\bpast\s+(?:its|the)\s+(?:expiry\s+)?date\b|expiry|মেয়াদোত্তীর্ণ|মেয়াদ উত্তীর্ণ|তারিখ পার|date\s*over|expired|ঔষধ|ওষুধ|medicine|ফার্মেসি/i.test(effectiveQuery);
     const isMixingFoodHarmful = /খাদ্যে\s*মিশ্রণ|নিষিদ্ধ\s*উপাদান|রাসায়নিক\s*মেশানো|বিষাক্ত\s*উপাদান|formalin|toxic\s*chemical/i.test(effectiveQuery);
     const isAdulteration = !isExpired && (/ভেজাল|adulterat/i.test(effectiveQuery) || isMixingFoodHarmful);
     const isCounterfeit = /নকল|জাল|fake|duplicate|counterfeit/i.test(effectiveQuery);
     const isShortMeasure = /পরিমাপে কম|কম পরিমাপ|তেল কম|পেট্রোল\s*পাম্প|মিটার\s*কারচুপি|short\s*measure|fuel\s*fraud/i.test(effectiveQuery);
-    const isShortWeight = !isShortMeasure && /ওজনে কম|কম ওজন|বাটখারা|স্কেল|short\s*weight/i.test(effectiveQuery);
+    const isShortWeight = !isShortMeasure && /ওজনে কম|কম ওজন|বাটখারা|স্কেল|short\s*weight|underweight|\bless\b[\w\s]{0,20}\bthan\s+(?:i|we)\s+paid\b/i.test(effectiveQuery);
 
     const checklist: ChecklistStep[] = [];
     if (isExpired) {
@@ -1149,31 +1162,31 @@ export function createLegalWorkflow(
 
     const understandingText = isBn
       ? isExpired
-        ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: ফার্মেসি থেকে মেয়াদোত্তীর্ণ ওষুধ বিক্রয় করা হয়েছে। ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯ অনুযায়ী এটি সরাসরি শাস্তিযোগ্য অপরাধ এবং আপনি প্রতিকার পাওয়ার অধিকারী।'
+        ? 'আপনি মেয়াদোত্তীর্ণ ওষুধ বা পণ্য বিক্রি নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯ অনুযায়ী মেয়াদোত্তীর্ণ পণ্য বা ওষুধ বিক্রি শাস্তিযোগ্য অপরাধ, এবং ক্রেতা হিসেবে আপনি অভিযোগ করতে পারেন।'
         : isMixingFoodHarmful
-        ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: খাদ্যপণ্যে নিষিদ্ধ ক্ষতিকর উপাদান মিশ্রণ করা হয়েছে। ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯-এর ধারা ৪২ অনুযায়ী এটি ৩ বছরের কারাদণ্ডযোগ্য অপরাধ।'
+        ? 'আপনি খাদ্যপণ্যে ক্ষতিকর বা নিষিদ্ধ উপাদান মেশানো নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৪২ অনুযায়ী এটি শাস্তিযোগ্য অপরাধ।'
         : isAdulteration
-        ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: জ্ঞাতসারে ভেজাল পণ্য বা ওষুধ বিক্রয় করা হয়েছে। ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯-এর ধারা ৪১ অনুযায়ী এটি সরাসরি শাস্তিযোগ্য অপরাধ।'
+        ? 'আপনি ভেজাল পণ্য বা ওষুধ বিক্রি নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৪১ অনুযায়ী জেনেশুনে ভেজাল পণ্য বা ওষুধ বিক্রি শাস্তিযোগ্য অপরাধ।'
         : isCounterfeit
-        ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: পণ্যের নকল প্রস্তুত/উৎপাদন বা বিক্রয়ের ঘটনা ঘটেছে। ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯-এর ধারা ৫০ এবং দণ্ডবিধির ধারা ৪৮৬ অনুযায়ী আপনি আইনগত ব্যবস্থা গ্রহণের অধিকারী।'
+        ? 'আপনি নকল পণ্য তৈরি বা বিক্রি নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৫০ এবং দণ্ডবিধির ধারা ৪৮৬ অনুযায়ী এর বিরুদ্ধে আইনগত ব্যবস্থা নেওয়া যায়।'
         : isShortMeasure
-        ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: পেট্রোল পাম্প বা প্রতিষ্ঠানে পরিমাপে কম দেওয়া হয়েছে। ভোক্তা অধিকার সংরক্ষণ আইনের ধারা ৪৮ অনুযায়ী এটি শাস্তিযোগ্য অপরাধ।'
+        ? 'আপনি পরিমাপে কম দেওয়া নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইনের ধারা ৪৮ অনুযায়ী পরিমাপে কারচুপি শাস্তিযোগ্য অপরাধ।'
         : isShortWeight
-        ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: পণ্যের ওজনে কম দেওয়া হয়েছে। ভোক্তা অধিকার সংরক্ষণ আইনের ধারা ৪৬ অনুযায়ী এটি শাস্তিযোগ্য অপরাধ।'
-        : 'আমরা আপনার বিষয়টি যত্নসহকারে পর্যালোচনা করেছি: আপনি অর্থ পরিশোধের পরও প্রতিশ্রুত পণ্য পাননি অথবা প্রতারণার শিকার হয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯ অনুযায়ী ক্রেতা হিসেবে আপনি সম্পূর্ণ সুরক্ষিত এবং ক্ষতিপূরণ পাওয়ার অধিকারী।'
+        ? 'আপনি ওজনে কম দেওয়া নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইনের ধারা ৪৬ অনুযায়ী ওজনে কারচুপি শাস্তিযোগ্য অপরাধ।'
+        : 'টাকা দেওয়ার পরও প্রতিশ্রুত পণ্য বা সেবা না পেলে ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯ অনুযায়ী ক্রেতা হিসেবে আপনি অভিযোগ করে প্রতিকার চাইতে পারেন।'
       : isExpired
-      ? 'We have reviewed your situation: the pharmacy sold expired medicine. Under the Consumers’ Right Protection Act 2009, this is a clear penal offense and you are entitled to statutory remedies.'
+      ? 'You asked about expired medicine or goods being sold. Under the Consumers’ Right Protection Act 2009, selling expired goods or medicine is an offence, and as a buyer you can file a complaint.'
       : isMixingFoodHarmful
-      ? 'We have reviewed your situation: prohibited harmful substances were mixed into food products. Under Section 42 of the Consumers’ Right Protection Act 2009, this is punishable with up to 3 years imprisonment.'
+      ? 'You asked about harmful or banned substances mixed into food. Under Section 42 of the Consumers’ Right Protection Act 2009, this is an offence.'
       : isAdulteration
-      ? 'We have reviewed your situation: adulterated goods or medicines were knowingly sold. Under Section 41 of the Consumers’ Right Protection Act 2009, this is a penal offense.'
+      ? 'You asked about adulterated goods or medicine being sold. Under Section 41 of the Consumers’ Right Protection Act 2009, knowingly selling adulterated goods or medicine is an offence.'
       : isCounterfeit
-      ? 'We have reviewed your situation: counterfeit goods manufacture or sale has occurred. Under Section 50 of the Consumers’ Right Protection Act 2009 and Penal Code Section 486, you are entitled to statutory redress.'
+      ? 'You asked about counterfeit goods being made or sold. Section 50 of the Consumers’ Right Protection Act 2009 and Penal Code Section 486 allow legal action against this.'
       : isShortMeasure
-      ? 'We have reviewed your situation: short measure in volume or liquids has occurred. Under Section 48 of the Consumers’ Right Protection Act 2009, this is a penal offense.'
+      ? 'You asked about being given short measure. Under Section 48 of the Consumers’ Right Protection Act 2009, cheating on measures is an offence.'
       : isShortWeight
-      ? 'We have reviewed your situation: short weight was delivered in goods. Under Section 46 of the Consumers’ Right Protection Act 2009, this is a penal offense.'
-      : 'We have reviewed your situation: you have paid for goods that were not delivered as agreed. Under the Consumers’ Right Protection Act 2009, you are legally entitled to remedies and statutory compensation.';
+      ? 'You asked about being given short weight. Under Section 46 of the Consumers’ Right Protection Act 2009, cheating on weights is an offence.'
+      : 'If you paid but did not receive the goods or service as promised, the Consumers’ Right Protection Act 2009 lets you file a complaint and seek a remedy.';
 
     return {
       schemaVersion: 1,
@@ -1276,6 +1289,11 @@ export function createLegalWorkflow(
         (priorIssue?.includes('theft') ?? false) ||
         isTheftOrLossQuestion(combinedMsg));
 
+    // Echo the citizen's own words: name a bike or a weapon only if they did.
+    const saidBike = /\b(bike|motorbike|motorcycle|scooter)\b|বাইক|মোটরসাইকেল/i.test(effectiveQuery);
+    const vehicleWordBn = saidBike ? 'বাইক' : 'যানবাহন';
+    const vehicleWordEn = saidBike ? 'motorbike' : 'vehicle';
+    const saidWeapon = /\b(knife|blade|weapon|machete|churi\s+diye|chaku|dao)\b|ছুরি|চাকু|অস্ত্র|কুপি/i.test(effectiveQuery);
     const hasVehicleInQuery = /\b(bike|motorbike|motorcycle|scooter|gari|car|cycle|bicycle|cng|বাইক|মোটরসাইকেল|গাড়ি|স্কুটার|সাইকেল|যানবাহন)\b/i.test(originalMessage);
     const hasShopInQuery = /\b(dokan|shop|store|maal|goods|inventory|bazar|market|ব্যবসা|দোকান|মালামাল|মাল|গুদাম)\b/i.test(originalMessage);
     const hasMobileInQuery = /\b(mobile|phone|handset|imei|sim|মোবাইল|ফোন|হ্যান্ডসেট|সিম)\b/i.test(originalMessage);
@@ -1374,7 +1392,7 @@ export function createLegalWorkflow(
             text: isBn
               ? 'সংশ্লিষ্ট এলাকার থানার ভারপ্রাপ্ত কর্মকর্তা (OC) বরাবর ফৌজদারি কার্যবিধির ১৫৪ ধারা অনুযায়ী নিয়মিত এজাহার (FIR) দায়ের করুন।'
               : 'Lodge a formal First Information Report (FIR) under CrPC Section 154 addressed to the Officer-in-Charge (OC) of the local police station.',
-            sourceIds: ['penal-323', 'police-44-gd'],
+            sourceIds: ['crpc-154', 'penal-323', 'police-44-gd'],
             officeId: policeGdOffice.id,
           },
           {
@@ -1440,8 +1458,8 @@ export function createLegalWorkflow(
               ? ['বিআরটিএ রেজিস্ট্রেশন সার্টিফিকেট / ব্লু-বুক', 'ইঞ্জিন ও চেসিস নম্বর সম্বলিত কর টোকেন / রসিদ', 'জাতীয় পরিচয়পত্র (NID)']
               : ['BRTA Registration Smart Card / Blue Book', 'Tax token with Engine & Chassis numbers', 'National ID (NID)'],
             helpfulEvidence: isBn
-              ? ['বাইক ক্রয়ের রসিদ বা শোরুম ক্যাশ মেমো', 'বাইকের স্পষ্ট ছবি (রঙ ও শনাক্তকরণ চিহ্ন)']
-              : ['Original sales receipt / invoice', 'Clear photograph of the motorbike'],
+              ? ['যানবাহন ক্রয়ের রসিদ বা শোরুম ক্যাশ মেমো', 'যানবাহনের স্পষ্ট ছবি (রঙ ও শনাক্তকরণ চিহ্ন)']
+              : ['Original sales receipt / invoice', 'Clear photograph of the vehicle'],
           },
           {
             id: 'step-vehicle-2',
@@ -1485,8 +1503,8 @@ export function createLegalWorkflow(
           {
             id: 'step-theft-2',
             text: isBn
-              ? 'মোবাইল অপারেটরের হেল্পলাইনে (১২১) কল করে চুরি হওয়া সিম কার্ডটি সাময়িক বন্ধ (Bar/Deactivate) করুন।'
-              : 'Call your mobile operator hotline (121) immediately to suspend the stolen SIM card and prevent unauthorized OTP access.',
+              ? 'মোবাইল অপারেটরের হেল্পলাইনে কল করে বা কাস্টমার কেয়ারে গিয়ে চুরি হওয়া সিম কার্ডটি দ্রুত বন্ধ (Bar/Deactivate) করুন।'
+              : 'Call your mobile operator’s helpline or visit its customer care to block the stolen SIM card quickly, so it cannot be used for OTP fraud.',
             sourceIds: ['penal-379'],
             condition: isBn ? 'আর্থিক ও পরিচয় জালিয়াতি রোধ' : 'Prevent OTP and financial fraud',
           },
@@ -1584,22 +1602,22 @@ export function createLegalWorkflow(
             text: isBn
               ? 'দণ্ডবিধি, ১৮৬০-এর ধারা ৩২৩ ও ৩২৪ অনুযায়ী ধারালো অস্ত্র বা ছুরি দিয়ে কাউকে শারীরিক আঘাত বা জখম করা একটি আমলযোগ্য গুরুতর ফৌজদারি অপরাধ।'
               : 'Under Sections 323 and 324 of the Penal Code 1860, voluntarily causing hurt by dangerous weapons or cutting instruments is a serious cognizable crime.',
-            sourceIds: ['penal-323'],
+            sourceIds: ['penal-323', 'penal-324'],
           },
           {
             text: isBn
               ? 'ফৌজদারি কার্যবিধি ১৫৪ ধারা অনুযায়ী থানার ভারপ্রাপ্ত কর্মকর্তা আমলযোগ্য অপরাধের এজাহার (FIR) নথিভুক্ত করতে বাধ্য এবং ধারা ৫৪ অনুযায়ী পরোয়ানা ছাড়াই আসামিকে গ্রেফতারের ক্ষমতা রাখেন।'
               : 'Under CrPC Section 154, the Officer-in-Charge is required to record an FIR for cognizable crimes and possesses statutory power under Section 54 to arrest suspects without a warrant.',
-            sourceIds: ['police-44-gd'],
+            sourceIds: ['crpc-154', 'crpc-54', 'police-44-gd'],
           },
         ]
       : isVehicleTheft
       ? [
           {
             text: isBn
-              ? 'দণ্ডবিধি, ১৮৬০-এর ধারা ৩৭৯ অনুযায়ী কারো সম্মতি ছাড়া মোটরসাইকেল বা যেকোনো যানবাহন নিয়ে যাওয়া চুরির অপরাধ, যাতে ৩ বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে। তালা ভেঙে গ্যারেজ বা বাড়ি থেকে নিলে ধারা ৩৮০-তে ৭ বছর পর্যন্ত কারাদণ্ড হতে পারে।'
-              : 'Under Section 379 of the Penal Code 1860, stealing a motorbike or vehicle is a criminal theft punishable with up to 3 years imprisonment or fine (or up to 7 years under Section 380 if stolen from a garage or building).',
-            sourceIds: ['penal-379'],
+              ? 'দণ্ডবিধি, ১৮৬০-এর ধারা ৩৭৯ অনুযায়ী কারো সম্মতি ছাড়া যেকোনো যানবাহন নিয়ে যাওয়া চুরির অপরাধ, যাতে ৩ বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে। তালা ভেঙে গ্যারেজ বা বাড়ি থেকে নিলে ধারা ৩৮০-তে ৭ বছর পর্যন্ত কারাদণ্ড হতে পারে।'
+              : 'Under Section 379 of the Penal Code 1860, stealing a vehicle is a criminal theft punishable with up to 3 years imprisonment or fine (or up to 7 years under Section 380 if stolen from a garage or building).',
+            sourceIds: ['penal-379', 'penal-380'],
           },
           {
             text: isBn
@@ -1775,12 +1793,16 @@ export function createLegalWorkflow(
           : 'Criminal Intimidation & Personal Security Threat',
         understanding: isAssault
           ? isBn
-            ? 'খুবই দুঃখজনক ও ভীতিকর একটি ঘটনা। আপনার ওপর রাস্তায় ছুরি বা মারাত্মক অস্ত্র দিয়ে হামলা ও আঘাত করা অত্যন্ত গুরুতর ফৌজদারি অপরাধ। এই মুহূর্তে আপনার শারীরিক নিরাপত্তা ও সুচিকিৎসাই সবচেয়ে বড় অগ্রাধিকার। হাসপাতালে চিকিৎসা নিলে তৈরি হওয়া ইনজুরি রিপোর্টই আদালতের প্রধান অকাট্য প্রমাণ হবে, যার ভিত্তিতে পুলিশ আসামিকে দ্রুত গ্রেফতার করতে পারবে। চলুন দেখে নিই এখন কী করতে হবে:'
-            : 'I am very sorry you had to experience this. Being physically attacked or wounded with a knife or dangerous weapon is a traumatic ordeal and a serious criminal offense under the Penal Code 1860. Right now, your personal health, safety, and proper medical treatment are the highest priorities. Obtaining an official hospital injury certificate gives police the primary statutory evidence to arrest the assailant. Here is the immediate checklist:'
+            ? saidWeapon
+              ? 'খুবই দুঃখজনক ও ভীতিকর একটি ঘটনা। ছুরি বা মারাত্মক অস্ত্র দিয়ে আঘাত করা দণ্ডবিধি, ১৮৬০ অনুযায়ী গুরুতর ফৌজদারি অপরাধ। এই মুহূর্তে আপনার নিরাপত্তা ও চিকিৎসাই সবচেয়ে বড় অগ্রাধিকার। হাসপাতাল থেকে নেওয়া ইনজুরি সার্টিফিকেট পুলিশের কাছে গুরুত্বপূর্ণ প্রমাণ। চলুন দেখি কী করতে হবে:'
+              : 'খুবই দুঃখজনক ও ভীতিকর একটি ঘটনা। কাউকে মারধর বা আঘাত করা দণ্ডবিধি, ১৮৬০ অনুযায়ী ফৌজদারি অপরাধ। এই মুহূর্তে আপনার নিরাপত্তা ও চিকিৎসাই সবচেয়ে বড় অগ্রাধিকার। আঘাত থাকলে হাসপাতাল থেকে নেওয়া ইনজুরি সার্টিফিকেট পুলিশের কাছে গুরুত্বপূর্ণ প্রমাণ। চলুন দেখি কী করতে হবে:'
+            : saidWeapon
+              ? 'I am very sorry this happened. Attacking someone with a knife or other dangerous weapon is a serious criminal offence under the Penal Code 1860. Right now, your safety and medical treatment come first. A hospital injury certificate is important evidence for the police. Here is what to do:'
+              : 'I am very sorry this happened. Attacking or hurting someone is a criminal offence under the Penal Code 1860. Right now, your safety and medical treatment come first. If you were injured, a hospital injury certificate is important evidence for the police. Here is what to do:'
           : isVehicleTheft
           ? isBn
-            ? 'খুবই মন খারাপ করা ঘটনা। আপনার বাইকটি চুরি হওয়া অনেক বড় একটি দুশ্চিন্তার বিষয়। তবে দ্রুত সঠিক কিছু আইনি পদক্ষেপ নিলে বাইকটি ট্র্যাক ও উদ্ধার করার সম্ভাবনা সবচেয়ে বেশি থাকে। বাইক বা যানবাহন চুরির ক্ষেত্রে পুলিশ তাৎক্ষণিক ওয়্যারলেস বার্তার (W/T alert) মাধ্যমে সব হাইওয়ে চেকপোস্টে গাড়ির নম্বর ছড়িয়ে দেয় এবং বিআরটিএ ডেটাবেজে গাড়িটি লক করা যায় যাতে কেউ এটি বিক্রি বা রেজিস্ট্রেশন বদল করতে না পারে। চলুন দেখি ধাপে ধাপে কী করতে হবে:'
-            : 'I am really sorry to hear that. Having your bike stolen is deeply upsetting and disruptive. Taking prompt, strategic legal steps right now maximizes the chance of tracking and recovering it. When vehicle theft is reported, police broadcast an immediate wireless alert across highway checkpoints and you can lock its registration in the BRTA system to prevent unauthorized resale or transfer. Here is what you should do step-by-step:'
+            ? `খুবই মন খারাপ করা ঘটনা। আপনার ${vehicleWordBn} চুরি হওয়া বড় দুশ্চিন্তার বিষয়। দ্রুত থানায় জানালে এবং কাগজপত্র হাতের কাছে রাখলে ${vehicleWordBn} খুঁজে পাওয়ার সম্ভাবনা বাড়ে। চলুন দেখি ধাপে ধাপে কী করতে হবে:`
+            : `I am really sorry to hear that. Having your ${vehicleWordEn} stolen is upsetting. Reporting it to the police quickly, with its papers ready, improves the chance of finding it. Here is what to do step by step:`
           : isShopTheft
           ? isBn
             ? 'খুবই উদ্বেগজনক একটি ঘটনা। আপনার দোকান বা ব্যবসা প্রতিষ্ঠান থেকে মালামাল চুরি হওয়া একটি বড় অর্থনৈতিক আঘাত। তবে ভালো খবর হলো, আইনের চোখে এটি একটি মারাত্মক আমলযোগ্য অপরাধ (দণ্ডবিধি ৩৮০ ধারা), যার কারণে পুলিশ আদালতের অনুমতির অপেক্ষা না করেই সরাসরি চোর ধরতে অভিযান চালাতে পারে এবং চোরাই মাল উদ্ধারে ব্যবস্থা নিতে পারে। মালামাল ফেরত পেতে দ্রুত এই পদক্ষেপগুলো নেওয়া দরকার:'
@@ -1824,12 +1846,12 @@ export function createLegalWorkflow(
           : 'Penal Code 1860 (Section 503/507) & Statutory GD Provisions',
         meaning: isAssault
           ? isBn
-            ? 'সহজ ভাষায় বললে, রাস্তায় ছুরি বা অস্ত্র দিয়ে আঘাত করা মারাত্মক ফৌজদারি অপরাধ। এ ধরনের আমলযোগ্য অপরাধে পুলিশ কোনো পরোয়ানা ছাড়াই আসামিকে গ্রেফতারের ক্ষমতা রাখে। আপনার এক নম্বর জরুরি কাজ হলো নিকটস্থ সরকারি হাসপাতালে চিকিৎসা নিয়ে ইনজুরি সার্টিফিকেট সংগ্রহ করা; এটিই মামলার প্রধান দলিল। এরপর থানায় ওসির বরাবরে নিয়মিত এজাহার (FIR) দাখিল করলে পুলিশ তাৎক্ষণিক তদন্ত ও আসামি গ্রেফতার শুরু করতে পারবে।'
-            : 'In plain language, assaulting anyone with a knife or dangerous weapon is a serious cognizable crime. Police have statutory powers to arrest the assailant without warrant under CrPC Section 54. Your first priority is getting treated at a government hospital to obtain a certified injury report, which is essential evidence. Filing an FIR mandates immediate police investigation.'
+            ? 'সহজ ভাষায় বললে, ইচ্ছাকৃতভাবে কাউকে আঘাত করা দণ্ডবিধি, ১৮৬০ অনুযায়ী অপরাধ, আর অস্ত্র ব্যবহার করলে তা আরও গুরুতর। প্রথম কাজ হলো সরকারি হাসপাতালে চিকিৎসা নিয়ে ইনজুরি সার্টিফিকেট (জখমের সনদ) সংগ্রহ করা, যা গুরুত্বপূর্ণ প্রমাণ। থানায় এজাহার (FIR, ফৌজদারি কার্যবিধির ধারা ১৫৪) করলে পুলিশ তদন্ত শুরু করে; গুরুতর অপরাধে পুলিশ পরোয়ানা ছাড়াই গ্রেফতার করতে পারে (ধারা ৫৪)।'
+            : 'In plain language, hurting someone on purpose is a crime under the Penal Code 1860, and more serious when a weapon is used. Your first priority is treatment at a government hospital and a certified injury report, which is key evidence. Filing an FIR (CrPC Section 154) starts a police investigation; in serious cases the police can arrest without a warrant (CrPC Section 54).'
           : isVehicleTheft
           ? isBn
-            ? 'সহজ কথায় বললে, আপনার অনুমতি ছাড়া বাইক নিয়ে যাওয়া দণ্ডবিধির ৩৭৯ ধারায় শাস্তিযোগ্য ফৌজদারি অপরাধ (Theft), যাতে সর্বোচ্চ ৩ বছর পর্যন্ত কারাদণ্ড বা জরিমানা হতে পারে। আর যদি বাড়ি, গ্যারেজ বা প্রতিষ্ঠান থেকে তালা কেটে বা ভেঙে নেওয়া হয়, তবে ৩৮০ ধারায় ৭ বছর পর্যন্ত জেল হতে পারে। আপনার সবচেয়ে জরুরি কাজ হলো দেরি না করে যে এলাকা থেকে বাইক চুরি হয়েছে, সেই এলাকার থানায় গিয়ে সাধারণ ডায়েরি (GD) বা এজাহার দায়ের করা। থানার ডিউটি অফিসারকে বাইকের রেজিস্ট্রেশন, ইঞ্জিন ও চেসিস নম্বর দিলে তারা সব চেকপোস্টে মেসেজ পাঠিয়ে গাড়ি উদ্ধারে অভিযান শুরু করতে পারে।'
-            : 'In plain terms, stealing your motorbike without permission is a serious criminal offense under Section 379 of the Penal Code (punishable with up to 3 years imprisonment or fine), and under Section 380 (up to 7 years) if stolen from a building or locked garage. Your first priority is lodging a GD or FIR at the local police station with your registration, engine, and chassis numbers so police can alert highway checkpoints and trace the vehicle.'
+            ? 'সহজ কথায় বললে, আপনার অনুমতি ছাড়া যানবাহন নিয়ে যাওয়া দণ্ডবিধির ৩৭৯ ধারায় শাস্তিযোগ্য ফৌজদারি অপরাধ (Theft), যাতে সর্বোচ্চ ৩ বছর পর্যন্ত কারাদণ্ড বা জরিমানা হতে পারে। আর যদি বাড়ি, গ্যারেজ বা প্রতিষ্ঠান থেকে তালা কেটে বা ভেঙে নেওয়া হয়, তবে ৩৮০ ধারায় ৭ বছর পর্যন্ত জেল হতে পারে। আপনার সবচেয়ে জরুরি কাজ হলো দেরি না করে যে এলাকা থেকে বাইক চুরি হয়েছে, সেই এলাকার থানায় গিয়ে সাধারণ ডায়েরি (GD) বা এজাহার দায়ের করা। থানার ডিউটি অফিসারকে বাইকের রেজিস্ট্রেশন, ইঞ্জিন ও চেসিস নম্বর দিলে তারা সব চেকপোস্টে মেসেজ পাঠিয়ে গাড়ি উদ্ধারে অভিযান শুরু করতে পারে।'
+            : 'In plain terms, taking your vehicle without permission is a serious criminal offense under Section 379 of the Penal Code (punishable with up to 3 years imprisonment or fine), and under Section 380 (up to 7 years) if stolen from a building or locked garage. Your first priority is lodging a GD or FIR at the local police station with your registration, engine, and chassis numbers so police can alert highway checkpoints and trace the vehicle.'
           : isShopTheft
           ? isBn
             ? 'সহজ কথায়, দোকান বা যেকোনো ব্যবসা প্রতিষ্ঠান থেকে মালামাল চুরি সাধারণ চুরির চেয়ে বেশি গুরুতর—এটি দণ্ডবিধির ৩৮০ ধারার আওতায় পড়ে এবং এতে সর্বোচ্চ ৭ বছরের জেল হতে পারে। আপনার প্রথম কাজ হলো দোকানের চুরি হওয়া মালামালের সুনির্দিষ্ট তালিকা তৈরি করা, সিসিটিভি ফুটেজ থাকলে তা ব্যাকআপ নেওয়া এবং নিকটস্থ থানায় ওসির বরাবরে সরাসরি এজাহার (FIR) বা সাধারণ ডায়েরি (GD) দায়ের করা। পুলিশ এই ধারায় সরাসরি মামলা নিয়ে আসামি গ্রেফতার ও মালামাল উদ্ধারে অভিযান চালাতে আইনত বাধ্য।'
@@ -1947,8 +1969,8 @@ export function createLegalWorkflow(
             : 'Would you like to prepare a formal First Information Report (FIR) petition addressed to the Police Station (OC)?'
           : isVehicleTheft
           ? isBn
-            ? 'আপনি কি থানায় বাইক চুরির আনুষ্ঠানিক সাধারণ ডায়েরি (GD) করার জন্য একটি লিখিত দরখাস্ত প্রস্তুত করতে চান?'
-            : 'Would you like to prepare an official General Diary (GD) application addressed to the Officer-in-Charge (OC) for your stolen bike?'
+            ? 'আপনি কি থানায় যানবাহন চুরির আনুষ্ঠানিক সাধারণ ডায়েরি (GD) করার জন্য একটি লিখিত দরখাস্ত প্রস্তুত করতে চান?'
+            : 'Would you like to prepare an official General Diary (GD) application addressed to the Officer-in-Charge (OC) for your stolen vehicle?'
           : isShopTheft
           ? isBn
             ? 'আপনি কি দোকান থেকে মালামাল চুরির ঘটনায় থানায় এজাহার (FIR) বা সাধারণ ডায়েরি (GD) দাখিল করার জন্য একটি আনুষ্ঠানিক দরখাস্ত প্রস্তুত করতে চান?'
@@ -1972,7 +1994,7 @@ export function createLegalWorkflow(
           : isVehicleTheft
           ? isBn
             ? 'মোটরসাইকেল / বাইক চুরির সাধারণ ডায়েরি (GD) আবেদন'
-            : 'Police General Diary (GD) Application for Stolen Motorbike'
+            : 'Police General Diary (GD) Application for Stolen Motorbike / Vehicle'
           : isShopTheft
           ? isBn
             ? 'দোকানে মালামাল চুরির এজাহার / সাধারণ ডায়েরি (GD) আবেদন'
@@ -1994,8 +2016,8 @@ export function createLegalWorkflow(
             : 'MyLaws will generate a structured legal First Information Report (FIR) application for the Thana Officer-in-Charge (OC), detailing the weapon assault and injury, exportable as an official A4 PDF.'
           : isVehicleTheft
           ? isBn
-            ? 'MyLaws আপনার বাইকের রেজিস্ট্রেশন নম্বর, ইঞ্জিন ও চেসিস নম্বর এবং চুরির সময়ের বিবরণ দিয়ে থানার ভারপ্রাপ্ত কর্মকর্তা (OC) বরাবর একটি পরিচ্ছন্ন জিডি দরখাস্ত তৈরি করবে। আপনি সরাসরি সম্পাদনা করে প্রিন্ট-রেডি A4 PDF ডাউনলোড করতে পারবেন।'
-            : 'MyLaws will generate an official police GD application detailing the motorbike registration, engine and chassis numbers, and incident timeline, exportable as a print-ready A4 PDF.'
+            ? 'MyLaws আপনার যানবাহনের রেজিস্ট্রেশন নম্বর, ইঞ্জিন ও চেসিস নম্বর এবং চুরির সময়ের বিবরণ দিয়ে থানার ভারপ্রাপ্ত কর্মকর্তা (OC) বরাবর একটি পরিচ্ছন্ন জিডি দরখাস্ত তৈরি করবে। আপনি সরাসরি সম্পাদনা করে প্রিন্ট-রেডি A4 PDF ডাউনলোড করতে পারবেন।'
+            : 'MyLaws will generate an official police GD application detailing the vehicle registration, engine and chassis numbers, and incident timeline, exportable as a print-ready A4 PDF.'
           : isShopTheft
           ? isBn
             ? 'MyLaws আপনার দোকানের নাম, ঠিকানা, চুরি হওয়া পণ্যের তালিকা ও আনুমানিক মূল্যের ভিত্তিতে থানায় ওসির বরাবরে দাখিলের জন্য একটি সুনির্দিষ্ট অভিযোগপত্র খসড়া তৈরি করবে। আপনি সরাসরি বাংলায় সম্পাদনা করে প্রিন্ট-রেডি A4 PDF ডাউনলোড করতে পারবেন।'
@@ -2017,8 +2039,8 @@ export function createLegalWorkflow(
             : ['Assailant name/identity (if known)', 'Exact road/place and witness details']
           : isVehicleTheft
           ? isBn
-            ? ['বাইকের রেজিস্ট্রেশন নম্বর (যেমন: ঢাকা মেট্রো-হ-১২-৩৪৫৬), ইঞ্জিন ও চেসিস নম্বর', 'ঘটনাস্থল (কোন সড়ক, দোকান বা গ্যারেজ থেকে নেওয়া হয়েছে)']
-            : ['Motorbike registration number, engine & chassis numbers', 'Incident location/street']
+            ? ['যানবাহনের রেজিস্ট্রেশন নম্বর (যেমন: ঢাকা মেট্রো-হ-১২-৩৪৫৬), ইঞ্জিন ও চেসিস নম্বর', 'ঘটনাস্থল (কোন সড়ক, দোকান বা গ্যারেজ থেকে নেওয়া হয়েছে)']
+            : ['Vehicle registration number, engine & chassis numbers', 'Incident location/street']
           : isShopTheft
           ? isBn
             ? ['দোকানের নাম ও সুনির্দিষ্ট ঠিকানা', 'চুরি হওয়া মালামালের আনুমানিক তালিকা ও মূল্য', 'ঘটনার সময় ও সিসিটিভি ক্যামেরার তথ্য']
@@ -2042,9 +2064,7 @@ export function createLegalWorkflow(
   // DOMAIN 4: LAND & PROPERTY (Land Crime Prevention Act 2023, SRA 1877)
   // -------------------------------------------------------------
   if (isLand) {
-    const isInheritanceMutation =
-      /বাবা\s*মারা|পিতা\s*মারা|মারা\s*গেছেন?|ওয়ারিশ|ওয়ারিশান|নামজারি|মিউটেশন|উত্তরাধিকার|খতিয়ান\s*সংশোধন|বণ্টননামা|inheritance|mutation|heir|successor|passed\s*away|deceased\s*father/i.test(effectiveQuery) ||
-      (/\b(mara\s*geche|mara\s*gese|babar\s*jomi|jomi\s*nijer\s*name)\b/i.test(effectiveQuery));
+    const isInheritanceMutation = isInheritanceMutationQuery;
 
     if (isInheritanceMutation) {
       return {
@@ -2120,8 +2140,8 @@ export function createLegalWorkflow(
         problemSummary: {
           identifiedIssue: isBn ? 'বাবার জমি ওয়ারিশ সূত্রে নামজারি' : 'Inheritance Land Mutation & Title Transfer',
           understanding: isBn
-            ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: বাবার মৃত্যুর পর তার নামীয় জমি ওয়ারিশ হিসেবে নিজেদের নামে রেকর্ড ও নামজারি করার আইনি প্রক্রিয়া জানতে চেয়েছেন।'
-            : 'We have reviewed your inquiry: following the demise of your father, you wish to mutate and register the inherited land in the names of the legal heirs.',
+            ? 'আপনি উত্তরাধিকার সূত্রে পাওয়া জমি ওয়ারিশদের নামে রেকর্ড ও নামজারি করার প্রক্রিয়া জানতে চেয়েছেন।'
+            : 'You asked how to record and mutate inherited land in the names of the legal heirs.',
           additionalInfoNeeded: [],
         },
         plainLanguageExplanation: {
@@ -2149,7 +2169,7 @@ export function createLegalWorkflow(
       };
     }
 
-    const isSoilCutting = /মাটি কাটা|ড্রেজার|টপসয়েল|মাটি ভরাট|বালু ভরাট|soil\s*cutting|dredg|topsoil/i.test(originalMessage);
+    const isSoilCutting = isSoilCuttingQuery;
 
     if (isSoilCutting) {
       return {
@@ -2183,14 +2203,14 @@ export function createLegalWorkflow(
             text: isBn
               ? 'জমির ক্ষতিকর রূপান্তর ও শান্তিভঙ্গ রোধে সংশ্লিষ্ট নির্বাহী ম্যাজিস্ট্রেট আদালতে ফৌজদারি কার্যবিধির ১৪৪/১৪৫ ধারায় নিষেধাজ্ঞার দরখাস্ত করুন।'
               : 'File an urgent petition before the Executive Magistrate Court under Section 144/145 CrPC to restrain further excavation.',
-            sourceIds: ['crpc-145'],
+            sourceIds: ['crpc-144', 'crpc-145'],
           },
           {
             id: 'step-land-4',
             text: isBn
               ? 'ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন ২০২৩-এর ১৯(১) ধারা অনুযায়ী বিষয়টি আমলযোগ্য, জামিনযোগ্য ও আপোষযোগ্য বিধায় দ্রুত আইনানুগ প্রতিকার দাবি করুন।'
               : 'Pursue legal redress knowing that under Section 19(1), offenses under Section 13 are cognizable, bailable, and compoundable.',
-            sourceIds: ['land-crime-19-1'],
+            sourceIds: ['land-crime-19'],
           },
         ],
         explanation: [
@@ -2204,7 +2224,7 @@ export function createLegalWorkflow(
             text: isBn
               ? 'ধারা ১৯(১) অনুযায়ী ধারা ৪ ও ৫ এর অপরাধ ছাড়া এই আইনের অধীন অন্যান্য অপরাধ—যার মধ্যে ধারা ১৩ অন্তর্ভুক্ত—আমলযোগ্য (cognizable), জামিনযোগ্য (bailable) এবং আপোষযোগ্য (compoundable)। এটি কোনো অ-জামিনযোগ্য অপরাধ নয়।'
               : 'Under Section 19(1), with the exception of Sections 4 and 5, all offenses under this Act—including Section 13—are cognizable, bailable, and compoundable. It is strictly not a non-bailable offense.',
-            sourceIds: ['land-crime-19-1'],
+            sourceIds: ['land-crime-19'],
           },
           {
             text: isBn
@@ -2223,8 +2243,8 @@ export function createLegalWorkflow(
         problemSummary: {
           identifiedIssue: isBn ? 'কৃষিজমির টপসয়েল কাটা ও ভূমি অপরাধ প্রতিরোধ আইন' : 'Agricultural Topsoil Cutting & Land Crime Redress',
           understanding: isBn
-            ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: প্রভাবশালীদের ড্রেজার দিয়ে কৃষিজমির উপরিভাগের উর্বর মাটি কেটে নেওয়া হচ্ছে। ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন ২০২৩ অনুযায়ী এটি সরাসরি দণ্ডনীয় অপরাধ।'
-            : 'We have reviewed your inquiry: agricultural topsoil is being excavated using dredgers. Under the Land Crime Prevention and Redress Act 2023, this is a clear statutory offense.',
+            ? 'আপনি কৃষিজমি বা মাঠের মাটি কেটে নেওয়া নিয়ে জানতে চেয়েছেন। ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩ অনুযায়ী কৃষিজমির উপরিভাগের মাটি কাটা দণ্ডনীয় অপরাধ হতে পারে।'
+            : 'You asked about soil being cut from farmland. Under the Land Crime Prevention and Redress Act 2023, cutting the topsoil of agricultural land can be a punishable offence.',
           additionalInfoNeeded: [],
         },
         plainLanguageExplanation: {
@@ -2326,8 +2346,8 @@ export function createLegalWorkflow(
       problemSummary: {
         identifiedIssue: isBn ? 'অবৈধ দখলচ্যুতি ও দখল পুনরুদ্ধারের আইনি প্রতিকার' : 'Unlawful Dispossession & Recovery of Possession',
         understanding: isBn
-          ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: কোনো নোটিশ বা আদালতের আদেশ ছাড়াই বলপূর্বক পৈতৃক বাড়ি বা জমি থেকে পরিবারকে উচ্ছেদ করা হয়েছে। বাংলাদেশের আইন অনুযায়ী এটি সম্পূর্ণ বেআইনি।'
-          : 'We have analyzed your inquiry: your family was forcibly evicted from your ancestral house without court order or legal notice. Under Bangladesh law, this is strictly unlawful.',
+          ? 'আপনি জমি বা বাড়ির দখল নিয়ে একটি বিরোধের কথা জানিয়েছেন। সম্মতি ছাড়া এবং আইনানুগ প্রক্রিয়া ছাড়া কাউকে তার সম্পত্তির দখল থেকে সরিয়ে দেওয়া হলে আইনে দখল পুনরুদ্ধারের উপায় আছে।'
+          : 'You described a dispute over possession of land or a house. If someone is put out of their property without their consent and not through due legal process, the law gives ways to recover possession.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -2383,7 +2403,7 @@ export function createLegalWorkflow(
           text: isBn
             ? 'দ্রুত প্রশাসনিক খোরপোশের আদেশের জন্য স্থানীয় ইউনিয়ন পরিষদ বা পৌরসভা চেয়ারম্যান বরাবরে সালিশি কাউন্সিলে আবেদন দাখিল করুন।'
             : 'Lodge an application before the local Union Parishad or Municipal Chairman under Section 9 MFLO for an expedited maintenance certificate.',
-          sourceIds: ['mflo-1961-9'],
+          sourceIds: ['mflo-9'],
         },
         {
           id: 'step-family-3',
@@ -2418,7 +2438,7 @@ export function createLegalWorkflow(
           text: isBn
             ? 'মুসলিম পারিবারিক আইন অধ্যাদেশ, ১৯৬১-এর ধারা ৯ অনুযায়ী স্বামী যথোপযুক্ত ভরণপোষণ প্রদানে ব্যর্থ হলে স্ত্রী স্থানীয় সালিশি কাউন্সিলের মাধ্যমে বাধ্যতামূলক খোরপোশের আদেশ পেতে পারেন।'
             : 'Under Section 9 of the Muslim Family Laws Ordinance 1961, when a husband fails to maintain his wife adequately, she may petition the local Arbitration Council for an enforceable maintenance certificate.',
-          sourceIds: ['mflo-1961-9'],
+          sourceIds: ['mflo-9'],
         },
       ],
       limitations: [
@@ -2431,8 +2451,8 @@ export function createLegalWorkflow(
       problemSummary: {
         identifiedIssue: isBn ? 'দেনমোহর, ভরণপোষণ ও পারিবারিক আদালতের এখতিয়ার' : 'Dower, Maintenance & Family Court Jurisdiction',
         understanding: isBn
-          ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: স্বামী ভরণপোষণ দিচ্ছে না এবং দেনমোহর প্রদানে অস্বীকৃতি জানাচ্ছে। পারিবারিক আদালত আইন ২০২৩ অনুযায়ী স্ত্রী হিসেবে আপনি সম্পূর্ণ সুরক্ষিত।'
-          : 'We have reviewed your situation: the husband has refused maintenance and dower. Under the Family Courts Act 2023, you hold strict statutory entitlements as a wife.',
+          ? 'আপনি দেনমোহর, ভরণপোষণ বা অন্য কোনো পারিবারিক বিষয় নিয়ে জানতে চেয়েছেন। পারিবারিক আদালত আইন, ২০২৩ অনুযায়ী দেনমোহর ও ভরণপোষণের মতো দাবি পারিবারিক আদালতে নিষ্পত্তি হয়।'
+          : 'You asked about dower (denmohar), maintenance or another family matter. Under the Family Courts Act 2023, claims such as dower and maintenance are decided by the Family Court.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -2495,7 +2515,7 @@ export function createLegalWorkflow(
           text: isBn
             ? 'নিকটস্থ থানায় পর্নোগ্রাফি নিয়ন্ত্রণ আইন ২০১২-এর ধারা ৮ এবং দণ্ডবিধির ৩৮৪ ধারায় তাৎক্ষণিক এজাহার (FIR) বা সাধারণ ডায়েরি (GD) দাখিল করুন।'
             : 'Lodge an immediate FIR or GD at your local police station under Section 8 of the Pornography Control Act 2012 and Section 384 Penal Code.',
-          sourceIds: ['cyber-pornography-8', 'cyber-pornography-8-2', 'penal-384'],
+          sourceIds: ['cyber-pornography-8', 'pornography-8-2', 'penal-384'],
         },
         {
           id: 'step-cyber-4',
@@ -2510,7 +2530,7 @@ export function createLegalWorkflow(
           text: isBn
             ? 'পর্নোগ্রাফি নিয়ন্ত্রণ আইন, ২০১২-এর ধারা ৮(১), ৮(২) ও ৮(৩) অনুযায়ী কোনো ব্যক্তির ব্যক্তিগত বা অন্তরঙ্গ ছবি/ভিডিও ইন্টারনেটে ছড়িয়ে দেওয়ার ভয় দেখিয়ে টাকা বা সুবিধা দাবি করা মারাত্মক আমলযোগ্য ও অজামিনযোগ্য অপরাধ (অনূর্ধ্ব ৭ বছর সশ্রম কারাদণ্ড ও অর্থদণ্ড)।'
             : 'Under Section 8(1), (2), and (3) of the Pornography Control Act 2012, blackmailing or threatening to disseminate non-consensual intimate media over the internet is a grave cognizable and non-bailable offense punishable by up to 7 years rigorous imprisonment and fine.',
-          sourceIds: ['cyber-pornography-8', 'cyber-pornography-8-2'],
+          sourceIds: ['cyber-pornography-8', 'pornography-8-2'],
         },
         {
           text: isBn
@@ -2535,8 +2555,8 @@ export function createLegalWorkflow(
       problemSummary: {
         identifiedIssue: isBn ? 'সাইবার ব্ল্যাকমেইল ও অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি' : 'Cyber Extortion & Non-Consensual Intimate Media Threats',
         understanding: isBn
-          ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: ফেসবুক বা আইডি হ্যাক করে অন্তরঙ্গ ছবি ভাইরাল করার ভয় দেখিয়ে টাকা দাবি করা হচ্ছে। বাংলাদেশের আইনে এটি চরম দণ্ডনীয় অজামিনযোগ্য অপরাধ।'
-          : 'We have reviewed your situation: intimate photos are being weaponized for extortion via social media. Under Bangladesh law, this constitutes a serious non-bailable criminal offense.',
+          ? 'আপনি ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি নিয়ে জানতে চেয়েছেন। সম্মতি ছাড়া এমন ছবি ছড়ানো বা ছড়ানোর ভয় দেখানো বাংলাদেশের আইনে দণ্ডনীয় অপরাধ।'
+          : 'You asked about a threat to share private or intimate photos. Sharing such images without consent, or threatening to, is a punishable offence under Bangladesh law.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -2599,7 +2619,7 @@ export function createLegalWorkflow(
           text: isBn
             ? 'কোন থানা বা তদন্তকারী সংস্থা গ্রেফতার করেছে, গ্রেফতারের সুনির্দিষ্ট সময় ও স্থান নথিবদ্ধ করুন।'
             : 'Record the arresting police station, arresting officer identity, and exact date/time of apprehension.',
-          sourceIds: ['const-33-arrest'],
+          sourceIds: ['constitution-33'],
           condition: isBn ? 'গ্রেফতারের সময় ও স্থান নথিবদ্ধকরণ' : 'Log arrest time and location',
         },
         {
@@ -2607,7 +2627,7 @@ export function createLegalWorkflow(
           text: isBn
             ? 'থানা বা তদন্ত কর্মকর্তার নিকট গ্রেফতারকৃত ব্যক্তিকে ২৪ ঘণ্টার মধ্যে নিকটস্থ ম্যাজিস্ট্রেটের আদালতে হাজির করার বাধ্যবাধকতা স্মরণ করিয়ে দিন।'
             : 'Demand that the arresting agency comply with the mandatory 24-hour statutory limit to present the detainee before a Magistrate.',
-          sourceIds: ['crpc-61', 'const-33-arrest'],
+          sourceIds: ['crpc-61', 'constitution-33'],
         },
         {
           id: 'step-rights-3',
@@ -2630,7 +2650,7 @@ export function createLegalWorkflow(
           text: isBn
             ? 'গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধানের অনুচ্ছেদ ৩৩(২) অনুযায়ী পরোয়ানা ব্যতিরেকে গ্রেফতারকৃত প্রত্যেক ব্যক্তিকে গ্রেফতারের স্থান থেকে ম্যাজিস্ট্রেটের আদালতে পৌঁছানোর প্রয়োজনীয় সময় ব্যতীত ২৪ ঘণ্টার মধ্যে নিকটতম ম্যাজিস্ট্রেটের আদালতে হাজির করতে হবে এবং ম্যাজিস্ট্রেটের স্পষ্ট আদেশ ছাড়া এর চেয়ে বেশি সময় আটকে রাখা যাবে না।'
             : 'Under Article 33(2) of the Constitution of Bangladesh, every person arrested without warrant must be produced before the nearest Magistrate within 24 hours (excluding journey time) and cannot be detained in custody beyond that period without the authority of a Magistrate.',
-          sourceIds: ['const-33-arrest'],
+          sourceIds: ['constitution-33'],
         },
         {
           text: isBn
@@ -2770,8 +2790,8 @@ export function createLegalWorkflow(
           ? 'বিনামূল্যে সরকারি আইনি সহায়তা ও প্যানেল আইনজীবী প্রাপ্তি (লিগ্যাল এইড ১৬৬৯৯)'
           : 'Free Government Legal Aid & State Panel Lawyer Representation (Hotline 16699)',
         understanding: isBn
-          ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি: আপনি আর্থিক অসচ্ছলতার কারণে আদালতে মামলা পরিচালনা বা আইনি অধিকার রক্ষার জন্য সরকারি খরচে আইনজীবী ও আইনি সহায়তার উপায় জানতে চেয়েছেন। আইনগত সহায়তা প্রদান আইন, ২০০০ অনুযায়ী অসচ্ছল নাগরিকদের সম্পূর্ণ বিনামূল্যে আইনজীবী নিয়োগ, কোর্ট ফি ও আইনি পরামর্শ পাওয়ার পূর্ণ অধিকার রয়েছে।'
-          : 'We have reviewed your inquiry: you are seeking government-funded legal aid and a state-appointed panel lawyer due to financial hardship. Under the Legal Aid Services Act 2000, eligible indigent citizens have a full statutory right to free panel advocates, covered court fees, and legal counsel.',
+          ? 'আপনি সরকারি খরচে আইনজীবী বা আইনি সহায়তা পাওয়ার উপায় জানতে চেয়েছেন। আইনগত সহায়তা প্রদান আইন, ২০০০ অনুযায়ী আর্থিকভাবে অসচ্ছল ও যোগ্য নাগরিকেরা বিনামূল্যে আইনি সহায়তা পেতে পারেন।'
+          : 'You asked how to get a lawyer or legal help at government cost. Under the Legal Aid Services Act 2000, people who cannot afford it and who qualify can get free legal aid.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -2909,8 +2929,8 @@ export function createLegalWorkflow(
       problemSummary: {
         identifiedIssue: topTitle,
         understanding: isBn
-          ? `আমরা আপনার বিষয়টি পর্যালোচনা করেছি। এই সংক্রান্ত ঘটনায় ${topAct} (${topP.section}) প্রযোজ্য।`
-          : `We have reviewed your inquiry. The statutory provisions of ${topAct} (${topP.section}) apply to this matter.`,
+          ? `আপনার প্রশ্নের সবচেয়ে কাছাকাছি যাচাইকৃত বিধান হলো ${topAct} (${topP.section})। এটি আপনার পরিস্থিতির সাথে মেলে কি না মিলিয়ে দেখুন।`
+          : `The closest verified provision we found is ${topAct} (${topP.section}). Please check whether it fits your situation.`,
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -2976,8 +2996,8 @@ export function createLegalWorkflow(
     problemSummary: {
       identifiedIssue: isBn ? 'আইনি অধিকার ও সুরক্ষা পর্যালোচনা' : 'Legal Rights & Statutory Review',
       understanding: isBn
-        ? 'আমরা আপনার বিষয়টি পর্যালোচনা করেছি। বাংলাদেশের আইন অনুসারে যে কোনো বিরোধ বা অধিকার লঙ্ঘনের ক্ষেত্রে আইনের আশ্রয় লাভের সাংবিধানিক অধিকার রয়েছে।'
-        : 'We have analyzed your inquiry. Under Bangladesh law, remedies exist for protection of fundamental rights and lawful treatment.',
+        ? 'আপনার প্রশ্নের সাথে সরাসরি মেলে এমন যাচাইকৃত ধারা পাওয়া যায়নি। বাংলাদেশের আইনে যে কোনো বিরোধ বা অধিকার লঙ্ঘনের ক্ষেত্রে আইনের আশ্রয় নেওয়ার সাংবিধানিক অধিকার আছে।'
+        : 'We did not find a verified section that directly matches your question. Under Bangladesh law, everyone has a constitutional right to the protection of the law.',
       additionalInfoNeeded: [],
     },
     plainLanguageExplanation: {
