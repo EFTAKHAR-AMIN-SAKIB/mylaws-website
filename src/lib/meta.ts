@@ -348,6 +348,49 @@ async function invokeProviderModel(
  * Calls configured LLM providers in priority order with in-memory circuit breaking
  * and optional validation/parsing so bad JSON or citation failures fail over seamlessly.
  */
+/**
+ * A model answer the grounding validator refused. `category` is safe to log (no user or model text);
+ * `correction` goes back to the same model once, so it can fix the answer instead of failing over.
+ */
+export class AnswerRejectedError extends Error {
+  readonly category: string;
+  readonly correction: string;
+  constructor(category: string, correction: string) {
+    super(`Grounded answer validation failed: ${category}`);
+    this.name = 'AnswerRejectedError';
+    this.category = category;
+    this.correction = correction;
+  }
+}
+
+/** Maps a validator reason to a fixed category name (never includes the reason's text). */
+export function rejectionCategory(reason: string): string {
+  if (/Empty answer/i.test(reason)) return 'empty_answer';
+  if (/unauthorized or hallucinated ID/i.test(reason)) return 'unknown_source_id';
+  if (/without citing/i.test(reason)) return 'uncited_section';
+  if (/death penalty/i.test(reason)) return 'fabricated_death_penalty';
+  if (/complaint deadline/i.test(reason)) return 'fabricated_deadline';
+  if (/repealed/i.test(reason)) return 'repealed_as_current';
+  if (/non-bailable/i.test(reason)) return 'wrong_bailability';
+  if (/refund\/compensation/i.test(reason)) return 'fabricated_refund';
+  if (/Ungrounded legal claims/i.test(reason)) return 'ungrounded_claim';
+  if (/JSON/i.test(reason)) return 'malformed_json';
+  return 'other_rule';
+}
+
+function correctionNote(reason: string): string {
+  return (
+    `Your previous reply was rejected by the source checker: ${reason.slice(0, 400)}. ` +
+    'Write the reply again. Every section number, deadline, amount, percentage and phone number must appear in allowedSources ' +
+    '(or the helplines 999 and 16699); if you are not sure of a number, describe the step without it. Cite only ids from allowedSources.'
+  );
+}
+
+/** One line per rejection: provider, model and category only, never the question or the answer. */
+function logRejection(provider: LLMProviderId, model: string, category: string, retrying: boolean): void {
+  console.warn(JSON.stringify({ event: 'answer_rejected', provider, model, category, retrying }));
+}
+
 async function callLLMWithFailover<T = string>(
   instructions: string,
   input: string,
@@ -356,6 +399,8 @@ async function callLLMWithFailover<T = string>(
     jsonMode?: boolean;
     maxTokens?: number;
     parseAndValidate?: (raw: string, meta: { provider: LLMProviderId; model: string }) => T;
+    /** On an AnswerRejectedError, ask the same model once more with the correction note. */
+    retryOnRejection?: boolean;
   }
 ): Promise<{ result: T; provider: LLMProviderId; model: string }> {
   const configs = resolveProviderConfigs();
@@ -378,26 +423,38 @@ async function callLLMWithFailover<T = string>(
 
     for (let mIdx = 0; mIdx < cfg.models.length; mIdx += 1) {
       const model = cfg.models[mIdx];
+      let attemptInstructions = instructions;
+      let correctedOnce = false;
       try {
-        const { text } = await invokeProviderModel(cfg, model, instructions, input, effectiveTimeout, {
-          jsonMode: options?.jsonMode,
-          maxTokens: options?.maxTokens,
-        });
+        for (;;) {
+          const { text } = await invokeProviderModel(cfg, model, attemptInstructions, input, effectiveTimeout, {
+            jsonMode: options?.jsonMode,
+            maxTokens: options?.maxTokens,
+          });
 
-        clearCircuitBreaker(cfg.id);
+          clearCircuitBreaker(cfg.id);
 
-        if (options?.parseAndValidate) {
-          // Validation/JSON errors mean this generation was unusable; let the next provider try
-          // without tripping the HTTP circuit breaker for the whole account.
-          const validated = options.parseAndValidate(text, { provider: cfg.id, model });
-          return { result: validated, provider: cfg.id, model };
+          if (!options?.parseAndValidate) return { result: text as unknown as T, provider: cfg.id, model };
+          try {
+            // Validation/JSON errors mean this generation was unusable; let the next provider try
+            // without tripping the HTTP circuit breaker for the whole account.
+            const validated = options.parseAndValidate(text, { provider: cfg.id, model });
+            return { result: validated, provider: cfg.id, model };
+          } catch (validationErr) {
+            if (!(validationErr instanceof AnswerRejectedError)) throw validationErr;
+            const retrying = Boolean(options.retryOnRejection) && !correctedOnce;
+            logRejection(cfg.id, model, validationErr.category, retrying);
+            if (!retrying) throw validationErr;
+            correctedOnce = true;
+            attemptInstructions = `${instructions}\n\nCORRECTION FROM THE SOURCE CHECKER: ${validationErr.correction}`;
+          }
         }
-
-        return { result: text as unknown as T, provider: cfg.id, model };
       } catch (err: any) {
         const status: number | undefined = typeof err?.httpStatus === 'number' ? err.httpStatus : undefined;
         const msg = err?.message || String(err);
-        errors.push(`[${cfg.id}:${model}] ${msg.slice(0, 180)}`);
+        // A rejection's reason quotes the model's answer: keep only its category in errors and logs.
+        const safeMsg = err instanceof AnswerRejectedError ? `rejected:${err.category}` : msg.slice(0, 180);
+        errors.push(`[${cfg.id}:${model}] ${safeMsg}`);
 
         if (status !== undefined) {
           const isModelOnlyIssue = (status === 404 || status === 503) && mIdx + 1 < cfg.models.length;
@@ -419,7 +476,7 @@ async function callLLMWithFailover<T = string>(
         }
 
         // Validation or malformed JSON failure: fail over to the next provider immediately.
-        console.warn(`Provider ${cfg.id}:${model} output failed validation; failing over:`, msg);
+        console.warn(`Provider ${cfg.id}:${model} output failed validation; failing over: ${safeMsg}`);
         break;
       }
     }
@@ -740,6 +797,7 @@ Give 3-5 checklist steps, in the order the person should do them.`;
   const { result } = await callLLMWithFailover<MetaAnswerResponse>(instructions, inputPayload, {
     jsonMode: true,
     maxTokens: 2200,
+    retryOnRejection: true,
     parseAndValidate: (raw) => {
       let parsed: any;
       try {
@@ -770,7 +828,8 @@ Give 3-5 checklist steps, in the order the person should do them.`;
       ].join('\n');
       const validation = validateGroundedModelAnswer(visibleText, parsed.sourceIds, candidateSources, scopedGuidance);
       if (!validation.isValid) {
-        throw new Error(`Grounded answer validation failed: ${validation.reason}`);
+        const reason = validation.reason || 'unknown';
+        throw new AnswerRejectedError(rejectionCategory(reason), correctionNote(reason));
       }
 
       const validIds = parsed.sourceIds as string[];

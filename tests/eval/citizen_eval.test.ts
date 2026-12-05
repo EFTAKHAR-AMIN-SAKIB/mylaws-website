@@ -194,16 +194,10 @@ function groupRate(outcomes: CaseOutcome[], key: (o: CaseOutcome) => string, pic
 
 /** Reason category from a validator error, without any model or user text. */
 function reasonCategory(message: string): string {
-  const m = message.match(/validation failed: (.*)$/);
-  if (!m) return /timeout|abort/i.test(message) ? 'provider_timeout' : 'provider_error';
-  const r = m[1];
-  if (/unauthorized or hallucinated ID/.test(r)) return 'unknown_source_id';
-  if (/without citing/.test(r)) return 'uncited_section';
-  if (/Ungrounded legal claims/.test(r)) return 'ungrounded_claim';
-  if (/repealed/.test(r)) return 'repealed_statute';
-  if (/death penalty/.test(r)) return 'fabricated_death_penalty';
-  if (/Empty answer/.test(r)) return 'empty_answer';
-  return 'other_rule';
+  // Rejections are reported as 'rejected:<category>' (src/lib/meta.ts); the last one is the final outcome.
+  const all = [...message.matchAll(/rejected:([a-z_]+)/g)].map((m) => m[1]);
+  if (all.length) return all[all.length - 1];
+  return /timeout|abort/i.test(message) ? 'provider_timeout' : 'provider_error';
 }
 
 const LIVE = process.env.EVAL_LIVE === 'true' && process.env.RUN_LIVE_LLM_TESTS === 'true';
