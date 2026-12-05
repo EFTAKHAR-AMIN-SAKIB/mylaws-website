@@ -317,8 +317,19 @@ At this point production had not been touched (3b was blocked). It was released 
 - **Rollback point: `dpl_3aQsmCJQhxapYxSwT7BKWc7JTd7H`** (production 2026-11-24). Not needed.
 - The test account used 25 of its 30 questions today.
 
+### 6. APK moved to GitHub Releases (2026-12-05, night)
+
+Git-triggered deployments could not serve the APK (it is never committed), so every merge to `main` broke `/download`.
+
+- **Release:** GitHub Release *MyLaws 1.1.0 preview (2026-12-05)* on tag `release-2026-12-05`, marked pre-release, text says debug-signed preview, not Play Store. Asset `MyLaws-1.1.0-preview-debug.apk`, **75,763,519 bytes, SHA-256 `ca8564e7…ff76e`** (the tested pass3 build). The old `backups/MyLaws-Production-Release.apk` (4 Dec, pre-pass3, different SHA) was **not** uploaded.
+- **Repository made public** by the owner so the asset downloads without a GitHub login. Scan before the switch, all 80 commits: no API keys or tokens (none of the current `.env` secret values, no key patterns). History does contain three October D1 backups (`d7b92ac`, `0dc127f`, removed in `7b2c242`); the only real account in them is the owner's (email, display name, 26 of the owner's own questions); the other rows are test accounts without email. The D1 database ID is in `app_config.dart` (an identifier, not a secret).
+- **Code** (`ae4357e`): `src/data/manifest.ts` `apkUrl` → https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-2026-12-05/MyLaws-1.1.0-preview-debug.apk; `/download` follows the manifest; `next.config.ts` redirects the old `/downloads/MyLaws-1.1.0-preview-debug.apk` to it (307); the local build lives in `release/` (ignored by git and Vercel). `.gitignore` no longer whitelists `MyLaws-Production-Release.apk`. The header called the build "v1.1 Production APK": now "v1.1 preview APK, debug-signed" (en + bn), and the audit test covers the header too.
+- **Tests:** `tests/audit_regression.test.ts` checks the URL is a GitHub Release asset of this repo, no APK/AAB anywhere under `public/`, and size + SHA-256 against `release/<file>` when present. `scripts/smoke_deployment.mjs` reads `/api/manifest`, downloads the APK from its URL and checks size + SHA-256, and checks the old-path redirect. `npm test` **53 files, 388 passed**; tsc, lint, `npm run build` pass; `flutter test` **173 passed** (manifest fixture updated).
+- **Git preview** `dpl_519yLapKkQjYdkTXaJbd8SgLbYbJ`: smoke **15/15**.
+- **Merged** `mylaws-a-to-z` into `main` (fast-forward to `ae4357e`). **Git-triggered production `dpl_A5NX6nbeoZBDGBvkNHQ4XYDG8aj3`** at https://mylaws-bd.vercel.app: smoke `--production` **16/16** (incl. APK 200 from github.com, 75,763,519 bytes, SHA matches; old path 307), cron 401 without the secret. Rollback point for this step: `dpl_FbmYAHdxWhKytE2Cu3P8Uc94jZfX` (not needed).
+
 ## Open items / could not verify
-- **Every push to `main` now deploys production from Git without the APK** (`*.apk` is not committed), so `/download` breaks until a CLI `--prod` deploy follows. Fix options: host the APK as a GitHub Release asset and point `apkUrl` there, or use Git LFS, or redeploy with the CLI after each merge.
+- **New APK builds:** upload them as an asset of a new release tag, then update `apkUrl`, `fileSizeBytes` and `sha256Checksum` in `src/data/manifest.ts` (and the Flutter fixture); keep the file in `release/` so the test can check it.
 - **Corpus text:** 73 `auto_checked` provisions and 9 paraphrased "verified" labour/children provisions listed in `docs/corpus_review/`. The full verified-text audit stopped part-way (partial, uncommitted `docs/corpus_review/text_audit_verified_2026-12-05.json`); rerun `node scripts/audit_verified_text.mjs --status verified`.
 - **Semantic index:** 1,052/1,736 (61%), off; resume on a day with Gemini quota.
 - **Not checked:** the app on a real phone against the live API; screen-reader and contrast checks; the live LLM eval (`EVAL_LIVE=true`).
@@ -330,4 +341,4 @@ At this point production had not been touched (3b was blocked). It was released 
 3. **Release keystore** for a Play Store build (the APK is debug-signed).
 4. **Upstash / Vercel KV** for shared rate limiting.
 5. **D1 proxy** switch-over (plan in 2c).
-6. **APK hosting** so Git deploys keep the download (see the first open item).
+6. **Old D1 backups in public git history** (your own account and questions only): leave them, or rewrite history to remove `backups/` (force-push; breaks existing clones and the tag).
