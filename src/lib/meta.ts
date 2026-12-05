@@ -1,4 +1,4 @@
-import type { Provision } from '../data/legal';
+import { provisions as corpusProvisions, type Provision } from '../data/legal';
 import { toEnglishNum, DEFAULT_SUGGESTED_TOPICS } from './followup';
 import { findUngroundedClaims, provisionGroundingText } from './grounding';
 
@@ -504,7 +504,7 @@ function extractJsonObject(raw: string): any {
   return JSON.parse(cleaned);
 }
 
-interface ScopedRule {
+export interface ScopedRule {
   id: string;
   categories?: string[];
   prefixes?: string[];
@@ -513,7 +513,7 @@ interface ScopedRule {
   text: string;
 }
 
-const SCOPED_STATUTORY_RULES: ScopedRule[] = [
+export const SCOPED_STATUTORY_RULES: ScopedRule[] = [
   {
     id: 'land-crime-rule',
     categories: ['land'],
@@ -646,6 +646,33 @@ const SCOPED_STATUTORY_RULES: ScopedRule[] = [
  * Selects only statutory grounding rules relevant to the user question and retrieved candidate provisions.
  * Trims ~70% of prompt token overhead while preserving cross-statute accuracy for token-limited providers.
  */
+/**
+ * A scoped rule is only as good as the corpus behind it. Each sentence of a rule is kept only when
+ * every number in it (section, days, amount, percentage...) appears in that rule's own corpus
+ * provisions (its id prefixes and act ids). Kept sentences reach the prompt and the validator's
+ * grounding; dropped sentences reach neither, so a rule can never vouch for a number that no
+ * provision of its acts contains. Dropped sentences are listed by tests/scoped_rules_backing.test.ts
+ * until their provisions are added to the corpus from bdlaws.
+ */
+const verifiedRuleCache = new Map<string, { kept: string; dropped: string[] }>();
+export function verifiedScopedRule(rule: ScopedRule): { kept: string; dropped: string[] } {
+  const cached = verifiedRuleCache.get(rule.id);
+  if (cached) return cached;
+  const backing = corpusProvisions
+    .filter((p) => (p.actId ? (rule.actIds || []).includes(p.actId) : false) || (rule.prefixes || []).some((pre) => p.id.startsWith(pre)))
+    .map((p) => provisionGroundingText(p));
+  const sentences = rule.text.split(/(?<=[.;])\s+(?=[A-Z(])/).map((t) => t.trim()).filter(Boolean);
+  const kept: string[] = [];
+  const dropped: string[] = [];
+  for (const sentence of sentences) {
+    if (backing.length > 0 && findUngroundedClaims(sentence, backing).length === 0) kept.push(sentence);
+    else dropped.push(sentence);
+  }
+  const out = { kept: kept.join(' '), dropped };
+  verifiedRuleCache.set(rule.id, out);
+  return out;
+}
+
 export function buildScopedStatutoryGuidance(
   question: string,
   candidateSources: Provision[]
@@ -671,7 +698,10 @@ export function buildScopedStatutoryGuidance(
     if (rule.id === 'constitution-scope-rule' && hasWritScope) return true;
     if (rule.keywordPattern && rule.keywordPattern.test(question)) return true;
     return false;
-  }).map((r) => `   - ${r.text}`);
+  })
+    .map((r) => verifiedScopedRule(r).kept)
+    .filter(Boolean)
+    .map((text) => `   - ${text}`);
 }
 
 /**
