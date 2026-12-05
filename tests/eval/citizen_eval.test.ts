@@ -42,12 +42,14 @@ interface EvalCase {
 
 const FILE = path.join(__dirname, 'citizen_questions.json');
 const CASES: EvalCase[] = JSON.parse(fs.readFileSync(FILE, 'utf8')).cases;
+/** Written after the lexicon and never used to tune it: shows whether gains generalise. */
+const HOLDOUT: EvalCase[] = JSON.parse(fs.readFileSync(path.join(__dirname, 'citizen_questions_holdout.json'), 'utf8')).cases;
 const byId = new Map(provisions.map((p) => [p.id, p]));
 
 /** Regression floors (fractions). Set from the measured baseline; only ever raise them. */
 const FLOORS = {
-  top3: 0.58,
-  top5: 0.65,
+  top3: 0.88,
+  top5: 0.92,
   outOfScope: 0.87,
   clarifying: 0.83,
   language: 0.99,
@@ -208,7 +210,7 @@ const LIVE = process.env.EVAL_LIVE === 'true' && process.env.RUN_LIVE_LLM_TESTS 
 describe('citizen eval', () => {
   it('every expected id exists in the corpus', () => {
     const missing: string[] = [];
-    for (const c of CASES)
+    for (const c of [...CASES, ...HOLDOUT])
       for (const id of c.expectedIds) {
         const ok = id.endsWith('*') ? provisions.some((p) => idMatches(id, p.id)) : byId.has(id);
         if (!ok) missing.push(`${c.id}:${id}`);
@@ -241,6 +243,8 @@ describe('citizen eval', () => {
       }
 
       const answerable = outcomes.filter((o) => ['legal', 'followup', 'topic_change', 'emergency'].includes(o.type));
+      const held: CaseOutcome[] = [];
+      for (const c of HOLDOUT) held.push((await runCase(c)).outcome);
       const liveDone = outcomes.filter((o) => o.live);
       const rejections: Record<string, number> = {};
       for (const o of liveDone) if (!o.live!.ok) rejections[o.live!.reason!] = (rejections[o.live!.reason!] || 0) + 1;
@@ -268,6 +272,15 @@ describe('citizen eval', () => {
         topicChangeFresh: rate(outcomes.filter((o) => o.type === 'topic_change').map((o) => !o.isFollowUp)),
         language: rate(outcomes.map((o) => o.languageOk)),
         languageByInput: groupRate(outcomes, (o) => o.lang, (o) => o.languageOk),
+        holdout: {
+          cases: held.length,
+          top3: rate(held.map((o) => o.top3)),
+          top5: rate(held.map((o) => o.top5)),
+          cited: rate(held.map((o) => o.citedHit)),
+          genericFallback: rate(held.filter((o) => o.route === 'workflow').map((o) => o.generic)),
+          language: rate(held.map((o) => o.languageOk)),
+          top5Misses: held.filter((o) => o.top5 === false).map((o) => `${o.id} -> ${o.retrieved.slice(0, 3).join(', ')}`),
+        },
         live: LIVE
           ? { answered: liveDone.length, rejected: rate(liveDone.map((o) => !o.live!.ok)), rejectionsByReason: rejections }
           : 'not run (set EVAL_LIVE=true and RUN_LIVE_LLM_TESTS=true)',

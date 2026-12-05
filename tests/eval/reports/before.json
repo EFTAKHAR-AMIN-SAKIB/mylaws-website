@@ -5,8 +5,8 @@
   "retrieval": {
     "top3": {
       "n": 150,
-      "hit": 88,
-      "rate": 0.587
+      "hit": 89,
+      "rate": 0.593
     },
     "top5": {
       "n": 150,
@@ -15,8 +15,8 @@
     },
     "cited": {
       "n": 150,
-      "hit": 60,
-      "rate": 0.4
+      "hit": 61,
+      "rate": 0.407
     },
     "top3ByCategory": {
       "consumer": {
@@ -36,8 +36,8 @@
       },
       "land": {
         "n": 21,
-        "hit": 10,
-        "rate": 0.476
+        "hit": 11,
+        "rate": 0.524
       },
       "rights": {
         "n": 20,
@@ -68,8 +68,8 @@
       },
       "en": {
         "n": 87,
-        "hit": 45,
-        "rate": 0.517
+        "hit": 46,
+        "rate": 0.529
       }
     },
     "top3ByType": {
@@ -85,8 +85,8 @@
       },
       "legal": {
         "n": 126,
-        "hit": 75,
-        "rate": 0.595
+        "hit": 76,
+        "rate": 0.603
       },
       "topic_change": {
         "n": 6,
@@ -161,6 +161,57 @@
       "hit": 95,
       "rate": 0.99
     }
+  },
+  "holdout": {
+    "cases": 41,
+    "top3": {
+      "n": 41,
+      "hit": 18,
+      "rate": 0.439
+    },
+    "top5": {
+      "n": 41,
+      "hit": 20,
+      "rate": 0.488
+    },
+    "cited": {
+      "n": 41,
+      "hit": 17,
+      "rate": 0.415
+    },
+    "genericFallback": {
+      "n": 38,
+      "hit": 12,
+      "rate": 0.316
+    },
+    "language": {
+      "n": 41,
+      "hit": 41,
+      "rate": 1
+    },
+    "top5Misses": [
+      "ho-work-04 -> constitution-29, labour-11, labour-115",
+      "ho-cons-03 -> cyber-prot-22, cyber-prot-43, cyber-prot-51",
+      "ho-cons-06 -> penal-420, penal-415, penal-419",
+      "ho-fam-01 -> divorce-1869-36, mflo-9, domestic-37",
+      "ho-fam-02 -> family-court-2023-27, family-court-2023-5, family-court-2023-21",
+      "ho-fam-03 -> land-crime-8, sra-25, land-crime-22",
+      "ho-fam-04 -> divorce-1869-36, divorce-1869-10, mmr-6",
+      "ho-fam-05 -> btrc-dnd-spam, parents-care-2013-3, parents-care-2013-5",
+      "ho-fam-06 -> child-marriage-8, rent-control-13, labour-93",
+      "ho-land-01 -> sra-25, land-crime-22, land-crime-2",
+      "ho-crime-01 -> sra-26, crpc-145, crpc-174",
+      "ho-crime-03 -> penal-378, contract-17, penal-415",
+      "ho-crime-04 -> migrants-31, migrants-22, tax-170",
+      "ho-crime-05 -> guardians-25, easement-13, gambling-39",
+      "ho-crime-06 -> telecom-66, mflo-4, penal-498",
+      "ho-dig-01 -> landref-5, penal-441, sra-23",
+      "ho-dig-02 -> ecommerce-delivery-tracking-2021, telecom-66, food-safety-72",
+      "ho-dig-05 -> contract-17, cpc-11, clinic-3",
+      "ho-rights-03 -> sra-25, land-crime-22, sra-27",
+      "ho-rights-05 -> crpc-167, crpc-61, crpc-167a",
+      "ho-rights-06 -> up-49, up-69, up-47"
+    ]
   },
   "live": "not run (set EVAL_LIVE=true and RUN_LIVE_LLM_TESTS=true)",
   "misses": {
@@ -2004,7 +2055,7 @@
       "type": "legal",
       "category": "land",
       "lang": "en",
-      "knownGap": "landlord eviction retrieves the Land Crime Act; premises-rent-18 (restriction on eviction) is not in the corpus yet",
+      "knownGap": "landlord eviction retrieves the Land Crime Act instead of the Premises Rent Control Act (rent-control-18)",
       "route": "workflow",
       "status": "completed",
       "retrieved": [
@@ -2164,9 +2215,9 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "top3": false,
+      "top3": true,
       "top5": true,
-      "citedHit": false
+      "citedHit": true
     },
     {
       "id": "land-07",

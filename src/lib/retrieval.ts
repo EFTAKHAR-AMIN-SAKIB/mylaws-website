@@ -1,4 +1,5 @@
 import { provisions, type Category, type Lang, type Provision } from '../data/legal';
+import { isFamilyAttacker, lexiconTerms } from './queryLexicon';
 
 const stop = new Set(
   'a an the i my me we our you your he his she her it its to for of is are was were be been in on at and or but with from can could would should what how do does did about tell please have has had not law laws bangladesh legal rights know want help need am this that which explain'.split(' ')
@@ -835,6 +836,15 @@ export function intentCategories(query: string): Category[] {
 
 export function searchVariant(text: string): string {
   let res = text;
+  // Everyday words (English, Bangla, Banglish) -> statutory words. See queryLexicon.ts.
+  const lex = lexiconTerms(text);
+  if (lex) res += ` ${lex}`;
+  const isFamilyAbuse = isFamilyAttacker(text) && !/\b(police|custody|remand|thana)\b|পুলিশ|রিমান্ড|হেফাজত|থানা/i.test(text);
+  // A purchase that never arrived is a consumer matter, not theft; a tenancy or a break-in alone is not a land title matter.
+  const isOnlineOrder = /\b(ordered|order|online|delivery|delivered|e-?commerce|daraz)\b|অর্ডার|অনলাইন|ডেলিভারি/i.test(text);
+  const isTenancy = /\b(landlord|tenant|tenancy|rent|bariwala|bariola|vara|bhara)\b|বাড়িওয়ালা|বাড়িওয়ালা|ভাড়া|ভাড়া/i.test(text);
+  const isHouseCrime = /\b(broke\s+into|break(?:ing|s)?\s+into|burglar\w*|thief|stole|stolen|robb\w*)\b|ঘরে\s*ঢুকে|চুরি|ডাকাতি/i.test(text);
+  const namesLandTitle = /\b(jomi|jami|dalil|deed|khatian|porcha|namjari|mutation|land|plot|dag|dokhol|bedokhol|dispossess\w*|possession|ancestral|homestead)\b|জমি|দলিল|খতিয়ান|খতিয়ান|পর্চা|নামজারি|দখল|পৈতৃক|পৈত্রিক/i.test(text);
   const isUnpaidClaim =
     /\b(unpaid|arrears?|due|withheld|not\s+paid|pending|salary|wages|chakri|service)\b/i.test(text) ||
     /বকেয়া|বকেয়া|দেয়নি|দেয়নাই|আটক|পায়নি|পাইনি|চাকরি|ছাঁটাই/u.test(text) ||
@@ -847,7 +857,7 @@ export function searchVariant(text: string): string {
   }
 
   // Theft & Loss
-  if (/\b(stolen|theft|thief|churi|cori|steal|lost|mobile|phone|bike|motorcycle|snatch|snatched|burglary)\b|চুরি|ছিনতাই|পকেটমার|হারিয়ে|হারানো|হারাইছে/i.test(text)) {
+  if (!isOnlineOrder && /\b(stolen|theft|thief|churi|cori|steal|lost|mobile|phone|bike|motorcycle|snatch|snatched|burglary)\b|চুরি|ছিনতাই|পকেটমার|হারিয়ে|হারানো|হারাইছে/i.test(text)) {
     res += ' theft stolen penal code 379 380 police';
   }
 
@@ -866,9 +876,12 @@ export function searchVariant(text: string): string {
     res += ' land mutation succession act 1925 warish inheritance khatian partition deed ac land sra 8';
   }
 
-  // Land & Property Expansions
-  if (/\b(jomi|jami|dalil|namjari|khatian|porcha|kharid|bayna|utched|dokhol|bedokhol|dag|eviction|evict|evicted|kicked\s*out|ancestral|house|homestead|property|land|dispossess|dispossessed|possession|boundary|tenant|landlord)\b|জমি|দলিল|নামজারি|খতিয়ান|পর্চা|বায়না|উচ্ছেদ|দখল|বেদখল|বাড়িওয়ালা|ভাড়াটিয়া|বাড়ি|বাড়ি|বসতবাড়ি|বসতবাড়ি|পৈত্রিক|পৈতৃক|সম্পত্তি/i.test(text)) {
-    res += ' land property title specific relief 8 9 39 rent control 18 land crime 2023 land crime 8 executive magistrate';
+  // Land & Property Expansions (a tenancy or a break-in alone is not a land title matter)
+  if (
+    (namesLandTitle || !(isTenancy || isHouseCrime)) &&
+    /\b(jomi|jami|dalil|namjari|khatian|porcha|kharid|bayna|utched|dokhol|bedokhol|dag|eviction|evict|evicted|kicked\s*out|ancestral|house|homestead|property|land|dispossess|dispossessed|possession|boundary|tenant|landlord)\b|জমি|দলিল|নামজারি|খতিয়ান|পর্চা|বায়না|উচ্ছেদ|দখল|বেদখল|বাড়িওয়ালা|ভাড়াটিয়া|বাড়ি|বাড়ি|বসতবাড়ি|বসতবাড়ি|পৈত্রিক|পৈতৃক|সম্পত্তি/i.test(text)
+  ) {
+    res += ' land property title specific relief 8 9 39 land crime 2023 land crime 8 executive magistrate';
     if (/\b(dalil|deed|registry|register)\b|দলিল|রেজিস্ট্রি|নিবন্ধন/i.test(text)) {
       res += ' deed registration 17';
     }
@@ -998,8 +1011,8 @@ export function searchVariant(text: string): string {
     res += ' crpc 54 crpc 61 crpc 167 constitution 33 35 24 hours magistrate';
   }
 
-  // Custodial Torture
-  if (/\b(torture|electric\s*shock|custodial)\b|নির্যাতন|হেফাজতে\s*মৃত্যু|থানায়\s*মারধর/i.test(text)) {
+  // Custodial Torture (abuse by a husband or in-laws is domestic violence, not custodial torture)
+  if (!isFamilyAbuse && /\b(torture|electric\s*shock|custodial)\b|নির্যাতন|হেফাজতে\s*মৃত্যু|থানায়\s*মারধর/i.test(text)) {
     res += ' torture prevention 4 15';
   }
 
@@ -1020,7 +1033,7 @@ export function searchVariant(text: string): string {
   }
 
   // Custodial Torture & Cruel Punishment Safeguards
-  if (/\b(torture|electric\s*shocks?|custodial|cruel|inhuman)\b|নির্যাতন|হেফাজতে\s*মৃত্যু|রিমান্ডে\s*মারধর/i.test(text)) {
+  if (!isFamilyAbuse && /\b(torture|electric\s*shocks?|custodial|cruel|inhuman)\b|নির্যাতন|হেফাজতে\s*মৃত্যু|রিমান্ডে\s*মারধর/i.test(text)) {
     res += ' torture prevention 15 13 4 constitution 35 cruel inhuman degrading punishment';
   }
 

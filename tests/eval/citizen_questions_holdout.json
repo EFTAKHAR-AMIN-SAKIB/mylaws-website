@@ -1,0 +1,56 @@
+{
+  "schema": "mylaws-citizen-eval/1",
+  "notes": [
+    "Held-out set: written after the query lexicon (src/lib/queryLexicon.ts) and never used to tune it. Do not add rules by looking at these misses; add new cases to citizen_questions.json instead and write fresh held-out questions.",
+    "Same format as citizen_questions.json."
+  ],
+  "cases": [
+    { "id": "ho-work-01", "type": "legal", "category": "work", "lang": "en", "query": "The owner says he will pay us next month but it has already been 3 months without wages", "expectedIds": ["labour-123", "labour-124a", "labour-132"] },
+    { "id": "ho-work-02", "type": "legal", "category": "work", "lang": "banglish", "query": "factory malik overtime er taka dey na", "expectedIds": ["labour-100", "labour-102", "labour-108"] },
+    { "id": "ho-work-03", "type": "legal", "category": "work", "lang": "bn", "query": "আমাকে হঠাৎ করে ছাঁটাই করে দিয়েছে, কোনো টাকা দেয়নি", "expectedIds": ["labour-20", "labour-26", "labour-33", "labour-123"] },
+    { "id": "ho-work-04", "type": "legal", "category": "work", "lang": "en", "query": "My boss told me to leave the job today, no reason given", "expectedIds": ["labour-26", "labour-33"] },
+    { "id": "ho-work-05", "type": "legal", "category": "work", "lang": "en", "query": "Can my employer refuse leave when I am pregnant?", "expectedIds": ["labour-45", "labour-46"] },
+    { "id": "ho-work-06", "type": "legal", "category": "work", "lang": "bn", "query": "অফিসের বস আমাকে বাজে মেসেজ পাঠায় আর গায়ে হাত দেয়", "expectedIds": ["hc-harass-workplace-2009", "penal-354", "penal-509"] },
+
+    { "id": "ho-cons-01", "type": "legal", "category": "consumer", "lang": "en", "query": "The pharmacy gave me medicine whose date had already passed", "expectedIds": ["consumer-51", "consumer-60"] },
+    { "id": "ho-cons-02", "type": "legal", "category": "consumer", "lang": "banglish", "query": "dokane mrp er theke beshi dam nicche", "expectedIds": ["consumer-40"] },
+    { "id": "ho-cons-03", "type": "legal", "category": "consumer", "lang": "en", "query": "I paid on Facebook page for a dress, they blocked me and never sent it", "expectedIds": ["ecommerce-delivery-2021", "ecommerce-refund-escrow-2021", "consumer-45", "penal-420"] },
+    { "id": "ho-cons-04", "type": "legal", "category": "consumer", "lang": "bn", "query": "মুদি দোকানে দাঁড়িপাল্লায় কারচুপি করে কম দেয়", "expectedIds": ["consumer-47", "consumer-48"] },
+    { "id": "ho-cons-05", "type": "legal", "category": "consumer", "lang": "en", "query": "Milk sold in the market is mixed with water and chemicals", "expectedIds": ["consumer-41", "consumer-42", "food-safety-23", "food-safety-25"] },
+    { "id": "ho-cons-06", "type": "legal", "category": "consumer", "lang": "en", "query": "Where do I complain about a cheating shopkeeper and how long do I have?", "expectedIds": ["consumer-60"] },
+
+    { "id": "ho-fam-01", "type": "legal", "category": "family", "lang": "en", "query": "My husband divorced me by sending a text message, is that valid?", "expectedIds": ["mflo-7"] },
+    { "id": "ho-fam-02", "type": "legal", "category": "family", "lang": "banglish", "query": "shami ditiyo biye korse amar onumoti chara", "expectedIds": ["mflo-6"] },
+    { "id": "ho-fam-03", "type": "legal", "category": "family", "lang": "bn", "query": "বিয়ের পর থেকে শ্বশুরবাড়ির লোকজন টাকা আনতে বলে আর না দিলে মারে", "expectedIds": ["dowry-2018-3", "dowry-2018-4", "nari-shishu-11", "nari-shishu-11a", "nari-shishu-11b", "domestic-3"] },
+    { "id": "ho-fam-04", "type": "legal", "category": "family", "lang": "en", "query": "After the divorce my ex-husband will not pay anything for our daughter", "expectedIds": ["mflo-9", "family-court-2023-5"] },
+    { "id": "ho-fam-05", "type": "legal", "category": "family", "lang": "en", "query": "My parents want me to marry at 16, can I stop it?", "expectedIds": ["child-marriage-2017-7", "child-marriage-4", "child-marriage-5", "child-marriage-8"] },
+    { "id": "ho-fam-06", "type": "legal", "category": "family", "lang": "bn", "query": "বৃদ্ধ বাবা-মাকে ছেলেরা খাবার দেয় না, কী করা যায়", "expectedIds": ["parents-care-2013-3", "parents-care-2013-5"] },
+
+    { "id": "ho-land-01", "type": "legal", "category": "land", "lang": "en", "query": "The house owner is threatening to throw my things out if I don't vacate", "expectedIds": ["premises-rent-*", "rent-control-*"] },
+    { "id": "ho-land-02", "type": "legal", "category": "land", "lang": "banglish", "query": "bariwala advance hisebe 3 maser vara chaitese", "expectedIds": ["premises-rent-*", "rent-control-*"] },
+    { "id": "ho-land-03", "type": "legal", "category": "land", "lang": "bn", "query": "প্রভাবশালী লোক আমাদের ধানের জমি জোর করে দখল করে রেখেছে", "expectedIds": ["land-crime-*", "sra-8", "sra-9", "crpc-145"] },
+    { "id": "ho-land-04", "type": "legal", "category": "land", "lang": "en", "query": "My grandfather died and the land is still in his name, how do we transfer it", "expectedIds": ["sat-143", "sat-143a", "sat-143b"] },
+    { "id": "ho-land-05", "type": "legal", "category": "land", "lang": "en", "query": "Someone sold my land to another person using a forged document", "expectedIds": ["land-crime-*", "registration-17"] },
+    { "id": "ho-land-06", "type": "legal", "category": "land", "lang": "bn", "query": "পাশের জমির মালিক আইল কেটে আমার জমিতে ঢুকে গেছে", "expectedIds": ["land-crime-*", "crpc-145", "sra-9"] },
+
+    { "id": "ho-crime-01", "type": "legal", "category": "threat", "lang": "en", "query": "Some local boys beat up my younger brother with sticks", "expectedIds": ["penal-323", "penal-324", "penal-325"] },
+    { "id": "ho-crime-02", "type": "legal", "category": "threat", "lang": "banglish", "query": "amar dokan theke raate churi hoyeche", "expectedIds": ["penal-379", "penal-380", "police-44-gd", "crpc-154"] },
+    { "id": "ho-crime-03", "type": "legal", "category": "threat", "lang": "en", "query": "A local leader says he will burn my shop if I don't give him money every month", "expectedIds": ["penal-383", "penal-384", "penal-503", "penal-506"] },
+    { "id": "ho-crime-04", "type": "legal", "category": "threat", "lang": "bn", "query": "এক লোক বিদেশে পাঠানোর কথা বলে পাঁচ লাখ টাকা নিয়ে পালিয়েছে", "expectedIds": ["penal-420", "penal-406"] },
+    { "id": "ho-crime-05", "type": "legal", "category": "threat", "lang": "en", "query": "Someone took my wallet on the bus", "expectedIds": ["penal-379", "penal-380", "police-44-gd", "crpc-154"] },
+    { "id": "ho-crime-06", "type": "legal", "category": "threat", "lang": "en", "query": "A man in my area keeps making comments and gestures at my daughter", "expectedIds": ["penal-354", "penal-509", "nari-shishu-10"] },
+
+    { "id": "ho-dig-01", "type": "legal", "category": "digital", "lang": "en", "query": "Someone logged into my Instagram and changed the password", "expectedIds": ["cyber-prot-*", "cyber-23", "cyber-24"] },
+    { "id": "ho-dig-02", "type": "legal", "category": "digital", "lang": "banglish", "query": "ekjon amake whatsapp e nongra chobi pathay ar hmki dey", "expectedIds": ["pornography-8-1", "pornography-8-2", "cyber-prot-*", "telecom-69", "telecom-70"] },
+    { "id": "ho-dig-03", "type": "legal", "category": "digital", "lang": "en", "query": "A caller pretended to be from my bank and took my OTP and money", "expectedIds": ["penal-419", "penal-420", "cyber-prot-*"] },
+    { "id": "ho-dig-04", "type": "legal", "category": "digital", "lang": "bn", "query": "আমার নামে ফেসবুকে ভুয়া পেজ খুলে মানুষের কাছে টাকা চাইছে", "expectedIds": ["cyber-prot-*", "penal-419", "penal-420"] },
+    { "id": "ho-dig-05", "type": "legal", "category": "digital", "lang": "en", "query": "My former boyfriend says he will share our private pictures", "expectedIds": ["pornography-8-1", "pornography-8-2", "cyber-prot-*"] },
+
+    { "id": "ho-rights-01", "type": "legal", "category": "rights", "lang": "en", "query": "The police picked up my husband at night and won't tell us where he is", "expectedIds": ["crpc-54", "crpc-61", "constitution-33", "crpc-46a", "crpc-46b"] },
+    { "id": "ho-rights-02", "type": "legal", "category": "rights", "lang": "banglish", "query": "thana amar GD nite chaitese na", "expectedIds": ["crpc-154", "crpc-155", "police-44-gd"] },
+    { "id": "ho-rights-03", "type": "legal", "category": "rights", "lang": "en", "query": "I am poor and my landlord filed a case against me, can I get a free lawyer?", "expectedIds": ["legalaid-*"] },
+    { "id": "ho-rights-04", "type": "legal", "category": "rights", "lang": "bn", "query": "ভাইকে পুলিশ রিমান্ডে নিয়ে মেরেছে", "expectedIds": ["torture-prevention-*", "custodial-torture-*", "crpc-167"] },
+    { "id": "ho-rights-05", "type": "legal", "category": "rights", "lang": "en", "query": "How can my son get out of jail while the case continues?", "expectedIds": ["crpc-496", "crpc-497"] },
+    { "id": "ho-rights-06", "type": "legal", "category": "rights", "lang": "en", "query": "The union parishad office will not tell me who got the relief cards", "expectedIds": ["rti-*"] }
+  ]
+}
