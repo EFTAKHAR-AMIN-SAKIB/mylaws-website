@@ -18,9 +18,14 @@ const nextConfig: NextConfig = {
       permanent: true,
     },
     {
-      // The APK moved to a GitHub Release asset; keep the old link working.
+      // The APK is a GitHub Release asset; old /downloads links go to the current build.
       source: "/downloads/MyLaws-1.1.0-preview-debug.apk",
-      destination: "https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-2026-12-05/MyLaws-1.1.0-preview-debug.apk",
+      destination: "https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-2026-12-05-pass4/MyLaws-1.1.1-preview-debug.apk",
+      permanent: false,
+    },
+    {
+      source: "/downloads/MyLaws-1.1.1-preview-debug.apk",
+      destination: "https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-2026-12-05-pass4/MyLaws-1.1.1-preview-debug.apk",
       permanent: false,
     },
   ],

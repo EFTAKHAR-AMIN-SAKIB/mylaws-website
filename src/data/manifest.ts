@@ -40,26 +40,27 @@ export const legalPackManifest: PackState = {
 /**
  * The APK offered on /download. There is no release keystore yet, so the build is signed with the
  * Android debug key and offered as a preview for direct download. It is not a Play Store release.
- * The file is a GitHub Release asset (tag release-2026-12-05), not part of the Vercel build, so a
+ * The file is a GitHub Release asset (tag release-2026-12-05-pass4), not part of the Vercel build, so a
  * Git-triggered deployment serves the same download as a CLI one. fileSizeBytes and sha256Checksum
  * are checked against the local build in release/<file> by tests/audit_regression.test.ts when it is
  * present, and against the downloaded asset by scripts/smoke_deployment.mjs.
  */
 export const androidReleaseManifest: AndroidReleaseManifest = {
-  version: '1.1.0',
-  versionCode: 2,
+  version: '1.1.1',
+  versionCode: 3,
   releaseDate: '2026-12-05',
   status: 'preview',
   signing: 'debug',
   distribution: 'direct_download_preview',
-  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-2026-12-05/MyLaws-1.1.0-preview-debug.apk',
-  fileSizeBytes: 75763519,
-  sha256Checksum: 'ca8564e774ede04d3ff4e35f3ee2741ae519482d218c6d22cfe5a889dcaff76e',
+  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-2026-12-05-pass4/MyLaws-1.1.1-preview-debug.apk',
+  fileSizeBytes: 75789427,
+  sha256Checksum: 'a19dc20d43011f07241557bc3f94a1e1fcfa9e5e1a399b3650ec562f8a42db58',
   minimumAndroidVersion: 'Android 8.0 (API level 26)',
   recommendedRam: 'Not yet measured on low-RAM phones',
   // Only devices this exact build was actually run on. None yet: automated tests only.
   testedDevices: [],
   changeLog: [
+    'Law pack updated to 2026.12.05-tier14-official-text-pass4: 116 provisions now carry the exact official bdlaws text, with explanations corrected to match.',
     'Online answers come from the same checked service as the website (sign-in needed); without sign-in or internet the app answers from the law pack on the phone.',
     'Bundled law pack: the same corpus as the website (115 Acts, 1,736 provisions), with its version and hash shown in Downloads.',
     'Sign-in through Firebase with secure session storage; account deletion removes your data on the server.',
