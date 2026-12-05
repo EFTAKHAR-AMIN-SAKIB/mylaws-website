@@ -334,9 +334,42 @@ Git-triggered deployments could not serve the APK (it is never committed), so ev
 - **Test-shaped** = `users.id` starting with `test_uid_` or `quota-test-user`. Read-only count: **559 users** (556 `test_uid_<uuid>` created 2026-10-29 … 11-04, 2 `quota-test-user-*`, 1 `test_uid_suite`) and **476 queries**. None had an email; no other id looked like a test; no query without a user.
 - **Deleted** those queries, then those users. Re-count: **0 test users, 0 test queries**. Users 570 → **11**, queries 638 → **162**; the 11 real users and their 162 queries are unchanged. acts, provisions, offices and corpus_metadata are unchanged. Production `/api/status` operational.
 
+### 8. Corpus text, official-text pass 4 (2026-12-05, night)
+
+Rule (item 1c): `originalText` is replaced only with the exact body of the official bdlaws section page, with URL, retrieval date and SHA-256 logged in `docs/corpus_review/official_text_fixes.json`; explanation, caution and digest are rewritten where they claimed something the section does not, and every number in them must be in the official text. Anything not checkable word for word is left unchanged and listed. Report: `docs/corpus_review/official_text_pass4_2026-12-05.json`.
+
+- **116 provisions** now carry the official text (all `verified`, retrieved 2026-12-05):
+  - **auto_checked: 73 → 7.** Wrong section URLs resolved from the act indexes. Content corrected where the stored entry described another rule, e.g. Consumer Act ss.44/52/53/71, RTI s.9 (24 hours, not 48), Child Marriage s.7, BSTI ss.24/27/28, Food Safety ss.24/29/39/41, Cyber Security Act 2023 ss.17–33 (kept `repealed`), Guardians and Wards and DMMA (wrong act links).
+  - **Paraphrased "verified" text:** Labour ss.102/114/115/116 (adds the newspaper-worker, tea-garden, road-transport and 8 pm rules) and Children Act s.4.
+  - **Formatting only (30):** stray footnote digits or the next heading appended; succession-1925-380 also had an unsupported caution replaced.
+  - **Also corrected:** mflo-11, comp-392b (removed an unsupported "2020" claim), and mflo-9-enforcement (s.9(3), not 9(2); no 30-day limit; its old URL was the bdlaws 404 page).
+  - **Omitted sections:** ICT ss.54/56/57 and Cyber Protection s.20 now store exactly `[***]`; the omission source comes from the page footnote. The ict-57 claim about Cyber Protection s.50 was wrong and is removed.
+- **Left unchanged, with reasons:**
+  - **Truncated bdlaws pages:** crpc-155, penal-499, penal-506 and property-54 (the stored text has more than the page shows); sra-1 also stays listed (the page shows only the short title).
+  - **No section body to compare:** labour-151 (amounts only in a schedule PDF), sat-143a ("[Omitted.]"), cyber-crime-reporting (no section).
+  - **labour-104:** bdlaws font glitch "ৰেত্রে".
+  - **29 entries** sourced from non-bdlaws pages (BTRC, DIFE rules, minimum wage gazettes, BLAST guidelines, e-commerce guidelines) were not compared.
+- **Full verified-text audit complete:** 1,663 checked (1,581 match before this pass). Recheck of all 124 changed or listed ids: 118 match. The others are the 4 `[***]` sections (identical to the official text; the audit scores no words), labour-104 and sra-1.
+- **Other changes:**
+  - `acts.json`: DMMA link act-184 → act-180, Guardians and Wards act-65 → act-64.
+  - `bdlaws_section.mjs` now decodes `&ldquo;` and similar entities (9 provisions had raw entities).
+  - `apply_official_text.mjs` reads number words and multipliers and checks the fields a fix leaves untouched.
+  - English keyword equivalents added to family-court-2023-5 and family-court-2023-17.
+- **Benchmarks:** the dower-recovery cases (heldout-history-05, pilot family-07) expected `family-court-13` only because it used to claim to be about decree enforcement. It is now the official s.13 (recording of evidence), so those cases now expect family-court-2023-5 and -17. Thresholds unchanged. Hybrid held-out top-3 is 24/25, as at pass 3; all citizen-eval metrics are identical to pass 3.
+- **Corpus `2026.12.05-tier14-official-text-pass4`**, release hash `9217d07f…`. Web, offline pack and app assets are on the same version and hash (`verify_corpus_consistency`: 0 per-provision hash mismatches).
+- **Checks:**
+  - tsc and lint clean.
+  - `npm test`: 53 files, 388 passed.
+  - `npm run eval` passed.
+  - `npm run build` passed.
+  - `flutter analyze`: no issues.
+  - `flutter test`: 173 passed.
+- **App:** online answers use the website corpus. The offline corpus inside the released APK (`release-2026-12-05`) is still pass 3 until a new APK is built and released.
+
 ## Open items / could not verify
 - **New APK builds:** upload them as an asset of a new release tag, then update `apkUrl`, `fileSizeBytes` and `sha256Checksum` in `src/data/manifest.ts` (and the Flutter fixture); keep the file in `release/` so the test can check it.
-- **Corpus text:** 73 `auto_checked` provisions and 9 paraphrased "verified" labour/children provisions listed in `docs/corpus_review/`. The full verified-text audit stopped part-way (partial, uncommitted `docs/corpus_review/text_audit_verified_2026-12-05.json`); rerun `node scripts/audit_verified_text.mjs --status verified`.
+- **Corpus text:** 7 `auto_checked` provisions remain, plus sra-1 and labour-104. Each needs a fuller official source than its bdlaws section page (see section 8). The 29 non-bdlaws entries have not been compared with their sources. Explanations of verified provisions were checked for numbers, not for every wording claim. For example, mflo-10 explains prompt and deferred dower, which s.10 itself does not mention.
+- **Offline corpus in the APK** is pass 3; a new APK release would bring it to pass 4.
 - **Semantic index:** 1,052/1,736 (61%), off; resume on a day with Gemini quota.
 - **Not checked:** the app on a real phone against the live API; screen-reader and contrast checks; the live LLM eval (`EVAL_LIVE=true`).
 - **AGP 9** will soon be required (AGP is 8.11.1).

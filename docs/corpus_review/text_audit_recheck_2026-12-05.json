@@ -1,0 +1,883 @@
+{
+  "auditedAt": "2026-12-05",
+  "status": "selected",
+  "complete": true,
+  "checked": 124,
+  "of": 124,
+  "method": "word-bigram recall of originalText in the bdlaws section body (#sec-dec)",
+  "summary": {
+    "match": 118,
+    "mismatch": 5,
+    "partial": 1
+  },
+  "results": [
+    {
+      "id": "bsti-24",
+      "actId": "act_bsti_2018",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1280/section-48445.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "bsti-27",
+      "actId": "act_bsti_2018",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1280/section-48448.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "bsti-28",
+      "actId": "act_bsti_2018",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1280/section-48449.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "child-marriage-2017-7",
+      "actId": "act_child_marriage_2017",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1207/section-45736.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-100",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42812.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-12",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42724.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-15a",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-48486.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-18",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42730.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-20",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42732.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-28",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42740.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-4",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-42",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42754.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-43",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42755.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-46",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42758.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-50",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42762.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-53",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42765.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-58",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42770.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-60",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42772.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-61",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42773.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-62",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42774.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-65",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42777.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-66",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42778.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-72",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42784.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-73",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42785.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-74",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42786.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-86",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42798.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-95",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42807.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "children-2013-97",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42809.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "constitution-102-1",
+      "actId": "act_constitution_1972",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24659.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "constitution-102-2",
+      "actId": "act_constitution_1972",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24659.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "constitution-19",
+      "actId": "act_constitution_1972",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24567.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "constitution-20",
+      "actId": "act_constitution_1972",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24568.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-38",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39146.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-39",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39147.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-40",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39148.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-44",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39152.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-45",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39153.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-52",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39160.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-53",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39161.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-54",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39162.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-55",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39163.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-71",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39182.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-76",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39187.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "consumer-76-reward",
+      "actId": "act_consumer_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39187.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "custodial-torture-13",
+      "actId": "act_torture_prevention_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1133/section-43353.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-17",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52840.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-18",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52841.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-19",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52842.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-20",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52843.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-21",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52844.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-22",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52845.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-23",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52846.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-24",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52847.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-25",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52848.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-26",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52849.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-27",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52850.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-28",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52851.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-30",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52853.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-31",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52854.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-32",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52855.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-33",
+      "actId": "act_cyber_security_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52856.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-pornography-8",
+      "actId": "act_pornography_2012",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1091/section-41881.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "dmma-2",
+      "actId": "act_dmma_1939",
+      "url": "https://bdlaws.minlaw.gov.bd/act-180/section-4813.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "family-court-10",
+      "actId": "act_family_courts_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1444/section-52396.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "family-court-13",
+      "actId": "act_family_courts_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1444/section-52399.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "family-court-2023-2",
+      "actId": "act_family_courts_2023",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1444/section-52388.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "food-safety-24",
+      "actId": "act_food_safety_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43051.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "food-safety-29",
+      "actId": "act_food_safety_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43056.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "food-safety-39",
+      "actId": "act_food_safety_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43066.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "food-safety-41",
+      "actId": "act_food_safety_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43068.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "guardians-12",
+      "actId": "act_guardians_1890",
+      "url": "https://bdlaws.minlaw.gov.bd/act-64/section-19369.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "guardians-19",
+      "actId": "act_guardians_1890",
+      "url": "https://bdlaws.minlaw.gov.bd/act-64/section-19376.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "guardians-25",
+      "actId": "act_guardians_1890",
+      "url": "https://bdlaws.minlaw.gov.bd/act-64/section-19455.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "guardians-41",
+      "actId": "act_guardians_1890",
+      "url": "https://bdlaws.minlaw.gov.bd/act-64/section-19474.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "ict-54",
+      "actId": "act_ict_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-950/section-28865.html",
+      "verdict": "mismatch",
+      "score": 0
+    },
+    {
+      "id": "ict-56",
+      "actId": "act_ict_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-950/section-28867.html",
+      "verdict": "mismatch",
+      "score": 0
+    },
+    {
+      "id": "ict-57",
+      "actId": "act_ict_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-950/section-28868.html",
+      "verdict": "mismatch",
+      "score": 0
+    },
+    {
+      "id": "labour-100",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29427.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-102",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29429.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-104",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29431.html",
+      "verdict": "partial",
+      "score": 0.875
+    },
+    {
+      "id": "labour-108",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29435.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-109",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29436.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-114",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29441.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-115",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29442.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-116",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29443.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-122",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29449.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-123",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29450.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-148",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29425.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-150",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29389.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-2-65",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29070.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-214",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-26274.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-22",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-30092.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-24",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-30094.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-26",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29913.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-28",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29915.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-30",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29917.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-33",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29920.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-34",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-26435.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-99",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29981.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "mflo-11",
+      "actId": "act_mflo_1961",
+      "url": "https://bdlaws.minlaw.gov.bd/act-305/section-13543.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "mflo-9-enforcement",
+      "actId": "act_mflo_1961",
+      "url": "https://bdlaws.minlaw.gov.bd/act-305/section-13541.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "nari-shishu-11a",
+      "actId": "act_nari_o_shishu_2000",
+      "url": "https://bdlaws.minlaw.gov.bd/act-835/section-32526.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "nari-shishu-11b",
+      "actId": "act_nari_o_shishu_2000",
+      "url": "https://bdlaws.minlaw.gov.bd/act-835/section-32526.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "penal-342",
+      "actId": "act_penal_code_1860",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3195.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "penal-354",
+      "actId": "act_penal_code_1860",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3207.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "penal-448",
+      "actId": "act_penal_code_1860",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3427.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "penal-500",
+      "actId": "act_penal_code_1860",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3551.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "property-54a",
+      "actId": "act_property_transfer_1882",
+      "url": "https://bdlaws.minlaw.gov.bd/act-48/section-16095.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "registration-17",
+      "actId": "act_registration_1908",
+      "url": "https://bdlaws.minlaw.gov.bd/act-90/section-22917.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "registration-49",
+      "actId": "act_registration_1908",
+      "url": "https://bdlaws.minlaw.gov.bd/act-90/section-22964.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "rti-4",
+      "actId": "act_rti_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1011/section-39076.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "rti-8",
+      "actId": "act_rti_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1011/section-39080.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "rti-9",
+      "actId": "act_rti_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1011/section-39081.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "special-marriage-1872-1",
+      "actId": "act_special_marriage_1872",
+      "url": "https://bdlaws.minlaw.gov.bd/act-25/section-123.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "sra-1",
+      "actId": "act_specific_relief_1877",
+      "url": "https://bdlaws.minlaw.gov.bd/act-36/section-1014.html",
+      "verdict": "mismatch",
+      "score": 0.333
+    },
+    {
+      "id": "succession-1925-377",
+      "actId": "act_succession_1925",
+      "url": "https://bdlaws.minlaw.gov.bd/act-138/section-4525.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "succession-1925-380",
+      "actId": "act_succession_1925",
+      "url": "https://bdlaws.minlaw.gov.bd/act-138/section-4528.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "succession-1925-381",
+      "actId": "act_succession_1925",
+      "url": "https://bdlaws.minlaw.gov.bd/act-138/section-4529.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "succession-1925-385",
+      "actId": "act_succession_1925",
+      "url": "https://bdlaws.minlaw.gov.bd/act-138/section-4533.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "succession-1925-387",
+      "actId": "act_succession_1925",
+      "url": "https://bdlaws.minlaw.gov.bd/act-138/section-25113.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cyber-prot-20",
+      "actId": "act_cyber_protection_2026",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1710/section-57961.html",
+      "verdict": "mismatch",
+      "score": 0
+    },
+    {
+      "id": "constitution-3",
+      "actId": "act_constitution_1972",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24550.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "comp-392b",
+      "actId": "act_companies_1994",
+      "url": "https://bdlaws.minlaw.gov.bd/act-788/section-50102.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "cc-93",
+      "actId": "act_city_corporation_2009",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1026/section-39846.html",
+      "verdict": "match",
+      "score": 1
+    }
+  ]
+}

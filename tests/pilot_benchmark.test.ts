@@ -489,7 +489,7 @@ const benchmarkQuestions: BenchmarkQuestion[] = [
     category: 'family',
     language: 'en',
     text: 'How can a divorced Muslim wife recover her unpaid prompt and deferred dower (Mohorana)?',
-    expectedSourceIds: ['mflo-10', 'family-court-2023-4', 'family-court-13'],
+    expectedSourceIds: ['mflo-10', 'family-court-2023-4', 'family-court-2023-5', 'family-court-2023-17'],
     description: 'Recovery of dower / Mohorana in Family Court'
   },
   {

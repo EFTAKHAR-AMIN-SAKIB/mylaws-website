@@ -1,0 +1,1145 @@
+{
+  "checkedAt": "2026-12-05",
+  "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+  "rule": "originalText is replaced only with the exact body of the official bdlaws.minlaw.gov.bd section page (scripts/bdlaws_section.mjs), URL and retrieval date recorded; explanation, caution and digest are rewritten where they said something the section does not, and every number in them must appear in the official text (act years and verified helplines excepted, as in src/lib/grounding.ts). Anything that cannot be checked word for word is left unchanged and listed.",
+  "summary": {
+    "official_text_applied_this_pass": 116,
+    "auto_checked_left_unchanged": 7,
+    "verified_audit": {
+      "match": 1581,
+      "no_section_url": 29,
+      "mismatch": 13,
+      "partial": 38,
+      "fetch_failed": 2
+    },
+    "verified_audit_complete": true,
+    "recheck_of_changed_ids": {
+      "match": 118,
+      "mismatch": 5,
+      "partial": 1
+    },
+    "non_bdlaws_sources_not_compared": 29,
+    "verified_audit_note": "The full audit (text_audit_verified_2026-12-05.json) read the corpus as it stood before this pass; every provision changed since is in text_audit_recheck_2026-12-05.json."
+  },
+  "applied": [
+    {
+      "id": "labour-22",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-30092.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "চাকুরী হইতে ডিসচার্জ",
+      "officialTextSha256": "4b6d35a40a2dc29004959cfdcf1e58039d70a574bf990039a222eb67b362251a",
+      "reason": "Wrong section: stored as \"death compensation\" with a non-official text, but Section 22 is discharge for physical or mental incapacity. Death in service is Section 19 (labour-19, verified). Text, explanation, digest and keywords now follow Section 22."
+    },
+    {
+      "id": "labour-28",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29915.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "শ্রমিকের অবসর গ্রহণ",
+      "officialTextSha256": "a24d405fcf119ffb8c5926cd4dba54e549585c426e470589d8c1ba5bc03621bf",
+      "reason": "Paraphrase marked verified. It stated \"at least 30 days wages per year or gratuity, whichever is higher\", which Section 28 does not say: it refers dues to Section 26(4) or the establishment's service rules. Also missing: service-book date of birth as proof, the tea-industry proviso and contract re-employment."
+    },
+    {
+      "id": "labour-99",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29981.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "বাধ্যতামূলক গ্রুপ বীমা চালুকরণ",
+      "officialTextSha256": "720385e0ae74df17d56bd96675e74e83a83a1415e750ef364698fe3a30533917",
+      "reason": "Wrong section: stored as \"weekly holiday\" with a non-official text, but Section 99 is compulsory group insurance. The weekly holiday is Section 103 (labour-103, verified). Text, explanation, digest and keywords now follow Section 99."
+    },
+    {
+      "id": "labour-100",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29427.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "দৈনিক কর্মঘণ্টা",
+      "officialTextSha256": "cf376db3330784c82bae6d75511fca87add4f5bfce130eec1b5d1ee8362199e6",
+      "reason": "Paraphrase marked verified. It stated a 48-hour week and a 60-hour cap, which are not in Section 100 (weekly hours are Section 102). Section 100: normally not more than eight hours a day; up to ten hours subject to Section 108."
+    },
+    {
+      "id": "labour-108",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29435.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অধিকাল কর্মের জন্য অতিরিক্ত ভাতা",
+      "officialTextSha256": "3552db4bbff11fd04560cddc99ea905424f86f6fac93ddbbccac44e13b01cd3f",
+      "reason": "Paraphrase marked verified. It tied overtime to \"8 hours a day or 48 a week\" (not in Section 108) and omitted the 2018 amendment: the double rate does not apply to piece-rate workers. Also adds ad hoc / interim wages to the base and the register rule."
+    },
+    {
+      "id": "labour-109",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29436.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "নারী শ্রমিকের জন্য সীমিত কর্মঘণ্টা",
+      "officialTextSha256": "6df40331aa8e308de6533542ce1e4f702eb97c78d1eacc6140f9fb01b34e26e2",
+      "reason": "Paraphrase marked verified. It required \"explicit written consent\"; Section 109 says only \"without her permission\"."
+    },
+    {
+      "id": "labour-122",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29449.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "মজুরীকাল স্থিরিকরণ",
+      "officialTextSha256": "b8500b230df57d7bfc314d63725b3f174bc81d8b5ca72e50fa8ef24e2a2f52ee",
+      "reason": "Paraphrase marked verified. It added that the employer \"can never keep wages pending for more than a month\", which Section 122 does not say. Section 122: the person responsible under Section 121 fixes wage periods; no wage period may exceed one month."
+    },
+    {
+      "id": "children-2013-100",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42812.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "রহিতকরণ ও হেফাজত",
+      "officialTextSha256": "6616421a1972acaa9dc3bfc77c634fd57f893a9fadc2c6423f182df338ad9017",
+      "reason": "Marked legalStatus \"repealed\", but this is the in-force repeal-and-savings section of the Children Act 2013 (it repeals the Children Act 1974). Explanation and digest were placeholders. Now active, with the savings clauses (ক)–(চ) from the official text."
+    },
+    {
+      "id": "penal-342",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3195.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Punishment for wrongful confinement",
+      "officialTextSha256": "146bcd6f7e7e8514fb25612a2d9ed143349a12450e7a455499f6f430bed526f6",
+      "reason": "Content matches Section 342. The caution cited Article 33 of the Constitution as part of this offence, which this section does not say; caution rewritten."
+    },
+    {
+      "id": "penal-354",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3207.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Assault or criminal force to woman with intent to outage her modesty",
+      "officialTextSha256": "3992b278a16da80d95bec20b3c5ac033c058463d91a9aeec4e852262f70c24f1",
+      "reason": "Content matches Section 354, but the explanation called the offence \"cognizable\" and the caution cited Section 10 of the 2000 Act; neither is in this section. Rewritten from the official text."
+    },
+    {
+      "id": "penal-448",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3427.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Punishment for house-trespass",
+      "officialTextSha256": "2753f66db491a152de6dc45610f7403a2c5a16650b66a0ed0bab72ae43828a73",
+      "reason": "Content matches Section 448. The Bangla caution said Sections 450-457 can carry life imprisonment, which this section does not support (and is not true of all of them); caution rewritten without section numbers."
+    },
+    {
+      "id": "penal-500",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3551.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Punishment for defamation",
+      "officialTextSha256": "dd607e6d09f9caa2691a7bd53ebad075fe8ba96f947a66ea9b6610c1107fb591",
+      "reason": "Content matches Section 500, but the explanation added \"bailable\" and the caution cited CrPC Section 200; neither is in this section. Rewritten from the official text."
+    },
+    {
+      "id": "constitution-19",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24567.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Equality of opportunity",
+      "officialTextSha256": "135f510da4aef1c95311824d8ec6a0f99fdebd5300e521df5a7536915a65a9ae",
+      "reason": "Explanation left out clause (3) (women's participation); the caution described affirmative action, which is not in Article 19; the forum pointed to a writ under Article 102 for a principle of state policy. Rewritten from the official text."
+    },
+    {
+      "id": "constitution-20",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24568.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Work as a right and duty",
+      "officialTextSha256": "f2d190b24b9b7a4e2304fcf062bb9ceed1bf927f1b138c3ec20734ce301e6462",
+      "reason": "Explanation said depriving a citizen of fair wages is unconstitutional and the caution said withholding wages violates Article 34; neither is in Article 20, and the forum pointed to a writ for a principle of state policy. Rewritten from the official text."
+    },
+    {
+      "id": "property-54a",
+      "url": "https://bdlaws.minlaw.gov.bd/act-48/section-16095.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Contract for sale to be registered, etc.",
+      "officialTextSha256": "d8f1688494a991daff5e6a7e76a447b74417ed6f0476375ce7ddd26976446a59",
+      "reason": "Caution and deadline gave a one-year limit for a specific-performance suit, which is not in Section 54A. Section 54A's own time rule (six months if none is stated) now replaces it."
+    },
+    {
+      "id": "registration-17",
+      "url": "https://bdlaws.minlaw.gov.bd/act-90/section-22917.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Documents of which registration is compulsory",
+      "officialTextSha256": "e6ad848b9f5598fa385dd5a1a275b57d3af4f9867386d32752ea1ea846c7e4a0",
+      "reason": "Stored URL pointed to \"Notice to telegraph authority\" in another act. Explanation now lists the official clauses (gift, heba, rights in immovable property, mortgage, leases, partition, court-ordered sale); the routing note no longer gives registration deadlines that are not in this section; the caution no longer says unregistered documents cannot be evidence, which Section 49 on bdlaws does not state."
+    },
+    {
+      "id": "registration-49",
+      "url": "https://bdlaws.minlaw.gov.bd/act-90/section-22964.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Effect of non-registration of documents required to be registered",
+      "officialTextSha256": "d1021f1a5d8451f1a6f50647a898422ac9ae36dca238b184901cdf9f660fe65b",
+      "reason": "Stored URL pointed to \"Penalties where works belong to Government\" in another act. The bdlaws text of Section 49 has two effects (no right in immovable property; no power to adopt); the stored claim that such documents cannot be received as evidence is not in it and was removed, as were registration deadlines in the routing note."
+    },
+    {
+      "id": "dmma-2",
+      "url": "https://bdlaws.minlaw.gov.bd/act-180/section-4813.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Grounds for decree for dissolution of marriage",
+      "officialTextSha256": "56d4a4c314fdbf704390498700353877ef1917a91902b60f8552f41dc6321c97",
+      "reason": "Act link in acts.json pointed to the Trade Marks Act (act-184); corrected to act-180. Title said \"nine grounds\" (the official list also has ground (iia)); the forum named the Arbitration Council and the caution made a dower claim, neither in Section 2. Rewritten from the official text."
+    },
+    {
+      "id": "consumer-38",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39146.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "মূল্যের তালিকা প্রদর্শন না করিবার দণ্ড",
+      "officialTextSha256": "abb75809cea1f8cab252d5bbe1bf5137ea3b329e947a192d413838296dc93d75",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Penalty wording matches. The caution said a mismatch between the cash memo and the price list also breaches this section, which Section 38 does not say; rewritten."
+    },
+    {
+      "id": "consumer-39",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39147.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "সেবার মূল্যের তালিকা সংরক্ষণ ও প্রদর্শন না করিবার দণ্ড",
+      "officialTextSha256": "93d291f5fd3ce944ba3ed8a4d2ff0cb73add523cd8519ad2ad56f0c10b240678",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Penalty wording matches. The caution treated charging above a government medical fee as covered by this section, which it does not say; rewritten."
+    },
+    {
+      "id": "consumer-40",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39148.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "ধার্য্যকৃত মূল্যের অধিক মূল্যে পণ্য, ঔষধ বা সেবা বিক্রয় করিবার দণ্ড",
+      "officialTextSha256": "26a960da791c3bc27365bd3f891a019860b08878c55d20e69235773bbe1573f6",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Explanation tied the offence to the package MRP only; Section 40 covers selling or offering goods, medicine or services above a price fixed under any law or rule. Rewritten from the official text."
+    },
+    {
+      "id": "consumer-44",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39152.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "মিথ্যা বিজ্ঞাপন দ্বারা ক্রেতা সাধারণকে প্রতারিত করিবার দণ্ড৷",
+      "officialTextSha256": "8ffdb93ad805171cab67460e56869211b0a9c30cbf1a986dc529b85ffb49ebb1",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Wrong fine: stored \"1 lakh taka\", official text says up to two lakh taka. Explanation and digest rewritten from the official text."
+    },
+    {
+      "id": "consumer-45",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39153.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "প্রতিশ্রুত পণ্য বা সেবা যথাযথভাবে বিক্রয় বা সরবরাহ না করিবার দণ্ড",
+      "officialTextSha256": "f9fbf55676c2bcee5d2ae15aebe32e1c62afb35f0360958688f69e65c2c1c80a",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Penalty wording matches. The forum gave a 30-day complaint limit that is not in Section 45; forum reset to the standard directorate entry."
+    },
+    {
+      "id": "consumer-52",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39160.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "সেবা গ্রহীতার জীবন বা নিরাপত্তা বিপন্নকারী কার্য করিবার দণ্ড",
+      "officialTextSha256": "3e5f9ba2e8dd15b13d9b3d75654908cad7d54eb92acc8d9b4486ee059f9e29ac",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Wrong offence: stored as service negligence (that is Section 53). Section 52 punishes acts that endanger a service recipient's life or safety in breach of a legal restriction: up to three years, or up to two lakh taka, or both."
+    },
+    {
+      "id": "consumer-53",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39161.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অবহেলা, ইত্যাদি দ্বারা সেবা গ্রহীতার অর্থ, স্বাস্থ্য, জীবনহানি, ইত্যাদি ঘটাইবার দণ্ড",
+      "officialTextSha256": "c352738d2c4c1bbdcf233e201c1bf626e23709b1871d8a401e191d935e11a944",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Wrong description: stored as failure to deliver a paid service (that is Section 45) with a 7-day deadline not in the Act. Section 53 punishes a service provider who, by negligence, irresponsibility or carelessness, causes loss of a recipient's money, health or life."
+    },
+    {
+      "id": "consumer-54",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39162.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "মিথ্যা বা হয়রানিমূলক মামলা দায়েরের দণ্ড",
+      "officialTextSha256": "3ff1f0652be3560b99c789690658ae7b640be07a7320f04f12dd9f8a4c76d27b",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Penalty matches. Explanation said \"complaint\" and \"blackmail\"; Section 54 is about filing a false or harassing case to harass, publicly disgrace or harm the business of a trader or service provider. Rewritten from the official text."
+    },
+    {
+      "id": "consumer-55",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39163.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অপরাধ পুনঃ সংঘটনের দণ্ড",
+      "officialTextSha256": "33f686c16972eb1cc8c4f12bdd5633cdd229806e668d2d991d3ec456578d9867",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Rule matches. The caution said repeat offenders lose trade licences and BSTI certificates, which Section 55 does not say; rewritten."
+    },
+    {
+      "id": "consumer-71",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39182.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "ফৌজদারী কার্যক্রমের সীমাবদ্ধতা",
+      "officialTextSha256": "8daf3e9b78546eefa5baccc04991dc8c503fde2cf83d84305700d46479ff5a88",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Wrong content: stored as a civil compensation suit before the Joint District Judge. Section 71 restricts criminal proceedings: no case may be filed directly before a first-class or Metropolitan Magistrate; a consumer may complain to the Director General, the District Magistrate, or an officer they empower."
+    },
+    {
+      "id": "consumer-76",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39187.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অভিযোগ এবং জরিমানার টাকায় অভিযোগকারীর অংশ",
+      "officialTextSha256": "b57fa1fe4e5906510fc5ff3d2e0d84c6a9da5470efc81d76621035364bcdd205",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Content matches Section 76; the 25 percent share and the exclusion of directorate staff are in the official text. Routing note no longer says \"100%\". Caution about NID and bank details is not in the section; replaced with the sub-section (6) test-report rule."
+    },
+    {
+      "id": "consumer-76-reward",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39187.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অভিযোগ এবং জরিমানার টাকায় অভিযোগকারীর অংশ",
+      "officialTextSha256": "b57fa1fe4e5906510fc5ff3d2e0d84c6a9da5470efc81d76621035364bcdd205",
+      "reason": "Stored URL pointed to an old section id that bdlaws renumbered (act-1014 sections now use 391xx ids). Content matches Section 76(4); added the official exclusion of directorate staff and reworded the explanation."
+    },
+    {
+      "id": "labour-34",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-26435.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "শিশু ও কিশোর নিয়োগে বাধা-নিষেধ",
+      "officialTextSha256": "f288b08edaeb9148826df7676665e6ea4d9eb0059d675fc415d7a5dd0640e98d",
+      "reason": "Stored URL pointed to another act. Explanation gave ages (14, 18) and a 5-hour limit that are not in Section 34 (ages are defined in Section 2, adolescent hours are in Section 41). Rewritten from the official text."
+    },
+    {
+      "id": "labour-148",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29425.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "নিম্নতম মজুরী প্রত্যেক মালিকের উপর অবশ্য পালনীয়",
+      "officialTextSha256": "34db1d7755167da5e610da2bb0cc21eaea3ab7d1ba15ee39fd2b1d40feb7ff2f",
+      "reason": "Stored URL pointed to another act. Explanation gave a one-year penalty that is not in Section 148 (the penalty for paying below the minimum rate is in Section 289). Rewritten from the official text."
+    },
+    {
+      "id": "labour-150",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29389.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "ক্ষতিপূরণ প্রদানের জন্য মালিকের দায়িত্ব",
+      "officialTextSha256": "6c4ac38cbef1b2ea5964d874ef630e831528ac5b36dbfff5ecee6e811543bf05",
+      "reason": "Stored URL pointed to another act. The caution named only intoxication as an exception; Section 150 also excludes injuries not disabling the worker for more than three days and, for non-fatal injuries, wilful disobedience of safety rules or removal of safety devices. Rewritten from the official text."
+    },
+    {
+      "id": "labour-2-65",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29070.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "সংজ্ঞাসমূহ",
+      "officialTextSha256": "d6ab92c94b08eb84daf70d246617b5a8cc3d8efee4e40d76e65ea3c9aa776025",
+      "reason": "Stored URL pointed to another act and the stored text was the pre-amendment definition. originalText is now clause (65) of Section 2 exactly as on bdlaws. The claim that administrative and managerial staff are excluded is replaced by the official exclusion (persons appointed under Section 2(49)(খ))."
+    },
+    {
+      "id": "labour-214",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-26274.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "শ্রম আদালত",
+      "officialTextSha256": "4cd93e29fa54c53e99d2f4570ab1ec3687a3354229814d68da6228378a23142d",
+      "reason": "Stored URL was a 404. Explanation said the chairman is \"District Judge level\" and gave exclusive jurisdiction over unpaid wages; the caution and deadline gave a 30-day grievance limit from another section. Rewritten from Section 214: chairman from serving District or Additional District Judges, two members (one employer and one worker representative), exclusive jurisdiction under sub-section (10)."
+    },
+    {
+      "id": "rti-4",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1011/section-39076.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "তথ্য অধিকার",
+      "officialTextSha256": "94284cd65307d58e5803bfe3d560e041e4a0fae07c62a2356cce0f58b811af8a",
+      "reason": "Stored URL pointed to an old section id. Content matches Section 4; the caution's reference to Section 7 (exemptions) is confirmed on the act index."
+    },
+    {
+      "id": "rti-8",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1011/section-39080.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "তথ্য প্রাপ্তির অনুরোধ",
+      "officialTextSha256": "0db1542c4b0ab5473ec958fba999152103bd3e0044206c81779e67569648cae4",
+      "reason": "Stored URL pointed to another act. Title and explanation gave a 20-day limit and the caution a 48-hour limit; neither is in Section 8 (time limits are in Section 9, where the life-and-liberty limit is 24 hours). Rewritten from the official text."
+    },
+    {
+      "id": "rti-9",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1011/section-39081.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "তথ্য প্রদান পদ্ধতি",
+      "officialTextSha256": "33015291b48ae05f003b1e7adfc2e35615a1d3a987df9777503cfeee68cbfb25",
+      "reason": "Stored URL pointed to another act. Wrong time limit: information about life, death, arrest or release from jail must be given within 24 hours (stored 48). The caution's 30-day appeal limit is not in Section 9. Rewritten from the official text."
+    },
+    {
+      "id": "child-marriage-2017-7",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1207/section-45736.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "বাল্যবিবাহ করিবার শাস্তি",
+      "officialTextSha256": "518abc16c9fc8bbb88e917aa4cafdff2f6899be2645795d889d68089733be301",
+      "reason": "Stored URL pointed to another section. Section 7 punishes an adult or a minor who contracts a child marriage, not those who solemnize it; the ages 18/21 are not in Section 7, and the helpline 109 is not in the verified directory. Rewritten from the official text."
+    },
+    {
+      "id": "custodial-torture-13",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1133/section-43353.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অপরাধসমূহ",
+      "officialTextSha256": "e2e44052734d3b1525b91a2c3a1a357595ba95a4cdb5a9a7f5fa4639f2613f06",
+      "reason": "Stored URL pointed to another section. Section 13 defines the offences (torture, attempt, abetment, conspiracy; personal liability) and sets no punishment; the stored \"2 to 5 years and 20,000 taka\" is not in it (punishment is in Section 15). The 24-hour medical examination claim was also removed."
+    },
+    {
+      "id": "cyber-pornography-8",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1091/section-41881.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "দণ্ড",
+      "officialTextSha256": "6abaa32ed75f4f8fb8027c58d0b93860d976f7ea9cdc47b6002725dd598a0c84",
+      "reason": "Stored URL pointed to another section. Explanation merged the limbs into \"5 to 7 years\" and called the offence non-bailable, which Section 8 does not say. Rewritten limb by limb from the official text."
+    },
+    {
+      "id": "nari-shishu-11a",
+      "url": "https://bdlaws.minlaw.gov.bd/act-835/section-32526.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "যৌতুকের জন্য মৃত্যু ঘটানো, ইত্যাদির শাস্তি",
+      "officialTextSha256": "54a84e758fdfc919f915c0db52e3268fcc4b44b326932ddfd11c81f0d43b08a9",
+      "reason": "Stored URL pointed to an old section id. Clause (ক) wording matches; \"non-bailable\" is not in Section 11 and helpline 109 is not in the verified directory, so both were removed."
+    },
+    {
+      "id": "nari-shishu-11b",
+      "url": "https://bdlaws.minlaw.gov.bd/act-835/section-32526.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "যৌতুকের জন্য মৃত্যু ঘটানো, ইত্যাদির শাস্তি",
+      "officialTextSha256": "54a84e758fdfc919f915c0db52e3268fcc4b44b326932ddfd11c81f0d43b08a9",
+      "reason": "Stored URL pointed to an old section id. Clause (খ) penalty matches; \"fracture\" and helpline 109 are not in Section 11 / the verified directory and were removed."
+    },
+    {
+      "id": "bsti-24",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1280/section-48445.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "ক্ষমতা অর্পণ",
+      "officialTextSha256": "c10d91530ca8f28f45e1ddce2ebf4c22f0974e6301a3503159dd4ac2fca50751",
+      "reason": "Wrong section: stored as a ban on selling without a BSTI mark, but Section 24 is delegation of powers. Rewritten from the official text; the standard-mark ban is Section 15, punished under Section 27."
+    },
+    {
+      "id": "bsti-27",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1280/section-48448.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "ধারা ১৫, ১৮ বা ১৯ লঙ্ঘনের দণ্ড, ইত্যাদি",
+      "officialTextSha256": "784134c031d519efb97f633b15a04277253ab6ab55d6b1b57eddadc6ae217f05",
+      "reason": "Penalty partly right but incomplete: Section 27 punishes breach of Sections 15, 18 or 19 with up to 2 years, or a fine up to 1 lakh taka and not less than twenty-five thousand, or both, and allows confiscation. Rewritten from the official text."
+    },
+    {
+      "id": "bsti-28",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1280/section-48449.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "ধারা ২০ লঙ্ঘনের দণ্ড",
+      "officialTextSha256": "2dc44c44bf6f8d12d57436563fa6fca4f7dc6d0cd28eae6c6bc57ae4803c2395",
+      "reason": "Wrong offence: stored as deceptive advertising of BSTI standards. Section 28 punishes breach of a notification or licence condition under Section 20 (power to prohibit or restrict export of certain products): up to 1 year, or a fine up to 50 thousand and not less than 10 thousand taka, or both."
+    },
+    {
+      "id": "food-safety-24",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43051.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "তেজস্ক্রিয়, ভারী-ধাতু, ইত্যাদির মাত্রাতিরিক্ত ব্যবহার",
+      "officialTextSha256": "f89c349485bde031208c73731f09e81c82a2b7ebf07e948debc4498a4d8a974d",
+      "reason": "Wrong section: stored as a ban on toxic chemicals with \"5 years / 10 lakh\"; Section 24 is about radioactive substances and heavy metals above permitted levels and sets no penalty (penalties are in Section 58; toxic substances are Section 23)."
+    },
+    {
+      "id": "food-safety-29",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43056.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "মেয়াদোত্তীর্ণ খাদ্যদ্রব্য বা খাদ্যোপকরণ",
+      "officialTextSha256": "6b92fa24837f8ae2b1a4322ecbfd2de798985d8ba04a642795060f2ebef7b07d",
+      "reason": "Wrong section: stored as deceptive packaging and false labels with \"2 years / 4 lakh\"; Section 29 prohibits importing, processing, storing, supplying or selling expired food, and sets no penalty (see Section 58)."
+    },
+    {
+      "id": "food-safety-39",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43066.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অনিবন্ধিত অবস্থায় খাদ্যদ্রব্য উৎপাদন, বিক্রয়, ইত্যাদি",
+      "officialTextSha256": "78ec327030a01aff1b1c18ac4c52409095c2dc0d24b420d3fac6a4bababef390",
+      "reason": "Wrong section: stored as public food laboratories and the evidential value of test reports; Section 39 prohibits producing, importing, processing, storing, supplying or selling food without a registration that another law requires."
+    },
+    {
+      "id": "food-safety-41",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43068.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "বিজ্ঞাপনে অসত্য বা বিভ্রান্তিকর তথ্য",
+      "officialTextSha256": "65d45ca3c4b05f9fab29bf252b039dc8ea681028cee736613fbbeaf85c58e6ff",
+      "reason": "Wrong section: stored as punishment for contaminated food with \"5 years / 10 lakh\"; Section 41 prohibits false or misleading food advertising that harms buyers, and sets no penalty (see Section 58)."
+    },
+    {
+      "id": "guardians-12",
+      "url": "https://bdlaws.minlaw.gov.bd/act-64/section-19369.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Power to make interlocutory order for production of minor and interim protection of person and property",
+      "officialTextSha256": "43e9369f5d6a53fb19c80c926388b9bd01c937406462495e42ca85148af81841",
+      "reason": "Act link in acts.json pointed to the Railways Act (act-65); corrected to act-64 and the section page re-resolved. Content broadly matches; the forum named the Arbitration Council, which has no role under this Act, and the official limits in sub-section (3) were missing."
+    },
+    {
+      "id": "guardians-19",
+      "url": "https://bdlaws.minlaw.gov.bd/act-64/section-19376.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Guardian not to be appointed by the Court in certain cases",
+      "officialTextSha256": "22b12e114f1a790504a14aa12de21e36987c2c4a1f61c15de3e8876cc6fe0919",
+      "reason": "Act link in acts.json pointed to the Railways Act (act-65); corrected to act-64 and the section page re-resolved. The Bangla explanation said the court can give the mother full guardianship if the father is unfit, which Section 19 does not say. Rewritten from the official text (three cases where the Court may not appoint or declare a guardian of the person)."
+    },
+    {
+      "id": "guardians-25",
+      "url": "https://bdlaws.minlaw.gov.bd/act-64/section-19455.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Title of guardian to custody of ward",
+      "officialTextSha256": "36c1549848363472f18188a0c2f56c50d3f3035d52ee586cfb0abec7495e60ee",
+      "reason": "Act link in acts.json pointed to the Railways Act (act-65); corrected to act-64 and the section page re-resolved. Explanation spoke of an \"arrest warrant\" (implying the other parent); Section 25 lets the Court order the ward's return and cause the ward to be arrested and delivered to the guardian, using a first-class Magistrate's power under CrPC section 100. Rewritten from the official text."
+    },
+    {
+      "id": "guardians-41",
+      "url": "https://bdlaws.minlaw.gov.bd/act-64/section-19474.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Cessation of authority of guardian",
+      "officialTextSha256": "8055018afca2eda5a8c2bb545734af9dbb0928d601c8862fc6999069b3b774b6",
+      "reason": "Act link in acts.json pointed to the Railways Act (act-65); corrected to act-64 and the section page re-resolved. Title and explanation said guardianship ends at 18; Section 41 says the powers end by the ward ceasing to be a minor (and by death, removal, discharge, Court of Wards superintendence and, for a female ward, marriage). The age of majority is not in this section."
+    },
+    {
+      "id": "family-court-10",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1444/section-52396.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "পক্ষগণের অনুপস্থিতির ফলাফল",
+      "officialTextSha256": "8710b2ea34c1b4cd1a0676e5e07e61d7574d51ed1c9582b42a7d18172ffc5af6",
+      "reason": "Wrong section: stored as a pre-trial reconciliation hearing; Section 10 of the Family Courts Act, 2023 is the consequence of parties' absence (dismissal, ex parte hearing, and 30-day applications to restore or set aside)."
+    },
+    {
+      "id": "family-court-13",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1444/section-52399.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "সাক্ষ্য লিপিবদ্ধকরণ",
+      "officialTextSha256": "5111b631f1b6dd953d6c59157894188a9afcf17e895c68215ccf6900199165a5",
+      "reason": "Wrong section: stored as enforcement of maintenance and dower decrees; Section 13 of the Family Courts Act, 2023 is recording of evidence (witness summons only on request within 3 days of framing issues, affidavit evidence, recording by the judge)."
+    },
+    {
+      "id": "constitution-102-1",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24659.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Powers of High Court Division to issue certain orders and directions, etc.",
+      "officialTextSha256": "cafb4107e135092a497788b3ab23ffe49fef9682cdacd7695f58e08364f8e62d",
+      "reason": "Content of clause (1) matches; the explanation added \"urgent\" and \"citizen\" (Article 102(1) says \"any person aggrieved\"). Reworded from the official text."
+    },
+    {
+      "id": "constitution-102-2",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24659.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Powers of High Court Division to issue certain orders and directions, etc.",
+      "officialTextSha256": "cafb4107e135092a497788b3ab23ffe49fef9682cdacd7695f58e08364f8e62d",
+      "reason": "Clause (2) content matches, but the explanation listed a \"Prohibition\" writ separately and left out the condition that no other equally efficacious remedy exists. Reworded from the official text."
+    },
+    {
+      "id": "cyber-17",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52840.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "গুরুত্বপূর্ণ তথ্য পরিকাঠামোতে বে-আইনি প্রবেশ, ইত্যাদির দণ্ড",
+      "officialTextSha256": "883a327af798cf97ab9580dcdf67add83be3a10b376225b9af132811a31db551",
+      "reason": "Stored URL pointed to another act and the entry described severe but unspecified penalties, which is not what Section 17 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-18",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52841.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "কম্পিউটার, ডিজিটাল ডিভাইস, কম্পিউটার সিস্টেম, ইত্যাদিতে বে-আইনি প্রবেশ ও দণ্ড",
+      "officialTextSha256": "fe81a2d2a64efe2cdd75a26fc76f87393317291c2d82535f6883e5d4c2d03166",
+      "reason": "Stored URL pointed to another act and the entry described a \"3 years / 10,0,000 BDT\" penalty for any unauthorised access, which is not what Section 18 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-19",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52842.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "কম্পিউটার, কম্পিউটার সিস্টেম, ইত্যাদির ক্ষতিসাধন ও দণ্ড",
+      "officialTextSha256": "714f9b25c8eed7c36bf94ca6dd77b8265647cd7589d58c44a0ca1758cbe40db2",
+      "reason": "Stored URL pointed to another act and the entry described only deleting or damaging data, without the official penalty, which is not what Section 19 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-20",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52843.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "কম্পিউটার সোর্স কোড পরিবর্তন সংক্রান্ত অপরাধ ও দণ্ড",
+      "officialTextSha256": "e2ffa2c13bf188413a6ec2b082e4eb9bd6b9d2a443c7ec809798024cdc7818f1",
+      "reason": "Stored URL pointed to another act and the entry described tampering with source code without the condition that the code must be kept or maintained, which is not what Section 20 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-21",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52844.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "মুক্তিযুদ্ধ, মুক্তিযুদ্ধের চেতনা, জাতির পিতা বঙ্গবন্ধু শেখ মুজিবুর রহমান, জাতীয় সংগীত বা জাতীয় পতাকা সম্পর্কে বিদ্বেষ, বিভ্রান্তি ও কুৎসামূলক প্রচারণার দণ্ড",
+      "officialTextSha256": "ee55027529daeecb46e0ceb4274fc2ef1d931e9efcedf81309a8defaa0df53d7",
+      "reason": "Stored URL pointed to another act and the entry described \"cyber sabotage of national networks\", which is not what Section 21 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-22",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52845.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "ডিজিটাল বা ইলেকট্রনিক জালিয়াতি",
+      "officialTextSha256": "0ce5318dc27d1a3b3aa9baa652f539362f2bf4a66773baddb0afb5281244eea6",
+      "reason": "Stored URL pointed to another act and the entry described \"cyber extortion and ransomware\", which is not what Section 22 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-23",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52846.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "ডিজিটাল বা ইলেকট্রনিক প্রতারণা",
+      "officialTextSha256": "1a56589bd0f4e6f973c4a4ec0ce847e16f0fd72ed368812d7e536cb52844eaaa",
+      "reason": "Stored URL pointed to another act and the entry described specific scams (bKash/Nagad OTP theft, phishing) without the official definition or penalty, which is not what Section 23 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-24",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52847.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "পরিচয় প্রতারণা বা ছদ্মবেশ ধারণ",
+      "officialTextSha256": "380568b7c5e94817dcaa9559e18ee45fff43f08219eb4984a1f5e6e03f8e5a3b",
+      "reason": "Stored URL pointed to another act and the entry described identity fraud without the official penalty, which is not what Section 24 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-25",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52848.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "আক্রমণাত্মক, মিথ্যা বা ভীতি প্রদর্শক, তথ্য-উপাত্ত প্রেরণ, প্রকাশ, ইত্যাদি",
+      "officialTextSha256": "64709eeb68257e7159e37e1b5798f8dce908950479c425ec9c745df0344c348b",
+      "reason": "Stored URL pointed to another act and the entry described defamation in general terms, which is not what Section 25 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-26",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52849.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অনুমতি ব্যতীত পরিচিতি তথ্য সংগ্রহ, ব্যবহার, ইত্যাদির দণ্ড",
+      "officialTextSha256": "7bb03a958379158648b25ddd68e88cfb71b19c5774cb4abbccd20cc88190ecc3",
+      "reason": "Stored URL pointed to another act and the entry described a \"5 years\" penalty, which is not what Section 26 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-27",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52850.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "সাইবার সন্ত্রাসী কার্য সংঘটনের অপরাধ ও দণ্ড",
+      "officialTextSha256": "e38e11960d30fc39fc11c2e579253fc4ac271890d18f3b7846908d5163e47c91",
+      "reason": "Stored URL pointed to another act and the entry described cyber terrorism without the official fine, which is not what Section 27 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-28",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52851.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "ওয়েবসাইট বা কোনো ইলেকট্রনিক বিন্যাসে ধর্মীয় মূল্যবোধ বা অনুভূতিতে আঘাত করে এইরুপ কোনো তথ্য প্রকাশ, সম্প্রচার, ইত্যাদি",
+      "officialTextSha256": "5b905cadb532949e6fde470b64c1c58fa0c14e26a865ee10779fd5d44deb8ada",
+      "reason": "Stored URL pointed to another act and the entry described a transition to Penal Code section 295A, which is not what Section 28 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-30",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52853.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "আইনানুগ কৰ্তৃত্ব বহির্ভূত ই-ট্রানজেকশনের অপরাধ ও দণ্ড",
+      "officialTextSha256": "c38d1b14415e9fb757beaa55d906e15f5c521637fbbb2485f144ecb3e028ef94",
+      "reason": "Stored URL pointed to another act and the entry described digital-signature forgery with \"5 years\" imprisonment (Section 30 has a fine only), which is not what Section 30 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-31",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52854.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "আইন-শৃঙ্খলার অবনতি ঘটানো, ইত্যাদির অপরাধ ও দণ্ড",
+      "officialTextSha256": "de13f625b913b7b14e36871f0149f6e209f29f673eb33b7c280a8b72be156306",
+      "reason": "Stored URL pointed to another act and the entry described a transition to Penal Code sections 153 and 505, which is not what Section 31 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-32",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52855.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "হ্যাকিং সংক্রান্ত অপরাধ ও দণ্ড",
+      "officialTextSha256": "4a51848e11fca4bb098329f7be457eef39bf05b81c109d1a8b3b0cf180c54086",
+      "reason": "Stored URL pointed to another act and the entry described \"breach of confidentiality and data privacy\", which is not what Section 32 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "cyber-33",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1457/section-52856.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অপরাধ সংঘটনে সহায়তা ও উহার দণ্ড",
+      "officialTextSha256": "b02de1249089ee98e69a6d44db68734d7293fce6863002ff8c486fa6d6859b09",
+      "reason": "Stored URL pointed to another act and the entry described \"illegal retention of confidential data\" with \"3 years\", which is not what Section 33 of the Cyber Security Act, 2023 says. Rewritten from the official section; the Act stays marked repealed."
+    },
+    {
+      "id": "labour-116",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29443.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "পীড়া-ছুটি",
+      "officialTextSha256": "ca9b0a393d8a99ee51a9a89ea3232530b47acab2aefe95774d6ca1737c27d2b8",
+      "reason": "Stored originalText was a paraphrase (audit partial 0.52). Official s.116 excludes newspaper workers from the 14-day rule (they get half-wage sick leave of at least one-eighteenth of service), requires the employer-appointed doctor's certificate, and bars carry-over. The caution about a fitness certificate on return is not in the section and was replaced."
+    },
+    {
+      "id": "labour-102",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29429.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "সাপ্তাহিক কর্মঘণ্টা",
+      "officialTextSha256": "7efeb07e3ed63dea266a3ea9b2c7eaf6717bba81ab957575289e4b9f4e3339f4",
+      "reason": "Stored originalText was a paraphrase (audit partial). Official s.102 also caps road-transport overtime at 150 hours a year and lets the Government relax or exempt for up to six months; explanation now says so. Caution checked against official s.108 (https://bdlaws.minlaw.gov.bd/act-952/section-29435.html, retrieved 2026-12-05): overtime at twice the ordinary rate of basic wage and dearness allowance (and ad-hoc/interim wage, if any); not for piece-rate workers."
+    },
+    {
+      "id": "labour-114",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29441.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "দোকান, ইত্যাদি বন্ধ",
+      "officialTextSha256": "2bc3f4a72c7e419cd47d41e4e403a5ad4c3ddeafad4dbc58efa88ca5d42d4e86",
+      "reason": "Stored originalText was a paraphrase (audit partial). Official s.114 adds the 8 pm shop-closing rule and a specific list of exempt shops in sub-section (5) (the stored caution named \"hospitals\" and \"essential emergency suppliers\", which the list does not), and sub-section (6) on shops inside markets and shopping malls. The stored claim that working on the closed day is \"punishable\" is not in this section and was removed. Title wording \"1.5\" replaced with words as in the official text."
+    },
+    {
+      "id": "labour-115",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29442.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "নৈমিত্তিক ছুটি",
+      "officialTextSha256": "24dc2616e2615bc0f512baefe93afb702c7bd9b2bca421b47f3efedc9fbefdeb",
+      "reason": "Stored originalText was a paraphrase (audit partial). Official s.115 does not apply to workers employed in tea gardens; the stored caution about cashing out is not in the section and was replaced; \"for sudden personal emergencies\" is not in the section and was removed."
+    },
+    {
+      "id": "children-2013-4",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "শিশু",
+      "officialTextSha256": "e8f939adabd392e666c9c58a73eb495b44de0bb42be992c4757330e39d1fb176",
+      "reason": "Stored originalText had the next chapter heading appended and a paraphrased opening. Replaced with the official text. The caution about age being fixed at the date of the offence is not in s.4 and was replaced with what s.4 says."
+    },
+    {
+      "id": "ict-54",
+      "url": "https://bdlaws.minlaw.gov.bd/act-950/section-28865.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "[বিলুপ্ত]",
+      "officialTextSha256": "b71af331cf229befcc6e05caec5072598a759dd6570a83084a222a3049f6ae20",
+      "reason": "originalText added editorial notes after the official \"[***]\"; now exactly the official text. Omission source from the page footnote: omitted by s.61 of the Digital Security Act, 2018 (Act 46 of 2018). Pointer to Cyber Protection Act 2026 s.19 checked against https://bdlaws.minlaw.gov.bd/act-1710/section-57960.html (malware and damage to computer systems); the penalty figures were removed from the caution so this entry carries only what its own page says."
+    },
+    {
+      "id": "ict-56",
+      "url": "https://bdlaws.minlaw.gov.bd/act-950/section-28867.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "[বিলুপ্ত]",
+      "officialTextSha256": "b71af331cf229befcc6e05caec5072598a759dd6570a83084a222a3049f6ae20",
+      "reason": "originalText added editorial notes after the official \"[***]\"; now exactly the official text. Omission source from the page footnote: omitted by s.61 of the Digital Security Act, 2018. Pointers checked against Cyber Protection Act 2026 s.17 (https://bdlaws.minlaw.gov.bd/act-1710/section-57958.html, critical information infrastructure) and s.18 (https://bdlaws.minlaw.gov.bd/act-1710/section-57959.html, illegal access/hacking)."
+    },
+    {
+      "id": "ict-57",
+      "url": "https://bdlaws.minlaw.gov.bd/act-950/section-28868.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "[বিলুপ্ত]",
+      "officialTextSha256": "b71af331cf229befcc6e05caec5072598a759dd6570a83084a222a3049f6ae20",
+      "reason": "originalText added editorial notes after the official \"[***]\"; now exactly the official text. Omission source from the page footnote: omitted by s.61 of the Digital Security Act, 2018. The stored claim that Cyber Protection Act 2026 s.50 ends old s.57 cases is not what s.50 says (https://bdlaws.minlaw.gov.bd/act-1710/section-57990.html: it repeals the Cyber Security Act, 2023 and deals with cases under that Act), so it was removed."
+    },
+    {
+      "id": "cyber-prot-20",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1710/section-57961.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "[বিলুপ্ত]",
+      "officialTextSha256": "b71af331cf229befcc6e05caec5072598a759dd6570a83084a222a3049f6ae20",
+      "reason": "originalText added editorial notes after the official \"[***]\"; now exactly the official text. The page footnote says s.20 of the Cyber Protection Act, 2026 was omitted by s.2 of the Cyber Protection (Amendment) Act, 2026 (Act 99 of 2026), not that a 2025 Ordinance section was left out; the entry now says so. The s.21 pointer was checked against https://bdlaws.minlaw.gov.bd/act-1710/section-57962.html, whose Explanation includes running a gambling portal."
+    },
+    {
+      "id": "children-2013-12",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42724.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "জেলা শিশুকল্যাণ বোর্ড এবং উপজেলা শিশুকল্যাণ বোর্ড এর উপদেষ্টা",
+      "officialTextSha256": "35bae2f4c53c368fdf9a203bf7e8179940903a2ec4e08a84d8096fb1708e7199",
+      "reason": "Formatting only: stored originalText had next heading appended (\"চতুর্থ অধ্যায় শিশুবিষয়ক ডেস্ক, শিশুবিষয়ক পুলিশ কর্মকর্তা,\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-15a",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-48486.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "মামলা বিচারের জন্য প্রেরণ বা স্থানান্তর",
+      "officialTextSha256": "4bc5c956cef13993c2ca30c4e9a059a79bc25250487f742484046d0c56cbb419",
+      "reason": "Formatting only: stored originalText had footnote marker digits before amendment brackets and next heading appended (\"পঞ্চম অধ্যায় শিশু-আদালত এবং উহার কার্যপ্রণালী শিশু-আদালত\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-18",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42730.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "শিশু-আদালতের ক্ষমতা",
+      "officialTextSha256": "12fbb26ffb7166b558b77c93376f771865dae50f7e9215985e733d0d1fba589f",
+      "reason": "Formatting only: stored originalText had footnote marker digits before amendment brackets and next heading appended (\"শিশু-আদালতের পরিবেশ ও সুবিধাসমূহ\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-20",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42732.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "শিশুর বয়স নির্ধারণে প্রাসঙ্গিক তারিখ",
+      "officialTextSha256": "764693a1f9dbe4481d771d17e9ebdc2ded494d5a44580e55560ac4febc008e32",
+      "reason": "Formatting only: stored originalText had footnote marker digits before amendment brackets and next heading appended (\"[***] বয়স অনুমান ও নির্ধারণ\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-28",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42740.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "শিশু-আদালতের কার্যক্রমের গোপনীয়তা",
+      "officialTextSha256": "10e09b5df34348150c2ed209fb39baed906ada451ac4545b29e4b2db91cc2d70",
+      "reason": "Formatting only: stored originalText had next heading appended (\"শিশু-আদালত কর্তৃক আইনের সহিত সংঘাতে জড়িত শিশুর জামিনে মুক্ত\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-42",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42754.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "ফৌজদারী কার্যবিধির বিধানাবলীর প্রযোজ্যতা",
+      "officialTextSha256": "ea74977dffacded647c6ae70d01f48344378d10ae4e0ba65278ecc8b851669a4",
+      "reason": "Formatting only: stored originalText had footnote marker digits before amendment brackets and next heading appended (\"দোষী সাব্যস্ত হইবার কারণে অযোগ্যতার অপসারণ, ইত্যাদি\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-43",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42755.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "দোষী সাব্যস্ত হইবার কারণে অযোগ্যতার অপসারণ, ইত্যাদি",
+      "officialTextSha256": "b39eaf7c2751e50c71588f2b454d202d46f50e482d642ee0e9493a97efb2d4d8",
+      "reason": "Formatting only: stored originalText had next heading appended (\"ষষ্ঠ অধ্যায় গ্রেফতার, তদন্ত, বিকল্প পন্থা, (Diversion) , এব\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-46",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42758.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "তদন্ত",
+      "officialTextSha256": "9db1c598109753d5c51e42c087af7fd5e234f9a43a66405bcb91caa9f7e08687",
+      "reason": "Formatting only: stored originalText had next heading appended (\"জবানবন্দী, সতর্কীকরণ ও মুক্তি\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-50",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42762.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "বিকল্প পন্থার মেয়াদ",
+      "officialTextSha256": "abafae20103f868fcc7581e0109f01900b440781fc5f6851ebdcab92ee11d009",
+      "reason": "Formatting only: stored originalText had next heading appended (\"বিকল্প পন্থার শর্ত ভঙ্গ বা বিকল্প পন্থার আদেশ পালনে ব্যর্থতা\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-53",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42765.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "আইনের সংস্পর্শে আসা শিশু সম্পর্কে অবহিত করিবার দায়িত্ব",
+      "officialTextSha256": "ac5d82bf848ea1506409fe1419f2b046755cd4198a43342221bbeb23b5a66a9a",
+      "reason": "Formatting only: stored originalText had next heading appended (\"আইনের সংস্পর্শে আসা শিশুর ক্ষেত্রে বিশেষ ব্যবস্থা ও সুরক্ষা\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-58",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42770.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "সুরক্ষামূলক পদক্ষেপ",
+      "officialTextSha256": "4699757257da24be57f8b3b708fb09d84f546c5145226a2f3d3a377d47e779bd",
+      "reason": "Formatting only: stored originalText had footnote marker digits before amendment brackets and next heading appended (\"অষ্টম অধ্যায় শিশু উন্নয়ন কেন্দ্র এবং প্রত্যয়িত প্রতিষ্ঠান\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-60",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42772.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "বেসরকারি উদ্যোগে প্রত্যয়িত প্রতিষ্ঠান",
+      "officialTextSha256": "7c91c247be65ec83f8139ba658ae06864d45673f9807f0ce82d21e062327db97",
+      "reason": "Formatting only: stored originalText had next heading appended (\"বৈধ প্রত্যয়নপত্র ব্যতীত প্রতিষ্ঠান পরিচালনার দণ্ড\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-61",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42773.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "বৈধ প্রত্যয়নপত্র ব্যতীত প্রতিষ্ঠান পরিচালনার দণ্ড",
+      "officialTextSha256": "3102dab38ad37be9cba8afa99de7ab17eb157e44265531e68a59980bb3f1542d",
+      "reason": "Formatting only: stored originalText had next heading appended (\"প্রত্যয়িত প্রতিষ্ঠানে অবস্থানরত শিশুদের বিষয়ে অধিদপ্তরকে অ\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-62",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42774.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "প্রত্যয়িত প্রতিষ্ঠানে অবস্থানরত শিশুদের বিষয়ে অধিদপ্তরকে অবহিতকরণ",
+      "officialTextSha256": "325a51b765b58e21f1040d4b8e8a8dcfcb9bdca3cbf77088f1923b729ab0baf7",
+      "reason": "Formatting only: stored originalText had next heading appended (\"পরিচর্যার ন্যূনতম মানদণ্ড (Minimum Standards of Care)\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-65",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42777.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "বিভিন্ন প্রতিষ্ঠানের মধ্যে স্থানান্তর",
+      "officialTextSha256": "35e0a4e4baa68e604360acd4f6ef080488151645111dc9e4fb7d2748e24ed3bb",
+      "reason": "Formatting only: stored originalText had next heading appended (\"অন্য প্রতিষ্ঠানে হস্তান্তর\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-66",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42778.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অন্য প্রতিষ্ঠানে হস্তান্তর",
+      "officialTextSha256": "58f8793eee85ecea83e3cbf2940ff58811483380c14878c3e1a975ab5d8cb754",
+      "reason": "Formatting only: stored originalText had next heading appended (\"সরকারের প্রত্যয়নপত্র প্রত্যাহারের ক্ষমতা\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-72",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42784.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "শিশুর দায়িত্বে থাকাকালে নেশাগ্রস্ত হইবার দণ্ড",
+      "officialTextSha256": "5f642fe7130200bb7a97cf1f46f6ffb5401b03eb053eca342ca7d0ca0f667d38",
+      "reason": "Formatting only: stored originalText had next heading appended (\"শিশুকে নেশাগ্রস্তকারী মাদকদ্রব্য কিংবা বিপজ্জনক ঔষধ প্রদানের\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-73",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42785.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "শিশুকে নেশাগ্রস্তকারী মাদকদ্রব্য কিংবা বিপজ্জনক ঔষধ প্রদানের দণ্ড",
+      "officialTextSha256": "da6fbdde6eab1b726de72e423f28fde63f48d83881cc55215fdc92d585502b61",
+      "reason": "Formatting only: stored originalText had next heading appended (\"মাদকদ্রব্য কিংবা বিপজ্জনক ঔষধ বিক্রয়ের স্থানসমূহে প্রবেশের \"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-74",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42786.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "মাদকদ্রব্য কিংবা বিপজ্জনক ঔষধ বিক্রয়ের স্থানসমূহে প্রবেশের অনুমতিদানের দণ্ড",
+      "officialTextSha256": "edc99077e693fd1ab03b0d81800dbb3daf6057aa2500176204a51e872892f2be",
+      "reason": "Formatting only: stored originalText had next heading appended (\"শিশুকে বাজি ধরিতে বা ঋণ গ্রহণে উসকানি প্রদানের দণ্ড\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-86",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42798.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "বিকল্প পরিচর্যা নির্ধারণকারী",
+      "officialTextSha256": "35f032f34a94511e92ecccdb08b025b10c2227f4098b92d7aa1bb48a46e8a752",
+      "reason": "Formatting only: stored originalText had next heading appended (\"অধিদপ্তর কর্তৃক বিকল্প পরিচর্যা ব্যবস্থা প্রতিষ্ঠা\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-95",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42807.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "বিধি প্রণয়নের ক্ষমতা",
+      "officialTextSha256": "9b24a89b66b3b5b7809efddb2c97b36c07eb500dc3bd3ab4e36df9143605dac1",
+      "reason": "Formatting only: stored originalText had next heading appended (\"আইনের কার্যকর বাস্তবায়নে সরকারের দায়িত্ব\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "children-2013-97",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42809.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অস্পষ্টতা দূরীকরণ",
+      "officialTextSha256": "97d5c6fcba32363b2523111d487ce4769a0c160ca8c3db10a92c4a99332b9870",
+      "reason": "Formatting only: stored originalText had next heading appended (\"সরল বিশ্বাসে কৃত কাজকর্ম রক্ষণ\"); replaced with the official text unchanged in wording. The kept caution's age 18 is the child definition in s.4 (https://bdlaws.minlaw.gov.bd/act-1119/section-42716.html, retrieved 2026-12-05). The digest field deadline \"18 years\" was removed: it is not a time limit in this section."
+    },
+    {
+      "id": "family-court-2023-2",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1444/section-52388.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "সংজ্ঞা",
+      "officialTextSha256": "55430186646d7b4dbe33ff423ee8a049ba3c094bd5383e8534a7b271ba8e360c",
+      "reason": "Formatting only: stored originalText had ; replaced with the official text unchanged in wording."
+    },
+    {
+      "id": "special-marriage-1872-1",
+      "url": "https://bdlaws.minlaw.gov.bd/act-25/section-123.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Local extent",
+      "officialTextSha256": "a82b5c3440ae12914b5d754667a48ab5bf343bc054274b9468d892455287f927",
+      "reason": "Formatting only: stored originalText had footnote marker digits before amendment brackets; replaced with the official text unchanged in wording."
+    },
+    {
+      "id": "succession-1925-377",
+      "url": "https://bdlaws.minlaw.gov.bd/act-138/section-4525.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Forms of certificate and extended certificate",
+      "officialTextSha256": "97a6ebff1f130dbb13d369f11428127aed4112cc52eb69530005e81052e3f91a",
+      "reason": "Formatting only: stored originalText had next heading appended (\"Amendment of certificate in respect of powers as to securiti\"); replaced with the official text unchanged in wording."
+    },
+    {
+      "id": "succession-1925-380",
+      "url": "https://bdlaws.minlaw.gov.bd/act-138/section-4528.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Local extent of certificate",
+      "officialTextSha256": "d01427ef233cccdd1637f187fb572a5ad1b4a80cf96f772ed083551bed34951c",
+      "reason": "Formatting only: stored originalText had footnote marker digits before amendment brackets and next heading appended (\"Effect of certificate\"); replaced with the official text unchanged in wording. The caution about withdrawing money from banks in another district or Dhaka is not in s.380 and was replaced with what s.380 says."
+    },
+    {
+      "id": "succession-1925-381",
+      "url": "https://bdlaws.minlaw.gov.bd/act-138/section-4529.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Effect of certificate",
+      "officialTextSha256": "3641ee6b9f1347cb990d594298f82795975a7c3669c1e4f701651550f427d082",
+      "reason": "Formatting only: stored originalText had next heading appended (\"Effect of certificate granted or extended by Bangladesh repr\"); replaced with the official text unchanged in wording."
+    },
+    {
+      "id": "succession-1925-385",
+      "url": "https://bdlaws.minlaw.gov.bd/act-138/section-4533.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Effect on certificate of previous certificate, probate or letters of administration",
+      "officialTextSha256": "ae2bef7a72d583276a76e0dc692bc2d97c739963eff1712f1cdd45bea46fd488",
+      "reason": "Formatting only: stored originalText had next heading appended (\"Validation of certain payments made in good faith to holder \"); replaced with the official text unchanged in wording."
+    },
+    {
+      "id": "succession-1925-387",
+      "url": "https://bdlaws.minlaw.gov.bd/act-138/section-25113.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Effect of decisions under this Act, and liability of holder of certificate thereunder",
+      "officialTextSha256": "fd26e93befe99634ae51dc517531c147e480051062cac52c5903b77cdc6e2707",
+      "reason": "Formatting only: stored originalText had next heading appended (\"Investiture of inferior Courts with jurisdiction of District\"); replaced with the official text unchanged in wording."
+    },
+    {
+      "id": "constitution-3",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24550.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "The state language",
+      "officialTextSha256": "24bafc55c94e0abf53e667228e51e842c141790e1dbf698117e066a6922e476b",
+      "reason": "Formatting only: stored originalText had footnote marker digits before amendment brackets; replaced with the official text unchanged in wording. The kept caution and forum refer to writ jurisdiction under Article 102 (https://bdlaws.minlaw.gov.bd/act-367/section-24659.html, cross-reference only)."
+    },
+    {
+      "id": "mflo-11",
+      "url": "https://bdlaws.minlaw.gov.bd/act-305/section-13543.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Power to make rules",
+      "officialTextSha256": "1ca26c8deaac2cd49e697383b15a6fce91cc091b307e96b72e6200efd0a414ae",
+      "reason": "Stored originalText had only sub-section (1) and a footnote marker; the official section also has (2) on penalties for breach of rules. Replaced with the full official text."
+    },
+    {
+      "id": "comp-392b",
+      "url": "https://bdlaws.minlaw.gov.bd/act-788/section-50102.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "এক ব্যক্তি কোম্পানীর গঠন, ইত্যাদি",
+      "officialTextSha256": "b0b9c9b3c026ad3426aec5856948b09d86e45396d174f6f26e8f25fe82806c2e",
+      "reason": "Stored originalText had broken spacing inside words and before punctuation (\"কোম্পান ী\", \" ,\"); replaced with the official text unchanged in wording. The stored title and explanation said the section was inserted in 2020 and the caution cited capital ceilings in s.392C; neither is on this page, so the wording now follows s.392B only."
+    },
+    {
+      "id": "mflo-9-enforcement",
+      "url": "https://bdlaws.minlaw.gov.bd/act-305/section-13541.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "Maintenance",
+      "officialTextSha256": "11511d60ee6a59b0b5f41996951c30e005fc845c5ee1e1fa6d98bbbc140905c4",
+      "reason": "Stored URL (section-9725) returns the bdlaws 404 page and originalText was a Bangla paraphrase attributed to s.9(2). The recovery rule is s.9(3) of the official English text; stored as that clause. The caution's \"30 days\" is not in the section (revision is \"within the prescribed period\" under s.9(2)) and the explanation's mention of children and the Collector is not in it either; both corrected."
+    }
+  ],
+  "left_unchanged_auto_checked": [
+    {
+      "id": "crpc-155",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-75/section-6276.html",
+      "reason": "bdlaws section page shows only sub-section (1); the stored text covers more of s.155 and cannot be checked word for word."
+    },
+    {
+      "id": "cyber-crime-reporting",
+      "sourceUrl": "https://police.gov.bd/en/cyber_crime",
+      "reason": "Not a numbered section of any act; there is no official section text to compare."
+    },
+    {
+      "id": "labour-151",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-957/section-29879.html",
+      "reason": "The amounts are in the Fifth Schedule, which bdlaws publishes only as a PDF, not as a section page."
+    },
+    {
+      "id": "penal-499",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3270.html",
+      "reason": "bdlaws section page has the definition without the Exceptions; the stored text cannot be checked word for word."
+    },
+    {
+      "id": "penal-506",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3234.html",
+      "reason": "bdlaws section page has only the first limb; the 7-year limb in the stored text cannot be checked word for word."
+    },
+    {
+      "id": "property-54",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-1556.html",
+      "reason": "bdlaws section page has only the definition of sale; the rest of the stored text cannot be checked word for word."
+    },
+    {
+      "id": "sat-143a",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-241/section-8714.html",
+      "reason": "bdlaws shows the section as \"[Omitted.]\"; the stored rule cannot be matched to an official section body."
+    }
+  ],
+  "verified_still_open_after_audit": [
+    {
+      "id": "labour-104",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29431.html",
+      "fullAuditVerdict": "partial",
+      "score": 0.875,
+      "recheck": "partial",
+      "note": "Only difference: bdlaws prints \"ৰেত্রে\" (a legacy font encoding of \"ক্ষেত্রে\"); the stored text spells it correctly. Left unchanged."
+    },
+    {
+      "id": "sra-1",
+      "url": "https://bdlaws.minlaw.gov.bd/act-36/section-1014.html",
+      "fullAuditVerdict": "mismatch",
+      "score": 0.333,
+      "recheck": "mismatch",
+      "note": "bdlaws section page shows only the short-title sentence; the stored extent and commencement lines are not on that page. Left unchanged."
+    },
+    {
+      "id": "cc-93",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1026/section-39846.html",
+      "fullAuditVerdict": "fetch_failed",
+      "recheck": "match",
+      "note": "Fetch failed during the full audit (network); the recheck fetched it and it matches. No change needed."
+    }
+  ],
+  "non_bdlaws_sources": [
+    {
+      "id": "blast-guidelines-arrest-54",
+      "url": "https://supremecourt.gov.bd/"
+    },
+    {
+      "id": "blast-guidelines-remand-167",
+      "url": "https://supremecourt.gov.bd/"
+    },
+    {
+      "id": "btrc-dnd-spam",
+      "url": "https://btrc.gov.bd/"
+    },
+    {
+      "id": "btrc-harassment-helpline-100",
+      "url": "https://btrc.gov.bd/"
+    },
+    {
+      "id": "btrc-sim-limit",
+      "url": "https://btrc.gov.bd/"
+    },
+    {
+      "id": "btrc-sim-verification-16001",
+      "url": "https://btrc.gov.bd/"
+    },
+    {
+      "id": "ecommerce-anti-lottery-2021",
+      "url": "https://mincom.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "ecommerce-delivery-2021",
+      "url": "https://mincom.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "ecommerce-delivery-tracking-2021",
+      "url": "https://mincom.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "ecommerce-hidden-charges-2021",
+      "url": "https://mincom.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "ecommerce-inventory-custody-2021",
+      "url": "https://mincom.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "ecommerce-product-disclosure-2021",
+      "url": "https://mincom.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "ecommerce-refund-escrow-2021",
+      "url": "https://mincom.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "ecommerce-return-replace-2021",
+      "url": "https://mincom.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "general-minimum-wage-enforcement",
+      "url": "http://www.mwb.gov.bd/site/view/gazette/"
+    },
+    {
+      "id": "labour-rules-2015-festival-work",
+      "url": "https://dife.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "labour-rules-2015-gratuity",
+      "url": "https://dife.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "labour-rules-2015-inquiry",
+      "url": "https://dife.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "labour-rules-2015-layoff-calc",
+      "url": "https://dife.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "labour-rules-2015-maternity",
+      "url": "https://dife.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "labour-rules-2015-overtime",
+      "url": "https://dife.gov.bd/site/view/policies/"
+    },
+    {
+      "id": "rmg-wage-2023-apprentice",
+      "url": "http://www.mwb.gov.bd/site/view/gazette/"
+    },
+    {
+      "id": "rmg-wage-2023-grades",
+      "url": "http://www.mwb.gov.bd/site/view/gazette/"
+    },
+    {
+      "id": "rmg-wage-2023-increment",
+      "url": "http://www.mwb.gov.bd/site/view/gazette/"
+    },
+    {
+      "id": "rmg-wage-2023-overtime-rate",
+      "url": "http://www.mwb.gov.bd/site/view/gazette/"
+    },
+    {
+      "id": "rmg-wage-2023-structure",
+      "url": "http://www.mwb.gov.bd/site/view/gazette/"
+    },
+    {
+      "id": "hc-harass-workplace-2009",
+      "url": "https://www.supremecourt.gov.bd/"
+    },
+    {
+      "id": "hc-harass-edu-2009",
+      "url": "https://www.supremecourt.gov.bd/"
+    },
+    {
+      "id": "btrc-neir-imei-16161",
+      "url": "https://btrc.gov.bd/"
+    }
+  ],
+  "other_changes": [
+    "src/data/corpus/acts.json: act_dmma_1939 officialUrl act-184 -> act-180 (Dissolution of Muslim Marriages Act, 1939); act_guardians_1890 act-65 -> act-64 (Guardians and Wards Act, 1890). Checked against the act index pages.",
+    "scripts/bdlaws_section.mjs: decodes the named entities bdlaws uses in section bodies (&ldquo; &rdquo; &lsquo; &rsquo; &ndash; &mdash; &zwnj; &zwj;); 9 verified provisions had them as raw entity text.",
+    "scripts/apply_official_text.mjs: reads number words with multipliers (\"পঞ্চাশ হাজার\", \"১ (এক) লক্ষ\"), thousands separators, more Bangla/English number words; checks the fields a fix leaves untouched as well; supports storing one clause of a long section (clause.start/end, exact substring).",
+    "The four omitted sections (ict-54, ict-56, ict-57, cyber-prot-20) now store exactly the official \"[***]\"; their omission source comes from the page footnote. Their pointers to current law were checked against the Cyber Protection Act, 2026 section pages named in each reason.",
+    "The recheck scores ict-54, ict-56, ict-57 and cyber-prot-20 as 0 only because the audit compares words and \"[***]\" has none; their stored originalText is identical to the official section body.",
+    "family-court-13 now holds the official s.13 of the Family Courts Act, 2023 (recording of evidence), the same section as family-court-2023-13. Its old title and text described decree enforcement, which is s.17 (family-court-2023-17). The id is kept so links do not break.",
+    "tests/heldout_benchmark.test.ts (heldout-history-05) and tests/pilot_benchmark.test.ts (family-07): the dower-recovery questions listed family-court-13 as an expected source only because of its old, wrong content; they now list family-court-2023-5 (jurisdiction over dower) and family-court-2023-17 (execution of decrees) with mflo-10 and family-court-2023-4. Thresholds unchanged.",
+    "Retrieval keywords (not legal text): English equivalents of existing Bangla keywords added to family-court-2023-5 (dower suit, maintenance suit, restitution of conjugal rights) and family-court-2023-17 (dower decree, dower recovery). Hybrid held-out top-3 is 24/25, as at pass 3; citizen eval metrics are identical to pass 3.",
+    "mflo-9-enforcement: sectionNumber corrected from \"Section 9(2)\" to \"Section 9(3)\", and its source URL from section-9725 (the bdlaws 404 page) to section-13541."
+  ]
+}

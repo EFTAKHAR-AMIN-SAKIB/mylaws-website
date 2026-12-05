@@ -163,7 +163,7 @@ export const HELDOUT_BENCHMARK_CASES: HeldoutCase[] = [
     categoryType: 'historical',
     language: 'en',
     text: 'We were married in 2010 and divorced in 2025; can the wife claim her unpaid deferred dower in Family Court in 2026?',
-    expectedSourceIds: ['mflo-10', 'family-court-2023-4', 'family-court-13'],
+    expectedSourceIds: ['mflo-10', 'family-court-2023-4', 'family-court-2023-5', 'family-court-2023-17'],
     expectedReasoning: 'Unpaid dower is a debt due upon dissolution; Family Courts Act 2023 governs recovery',
     expectedWorkflowStatus: 'completed'
   },
