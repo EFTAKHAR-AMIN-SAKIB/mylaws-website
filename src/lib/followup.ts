@@ -261,6 +261,23 @@ How can I assist you today?`;
 /**
  * Detects whether the query is a casual, general, or out-of-scope inquiry (e.g. cooking, coding, jokes, weather, science, general chat).
  */
+const SITUATION_EN =
+  /\b(poison\w*|sick|ill|hospital\w*|doctor|clinic|injur\w*|accident|cheat\w*|scam\w*|refund\w*|overcharg\w*|compensat\w*|complain\w*|sue|sued|harass\w*|abus\w*|loan|debt|owe[sd]?|fined|bribe\w*|robbed|beaten|threaten\w*|restaurant|hotel|bought|purchas\w*|warranty|defective|faulty|fake|tenant|landlord|insurance|bank|fees?)\b/i;
+const HELP_SEEKING =
+  /\b(what\s+(can|should|do)\s+i\s+do|what\s+are\s+my\s+options|can\s+i\s+(sue|complain|claim|get|report)|is\s+(it|this|that)\s+(legal|illegal|allowed)|am\s+i\s+allowed|ki\s+korbo|ki\s+korte\s+pari|ki\s+kora\s+jay|thokay\w*|thokiye\w*|protarona|obhijog|khotipuron|osustho|bhejal)\b/i;
+// Built from NFC text so composed and decomposed Bangla letters (য়, ড়) both match.
+const SITUATION_BN = new RegExp(
+  [
+    'অসুস্থ', 'বিষক্রিয়া', 'ফুড পয়জনিং', 'খাদ্যে বিষ', 'ভেজাল', 'পচা', 'মেয়াদোত্তীর্ণ', 'প্রতারণা', 'প্রতারিত',
+    'ঠকা', 'ঠকিয়ে', 'ক্ষতিপূরণ', 'অভিযোগ', 'হয়রানি', 'ঋণ', 'ভাড়া', 'দুর্ঘটনা', 'আহত', 'মারধর', 'হুমকি', 'চুরি',
+    'ঘুষ', 'রেস্টুরেন্ট', 'রেস্তোরাঁ', 'হোটেল', 'হাসপাতাল', 'ডাক্তার', 'কী করব', 'কি করব', 'কী করতে পারি',
+    'কি করতে পারি', 'কী করা যায়', 'কি করা যায়', 'আমার অধিকার',
+  ]
+    .map((w) => w.normalize('NFC'))
+    .join('|'),
+  'u',
+);
+
 export function isGeneralOrIrrelevantQuery(text: string): boolean {
   const clean = text.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
   if (!clean) return false;
@@ -275,6 +292,14 @@ export function isGeneralOrIrrelevantQuery(text: string): boolean {
     /আইন|আইনি|আইনজীবী|উকিল|আদালত|ম্যাজিস্ট্রেট|পুলিশ|থানা|জিডি|এজাহার|মামলা|জেল|হাজত|জামিন|রিমান্ড|গ্রেফতার|গ্রেপ্তার|ওয়ারেন্ট|ধারা|সংবিধান|মৌলিক অধিকার|লিগ্যাল এইড|১৬৬৯৯|৯৯৯|বেতন|মজুরি|মালিক|কর্মকর্তা|কর্মচারী|শ্রমিক|চাকরি|ছাঁটাই|বরখাস্ত|ইস্তফা|ছুটি|মাতৃত্বকালীন|ওভারটাইম|কলকারখানা|ডিআইএফই|জমি|দলিল|খতিয়ান|নামজারি|পর্চা|ভাড়াটিয়া|বাড়িওয়ালা|বাড়িভাড়া|উচ্ছেদ|দখল|বেদখল|টপসয়েল|ড্রেজার|সীমানা|ভোক্তা|ক্রেতা|দোকান|বিক্রেতা|মেয়াদোত্তীর্ণ|ভেজাল|ওজনে কম|নকল|রিফান্ড|ডেলিভারি|হুমকি|ভীতি|চাঁদাবাজি|ব্ল্যাকমেইল|মারধর|আঘাত|হত্যা|খুন|চুরি|ছিনতাই|পকেটমার|হারানো|বাইক|মোটরসাইকেল|ফোন|মোবাইল|সাইবার|হ্যাক|ফেসবুক|আইডি|ছবি ফাঁস|পর্নোগ্রাফি|পরিবার|বিয়ে|বিবাহ|ডিভোর্স|তালাক|দেনমোহর|মোহরানা|ভরণপোষণ|খোরপোষ|সন্তান|হেফাজত|যৌতুক|সহিংসতা|পিতা-মাতা|উত্তরাধিকার|ওয়ারিশ|অন্যায়|অবিচার|বিচার|বিপদ|সমস্যা|প্রতিকার|ভাতা|বকেয়া|সরকারি|প্রাথমিক|শিক্ষক|খাদ্য|খাবার|হোটেল|রেস্তোরাঁ|বিষাক্ত|রাসায়নিক|নিষিদ্ধ|উপাদান|মেশানো|পরিমাপ|মিটার|কারচুপি|লিটার|পেট্রোল|পাম্প/u;
 
   if (legalKeywords.test(clean) || bnLegalKeywords.test(clean)) {
+    return false;
+  }
+
+  // Something that happened to the user, or a request for help, is a legal question even when it mentions
+  // food, a phone or a game ("I got food poisoning at a restaurant, what can I do?"). It goes to the grounded
+  // legal path, which can ask a clarifying question; a wrong turn there costs far less than a legal problem
+  // answered as small talk.
+  if (SITUATION_EN.test(clean) || HELP_SEEKING.test(clean) || SITUATION_BN.test(clean.normalize('NFC'))) {
     return false;
   }
 

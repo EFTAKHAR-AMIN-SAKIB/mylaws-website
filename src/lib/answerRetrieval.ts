@@ -17,6 +17,35 @@ export interface RetrievalPlan {
   matches: HybridMatches;
 }
 
+// Built from NFC strings so composed and decomposed Bangla letters (য়) both match; test NFC text.
+const nfcRe = (parts: string[], flags = 'iu') => new RegExp(parts.map((p) => p.normalize('NFC')).join('|'), flags);
+
+/**
+ * A message that leans on the previous turn ("and if the police won't take it?", "what about that?").
+ * Such a message is a follow-up however few words it has, so the topic-shift guard leaves it alone.
+ */
+const CONTINUATION = nfcRe([
+  '^(?:and|but|so|then|what\\s+if|if|also|ok|okay|ar|aar|tahole|tahle|jodi|kintu)\\b',
+  '^(?:আর|যদি|তাহলে|কিন্তু|তো|এখন|ওটা|এটা|সেটা)',
+  '\\b(?:this|that|it|them|eta|eita|oita|seta)\\b',
+  'এটা|ওটা|সেটা|এর জন্য|এতে|এক্ষেত্রে',
+]);
+
+/**
+ * The police refusing to take a complaint. Phrased casually ("থানায় না নেয়", "won't take my case") it shares
+ * words with arrest and detention sections ("থানায় আটকে রাখা"), so retrieval is told what is meant, in the
+ * words the FIR provision's keywords use. Query wording only: no legal text is added.
+ */
+const POLICE_REFUSAL = nfcRe([
+  '(?:থানা|পুলিশ|ওসি|police|thana|\\boc\\b)[^.?!।]{0,40}(?:না\\s*নে|নেয়\\s*না|নিচ্ছে\\s*না|নেয়নি|নিল\\s*না|নিলো\\s*না|নেবে\\s*না|নিতে\\s*চায়\\s*না|অস্বীকার|refus|won\'?t\\s+(?:take|record|file|accept)|not\\s+(?:taking|accepting|recording)|na\\s*(?:ney|ney\\b|nicche|nilo|nibe))',
+  '(?:না\\s*নে|নেয়\\s*না|নিচ্ছে\\s*না|নেয়নি)[^.?!।]{0,30}(?:থানা|পুলিশ)',
+]);
+const POLICE_REFUSAL_EXPANSION = 'police refusal to record fir cr case remedy মামলা গ্রহণ';
+
+export function expandSearchQuery(text: string): string {
+  return POLICE_REFUSAL.test(text.normalize('NFC')) ? `${text} ${POLICE_REFUSAL_EXPANSION}` : text;
+}
+
 export async function planRetrieval(originalMessage: string, history: ChatTurn[]): Promise<RetrievalPlan> {
   const message = originalMessage.trim();
   const isPrimary = isPrimaryLegalInquiry(message);
@@ -36,9 +65,13 @@ export async function planRetrieval(originalMessage: string, history: ChatTurn[]
     // Topic-shift guard: a long, self-contained message in an ongoing chat ("my landlord is evicting me"
     // after a salary question) is a new problem. If the message alone retrieves a different legal area
     // than the earlier turns, treat it as a fresh inquiry instead of mixing both topics into retrieval.
+    // A message that explicitly continues the last turn ("and if…", "what about that…") is never a new topic.
     const wordCount = message.split(/\s+/).length;
-    if (prevQueries && wordCount >= 6) {
-      const [standalone, previous] = await Promise.all([retrieveHybrid(message, 5), retrieveHybrid(prevQueries, 3)]);
+    if (prevQueries && wordCount >= 6 && !CONTINUATION.test(message.normalize('NFC'))) {
+      const [standalone, previous] = await Promise.all([
+        retrieveHybrid(expandSearchQuery(message), 5),
+        retrieveHybrid(prevQueries, 3),
+      ]);
       const standaloneCat = standalone[0]?.provision.primaryCategory || standalone[0]?.provision.category;
       const previousCat = previous[0]?.provision.primaryCategory || previous[0]?.provision.category;
       if (standalone.length > 0 && previousCat && standaloneCat && standaloneCat !== previousCat) {
@@ -51,6 +84,6 @@ export async function planRetrieval(originalMessage: string, history: ChatTurn[]
       searchContext = prevQueries ? `${prevQueries} ${message}` : message;
     }
   }
-  if (!matches) matches = await retrieveHybrid(searchContext, 5);
+  if (!matches) matches = await retrieveHybrid(expandSearchQuery(searchContext), 5);
   return { isFollowUp, topicShift, searchContext, matches };
 }

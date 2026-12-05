@@ -315,7 +315,8 @@ export async function POST(req: NextRequest) {
             keyPoints: generalRes.keyPoints,
             suggestedNextStep: generalRes.suggestedNextStep,
             suggestedTopics: metaConvRes.suggestedTopics,
-            sourceIds: ['constitution-31'],
+            // Small talk cites nothing: no provision was retrieved or checked for it.
+            sourceIds: [],
           };
           provenance = 'online_meta';
         } catch (metaErr) {

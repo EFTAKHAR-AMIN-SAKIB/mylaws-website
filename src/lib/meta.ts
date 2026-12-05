@@ -1067,6 +1067,22 @@ export function validateGroundedModelAnswer(
  * Handles casual, general, or out-of-scope conversational inquiries with configured LLM providers.
  * Answers helpfully and naturally, then smoothly bridges to Bangladesh legal expertise.
  */
+const CHAT_LEGAL_EN =
+  /\b(sections?\s+\d|articles?\s+\d|act,?\s+(?:of\s+)?\d{4}|ordinance|penal\s+code|crpc|punishable|imprisonment|penalty|penalties|fined|jail\s+term)\b/i;
+const CHAT_LEGAL_BN = new RegExp(['ধারা', 'অনুচ্ছেদ', 'শাস্তি', 'জরিমানা', 'কারাদণ্ড', 'অধ্যাদেশ', 'দণ্ডবিধি'].map((w) => w.normalize('NFC')).join('|'), 'u');
+
+/**
+ * A legal claim in a small-talk answer (which has no verified law text behind it), or null. Any section or
+ * article number, a named act with its year, or a penalty word counts.
+ */
+export function findConversationalLegalClaim(answer: string): string | null {
+  const section = findUngroundedClaims(answer, []).find((c) => c.kind === 'section');
+  if (section) return `section ${section.value}`;
+  const text = answer.normalize('NFC');
+  const m = text.match(CHAT_LEGAL_EN) || text.match(CHAT_LEGAL_BN);
+  return m ? m[0] : null;
+}
+
 export async function generateMetaConversationalAnswer(
   question: string,
   language: 'en' | 'bn',
@@ -1081,7 +1097,9 @@ CRITICAL INSTRUCTIONS:
 4. Smooth Legal Specialty Bridge:
    - After answering their query casually and helpfully, add a smooth 1-2 sentence friendly transition stating that your main expertise and special training is helping citizens understand Bangladesh statutory laws, citizen rights, and preparing official legal drafts (like police GDs, legal notices, or complaints for workplace disputes, land issues, consumer fraud, cyber safety, or family rights).
    - Warmly invite them to ask whenever they or anyone they know has a legal question.
-5. Return ONLY valid JSON in this exact structure without markdown backticks:
+5. No legal content here: you have no verified law text in this turn. Never name a law, act, section or article, and never state a legal right, duty, penalty, fine, deadline or procedure. If the message has a legal side, say in one line that you can explain it properly if they ask about that problem directly.
+6. Keep it short: 2-4 sentences in total.
+7. Return ONLY valid JSON in this exact structure without markdown backticks:
 {
   "answer": "Warm, casual, helpful answer to user query followed by smooth 1-2 sentence bridge to MyLaws Bangladesh legal guidance capabilities."
 }`;
@@ -1113,6 +1131,11 @@ CRITICAL INSTRUCTIONS:
 
         if (typeof parsed?.answer !== 'string' || !parsed.answer.trim()) {
           throw new Error('Empty conversational answer from model.');
+        }
+        // Small talk has no grounding, so it must not carry a legal claim (the caller then uses the fixed reply).
+        const legalClaim = findConversationalLegalClaim(parsed.answer);
+        if (legalClaim) {
+          throw new Error(`Conversational answer made a legal claim (${legalClaim}).`);
         }
 
         return {
