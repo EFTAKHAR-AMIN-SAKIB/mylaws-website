@@ -61,7 +61,7 @@ export function Footer() {
                   href="/lawyers"
                   className="text-secondary-light hover:text-accent-light transition-colors"
                 >
-                  {t('আইনজীবী ও চেম্বার ডিরেক্টরি', 'Lawyers Directory')}
+                  {t('আইনি সাহায্য', 'Legal Help')}
                 </Link>
               </li>
               <li>

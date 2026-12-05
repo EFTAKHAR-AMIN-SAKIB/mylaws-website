@@ -50,7 +50,6 @@ export default function HomePage() {
   const turntableContainerRef = useRef<HTMLDivElement | null>(null);
   const [selectedTopic, setSelectedTopic] = useState<TopicItem | null>(null);
   const [activePillar, setActivePillar] = useState<number>(0);
-  const [activeDivision, setActiveDivision] = useState<number>(0);
   const [desktopQueryInput, setDesktopQueryInput] = useState<string>('');
 
   // Close topic details modal on Escape key
@@ -279,62 +278,6 @@ export default function HomePage() {
     },
   ];
 
-  const lawyerDivisions = [
-    {
-      id: 'dhaka',
-      name: t('ঢাকা বিভাগ', 'Dhaka'),
-      advocateName: t('অ্যাডভোকেট সৈয়দ রফিকুল হক', 'Advocate Syed Rafiqul Haque'),
-      court: t('বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট বিভাগ) • ২২+ বছর অভিজ্ঞতা', 'Supreme Court of Bangladesh • 22+ Years Experience'),
-      barId: 'SCBA #14205',
-      barName: t('সুপ্রিম কোর্ট বার অ্যাসোসিয়েশন', 'Supreme Court Bar Association'),
-      tags: [t('জমি কেনাবেচা ও খতিয়ান', 'Land & Property'), t('হুমকি ও ফৌজদারি (জামিন)', 'Criminal & Bail')],
-      chamber: t('চেম্বার: সুপ্রিম কোর্ট এনেক্স ভবন, ঢাকা', 'Chamber: Supreme Court Annex, Dhaka'),
-      hours: t('সময়: সন্ধ্যা ৬:৩০ - রাত ৯:০০', 'Hours: 6:30 PM - 9:00 PM'),
-      badge: t('হাইকোর্ট বিভাগ', 'High Court'),
-      badgeColor: 'bg-blue-500/10 text-blue-800 border-blue-500/20',
-    },
-    {
-      id: 'chittagong',
-      name: t('চট্টগ্রাম বিভাগ', 'Chittagong'),
-      advocateName: t('অ্যাডভোকেট মাহবুবুর রহমান', 'Advocate Mahbubur Rahman'),
-      court: t('চট্টগ্রাম জেলা ও দায়রা জজ আদালত • ১৮+ বছর অভিজ্ঞতা', 'Chittagong District & Sessions Court • 18+ Years Experience'),
-      barId: 'CDBA #842',
-      barName: t('চট্টগ্রাম জেলা আইনজীবী সমিতি', 'Chittagong District Bar'),
-      tags: [t('বকেয়া বেতন ও শ্রম অধিকার', 'Labour Law'), t('বাণিজ্যিক চুক্তি ও বিরোধ', 'Commercial Law')],
-      chamber: t('চেম্বার: কোর্ট হিল ল’ চেম্বার্স, কোতোয়ালি, চট্টগ্রাম', 'Chamber: Court Hill Law Chambers, Chittagong'),
-      hours: t('সময়: বিকাল ৫:০০ - রাত ৮:৩০', 'Hours: 5:00 PM - 8:30 PM'),
-      badge: t('জেলা ও দায়রা জজ', 'District Court'),
-      badgeColor: 'bg-amber-500/10 text-amber-800 border-amber-500/20',
-    },
-    {
-      id: 'rajshahi',
-      name: t('রাজশাহী বিভাগ', 'Rajshahi'),
-      advocateName: t('অ্যাডভোকেট নাসরিন সুলতানা', 'Advocate Nasrin Sultana'),
-      court: t('জেলা আদালত ও সরকারি লিগ্যাল এইড প্যানেল আইনজীবী', 'District Court & NLASO Free Legal Aid Panel'),
-      barId: 'RDBA #519',
-      barName: t('রাজশাহী জেলা বার ও লিগ্যাল এইড', 'Rajshahi District Bar & Legal Aid'),
-      tags: [t('পারিবারিক দেনমোহর ও ভরণপোষণ', 'Family Law'), t('বিনামূল্যে সরকারি আইনি সহায়তা', 'Free Legal Aid')],
-      chamber: t('চেম্বার: জেলা জজ আদালত বার ভবন-১, রাজশাহী', 'Chamber: District Judge Court Bar Bldg, Rajshahi'),
-      hours: t('সময়: বিকাল ৪:৩০ - রাত ৮:০০', 'Hours: 4:30 PM - 8:00 PM'),
-      badge: t('সরকারি লিগ্যাল এইড', 'Govt Legal Aid'),
-      badgeColor: 'bg-emerald-500/10 text-emerald-800 border-emerald-500/20',
-      isLegalAid: true,
-    },
-    {
-      id: 'sylhet',
-      name: t('সিলেট বিভাগ', 'Sylhet'),
-      advocateName: t('অ্যাডভোকেট ফারুক আহমেদ', 'Advocate Faruq Ahmed'),
-      court: t('সিলেট জেলা ও দায়রা জজ আদালত • ১৫+ বছর অভিজ্ঞতা', 'Sylhet District & Sessions Court • 15+ Years Experience'),
-      barId: 'SDBA #630',
-      barName: t('সিলেট জেলা আইনজীবী সমিতি', 'Sylhet District Bar'),
-      tags: [t('প্রবাসী জমিজমা ও দলিল বিরোধ', 'Expatriate Land Rights'), t('সম্পত্তি হস্তান্তর আইন', 'Property Rights')],
-      chamber: t('চেম্বার: বন্দরবাজার বার ভবন-২, সিলেট', 'Chamber: Bandar Bazar Bar Bldg-2, Sylhet'),
-      hours: t('সময়: সন্ধ্যা ৬:০০ - রাত ৯:০০', 'Hours: 6:00 PM - 9:00 PM'),
-      badge: t('জেলা আদালত', 'District Court'),
-      badgeColor: 'bg-purple-500/10 text-purple-800 border-purple-500/20',
-    },
-  ];
-
   return (
     <div className="min-h-screen flex flex-col bg-bg-light text-primary-light transition-colors drafting-grid-96">
       <Header />
@@ -474,7 +417,7 @@ export default function HomePage() {
                     <span className="text-secondary-light/40">•</span>
                     <Link href="/lawyers" className="flex items-center gap-1 text-accent-light hover:underline font-semibold">
                       <Scale className="h-3.5 w-3.5 text-accent-light shrink-0" />
-                      <span>{t('যাচাইকৃত আইনজীবী', 'Verified Lawyers')}</span>
+                      <span>{t('ফ্রি আইনি সহায়তা', 'Free Legal Aid')}</span>
                     </Link>
                   </div>
 
@@ -1039,168 +982,33 @@ export default function HomePage() {
         )}
 
         {/* ========================================================
-            VERIFIED DISTRICT ADVOCATES & CHAMBERS SHOWCASE
-            Interactive 64-District Bar & Legal Aid Directory
+            LEGAL HELP: free government legal aid (no individual lawyer listings)
             ======================================================== */}
-        <section className="py-8 sm:py-16 md:py-20 border-b border-border-light/80 bg-[#F4EFE3]/60 dark:bg-[#201C19]/60">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Left 7 cols: Story & Trust Values */}
-              <div className="lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-light/30 bg-accent-light/10 text-accent-light text-xs font-semibold font-hind">
-                  <ShieldCheck className="h-4 w-4" />
-                  <span>{t('৬৪ জেলার সরকারি ও বার কাউন্সিল যাচাইকৃত তালিকা', 'Bar Council Verified Across 64 Districts')}</span>
-                </div>
-
-                <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#231F1C] tracking-tight leading-tight">
-                  {t(
-                    'আইনি প্রতিনিধিত্ব: ৬৪ জেলার যাচাইকৃত আইনজীবী ও চেম্বার ডিরেক্টরি',
-                    'Access to Justice: Verified Advocates & Chamber Directory'
-                  )}
-                </h2>
-
-                <p className="text-xs sm:text-sm text-[#5A534A] leading-relaxed font-hind">
-                  {t(
-                    'কোনো দালাল বা মধ্যস্বত্বভোগী ছাড়া আপনার জেলার বিজ্ঞ আইনজীবীর সাথে সরাসরি যোগাযোগ করুন। সুপ্রিম কোর্টের আপিল ও হাইকোর্ট বিভাগ, জেলা ও দায়রা জজ আদালত এবং সরকারি লিগ্যাল এইড (বিনামূল্যে আইনি সহায়তা) প্যানেলভুক্ত আইনজীবীদের সঠিক তথ্য এক জায়গায়।',
-                    'Connect directly with licensed advocates in your district without intermediaries or referral fees. Covers Bangladesh Supreme Court (Appellate & High Court Divisions), District Courts, and Govt Legal Aid Panel lawyers.'
-                  )}
-                </p>
-
-                {/* 4 Pillars of the Directory */}
-                <div className="grid grid-cols-2 gap-3 pt-2 font-hind text-xs">
-                  <div className="p-3 rounded-xl bg-surface-cardLight border border-border-light space-y-1">
-                    <div className="flex items-center gap-1.5 font-bold text-[#231F1C] font-anek">
-                      <Scale className="h-4 w-4 text-accent-light" />
-                      <span>{t('বার সনদ যাচাইকৃত', 'Bar Verified')}</span>
-                    </div>
-                    <p className="text-[11px] text-[#5A534A]">{t('SCBA, DBA ও জেলা বার সমিতির সনদ নম্বর সহ তালিকা।', 'Listed with official Bar Council registration numbers.')}</p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-surface-cardLight border border-border-light space-y-1">
-                    <div className="flex items-center gap-1.5 font-bold text-[#231F1C] font-anek">
-                      <Users className="h-4 w-4 text-accent-light" />
-                      <span>{t('বিনামূল্যে লিগ্যাল এইড', 'Free Legal Aid')}</span>
-                    </div>
-                    <p className="text-[11px] text-[#5A534A]">{t('অসচ্ছল নাগরিকদের জন্য সরকারি প্যানেল আইনজীবী ও হটলাইন ১৬৬৯৯।', 'Official NLASO panel lawyers for underprivileged citizens.')}</p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-surface-cardLight border border-border-light space-y-1">
-                    <div className="flex items-center gap-1.5 font-bold text-[#231F1C] font-anek">
-                      <Briefcase className="h-4 w-4 text-accent-light" />
-                      <span>{t('বিষয়ভিত্তিক ফিল্টার', 'Practice Domains')}</span>
-                    </div>
-                    <p className="text-[11px] text-[#5A534A]">{t('শ্রম আইন, জমিজমা, ফৌজদারি ও পারিবারিক বিশেষায়িত চেম্বার।', 'Specialized by Labour, Land, Criminal, and Family Law.')}</p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-surface-cardLight border border-border-light space-y-1">
-                    <div className="flex items-center gap-1.5 font-bold text-[#231F1C] font-anek">
-                      <Building className="h-4 w-4 text-accent-light" />
-                      <span>{t('সরাসরি যোগাযোগ', 'Direct Chambers')}</span>
-                    </div>
-                    <p className="text-[11px] text-[#5A534A]">{t('স্থায়ী চেম্বার ঠিকানা, সাক্ষাতের সময় ও সরাসরি ফোন কল।', 'Chamber floor locations, visiting hours & direct phone.')}</p>
-                  </div>
-                </div>
-
-                <div className="pt-2 flex flex-wrap items-center gap-3">
-                  <Link
-                    href="/lawyers"
-                    className="bracket-btn text-xs font-bold tracking-wider py-2.5 px-6 shadow-sm active-press inline-flex items-center gap-2"
-                  >
-                    <span>— {t('আইনজীবী ডিরেক্টরিতে খুঁজুন', 'BROWSE ADVOCATES DIRECTORY')} —</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                  <Link
-                    href="/lawyers?legalAid=1"
-                    className="text-xs font-anek font-semibold text-emerald-800 dark:text-emerald-300 hover:underline inline-flex items-center gap-1"
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                    <span>{t('সরকারি বিনামূল্যে আইনি সহায়তা তালিকা →', 'Free Legal Aid Panel →')}</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Right 5 cols: Interactive Preview Card with Division Tabs */}
-              <div className="lg:col-span-5 space-y-3">
-                {/* Division Tabs */}
-                <div className="flex items-center gap-1 p-1 rounded-xl bg-surface-cardLight border border-border-light shadow-2xs overflow-x-auto">
-                  {lawyerDivisions.map((div, idx) => (
-                    <button
-                      key={div.id}
-                      type="button"
-                      onClick={() => setActiveDivision(idx)}
-                      className={`flex-1 py-1.5 px-2.5 text-center text-xs font-anek rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                        activeDivision === idx
-                          ? 'bg-[#141210] text-white shadow-xs font-bold'
-                          : 'text-secondary-light hover:text-primary-light hover:bg-black/5'
-                      }`}
-                    >
-                      {div.name}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Dynamic Advocate Card */}
-                {(() => {
-                  const currentAdvocate = lawyerDivisions[activeDivision] || lawyerDivisions[0];
-                  return (
-                    <div className="p-5 sm:p-6 rounded-3xl border border-border-light bg-surface-cardLight shadow-md space-y-4 transition-all">
-                      <div className="flex items-center justify-between pb-3 border-b border-border-light/60">
-                        <div className="flex items-center gap-2">
-                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                          <span className="font-anek font-bold text-xs text-[#231F1C]">
-                            {t('যাচাইকৃত চেম্বার', 'Verified Listing')} • {currentAdvocate.name}
-                          </span>
-                        </div>
-                        <span className={`text-[10px] font-anek font-bold px-2 py-0.5 rounded-full border ${currentAdvocate.badgeColor}`}>
-                          {currentAdvocate.badge}
-                        </span>
-                      </div>
-
-                      <div className="space-y-1">
-                        <h3 className="font-anek text-base sm:text-lg font-bold text-[#231F1C]">
-                          {currentAdvocate.advocateName}
-                        </h3>
-                        <p className="text-xs text-[#5A534A] font-hind">
-                          {currentAdvocate.court}
-                        </p>
-                      </div>
-
-                      <div className="flex items-center gap-2 text-xs text-[#5A534A] bg-[#FAF7F0] p-2 rounded-xl border border-border-light/70 font-hind">
-                        <Award className="h-3.5 w-3.5 text-accent-light shrink-0" />
-                        <span><strong>{currentAdvocate.barId}</strong> • {currentAdvocate.barName}</span>
-                      </div>
-
-                      <div className="flex flex-wrap gap-1.5">
-                        {currentAdvocate.tags.map((tg, tIdx) => (
-                          <span key={tIdx} className="text-[10px] font-anek font-semibold px-2 py-0.5 rounded-md bg-accent-light/10 text-accent-light border border-accent-light/20">
-                            {tg}
-                          </span>
-                        ))}
-                      </div>
-
-                      {currentAdvocate.isLegalAid && (
-                        <div className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 text-[11px] font-hind flex items-center gap-1.5">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                          <span>{t('সরকারি বিনামূল্যে আইনি সহায়তা হটলাইন: ১৬৬৯৯', 'Govt Free Legal Aid Hotline: 16699')}</span>
-                        </div>
-                      )}
-
-                      <div className="pt-2 border-t border-border-light/60 flex items-center justify-between">
-                        <div className="text-[11px] text-[#5A534A] font-hind">
-                          <span className="block font-bold">{currentAdvocate.chamber}</span>
-                          <span>{currentAdvocate.hours}</span>
-                        </div>
-                        <Link
-                          href={`/lawyers?division=${currentAdvocate.id}`}
-                          className="px-3.5 py-1.5 rounded-xl bg-[#141210] hover:bg-[#231F1C] text-white text-xs font-anek font-bold transition-colors shadow-xs"
-                        >
-                          {t('বিস্তারিত দেখুন', 'View Details')}
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                })()}
-              </div>
+        <section className="py-8 sm:py-14 border-b border-border-light/80 bg-[#F4EFE3]/60 dark:bg-[#201C19]/60">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-4">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#231F1C] tracking-tight leading-tight">
+              {t('আইনজীবী দরকার, কিন্তু টাকা নেই?', "Need a lawyer but can't afford one?")}
+            </h2>
+            <p className="text-sm text-[#5A534A] leading-relaxed font-hind">
+              {t(
+                'সরকারিভাবে ফ্রি আইনজীবী পাওয়া যায়। ১৬৬৯৯ নম্বরে ফোন করুন, অথবা আপনার জেলা জজ আদালতের লিগ্যাল এইড অফিসে যান।',
+                'You can get a free government lawyer. Call 16699, or go to the legal aid office at your district judge court.'
+              )}
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="tel:16699"
+                className="bracket-btn text-xs font-bold tracking-wider py-2.5 px-6 shadow-sm active-press inline-flex items-center gap-2"
+              >
+                <span>— {t('১৬৬৯৯ নম্বরে কল করুন', 'CALL 16699')} —</span>
+              </a>
+              <Link
+                href="/lawyers"
+                className="text-xs font-anek font-semibold text-accent-light hover:underline inline-flex items-center gap-1"
+              >
+                <span>{t('কোথায় যাবেন, ধাপে ধাপে', 'Where to go, step by step')}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
         </section>

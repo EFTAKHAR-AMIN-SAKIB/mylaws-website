@@ -37,8 +37,8 @@ export default function PrivacyPage() {
             </h2>
             <p>
               {t(
-                'আইনি উৎস (/sources), খসড়া স্টুডিও (/drafts), আইনজীবী ডিরেক্টরি (/lawyers) ও অফলাইন অ্যান্ড্রয়েড অ্যাপ (/download) কোনো সাইন-ইন ছাড়াই সম্পূর্ণ বিনামূল্যে ব্যবহার করা যায়। অনলাইন এআই সহকারী (/ask) ব্যবহারে অপব্যবহার রোধ, দৈনিক কোটা (৩০টি প্রশ্ন/দিন) ও কথোপকথন সিঙ্ক সুবিধার জন্য ফায়ারবেস (Firebase Authentication) ব্যবহার করা হয়।',
-                'Statutory sources (/sources), Draft Studio (/drafts), the Lawyers Directory (/lawyers), and the offline Android app (/download) can be used freely without creating an account. To prevent abuse and manage daily query quotas (30 queries/day) and optional history sync on the online AI assistant (/ask), Firebase Authentication is used.'
+                'আইনি উৎস (/sources), খসড়া স্টুডিও (/drafts), আইনি সাহায্যের নির্দেশিকা (/lawyers) ও অফলাইন অ্যান্ড্রয়েড অ্যাপ (/download) কোনো সাইন-ইন ছাড়াই সম্পূর্ণ বিনামূল্যে ব্যবহার করা যায়। অনলাইন এআই সহকারী (/ask) ব্যবহারে অপব্যবহার রোধ, দৈনিক কোটা (৩০টি প্রশ্ন/দিন) ও কথোপকথন সিঙ্ক সুবিধার জন্য ফায়ারবেস (Firebase Authentication) ব্যবহার করা হয়।',
+                'Statutory sources (/sources), Draft Studio (/drafts), the legal help guide (/lawyers), and the offline Android app (/download) can be used freely without creating an account. To prevent abuse and manage daily query quotas (30 queries/day) and optional history sync on the online AI assistant (/ask), Firebase Authentication is used.'
               )}
             </p>
           </div>

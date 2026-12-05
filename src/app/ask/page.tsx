@@ -1438,7 +1438,7 @@ function AskContent() {
                                   <div className="flex items-center gap-2">
                                     <Scale className="h-4 w-4 text-[#9A6F32]" />
                                     <span className="font-anek font-bold text-xs sm:text-sm text-primary-light">
-                                      {t('আপনার ঘটনার জন্য সুপারিশকৃত যাচাইকৃত আইনজীবী:', 'Verified Advocates Matched for Your Situation:')}
+                                      {t('আপনার ঘটনার সাথে মেলে এমন আইনজীবী:', 'Advocates matched to your situation:')}
                                     </span>
                                   </div>
                                   <Link
@@ -1501,13 +1501,13 @@ function AskContent() {
                               <div className="pt-2 border-t border-border-light/50 flex items-center justify-between gap-2 text-xs font-hind">
                                 <span className="text-secondary-light flex items-center gap-1.5">
                                   <Scale className="h-3.5 w-3.5 text-[#9A6F32]" />
-                                  <span>{t('আপনার জেলায় বিশেষজ্ঞ আইনজীবী প্রয়োজন?', 'Need an advocate in your district?')}</span>
+                                  <span>{t('আইনজীবী দরকার? টাকা না থাকলে ১৬৬৯৯।', "Need a lawyer? Can't afford one? Call 16699.")}</span>
                                 </span>
                                 <Link
                                   href="/lawyers"
                                   className="text-accent-light font-bold hover:underline inline-flex items-center gap-1 font-anek"
                                 >
-                                  <span>{t('ডিরেক্টরি দেখুন', 'Browse Directory')}</span>
+                                  <span>{t('আইনি সাহায্য', 'Legal help')}</span>
                                   <ArrowRight className="h-3 w-3" />
                                 </Link>
                               </div>
@@ -1815,7 +1815,7 @@ function AskContent() {
                                 <div className="flex items-center gap-2">
                                   <Scale className="h-4 w-4 text-[#9A6F32]" />
                                   <span className="font-anek font-bold text-xs sm:text-sm text-primary-light">
-                                    {t('আপনার ঘটনার জন্য সুপারিশকৃত যাচাইকৃত আইনজীবী:', 'Verified Advocates Matched for Your Situation:')}
+                                    {t('আপনার ঘটনার সাথে মেলে এমন আইনজীবী:', 'Advocates matched to your situation:')}
                                   </span>
                                 </div>
                                 <Link
@@ -1880,10 +1880,10 @@ function AskContent() {
                                 <Scale className="h-4 w-4 text-[#9A6F32] shrink-0 mt-0.5 sm:mt-0" />
                                 <div className="text-xs font-hind">
                                   <span className="font-bold text-[#231F1C] dark:text-[#F1EDE1] block sm:inline mr-1.5 font-anek">
-                                    {t('আইনি প্রতিনিধিত্ব বা মামলা দায়ের:', 'Need Court Representation or Legal Filing?')}
+                                    {t('আইনজীবী দরকার?', 'Need a lawyer?')}
                                   </span>
                                   <span className="text-[#5A534A] dark:text-[#B5ADA3]">
-                                    {t('আদালতে পদক্ষেপ নিতে আপনার জেলার যাচাইকৃত আইনজীবীর চেম্বারে সরাসরি যোগাযোগ করুন।', 'Connect directly with verified enrolled advocates in your district court.')}
+                                    {t('টাকা না থাকলে ১৬৬৯৯ নম্বরে ফোন করুন বা জেলা জজ আদালতের লিগ্যাল এইড অফিসে যান।', "Can't afford one? Call 16699 or visit the legal aid office at your district judge court.")}
                                   </span>
                                 </div>
                               </div>
@@ -1892,7 +1892,7 @@ function AskContent() {
                                 href="/lawyers"
                                 className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#9A6F32]/30 bg-surface-cardLight text-xs font-anek font-bold text-[#9A6F32] hover:bg-[#9A6F32] hover:text-white transition-all shadow-2xs"
                               >
-                                <span>{t('আইনজীবী ডিরেক্টরি', 'Browse Lawyers')}</span>
+                                <span>{t('আইনি সাহায্য', 'Legal help')}</span>
                                 <ArrowRight className="h-3 w-3" />
                               </Link>
                             </div>

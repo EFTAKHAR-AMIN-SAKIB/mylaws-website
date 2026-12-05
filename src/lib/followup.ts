@@ -1,10 +1,7 @@
 import {
-  LAWYERS,
-  filterLawyers,
   rankLawyersForContext,
   ALL_DISTRICTS,
   LegalDomain,
-  LawyerProfile,
   CourtLevel,
 } from '@/data/lawyers';
 import type { FactValue, FollowUpResponse, ChatHistoryMessage } from '@/types/contracts';
@@ -579,8 +576,9 @@ export function generateFollowUpResponse(ctx: FollowUpContext): FollowUpResponse
     const isHighCourtQuery = /হাইকোর্ট|সুপ্রিম কোর্ট|রিট|high court|supreme court|writ/i.test(q);
     const courtLevelPreference: CourtLevel | undefined = isHighCourtQuery ? 'high_court' : undefined;
 
-    // Use intelligent multi-dimensional ranking
-    let recommendedLawyers = rankLawyersForContext({
+    // MyLaws lists no individual lawyers (src/data/lawyers.ts is empty on purpose); the ranking returns
+    // nothing until a checked entry exists, and nothing is ever filled in from an unchecked list.
+    const recommendedLawyers = rankLawyersForContext({
       domain,
       district,
       legalAidOnly: isLegalAidQuery,
@@ -588,32 +586,34 @@ export function generateFollowUpResponse(ctx: FollowUpContext): FollowUpResponse
       limit: 2,
     });
 
-    if (recommendedLawyers.length === 0) {
-      recommendedLawyers = LAWYERS.slice(0, 2);
-    }
-
+    // Grounded in the Legal Aid Services Act, 2000: s.9 (district legal aid committee), s.16 (applying in
+    // person or online), s.20 (who qualifies). 16699 is the verified national legal aid helpline.
     return {
       directAnswer: isBn
-        ? `আপনার পরিস্থিতিতে আইনজীবী প্রয়োজন কিনা, সে বিষয়ে স্পষ্ট দিকনির্দেশনা:\n\n১. প্রাথমিক অভিযোগ (যেমন: থানায় জিডি, ভোক্তা অধিকার অধিদপ্তরে অভিযোগ বা শ্রম অধিদপ্তরে মীমাংসার চিঠি) আপনি নিজেই MyLaws-এর তৈরি ড্রাফট নিয়ে সরাসরি দাখিল করতে পারেন; এর জন্য কোনো আইনজীবী নিয়োগের বাধ্যবাধকতা নেই।\n\n২. তবে বিষয়টি যদি শ্রম আদালত (Labour Court), জমিজমার দেওয়ানি মামলা, ফৌজদারি মামলায় নিয়মিত জামিন বা পারিবারিক আদালতে দেনমোহর আদায়ের মতো আনুষ্ঠানিক বিচারিক কার্যক্রমের দিকে যায়, তবে একজন বিজ্ঞ আইনজীবীর মাধ্যমে আদালতে মামলা পরিচালনা করা অত্যন্ত জরুরি।\n\nআপনার ঘটনার বিষয়বস্তু ও অবস্থানের ওপর ভিত্তি করে আমাদের যাচাইকৃত ডিরেক্টরি থেকে সেরা নির্বাচিত আইনজীবীদের বিবরণ নিচে দেওয়া হলো:`
-        : `Here is clear guidance on whether you require an advocate for your situation:\n\n1. Initial Pleading Stage: For preliminary complaints (e.g. Police GD, DNCRP consumer claims, or DIFE conciliation letters), you can submit your draft directly without mandatory legal representation.\n\n2. Formal Judicial Proceedings: If your dispute escalates to Labour Court, Civil Court (land title/injunction), Criminal Court (regular bail/sessions trial), or Family Court, engaging an enrolled advocate is critical and required for formal court advocacy.\n\nBased on your issue and location, here are verified advocates best matched from our directory:`,
+        ? `থানায় জিডি বা অধিদপ্তরে অভিযোগের মতো প্রথম ধাপগুলো সাধারণত আপনি নিজেই করতে পারেন। আদালতে মামলা গড়ালে একজন আইনজীবী রাখাই ভালো।
+
+টাকা না থাকলে চিন্তা করবেন না: ১৬৬৯৯ নম্বরে ফোন করুন, অথবা আপনার জেলা জজ আদালতের লিগ্যাল এইড অফিসে যান। অসচ্ছল হলে সেখান থেকে সরকারি খরচে আইনজীবী পাওয়া যায়।`
+        : `First steps like a police GD or a complaint to a government office you can usually do yourself. If it goes to court, it's best to have a lawyer.
+
+If money is the problem, don't worry: call 16699, or go to the legal aid office at your district judge court. If you can't afford a lawyer, they can give you one at government cost.`,
       keyPoints: isBn
         ? [
-            'আইনজীবী বাছাইয়ের সময় তাঁর বাংলাদেশ বার কাউন্সিল সনদ নম্বর ও স্থায়ী চেম্বার ঠিকানা যাচাই করে নিন।',
-            'চেম্বারে যাওয়ার আগে জাতীয় পরিচয়পত্র ও প্রয়োজনীয় সব প্রমাণপত্রের ফটোকপি একসাথে প্রস্তুত রাখুন।',
-            'আর্থিক সমস্যা থাকলে জাতীয় আইনগত সহায়তা প্রদান সংস্থার টোল-ফ্রি ১৬৬৯৯ নম্বরে সরকারি প্যানেল আইনজীবী পেতে পারেন।',
+            'জেলা জজ আদালতের লিগ্যাল এইড অফিসে সরাসরি গিয়ে বা অনলাইনে আবেদন করা যায়।',
+            'দরিদ্র মানুষ, দুস্থ নারী, প্রতিবন্ধী ব্যক্তি, বিনা বিচারে আটক ব্যক্তিসহ অনেকে সরকারি আইনি সহায়তা পান।',
+            'নিজে আইনজীবী ঠিক করলে তাঁর বার কাউন্সিলের সনদ দেখে নিন, আর ফি-র লিখিত রসিদ নিন।',
           ]
         : [
-            'Verify the advocate’s Bar Council enrollment ID and permanent chamber location before meeting.',
-            'Carry your NID photocopy and all original documents/receipts to the chamber consultation.',
-            'If you have financial constraints, call 16699 (toll-free) for a free government-appointed legal aid lawyer.',
+            'You can apply at the district legal aid office in person or online.',
+            'Poor people, destitute women, people with disabilities and people held without trial are among those who qualify for legal aid.',
+            "Hiring a private lawyer? Ask to see their Bar Council enrolment, and get a written receipt for the fee.",
           ],
       suggestedNextStep: isBn
-        ? 'নিচে প্রদর্শিত আইনজীবীর চেম্বারে সরাসরি ফোন করে সাক্ষাতের সময় নিতে পারেন, অথবা পুরো ডিরেক্টরি ব্রাউজ করতে পারেন।'
-        : 'You may call the matched advocate directly to schedule a chamber consultation or browse the full directory.',
+        ? 'আজই ১৬৬৯৯ নম্বরে ফোন করে আপনার সমস্যাটা বলুন।'
+        : 'Call 16699 today and tell them your problem.',
       recommendedLawyers,
       lawyerDomain: domain,
       lawyerDistrict: district,
-      sourceIds: ['constitution-31'],
+      sourceIds: ['legalaid-9', 'legalaid-16', 'legalaid-20'],
     };
   }
 
