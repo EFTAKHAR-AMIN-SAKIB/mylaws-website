@@ -260,11 +260,20 @@ function loadSemanticStore(): LoadedSemanticStore | null {
   }
 }
 
+/** How often the dense ranker actually ran (the index can be missing, or query embedding can fail). */
+const denseStats = { indexLoaded: false, queries: 0, embedded: 0 };
+export function getDenseStats(): { indexLoaded: boolean; queries: number; embedded: number } {
+  return { ...denseStats };
+}
+
 /** Resets in-memory semantic index and query vector cache (for tests). */
 export function resetHybridSearchCache(): void {
   cachedStore = undefined;
   embedCircuitOpenUntil = 0;
   queryVecCache.clear();
+  denseStats.indexLoaded = false;
+  denseStats.queries = 0;
+  denseStats.embedded = 0;
 }
 
 /** Returns top precomputed semantic/related neighbors for a provision (supports 1-hop context expansion). */
@@ -383,7 +392,10 @@ export async function retrieveHybrid(query: string, limit = 5): Promise<Match[]>
   let denseMatches: Array<{ provision: Provision; cos: number }> = [];
   const store = loadSemanticStore();
   if (store) {
+    denseStats.indexLoaded = true;
+    denseStats.queries += 1;
     const qVec = await embedQueryVector(query, store.model, store.dim);
+    if (qVec) denseStats.embedded += 1;
     if (qVec) {
       const dim = store.dim;
       const scored: Array<{ provision: Provision; cos: number }> = [];

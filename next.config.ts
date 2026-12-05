@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // The dense retrieval index is read with fs at runtime (src/lib/hybridRetrieval.ts): ship it with the
+  // API functions that retrieve. It is optional; without it retrieval falls back to BM25 + subword.
+  outputFileTracingIncludes: {
+    '/api/answer': ['./src/data/corpus/semantic_index.json'],
+    '/api/translate': ['./src/data/corpus/semantic_index.json'],
+  },
   redirects: async () => [
     {
       source: "/application",

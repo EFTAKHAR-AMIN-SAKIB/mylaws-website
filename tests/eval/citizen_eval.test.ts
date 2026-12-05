@@ -19,6 +19,7 @@ import fs from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
 import { planRetrieval, type ChatTurn } from '../../src/lib/answerRetrieval';
+import { getDenseStats } from '../../src/lib/hybridRetrieval';
 import { createLegalWorkflow } from '../../src/lib/workflow';
 import { isCapabilityQuery, isGeneralOrIrrelevantQuery, isGreetingQuery } from '../../src/lib/followup';
 import { detectInputLanguage } from '../../src/lib/text';
@@ -247,6 +248,8 @@ describe('citizen eval', () => {
       const report = {
         label: process.env.EVAL_LABEL || 'latest',
         corpusSize: provisions.length,
+        // Dense ranker use: needs src/data/corpus/semantic_index.json (>=90% coverage) and GEMINI_API_KEY.
+        dense: getDenseStats(),
         cases: outcomes.length,
         retrieval: {
           top3: rate(answerable.map((o) => o.top3)),
