@@ -36,9 +36,44 @@ export function isWageArrearsQuestion(text: string): boolean {
   return hasWageTerm && hasArrearsContext;
 }
 
+/**
+ * The citizen says their job was ended: fired, dismissed, terminated, laid off, retrenched, or
+ * "removed from the job" in Bangla or Banglish. Words that also have non-job meanings ("dismissed",
+ * "terminated", "fired") count only with a job word or a "fired me"/"got fired" shape, so "the case
+ * was dismissed", "the lease was terminated" and "fired a gun" are not termination questions.
+ */
+export function isTerminationQuestion(text: string): boolean {
+  const t = text.normalize('NFC');
+  // Job words only: "মালিক"/"owner" can be a landlord, so they do not count here.
+  const jobWord =
+    /\b(job|work|employ\w*|employer|company|factory|office|boss|manager|salary|chakri|chakuri)\b/i.test(t) ||
+    /চাকরি|চাকুরি|চাকরী|চাকুরী|কারখানা|ফ্যাক্টরি|অফিস|কোম্পানি/u.test(t);
+  // A person is the one fired: "I got fired", "he was laid off", "they sacked me", "laid me off".
+  const enShape =
+    /\b(i|we|he|she|they)\s+(?:\w+\s+){0,2}(fired|sacked|dismissed|terminated|laid\s*off|let\s+go|retrenched)\b/i.test(t) ||
+    /\b(fired|sacked|dismissed|terminated|retrenched)\s+(me|us|him|her|them)\b/i.test(t) ||
+    /\b(laid|lay|lays|laying)\s+(me|us|him|her|them)\s+off\b/i.test(t) ||
+    /\b(lost\s+my\s+job|kicked\s+(me\s+)?out\s+of\s+(my\s+|the\s+)?job|removed\s+(me\s+)?from\s+(my\s+|the\s+)?job)\b/i.test(t);
+  const enWithJob =
+    jobWord && /\b(fired|sacked|dismiss(ed|al)|terminat(ed|ion)|laid\s*off|lay\s*-?\s*off|retrench\w*|without\s+(any\s+)?notice)\b/i.test(t);
+  const bn =
+    /(চাকরি|চাকুরি|চাকরী|চাকুরী)\s*(থেকে|হতে|হইতে)\s*(বাদ|বের|সরিয়ে|ছাঁটাই|অব্যাহতি|বরখাস্ত)/u.test(t) ||
+    /(চাকরি|চাকুরি|চাকরী|চাকুরী)\s*(চলে\s*গেছে|চলে\s*গেল|খেয়ে|নট\s*করে|শেষ\s*করে\s*দিয়েছে|হারিয়েছি|হারালাম)/u.test(t) ||
+    /চাকরিচ্যুত|চাকুরিচ্যুত|চাকরি\s*চ্যুত|বরখাস্ত|ছাঁটাই|লে-?\s*অফ/u.test(t) ||
+    (jobWord && /নোটিশ\s*(ছাড়া|ছাড়াই|না\s*দিয়ে|না\s*দিয়েই)/u.test(t));
+  const banglish =
+    /\b(chakri|chakuri|job)\s+(theke|hote)\s+(ber|bad|baad|sorie|soriye|shoriye|chatai|chhatai|borkhasto)\b/i.test(t) ||
+    /\b(chakri|chakuri|job)\s+(chole\s+)?(gese|geche|gechhe|kheye|nai\s+kore|not\s+kore)\b/i.test(t) ||
+    /\b(borkhasto|chatai|chhatai|chakrichyuto)\b/i.test(t) ||
+    /\bfire\s+(kor(e|se|che|chhe)|dise|diyeche|diyechhe|dilo)\b/i.test(t) ||
+    (jobWord && /\bnotice\s+(chara|charai|chhara|na\s+diye)\b/i.test(t));
+  return enShape || enWithJob || bn || banglish;
+}
+
 export function isWorkQuestion(text: string): boolean {
   return (
     isWageArrearsQuestion(text) ||
+    isTerminationQuestion(text) ||
     /\b(wages?|salary|salaries|employer|appointment\s+letter|worker|employee|termination|dismissal|overtime|allowance|remuneration|job|beton|betan|mojuri|niyogpotro|chakri)\b/i.test(text) ||
     /বেতন|মজুরি|মজুরী|ভাতা|নিয়োগপত্র|নিয়োগপত্র|শ্রমিক|কর্মচারী|কর্মকর্তা|চাকরি|চাকরী|ছাঁটাই|চাকরি\s*চ্যুতি|ওভারটাইম|পারিশ্রমিক/u.test(text)
   );
@@ -125,6 +160,152 @@ const SOIL_CUTTING_RE =
   /মাটি\s*কাটা|মাটি\s*কেটে|ড্রেজার|টপসয়েল|মাটি\s*ভরাট|বালু\s*ভরাট|\bsoil\s*cutting\b|\bcutting\s+(?:the\s+)?(?:top\s*)?soil\b|\bsoil\s+(?:is\s+being\s+|being\s+)?(?:cut|dug|excavated|removed)\b|\bdredg|\btopsoil\b|\bmati\s*kat/i;
 const POSSESSION_DISPUTE_RE =
   /\b(?:dispossess\w*|evict\w*|kicked\s+(?:us\s+|me\s+)?out|encroach\w*|demolish\w*|demolition|(?:land|property)\s*grab\w*|grab\w*\s+(?:our|my|the)\s+(?:land|property|plot)|(?:take|took|taking|seize\w*|occup(?:y|ied|ying))\s+(?:away\s+)?(?:our|my|the)\s+(?:land|property|house|home|plot)|(?:land|property|house|plot)\s+(?:dispute|possession)|possession\s+of\s+(?:the\s+|our\s+|my\s+)?(?:land|property|house|plot))\b|দখল|বেদখল|উচ্ছেদ|বাস্তুচ্যুত|জোর\s*করে\s*(?:জমি|বাড়ি)|\b(?:dokhol|dakhal|uchhed|ucched)\b/i;
+
+/**
+ * Job ended (fired, dismissed, terminated, removed "without notice"). Every number comes from the
+ * official text of Labour Act 2006 sections 23, 24, 26, 30 and 33 as stored in the corpus. The
+ * answer is conditional: it does not assume whether the worker was permanent, paid monthly, or
+ * charged with misconduct, and says that EPZ and government jobs follow other laws.
+ */
+function terminationWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode,
+  isBn: boolean,
+  accumulatedFacts: FactValue[]
+): AnswerResult {
+  const employment = accumulatedFacts.find((f) => f.fieldId === 'employment')?.value.toLowerCase();
+  const otherLaw = employment === 'epz' || employment === 'public';
+
+  const explanation: Claim[] = [
+    {
+      text: isBn
+        ? 'বাংলাদেশ শ্রম আইন, ২০০৬-এর ধারা ২৬ অনুযায়ী অসদাচরণের অভিযোগ ছাড়া মালিক চাকরির অবসান করতে চাইলে লিখিত নোটিশ দিতে হয়: স্থায়ী শ্রমিকের জন্য মাসিক মজুরিতে ১২০ দিন, অন্যদের ৬০ দিন; অস্থায়ী শ্রমিকের জন্য ৩০ বা ১৪ দিন। নোটিশ না দিলে নোটিশ মেয়াদের মজুরি দিতে হয়।'
+        : 'Under Section 26 of the Bangladesh Labour Act 2006, an employer who ends a job without a misconduct charge must give written notice: for a permanent worker, 120 days if paid monthly and 60 days otherwise; for a temporary worker, 30 or 14 days. Without notice, the employer must pay wages for the notice period instead.',
+      sourceIds: ['labour-26'],
+    },
+    {
+      text: isBn
+        ? 'ধারা ২৬ অনুযায়ী এভাবে চাকরি গেলে স্থায়ী শ্রমিক প্রতিটি সম্পূর্ণ বছরের চাকরির জন্য ৩০ দিনের মজুরি, অথবা প্রদেয় হলে গ্রাচ্যুইটি, যেটি বেশি, ক্ষতিপূরণ হিসেবে পাবেন।'
+        : 'Under Section 26, a permanent worker whose job is ended this way is also owed 30 days\' wages for every completed year of service, or gratuity if payable, whichever is more.',
+      sourceIds: ['labour-26'],
+    },
+    {
+      text: isBn
+        ? 'মালিক যদি অসদাচরণের কথা বলেন, ধারা ২৩ ও ২৪ অনুযায়ী লিখিত অভিযোগ, জবাবের জন্য অন্তত সাত দিন, শুনানি এবং তদন্তে দোষী সাব্যস্ত হওয়া ছাড়া বিনা নোটিশে বরখাস্ত করা যায় না।'
+        : 'If the employer claims misconduct, Sections 23 and 24 allow dismissal without notice only after a written charge, at least seven days to reply, a hearing, and an inquiry that finds the worker guilty.',
+      sourceIds: ['labour-23', 'labour-24'],
+    },
+    {
+      text: isBn
+        ? 'ধারা ৩০ অনুযায়ী যে কোনো কারণে চাকরি শেষ হলে সর্বোচ্চ ৩০ কর্মদিবসের মধ্যে সকল পাওনা পরিশোধ করতে হয়।'
+        : 'Under Section 30, when a job ends for any reason, all dues must be paid within at most 30 working days.',
+      sourceIds: ['labour-30'],
+    },
+    {
+      text: isBn
+        ? 'প্রতিকার চাইলে ধারা ৩৩ অনুযায়ী কারণ জানার ৩০ দিনের মধ্যে মালিকের কাছে রেজিস্ট্রি ডাকে লিখিত অভিযোগ পাঠাতে হয়। মালিক ৩০ দিনের মধ্যে সিদ্ধান্ত না দিলে বা আপনি অসন্তুষ্ট হলে পরবর্তী ৩০ দিনের মধ্যে শ্রম আদালতে অভিযোগ করা যায়; কোনো কোর্ট-ফি লাগে না।'
+        : 'To seek a remedy, Section 33 requires a written complaint to the employer by registered post within 30 days of learning the cause. If the employer gives no decision within 30 days, or you are not satisfied, you can complain to the Labour Court within the next 30 days; no court fee is payable.',
+      sourceIds: ['labour-33'],
+    },
+  ];
+
+  const checklist: ChecklistStep[] = [
+    {
+      id: 'step-termination-1',
+      text: isBn
+        ? 'চাকরি শেষের চিঠি বা বার্তা, নিয়োগপত্র, পরিচয়পত্র এবং বেতনের প্রমাণ সংরক্ষণ করুন।'
+        : 'Keep the termination letter or message, your appointment letter, ID card and proof of wages.',
+      sourceIds: ['labour-5'],
+      requiredDocuments: isBn ? ['নিয়োগপত্র বা কাজের প্রমাণ', 'চাকরি শেষের চিঠি বা বার্তা'] : ['Appointment letter or proof of work', 'Termination letter or message'],
+    },
+    {
+      id: 'step-termination-2',
+      text: isBn
+        ? 'আপনার পাওনা হিসাব করুন: নোটিশ বা নোটিশ মেয়াদের মজুরি, স্থায়ী শ্রমিক হলে প্রতি সম্পূর্ণ বছরের জন্য ৩০ দিনের মজুরি, এবং বকেয়া মজুরি ও অন্যান্য পাওনা, যা ৩০ কর্মদিবসের মধ্যে প্রাপ্য।'
+        : 'Work out what you are owed: notice or wages for the notice period, 30 days\' wages per completed year if you were a permanent worker, and any unpaid wages and other dues, which are payable within 30 working days.',
+      sourceIds: ['labour-26', 'labour-30'],
+    },
+    {
+      id: 'step-termination-3',
+      text: isBn
+        ? 'কারণ জানার ৩০ দিনের মধ্যে মালিকের কাছে রেজিস্ট্রি ডাকে লিখিত অভিযোগ পাঠান এবং রসিদ রাখুন।'
+        : 'Within 30 days of learning the cause, send a written complaint to the employer by registered post and keep the receipt.',
+      sourceIds: ['labour-33'],
+      condition: isBn ? 'ধারা ৩৩-এর সময়সীমা' : 'Section 33 time limit',
+    },
+    {
+      id: 'step-termination-4',
+      text: isBn
+        ? 'মালিক ৩০ দিনের মধ্যে সিদ্ধান্ত না দিলে বা আপনি অসন্তুষ্ট হলে পরবর্তী ৩০ দিনের মধ্যে শ্রম আদালতে লিখিত অভিযোগ করুন। বিনামূল্যে আইনি সহায়তার জন্য ১৬৬৯৯ নম্বরে কল করুন।'
+        : 'If the employer gives no decision within 30 days, or you are not satisfied, complain in writing to the Labour Court within the next 30 days. For free legal aid, call 16699.',
+      sourceIds: ['labour-33'],
+      officeId: nationalLegalAid.id,
+    },
+    {
+      id: 'step-termination-5',
+      text: isBn
+        ? 'পরামর্শের জন্য কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরে (DIFE) যোগাযোগ করতে পারেন।'
+        : 'You can also contact the Department of Inspection for Factories and Establishments (DIFE) for advice.',
+      sourceIds: [],
+      officeId: difeOffice.id,
+    },
+  ];
+
+  const limitations = [
+    isBn
+      ? 'এই তথ্য বাংলাদেশ শ্রম আইন, ২০০৬-এর আওতাধীন শ্রমিকদের জন্য। ইপিজেড কারখানা ও সরকারি চাকরিতে ভিন্ন আইন প্রযোজ্য, এবং প্রধানত প্রশাসনিক বা ব্যবস্থাপনামূলক কাজে নিয়োজিতরা এই আইনে শ্রমিক নন।'
+      : 'This applies to workers covered by the Bangladesh Labour Act 2006. EPZ factories and government jobs follow other laws, and people employed mainly in administrative or managerial work are not "workers" under this Act.',
+    isBn
+      ? 'এটি কেবল তথ্য ও প্রস্তুতির সহায়তা; কোনো আইনজীবীর পরামর্শ বা আদালতের আদেশ নয়।'
+      : 'This is information to help you prepare, not a lawyer\'s advice or a court order.',
+  ];
+  if (otherLaw) {
+    limitations.unshift(
+      isBn
+        ? 'আপনি ইপিজেড বা সরকারি চাকরির কথা বলেছেন: সেখানে এই ধারাগুলো প্রযোজ্য না-ও হতে পারে।'
+        : 'You mentioned an EPZ or government job: these sections may not apply there.'
+    );
+  }
+
+  return {
+    schemaVersion: 1,
+    answerId: request.requestId,
+    mode,
+    status: 'completed',
+    questions: [],
+    userFacts: [
+      ...accumulatedFacts,
+      { fieldId: 'issue_type', value: 'termination', status: 'inferred', provenance: 'intent_classification' },
+    ],
+    checklist,
+    explanation,
+    limitations,
+    sourcePackVersion: SOURCE_VERSION,
+    allowedDraftOptions: ['dife'],
+    groundingLevel: 'statutory',
+    problemSummary: {
+      identifiedIssue: isBn ? 'চাকরি থেকে অব্যাহতি: নোটিশ, ক্ষতিপূরণ ও অভিযোগ' : 'Job ended: notice, compensation and complaint',
+      understanding: isBn
+        ? 'আপনি চাকরি হারানো নিয়ে জানতে চেয়েছেন। বাংলাদেশ শ্রম আইন, ২০০৬ অনুযায়ী অসদাচরণের অভিযোগ ছাড়া চাকরির অবসানে নোটিশ বা নোটিশ মেয়াদের মজুরি লাগে, এবং আপনি নির্দিষ্ট সময়ের মধ্যে অভিযোগ করতে পারেন।'
+        : 'You asked about losing your job. Under the Bangladesh Labour Act 2006, ending a job without a misconduct charge needs notice or wages instead of notice, and you can complain within set time limits.',
+      additionalInfoNeeded: isBn
+        ? ['আপনি স্থায়ী না অস্থায়ী শ্রমিক ছিলেন, এবং মজুরি মাসিক ছিল কি না', 'মালিক কোনো অসদাচরণের অভিযোগ এনেছিলেন কি না']
+        : ['Whether you were a permanent or temporary worker, and paid monthly or not', 'Whether the employer accused you of misconduct'],
+    },
+    plainLanguageExplanation: {
+      heading: isBn ? 'বাংলাদেশ শ্রম আইন ২০০৬ (ধারা ২৬, ৩০ ও ৩৩)' : 'Bangladesh Labour Act 2006 (Sections 26, 30 and 33)',
+      meaning: isBn
+        ? 'সহজ ভাষায়: অসদাচরণ প্রমাণ ছাড়া মালিক হঠাৎ চাকরি শেষ করে দিলে নোটিশের বদলে নোটিশ মেয়াদের মজুরি দিতে হয়, আর স্থায়ী শ্রমিক হলে চাকরির প্রতি সম্পূর্ণ বছরের জন্য ক্ষতিপূরণও প্রাপ্য।'
+        : 'In plain words: if an employer ends your job suddenly without proving misconduct, they must pay wages for the notice period instead of notice, and a permanent worker is also owed compensation for every completed year of service.',
+      userRightsAndOptions: isBn
+        ? ['নোটিশ বা নোটিশ মেয়াদের মজুরি পাওয়ার অধিকার।', 'স্থায়ী শ্রমিক হলে চাকরির বছর অনুযায়ী ক্ষতিপূরণ।', 'মালিকের কাছে, তারপর শ্রম আদালতে অভিযোগ করার সুযোগ।']
+        : ['Notice, or wages for the notice period.', 'Compensation for each completed year if you were a permanent worker.', 'A complaint to the employer, then to the Labour Court.'],
+      whatToDoNext: isBn
+        ? 'আগে কাগজপত্র গুছিয়ে নিন, তারপর ৩০ দিনের সময়সীমার মধ্যে মালিকের কাছে লিখিত অভিযোগ পাঠান।'
+        : 'First gather your papers, then send the written complaint to your employer within the 30-day limit.',
+    },
+  };
+}
 
 export function createLegalWorkflow(
   request: AnswerRequest,
@@ -479,6 +660,10 @@ function createLegalWorkflowCore(
   // DOMAIN 1: WORKPLACE & UNPAID WAGES
   // -------------------------------------------------------------
   if (isWork) {
+    // A job that was ended is a different question from unpaid wages (Labour Act ss.23-33).
+    if (isTerminationQuestion(effectiveQuery)) {
+      return terminationWorkflow(request, mode, isBn, accumulatedFacts);
+    }
     const workplaceFact = accumulatedFacts.find((f) => f.fieldId === 'workplace' && f.value.trim().length > 0);
     const employmentFact = accumulatedFacts.find(
       (f) => f.fieldId === 'employment' && ['private', 'epz', 'public'].includes(f.value.toLowerCase())
