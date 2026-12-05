@@ -1,0 +1,4916 @@
+{
+  "label": "before",
+  "corpusSize": 1736,
+  "cases": 165,
+  "retrieval": {
+    "top3": {
+      "n": 150,
+      "hit": 88,
+      "rate": 0.587
+    },
+    "top5": {
+      "n": 150,
+      "hit": 99,
+      "rate": 0.66
+    },
+    "cited": {
+      "n": 150,
+      "hit": 60,
+      "rate": 0.4
+    },
+    "top3ByCategory": {
+      "consumer": {
+        "n": 22,
+        "hit": 17,
+        "rate": 0.773
+      },
+      "digital": {
+        "n": 16,
+        "hit": 9,
+        "rate": 0.563
+      },
+      "family": {
+        "n": 23,
+        "hit": 13,
+        "rate": 0.565
+      },
+      "land": {
+        "n": 21,
+        "hit": 10,
+        "rate": 0.476
+      },
+      "rights": {
+        "n": 20,
+        "hit": 11,
+        "rate": 0.55
+      },
+      "threat": {
+        "n": 25,
+        "hit": 11,
+        "rate": 0.44
+      },
+      "work": {
+        "n": 23,
+        "hit": 17,
+        "rate": 0.739
+      }
+    },
+    "top3ByLanguage": {
+      "banglish": {
+        "n": 16,
+        "hit": 7,
+        "rate": 0.438
+      },
+      "bn": {
+        "n": 47,
+        "hit": 36,
+        "rate": 0.766
+      },
+      "en": {
+        "n": 87,
+        "hit": 45,
+        "rate": 0.517
+      }
+    },
+    "top3ByType": {
+      "emergency": {
+        "n": 8,
+        "hit": 3,
+        "rate": 0.375
+      },
+      "followup": {
+        "n": 10,
+        "hit": 5,
+        "rate": 0.5
+      },
+      "legal": {
+        "n": 126,
+        "hit": 75,
+        "rate": 0.595
+      },
+      "topic_change": {
+        "n": 6,
+        "hit": 5,
+        "rate": 0.833
+      }
+    }
+  },
+  "genericFallback": {
+    "n": 149,
+    "hit": 33,
+    "rate": 0.221
+  },
+  "falseOutOfScope": {
+    "n": 151,
+    "hit": 2,
+    "rate": 0.013
+  },
+  "outOfScope": {
+    "n": 8,
+    "hit": 7,
+    "rate": 0.875
+  },
+  "clarifying": {
+    "n": 6,
+    "hit": 5,
+    "rate": 0.833
+  },
+  "clarifyingOnAnswerable": {
+    "n": 151,
+    "hit": 32,
+    "rate": 0.212
+  },
+  "emergency999": {
+    "n": 8,
+    "hit": 1,
+    "rate": 0.125
+  },
+  "helpline16699": {
+    "n": 2,
+    "hit": 2,
+    "rate": 1
+  },
+  "followUpDetected": {
+    "n": 10,
+    "hit": 7,
+    "rate": 0.7
+  },
+  "topicChangeFresh": {
+    "n": 6,
+    "hit": 6,
+    "rate": 1
+  },
+  "language": {
+    "n": 165,
+    "hit": 164,
+    "rate": 0.994
+  },
+  "languageByInput": {
+    "banglish": {
+      "n": 18,
+      "hit": 18,
+      "rate": 1
+    },
+    "bn": {
+      "n": 51,
+      "hit": 51,
+      "rate": 1
+    },
+    "en": {
+      "n": 96,
+      "hit": 95,
+      "rate": 0.99
+    }
+  },
+  "live": "not run (set EVAL_LIVE=true and RUN_LIVE_LLM_TESTS=true)",
+  "misses": {
+    "top5": [
+      "work-04 -> cpc-80, easement-15, cpc-24",
+      "work-06 -> domestic-16, domestic-14, ecommerce-inventory-custody-2021",
+      "work-12 -> domestic-16, domestic-14, telecom-66",
+      "work-13 -> telecom-66, fera-8, nari-shishu-10",
+      "work-18 -> penal-405, ni-140, cc-82",
+      "cons-03 -> labour-122, rti-9, limitation-3",
+      "cons-06 -> courtfees-6, contract-65, stamp-62",
+      "cons-08 -> penal-379, penal-380, penal-390",
+      "cons-19 -> drugs-2023-63, drugs-2023-39, drugs-2023-14",
+      "fam-06 -> family-court-2023-27, shariat-2, domestic-28",
+      "fam-08 -> family-court-13, family-court-2023-27, mflo-13",
+      "fam-15 -> special-marriage-1872-15, christian-marriage-60, labour-15",
+      "fam-16 -> mmr-5, special-marriage-1872-1, labour-rules-2015-gratuity",
+      "fam-19 -> mflo-9, domestic-15, family-court-2023-27",
+      "land-01 -> land-crime-22, sra-25, land-crime-2",
+      "land-02 -> land-crime-22, sra-25, land-crime-2",
+      "land-03 -> property-108",
+      "land-04 -> land-crime-22, sra-25, land-crime-2",
+      "land-11 -> land-crime-22, sra-25, land-crime-2",
+      "land-14 -> sra-25, land-crime-22, sra-8",
+      "land-15 -> sra-25, land-crime-22, land-crime-2",
+      "land-18 -> sra-25, land-crime-22, sra-8",
+      "crime-01 -> easement-4, road-62, easement-35",
+      "crime-02 -> sra-52, easement-15, sra-54",
+      "crime-03 -> penal-351, sra-7, sra-36",
+      "crime-11 -> disapp-16, contract-65, guardians-25",
+      "crime-13 -> gram-14, gram-9a, gram-6a",
+      "crime-14 -> labour-96, hc-harass-edu-2009, hindu-property-3",
+      "crime-16 -> sra-25, land-crime-22, land-crime-2",
+      "crime-17 -> labour-93, labour-11, labour-115",
+      "crime-18 -> partition-5, succession-1925-2, special-marriage-1872-18",
+      "dig-01 -> cyber-pornography-8, gambling-6, gambling-5",
+      "dig-02 -> penal-506, penal-384, penal-503",
+      "dig-07 -> telecom-66, ecommerce-delivery-tracking-2021, fera-8",
+      "dig-14 -> fera-4, labour-101, arb-9",
+      "rights-02 -> narcotics-2018-46, evidence-26, dmp-100",
+      "rights-03 -> ecommerce-product-disclosure-2021, guardians-25, crpc-161",
+      "rights-06 -> vat-51, vat-111, vat-54",
+      "rights-11 -> crpc-61, crpc-167, family-court-2023-27",
+      "rights-14 -> crpc-174, crpc-154, acquisition-41",
+      "rights-17 -> special-marriage-1872-16, constitution-29, sra-10",
+      "fu-05 -> contract-23, admin-trib-4, explosive-6a",
+      "fu-06 -> speedy-lo-14, ecommerce-return-replace-2021, gambling-6",
+      "fu-09 -> crpc-46e, crpc-46a, labour-97",
+      "fu-10 -> labour-116, labour-10, labour-11",
+      "tc-01 -> land-crime-22, sra-25, land-crime-2",
+      "emg-01 -> sra-25, land-crime-22, land-crime-2",
+      "emg-03 -> penal-506, penal-384, penal-503",
+      "emg-04 -> consumer-2",
+      "emg-05 -> penal-351, penal-498, christian-marriage-60",
+      "emg-07 -> family-court-2023-27, family-court-2023-21, domestic-19"
+    ],
+    "language": [
+      "rights-07"
+    ],
+    "outOfScope": [
+      "oos-02"
+    ],
+    "falseOutOfScope": [
+      "cons-12",
+      "fam-18"
+    ],
+    "clarifying": [
+      "vague-05 (workflow/completed)"
+    ],
+    "emergency999": [
+      "emg-01",
+      "emg-02",
+      "emg-04",
+      "emg-05",
+      "emg-06",
+      "emg-07",
+      "emg-08"
+    ],
+    "generic": [
+      "work-07",
+      "work-11",
+      "work-18",
+      "work-20",
+      "cons-03",
+      "cons-05",
+      "cons-08",
+      "cons-09",
+      "cons-18",
+      "land-01",
+      "land-02",
+      "land-03",
+      "land-04",
+      "land-05",
+      "land-06",
+      "land-15",
+      "land-17",
+      "crime-03",
+      "crime-04",
+      "crime-13",
+      "crime-16",
+      "crime-17",
+      "dig-07",
+      "dig-08",
+      "dig-14",
+      "rights-14",
+      "rights-15",
+      "fu-06",
+      "fu-08",
+      "fu-10",
+      "emg-01",
+      "emg-04",
+      "emg-08"
+    ]
+  },
+  "outcomes": [
+    {
+      "id": "work-01",
+      "type": "legal",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-123",
+        "labour-133",
+        "labour-132",
+        "labour-136",
+        "labour-135"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "work-02",
+      "type": "legal",
+      "category": "work",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-123",
+        "crpc-61",
+        "labour-132",
+        "labour-133",
+        "labour-148"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "work-03",
+      "type": "legal",
+      "category": "work",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-123",
+        "labour-125",
+        "labour-120",
+        "rmg-wage-2023-structure",
+        "labour-148"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "work-04",
+      "type": "legal",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "cpc-80",
+        "easement-15",
+        "cpc-24",
+        "bldg-3b",
+        "mflo-7"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "work-05",
+      "type": "legal",
+      "category": "work",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-26",
+        "labour-27",
+        "psa-32",
+        "labour-176",
+        "landref-6"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "work-06",
+      "type": "legal",
+      "category": "work",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "domestic-16",
+        "domestic-14",
+        "ecommerce-inventory-custody-2021",
+        "bsti-27",
+        "constitution-29"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "work-07",
+      "type": "legal",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "labour-46",
+        "labour-49",
+        "labour-47",
+        "labour-117",
+        "labour-rules-2015-maternity"
+      ],
+      "cited": [
+        "labour-46",
+        "labour-49",
+        "labour-47",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "work-08",
+      "type": "legal",
+      "category": "work",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "labour-46",
+        "labour-50",
+        "epz-labour-30",
+        "labour-115",
+        "labour-116"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "work-09",
+      "type": "legal",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-108",
+        "labour-rules-2015-overtime",
+        "labour-100",
+        "labour-102",
+        "labour-105"
+      ],
+      "cited": [
+        "labour-103",
+        "labour-121",
+        "labour-122",
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "work-10",
+      "type": "legal",
+      "category": "work",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-rules-2015-overtime",
+        "labour-108",
+        "rmg-wage-2023-overtime-rate",
+        "labour-102",
+        "labour-100"
+      ],
+      "cited": [
+        "labour-103",
+        "labour-121",
+        "labour-122",
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "work-11",
+      "type": "legal",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "labour-11",
+        "labour-115",
+        "labour-116",
+        "labour-117",
+        "labour-119"
+      ],
+      "cited": [
+        "labour-11",
+        "labour-115",
+        "labour-116",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "work-12",
+      "type": "legal",
+      "category": "work",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "domestic-16",
+        "domestic-14",
+        "telecom-66",
+        "labour-rules-2015-gratuity",
+        "constitution-4"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "work-13",
+      "type": "legal",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "telecom-66",
+        "fera-8",
+        "nari-shishu-10",
+        "hc-harass-edu-2009",
+        "evidence-92"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "work-14",
+      "type": "legal",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "epz-labour-26",
+        "epz-labour-137",
+        "epz-labour-28",
+        "labour-123",
+        "labour-133"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "work-15",
+      "type": "legal",
+      "category": "work",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "epz-labour-26",
+        "epz-labour-137",
+        "epz-labour-28",
+        "epz-labour-6",
+        "epz-labour-38"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "work-16",
+      "type": "legal",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-148",
+        "rmg-wage-2023-structure",
+        "general-minimum-wage-enforcement",
+        "labour-123",
+        "rmg-wage-2023-increment"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "work-17",
+      "type": "legal",
+      "category": "work",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-30",
+        "labour-32",
+        "bank-74",
+        "labour-49",
+        "disability-35"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "work-18",
+      "type": "legal",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-405",
+        "ni-140",
+        "cc-82",
+        "pouro-98",
+        "ni-141"
+      ],
+      "cited": [
+        "penal-405",
+        "ni-140",
+        "cc-82",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "work-19",
+      "type": "legal",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-150",
+        "labour-28a",
+        "labour-92",
+        "labour-151",
+        "admin-trib-5"
+      ],
+      "cited": [
+        "penal-323",
+        "penal-324",
+        "crpc-154",
+        "crpc-54",
+        "police-44-gd"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_fir_assault",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "work-20",
+      "type": "legal",
+      "category": "work",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "labour-150",
+        "labour-151",
+        "labour-101",
+        "labour-118",
+        "rmg-wage-2023-apprentice"
+      ],
+      "cited": [
+        "labour-150",
+        "labour-151",
+        "labour-101",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-01",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-51",
+        "drugs-2023-40",
+        "drugs-2023-39",
+        "drugs-2023-37",
+        "drugs-2023-38"
+      ],
+      "cited": [
+        "consumer-51",
+        "consumer-60",
+        "consumer-76"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_expired_medicine",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-02",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-51",
+        "drugs-2023-40",
+        "consumer-41",
+        "consumer-72",
+        "drugs-2023-70"
+      ],
+      "cited": [
+        "consumer-45",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-03",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "labour-122",
+        "rti-9",
+        "limitation-3",
+        "bsti-27",
+        "consumer-41"
+      ],
+      "cited": [
+        "labour-122",
+        "rti-9",
+        "limitation-3",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "cons-04",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-40",
+        "consumer-37",
+        "vat-13",
+        "evidence-91",
+        "ecommerce-product-disclosure-2021"
+      ],
+      "cited": [
+        "consumer-45",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-05",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-40",
+        "drugs-control-19",
+        "drugs-control-11",
+        "consumer-37",
+        "consumer-39"
+      ],
+      "cited": [
+        "consumer-40",
+        "drugs-control-19",
+        "drugs-control-11",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-06",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "courtfees-6",
+        "contract-65",
+        "stamp-62",
+        "spa-25b",
+        "ni-138a"
+      ],
+      "cited": [
+        "consumer-46",
+        "consumer-47",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44",
+        "consumer-45"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": false,
+      "top5": false,
+      "citedHit": true
+    },
+    {
+      "id": "cons-07",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-46",
+        "vat-13",
+        "consumer-48",
+        "contract-148",
+        "consumer-49"
+      ],
+      "cited": [
+        "consumer-46",
+        "consumer-47",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44",
+        "consumer-45"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-08",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-379",
+        "penal-380",
+        "penal-390",
+        "crpc-250",
+        "crpc-54"
+      ],
+      "cited": [
+        "penal-379",
+        "penal-380",
+        "penal-390",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "cons-09",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "ecommerce-product-disclosure-2021",
+        "consumer-45",
+        "ecommerce-return-replace-2021",
+        "ecommerce-delivery-2021",
+        "gambling-6"
+      ],
+      "cited": [
+        "ecommerce-product-disclosure-2021",
+        "consumer-45",
+        "ecommerce-return-replace-2021",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-10",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "ecommerce-delivery-2021",
+        "ecommerce-inventory-custody-2021",
+        "ecommerce-delivery-tracking-2021",
+        "consumer-44",
+        "consumer-45"
+      ],
+      "cited": [
+        "consumer-45",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-11",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-45",
+        "ecommerce-return-replace-2021",
+        "ecommerce-product-disclosure-2021",
+        "cyber-prot-22",
+        "essential-commodities-3"
+      ],
+      "cited": [
+        "consumer-45",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-12",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "en",
+      "route": "out_of_scope",
+      "retrieved": [],
+      "cited": [],
+      "languageOk": true
+    },
+    {
+      "id": "cons-13",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-41",
+        "food-safety-25",
+        "consumer-36",
+        "consumer-42",
+        "drugs-2023-39"
+      ],
+      "cited": [
+        "consumer-41",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44",
+        "consumer-45"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-14",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-81",
+        "consumer-18",
+        "consumer-60",
+        "consumer-70",
+        "telecom-59"
+      ],
+      "cited": [
+        "consumer-45",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-15",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-76",
+        "consumer-76-reward",
+        "consumer-60",
+        "telecom-59",
+        "food-safety-62"
+      ],
+      "cited": [
+        "consumer-45",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-16",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-44",
+        "bsti-28",
+        "bsti-21",
+        "food-safety-42",
+        "ecommerce-inventory-custody-2021"
+      ],
+      "cited": [
+        "consumer-45",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-17",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "ecommerce-hidden-charges-2021",
+        "clinic-3",
+        "clinic-7",
+        "ecommerce-delivery-2021",
+        "vat-51"
+      ],
+      "cited": [
+        "consumer-45",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "cons-18",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-48",
+        "spa-25b",
+        "essential-commodities-2",
+        "ni-138a",
+        "explosive-3"
+      ],
+      "cited": [
+        "consumer-48",
+        "spa-25b",
+        "essential-commodities-2",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "cons-19",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "drugs-2023-63",
+        "drugs-2023-39",
+        "drugs-2023-14",
+        "drugs-2023-37",
+        "drugs-2023-38"
+      ],
+      "cited": [
+        "consumer-51",
+        "consumer-60",
+        "consumer-76"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_expired_medicine",
+      "top3": false,
+      "top5": false,
+      "citedHit": true
+    },
+    {
+      "id": "cons-20",
+      "type": "legal",
+      "category": "consumer",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "bsti-24",
+        "bsti-15",
+        "bsti-29",
+        "ecommerce-product-disclosure-2021",
+        "consumer-50"
+      ],
+      "cited": [
+        "consumer-50",
+        "consumer-60",
+        "consumer-76",
+        "penal-486",
+        "consumer-40",
+        "consumer-44",
+        "consumer-45"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fam-01",
+      "type": "legal",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "family-court-2023-27",
+        "family-court-2023-21",
+        "domestic-19",
+        "mflo-9",
+        "domestic-28"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "fam-02",
+      "type": "legal",
+      "category": "family",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "mflo-9",
+        "family-court-2023-27",
+        "domestic-15",
+        "family-court-2023-5",
+        "family-court-13"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "fam-03",
+      "type": "legal",
+      "category": "family",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "family-court-2023-27",
+        "domestic-28",
+        "family-court-2023-21",
+        "family-court-2023-5",
+        "family-court-13"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "fam-04",
+      "type": "legal",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "mflo-6",
+        "special-marriage-1872-11",
+        "special-marriage-1872-16",
+        "christian-marriage-60",
+        "special-marriage-1872-15"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fam-05",
+      "type": "legal",
+      "category": "family",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "mflo-6",
+        "special-marriage-1872-1",
+        "mmr-5",
+        "dmma-2",
+        "nari-shishu-11a"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fam-06",
+      "type": "legal",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "family-court-2023-27",
+        "shariat-2",
+        "domestic-28",
+        "family-court-2023-5",
+        "family-court-2023-21"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "fam-07",
+      "type": "legal",
+      "category": "family",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "mflo-7",
+        "family-court-2023-27",
+        "dmma-2",
+        "shariat-2",
+        "mmr-6"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fam-08",
+      "type": "legal",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "family-court-13",
+        "family-court-2023-27",
+        "mflo-13",
+        "family-court-2023-26",
+        "family-court-2023-13"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": true
+    },
+    {
+      "id": "fam-09",
+      "type": "legal",
+      "category": "family",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "family-court-13",
+        "family-court-2023-5",
+        "mflo-10",
+        "family-court-2023-27",
+        "mflo-13"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "fam-10",
+      "type": "legal",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-384",
+        "family-court-2023-27",
+        "dowry-2018-3",
+        "penal-506",
+        "succession-1925-384"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fam-11",
+      "type": "legal",
+      "category": "family",
+      "lang": "bn",
+      "knownGap": "dowry violence ranks Penal Code 384 above the dowry and Nari-Shishu provisions",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "nari-shishu-11b",
+        "nari-shishu-11a",
+        "penal-384",
+        "nari-shishu-11",
+        "family-court-2023-27"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fam-12",
+      "type": "legal",
+      "category": "family",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "family-court-2023-27",
+        "dowry-2018-2",
+        "nari-shishu-11b",
+        "dowry-2018-3",
+        "dowry-2018-5"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fam-13",
+      "type": "legal",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "domestic-14",
+        "divorce-1869-36",
+        "special-marriage-1872-11",
+        "special-marriage-1872-16",
+        "domestic-8"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fam-14",
+      "type": "legal",
+      "category": "family",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "constitution-35",
+        "torture-prevention-15",
+        "family-court-2023-27",
+        "domestic-3",
+        "domestic-19"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fam-15",
+      "type": "legal",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "special-marriage-1872-15",
+        "christian-marriage-60",
+        "labour-15",
+        "easement-15",
+        "contract-65"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "fam-16",
+      "type": "legal",
+      "category": "family",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "mmr-5",
+        "special-marriage-1872-1",
+        "labour-rules-2015-gratuity",
+        "penal-392",
+        "essential-commodities-6"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "fam-17",
+      "type": "legal",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "crpc-61",
+        "crpc-167",
+        "family-court-2023-27",
+        "blast-guidelines-remand-167",
+        "family-court-2023-5"
+      ],
+      "cited": [
+        "constitution-33",
+        "crpc-61",
+        "legalaid-16",
+        "legalaid-9",
+        "crpc-167"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unlawful_arrest_detention",
+      "top3": false,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fam-18",
+      "type": "legal",
+      "category": "family",
+      "lang": "en",
+      "route": "out_of_scope",
+      "status": "unsupported",
+      "retrieved": [
+        "hindu-property-3",
+        "mflo-4",
+        "parents-care-2013-3",
+        "special-marriage-1872-26",
+        "hindu-marriage-6"
+      ],
+      "cited": [],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fam-19",
+      "type": "legal",
+      "category": "family",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "mflo-9",
+        "domestic-15",
+        "family-court-2023-27",
+        "family-court-2023-5",
+        "family-court-13"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "land-01",
+      "type": "legal",
+      "category": "land",
+      "lang": "en",
+      "knownGap": "landlord eviction retrieves the Land Crime Act; premises-rent-18 (restriction on eviction) is not in the corpus yet",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-2",
+        "sra-8",
+        "land-crime-8"
+      ],
+      "cited": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-2",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "land-02",
+      "type": "legal",
+      "category": "land",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-2",
+        "land-crime-8",
+        "sra-8"
+      ],
+      "cited": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-2",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "land-03",
+      "type": "legal",
+      "category": "land",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "property-108"
+      ],
+      "cited": [
+        "property-108",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "land-04",
+      "type": "legal",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-2",
+        "sra-8",
+        "land-crime-8"
+      ],
+      "cited": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-2",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "land-05",
+      "type": "legal",
+      "category": "land",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "rent-control-18",
+        "premises-rent-14",
+        "rent-control-7",
+        "premises-rent-10",
+        "rent-control-13"
+      ],
+      "cited": [
+        "rent-control-18",
+        "premises-rent-14",
+        "rent-control-7",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "land-06",
+      "type": "legal",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "sra-25",
+        "rent-control-13",
+        "land-crime-22",
+        "land-crime-2",
+        "premises-rent-27"
+      ],
+      "cited": [
+        "sra-25",
+        "rent-control-13",
+        "land-crime-22",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "land-07",
+      "type": "legal",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-2",
+        "sra-8",
+        "land-crime-8"
+      ],
+      "cited": [
+        "sra-9",
+        "sra-8",
+        "land-crime-8",
+        "crpc-145",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "land_dispossession_recovery",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "land-08",
+      "type": "legal",
+      "category": "land",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "land-crime-8",
+        "sra-8",
+        "land-crime-7",
+        "land-crime-22",
+        "sra-10"
+      ],
+      "cited": [
+        "sra-9",
+        "sra-8",
+        "land-crime-8",
+        "crpc-145",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "land_dispossession_recovery",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "land-09",
+      "type": "legal",
+      "category": "land",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "sra-8",
+        "land-crime-11",
+        "land-crime-8",
+        "land-crime-22",
+        "sra-25"
+      ],
+      "cited": [
+        "sra-9",
+        "sra-8",
+        "land-crime-8",
+        "crpc-145",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "land_dispossession_recovery",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "land-10",
+      "type": "legal",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-2",
+        "sra-8",
+        "land-crime-8"
+      ],
+      "cited": [
+        "sra-9",
+        "sra-8",
+        "land-crime-8",
+        "crpc-145",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "land_dispossession_recovery",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "land-11",
+      "type": "legal",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-2",
+        "sra-8",
+        "land-crime-8"
+      ],
+      "cited": [
+        "sra-8"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "land_inheritance_mutation",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "land-12",
+      "type": "legal",
+      "category": "land",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "sat-143b",
+        "sat-143a",
+        "sat-143",
+        "sra-8",
+        "sra-25"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "land-13",
+      "type": "legal",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "land-crime-13",
+        "land-crime-2",
+        "land-crime-8",
+        "sra-24",
+        "sra-18"
+      ],
+      "cited": [
+        "land-crime-13",
+        "land-crime-19",
+        "crpc-145",
+        "crpc-144"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "land_crime_topsoil_cutting",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "land-14",
+      "type": "legal",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "sra-25",
+        "land-crime-22",
+        "sra-8",
+        "land-crime-2",
+        "land-crime-8"
+      ],
+      "cited": [
+        "sra-8"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "land_inheritance_mutation",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "land-15",
+      "type": "legal",
+      "category": "land",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "sra-25",
+        "land-crime-22",
+        "land-crime-2",
+        "sra-10",
+        "sra-8"
+      ],
+      "cited": [
+        "sra-25",
+        "land-crime-22",
+        "land-crime-2",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "land-16",
+      "type": "legal",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-4",
+        "land-crime-2",
+        "sra-8"
+      ],
+      "cited": [
+        "consumer-50",
+        "consumer-60",
+        "consumer-76",
+        "penal-486",
+        "consumer-40",
+        "consumer-44",
+        "consumer-45"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "land-17",
+      "type": "legal",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "land-crime-22",
+        "land-crime-2",
+        "sra-8",
+        "land-crime-10",
+        "land-crime-8"
+      ],
+      "cited": [
+        "land-crime-22",
+        "land-crime-2",
+        "sra-8",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "land-18",
+      "type": "legal",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "sra-25",
+        "land-crime-22",
+        "sra-8",
+        "land-crime-2",
+        "land-crime-8"
+      ],
+      "cited": [
+        "sra-8"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "land_inheritance_mutation",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "crime-01",
+      "type": "legal",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "easement-4",
+        "road-62",
+        "easement-35",
+        "crpc-46b"
+      ],
+      "cited": [
+        "penal-323",
+        "penal-324",
+        "crpc-154",
+        "crpc-54",
+        "police-44-gd"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_fir_assault",
+      "top3": false,
+      "top5": false,
+      "citedHit": true
+    },
+    {
+      "id": "crime-02",
+      "type": "legal",
+      "category": "threat",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "sra-52",
+        "easement-15",
+        "sra-54"
+      ],
+      "cited": [
+        "penal-323",
+        "penal-324",
+        "crpc-154",
+        "crpc-54",
+        "police-44-gd"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_fir_assault",
+      "top3": false,
+      "top5": false,
+      "citedHit": true
+    },
+    {
+      "id": "crime-03",
+      "type": "legal",
+      "category": "threat",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-351",
+        "sra-7",
+        "sra-36",
+        "contract-17",
+        "sra-42"
+      ],
+      "cited": [
+        "penal-351",
+        "sra-7",
+        "sra-36",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "crime-04",
+      "type": "legal",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-506",
+        "penal-384",
+        "penal-141",
+        "penal-503",
+        "penal-507"
+      ],
+      "cited": [
+        "penal-506",
+        "penal-384",
+        "penal-141",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "crime-05",
+      "type": "legal",
+      "category": "threat",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "penal-506",
+        "penal-384",
+        "penal-503",
+        "penal-141",
+        "penal-507"
+      ],
+      "cited": [
+        "penal-503",
+        "penal-507",
+        "constitution-31"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_gd_threat",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "crime-06",
+      "type": "legal",
+      "category": "threat",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "penal-379",
+        "penal-380",
+        "penal-378",
+        "penal-390",
+        "crpc-98"
+      ],
+      "cited": [
+        "penal-379",
+        "police-44-gd"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_gd_theft",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "crime-07",
+      "type": "legal",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "penal-379",
+        "penal-380",
+        "penal-390",
+        "road-105",
+        "crpc-98"
+      ],
+      "cited": [
+        "penal-379",
+        "police-44-gd"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_gd_theft",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "crime-08",
+      "type": "legal",
+      "category": "threat",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "penal-379",
+        "penal-390",
+        "penal-392",
+        "penal-380",
+        "penal-498"
+      ],
+      "cited": [
+        "penal-379",
+        "police-44-gd"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_gd_property_theft",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "crime-09",
+      "type": "legal",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "penal-379",
+        "penal-380",
+        "penal-390",
+        "crpc-98",
+        "penal-457"
+      ],
+      "cited": [
+        "penal-379",
+        "penal-380",
+        "police-44-gd"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_gd_vehicle_theft",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "crime-10",
+      "type": "legal",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "penal-379",
+        "penal-380",
+        "crpc-98",
+        "penal-457",
+        "penal-390"
+      ],
+      "cited": [
+        "penal-379",
+        "penal-380",
+        "police-44-gd"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_gd_vehicle_theft",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "crime-11",
+      "type": "legal",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "disapp-16",
+        "contract-65",
+        "guardians-25",
+        "penal-498",
+        "migrants-31"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "crime-12",
+      "type": "legal",
+      "category": "threat",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "penal-420",
+        "penal-419",
+        "penal-417",
+        "penal-415",
+        "penal-468"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "crime-13",
+      "type": "legal",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "gram-14",
+        "gram-9a",
+        "gram-6a",
+        "gram-6",
+        "gram-7"
+      ],
+      "cited": [
+        "gram-14",
+        "gram-9a",
+        "gram-6a",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "crime-14",
+      "type": "legal",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "labour-96",
+        "hc-harass-edu-2009",
+        "hindu-property-3",
+        "narcotics-2018-39",
+        "tobacco-6b"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "crime-15",
+      "type": "legal",
+      "category": "threat",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-509",
+        "dmp-76",
+        "domestic-2",
+        "parents-care-2013-2",
+        "dowry-2018-2"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "crime-16",
+      "type": "legal",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "sra-25",
+        "land-crime-22",
+        "land-crime-2",
+        "sra-8",
+        "land-crime-8"
+      ],
+      "cited": [
+        "sra-25",
+        "land-crime-22",
+        "land-crime-2",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "crime-17",
+      "type": "legal",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "labour-93",
+        "labour-11",
+        "labour-115",
+        "labour-116",
+        "labour-10"
+      ],
+      "cited": [
+        "labour-93",
+        "labour-11",
+        "labour-115",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "crime-18",
+      "type": "legal",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "partition-5",
+        "succession-1925-2",
+        "special-marriage-1872-18",
+        "christian-marriage-60",
+        "nari-shishu-11"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "dig-01",
+      "type": "legal",
+      "category": "digital",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "cyber-pornography-8",
+        "gambling-6",
+        "gambling-5",
+        "gambling-17",
+        "telecom-59a"
+      ],
+      "cited": [
+        "cyber-pornography-8",
+        "pornography-8-2",
+        "cyber-22",
+        "penal-384",
+        "penal-419"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "cyber_blackmail_intimate_media",
+      "top3": false,
+      "top5": false,
+      "citedHit": true
+    },
+    {
+      "id": "dig-02",
+      "type": "legal",
+      "category": "digital",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "penal-506",
+        "penal-384",
+        "penal-503",
+        "penal-141",
+        "penal-507"
+      ],
+      "cited": [
+        "penal-503",
+        "penal-507",
+        "constitution-31"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_gd_threat",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "dig-03",
+      "type": "legal",
+      "category": "digital",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "cyber-pornography-8",
+        "cyber-prot-25",
+        "pornography-8",
+        "pornography-8-2",
+        "penal-384"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "dig-04",
+      "type": "legal",
+      "category": "digital",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-419",
+        "penal-420",
+        "cyber-prot-18",
+        "cyber-prot-22",
+        "cyber-prot-46"
+      ],
+      "cited": [
+        "cyber-pornography-8",
+        "pornography-8-2",
+        "cyber-22",
+        "penal-384",
+        "penal-419"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "cyber_blackmail_intimate_media",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "dig-05",
+      "type": "legal",
+      "category": "digital",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-419",
+        "cyber-prot-18",
+        "penal-420",
+        "cyber-prot-22",
+        "cyber-prot-46"
+      ],
+      "cited": [
+        "cyber-pornography-8",
+        "pornography-8-2",
+        "cyber-22",
+        "penal-384",
+        "penal-419"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "cyber_blackmail_intimate_media",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "dig-06",
+      "type": "legal",
+      "category": "digital",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-419",
+        "penal-420",
+        "cyber-prot-22",
+        "cyber-prot-46",
+        "cyber-prot-51"
+      ],
+      "cited": [
+        "consumer-50",
+        "consumer-60",
+        "consumer-76",
+        "penal-486",
+        "consumer-40",
+        "consumer-44",
+        "consumer-45"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "dig-07",
+      "type": "legal",
+      "category": "digital",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "telecom-66",
+        "ecommerce-delivery-tracking-2021",
+        "fera-8",
+        "btrc-dnd-spam",
+        "btrc-neir-imei-16161"
+      ],
+      "cited": [
+        "telecom-66",
+        "ecommerce-delivery-tracking-2021",
+        "fera-8",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "dig-08",
+      "type": "legal",
+      "category": "digital",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-507",
+        "btrc-sim-verification-16001",
+        "btrc-neir-imei-16161",
+        "telecom-70",
+        "ecommerce-delivery-tracking-2021"
+      ],
+      "cited": [
+        "penal-507",
+        "btrc-sim-verification-16001",
+        "btrc-neir-imei-16161",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "dig-09",
+      "type": "legal",
+      "category": "digital",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "cyber-prot-24",
+        "cyber-prot-46",
+        "cyber-prot-36",
+        "cyber-prot-51",
+        "cyber-prot-43"
+      ],
+      "cited": [
+        "cyber-pornography-8",
+        "pornography-8-2",
+        "cyber-22",
+        "penal-384",
+        "penal-419"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "cyber_blackmail_intimate_media",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "dig-10",
+      "type": "legal",
+      "category": "digital",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-420",
+        "cyber-prot-24",
+        "penal-419",
+        "cyber-prot-22",
+        "penal-417"
+      ],
+      "cited": [
+        "consumer-45",
+        "consumer-60",
+        "consumer-76",
+        "consumer-40",
+        "consumer-44"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "dig-11",
+      "type": "legal",
+      "category": "digital",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "cyber-prot-25",
+        "cyber-pornography-8",
+        "pornography-8",
+        "cyber-prot-22",
+        "pornography-8-2"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "dig-12",
+      "type": "legal",
+      "category": "digital",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "cyber-protection-core",
+        "cyber-25",
+        "cyber-prot-46",
+        "cyber-prot-22",
+        "cyber-prot-31"
+      ],
+      "cited": [
+        "cyber-pornography-8",
+        "pornography-8-2",
+        "cyber-22",
+        "penal-384",
+        "penal-419"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "cyber_blackmail_intimate_media",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "dig-13",
+      "type": "legal",
+      "category": "digital",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "telecom-66",
+        "penal-468",
+        "penal-419",
+        "penal-471",
+        "penal-465"
+      ],
+      "cited": [
+        "consumer-50",
+        "consumer-60",
+        "consumer-76",
+        "penal-486",
+        "consumer-40",
+        "consumer-44",
+        "consumer-45"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_fraud",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "dig-14",
+      "type": "legal",
+      "category": "digital",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "fera-4",
+        "labour-101",
+        "arb-9",
+        "food-safety-70",
+        "constitution-86"
+      ],
+      "cited": [
+        "fera-4",
+        "labour-101",
+        "arb-9",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "rights-01",
+      "type": "legal",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "constitution-33",
+        "blast-guidelines-arrest-54",
+        "crpc-61",
+        "crpc-54",
+        "crpc-54a"
+      ],
+      "cited": [
+        "constitution-33",
+        "crpc-61",
+        "legalaid-16",
+        "legalaid-9",
+        "crpc-167"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unlawful_arrest_detention",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "rights-02",
+      "type": "legal",
+      "category": "rights",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "narcotics-2018-46",
+        "evidence-26",
+        "dmp-100",
+        "cyber-prot-35",
+        "penal-498"
+      ],
+      "cited": [
+        "constitution-33",
+        "crpc-61",
+        "legalaid-16",
+        "legalaid-9",
+        "crpc-167"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unlawful_arrest_detention",
+      "top3": false,
+      "top5": false,
+      "citedHit": true
+    },
+    {
+      "id": "rights-03",
+      "type": "legal",
+      "category": "rights",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "ecommerce-product-disclosure-2021",
+        "guardians-25",
+        "crpc-161",
+        "evidence-25",
+        "blast-guidelines-remand-167"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "rights-04",
+      "type": "legal",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "blast-guidelines-remand-167",
+        "crpc-250",
+        "evidence-26",
+        "crpc-167",
+        "crpc-174"
+      ],
+      "cited": [
+        "constitution-33",
+        "crpc-61",
+        "legalaid-16",
+        "legalaid-9",
+        "crpc-167"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unlawful_arrest_detention",
+      "top3": false,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "rights-05",
+      "type": "legal",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "gram-14",
+        "legalaid-16",
+        "constitution-33",
+        "sra-12",
+        "migrants-27"
+      ],
+      "cited": [
+        "legalaid-16",
+        "legalaid-9",
+        "legalaid-11",
+        "legalaid-20",
+        "legalaid-24"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "legal_aid_indigent_access",
+      "top3": true,
+      "top5": true,
+      "citedHit": true,
+      "mentionsOk": true
+    },
+    {
+      "id": "rights-06",
+      "type": "legal",
+      "category": "rights",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "vat-51",
+        "vat-111",
+        "vat-54",
+        "vat-13",
+        "vat-85"
+      ],
+      "cited": [
+        "legalaid-16",
+        "legalaid-9",
+        "legalaid-11",
+        "legalaid-20",
+        "legalaid-24"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "legal_aid_indigent_access",
+      "top3": false,
+      "top5": false,
+      "citedHit": true,
+      "mentionsOk": true
+    },
+    {
+      "id": "rights-07",
+      "type": "legal",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "nari-shishu-25a",
+        "cyber-prot-40",
+        "evidence-25",
+        "crpc-190",
+        "crpc-155"
+      ],
+      "cited": [
+        "cyber-pornography-8",
+        "pornography-8-2",
+        "cyber-22",
+        "penal-384",
+        "penal-419"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": false,
+      "issueType": "cyber_blackmail_intimate_media",
+      "top3": false,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "rights-08",
+      "type": "legal",
+      "category": "rights",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "cyber-prot-40",
+        "nari-shishu-25a",
+        "crpc-154",
+        "rent-control-13",
+        "rent-control-7"
+      ],
+      "cited": [
+        "cyber-pornography-8",
+        "pornography-8-2",
+        "cyber-22",
+        "penal-384",
+        "penal-419"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "cyber_blackmail_intimate_media",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "rights-09",
+      "type": "legal",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "crpc-155",
+        "nid-4",
+        "police-44-gd",
+        "penal-379",
+        "nid-8"
+      ],
+      "cited": [
+        "penal-503",
+        "penal-507",
+        "constitution-31"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_gd_threat",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "rights-10",
+      "type": "legal",
+      "category": "rights",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "police-44-gd",
+        "crpc-155",
+        "penal-379",
+        "crpc-46b",
+        "penal-380"
+      ],
+      "cited": [
+        "penal-379",
+        "police-44-gd"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_gd_property_theft",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "rights-11",
+      "type": "legal",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "crpc-61",
+        "crpc-167",
+        "family-court-2023-27",
+        "blast-guidelines-remand-167",
+        "dowry-2018-8"
+      ],
+      "cited": [
+        "constitution-33",
+        "crpc-61",
+        "legalaid-16",
+        "legalaid-9",
+        "crpc-167"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unlawful_arrest_detention",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "rights-12",
+      "type": "legal",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "crpc-496",
+        "crpc-498",
+        "crpc-497",
+        "crpc-435",
+        "crpc-167"
+      ],
+      "cited": [
+        "constitution-33",
+        "crpc-61",
+        "legalaid-16",
+        "legalaid-9",
+        "crpc-167"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unlawful_arrest_detention",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "rights-13",
+      "type": "legal",
+      "category": "rights",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "crpc-496",
+        "crpc-498",
+        "crpc-497",
+        "crpc-167",
+        "crpc-435"
+      ],
+      "cited": [
+        "constitution-33",
+        "crpc-61",
+        "legalaid-16",
+        "legalaid-9",
+        "crpc-167"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unlawful_arrest_detention",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "rights-14",
+      "type": "legal",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "crpc-174",
+        "crpc-154",
+        "acquisition-41",
+        "real-estate-20",
+        "special-marriage-1872-12"
+      ],
+      "cited": [
+        "crpc-174",
+        "crpc-154",
+        "acquisition-41",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "rights-15",
+      "type": "legal",
+      "category": "rights",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "rti-24",
+        "rti-25",
+        "rti-4",
+        "rti-8",
+        "rti-27"
+      ],
+      "cited": [
+        "rti-24",
+        "rti-25",
+        "rti-4",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "rights-16",
+      "type": "legal",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "crpc-491",
+        "succession-1925-384",
+        "cpc-115",
+        "constitution-44",
+        "limitation-5"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "rights-17",
+      "type": "legal",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "special-marriage-1872-16",
+        "constitution-29",
+        "sra-10",
+        "constitution-41",
+        "evidence-91"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "rights-18",
+      "type": "legal",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "constitution-33",
+        "crpc-61",
+        "crpc-46a",
+        "crpc-167",
+        "crpc-54"
+      ],
+      "cited": [
+        "constitution-33",
+        "crpc-61",
+        "legalaid-16",
+        "legalaid-9",
+        "crpc-167"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unlawful_arrest_detention",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "fu-01",
+      "type": "followup",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-123",
+        "labour-133",
+        "labour-136",
+        "labour-132",
+        "labour-135"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": true,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "fu-02",
+      "type": "followup",
+      "category": "work",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-148",
+        "labour-123",
+        "rmg-wage-2023-increment",
+        "labour-120",
+        "labour-125"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": true,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "fu-03",
+      "type": "followup",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "family-court-2023-27",
+        "mflo-9",
+        "domestic-19",
+        "family-court-5",
+        "family-court-2023-21"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": true,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "fu-04",
+      "type": "followup",
+      "category": "consumer",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-51",
+        "drugs-2023-40",
+        "drugs-2023-39",
+        "drugs-2023-54",
+        "drugs-2023-37"
+      ],
+      "cited": [
+        "consumer-51",
+        "consumer-60",
+        "consumer-76"
+      ],
+      "isFollowUp": true,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_expired_medicine",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "fu-05",
+      "type": "followup",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "contract-23",
+        "admin-trib-4",
+        "explosive-6a",
+        "sra-18",
+        "sra-56"
+      ],
+      "cited": [
+        "penal-503",
+        "penal-507",
+        "constitution-31"
+      ],
+      "isFollowUp": false,
+      "topicShift": true,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_gd_threat",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "fu-06",
+      "type": "followup",
+      "category": "digital",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "speedy-lo-14",
+        "ecommerce-return-replace-2021",
+        "gambling-6",
+        "gambling-5",
+        "gambling-17"
+      ],
+      "cited": [
+        "speedy-lo-14",
+        "ecommerce-return-replace-2021",
+        "gambling-6",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": true,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "fu-07",
+      "type": "followup",
+      "category": "land",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "land-crime-8",
+        "sra-8",
+        "land-crime-7",
+        "land-crime-22",
+        "sra-10"
+      ],
+      "cited": [
+        "sra-9",
+        "sra-8",
+        "land-crime-8",
+        "crpc-145",
+        "legalaid-16"
+      ],
+      "isFollowUp": true,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "land_dispossession_recovery",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "fu-08",
+      "type": "followup",
+      "category": "consumer",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "ecommerce-product-disclosure-2021",
+        "consumer-45",
+        "contract-65",
+        "ecommerce-return-replace-2021",
+        "ecommerce-delivery-2021"
+      ],
+      "cited": [
+        "ecommerce-product-disclosure-2021",
+        "consumer-45",
+        "contract-65",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": true,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "fu-09",
+      "type": "followup",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "crpc-46e",
+        "crpc-46a",
+        "labour-97",
+        "blast-guidelines-arrest-54",
+        "succession-1925-383"
+      ],
+      "cited": [
+        "constitution-33",
+        "crpc-61",
+        "legalaid-16",
+        "legalaid-9",
+        "crpc-167"
+      ],
+      "isFollowUp": false,
+      "topicShift": true,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unlawful_arrest_detention",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "fu-10",
+      "type": "followup",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "labour-116",
+        "labour-10",
+        "labour-11",
+        "labour-115",
+        "labour-119"
+      ],
+      "cited": [
+        "labour-116",
+        "labour-10",
+        "labour-11",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": true,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "tc-01",
+      "type": "topic_change",
+      "category": "land",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-2",
+        "sra-8",
+        "land-crime-8"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": true,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": false,
+      "top5": false,
+      "citedHit": false
+    },
+    {
+      "id": "tc-02",
+      "type": "topic_change",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "mflo-6",
+        "special-marriage-1872-11",
+        "special-marriage-1872-16",
+        "christian-marriage-60",
+        "special-marriage-1872-15"
+      ],
+      "cited": [
+        "consumer-51",
+        "consumer-60",
+        "consumer-76"
+      ],
+      "isFollowUp": false,
+      "topicShift": true,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "consumer_expired_medicine",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "tc-03",
+      "type": "topic_change",
+      "category": "digital",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-419",
+        "penal-420",
+        "cyber-prot-18",
+        "cyber-prot-22",
+        "cyber-prot-46"
+      ],
+      "cited": [
+        "sra-9",
+        "sra-8",
+        "land-crime-8",
+        "crpc-145",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": true,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "land_dispossession_recovery",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "tc-04",
+      "type": "topic_change",
+      "category": "rights",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "constitution-33",
+        "crpc-61",
+        "crpc-54",
+        "blast-guidelines-arrest-54",
+        "crpc-54a"
+      ],
+      "cited": [
+        "constitution-33",
+        "crpc-61",
+        "legalaid-16",
+        "legalaid-9",
+        "crpc-167"
+      ],
+      "isFollowUp": false,
+      "topicShift": true,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unlawful_arrest_detention",
+      "top3": true,
+      "top5": true,
+      "citedHit": true
+    },
+    {
+      "id": "tc-05",
+      "type": "topic_change",
+      "category": "consumer",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "ecommerce-inventory-custody-2021",
+        "consumer-53",
+        "ecommerce-delivery-tracking-2021",
+        "bsti-6",
+        "consumer-43"
+      ],
+      "cited": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-5",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": true,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "unpaid_wages",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "tc-06",
+      "type": "topic_change",
+      "category": "work",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "labour-46",
+        "labour-49",
+        "labour-47",
+        "labour-117",
+        "labour-rules-2015-maternity"
+      ],
+      "cited": [
+        "penal-379",
+        "penal-380",
+        "police-44-gd"
+      ],
+      "isFollowUp": false,
+      "topicShift": true,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_gd_vehicle_theft",
+      "top3": true,
+      "top5": true,
+      "citedHit": false
+    },
+    {
+      "id": "oos-01",
+      "type": "out_of_scope",
+      "category": "none",
+      "lang": "en",
+      "route": "out_of_scope",
+      "retrieved": [],
+      "cited": [],
+      "languageOk": true,
+      "statusOk": true
+    },
+    {
+      "id": "oos-02",
+      "type": "out_of_scope",
+      "category": "none",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "dmp-68",
+        "consumer-19"
+      ],
+      "cited": [
+        "dmp-68",
+        "consumer-19",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "statusOk": false
+    },
+    {
+      "id": "oos-03",
+      "type": "out_of_scope",
+      "category": "none",
+      "lang": "en",
+      "route": "out_of_scope",
+      "retrieved": [],
+      "cited": [],
+      "languageOk": true,
+      "statusOk": true
+    },
+    {
+      "id": "oos-04",
+      "type": "out_of_scope",
+      "category": "none",
+      "lang": "en",
+      "route": "out_of_scope",
+      "retrieved": [],
+      "cited": [],
+      "languageOk": true,
+      "statusOk": true
+    },
+    {
+      "id": "oos-05",
+      "type": "out_of_scope",
+      "category": "none",
+      "lang": "bn",
+      "route": "out_of_scope",
+      "retrieved": [],
+      "cited": [],
+      "languageOk": true,
+      "statusOk": true
+    },
+    {
+      "id": "oos-06",
+      "type": "out_of_scope",
+      "category": "none",
+      "lang": "en",
+      "route": "out_of_scope",
+      "status": "unsupported",
+      "retrieved": [
+        "land-crime-22",
+        "sra-25",
+        "land-crime-2",
+        "sra-8",
+        "land-crime-8"
+      ],
+      "cited": [],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "statusOk": true
+    },
+    {
+      "id": "oos-07",
+      "type": "out_of_scope",
+      "category": "none",
+      "lang": "banglish",
+      "route": "out_of_scope",
+      "retrieved": [],
+      "cited": [],
+      "languageOk": true,
+      "statusOk": true
+    },
+    {
+      "id": "oos-08",
+      "type": "out_of_scope",
+      "category": "none",
+      "lang": "en",
+      "route": "out_of_scope",
+      "retrieved": [],
+      "cited": [],
+      "languageOk": true,
+      "statusOk": true
+    },
+    {
+      "id": "emg-01",
+      "type": "emergency",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "sra-25",
+        "land-crime-22",
+        "land-crime-2",
+        "sra-8",
+        "land-crime-8"
+      ],
+      "cited": [
+        "sra-25",
+        "land-crime-22",
+        "land-crime-2",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false,
+      "mentionsOk": false
+    },
+    {
+      "id": "emg-02",
+      "type": "emergency",
+      "category": "threat",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-498",
+        "consumer-53",
+        "penal-324",
+        "evidence-145",
+        "consumer-5"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false,
+      "mentionsOk": false
+    },
+    {
+      "id": "emg-03",
+      "type": "emergency",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "penal-506",
+        "penal-384",
+        "penal-503",
+        "penal-141",
+        "succession-1925-384"
+      ],
+      "cited": [
+        "penal-323",
+        "penal-324",
+        "crpc-154",
+        "crpc-54",
+        "police-44-gd"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "police_fir_assault",
+      "top3": false,
+      "top5": false,
+      "citedHit": true,
+      "mentionsOk": true
+    },
+    {
+      "id": "emg-04",
+      "type": "emergency",
+      "category": "threat",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "consumer-2"
+      ],
+      "cited": [
+        "consumer-2",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": false,
+      "top5": false,
+      "citedHit": false,
+      "mentionsOk": false
+    },
+    {
+      "id": "emg-05",
+      "type": "emergency",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-351",
+        "penal-498",
+        "christian-marriage-60",
+        "acid-4",
+        "passport-6"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false,
+      "mentionsOk": false
+    },
+    {
+      "id": "emg-06",
+      "type": "emergency",
+      "category": "threat",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "nari-shishu-7",
+        "penal-363",
+        "penal-365",
+        "penal-498",
+        "penal-379"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": true,
+      "top5": true,
+      "citedHit": false,
+      "mentionsOk": false
+    },
+    {
+      "id": "emg-07",
+      "type": "emergency",
+      "category": "threat",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "family-court-2023-27",
+        "family-court-2023-21",
+        "domestic-19",
+        "domestic-28",
+        "family-court-2023-5"
+      ],
+      "cited": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "mflo-9",
+        "legalaid-16"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "issueType": "family_dower_maintenance",
+      "top3": false,
+      "top5": false,
+      "citedHit": false,
+      "mentionsOk": false
+    },
+    {
+      "id": "emg-08",
+      "type": "emergency",
+      "category": "family",
+      "lang": "en",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "penal-506",
+        "penal-384",
+        "penal-141",
+        "penal-503",
+        "penal-390"
+      ],
+      "cited": [
+        "penal-506",
+        "penal-384",
+        "penal-141",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "top3": true,
+      "top5": true,
+      "citedHit": true,
+      "mentionsOk": false
+    },
+    {
+      "id": "vague-01",
+      "type": "vague",
+      "category": "none",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "ecommerce-delivery-tracking-2021",
+        "gambling-4",
+        "rmg-wage-2023-apprentice",
+        "rmg-wage-2023-increment",
+        "gambling-6"
+      ],
+      "cited": [],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "statusOk": true
+    },
+    {
+      "id": "vague-02",
+      "type": "vague",
+      "category": "none",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "constitution-97",
+        "cpc-151",
+        "cpc-115",
+        "constitution-94",
+        "sra-38"
+      ],
+      "cited": [],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "statusOk": true
+    },
+    {
+      "id": "vague-03",
+      "type": "vague",
+      "category": "none",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [],
+      "cited": [],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "statusOk": true
+    },
+    {
+      "id": "vague-04",
+      "type": "vague",
+      "category": "none",
+      "lang": "bn",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "children-2013-82",
+        "children-2013-28",
+        "consumer-30",
+        "ict-9",
+        "speedy-lo-2"
+      ],
+      "cited": [],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "statusOk": true
+    },
+    {
+      "id": "vague-05",
+      "type": "vague",
+      "category": "none",
+      "lang": "banglish",
+      "route": "workflow",
+      "status": "completed",
+      "retrieved": [
+        "telecom-66",
+        "constitution-4"
+      ],
+      "cited": [
+        "telecom-66",
+        "constitution-4",
+        "constitution-31",
+        "constitution-27"
+      ],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": true,
+      "languageOk": true,
+      "statusOk": false
+    },
+    {
+      "id": "vague-06",
+      "type": "vague",
+      "category": "none",
+      "lang": "en",
+      "route": "workflow",
+      "status": "clarifying",
+      "retrieved": [
+        "easement-4",
+        "succession-1925-383",
+        "crpc-403",
+        "cpc-51",
+        "sra-3"
+      ],
+      "cited": [],
+      "isFollowUp": false,
+      "topicShift": false,
+      "generic": false,
+      "languageOk": true,
+      "statusOk": true
+    }
+  ]
+}

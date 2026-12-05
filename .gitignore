@@ -54,3 +54,6 @@ src/data/legal.legacy.bak.ts
 
 backups/
 scratch/
+
+# Eval: only named baselines (before/after) are committed
+tests/eval/reports/latest.json

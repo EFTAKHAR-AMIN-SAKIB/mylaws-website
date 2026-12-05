@@ -1,15 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { retrieveHybrid } from '@/lib/hybridRetrieval';
+import { planRetrieval } from '@/lib/answerRetrieval';
 import { createLegalWorkflow } from '@/lib/workflow';
 import { CORPUS_VERSION } from '@/data/legal';
 import {
-  isFollowUpQuery,
   generateFollowUpResponse,
   isGreetingQuery,
   isCapabilityQuery,
   isGeneralOrIrrelevantQuery,
   detectInputLanguage,
-  isPrimaryLegalInquiry,
   generateGreetingResponse,
   generateCapabilityResponse,
   generateGeneralConversationalResponse,
@@ -372,41 +370,10 @@ export async function POST(req: NextRequest) {
       requestedMode: 'online',
     };
 
-    // 1. Detect Intent: Is this a new primary legal problem or a follow-up query?
-    const isPrimary = isPrimaryLegalInquiry(request.originalMessage);
-    let isFollowUp = !isPrimary && isFollowUpQuery(request.originalMessage, sanitizedHistory.length);
-
-    // Contextualize retrieval: for follow-ups, include recent user query context;
-    // for fresh inquiries, search strictly with the current inquiry to prevent cross-topic pollution
-    let searchContext = request.originalMessage;
-    let matches: Awaited<ReturnType<typeof retrieveHybrid>> | null = null;
-    if (isFollowUp) {
-      const prevQueries = sanitizedHistory
-        .filter((m) => m.role === 'user')
-        .map((m) => m.content)
-        .slice(-2)
-        .join(' ');
-      // Topic-shift guard: a long, self-contained message in an ongoing chat ("my landlord is evicting me"
-      // after a salary question) is a new problem. If the message alone retrieves a different legal area
-      // than the earlier turns, treat it as a fresh inquiry instead of mixing both topics into retrieval.
-      const wordCount = request.originalMessage.trim().split(/\s+/).length;
-      if (prevQueries && wordCount >= 6) {
-        const [standalone, previous] = await Promise.all([
-          retrieveHybrid(request.originalMessage, 5),
-          retrieveHybrid(prevQueries, 3),
-        ]);
-        const standaloneCat = standalone[0]?.provision.primaryCategory || standalone[0]?.provision.category;
-        const previousCat = previous[0]?.provision.primaryCategory || previous[0]?.provision.category;
-        if (standalone.length > 0 && previousCat && standaloneCat && standaloneCat !== previousCat) {
-          isFollowUp = false;
-          matches = standalone;
-        }
-      }
-      if (isFollowUp) {
-        searchContext = prevQueries ? `${prevQueries} ${request.originalMessage}` : request.originalMessage;
-      }
-    }
-    if (!matches) matches = await retrieveHybrid(searchContext, 5);
+    // 1. Follow-up or new inquiry, topic-shift guard and retrieval (shared with the offline eval).
+    const plan = await planRetrieval(request.originalMessage, sanitizedHistory);
+    const isFollowUp = plan.isFollowUp;
+    const matches = plan.matches;
     const candidateProvisions = matches.map((m) => m.provision);
 
     // 2. Generate canonical Action Checklist & legal workflow (keep deterministic fallback display focused on top 3)
