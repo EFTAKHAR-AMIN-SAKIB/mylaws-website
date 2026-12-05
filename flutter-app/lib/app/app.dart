@@ -14,6 +14,7 @@ class MyLawsApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
     final settings = ref.watch(settingsProvider);
+    ref.read(apiClientProvider).saveHistory = settings.saveCloudHistory;
 
     final ThemeMode themeMode;
     switch (settings.themeMode) {

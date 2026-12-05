@@ -30,6 +30,22 @@ export interface SavedUserQuery {
 export const DEFAULT_DAILY_LIMIT = parseInt(process.env.DAILY_QUERY_LIMIT || '30', 10);
 
 /**
+ * Saved questions are kept for this many days, then deleted by the daily purge
+ * (/api/cron/retention) and never shown again. Stated on /privacy; change both together.
+ */
+export const HISTORY_RETENTION_DAYS = Math.max(1, parseInt(process.env.HISTORY_RETENTION_DAYS || '90', 10) || 90);
+
+export function historyCutoffIso(now: Date = new Date(), days = HISTORY_RETENTION_DAYS): string {
+  return new Date(now.getTime() - days * 24 * 60 * 60 * 1000).toISOString();
+}
+
+/** True unless the client asked not to keep its questions (header x-mylaws-save-history: 0). */
+export function wantsHistorySaved(headers: Headers): boolean {
+  const v = (headers.get('x-mylaws-save-history') || '').trim().toLowerCase();
+  return !(v === '0' || v === 'false' || v === 'off');
+}
+
+/**
  * Verifies a client-provided Firebase ID token: locally with jose (src/lib/firebaseToken.ts) when a
  * Firebase project id is configured, otherwise through Google's Identity Toolkit REST API.
  */
@@ -251,6 +267,8 @@ export async function consumeQuotaAndRecordQuery(params: {
   status?: string;
   responseSnippet?: string;
   dailyLimit?: number;
+  /** false: count the query for the daily limit but do not store the question or answer. */
+  saveHistory?: boolean;
 }): Promise<{
   allowed: boolean;
   quota: UserQuotaStatus;
@@ -277,7 +295,7 @@ export async function consumeQuotaAndRecordQuery(params: {
 
   const usedToday = Number(rows[0].dailyQueryCount || 0);
 
-  await queryD1(
+  if (params.saveHistory !== false) await queryD1(
     `INSERT INTO user_queries (
        id, userId, question, language, engineProvenance, status, responseSnippet, createdAt
      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -310,13 +328,22 @@ export async function getUserHistoryFromD1(
   const rows = await queryD1<any>(
     `SELECT id, userId, question, language, engineProvenance, status, responseSnippet, createdAt 
      FROM user_queries 
-     WHERE userId = ? 
+     WHERE userId = ? AND createdAt >= ?
      ORDER BY createdAt DESC 
      LIMIT ?`,
-    [userId, limit]
+    [userId, historyCutoffIso(), limit]
   );
 
   return rows || [];
+}
+
+/**
+ * Deletes every saved question older than the retention window, for all users. Run daily by
+ * /api/cron/retention. Returns false if the database could not be reached.
+ */
+export async function purgeExpiredHistory(now: Date = new Date()): Promise<boolean> {
+  const res = await queryD1('DELETE FROM user_queries WHERE createdAt < ?', [historyCutoffIso(now)]);
+  return res !== null;
 }
 
 /**

@@ -24,6 +24,10 @@ class OnlineApiClient {
   final http.Client _client;
   IdTokenProvider? _tokenProvider;
 
+  /// Privacy setting: when false, the server counts questions for the daily limit but does not
+  /// store them (header X-MyLaws-Save-History: 0). Kept in sync with Settings by MyLawsApp.
+  bool saveHistory = true;
+
   OnlineApiClient({
     this.baseUrl = AppConfig.apiBaseUrl,
     http.Client? client,
@@ -40,6 +44,7 @@ class OnlineApiClient {
       'Accept': 'application/json',
       if (json) 'Content-Type': 'application/json',
       'X-Client-Platform': 'flutter-android',
+      if (!saveHistory) 'X-MyLaws-Save-History': '0',
     };
     final token = await _tokenProvider?.call(forceRefresh: forceRefresh);
     if (token != null && token.isNotEmpty) {

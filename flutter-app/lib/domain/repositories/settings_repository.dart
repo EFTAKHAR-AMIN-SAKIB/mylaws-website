@@ -15,6 +15,9 @@ class UserSettings {
   final bool hideContentInAppSwitcher;
   /// Show digits in Bangla answers as ১২৩ instead of 123.
   final bool banglaNumerals;
+  /// Keep signed-in questions in the account history on the server (deleted after 90 days).
+  /// Off: questions still count toward the daily limit but are not stored.
+  final bool saveCloudHistory;
 
   const UserSettings({
     this.themeMode = AppThemeMode.light,
@@ -28,6 +31,7 @@ class UserSettings {
     this.cloudHistorySync = false,
     this.hideContentInAppSwitcher = false,
     this.banglaNumerals = false,
+    this.saveCloudHistory = true,
   });
 
   UserSettings copyWith({
@@ -42,6 +46,7 @@ class UserSettings {
     bool? cloudHistorySync,
     bool? hideContentInAppSwitcher,
     bool? banglaNumerals,
+    bool? saveCloudHistory,
   }) {
     return UserSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -57,6 +62,7 @@ class UserSettings {
       hideContentInAppSwitcher:
           hideContentInAppSwitcher ?? this.hideContentInAppSwitcher,
       banglaNumerals: banglaNumerals ?? this.banglaNumerals,
+      saveCloudHistory: saveCloudHistory ?? this.saveCloudHistory,
     );
   }
 }

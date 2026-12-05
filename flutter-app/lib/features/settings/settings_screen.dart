@@ -262,6 +262,23 @@ class SettingsScreen extends ConsumerWidget {
                             .update(settings.copyWith(banglaNumerals: val));
                       },
                     ),
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      key: const Key('setting_save_cloud_history'),
+                      title: Text(isBn ? 'প্রশ্ন অ্যাকাউন্টের ইতিহাসে রাখুন' : 'Keep my questions in my account history'),
+                      subtitle: Text(
+                        isBn
+                            ? '৯০ দিন পর নিজে থেকেই মুছে যায়। বন্ধ থাকলে প্রশ্ন শুধু দৈনিক সীমায় গোনা হয়, সংরক্ষণ হয় না।'
+                            : 'Deleted automatically after 90 days. When off, questions only count toward the daily limit and are not stored.',
+                      ),
+                      value: settings.saveCloudHistory,
+                      activeThumbColor: ext.primary,
+                      onChanged: (val) {
+                        ref
+                            .read(settingsProvider.notifier)
+                            .update(settings.copyWith(saveCloudHistory: val));
+                      },
+                    ),
                   ],
                 ),
               ),

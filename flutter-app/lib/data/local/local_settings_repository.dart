@@ -53,6 +53,7 @@ class LocalSettingsRepository implements SettingsRepository {
         'cloudHistorySync': s.cloudHistorySync,
         'hideContentInAppSwitcher': s.hideContentInAppSwitcher,
         'banglaNumerals': s.banglaNumerals,
+        'saveCloudHistory': s.saveCloudHistory,
       };
 
   static T _enum<T extends Enum>(List<T> values, Object? name, T fallback) =>
@@ -72,6 +73,7 @@ class LocalSettingsRepository implements SettingsRepository {
       cloudHistorySync: j['cloudHistorySync'] as bool? ?? d.cloudHistorySync,
       hideContentInAppSwitcher: j['hideContentInAppSwitcher'] as bool? ?? d.hideContentInAppSwitcher,
       banglaNumerals: j['banglaNumerals'] as bool? ?? d.banglaNumerals,
+      saveCloudHistory: j['saveCloudHistory'] as bool? ?? d.saveCloudHistory,
     );
   }
 }

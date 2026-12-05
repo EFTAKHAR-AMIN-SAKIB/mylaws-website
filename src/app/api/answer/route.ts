@@ -27,6 +27,7 @@ import {
   verifyFirebaseToken,
   getUserQuotaStatus,
   consumeQuotaAndRecordQuery,
+  wantsHistorySaved,
 } from '@/lib/userDb';
 import type { AnswerRequest, AnswerResult, FactValue } from '@/types/contracts';
 import { provisions as corpusProvisions, type Provision } from '@/data/legal';
@@ -355,6 +356,7 @@ export async function POST(req: NextRequest) {
             status: 'completed',
             responseSnippet: generalRes.directAnswer,
             dailyLimit: DAILY_LIMIT,
+            saveHistory: wantsHistorySaved(req.headers),
           });
       answerResult.userQuota = recordRes.quota;
       return NextResponse.json(answerResult, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
@@ -577,6 +579,7 @@ export async function POST(req: NextRequest) {
             workflowResult.explanation?.[0]?.text ||
             '',
           dailyLimit: DAILY_LIMIT,
+          saveHistory: wantsHistorySaved(req.headers),
         });
 
     // 3.5 Ensure contextual lawyer recommendations are preserved and attached

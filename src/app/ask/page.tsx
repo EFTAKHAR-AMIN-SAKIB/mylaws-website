@@ -103,7 +103,7 @@ export interface ChatTurn {
 }
 
 function AskContent() {
-  const { lang, setLang, t, num } = useApp();
+  const { lang, setLang, t, num, saveHistory } = useApp();
   const { user, quota, setQuota, openAuthModal, getIdToken } = useAuth();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -689,6 +689,8 @@ function AskContent() {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
+          // Privacy setting (/privacy): when off, the question is counted for the daily limit but not stored.
+          ...(saveHistory ? {} : { 'x-mylaws-save-history': '0' }),
         },
         body: JSON.stringify(payload),
         signal: abortController.signal,
