@@ -328,6 +328,12 @@ Git-triggered deployments could not serve the APK (it is never committed), so ev
 - **Git preview** `dpl_519yLapKkQjYdkTXaJbd8SgLbYbJ`: smoke **15/15**.
 - **Merged** `mylaws-a-to-z` into `main` (fast-forward to `ae4357e`). **Git-triggered production `dpl_A5NX6nbeoZBDGBvkNHQ4XYDG8aj3`** at https://mylaws-bd.vercel.app: smoke `--production` **16/16** (incl. APK 200 from github.com, 75,763,519 bytes, SHA matches; old path 307), cron 401 without the secret. Rollback point for this step: `dpl_FbmYAHdxWhKytE2Cu3P8Uc94jZfX` (not needed).
 
+### 7. Test-shaped D1 users deleted (2026-12-05, night, approved)
+
+- **Backup first:** `backups/d1_backup_2026-12-05T14-51-34-641Z.json` (not committed). All 6 tables match the live row counts (acts 106, provisions 1,650, offices 4, users 570, user_queries 638, corpus_metadata 24).
+- **Test-shaped** = `users.id` starting with `test_uid_` or `quota-test-user`. Read-only count: **559 users** (556 `test_uid_<uuid>` created 2026-10-29 … 11-04, 2 `quota-test-user-*`, 1 `test_uid_suite`) and **476 queries**. None had an email; no other id looked like a test; no query without a user.
+- **Deleted** those queries, then those users. Re-count: **0 test users, 0 test queries**. Users 570 → **11**, queries 638 → **162**; the 11 real users and their 162 queries are unchanged. acts, provisions, offices and corpus_metadata are unchanged. Production `/api/status` operational.
+
 ## Open items / could not verify
 - **New APK builds:** upload them as an asset of a new release tag, then update `apkUrl`, `fileSizeBytes` and `sha256Checksum` in `src/data/manifest.ts` (and the Flutter fixture); keep the file in `release/` so the test can check it.
 - **Corpus text:** 73 `auto_checked` provisions and 9 paraphrased "verified" labour/children provisions listed in `docs/corpus_review/`. The full verified-text audit stopped part-way (partial, uncommitted `docs/corpus_review/text_audit_verified_2026-12-05.json`); rerun `node scripts/audit_verified_text.mjs --status verified`.
@@ -337,7 +343,7 @@ Git-triggered deployments could not serve the APK (it is never committed), so ev
 
 ## Decisions waiting for you
 1. **Rotate `MODEL_API_KEY`** (was stored in plain text on the retired Worker), **revoke the GitHub token** pasted in chat, and **change the test account's password** (it was pasted in chat).
-2. **Delete the remaining ~557 test-shaped D1 users** (`test_uid_<uuid>`, `test_uid_suite`, `quota-test-user-*`) and their queries.
+2. ~~Delete the remaining test-shaped D1 users~~: done, see section 7.
 3. **Release keystore** for a Play Store build (the APK is debug-signed).
 4. **Upstash / Vercel KV** for shared rate limiting.
 5. **D1 proxy** switch-over (plan in 2c).
