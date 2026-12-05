@@ -81,6 +81,7 @@ import {
   Trash,
   AlertTriangle,
 } from 'lucide-react';
+import { scrollBehavior } from '@/lib/motion';
 
 function getSourceLabel(sid: string, currentLang: 'en' | 'bn'): string {
   const prov = findProvision(sid);
@@ -309,7 +310,7 @@ function AskContent() {
   }, [searchParams, chatTurns.length, lang]);
 
   const scrollToBottom = () => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    chatEndRef.current?.scrollIntoView({ behavior: scrollBehavior() });
   };
 
   // Dynamic time-of-day greeting (Claude Style)
@@ -344,7 +345,7 @@ function AskContent() {
   // Smooth scroll to bottom whenever a new turn is added or status changes
   useEffect(() => {
     if (chatTurns.length > 0) {
-      chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+      chatEndRef.current?.scrollIntoView({ behavior: scrollBehavior() });
     }
   }, [chatTurns, status]);
 
@@ -951,7 +952,7 @@ function AskContent() {
             </div>
 
             {/* Asking Chat Box (Down on mobile like Claude, centered on desktop - unified in one div) */}
-            <div className="w-full pb-2 md:pb-0">
+            <div className="w-full pb-2 lg:pb-0">
               <div className="w-full rounded-2xl sm:rounded-3xl border border-border-light bg-surface-cardLight p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-all focus-within:border-accent-light/60 focus-within:ring-2 focus-within:ring-accent-light/10">
                 <textarea
                   id="top-legal-input"
@@ -1920,7 +1921,7 @@ function AskContent() {
           Floats cleanly above MobileBottomNav on mobile, docks at bottom on desktop.
           ============================================================ */}
       {isChatMode && (
-        <div className="fixed bottom-[calc(3.85rem+env(safe-area-inset-bottom,0px))] md:bottom-0 left-0 right-0 z-30 pointer-events-none pb-1 md:pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 bg-gradient-to-t from-bg-light/95 via-bg-light/80 to-transparent">
+        <div className="fixed bottom-[calc(3.85rem+env(safe-area-inset-bottom,0px))] lg:bottom-0 left-0 right-0 z-30 pointer-events-none pb-1 md:pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 bg-gradient-to-t from-bg-light/95 via-bg-light/80 to-transparent">
           <div className="max-w-3xl mx-auto px-2.5 sm:px-4 w-full pointer-events-auto">
             {/* Docked Asking Card */}
             <div className="rounded-2xl sm:rounded-3xl border border-zinc-200/90 bg-white/95 backdrop-blur-md shadow-xl transition-all focus-within:border-zinc-400 focus-within:ring-2 focus-within:ring-black/5 p-2 sm:p-2.5">

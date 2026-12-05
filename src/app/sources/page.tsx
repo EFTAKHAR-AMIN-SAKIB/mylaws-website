@@ -17,6 +17,7 @@ import {
   Filter,
   AlertCircle,
 } from 'lucide-react';
+import { scrollBehavior } from '@/lib/motion';
 
 export default function SourcesPage() {
   const { lang, t } = useApp();
@@ -116,12 +117,12 @@ export default function SourcesPage() {
           <div className="p-5 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark space-y-2">
             <span className="text-xs font-bold text-primary-light dark:text-primary-dark flex items-center gap-1.5">
               <Calendar className="h-4 w-4 text-accent-light dark:text-accent-dark" />
-              <span>{t('উৎস দেখার তারিখ: ২৯ অক্টোবর ২০২৬', 'Audited: 29 October 2026')}</span>
+              <span>{t('উৎস সংগ্রহের তারিখ', 'Retrieval dates')}</span>
             </span>
             <p className="text-xs text-secondary-light dark:text-secondary-dark leading-relaxed">
               {t(
-                'এটি সরকারি পোর্টাল থেকে উদ্ধৃতি সংগ্রহের তারিখ; কোনো সংশোধনী বা আদালতের চূড়ান্ত রায়ের তারিখ নয়।',
-                'Indicates when official online text was referenced; not an amendment or judicial enactment date.'
+                'প্রতিটি বিধানের সঙ্গে সরকারি পোর্টাল (bdlaws) থেকে পাঠ সংগ্রহের তারিখ দেখানো হয়; এটি কোনো সংশোধনী বা আদালতের রায়ের তারিখ নয়।',
+                'Each provision shows the date its text was taken from the official portal (bdlaws); it is not an amendment or judgment date.'
               )}
             </p>
           </div>
@@ -129,12 +130,12 @@ export default function SourcesPage() {
           <div className="p-5 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark space-y-2">
             <span className="text-xs font-bold text-primary-light dark:text-primary-dark flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-accent-light dark:text-accent-dark" />
-              <span>{t('অক্ষরে অক্ষরে উদ্ধৃতি (Verbatim Excerpt)', 'Verbatim Excerpts')}</span>
+              <span>{t('সরকারি পাঠ ও লিংক', 'Official text and link')}</span>
             </span>
             <p className="text-xs text-secondary-light dark:text-secondary-dark leading-relaxed">
               {t(
-                'প্রতিটি বিধানে সরকারি গেজেটের মূল পাঠের ২৫ শব্দের কম দৈর্ঘ্যের অবিকল উদ্ধৃতি রাখা হয়েছে।',
-                'Each provision preserves a verbatim excerpt under 25 words directly from statutory text.'
+                'প্রতিটি বিধানে bdlaws.minlaw.gov.bd থেকে নেওয়া ধারার পাঠ ও সেই পাতার লিংক রয়েছে। কিছু ধারা এখনো পোর্টালের সঙ্গে পুনরায় মেলানো হচ্ছে; পার্থক্য দেখলে লিংকের পাঠই চূড়ান্ত।',
+                'Each provision stores the section text taken from bdlaws.minlaw.gov.bd, with a link to that page. Some sections are still being re-checked against the portal; if you see a difference, the linked text is the authority.'
               )}
             </p>
           </div>
@@ -249,7 +250,7 @@ export default function SourcesPage() {
             <button
               onClick={() => {
                 setCurrentPage((prev) => Math.max(prev - 1, 1));
-                window.scrollTo({ top: 400, behavior: 'smooth' });
+                window.scrollTo({ top: 400, behavior: scrollBehavior() });
               }}
               disabled={currentPage === 1}
               className="px-4 py-2 rounded-xl text-xs font-medium border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark disabled:opacity-40 disabled:cursor-not-allowed hover:border-accent-light transition-colors"
@@ -262,7 +263,7 @@ export default function SourcesPage() {
             <button
               onClick={() => {
                 setCurrentPage((prev) => Math.min(prev + 1, totalPages));
-                window.scrollTo({ top: 400, behavior: 'smooth' });
+                window.scrollTo({ top: 400, behavior: scrollBehavior() });
               }}
               disabled={currentPage === totalPages}
               className="px-4 py-2 rounded-xl text-xs font-medium border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark disabled:opacity-40 disabled:cursor-not-allowed hover:border-accent-light transition-colors"

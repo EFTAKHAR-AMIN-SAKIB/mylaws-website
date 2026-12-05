@@ -34,6 +34,7 @@ import {
   Scale,
   Zap,
 } from 'lucide-react';
+import { scrollBehavior } from '@/lib/motion';
 
 export default function ApplicationPage() {
   const { lang, t } = useApp();
@@ -76,7 +77,7 @@ export default function ApplicationPage() {
     e.preventDefault();
     const el = document.getElementById('progress');
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: scrollBehavior() });
     }
   };
 

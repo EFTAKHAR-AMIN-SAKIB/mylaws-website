@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { FormattedMessageText } from './FormattedMessageText';
 import { FastForward } from 'lucide-react';
+import { prefersReducedMotion, scrollBehavior } from '@/lib/motion';
 
 interface TypewriterTextProps {
   text: string;
@@ -74,11 +75,13 @@ export function TypewriterText({
       return;
     }
 
-    // 2. If not streaming (historical turn or completed), show full text
-    if (!isStreaming) {
+    // 2. If not streaming (historical turn or completed), or the user asked for reduced motion, show full text
+    if (!isStreaming || prefersReducedMotion()) {
       setCharIndex(text.length);
       setIsTyping(false);
       if (timerRef.current) clearInterval(timerRef.current);
+      // Later sections wait for this one to finish typing: tell them it is done.
+      if (isStreaming) onCompleteRef.current?.();
       return;
     }
 
@@ -102,7 +105,7 @@ export function TypewriterText({
       if (currentIdx % 45 === 0 && typeof window !== 'undefined') {
         const rect = containerRef.current?.getBoundingClientRect();
         if (rect && rect.bottom > window.innerHeight - 140) {
-          window.scrollBy({ top: 35, behavior: 'smooth' });
+          window.scrollBy({ top: 35, behavior: scrollBehavior() });
         }
       }
 

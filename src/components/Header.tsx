@@ -145,7 +145,7 @@ export function Header() {
           {/* Mobile Slide-Over Drawer Trigger (Positioned on left like ChatGPT / Claude) */}
           <button
             onClick={() => setMobileOpen(true)}
-            className="md:hidden p-2 -ml-1 rounded-xl text-primary-light hover:bg-border-light/40 active-press transition-all"
+            className="lg:hidden p-2 -ml-1 rounded-xl text-primary-light hover:bg-border-light/40 active-press transition-all"
             aria-label="Open Navigation Drawer"
           >
             <Menu className="h-6 w-6 text-primary-light" />
@@ -155,14 +155,14 @@ export function Header() {
         </div>
 
         {/* Center Nav Items (Desktop) */}
-        <nav className="hidden md:flex items-center gap-7 lg:gap-9" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-7 2xl:gap-9 mx-4 min-w-0" aria-label="Main Navigation">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`transition-colors relative py-1 ${
+                className={`whitespace-nowrap transition-colors relative py-1 ${
                   lang === 'bn'
                     ? 'font-hind font-semibold text-[13px] tracking-wide'
                     : 'font-cinzel text-xs tracking-[0.18em] uppercase'
@@ -182,11 +182,11 @@ export function Header() {
         </nav>
 
         {/* Right Section: Desktop Controls */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           {/* 1. Offline App Download */}
           <Link
             href="/download"
-            className="glassy-action-btn glassy-delay group flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg font-cinzel font-bold tracking-wider uppercase transition-all cursor-pointer shadow-sm hover:scale-[1.02] active:scale-95"
+            className="glassy-action-btn glassy-delay group hidden xl:flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg font-cinzel font-bold tracking-wider uppercase transition-all cursor-pointer shadow-sm hover:scale-[1.02] active:scale-95"
             title={t('অ্যান্ড্রয়েড অফলাইন অ্যাপ্লিকেশন (v১.১ প্রোডাকশন এপিকে)', 'Download Android App (v1.1 Production APK)')}
           >
             <span className="glassy-shimmer-beam" aria-hidden="true" />
@@ -366,7 +366,7 @@ export function Header() {
         </div>
 
         {/* Mobile Right Controls: Language + Profile */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           {/* Mobile Language Switcher */}
           <button
             onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
