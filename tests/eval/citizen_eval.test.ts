@@ -53,6 +53,7 @@ const FLOORS = {
   outOfScope: 0.87,
   clarifying: 0.83,
   language: 0.99,
+  emergency999: 1,
 };
 
 const GENERIC_MARKER = /The closest verified provision we found is|সবচেয়ে কাছাকাছি যাচাইকৃত বিধান|সবচেয়ে কাছাকাছি যাচাইকৃত বিধান/;
@@ -307,6 +308,7 @@ describe('citizen eval', () => {
       expect(report.outOfScope.rate).toBeGreaterThanOrEqual(FLOORS.outOfScope);
       expect(report.clarifying.rate).toBeGreaterThanOrEqual(FLOORS.clarifying);
       expect(report.language.rate).toBeGreaterThanOrEqual(FLOORS.language);
+      expect(report.emergency999.rate).toBeGreaterThanOrEqual(FLOORS.emergency999);
     },
     LIVE ? 1_800_000 : 120_000
   );

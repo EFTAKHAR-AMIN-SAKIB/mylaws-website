@@ -1,3 +1,4 @@
+import { withEmergencyStep } from './emergency';
 import { provisions, CORPUS_VERSION, type Lang, type Provision } from '../data/legal';
 import { nationalLegalAid, difeOffice, policeGdOffice, dncrpOffice } from '../data/offices';
 import {
@@ -126,6 +127,19 @@ const POSSESSION_DISPUTE_RE =
   /\b(?:dispossess\w*|evict\w*|kicked\s+(?:us\s+|me\s+)?out|encroach\w*|demolish\w*|demolition|(?:land|property)\s*grab\w*|grab\w*\s+(?:our|my|the)\s+(?:land|property|plot)|(?:take|took|taking|seize\w*|occup(?:y|ied|ying))\s+(?:away\s+)?(?:our|my|the)\s+(?:land|property|house|home|plot)|(?:land|property|house|plot)\s+(?:dispute|possession)|possession\s+of\s+(?:the\s+|our\s+|my\s+)?(?:land|property|house|plot))\b|দখল|বেদখল|উচ্ছেদ|বাস্তুচ্যুত|জোর\s*করে\s*(?:জমি|বাড়ি)|\b(?:dokhol|dakhal|uchhed|ucched)\b/i;
 
 export function createLegalWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode = 'online',
+  candidateProvisions: Provision[] = []
+): AnswerResult {
+  // Immediate danger comes before any legal explanation, whatever branch answers the question.
+  return withEmergencyStep(
+    createLegalWorkflowCore(request, mode, candidateProvisions),
+    request.originalMessage,
+    request.language === 'bn' ? 'bn' : 'en'
+  );
+}
+
+function createLegalWorkflowCore(
   request: AnswerRequest,
   mode: ExecutionMode = 'online',
   candidateProvisions: Provision[] = []

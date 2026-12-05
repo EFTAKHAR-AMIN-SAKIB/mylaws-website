@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { planRetrieval } from '@/lib/answerRetrieval';
+import { withEmergencyStep } from '@/lib/emergency';
 import { createLegalWorkflow } from '@/lib/workflow';
 import { CORPUS_VERSION } from '@/data/legal';
 import {
@@ -557,6 +558,9 @@ export async function POST(req: NextRequest) {
         workflowResult.engineProvenance = 'online_guided_fallback';
       }
     }
+
+    // A model-written checklist replaces the workflow's: keep "call 999" first for immediate danger.
+    withEmergencyStep(workflowResult, request.originalMessage, effectiveLanguage);
 
     // 4. Atomically consume quota and record user query in Cloudflare D1
     const recordResult = isSyntheticTestAccount
