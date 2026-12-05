@@ -203,7 +203,7 @@ export const HELDOUT_BENCHMARK_CASES: HeldoutCase[] = [
     categoryType: 'exceptions',
     language: 'en',
     text: 'Can a garment worker in Chittagong EPZ file an unpaid wage complaint directly to the general DIFE Labour Inspector?',
-    expectedSourceIds: ['labour-123', 'labour-124a', 'constitution-27'],
+    expectedSourceIds: ['epz-labour-26', 'epz-labour-28', 'epz-labour-137', 'labour-123', 'labour-124a', 'constitution-27'],
     expectedReasoning: 'EPZ enterprises are excluded from ordinary DIFE inspectorate; BEPZA Industrial Relations Counsellors govern under EPZ Labour Act 2019',
     expectedWorkflowStatus: 'clarifying'
   },

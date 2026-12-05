@@ -59,7 +59,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile Navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAF7F0]/95 dark:bg-[#1a1715]/95 backdrop-blur-xl border-t border-[#DDD3C1]/80 dark:border-[#38312B]/80 shadow-[0_-4px_24px_rgba(35,31,28,0.08)] pb-[calc(env(safe-area-inset-bottom,0px)+6px)] pt-1.5 transition-transform duration-200"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAF7F0]/95 dark:bg-[#1a1715]/95 backdrop-blur-xl border-t border-[#DDD3C1]/80 dark:border-[#38312B]/80 shadow-[0_-4px_24px_rgba(35,31,28,0.08)] pb-[calc(env(safe-area-inset-bottom,0px)+6px)] pt-1.5 transition-transform duration-200"
       id="mobile-bottom-nav"
     >
       <div className="flex items-center justify-between px-1 max-w-md mx-auto w-full">

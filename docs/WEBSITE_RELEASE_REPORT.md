@@ -86,7 +86,7 @@ Total tests: **23 passed, 0 failed** across 4 test suites:
 3. **Action Checklist Engine**: Deterministic generation of 3–5 practical steps with checkbox completion/undo state.
 4. **Interactive Drawers & Modals**: Live inspection of statutory source excerpts and verified government hotlines (16699, 16104, 999).
 5. **Bangla Draft Generator**: Full interactive editing of GD and DIFE drafts with instant plain text copy, print preview, and multi-page A4 PDF download.
-6. **Real Android APK Download**: The actual native APK built by the Android team (`app-demo-debug.apk`, 10.3 MB) is hosted at `/downloads/mylaws-v1-preview.apk` with verified SHA-256 hash.
+6. **Real Android APK Download**: The actual native APK built by the Android team (`app-demo-debug.apk`, 10.3 MB) is hosted at `/downloads/mylaws-v1-preview.apk` with verified SHA-256 hash. *(Update 2026-12-05: this file was removed from the repository and replaced by `/downloads/MyLaws-1.1.0-preview-debug.apk`; the old file remains in git history.)*
 
 ### Truthful Reporting on External Blockers & AI Status
 1. **Meta AI API Credentials**: No live `MODEL_API_KEY` was provided in the development environment. The server-side Meta integration adapter (`src/lib/meta.ts` targeting `muse-spark-1.3`) is completely implemented with citation-ID validation and rate-limiting. As designed, `/api/status` honestly reports `configured: false`, and the assistant runs in verified deterministic legal-guide mode without fabricating model claims.

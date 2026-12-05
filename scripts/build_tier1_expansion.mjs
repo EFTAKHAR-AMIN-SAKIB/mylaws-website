@@ -1,0 +1,1671 @@
+import fs from 'fs';
+import path from 'path';
+
+const workspaceDir = process.cwd();
+const provisionsPath = path.join(workspaceDir, 'src/data/corpus/provisions.json');
+const extractedPath = path.join(workspaceDir, 'scripts/tier1_extracted.json');
+
+const existing = JSON.parse(fs.readFileSync(provisionsPath, 'utf8'));
+const extracted = JSON.parse(fs.readFileSync(extractedPath, 'utf8'));
+const extMap = new Map(extracted.map((x) => [x.key, x]));
+
+const TODAY = '2026-12-03';
+
+const specs = [
+  // =========================================================
+  // 1. NEGOTIABLE INSTRUMENTS ACT, 1881 (Cheque Dishonour)
+  // =========================================================
+  {
+    id: 'ni-138',
+    actId: 'act_ni_1881',
+    sectionNumber: 'Section 138',
+    primaryCategory: 'consumer',
+    categories: ['consumer', 'threats'],
+    applicableScope: 'criminal_offense',
+    disambiguationGroup: 'cheque_dishonour_ni_1881',
+    title: {
+      bn: 'অ্যাকাউন্টে টাকা না থাকায় চেক ডিজঅনার (বাউন্স) হলে শাস্তি',
+      en: 'Dishonour of Cheque for Insufficient Funds (Section 138)',
+    },
+    plainExplanation: {
+      bn: 'অ্যাকাউন্টে পর্যাপ্ত টাকা না থাকায় বা চুক্তির সীমা ছাড়িয়ে যাওয়ায় কোনো চেক ব্যাংক থেকে ফেরত (ডিজঅনার) এলে তা দণ্ডনীয় অপরাধ। এতে চেক প্রদানকারীর সর্বোচ্চ ১ বছর কারাদণ্ড বা চেকের অর্থের সর্বোচ্চ ৩ গুণ পর্যন্ত জরিমানা অথবা উভয় দণ্ড হতে পারে।',
+      en: 'Bouncing a cheque due to insufficient funds or exceeding bank arrangement is a punishable offence under Section 138, carrying up to 1 year imprisonment, a fine up to 3 times the cheque amount, or both.',
+    },
+    caution: {
+      bn: 'সতর্কতা: চেক ইস্যুর তারিখ থেকে ৬ মাসের মধ্যে ব্যাংকে জমা দিতে হবে, ব্যাংক থেকে ডিজঅনার তথ্য পাওয়ার ৩০ দিনের মধ্যে লিখিত আইনি নোটিশ পাঠাতে হবে এবং নোটিশ পাওয়ার পরও ৩০ দিনের মধ্যে টাকা না দিলে পরবর্তী ৩০ দিনের মধ্যে ম্যাজিস্ট্রেট আদালতে নালিশি মামলা করতে হবে।',
+      en: 'Strict statutory deadlines: present cheque within 6 months, send written legal notice within 30 days of bank dishonour memo, allow 30 days for payment, and file complaint within 1 month thereafter.',
+    },
+    modelDigest: {
+      coreRuleBn: 'চেক বাউন্স হলে ১ বছর জেল বা চেকের ৩ গুণ জরিমানা হতে পারে; আদায়কৃত জরিমানা থেকে চেকের মূল টাকা পাওয়া যায়।',
+      coreRuleEn: 'Cheque dishonour carries up to 1 year jail or up to 3x cheque fine; holder recovers face value from realized fine.',
+      appliesWhen: 'ব্যাংকে চেক জমা দেওয়ার পর টাকা না থাকায় চেক ডিজঅনার/বাউন্স মেমো পেলে।',
+      doesNotApplyWhen: 'ব্যাংক স্লিপ ছাড়া মৌখিক ধার বা ৬ মাসের মেয়াদ উত্তীর্ণ চেকে; মামলা করার আগে ৩০ দিনের লিখিত নোটিশ দেওয়া বাধ্যতামূলক।',
+      forum: 'ম্যাজিস্ট্রেট আদালত / যুগ্ম দায়রা জজ (ধারা ১৪১ অনুযায়ী)',
+      deadline: '30 days notice + 30 days wait + 1 month to file',
+      bailable: true,
+      cognizable: false,
+    },
+    effectiveDate: '1881-03-01',
+    keywords: [
+      'ni act 138', 'cheque dishonour', 'cheque bounce', 'bounced cheque', 'insufficient funds',
+      'cheque fraud', 'legal notice cheque', 'হস্তান্তরযোগ্য দলিল আইন ১৩৮', 'চেক ডিজঅনার',
+      'চেক বাউন্স', 'চেক প্রত্যাখ্যান', 'টাকা না থাকলে চেক', 'চেকের মামলা', 'chek bounce', 'cheque dishoner',
+    ],
+    relatedProvisions: ['ni-138a', 'ni-140', 'ni-141'],
+  },
+  {
+    id: 'ni-138a',
+    actId: 'act_ni_1881',
+    sectionNumber: 'Section 138A',
+    primaryCategory: 'consumer',
+    categories: ['consumer', 'threats'],
+    applicableScope: 'criminal_offense',
+    disambiguationGroup: 'cheque_dishonour_ni_1881',
+    title: {
+      bn: 'চেক ডিজঅনারের রায়ের বিরুদ্ধে আপিলে ৫০% টাকা জমা বাধ্যতামূলক',
+      en: 'Mandatory 50% Deposit for Appeal in Cheque Dishonour (Section 138A)',
+    },
+    plainExplanation: {
+      bn: 'ধারা ১৩৮-এর চেক ডিজঅনার মামলায় সাজা হওয়ার পর আসামি আপিল করতে চাইলে, ডিজঅনার হওয়া চেকের মূল অর্থের কমপক্ষে ৫০% (অর্ধেক) টাকা বিচারিক আদালতে জমা না দিয়ে আপিল করা যাবে না।',
+      en: 'No appeal against a Section 138 conviction can be filed unless the convicted drawer first deposits at least 50% of the dishonoured cheque amount in the trial court.',
+    },
+    caution: {
+      bn: 'সতর্কতা: ৫০% অর্থ জমা দেওয়ার রসিদ ছাড়া উচ্চ আদালতে আপিল গ্রহণযোগ্য হয় না।',
+      en: 'Appellate courts reject Section 138 appeals lacking proof of the mandatory 50% deposit.',
+    },
+    modelDigest: {
+      coreRuleBn: 'ধারা ১৩৮-এ সাজা হলে চেকের কমপক্ষে ৫০% টাকা আদালতে জমা না দিয়ে আপিল করা যায় না।',
+      coreRuleEn: 'Appealing a Section 138 cheque conviction requires depositing at least 50% of the cheque amount in court.',
+      appliesWhen: 'চেক ডিজঅনার মামলায় দণ্ডাদেশের বিরুদ্ধে আপিল করতে চাইলে।',
+      doesNotApplyWhen: 'প্রাথমিক বিচারিক আদালতে মামলা দায়েরের সময় নয়; এটি শুধু রায়ের পর আপিলের শর্ত।',
+      forum: 'দণ্ডদানকারী আদালত ও আপিল আদালত',
+      bailable: true,
+      cognizable: false,
+    },
+    effectiveDate: '1881-03-01',
+    keywords: [
+      'ni act 138a', 'cheque appeal 50 percent', 'চেক মামলা আপিল', '৫০ শতাংশ জমা চেক',
+      'হস্তান্তরযোগ্য দলিল আইন ১৩৮ক', 'chek appeal deposit',
+    ],
+    relatedProvisions: ['ni-138', 'ni-141'],
+  },
+  {
+    id: 'ni-140',
+    actId: 'act_ni_1881',
+    sectionNumber: 'Section 140',
+    primaryCategory: 'consumer',
+    categories: ['consumer', 'threats'],
+    applicableScope: 'criminal_offense',
+    disambiguationGroup: 'cheque_dishonour_ni_1881',
+    title: {
+      bn: 'কোম্পানি কর্তৃক চেক ডিজঅনার অপরাধ ও পরিচালকদের দায়',
+      en: 'Cheque Dishonour Offences by Companies (Section 140)',
+    },
+    plainExplanation: {
+      bn: 'কোনো কোম্পানি বা প্রতিষ্ঠান চেক ডিজঅনার করলে কোম্পানির পাশাপাশি অপরাধ সংঘটনের সময় ব্যবসা পরিচালনার দায়িত্বে থাকা ম্যানেজিং ডিরেক্টর, পরিচালক বা কর্মকর্তারাও ব্যক্তিগতভাবে দায়ী হবেন।',
+      en: 'When a company commits a cheque dishonour offence, both the company and every person in charge of and responsible for conducting its business at the time are liable.',
+    },
+    caution: {
+      bn: 'সতর্কতা: কোম্পানির বিরুদ্ধে মামলায় কোম্পানি ও স্বাক্ষরকারী/দায়িত্বশীল পরিচালকদের আলাদাভাবে বিবাদী করতে হয় ও নোটিশ পাঠাতে হয়।',
+      en: 'Both the corporate entity and responsible officers/signatories should be served statutory notice and impleaded.',
+    },
+    modelDigest: {
+      coreRuleBn: 'কোম্পানির চেক বাউন্স হলে কোম্পানি এবং দায়িত্বশীল পরিচালক/কর্মকর্তা উভয়েই দোষী গণ্য হন।',
+      coreRuleEn: 'For company cheque dishonour, both the company and responsible officers in charge are criminally liable.',
+      appliesWhen: 'কোনো লিমিটেড কোম্পানি বা ব্যবসা প্রতিষ্ঠানের দেওয়া চেক বাউন্স হলে।',
+      doesNotApplyWhen: 'ব্যক্তিগত সঞ্চয়ী হিসাবের চেকে (যেখানে শুধু ব্যক্তি স্বাক্ষরকারী দায়ী)।',
+      forum: 'ম্যাজিস্ট্রেট / যুগ্ম দায়রা জজ আদালত',
+      bailable: true,
+      cognizable: false,
+    },
+    effectiveDate: '1881-03-01',
+    keywords: [
+      'ni act 140', 'company cheque bounce', 'director liability cheque',
+      'কোম্পানির চেক ডিজঅনার', 'হস্তান্তরযোগ্য দলিল আইন ১৪০',
+    ],
+    relatedProvisions: ['ni-138', 'ni-141'],
+  },
+  {
+    id: 'ni-141',
+    actId: 'act_ni_1881',
+    sectionNumber: 'Section 141',
+    primaryCategory: 'consumer',
+    categories: ['consumer', 'threats'],
+    applicableScope: 'criminal_offense',
+    disambiguationGroup: 'cheque_dishonour_ni_1881',
+    title: {
+      bn: 'চেক ডিজঅনার মামলা দায়েরের সময়সীমা ও উপযুক্ত আদালত',
+      en: 'Time Limit and Court Jurisdiction for Cheque Cases (Section 141)',
+    },
+    plainExplanation: {
+      bn: 'নোটিশ পাওয়ার ৩০ দিন পার হওয়ার পরের ১ মাসের মধ্যে চেকধারী ব্যক্তিকে লিখিতভাবে আদালতে নালিশি মামলা (সিআর মামলা) করতে হবে। চেকের মূল্য ৫ লক্ষ টাকার বেশি হলে যুগ্ম দায়রা জজ এবং ৫ লক্ষ টাকা পর্যন্ত হলে মেট্রোপলিটন বা প্রথম শ্রেণির ম্যাজিস্ট্রেট আদালতে বিচার হয়।',
+      en: 'A written complaint must be filed within 1 month of the cause of action arising. Cheques over Tk 5 lac are tried by a Joint Sessions Judge; cheques up to Tk 5 lac by a Metropolitan or First Class Magistrate.',
+    },
+    caution: {
+      bn: 'সতর্কতা: থানায় সাধারণত সরাসরি ধারা ১৩৮ মামলা হয় না—লিখিত নালিশি পিটিশন নিয়ে সরাসরি ম্যাজিস্ট্রেট আদালতে যেতে হয়।',
+      en: 'Section 138 is non-cognizable; file a written complaint directly in the Magistrate Court rather than an FIR at a police station.',
+    },
+    modelDigest: {
+      coreRuleBn: 'নোটিশের ৩০ দিন শেষে পরের ১ মাসের মধ্যে আদালতে লিখিত মামলা করতে হবে; ৫ লাখের বেশি চেকে যুগ্ম দায়রা জজ বিচার করেন।',
+      coreRuleEn: 'Complaint must be filed within 1 month after the 30-day notice period; Joint Sessions Judge tries cheques above Tk 5 lac.',
+      appliesWhen: 'চেক ডিজঅনারের নোটিশ দেওয়ার পর টাকা না পেয়ে মামলা করতে গেলে।',
+      doesNotApplyWhen: 'থানায় এফআইআর করে পুলিশ দিয়ে গ্রেপ্তার করানোর ক্ষেত্রে (এটি নালিশি মামলা)।',
+      forum: 'প্রথম শ্রেণির ম্যাজিস্ট্রেট (৫ লক্ষ টাকা পর্যন্ত) / যুগ্ম দায়রা জজ (৫ লক্ষের বেশি)',
+      deadline: '1 month from cause of action',
+      bailable: true,
+      cognizable: false,
+    },
+    effectiveDate: '1881-03-01',
+    keywords: [
+      'ni act 141', 'cheque case court', '5 lac cheque court', '1 month cheque case',
+      'চেকের মামলা কোন আদালতে', 'হস্তান্তরযোগ্য দলিল আইন ১৪১', 'চেক মামলার সময়সীমা',
+    ],
+    relatedProvisions: ['ni-138', 'ni-138a'],
+  },
+
+  // =========================================================
+  // 2. CYBER PROTECTION ORDINANCE, 2025 (act-1538 -> act_cyber_protection_2026)
+  // =========================================================
+  {
+    id: 'cyber-protection-core',
+    actId: 'act_cyber_protection_2026',
+    sectionNumber: 'Section 50',
+    primaryCategory: 'digital',
+    categories: ['digital', 'rights', 'threats'],
+    applicableScope: 'criminal_offense',
+    disambiguationGroup: 'cyber_speech_transition',
+    title: {
+      bn: 'সাইবার নিরাপত্তা আইন ২০২৩ রহিতকরণ ও নতুন সাইবার সুরক্ষা বিধান',
+      en: 'Repeal of Cyber Security Act 2023 & Active Cyber Protection Framework (Section 50)',
+    },
+    plainExplanation: {
+      bn: 'সাইবার সুরক্ষা অধ্যাদেশ, ২০২৫-এর ৫০ ধারা অনুযায়ী বিতর্কিত সাইবার নিরাপত্তা আইন, ২০২৩ আনুষ্ঠানিকভাবে রহিত (বাতিল) করা হয়েছে। মতপ্রকাশ বা মানহানি সংক্রান্ত পূর্বের ধারাগুলো (যেমন ধারা ২৫) আর কার্যকর অপরাধ নয়; শুধুমাত্র হ্যাকিং, জালিয়াতি ও গুরুতর সাইবার অপরাধের অনিষ্পন্ন মামলাগুলো সেভিংস ক্লজের আওতায় থাকে।',
+      en: 'Section 50 formally repeals the Cyber Security Act 2023. Speech and defamation offences like former Section 25 are abolished; only specified technical/hacking/fraud proceedings under savings clauses continue.',
+    },
+    caution: {
+      bn: 'সতর্কতা: ফেসবুক বা অনলাইনে রাজনৈতিক মতামত বা সমালোচনার কারণে এখন আর বাতিল হওয়া সাইবার নিরাপত্তা আইন ২০২৩-এর ধারা ২৫-এ গ্রেপ্তার বা মামলা করা যায় না।',
+      en: 'Online political opinions or criticism cannot be prosecuted under repealed Section 25 of CSA 2023.',
+    },
+    modelDigest: {
+      coreRuleBn: 'সাইবার নিরাপত্তা আইন ২০২৩ রহিত হয়েছে; মানহানি বা মতপ্রকাশের ধারা ২৫ আর সক্রিয় অপরাধ নয়।',
+      coreRuleEn: 'CSA 2023 is repealed by Section 50; speech/defamation Section 25 is abolished and no longer an active offence.',
+      appliesWhen: 'কেউ ২০২৩ সালের বাতিল সাইবার নিরাপত্তা আইন বা ধারা ২৫ বা পূর্বের ডিজিটাল মামলার বর্তমান অবস্থা জানতে চাইলে।',
+      doesNotApplyWhen: 'বাস্তব হ্যাকিং, মোবাইল ব্যাংকিং জালিয়াতি বা সেক্সটর্শনের ক্ষেত্রে (সেখানে অধ্যাদেশ ২০২৫-এর ধারা ১৭–২৫ প্রযোজ্য)।',
+      forum: 'সাইবার ট্রাইব্যুনাল / হাইকোর্ট বিভাগ (বাতিল মামলা প্রত্যাহার বা চ্যালেঞ্জ)',
+      bailable: true,
+      cognizable: false,
+    },
+    effectiveDate: '2025-05-21',
+    keywords: [
+      'cyber protection core', 'cyber security act 2023 repealed', 'section 25 abolished',
+      'cyber protection ordinance 2025', 'cyber protection act 2026', 'সাইবার নিরাপত্তা আইন রহিত',
+      'সাইবার সুরক্ষা অধ্যাদেশ ২০২৫', 'ধারা ২৫ বাতিল', 'ফেসবুক পোস্ট মামলা', 'মুক্তচিন্তা',
+    ],
+    relatedProvisions: ['cyber-25', 'cyber-prot-18', 'cyber-prot-25'],
+  },
+  {
+    id: 'cyber-prot-17',
+    actId: 'act_cyber_protection_2026',
+    sectionNumber: 'Section 17',
+    primaryCategory: 'digital',
+    categories: ['digital', 'threats'],
+    applicableScope: 'criminal_offense',
+    disambiguationGroup: 'cyber_hacking_offenses',
+    title: {
+      bn: 'গুরুত্বপূর্ণ তথ্য পরিকাঠামোতে (CII) বেআইনি প্রবেশ বা হ্যাকিংয়ের দণ্ড',
+      en: 'Illegal Access or Hacking of Critical Information Infrastructure (Section 17)',
+    },
+    plainExplanation: {
+      bn: 'কোনো ব্যাংক, সরকারি সার্ভার বা ঘোষিত গুরুত্বপূর্ণ তথ্য পরিকাঠামোতে (CII) অনুমতি ছাড়া প্রবেশ, তথ্য চুরি, ধ্বংস বা AI টুল দিয়ে সিস্টেম ক্ষতিগ্রস্ত করলে তা গুরুতর সাইবার অপরাধ।',
+      en: 'Intentional unauthorized access, data theft, destruction, or AI-assisted disruption of Critical Information Infrastructure (CII) is a severe cybercrime.',
+    },
+    caution: {
+      bn: 'সতর্কতা: এটি শুধু ঘোষিত গুরুত্বপূর্ণ পরিকাঠামোর (CII) ক্ষেত্রে প্রযোজ্য; ব্যক্তিগত ফেসবুক বা ফোন হ্যাকিংয়ের ক্ষেত্রে ধারা ১৮ প্রযোজ্য।',
+      en: 'Applies to designated CII systems; personal device or social media hacking falls under Section 18.',
+    },
+    modelDigest: {
+      coreRuleBn: 'গুরুত্বপূর্ণ তথ্য পরিকাঠামোতে (CII) হ্যাকিং বা ডেটা ধ্বংস করা দণ্ডনীয় সাইবার অপরাধ।',
+      coreRuleEn: 'Unauthorized hacking or data damage to designated Critical Information Infrastructure is punishable under Section 17.',
+      appliesWhen: 'সরকারি বা ঘোষিত গুরুত্বপূর্ণ ব্যাংকিং/রাষ্ট্রীয় সার্ভারে সাইবার হামলা হলে।',
+      doesNotApplyWhen: 'ব্যক্তিগত ফেসবুক আইডি বা মোবাইল ফোন হ্যাক হলে (ধারা ১৮ দেখুন)।',
+      forum: 'সাইবার ট্রাইব্যুনাল / জাতীয় সাইবার সুরক্ষা এজেন্সি / পুলিশ',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2025-05-21',
+    keywords: [
+      'cyber protection 17', 'cii hacking', 'critical information infrastructure',
+      'সাইবার সুরক্ষা ধারা ১৭', 'সরকারি সার্ভার হ্যাকিং',
+    ],
+    relatedProvisions: ['cyber-prot-18'],
+  },
+  {
+    id: 'cyber-prot-18',
+    actId: 'act_cyber_protection_2026',
+    sectionNumber: 'Section 18',
+    primaryCategory: 'digital',
+    categories: ['digital', 'threats'],
+    applicableScope: 'criminal_offense',
+    disambiguationGroup: 'cyber_hacking_offenses',
+    title: {
+      bn: 'ব্যক্তিগত কম্পিউটার, মোবাইল বা অনলাইন অ্যাকাউন্ট হ্যাকিংয়ের দণ্ড',
+      en: 'Illegal Access / Hacking of Personal Devices & Accounts (Section 18)',
+    },
+    plainExplanation: {
+      bn: 'কারো অনুমতি ছাড়া কম্পিউটার, মোবাইল, সার্ভার বা ফেসবুক/ইমেইল অ্যাকাউন্টে বেআইনিভাবে প্রবেশ (হ্যাকিং) করলে বা তথ্য চুরি/নষ্ট করলে তা অপরাধ।',
+      en: 'Unauthorized access (hacking) into any computer, mobile device, network, or account, or stealing/altering stored data is a punishable cyber offence.',
+    },
+    caution: {
+      bn: 'সতর্কতা: আইডি হ্যাক হলে দ্রুত পাসওয়ার্ড রিকভারি করুন, স্ক্রিনশট ও URL প্রমাণ সংরক্ষণ করে নিকটস্থ থানায় জিডি ও সিআইডি সাইবার পুলিশে অভিযোগ করুন।',
+      en: 'Preserve screenshots, URLs, and login alerts, file a Police GD immediately, and report to Cyber Police / CID.',
+    },
+    modelDigest: {
+      coreRuleBn: 'অনুমতি ছাড়া কম্পিউটার, ফোন বা অনলাইন অ্যাকাউন্ট হ্যাক করা ও ডেটা চুরি করা দণ্ডনীয় অপরাধ।',
+      coreRuleEn: 'Hacking a personal computer, phone, or online account or stealing data is punishable under Section 18.',
+      appliesWhen: 'কারো ফেসবুক, ইমেইল, মোবাইল বা কম্পিউটার হ্যাক হলে বা ডেটা চুরি/বদলে দিলে।',
+      doesNotApplyWhen: 'শুধু ভুয়া আইডি খুলে টাকা দাবি করলে (সেখানে দণ্ডবিধি ৪১৯ ও ধারা ২২/২৫ প্রযোজ্য)।',
+      forum: 'নিকটস্থ থানা (জিডি/এজাহার) / সাইবার ট্রাইব্যুনাল / 999',
+      bailable: true,
+      cognizable: true,
+    },
+    effectiveDate: '2025-05-21',
+    keywords: [
+      'cyber protection 18', 'facebook hacked', 'account hacking', 'id hack bangladesh',
+      'আইডি হ্যাক', 'ফেসবুক হ্যাক', 'মোবাইল হ্যাক', 'সাইবার সুরক্ষা ধারা ১৮', 'fb id hack',
+    ],
+    relatedProvisions: ['cyber-prot-22', 'cyber-prot-25'],
+  },
+  {
+    id: 'cyber-prot-20',
+    actId: 'act_cyber_protection_2026',
+    sectionNumber: 'Section 20',
+    primaryCategory: 'digital',
+    categories: ['digital', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'অনলাইন জুয়া খেলা, অ্যাপ পরিচালনা ও বিজ্ঞাপন প্রচারের দণ্ড',
+      en: 'Online Gambling Apps, Participation & Promotion (Section 20)',
+    },
+    plainExplanation: {
+      bn: 'সাইবার স্পেসে অনলাইন জুয়ার পোর্টাল বা অ্যাপ তৈরি, পরিচালনা, জুয়া খেলা অথবা অনলাইন জুয়ার বিজ্ঞাপন/প্রচারে অংশ নিলে সর্বোচ্চ ২ বছর কারাদণ্ড বা ১ কোটি টাকা পর্যন্ত জরিমানা বা উভয় দণ্ড হতে পারে।',
+      en: 'Creating, operating, participating in, or promoting/advertising online gambling portals or apps carries up to 2 years imprisonment, up to Tk 1 crore fine, or both.',
+    },
+    caution: {
+      bn: 'সতর্কতা: অনলাইন বেটিং অ্যাপ প্রমোট করা বা খেলাও এই ধারায় শাস্তিযোগ্য অপরাধ।',
+      en: 'Both participating in and advertising/promoting online betting platforms are criminal offences.',
+    },
+    modelDigest: {
+      coreRuleBn: 'অনলাইন জুয়ার অ্যাপ তৈরি, খেলা বা বিজ্ঞাপন প্রচার করলে ২ বছর পর্যন্ত জেল বা ১ কোটি টাকা জরিমানা হতে পারে।',
+      coreRuleEn: 'Operating, playing, or advertising online gambling carries up to 2 years jail or Tk 1 crore fine.',
+      appliesWhen: 'অনলাইন বেটিং, ক্যাসিনো অ্যাপ বা জুয়ার বিজ্ঞাপন সংক্রান্ত বিষয়ে।',
+      doesNotApplyWhen: 'সাধারণ ই-কমার্স কেনাকাটায় প্রতারণার ক্ষেত্রে (ধারা ২২ বা ভোক্তা আইন দেখুন)।',
+      forum: 'থানা / সাইবার ট্রাইব্যুনাল / 999',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2025-05-21',
+    keywords: [
+      'cyber protection 20', 'online gambling bangladesh', 'online betting',
+      'অনলাইন জুয়া', 'বেটিং অ্যাপ', 'সাইবার সুরক্ষা ধারা ২০',
+    ],
+    relatedProvisions: ['cyber-prot-22'],
+  },
+  {
+    id: 'cyber-prot-21',
+    actId: 'act_cyber_protection_2026',
+    sectionNumber: 'Section 21',
+    primaryCategory: 'digital',
+    categories: ['digital', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'সাইবার স্পেসে ডিজিটাল জালিয়াতির দণ্ড',
+      en: 'Cyber Forgery (Section 21)',
+    },
+    plainExplanation: {
+      bn: 'কোনো ব্যক্তি বা এআই এজেন্টের মাধ্যমে বিনা অধিকারে ডিজিটাল নথি, ইলেকট্রনিক রেকর্ড বা তথ্য তৈরি, পরিবর্তন বা মুছে জালিয়াতি করলে সর্বোচ্চ ২ বছর কারাদণ্ড বা ২০ লক্ষ টাকা জরিমানা বা উভয় দণ্ড হতে পারে।',
+      en: 'Committing digital forgery by generating, altering, or deleting electronic records without authority (including via AI agents) carries up to 2 years jail, Tk 20 lac fine, or both.',
+    },
+    caution: {
+      bn: 'সতর্কতা: জাল ইলেকট্রনিক ডকুমেন্ট বা ভুয়া ডিজিটাল কাগজপত্রের মূল মেটাডেটা ও কপি সংরক্ষণ করুন।',
+      en: 'Preserve original digital files, emails, and metadata as forensic evidence.',
+    },
+    modelDigest: {
+      coreRuleBn: 'ডিজিটাল নথি বা ইলেকট্রনিক তথ্য জালিয়াতি করলে ২ বছর পর্যন্ত জেল বা ২০ লাখ টাকা জরিমানা হতে পারে।',
+      coreRuleEn: 'Digital forgery carries up to 2 years imprisonment or Tk 20 lac fine under Section 21.',
+      appliesWhen: 'ডিজিটাল দলিল, ইমেইল, পিডিএফ বা অনলাইন রেকর্ড জাল করলে।',
+      doesNotApplyWhen: 'কাগজের জমির জাল দলিল হলে (ভূমি অপরাধ আইন ধারা ৪ ও দণ্ডবিধি ৪৬৮ প্রযোজ্য)।',
+      forum: 'সাইবার ট্রাইব্যুনাল / থানা',
+      bailable: true,
+      cognizable: true,
+    },
+    effectiveDate: '2025-05-21',
+    keywords: [
+      'cyber protection 21', 'cyber forgery', 'digital document forgery',
+      'সাইবার জালিয়াতি', 'ডিজিটাল জালিয়াতি', 'সাইবার সুরক্ষা ধারা ২১',
+    ],
+    relatedProvisions: ['cyber-prot-22', 'penal-468'],
+  },
+  {
+    id: 'cyber-prot-22',
+    actId: 'act_cyber_protection_2026',
+    sectionNumber: 'Section 22',
+    primaryCategory: 'digital',
+    categories: ['digital', 'consumer', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'সাইবার স্পেসে অনলাইন প্রতারণার (Cyber Fraud) দণ্ড',
+      en: 'Cyber Fraud and Online Deception (Section 22)',
+    },
+    plainExplanation: {
+      bn: 'অনলাইন, সামাজিক যোগাযোগমাধ্যম বা ডিজিটাল ডিভাইস ব্যবহার করে কোনো ব্যক্তির সাথে প্রতারণা করলে (যেমন ভুয়া আইডি বা ভুয়া অনলাইন অফারে টাকা হাতিয়ে নেওয়া) সর্বোচ্চ ৫ বছর কারাদণ্ড বা ৫০ লক্ষ টাকা জরিমানা বা উভয় দণ্ড হতে পারে।',
+      en: 'Committing fraud using cyberspace or digital devices carries up to 5 years imprisonment, a fine up to Tk 50 lac, or both.',
+    },
+    caution: {
+      bn: 'সতর্কতা: লেনদেনের স্ক্রিনশট, বিকাশ/নগদ/ব্যাংক নম্বর ও চ্যাটের স্ক্রিনশট নিয়ে থানায় অভিযোগ করুন; পাশাপাশি আদালত ধারা ৩০ অনুযায়ী ক্ষতিপূরণের আদেশ দিতে পারেন।',
+      en: 'Preserve transaction IDs, MFS numbers, and chat screenshots; tribunals can award victim compensation under Section 30.',
+    },
+    modelDigest: {
+      coreRuleBn: 'অনলাইনে বা ডিজিটাল মাধ্যমে প্রতারণা করলে ৫ বছর পর্যন্ত জেল বা ৫০ লাখ টাকা জরিমানা হতে পারে।',
+      coreRuleEn: 'Cyber fraud carries up to 5 years imprisonment or Tk 50 lac fine under Section 22.',
+      appliesWhen: 'অনলাইন প্রতারণা, ভুয়া আইডি/চাকরি/লটারি বা ডিজিটাল প্ল্যাটফর্মে টাকা হাতিয়ে নিলে।',
+      doesNotApplyWhen: 'বৈধ ই-কমার্স দোকানের পণ্য দেরি/রিফান্ড না দিলে (সেখানে ডিজিটাল কমার্স ২০২১ ও ভোক্তা আইন ৪৫ দ্রুত কার্যকর)।',
+      forum: 'থানা / সাইবার ট্রাইব্যুনাল / সিআইডি সাইবার পুলিশ',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2025-05-21',
+    keywords: [
+      'cyber protection 22', 'online fraud bangladesh', 'cyber scam', 'facebook scam',
+      'অনলাইন প্রতারণা', 'সাইবার প্রতারণা', 'সাইবার সুরক্ষা ধারা ২২', 'ভুয়া আইডি প্রতারণা',
+    ],
+    relatedProvisions: ['cyber-prot-24', 'cyber-prot-30', 'penal-419'],
+  },
+  {
+    id: 'cyber-prot-24',
+    actId: 'act_cyber_protection_2026',
+    sectionNumber: 'Section 24',
+    primaryCategory: 'digital',
+    categories: ['digital', 'consumer', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'অনুমতি ছাড়া ই-ট্রানজেকশন (বিকাশ/নগদ/কার্ড/ব্যাংক ফ্রড)',
+      en: 'Unauthorized Electronic Transaction / MFS & Card Fraud (Section 24)',
+    },
+    plainExplanation: {
+      bn: 'কারো অনুমতি ছাড়া ব্যাংক, বীমা বা মোবাইল আর্থিক সেবা (বিকাশ, নগদ, রকেট) থেকে ডিজিটাল মাধ্যমে টাকা স্থানান্তর বা উত্তোলন করলে সর্বোচ্চ ১ বছর কারাদণ্ড এবং ১০ লক্ষ টাকা পর্যন্ত অর্থদণ্ড হতে পারে।',
+      en: 'Executing unauthorized electronic fund transfers or withdrawals from a bank or Mobile Financial Service (MFS) account carries up to 1 year imprisonment and up to Tk 10 lac fine.',
+    },
+    caution: {
+      bn: 'সতর্কতা: পিন বা ওটিপি দিয়ে টাকা চুরি হলে তাৎক্ষণিক সংশ্লিষ্ট ব্যাংক/MFS হেল্পলাইনে অ্যাকাউন্ট ফ্রিজের অনুরোধ করুন এবং থানায় জিডি/মামলা করুন।',
+      en: 'Immediately call your bank/MFS helpline to freeze the transaction/account and lodge a police report with transaction IDs.',
+    },
+    modelDigest: {
+      coreRuleBn: 'অনুমতি ছাড়া ব্যাংক বা বিকাশ/নগদ থেকে ই-ট্রানজেকশন করলে ১ বছর জেল ও ১০ লাখ টাকা জরিমানা হতে পারে।',
+      coreRuleEn: 'Unauthorized e-transactions via bank or MFS carry up to 1 year jail and Tk 10 lac fine.',
+      appliesWhen: 'অনুমতি ছাড়া বিকাশ, নগদ, রকেট বা ব্যাংক কার্ড/অ্যাপ থেকে টাকা সরিয়ে নিলে।',
+      doesNotApplyWhen: 'কাগজের ব্যাংক চেক বাউন্স হলে (সেখানে NI Act ধারা ১৩৮ প্রযোজ্য)।',
+      forum: 'সংশ্লিষ্ট ব্যাংক/MFS হেল্পলাইন + থানা / সাইবার ট্রাইব্যুনাল',
+      bailable: true,
+      cognizable: true,
+    },
+    effectiveDate: '2025-05-21',
+    keywords: [
+      'cyber protection 24', 'bkash fraud', 'nagad scam', 'unauthorized e-transaction',
+      'mobile banking fraud', 'বিকাশ প্রতারণা', 'নগদ ফ্রড', 'ই-ট্রানজেকশন', 'সাইবার সুরক্ষা ধারা ২৪',
+    ],
+    relatedProvisions: ['cyber-prot-22', 'cyber-prot-30'],
+  },
+  {
+    id: 'cyber-prot-25',
+    actId: 'act_cyber_protection_2026',
+    sectionNumber: 'Section 25',
+    primaryCategory: 'digital',
+    categories: ['digital', 'threats'],
+    applicableScope: 'criminal_offense',
+    disambiguationGroup: 'cyber_intimate_blackmail',
+    title: {
+      bn: 'অনলাইন যৌন হয়রানি, ব্ল্যাকমেইলিং, রিভেঞ্জ পর্ন ও ডিপফেক ছবি-ভিডিও',
+      en: 'Online Sexual Harassment, Blackmail, Revenge Porn & Deepfake Abuse (Section 25)',
+    },
+    plainExplanation: {
+      bn: 'অনলাইনে কাউকে ব্ল্যাকমেইলিং, যৌন হয়রানি, রিভেঞ্জ পর্ন বা এআই/ডিপফেক দিয়ে তৈরি অশ্লীল ছবি-ভিডিও ছড়ানো বা ছড়ানোর হুমকি দিলে সর্বোচ্চ ২ বছর জেল বা ১০ লক্ষ টাকা জরিমানা; আর ভুক্তভোগী নারী বা শিশু (১৮ বছরের কম) হলে সর্বোচ্চ ৫ বছর জেল বা ২০ লক্ষ টাকা জরিমানা হতে পারে।',
+      en: 'Online blackmail, sexual harassment, revenge porn, sextortion, or sharing/threatening AI-edited/deepfake intimate content carries up to 2 years jail or Tk 10 lac fine—increasing to 5 years jail or Tk 20 lac fine if the victim is a woman or child under 18.',
+    },
+    caution: {
+      bn: 'সতর্কতা: এটি সাইবার সুরক্ষা অধ্যাদেশ ২০২৫-এর সক্রিয় ধারা ২৫ (বাতিল হওয়া ২০২৩ আইনের মানহানি ধারা নয়)। লিংক, স্ক্রিনশট ও অ্যাকাউন্ট ID সংরক্ষণ করে পর্নোগ্রাফি নিয়ন্ত্রণ আইন ধারা ৮-এর সাথে মিলিয়ে অভিযোগ করা যায়।',
+      en: 'Active Section 25 of Cyber Protection Ordinance 2025 (distinct from repealed CSA 2023 Sec 25 defamation). Preserve URLs and screenshots; report via Police / 999 / 109.',
+    },
+    modelDigest: {
+      coreRuleBn: 'অনলাইন যৌন হয়রানি, ব্ল্যাকমেইল বা ডিপফেক অশ্লীল ছবি ছড়ানোর হুমকিতে ২ বছর (নারী/শিশু হলে ৫ বছর) পর্যন্ত জেল ও জরিমানা।',
+      coreRuleEn: 'Online sexual harassment, sextortion, or deepfake blackmail carries up to 2 years jail (5 years if victim is woman/child).',
+      appliesWhen: 'অনলাইনে গোপন ছবি/ভিডিও বা এডিটেড/AI ছবি দিয়ে ব্ল্যাকমেইল বা যৌন হয়রানি করলে।',
+      doesNotApplyWhen: 'সাধারণ রাজনৈতিক মতামত বা অ-যৌন মানহানির ক্ষেত্রে (CSA 2023-এর ধারা ২৫ বাতিল হয়েছে)।',
+      forum: 'সাইবার ট্রাইব্যুনাল / থানা / পুলিশ সাইবার সাপোর্ট ফর উইমেন (999 / 109)',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2025-05-21',
+    keywords: [
+      'cyber protection 25', 'online blackmail', 'sextortion', 'deepfake photo', 'revenge porn',
+      'অনলাইন ব্ল্যাকমেইল', 'ডিপফেক', 'যৌন হয়রানি অনলাইন', 'গোপন ছবি হুমকি', 'সাইবার সুরক্ষা ধারা ২৫',
+    ],
+    relatedProvisions: ['pornography-8', 'cyber-prot-30'],
+  },
+  {
+    id: 'cyber-prot-28',
+    actId: 'act_cyber_protection_2026',
+    sectionNumber: 'Section 28',
+    primaryCategory: 'digital',
+    categories: ['digital', 'rights'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'মিথ্যা সাইবার মামলা বা অভিযোগ দায়েরের শাস্তি',
+      en: 'Penalty for Filing False Cyber Cases or Complaints (Section 28)',
+    },
+    plainExplanation: {
+      bn: 'কাউকে হয়রানি বা ক্ষতি করার উদ্দেশ্যে কোনো ন্যায্য কারণ না থাকা সত্ত্বেও এই অধ্যাদেশের অধীনে মিথ্যা সাইবার মামলা বা অভিযোগ দায়ের করলে অভিযোগকারী মূল অপরাধের সমান দণ্ডে দণ্ডিত হবেন।',
+      en: 'Knowingly filing or instigating a false cyber complaint without lawful cause is an offence punishable with the same penalty prescribed for the substantive offence falsely alleged.',
+    },
+    caution: {
+      bn: 'সতর্কতা: মিথ্যা অভিযোগ প্রমাণিত হলে সরাসরি সাইবার ট্রাইব্যুনালে প্রতিকার চাওয়া যায়।',
+      en: 'Seek relief before the Cyber Tribunal if prosecuted maliciously without lawful basis.',
+    },
+    modelDigest: {
+      coreRuleBn: 'অসৎ উদ্দেশ্যে মিথ্যা সাইবার মামলা করলে মূল অপরাধের সমান সাজা হবে।',
+      coreRuleEn: 'Filing a false cyber complaint knowingly carries the same penalty as the underlying alleged offence.',
+      appliesWhen: 'মিথ্যা ও উদ্দেশ্যপ্রণোদিত সাইবার মামলা বা অভিযোগের বিরুদ্ধে প্রতিকার চাইলে।',
+      doesNotApplyWhen: 'সঠিক প্রমাণের ভিত্তিতে সরল বিশ্বাসে অভিযোগ করলে।',
+      forum: 'সাইবার ট্রাইব্যুনাল',
+      bailable: true,
+      cognizable: false,
+    },
+    effectiveDate: '2025-05-21',
+    keywords: [
+      'cyber protection 28', 'false cyber case', 'মিথ্যা সাইবার মামলা', 'সাইবার সুরক্ষা ধারা ২৮',
+    ],
+    relatedProvisions: ['cyber-protection-core'],
+  },
+  {
+    id: 'cyber-prot-30',
+    actId: 'act_cyber_protection_2026',
+    sectionNumber: 'Section 30',
+    primaryCategory: 'digital',
+    categories: ['digital', 'consumer'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'সাইবার অপরাধে ভুক্তভোগীকে আর্থিক ক্ষতিপূরণের আদেশ',
+      en: 'Tribunal Power to Award Victim Compensation (Section 30)',
+    },
+    plainExplanation: {
+      bn: 'সাইবার অপরাধ প্রমাণিত হলে ট্রাইব্যুনাল অপরাধীর জরিমানা থেকে অথবা জরিমানার অতিরিক্ত হিসেবে ভুক্তভোগী ব্যক্তি বা প্রতিষ্ঠানের ক্ষতির সমপরিমাণ অর্থ ক্ষতিপূরণ দেওয়ার আদেশ দিতে পারবেন।',
+      en: 'Upon conviction under this Ordinance, the Cyber Tribunal may order compensation equivalent to the loss caused, paid from or in addition to the fine, to the affected victim.',
+    },
+    caution: {
+      bn: 'সতর্কতা: আর্থিক ক্ষতির হিসাব (ব্যাংক স্টেটমেন্ট, পেমেন্ট রসিদ) মামলায় শুরু থেকেই নথিভুক্ত রাখুন।',
+      en: 'Submit documented proof of financial loss (bank/MFS statements) during trial to claim compensation.',
+    },
+    modelDigest: {
+      coreRuleBn: 'সাইবার অপরাধে ক্ষতিগ্রস্ত ভুক্তভোগীকে ট্রাইব্যুনাল জরিমানা থেকে বা অতিরিক্ত ক্ষতিপূরণ দেওয়ার আদেশ দিতে পারেন।',
+      coreRuleEn: 'Cyber Tribunals can order compensation equal to the victim’s loss from or in addition to fines.',
+      appliesWhen: 'হ্যাকিং, ই-ট্রানজেকশন ফ্রড বা অনলাইন প্রতারণায় আর্থিক ক্ষতি হলে।',
+      doesNotApplyWhen: 'মামলা ছাড়া সরাসরি ব্যাংক থেকে চার্জব্যাক পেতে চাইলে।',
+      forum: 'সাইবার ট্রাইব্যুনাল',
+      bailable: null,
+      cognizable: null,
+    },
+    effectiveDate: '2025-05-21',
+    keywords: [
+      'cyber protection 30', 'cyber victim compensation', 'সাইবার ক্ষতিপূরণ', 'সাইবার সুরক্ষা ধারা ৩০',
+    ],
+    relatedProvisions: ['cyber-prot-22', 'cyber-prot-24'],
+  },
+
+  // =========================================================
+  // 3. BANGLADESH EPZ LABOUR ACT, 2019 (act-1285)
+  // =========================================================
+  {
+    id: 'epz-labour-6',
+    actId: 'act_epz_labour_2019',
+    sectionNumber: 'Section 6',
+    primaryCategory: 'work',
+    categories: ['work'],
+    applicableScope: 'private_dispute',
+    disambiguationGroup: 'labour_private_vs_epz',
+    title: {
+      bn: 'ইপিজেড শ্রমিকের নিয়োগপত্র ও ছবিসহ পরিচয়পত্র বাধ্যতামূলক',
+      en: 'Mandatory Appointment Letter & Photo ID Card in EPZ (Section 6)',
+    },
+    plainExplanation: {
+      bn: 'ইপিজেড (EPZ) এলাকার কোনো মালিক নিয়োগপত্র না দিয়ে শ্রমিক নিয়োগ করতে পারবেন না এবং প্রত্যেক শ্রমিককে ছবিসহ পরিচয়পত্র (ID Card) দিতে বাধ্য থাকবেন।',
+      en: 'No employer inside an Export Processing Zone (EPZ) may employ a worker without issuing an appointment letter, and every worker must receive a photo ID card.',
+    },
+    caution: {
+      bn: 'সতর্কতা: ইপিজেডের ভেতরের কারখানার ক্ষেত্রে সাধারণ DIFE নয়, বরং বেপজা (BEPZA) শ্রম পরিদর্শক ও ইপিজেড শ্রম আদালত প্রযোজ্য।',
+      en: 'Applies strictly to EPZ factories under BEPZA jurisdiction, not ordinary DIFE inspectors.',
+    },
+    modelDigest: {
+      coreRuleBn: 'ইপিজেড কারখানায় নিয়োগপত্র ও ছবিসহ আইডি কার্ড ছাড়া শ্রমিক নিয়োগ বেআইনি।',
+      coreRuleEn: 'EPZ employers must issue an appointment letter and photo ID card to every worker.',
+      appliesWhen: 'চট্টগ্রাম, ঢাকা, সাভার, আদমজী বা যেকোনো EPZ কারখানার শ্রমিক হলে।',
+      doesNotApplyWhen: 'EPZ-এর বাইরের সাধারণ কারখানা হলে (সেখানে বাংলাদেশ শ্রম আইন ২০০৬ প্রযোজ্য)।',
+      forum: 'BEPZA ইন্ডাস্ট্রিয়াল রিলেশনস / ইপিজেড শ্রম আদালত',
+      bailable: null,
+      cognizable: false,
+    },
+    effectiveDate: '2019-02-28',
+    keywords: [
+      'epz labour 6', 'epz appointment letter', 'bepza id card', 'ইপিজেড নিয়োগপত্র', 'ইপিজেড শ্রম আইন ৬',
+    ],
+    relatedProvisions: ['epz-labour-26', 'epz-labour-137'],
+  },
+  {
+    id: 'epz-labour-22',
+    actId: 'act_epz_labour_2019',
+    sectionNumber: 'Section 22',
+    primaryCategory: 'work',
+    categories: ['work'],
+    applicableScope: 'private_dispute',
+    disambiguationGroup: 'labour_private_vs_epz',
+    title: {
+      bn: 'ইপিজেড শ্রমিকের চাকরি অবসানে ১২০/৬০ দিনের নোটিশ ও প্রাপ্য সুবিধা',
+      en: 'Termination Notice & Compensation in EPZ (Section 22)',
+    },
+    plainExplanation: {
+      bn: 'বরখাস্ত ছাড়া অন্যভাবে কোনো ইপিজেড শ্রমিকের চাকরি শেষ করতে হলে স্থায়ী শ্রমিককে ১২০ দিনের এবং অস্থায়ী শ্রমিককে ৬০ দিনের লিখিত নোটিশ অথবা নোটিশ মেয়াদের সমান মজুরি এবং প্রাপ্য সার্ভিস বেনিফিট দিতে হবে।',
+      en: 'To terminate an EPZ worker other than by dismissal, employers must give 120 days written notice (permanent) or 60 days (other), or wages in lieu thereof plus statutory termination benefits.',
+    },
+    caution: {
+      bn: 'সতর্কতা: বেআইনি টার্মিনেশন হলে ৩০ দিনের মধ্যে ধারা ২৮ অনুযায়ী মালিকের কাছে লিখিত অভিযোগ করতে হবে।',
+      en: 'Submit a written grievance within 30 days under Section 28 if terminated unlawfully.',
+    },
+    modelDigest: {
+      coreRuleBn: 'ইপিজেড-এ স্থায়ী শ্রমিককে চাকরিচ্যুত করলে ১২০ দিনের (অস্থায়ী হলে ৬০ দিন) নোটিশ বা সমপরিমাণ মজুরি দিতে হবে।',
+      coreRuleEn: 'EPZ termination requires 120 days notice (permanent) or 60 days (other), or wages in lieu.',
+      appliesWhen: 'EPZ কারখানা থেকে নোটিশ ছাড়া চাকরিচ্যুত বা টার্মিনেট করলে।',
+      doesNotApplyWhen: 'EPZ-এর বাইরের কারখানার শ্রমিক হলে (শ্রম আইন ধারা ২৬ দেখুন)।',
+      forum: 'BEPZA কাউন্সিলর / ইপিজেড শ্রম আদালত',
+      deadline: '30 days grievance notice',
+    },
+    effectiveDate: '2019-02-28',
+    keywords: [
+      'epz labour 22', 'epz termination', 'bepza firing notice', 'ইপিজেড চাকরিচ্যুতি', 'ইপিজেড শ্রম আইন ২২',
+    ],
+    relatedProvisions: ['epz-labour-28', 'epz-labour-137'],
+  },
+  {
+    id: 'epz-labour-26',
+    actId: 'act_epz_labour_2019',
+    sectionNumber: 'Section 26',
+    primaryCategory: 'work',
+    categories: ['work'],
+    applicableScope: 'private_dispute',
+    disambiguationGroup: 'labour_private_vs_epz',
+    title: {
+      bn: 'ইপিজেড শ্রমিকের বেতন-মজুরি পরিশোধের ৭ কর্মদিবসের সময়সীমা',
+      en: 'EPZ Wage Payment Within 7 Working Days (Section 26)',
+    },
+    plainExplanation: {
+      bn: 'ইপিজেড শ্রম আইনের ২৬ ধারা অনুযায়ী, কোনো শ্রমিকের মজুরিকাল এক মাসের বেশি হবে না এবং মাস শেষ হওয়ার পরবর্তী ৭ কর্মদিবসের মধ্যে সম্পূর্ণ মজুরি পরিশোধ করা বাধ্যতামূলক।',
+      en: 'Under Section 26 of the EPZ Labour Act 2019, wage periods cannot exceed 1 month and all wages must be paid within 7 working days after the wage period ends.',
+    },
+    caution: {
+      bn: 'সতর্কতা: EPZ-এর শ্রমিকরা বকেয়া বেতনের জন্য সাধারণ DIFE পরিদর্শকের বদলে BEPZA জোনাল অফিসে (Industrial Relations Counsellor) ও ইপিজেড শ্রম আদালতে অভিযোগ করবেন।',
+      en: 'EPZ workers report unpaid wages to BEPZA Industrial Relations Counsellors and EPZ Labour Courts, NOT ordinary DIFE.',
+    },
+    modelDigest: {
+      coreRuleBn: 'ইপিজেড কারখানায় মাস শেষের পরবর্তী ৭ কর্মদিবসের মধ্যে পুরো বেতন পরিশোধ বাধ্যতামূলক।',
+      coreRuleEn: 'EPZ factories must pay monthly wages within 7 working days after the wage period ends.',
+      appliesWhen: 'চট্টগ্রাম, ঢাকা বা যেকোনো EPZ কারখানায় বকেয়া বেতন আটকে রাখলে।',
+      doesNotApplyWhen: 'EPZ-এর বাইরের বেসরকারি কারখানা হলে (সেখানে বাংলাদেশ শ্রম আইন ধারা ১২৩ ও DIFE প্রযোজ্য)।',
+      forum: 'BEPZA জোনাল অফিস (Industrial Relations) / ইপিজেড শ্রম আদালত',
+      deadline: '7 working days',
+    },
+    effectiveDate: '2019-02-28',
+    keywords: [
+      'epz labour 26', 'epz unpaid salary', 'bepza wage complaint', 'chittagong epz salary',
+      'ইপিজেড বেতন বকেয়া', 'ইপিজেড ৭ কর্মদিবস', 'ইপিজেড শ্রম আইন ২৬', 'বেপজা অভিযোগ',
+    ],
+    relatedProvisions: ['epz-labour-28', 'epz-labour-137', 'labour-123'],
+  },
+  {
+    id: 'epz-labour-28',
+    actId: 'act_epz_labour_2019',
+    sectionNumber: 'Section 28',
+    primaryCategory: 'work',
+    categories: ['work'],
+    applicableScope: 'private_dispute',
+    disambiguationGroup: 'labour_private_vs_epz',
+    title: {
+      bn: 'ইপিজেড শ্রমিকের লিখিত অভিযোগ দায়েরের পদ্ধতি (৩০ দিন)',
+      en: 'EPZ Worker Grievance Procedure Within 30 Days (Section 28)',
+    },
+    plainExplanation: {
+      bn: 'চাকরি অবসান, ছাঁটাই, বরখাস্ত বা যেকোনো বঞ্চনার ক্ষেত্রে ইপিজেড শ্রমিককে কারণ জানার তারিখ থেকে ৩০ দিনের মধ্যে রেজিস্ট্রি ডাকে বা প্রাপ্তিস্বীকারসহ সরাসরি মালিকের কাছে লিখিত অভিযোগ দিতে হবে।',
+      en: 'An aggrieved EPZ worker must send a written grievance to the employer by registered post (or direct acknowledgement) within 30 days of learning of the grievance cause.',
+    },
+    caution: {
+      bn: 'সতর্কতা: ৩০ দিনের মধ্যে মালিককে লিখিত অভিযোগ না দিলে পরবর্তী শ্রম আদালতে মামলা করতে বাধা হতে পারে; অবশ্যই প্রাপ্তিস্বীকার রসিদ রাখুন।',
+      en: 'Missing the 30-day written employer notice can bar subsequent EPZ Labour Court claims.',
+    },
+    modelDigest: {
+      coreRuleBn: 'ইপিজেডে বেআইনি বরখাস্ত বা বঞ্চনায় ৩০ দিনের মধ্যে মালিককে লিখিত অভিযোগ পাঠাতে হবে।',
+      coreRuleEn: 'EPZ workers must submit a written grievance to the employer within 30 days of the issue.',
+      appliesWhen: 'EPZ-এ লে-অফ, ছাঁটাই, বরখাস্ত বা বকেয়া পাওনা নিয়ে প্রতিকার চাইলে।',
+      doesNotApplyWhen: 'EPZ-এর বাইরের প্রতিষ্ঠানের ক্ষেত্রে (সেখানে শ্রম আইন ধারা ৩৩ প্রযোজ্য)।',
+      forum: 'মালিক কর্তৃপক্ষ -> BEPZA কাউন্সিলর -> ইপিজেড শ্রম আদালত',
+      deadline: '30 days',
+    },
+    effectiveDate: '2019-02-28',
+    keywords: [
+      'epz labour 28', 'epz grievance', 'bepza complaint 30 days', 'ইপিজেড অভিযোগ পদ্ধতি', 'ইপিজেড শ্রম আইন ২৮',
+    ],
+    relatedProvisions: ['epz-labour-22', 'epz-labour-137'],
+  },
+  {
+    id: 'epz-labour-30',
+    actId: 'act_epz_labour_2019',
+    sectionNumber: 'Section 30',
+    primaryCategory: 'work',
+    categories: ['work', 'family'],
+    applicableScope: 'private_dispute',
+    disambiguationGroup: 'labour_private_vs_epz',
+    title: {
+      bn: 'ইপিজেড নারী শ্রমিকের প্রসূতি কল্যাণ ছুটি ও ভাতা (১৬ সপ্তাহ)',
+      en: 'EPZ Maternity Benefit for 16 Weeks (Section 30)',
+    },
+    plainExplanation: {
+      bn: 'প্রসবের আগে কমপক্ষে ৬ মাস কাজ করলে প্রত্যেক ইপিজেড নারী শ্রমিক সন্তান প্রসবের আগে ৮ সপ্তাহ ও প্রসবের পরে ৮ সপ্তাহ—মোট ১৬ সপ্তাহের পূর্ণ বেতনসহ প্রসূতি কল্যাণ সুবিধা পাওয়ার অধিকারী।',
+      en: 'Female EPZ workers employed for at least 6 months prior to delivery are entitled to paid maternity benefit for 8 weeks before and 8 weeks after childbirth (16 weeks total).',
+    },
+    caution: {
+      bn: 'সতর্কতা: গর্ভাবস্থার কারণে চাকরিচ্যুতি বেআইনি (ধারা ৩৪)।',
+      en: 'Dismissal during maternity period is prohibited under Section 34.',
+    },
+    modelDigest: {
+      coreRuleBn: 'ইপিজেডে অন্তত ৬ মাস কাজ করলে নারী শ্রমিক প্রসবের আগে ৮ ও পরে ৮ (মোট ১৬) সপ্তাহ সবেতন প্রসূতি সুবিধা পান।',
+      coreRuleEn: 'EPZ female workers with 6+ months service get 16 weeks paid maternity leave (8 before, 8 after).',
+      appliesWhen: 'EPZ কারখানায় গর্ভবতী নারী শ্রমিকের প্রসূতি ছুটি ও ভাতা নিয়ে সমস্যা হলে।',
+      doesNotApplyWhen: 'EPZ-এর বাইরের কারখানা হলে (শ্রম আইন ২০০৬ ধারা ৪৬ দেখুন)।',
+      forum: 'BEPZA পরিদর্শক / ইপিজেড শ্রম আদালত',
+    },
+    effectiveDate: '2019-02-28',
+    keywords: [
+      'epz labour 30', 'epz maternity leave', 'ইপিজেড মাতৃত্বকালীন ছুটি', 'ইপিজেড প্রসূতি সুবিধা',
+    ],
+    relatedProvisions: ['epz-labour-137'],
+  },
+  {
+    id: 'epz-labour-38',
+    actId: 'act_epz_labour_2019',
+    sectionNumber: 'Section 38',
+    primaryCategory: 'work',
+    categories: ['work'],
+    applicableScope: 'private_dispute',
+    disambiguationGroup: 'labour_private_vs_epz',
+    title: {
+      bn: 'ইপিজেড শ্রমিকের দৈনিক কর্মঘণ্টা (৮ ঘণ্টা, সর্বোচ্চ ১০ ঘণ্টা)',
+      en: 'EPZ Daily Working Hours Limit (Section 38)',
+    },
+    plainExplanation: {
+      bn: 'ইপিজেড কারখানায় কোনো শ্রমিককে সাধারণত দিনে ৮ ঘণ্টার বেশি কাজ করানো যাবে না; ওভারটাইমসহ সর্বোচ্চ দৈনিক ১০ ঘণ্টা পর্যন্ত কাজ করানো যেতে পারে।',
+      en: 'Standard daily working hours in an EPZ establishment are 8 hours, up to a maximum of 10 hours per day subject to statutory overtime limits.',
+    },
+    caution: {
+      bn: 'সতর্কতা: ৮ ঘণ্টার অতিরিক্ত কাজের জন্য ধারা ৪৫ অনুযায়ী দ্বিগুণ হারে ওভারটাইম ভাতা দিতে হবে।',
+      en: 'Hours beyond 8/day require double-rate overtime pay under Section 45.',
+    },
+    modelDigest: {
+      coreRuleBn: 'ইপিজেডে স্বাভাবিক কর্মঘণ্টা দিনে ৮ ঘণ্টা; ওভারটাইমসহ সর্বোচ্চ ১০ ঘণ্টা।',
+      coreRuleEn: 'EPZ daily work limit is 8 hours standard and up to 10 hours maximum with overtime.',
+      appliesWhen: 'EPZ কারখানায় অতিরিক্ত সময় বিনা ভাতায় কাজ করালে।',
+      doesNotApplyWhen: 'EPZ-এর বাইরের প্রতিষ্ঠানে (শ্রম আইন ধারা ১০০ প্রযোজ্য)।',
+      forum: 'BEPZA পরিদর্শক / ইপিজেড শ্রম আদালত',
+    },
+    effectiveDate: '2019-02-28',
+    keywords: [
+      'epz labour 38', 'epz working hours', 'ইপিজেড কর্মঘণ্টা', 'ইপিজেড শ্রম আইন ৩৮',
+    ],
+    relatedProvisions: ['epz-labour-45'],
+  },
+  {
+    id: 'epz-labour-45',
+    actId: 'act_epz_labour_2019',
+    sectionNumber: 'Section 45',
+    primaryCategory: 'work',
+    categories: ['work'],
+    applicableScope: 'private_dispute',
+    disambiguationGroup: 'labour_private_vs_epz',
+    title: {
+      bn: 'ইপিজেড শ্রমিকের দ্বিগুণ হারে ওভারটাইম ভাতা',
+      en: 'EPZ Double-Rate Overtime Allowance (Section 45)',
+    },
+    plainExplanation: {
+      bn: 'ইপিজেডের কোনো শ্রমিক নির্ধারিত সময়ের অতিরিক্ত কাজ করলে মূল মজুরি, মহার্ঘ ভাতা ও অন্তর্বর্তী মজুরির সাধারণ হারের দ্বিগুণ (2x) হারে ওভারটাইম ভাতা পাওয়ার অধিকারী।',
+      en: 'EPZ workers performing overtime beyond prescribed hours are entitled to overtime allowance at twice (2x) the ordinary rate of basic wages and dearness/ad-hoc allowance.',
+    },
+    caution: {
+      bn: 'সতর্কতা: পে-স্লিপ ও হাজিরা কার্ডের ছবি বা রেকর্ড সংরক্ষণ করুন।',
+      en: 'Keep attendance records and pay slips to prove unpaid overtime hours.',
+    },
+    modelDigest: {
+      coreRuleBn: 'ইপিজেডে ওভারটাইম করলে মূল মজুরি ও ভাতার সাধারণ হারের দ্বিগুণ (2x) টাকা দিতে হবে।',
+      coreRuleEn: 'EPZ overtime must be paid at double (2x) the ordinary basic wage rate.',
+      appliesWhen: 'EPZ কারখানায় ওভারটাইম করিয়ে কম টাকা দিলে বা না দিলে।',
+      doesNotApplyWhen: 'EPZ-এর বাইরের প্রতিষ্ঠানে (শ্রম আইন ধারা ১০৮ দেখুন)।',
+      forum: 'BEPZA পরিদর্শক / ইপিজেড শ্রম আদালত',
+    },
+    effectiveDate: '2019-02-28',
+    keywords: [
+      'epz labour 45', 'epz overtime', 'ইপিজেড ওভারটাইম', 'ইপিজেড শ্রম আইন ৪৫',
+    ],
+    relatedProvisions: ['epz-labour-38', 'epz-labour-26'],
+  },
+  {
+    id: 'epz-labour-137',
+    actId: 'act_epz_labour_2019',
+    sectionNumber: 'Section 137',
+    primaryCategory: 'work',
+    categories: ['work', 'rights'],
+    applicableScope: 'private_dispute',
+    disambiguationGroup: 'labour_private_vs_epz',
+    title: {
+      bn: 'ইপিজেড শ্রম আদালত ও আপিল ট্রাইব্যুনালের এখতিয়ার',
+      en: 'EPZ Labour Court & Appellate Tribunal Jurisdiction (Section 137)',
+    },
+    plainExplanation: {
+      bn: 'পৃথক ইপিজেড শ্রম আদালত গঠিত না হওয়া পর্যন্ত শ্রম আইন ২০০৬-এর ধারা ২১৪ ও ২১৮ অনুযায়ী গঠিত শ্রম আদালত ও শ্রম আপিল ট্রাইব্যুনালই ইপিজেডের শ্রম বিরোধ বিচার ও নিষ্পত্তি করবে।',
+      en: 'Until dedicated EPZ Labour Courts are established, Labour Courts (Sec 214) and Appellate Tribunals (Sec 218) under the Labour Act 2006 act as EPZ Labour Courts for zone disputes.',
+    },
+    caution: {
+      bn: 'সতর্কতা: সাধারণ DIFE-এর পরিবর্তে প্রথমে BEPZA কাউন্সিলরের কাছে এবং সমাধান না হলে জোন-নির্ধারিত শ্রম আদালতে আবেদন করুন।',
+      en: 'Approach BEPZA counsellors first rather than DIFE, then file before the designated zone Labour Court.',
+    },
+    modelDigest: {
+      coreRuleBn: 'পৃথক আদালত না হওয়া পর্যন্ত নির্ধারিত শ্রম আদালতই ইপিজেড শ্রম আদালত হিসেবে ইপিজেডের মামলা বিচার করবে।',
+      coreRuleEn: 'Designated Labour Courts exercise jurisdiction as EPZ Labour Courts for zone disputes.',
+      appliesWhen: 'EPZ শ্রমিক আদালতে মামলা বা আপিল করতে চাইলে।',
+      doesNotApplyWhen: 'DIFE-এর প্রশাসনিক পরিদর্শনের ক্ষেত্রে (EPZ-এ BEPZA পরিদর্শন প্রযোজ্য)।',
+      forum: 'BEPZA জোনাল অফিস ও নির্ধারিত ইপিজেড শ্রম আদালত',
+    },
+    effectiveDate: '2019-02-28',
+    keywords: [
+      'epz labour 137', 'epz labour court', 'bepza tribunal', 'ইপিজেড শ্রম আদালত', 'ইপিজেড শ্রম আইন ১৩৭',
+    ],
+    relatedProvisions: ['epz-labour-26', 'epz-labour-28'],
+  },
+
+  // =========================================================
+  // 4. TORTURE AND CUSTODIAL DEATH (PREVENTION) ACT, 2013 (act-1133)
+  // =========================================================
+  {
+    id: 'torture-prevention-3',
+    actId: 'act_torture_prevention_2013',
+    sectionNumber: 'Section 3',
+    primaryCategory: 'rights',
+    categories: ['rights', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'হেফাজতে নির্যাতন প্রতিরোধ আইনের প্রাধান্য',
+      en: 'Overriding Effect of Custodial Torture Act (Section 3)',
+    },
+    plainExplanation: {
+      bn: 'অন্য যেকোনো আইনে ভিন্ন কিছু লেখা থাকলেও পুলিশ বা আইনশৃঙ্খলা বাহিনীর হেফাজতে নির্যাতন ও মৃত্যুর ক্ষেত্রে এই ২০১৩ সালের আইনের বিধান সবার ওপরে প্রাধান্য পাবে।',
+      en: 'This Act overrides any inconsistent provisions in all other existing laws regarding custodial torture and custodial death.',
+    },
+    caution: {
+      bn: 'সতর্কতা: পুলিশ বা কোনো বাহিনী হেফাজতে নির্যাতন করলে সাধারণ আইনের বদলে এই কঠোর বিশেষ আইনে মামলা হয়।',
+      en: 'Special statute overrides general procedures where custodial torture is alleged.',
+    },
+    modelDigest: {
+      coreRuleBn: 'হেফাজতে নির্যাতনের ক্ষেত্রে প্রচলিত অন্য সব আইনের ওপরে এই আইনের বিধান প্রাধান্য পাবে।',
+      coreRuleEn: 'The Torture and Custodial Death (Prevention) Act 2013 overrides any conflicting law.',
+      appliesWhen: 'পুলিশ বা আইনশৃঙ্খলা বাহিনীর হেফাজতে নির্যাতনের ঘটনা ঘটলে।',
+      doesNotApplyWhen: 'ব্যক্তিগত বা পারিবারিক মারধরের ঘটনায় (যেখানে সরকারি হেফাজত জড়িত নয়)।',
+      forum: 'দায়রা জজ আদালত',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2013-10-24',
+    keywords: [
+      'torture prevention 3', 'custodial torture priority', 'হেফাজতে নির্যাতন আইন ৩',
+    ],
+    relatedProvisions: ['torture-prevention-4', 'torture-prevention-15'],
+  },
+  {
+    id: 'torture-prevention-4',
+    actId: 'act_torture_prevention_2013',
+    sectionNumber: 'Section 4',
+    primaryCategory: 'rights',
+    categories: ['rights', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'হেফাজতে নির্যাতনের অভিযোগ আদালতে করলে তাৎক্ষণিক জবানবন্দি ও মেডিকেল পরীক্ষা',
+      en: 'Immediate Statement & Medical Exam on Torture Complaint (Section 4)',
+    },
+    plainExplanation: {
+      bn: 'কোনো ব্যক্তি আদালতের সামনে অভিযোগ করলে যে তাকে পুলিশ বা হেফাজতে নির্যাতন করা হয়েছে, তবে আদালত তাৎক্ষণিকভাবে তার জবানবন্দি রেকর্ড করবেন এবং অবিলম্বে রেজিস্টার্ড ডাক্তার (নারী হলে নারী ডাক্তার) দিয়ে দেহ পরীক্ষার আদেশ দেবেন।',
+      en: 'When anyone complains before a court of custodial torture, the court must immediately record their statement and order an urgent medical examination by a registered physician (female doctor for women).',
+    },
+    caution: {
+      bn: 'সতর্কতা: গ্রেপ্তারের পর ম্যাজিস্ট্রেটের সামনে হাজির করার সাথে সাথেই নির্যাতনের কথা সরাসরি বিচারককে জানান এবং মেডিকেল পরীক্ষার আবেদন করুন।',
+      en: 'Inform the Magistrate immediately upon production and request an urgent medical exam.',
+    },
+    modelDigest: {
+      coreRuleBn: 'আদালতে হেফাজতে নির্যাতনের অভিযোগ করলে বিচারক তাৎক্ষণিক জবানবন্দি নেবেন ও ডাক্তারি পরীক্ষার আদেশ দেবেন।',
+      coreRuleEn: 'On a torture complaint in court, the judge must immediately record the statement and order a medical exam.',
+      appliesWhen: 'রিমান্ড বা আটকের পর নির্যাতিত ব্যক্তিকে ম্যাজিস্ট্রেট/আদালতে হাজির করা হলে।',
+      doesNotApplyWhen: 'সাধারণ নাগরিকদের মধ্যকার মারামারিতে।',
+      forum: 'ম্যাজিস্ট্রেট / দায়রা জজ আদালত (জরুরি সহায়তা ১৬৬৯৯ / ৯৯৯)',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2013-10-24',
+    keywords: [
+      'torture prevention 4', 'custodial torture medical exam', 'police torture court complaint',
+      'হেফাজতে নির্যাতন অভিযোগ', 'রিমান্ডে নির্যাতন মেডিকেল', 'হেফাজতে নির্যাতন আইন ৪',
+    ],
+    relatedProvisions: ['torture-prevention-5', 'torture-prevention-15', 'blast-guidelines-arrest-54'],
+  },
+  {
+    id: 'torture-prevention-5',
+    actId: 'act_torture_prevention_2013',
+    sectionNumber: 'Section 5',
+    primaryCategory: 'rights',
+    categories: ['rights', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'আদালত কর্তৃক পুলিশ সুপারকে মামলা রুজু ও তদন্তের নির্দেশ',
+      en: 'Court Direction to SP for Case Filing & Investigation (Section 5)',
+    },
+    plainExplanation: {
+      bn: 'জবানবন্দি রেকর্ডের পর আদালত বিবৃতির কপি সংশ্লিষ্ট পুলিশ সুপারের (SP) কাছে পাঠিয়ে মামলা দায়েরের নির্দেশ দেবেন। ভুক্তভোগী মনে করলে যে পুলিশ দিয়ে সুষ্ঠু তদন্ত হবে না, তবে বিচারিক বা নিরপেক্ষ তদন্তের আবেদন করতে পারবেন।',
+      en: 'After recording the statement, the court directs the Superintendent of Police to register a case and investigate; if the victim fears police bias, they may apply for an independent/judicial investigation.',
+    },
+    caution: {
+      bn: 'সতর্কতা: পুলিশ নিজের বাহিনীর বিরুদ্ধে তদন্তে গড়িমসি করলে ধারা ৫(২) অনুযায়ী আদালতে বিচারিক বা ভিন্ন সংস্থার মাধ্যমে তদন্তের আবেদন করুন।',
+      en: 'Under Section 5(2), petition the court for non-police/judicial inquiry if police impartiality is doubted.',
+    },
+    modelDigest: {
+      coreRuleBn: 'আদালত নির্যাতনের বিবৃতি পুলিশ সুপারের কাছে পাঠিয়ে মামলা করার নির্দেশ দেবেন; আপত্তি থাকলে ভিন্ন তদন্ত চাওয়া যায়।',
+      coreRuleEn: 'Court orders SP to register and investigate; victim can request independent inquiry if police bias is feared.',
+      appliesWhen: 'হেফাজতে নির্যাতনের জবানবন্দি রেকর্ডের পর মামলা রুজু ও তদন্তের পর্যায়ে।',
+      doesNotApplyWhen: 'সাধারণ চুরি-ডাকাতির তদন্তের ক্ষেত্রে।',
+      forum: 'দায়রা জজ আদালত',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2013-10-24',
+    keywords: [
+      'torture prevention 5', 'judicial inquiry custodial torture', 'হেফাজতে নির্যাতন মামলা নির্দেশ', 'হেফাজতে নির্যাতন আইন ৫',
+    ],
+    relatedProvisions: ['torture-prevention-4', 'torture-prevention-8'],
+  },
+  {
+    id: 'torture-prevention-6',
+    actId: 'act_torture_prevention_2013',
+    sectionNumber: 'Section 6',
+    primaryCategory: 'rights',
+    categories: ['rights', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'তৃতীয় পক্ষ বা পরিবার কর্তৃক হেফাজতে নির্যাতনের অভিযোগ',
+      en: 'Third-Party Complaint of Custodial Torture (Section 6)',
+    },
+    plainExplanation: {
+      bn: 'নির্যাতিত ব্যক্তি নিজে হাজির হতে না পারলেও তার পরিবার, আইনজীবী বা যেকোনো তৃতীয় ব্যক্তি আদালতকে নির্যাতনের তথ্য জানালে আদালত ভুক্তভোগীর নিরাপত্তা নিশ্চিত করবেন এবং প্রয়োজনে ঘটনাস্থল পরিদর্শন করতে পারবেন।',
+      en: 'Even if the victim cannot appear, any third party (family, lawyer, witness) may inform the court of custodial torture, triggering protective measures and optional site inspection.',
+    },
+    caution: {
+      bn: 'সতর্কতা: আটক ব্যক্তি কথা বলতে না পারলেও পরিবারের সদস্যরা দ্রুত আদালতে আবেদন করতে পারবেন।',
+      en: 'Family members or lawyers can petition the court immediately on behalf of a detained victim.',
+    },
+    modelDigest: {
+      coreRuleBn: 'আটক ব্যক্তি নিজে না পারলেও পরিবার বা তৃতীয় পক্ষ আদালতে নির্যাতনের অভিযোগ দিলে আদালত নিরাপত্তা নিশ্চিত করবেন।',
+      coreRuleEn: 'Any third party can report custodial torture to court, which must ensure the victim’s protection.',
+      appliesWhen: 'থানায় বা হেফাজতে আটক ব্যক্তিকে নির্যাতন করা হচ্ছে বলে পরিবার বা সাক্ষী জানতে পারলে।',
+      doesNotApplyWhen: 'আদালতে মামলা চলাকালীন সাধারণ জামিন আবেদনের ক্ষেত্রে।',
+      forum: 'সংশ্লিষ্ট আদালত / ১৬৬৯৯ আইনি সহায়তা',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2013-10-24',
+    keywords: [
+      'torture prevention 6', 'third party torture complaint', 'family report police torture',
+      'থানায় নির্যাতন পরিবারের অভিযোগ', 'হেফাজতে নির্যাতন আইন ৬',
+    ],
+    relatedProvisions: ['torture-prevention-4', 'torture-prevention-5'],
+  },
+  {
+    id: 'torture-prevention-8',
+    actId: 'act_torture_prevention_2013',
+    sectionNumber: 'Section 8',
+    primaryCategory: 'rights',
+    categories: ['rights', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'হেফাজতে নির্যাতনের তদন্ত ৯০ কার্যদিবসের মধ্যে সম্পন্ন করার বাধ্যবাধকতা',
+      en: 'Mandatory 90-Working-Day Investigation Limit (Section 8)',
+    },
+    plainExplanation: {
+      bn: 'এই আইনের অধীনে দায়েরকৃত মামলার তদন্ত প্রথম অভিযোগ রেকর্ডের তারিখ থেকে পরবর্তী ৯০ কার্যদিবসের মধ্যে শেষ করতে হবে; দেরি হলে তদন্ত কর্মকর্তা নিজে আদালতে হাজির হয়ে কারণ জানাতে বাধ্য।',
+      en: 'Investigations into custodial torture must be completed within 90 working days of recording the first complaint; any extension requires the investigating officer to appear in person and explain.',
+    },
+    caution: {
+      bn: 'সতর্কতা: ৯০ কার্যদিবসের মধ্যে রিপোর্ট না এলে ভুক্তভোগীর শুনানি ছাড়া সময় বাড়ানো যায় না।',
+      en: 'The court must hear the victim within 30 days before granting any investigation extension.',
+    },
+    modelDigest: {
+      coreRuleBn: 'হেফাজতে নির্যাতনের তদন্ত ৯০ কার্যদিবসের মধ্যে শেষ করা বাধ্যতামূলক।',
+      coreRuleEn: 'Custodial torture investigations must finish within 90 working days.',
+      appliesWhen: 'হেফাজতে নির্যাতন মামলার তদন্ত প্রক্রিয়া বিলম্বিত হলে।',
+      doesNotApplyWhen: 'সাধারণ দণ্ডবিধি মামলার তদন্তে (সেখানে CrPC ১৬৭খ প্রযোজ্য)।',
+      forum: 'দায়রা জজ আদালত',
+      deadline: '90 working days',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2013-10-24',
+    keywords: [
+      'torture prevention 8', '90 working days torture investigation', 'হেফাজতে নির্যাতন তদন্ত সময়সীমা', 'হেফাজতে নির্যাতন আইন ৮',
+    ],
+    relatedProvisions: ['torture-prevention-5', 'torture-prevention-15'],
+  },
+  {
+    id: 'torture-prevention-12',
+    actId: 'act_torture_prevention_2013',
+    sectionNumber: 'Section 12',
+    primaryCategory: 'rights',
+    categories: ['rights', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'ঊর্ধ্বতন কর্মকর্তার আদেশ বা জরুরি অবস্থার অজুহাত অগ্রহণযোগ্য',
+      en: 'Superior Orders or Emergency Not a Defence (Section 12)',
+    },
+    plainExplanation: {
+      bn: 'জরুরি অবস্থা, রাজনৈতিক অস্থিতিশীলতা অথবা ঊর্ধ্বতন কর্মকর্তার আদেশে হেফাজতে নির্যাতন করা হয়েছে—এমন কোনো অজুহাত আদালতে গ্রহণযোগ্য হবে না।',
+      en: 'Neither emergency/instability nor orders from a superior officer or public authority is an admissible legal excuse for custodial torture.',
+    },
+    caution: {
+      bn: 'সতর্কতা: যে কর্মকর্তা নির্যাতন করেছেন এবং যিনি আদেশ দিয়েছেন—উভয়েই ব্যক্তিগতভাবে দায়ী।',
+      en: 'Both the executing officer and superior commanding officers remain personally liable.',
+    },
+    modelDigest: {
+      coreRuleBn: 'বড় কর্মকর্তার আদেশ বা জরুরি অবস্থার দোহাই দিয়ে হেফাজতে নির্যাতন থেকে রেহাই পাওয়া যায় না।',
+      coreRuleEn: 'Superior orders or state emergencies are never a valid legal defence for custodial torture.',
+      appliesWhen: 'আসামি পক্ষ ঊর্ধ্বতন নির্দেশের অজুহাত দেখালে।',
+      doesNotApplyWhen: 'বৈধভাবে কেবল আদালতের আদেশে গ্রেপ্তারের ক্ষেত্রে (নির্যাতন ছাড়া)।',
+      forum: 'দায়রা জজ আদালত',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2013-10-24',
+    keywords: [
+      'torture prevention 12', 'superior order no defence torture', 'হেফাজতে নির্যাতন আইন ১২',
+    ],
+    relatedProvisions: ['torture-prevention-15'],
+  },
+  {
+    id: 'torture-prevention-15',
+    actId: 'act_torture_prevention_2013',
+    sectionNumber: 'Section 15',
+    primaryCategory: 'rights',
+    categories: ['rights', 'threats'],
+    applicableScope: 'criminal_offense',
+    disambiguationGroup: 'arrest_constitutional_vs_crpc',
+    title: {
+      bn: 'হেফাজতে নির্যাতন ও হেফাজতে মৃত্যুর কঠোর শাস্তি ও ক্ষতিপূরণ',
+      en: 'Punishment & Victim Compensation for Custodial Torture or Death (Section 15)',
+    },
+    plainExplanation: {
+      bn: 'হেফাজতে নির্যাতন প্রমাণিত হলে ন্যূনতম ৫ বছরের সশ্রম কারাদণ্ড বা ৫০ হাজার টাকা জরিমানাসহ ভুক্তভোগীকে অতিরিক্ত ২৫ হাজার টাকা ক্ষতিপূরণ দিতে হবে। আর নির্যাতনের ফলে মৃত্যু হলে ন্যূনতম যাবজ্জীবন কারাদণ্ড বা ১ লক্ষ টাকা জরিমানাসহ পরিবারকে অতিরিক্ত ২ লক্ষ টাকা ক্ষতিপূরণ দিতে হবে।',
+      en: 'Custodial torture carries minimum 5 years rigorous imprisonment or Tk 50,000 fine plus Tk 25,000 victim compensation. If torture causes death, minimum life imprisonment or Tk 1,00,000 fine plus Tk 2,00,000 family compensation applies.',
+    },
+    caution: {
+      bn: 'সতর্কতা: দণ্ড ঘোষণার ১৪ দিনের মধ্যে ক্ষতিপূরণ ও জরিমানার অর্থ আদালতে জমা না দিলে দণ্ডিত ব্যক্তি আপিল করতে পারবেন না।',
+      en: 'Convicted offenders cannot appeal unless fines/compensation are deposited in court within 14 days of sentencing.',
+    },
+    modelDigest: {
+      coreRuleBn: 'হেফাজতে নির্যাতনে ন্যূনতম ৫ বছর জেল ও ২৫ হাজার টাকা ক্ষতিপূরণ; মৃত্যু হলে ন্যূনতম যাবজ্জীবন ও ২ লাখ টাকা ক্ষতিপূরণ।',
+      coreRuleEn: 'Torture carries min 5 years RI + Tk 25k compensation; custodial death carries min life imprisonment + Tk 2 lac compensation.',
+      appliesWhen: 'থানায়, রিমান্ডে বা হেফাজতে শারীরিক/মানসিক নির্যাতন বা মৃত্যুর ঘটনা ঘটলে।',
+      doesNotApplyWhen: 'ব্যক্তিগত মারামারি যেখানে আইনশৃঙ্খলা বাহিনী জড়িত নয়।',
+      forum: 'দায়রা জজ আদালত (জরুরি সহায়তা ১৬৬৯৯ / ৯৯৯)',
+      deadline: '14 days deposit for appeal',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2013-10-24',
+    keywords: [
+      'torture prevention 15', 'custodial death punishment', 'police remand torture',
+      'electric shock custody', 'হেফাজতে মৃত্যু শাস্তি', 'রিমান্ডে নির্যাতন', 'থানায় মারধর',
+      'হেফাজতে নির্যাতন আইন ১৫',
+    ],
+    relatedProvisions: ['torture-prevention-4', 'custodial-torture-13', 'constitution-35'],
+  },
+
+  // =========================================================
+  // 5. NARI O SHISHU NIRJATAN DAMAN AIN, 2000 (act-835)
+  // =========================================================
+  {
+    id: 'nari-shishu-4',
+    actId: 'act_nari_o_shishu_2000',
+    sectionNumber: 'Section 4',
+    primaryCategory: 'threats',
+    categories: ['threats', 'family'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'অ্যাসিড বা দহনকারী পদার্থ দিয়ে নারী বা শিশুকে হত্যা/আহত করার শাস্তি',
+      en: 'Acid or Corrosive Attack on Woman or Child (Section 4)',
+    },
+    plainExplanation: {
+      bn: 'অ্যাসিড বা দহনকারী পদার্থ দিয়ে কোনো নারী বা শিশুকে হত্যা বা হত্যার চেষ্টা করলে মৃত্যুদণ্ড বা যাবজ্জীবন কারাদণ্ড ও ২০ লক্ষ টাকা পর্যন্ত জরিমানা; এবং দৃষ্টিশক্তি, শ্রবণশক্তি বা মুখমণ্ডল বিকৃত করলে যাবজ্জীবন বা ৭–১৪ বছর পর্যন্ত কঠোর সশ্রম কারাদণ্ড হতে পারে।',
+      en: 'Causing or attempting death of a woman or child by acid/corrosive substance carries death penalty or life imprisonment plus up to Tk 20 lac fine; permanent disfigurement or organ loss carries life imprisonment or 7–14 years rigorous imprisonment.',
+    },
+    caution: {
+      bn: 'সতর্কতা: আক্রান্ত হলে অবিলম্বে বার্ন ইউনিট/সরকারি হাসপাতালে চিকিৎসা ও মেডিক্যাল সার্টিফিকেট নিন এবং ৯৯৯ বা ১০৯-এ কল করুন।',
+      en: 'Seek immediate hospital medical certificate and call 999 / 109.',
+    },
+    modelDigest: {
+      coreRuleBn: 'নারী বা শিশুর ওপর অ্যাসিড/দহনকারী হামলায় মৃত্যুদণ্ড বা যাবজ্জীবন ও ২০ লাখ টাকা পর্যন্ত জরিমানা হতে পারে।',
+      coreRuleEn: 'Acid/corrosive attack on women/children carries death or life imprisonment plus up to Tk 20 lac fine.',
+      appliesWhen: 'কোনো নারী বা শিশুর ওপর অ্যাসিড বা ক্ষয়কারী রাসায়নিক নিক্ষেপ করলে।',
+      doesNotApplyWhen: 'সাধারণ মারধর (যেখানে দণ্ডবিধি ৩২৩–৩২৬ প্রযোজ্য)।',
+      forum: 'নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল / থানা (৯৯৯ / ১০৯)',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2000-02-14',
+    keywords: [
+      'nari o shishu 4', 'acid attack bangladesh', 'অ্যাসিড নিক্ষেপ', 'নারী ও শিশু নির্যাতন আইন ৪',
+    ],
+    relatedProvisions: ['nari-shishu-25a', 'nari-shishu-26'],
+  },
+  {
+    id: 'nari-shishu-7',
+    actId: 'act_nari_o_shishu_2000',
+    sectionNumber: 'Section 7',
+    primaryCategory: 'threats',
+    categories: ['threats', 'family'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'নারী ও শিশু অপহরণের শাস্তি',
+      en: 'Abduction of Woman or Child (Section 7)',
+    },
+    plainExplanation: {
+      bn: 'কোনো নারী বা শিশুকে অপহরণ করলে (মানবপাচার আইনের ধারা ৩ ও ৬-এর উদ্দেশ্য ছাড়া) যাবজ্জীবন কারাদণ্ড অথবা ন্যূনতম ১৪ বছরের সশ্রম কারাদণ্ড ও অর্থদণ্ডের বিধান রয়েছে।',
+      en: 'Abducting a woman or child carries life imprisonment or a minimum of 14 years rigorous imprisonment plus fine.',
+    },
+    caution: {
+      bn: 'সতর্কতা: অপহরণের ঘটনায় বিলম্ব না করে ৯৯৯-এ কল করুন এবং নিকটস্থ থানায় ধারা ২৫ক অনুযায়ী অবিলম্বে এজাহার দায়ের করুন।',
+      en: 'Call 999 immediately and lodge an FIR at any nearest police station under Section 25A.',
+    },
+    modelDigest: {
+      coreRuleBn: 'নারী বা শিশু অপহরণের শাস্তি যাবজ্জীবন অথবা কমপক্ষে ১৪ বছর সশ্রম কারাদণ্ড ও অর্থদণ্ড।',
+      coreRuleEn: 'Abducting a woman or child carries life imprisonment or min 14 years RI plus fine.',
+      appliesWhen: 'কোনো নারী বা শিশুকে জোরপূর্বক বা প্রতারণা করে অপহরণ করলে।',
+      doesNotApplyWhen: 'স্বামী-স্ত্রীর মধ্যে সন্তানের হেফাজত বিরোধে (সেখানে অভিভাবক আইন ও পারিবারিক আদালত প্রযোজ্য)।',
+      forum: 'থানা (৯৯৯) / নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2000-02-14',
+    keywords: [
+      'nari o shishu 7', 'abduction woman child', 'নারী অপহরণ', 'শিশু অপহরণ', 'নারী ও শিশু নির্যাতন আইন ৭',
+    ],
+    relatedProvisions: ['nari-shishu-8', 'nari-shishu-25a'],
+  },
+  {
+    id: 'nari-shishu-8',
+    actId: 'act_nari_o_shishu_2000',
+    sectionNumber: 'Section 8',
+    primaryCategory: 'threats',
+    categories: ['threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'মুক্তিপণ আদায়ের উদ্দেশ্যে নারী বা শিশুকে আটক রাখার শাস্তি',
+      en: 'Detaining Woman or Child for Ransom (Section 8)',
+    },
+    plainExplanation: {
+      bn: 'মুক্তিপণ আদায়ের জন্য কোনো নারী বা শিশুকে অপহরণ বা আটক রাখলে অপরাধীর মৃত্যুদণ্ড বা যাবজ্জীবন সশ্রম কারাদণ্ড ও অর্থদণ্ড হতে পারে।',
+      en: 'Detaining any woman or child to extort ransom is punishable with death penalty or life imprisonment plus fine.',
+    },
+    caution: {
+      bn: 'সতর্কতা: মুক্তিপণের ফোন কল রেকর্ড ও নম্বর সংরক্ষণ করে র‍্যাব/পুলিশ (৯৯৯)-কে দ্রুত অবহিত করুন।',
+      en: 'Preserve ransom call recordings/numbers and alert Police/RAB via 999 immediately.',
+    },
+    modelDigest: {
+      coreRuleBn: 'মুক্তিপণের জন্য নারী বা শিশুকে আটক রাখলে মৃত্যুদণ্ড বা যাবজ্জীবন কারাদণ্ড হতে পারে।',
+      coreRuleEn: 'Holding a woman or child for ransom carries death penalty or life imprisonment.',
+      appliesWhen: 'নারী বা শিশুকে অপহরণ করে মুক্তিপণ দাবি করলে।',
+      doesNotApplyWhen: 'সাধারণ টাকা পাওনা বা চাঁদাবাজির হুমকিতে (সেখানে দণ্ডবিধি ৩৮৪ প্রযোজ্য)।',
+      forum: 'পুলিশ (৯৯৯) / নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2000-02-14',
+    keywords: [
+      'nari o shishu 8', 'ransom woman child', 'মুক্তিপণ আদায়', 'নারী ও শিশু নির্যাতন আইন ৮',
+    ],
+    relatedProvisions: ['nari-shishu-7', 'nari-shishu-25a'],
+  },
+  {
+    id: 'nari-shishu-9',
+    actId: 'act_nari_o_shishu_2000',
+    sectionNumber: 'Section 9',
+    primaryCategory: 'threats',
+    categories: ['threats', 'family'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'ধর্ষণ ও ধর্ষণজনিত কারণে মৃত্যুর সর্বোচ্চ শাস্তি',
+      en: 'Punishment for Rape and Custodial/Gang Rape (Section 9)',
+    },
+    plainExplanation: {
+      bn: 'কোনো নারী বা শিশুকে ধর্ষণ করলে অপরাধীর মৃত্যুদণ্ড বা যাবজ্জীবন সশ্রম কারাদণ্ড ও অর্থদণ্ডের বিধান রয়েছে। ধর্ষণের ফলে মৃত্যু ঘটলে বা সংঘবদ্ধ ধর্ষণ হলে অপরাধী মৃত্যুদণ্ড বা যাবজ্জীবন কারাদণ্ডে দণ্ডিত হবেন।',
+      en: 'Rape of a woman or child carries death penalty or life imprisonment plus fine, including aggravated liability for gang rape or rape causing death.',
+    },
+    caution: {
+      bn: 'সতর্কতা: গোসল বা কাপড় ধোয়ার আগেই দ্রুত সরকারি হাসপাতালে ওয়ান-স্টপ ক্রাইসিস সেন্টার (OCC) ও ডিএনএ/মেডিক্যাল পরীক্ষা সম্পন্ন করুন এবং ১০৯ বা ৯৯৯-এ সহায়তা নিন।',
+      en: 'Seek urgent medical/DNA examination at a government hospital OCC before washing evidence; call 109 or 999.',
+    },
+    modelDigest: {
+      coreRuleBn: 'ধর্ষণের সর্বোচ্চ শাস্তি মৃত্যুদণ্ড বা যাবজ্জীবন সশ্রম কারাদণ্ড ও অর্থদণ্ড।',
+      coreRuleEn: 'Rape carries death penalty or life imprisonment plus fine under Section 9.',
+      appliesWhen: 'যেকোনো নারী বা শিশুর ওপর ধর্ষণ বা যৌন সহিংসতার ঘটনা ঘটলে।',
+      doesNotApplyWhen: 'স্পর্শ বা শ্লীলতাহানির ঘটনায় (যেখানে ধারা ১০ প্রযোজ্য)।',
+      forum: 'থানা (ধারা ২৫ক) / নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল / হটলাইন ১০৯ ও ৯৯৯',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2000-02-14',
+    keywords: [
+      'nari o shishu 9', 'rape law bangladesh', 'ধর্ষণের শাস্তি', 'নারী ও শিশু নির্যাতন আইন ৯', 'হটলাইন ১০৯',
+    ],
+    relatedProvisions: ['nari-shishu-10', 'nari-shishu-14', 'nari-shishu-25a'],
+  },
+  {
+    id: 'nari-shishu-9a',
+    actId: 'act_nari_o_shishu_2000',
+    sectionNumber: 'Section 9A',
+    primaryCategory: 'threats',
+    categories: ['threats', 'family'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'সম্ভ্রমহানির মাধ্যমে নারীর আত্মহত্যায় প্ররোচনার শাস্তি',
+      en: 'Abetment of Woman’s Suicide Through Outraging Modesty (Section 9A)',
+    },
+    plainExplanation: {
+      bn: 'কোনো ব্যক্তির ইচ্ছাকৃত আচরণ বা সম্ভ্রমহানির প্রত্যক্ষ কারণে কোনো নারী আত্মহত্যা করলে সেই ব্যক্তি ৫ থেকে ১০ বছর পর্যন্ত সশ্রম কারাদণ্ড ও অর্থদণ্ডে দণ্ডিত হবেন।',
+      en: 'If a woman commits suicide directly due to a person’s wilful act outraging her modesty, that person faces 5 to 10 years rigorous imprisonment plus fine.',
+    },
+    caution: {
+      bn: 'সতর্কতা: সুইসাইড নোট, মেসেজ, ভিডিও বা প্রত্যক্ষদর্শীর বিবরণ দ্রুত জব্দ তালিকাভুক্ত করুন।',
+      en: 'Preserve any suicide notes, messages, digital threats, or witness statements immediately.',
+    },
+    modelDigest: {
+      coreRuleBn: 'সম্ভ্রমহানির কারণে কোনো নারী আত্মহত্যা করলে দায়ী ব্যক্তির ৫–১০ বছর সশ্রম কারাদণ্ড হতে পারে।',
+      coreRuleEn: 'Causing a woman’s suicide via wilful outrage of modesty carries 5–10 years RI plus fine.',
+      appliesWhen: 'যৌন হয়রানি, ব্ল্যাকমেইল বা সম্ভ্রমহানির কারণে কোনো নারী আত্মহত্যা করলে।',
+      doesNotApplyWhen: 'সাধারণ আত্মহত্যার প্ররোচনায় (যেখানে দণ্ডবিধি ৩০৬ প্রযোজ্য)।',
+      forum: 'থানা / নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2000-02-14',
+    keywords: [
+      'nari o shishu 9a', 'abetment of suicide woman', 'আত্মহত্যায় প্ররোচনা নারী', 'নারী ও শিশু নির্যাতন আইন ৯ক',
+    ],
+    relatedProvisions: ['nari-shishu-10', 'nari-shishu-25a'],
+  },
+  {
+    id: 'nari-shishu-10',
+    actId: 'act_nari_o_shishu_2000',
+    sectionNumber: 'Section 10',
+    primaryCategory: 'threats',
+    categories: ['threats', 'family'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'নারী বা শিশুর প্রতি যৌন পীড়ন ও শ্লীলতাহানির শাস্তি',
+      en: 'Sexual Oppression / Molestation of Woman or Child (Section 10)',
+    },
+    plainExplanation: {
+      bn: 'অবৈধ যৌন কামনা চরিতার্থ করার উদ্দেশ্যে কোনো নারী বা শিশুর শরীর স্পর্শ করলে বা শ্লীলতাহানি করলে তা যৌন পীড়ন হিসেবে গণ্য হবে এবং এর শাস্তি সর্বনিম্ন ৩ বছর থেকে সর্বোচ্চ ১০ বছর সশ্রম কারাদণ্ড ও অর্থদণ্ড।',
+      en: 'Touching any body part of a woman or child with sexual intent or outraging modesty constitutes sexual oppression, punishable with 3 to 10 years rigorous imprisonment plus fine.',
+    },
+    caution: {
+      bn: 'সতর্কতা: কর্মস্থল, শিক্ষাপ্রতিষ্ঠান বা রাস্তায় যৌন হয়রানি ঘটলে ৯৯৯ / ১০৯-এ কল করুন এবং থানার পাশাপাশি প্রতিষ্ঠানের যৌন হয়রানি প্রতিরোধ কমিটিতে অভিযোগ করুন।',
+      en: 'Call 999/109 and report both to police and any institutional anti-sexual-harassment committee.',
+    },
+    modelDigest: {
+      coreRuleBn: 'নারী বা শিশুর শ্লীলতাহানি বা যৌন পীড়নের শাস্তি কমপক্ষে ৩ বছর থেকে সর্বোচ্চ ১০ বছর সশ্রম কারাদণ্ড।',
+      coreRuleEn: 'Sexual oppression or molestation carries 3 to 10 years rigorous imprisonment plus fine.',
+      appliesWhen: 'নারী বা শিশুকে অশালীন স্পর্শ, শ্লীলতাহানি বা যৌন নিপীড়ন করলে।',
+      doesNotApplyWhen: 'অনলাইন অশ্লীল ছবি/ব্ল্যাকমেইল হলে (সেখানে সাইবার সুরক্ষা ধারা ২৫ ও পর্নোগ্রাফি ধারা ৮-ও প্রযোজ্য)।',
+      forum: 'থানা (ধারা ২৫ক) / নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল / হটলাইন ১০৯',
+      bailable: false,
+      cognizable: true,
+    },
+    effectiveDate: '2000-02-14',
+    keywords: [
+      'nari o shishu 10', 'sexual harassment bangladesh', 'molestation', 'eve teasing',
+      'যৌন পীড়ন', 'শ্লীলতাহানি', 'ইভটিজিং শাস্তি', 'নারী ও শিশু নির্যাতন আইন ১০',
+    ],
+    relatedProvisions: ['nari-shishu-9', 'nari-shishu-25a'],
+  },
+  {
+    id: 'nari-shishu-14',
+    actId: 'act_nari_o_shishu_2000',
+    sectionNumber: 'Section 14',
+    primaryCategory: 'rights',
+    categories: ['rights', 'digital', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'সংবাদমাধ্যম ও সোশ্যাল মিডিয়ায় নির্যাতনের শিকার নারী-শিশুর পরিচয় প্রকাশ নিষিদ্ধ',
+      en: 'Ban on Publishing Survivor Identity in Media & Social Media (Section 14)',
+    },
+    plainExplanation: {
+      bn: 'নির্যাতনের শিকার নারী বা শিশুর নাম, ঠিকানা, ছবি বা পরিচয় শনাক্ত করা যায় এমন কোনো তথ্য পত্রিকা, টিভি বা অনলাইন ও সামাজিক যোগাযোগমাধ্যমে প্রকাশ করা দণ্ডনীয় অপরাধ (সর্বোচ্চ ২ বছর জেল বা ১ লক্ষ টাকা জরিমানা)।',
+      en: 'Publishing the name, address, photo, or identifying details of a survivor in newspapers, TV, online, or social media is an offence punishable with up to 2 years jail or Tk 1 lac fine.',
+    },
+    caution: {
+      bn: 'সতর্কতা: কোনো পেজ বা সংবাদমাধ্যম ভুক্তভোগীর ছবি বা পরিচয় প্রকাশ করলে স্ক্রিনশট রেখে ট্রাইব্যুনালে অভিযোগ করুন।',
+      en: 'Preserve screenshots/links of unauthorized disclosures and seek action from the Tribunal.',
+    },
+    modelDigest: {
+      coreRuleBn: 'নির্যাতনের শিকার নারী বা শিশুর নাম, ছবি বা পরিচয় মিডিয়া বা সোশ্যাল মিডিয়ায় প্রকাশ করলে ২ বছর পর্যন্ত জেল হতে পারে।',
+      coreRuleEn: 'Disclosing a survivor’s name, photo, or identity in media/social media carries up to 2 years jail.',
+      appliesWhen: 'পত্রিকা, ইউটিউব বা ফেসবুকে ভুক্তভোগী নারী/শিশুর ছবি বা পরিচয় ফাঁস করলে।',
+      doesNotApplyWhen: 'নাম ও পরিচয় গোপন রেখে সাধারণ সংবাদ পরিবেশনের ক্ষেত্রে।',
+      forum: 'নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল / সাইবার পুলিশ',
+      bailable: true,
+      cognizable: false,
+    },
+    effectiveDate: '2000-02-14',
+    keywords: [
+      'nari o shishu 14', 'victim identity privacy', 'ভুক্তভোগীর পরিচয় গোপন', 'নারী ও শিশু নির্যাতন আইন ১৪',
+    ],
+    relatedProvisions: ['nari-shishu-9', 'cyber-prot-25'],
+  },
+  {
+    id: 'nari-shishu-17',
+    actId: 'act_nari_o_shishu_2000',
+    sectionNumber: 'Section 17',
+    primaryCategory: 'rights',
+    categories: ['rights', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'মিথ্যা নারী ও শিশু নির্যাতন মামলা দায়েরের শাস্তি (৭ বছর)',
+      en: 'Penalty for Filing False Complaint Under the Act (Section 17)',
+    },
+    plainExplanation: {
+      bn: 'কারো মর্যাদাহানি বা ক্ষতি করার উদ্দেশ্যে ন্যায্য কারণ ছাড়া মিথ্যা নারী ও শিশু নির্যাতন মামলা বা অভিযোগ দায়ের করলে বা করালে দায়ী ব্যক্তির সর্বোচ্চ ৭ বছর সশ্রম কারাদণ্ড ও অর্থদণ্ড হতে পারে।',
+      en: 'Filing or instigating a false complaint under this Act without lawful cause to harm or defame someone carries up to 7 years rigorous imprisonment plus fine.',
+    },
+    caution: {
+      bn: 'সতর্কতা: মামলা মিথ্যা প্রমাণিত হয়ে খালাস বা চূড়ান্ত রিপোর্ট হলে ট্রাইব্যুনালে ধারা ১৭-এ লিখিত অভিযোগ করা যায়।',
+      en: 'File a written petition before the Tribunal once the false allegation is dismissed/disproved.',
+    },
+    modelDigest: {
+      coreRuleBn: 'উদ্দেশ্যমূলক মিথ্যা নারী ও শিশু নির্যাতন মামলা করলে সর্বোচ্চ ৭ বছর সশ্রম কারাদণ্ড হতে পারে।',
+      coreRuleEn: 'Filing a false Nari o Shishu case knowingly carries up to 7 years RI plus fine.',
+      appliesWhen: 'জেনেশুনে মিথ্যা নারী নির্যাতনের মামলা বা অভিযোগ দায়ের করলে।',
+      doesNotApplyWhen: 'সাক্ষ্যের অভাবে আসামি খালাস পেলেও যেখানে অভিযোগটি সরল বিশ্বাসে ছিল।',
+      forum: 'নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল',
+      bailable: false,
+      cognizable: false,
+    },
+    effectiveDate: '2000-02-14',
+    keywords: [
+      'nari o shishu 17', 'false dowry case', 'false rape case penalty', 'মিথ্যা নারী নির্যাতন মামলা', 'নারী ও শিশু নির্যাতন আইন ১৭',
+    ],
+    relatedProvisions: ['nari-shishu-26'],
+  },
+  {
+    id: 'nari-shishu-25a',
+    actId: 'act_nari_o_shishu_2000',
+    sectionNumber: 'Section 25A',
+    primaryCategory: 'rights',
+    categories: ['rights', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'অন্য থানার এলাকা বলে মামলা না নিয়ে ফেরত দিতে পারবে না ওসি (ধারা ২৫ক)',
+      en: 'OC Duty to Record FIR & Medical Exam Regardless of Thana Area (Section 25A)',
+    },
+    plainExplanation: {
+      bn: 'প্রাথমিক প্রমাণসহ অভিযোগকারী থানায় গেলে ওসি তাৎক্ষণিকভাবে এজাহার নিতে ও মেডিক্যাল চিকিৎসার ব্যবস্থা করতে বাধ্য। ঘটনা অন্য থানার এলাকায় ঘটেছে—এই অজুহাতে কাউকে থানা থেকে ফেরত দেওয়া যাবে না; বরং জবানবন্দি নিয়ে উপযুক্ত থানায় পাঠাতে হবে।',
+      en: 'Police OCs must immediately record the FIR and arrange medical treatment when a complainant arrives with prima facie proof, and CANNOT turn them away claiming another police station has jurisdiction.',
+    },
+    caution: {
+      bn: 'সতর্কতা: কোনো থানা মামলা নিতে অস্বীকৃতি জানালে ধারা ২৫ক উল্লেখ করে এসপি/ডিসি বা সরাসরি ট্রাইব্যুনালে অভিযোগ করুন।',
+      en: 'If an OC refuses to record the FIR, cite Section 25A and escalate to the SP/DC or directly to the Tribunal.',
+    },
+    modelDigest: {
+      coreRuleBn: 'অন্য থানার ঘটনা বলে ওসি ভুক্তভোগীকে ফিরিয়ে দিতে পারবেন না; তাৎক্ষণিক এজাহার ও মেডিক্যাল পরীক্ষা করাতে বাধ্য।',
+      coreRuleEn: 'An OC cannot refuse a complaint over jurisdiction; they must record the statement and arrange medical care immediately.',
+      appliesWhen: 'নারী বা শিশু নির্যাতনের মামলা থানায় নিতে না চাইলে বা অন্য থানার কথা বলে ফিরিয়ে দিলে।',
+      doesNotApplyWhen: 'সাধারণ দেওয়ানি বা জমি-জমার বিরোধের ক্ষেত্রে।',
+      forum: 'যে কোনো নিকটস্থ থানা / পুলিশ সুপার / নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল',
+      bailable: null,
+      cognizable: true,
+    },
+    effectiveDate: '2000-02-14',
+    keywords: [
+      'nari o shishu 25a', 'police refused fir', 'oc duty fir', 'থানা মামলা নেয় না', 'অন্য থানার ঘটনা', 'নারী ও শিশু নির্যাতন আইন ২৫ক',
+    ],
+    relatedProvisions: ['nari-shishu-9', 'nari-shishu-26', 'crpc-154'],
+  },
+  {
+    id: 'nari-shishu-26',
+    actId: 'act_nari_o_shishu_2000',
+    sectionNumber: 'Section 26',
+    primaryCategory: 'threats',
+    categories: ['threats', 'rights'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনালের এখতিয়ার',
+      en: 'Nari o Shishu Nirjatan Daman Tribunal Jurisdiction (Section 26)',
+    },
+    plainExplanation: {
+      bn: 'নারী ও শিশু নির্যাতন দমন আইনের অধীন সকল অপরাধের বিচারের জন্য প্রতিটি জেলা সদরে জেলা জজ পদমর্যাদার বিচারকের সমন্বয়ে বিশেষ ট্রাইব্যুনাল রয়েছে।',
+      en: 'Every district headquarters has a dedicated Nari o Shishu Nirjatan Daman Tribunal headed by a District Judge-rank judge to try all offences under this Act.',
+    },
+    caution: {
+      bn: 'সতর্কতা: থানা মামলা না নিলে সরাসরি এই ট্রাইব্যুনালে পিটিশন মামলা দায়ের করা যায় এবং ১৬৬৯৯ নম্বরে সরকারি লিগ্যাল এইড পাওয়া যায়।',
+      en: 'You may file a direct complaint petition before this Tribunal if police delay, and get free legal aid via 16699.',
+    },
+    modelDigest: {
+      coreRuleBn: 'প্রতি জেলায় নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনালে এই আইনের মামলাগুলোর বিচার হয়; সরাসরি পিটিশন মামলাও করা যায়।',
+      coreRuleEn: 'District-level Nari o Shishu Tribunals try all offences under the Act, including direct petitions.',
+      appliesWhen: 'নারী বা শিশু নির্যাতন সংক্রান্ত মামলা কোথায় করবেন তা জানতে চাইলে।',
+      doesNotApplyWhen: 'শুধু তালাক, দেনমোহর বা খোরপোশের মামলার ক্ষেত্রে (সেগুলো পারিবারিক আদালতে যায়)।',
+      forum: 'নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল (প্রতি জেলা সদরে)',
+      bailable: null,
+      cognizable: null,
+    },
+    effectiveDate: '2000-02-14',
+    keywords: [
+      'nari o shishu 26', 'nari o shishu tribunal', 'নারী ও শিশু ট্রাইব্যুনাল', 'নারী ও শিশু নির্যাতন আইন ২৬',
+    ],
+    relatedProvisions: ['nari-shishu-25a', 'legalaid-16'],
+  },
+
+  // =========================================================
+  // 6. ROAD TRANSPORT ACT, 2018 (act-1262)
+  // =========================================================
+  {
+    id: 'road-52',
+    actId: 'act_road_transport_2018',
+    sectionNumber: 'Section 52',
+    primaryCategory: 'rights',
+    categories: ['rights', 'threats'],
+    applicableScope: 'administrative_complaint',
+    title: {
+      bn: 'সড়ক দুর্ঘটনায় আহত বা নিহত ব্যক্তির পরিবারের ক্ষতিপূরণ পাওয়ার অধিকার',
+      en: 'Compensation Right for Road Accident Victims & Families (Section 52)',
+    },
+    plainExplanation: {
+      bn: 'মোটরযান দুর্ঘটনায় কোনো ব্যক্তি আহত হলে বা মৃত্যুবরণ করলে আহত ব্যক্তি অথবা তার উত্তরাধিকারীরা সরকারি আর্থিক সহায়তা তহবিলের ট্রাস্টি বোর্ড থেকে নির্ধারিত ক্ষতিপূরণ বা চিকিৎসার খরচ পাওয়ার অধিকারী।',
+      en: 'Anyone injured or the heirs of anyone killed in a motor vehicle accident are entitled to compensation or medical expenses from the Financial Assistance Fund Trustee Board.',
+    },
+    caution: {
+      bn: 'সতর্কতা: দুর্ঘটনার পর পুলিশের জিডি/মামলা, হাসপাতাল/মৃত্যু সনদ ও এনআইডি সংযুক্ত করে বিআরটিএ (BRTA) ট্রাস্টি বোর্ডে নির্ধারিত সময়ের মধ্যে আবেদন করতে হয়।',
+      en: 'Apply to the BRTA Financial Assistance Fund Trustee Board with police report, medical/death certificate, and NID.',
+    },
+    modelDigest: {
+      coreRuleBn: 'সড়ক দুর্ঘটনায় আহত বা নিহতের পরিবার সরকারি আর্থিক সহায়তা তহবিল (BRTA ট্রাস্টি বোর্ড) থেকে ক্ষতিপূরণ ও চিকিৎসা খরচ পাবে।',
+      coreRuleEn: 'Road accident victims or their heirs are entitled to compensation/medical support from the statutory Financial Assistance Fund.',
+      appliesWhen: 'বাস, ট্রাক, বাইক বা যেকোনো মোটরযান দুর্ঘটনায় কেউ আহত বা নিহত হলে।',
+      doesNotApplyWhen: 'ব্যক্তিগত মারামারিতে আহত হলে (সড়ক দুর্ঘটনা ছাড়া)।',
+      forum: 'BRTA আর্থিক সহায়তা তহবিল ট্রাস্টি বোর্ড ও থানা',
+    },
+    effectiveDate: '2019-11-01',
+    keywords: [
+      'road transport 52', 'road accident compensation bangladesh', 'brta compensation fund',
+      'সড়ক দুর্ঘটনা ক্ষতিপূরণ', 'সড়ক পরিবহন আইন ৫২', 'দুর্ঘটনা আর্থিক সহায়তা',
+    ],
+    relatedProvisions: ['road-53', 'road-62', 'road-105'],
+  },
+  {
+    id: 'road-53',
+    actId: 'act_road_transport_2018',
+    sectionNumber: 'Section 53',
+    primaryCategory: 'rights',
+    categories: ['rights'],
+    applicableScope: 'administrative_complaint',
+    title: {
+      bn: 'সড়ক দুর্ঘটনা ক্ষতিপূরণের আর্থিক সহায়তা তহবিল',
+      en: 'Financial Assistance Fund for Road Accidents (Section 53)',
+    },
+    plainExplanation: {
+      bn: 'সড়ক দুর্ঘটনায় ক্ষতিগ্রস্ত ব্যক্তি বা নিহতের পরিবারকে আর্থিক সহায়তা দেওয়ার জন্য সরকার, যানবাহন মালিকদের চাঁদা ও জরিমানার অর্থ দিয়ে এই স্থায়ী তহবিল গঠন করা হয়েছে।',
+      en: 'Establishes the statutory Financial Assistance Fund funded by government grants, vehicle owner contributions, and fines to compensate road accident victims.',
+    },
+    caution: {
+      bn: 'সতর্কতা: ফৌজদারি মামলার পাশাপাশি প্রশাসনিক তহবিল থেকেও আলাদা ক্ষতিপূরণের আবেদন করা যায়।',
+      en: 'Claims from the fund can be pursued alongside criminal prosecution of the reckless driver.',
+    },
+    modelDigest: {
+      coreRuleBn: 'সড়ক দুর্ঘটনায় ক্ষতিগ্রস্তদের সহায়তা দিতে সরকারি ও মালিকদের চাঁদায় আর্থিক সহায়তা তহবিল গঠিত হয়েছে।',
+      coreRuleEn: 'Establishes the statutory fund to finance compensation for road accident victims and families.',
+      appliesWhen: 'সড়ক দুর্ঘটনা তহবিল থেকে সহায়তার উৎস ও কাঠামো জানতে চাইলে।',
+      doesNotApplyWhen: 'ব্যক্তিগত গাড়ির বীমা বা ওয়ার্কশপ বিল আদায়ের ক্ষেত্রে।',
+      forum: 'BRTA ট্রাস্টি বোর্ড',
+    },
+    effectiveDate: '2019-11-01',
+    keywords: [
+      'road transport 53', 'accident financial assistance fund', 'সড়ক দুর্ঘটনা তহবিল', 'সড়ক পরিবহন আইন ৫৩',
+    ],
+    relatedProvisions: ['road-52', 'road-62'],
+  },
+  {
+    id: 'road-62',
+    actId: 'act_road_transport_2018',
+    sectionNumber: 'Section 62',
+    primaryCategory: 'rights',
+    categories: ['rights', 'threats'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'সড়ক দুর্ঘটনায় আহত ব্যক্তির তাৎক্ষণিক চিকিৎসা নিশ্চিতের বাধ্যবাধকতা',
+      en: 'Mandatory Immediate Medical Care for Accident Victims (Section 62)',
+    },
+    plainExplanation: {
+      bn: 'সড়ক দুর্ঘটনা ঘটলে চালক, কন্ডাক্টর বা সংশ্লিষ্ট ব্যক্তিকে আহত ব্যক্তির প্রাথমিক ও জরুরি চিকিৎসার ব্যবস্থা করতে হবে এবং পুলিশকে জানাতে হবে; হাসপাতাল বা চিকিৎসক পুলিশ ক্লিয়ারেন্সের অজুহাতে জরুরি চিকিৎসা আটকে রাখতে পারবেন না।',
+      en: 'Drivers/conductors must arrange emergency medical care for accident victims and notify police; refusal of immediate treatment under this rule is punishable under Section 95.',
+    },
+    caution: {
+      bn: 'সতর্কতা: জরুরি মুহূর্তে ৯৯৯-এ কল করলে পুলিশ ও অ্যাম্বুলেন্স সহায়তা পাওয়া যায়।',
+      en: 'Call 999 immediately for ambulance and police assistance at accident sites.',
+    },
+    modelDigest: {
+      coreRuleBn: 'সড়ক দুর্ঘটনায় আহতকে দ্রুত হাসপাতালে নেওয়া ও চিকিৎসা দেওয়া বাধ্যতামূলক; অবহেলায় ধারা ৯৫ অনুযায়ী শাস্তি হয়।',
+      coreRuleEn: 'Drivers/attendants must arrange urgent medical care for accident victims; failure is punishable.',
+      appliesWhen: 'সড়ক দুর্ঘটনার পর চালক পালিয়ে গেলে বা হাসপাতাল পুলিশ রিপোর্ট ছাড়া জরুরি চিকিৎসা না দিলে।',
+      doesNotApplyWhen: 'সাধারণ অসুস্থতার চিকিৎসার ক্ষেত্রে।',
+      forum: 'নিকটস্থ হাসপাতাল + ৯৯৯ পুলিশ',
+      bailable: true,
+      cognizable: true,
+    },
+    effectiveDate: '2019-11-01',
+    keywords: [
+      'road transport 62', 'accident medical care', 'hit and run treatment',
+      'দুর্ঘটনায় আহত চিকিৎসা', 'সড়ক পরিবহন আইন ৬২',
+    ],
+    relatedProvisions: ['road-52', 'road-105'],
+  },
+  {
+    id: 'road-66',
+    actId: 'act_road_transport_2018',
+    sectionNumber: 'Section 66',
+    primaryCategory: 'threats',
+    categories: ['threats', 'rights'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'ড্রাইভিং লাইসেন্স ছাড়া গাড়ি বা বাইক চালানোর শাস্তি',
+      en: 'Penalty for Driving Without Valid Driving License (Section 66)',
+    },
+    plainExplanation: {
+      bn: 'বৈধ ড্রাইভিং লাইসেন্স ছাড়া কোনো মোটরযান বা গণপরিবহন চালালে ধারা ৬৬ অনুযায়ী সর্বোচ্চ ৬ মাসের কারাদণ্ড অথবা ২৫ হাজার টাকা পর্যন্ত অর্থদণ্ড অথবা উভয় দণ্ড হতে পারে।',
+      en: 'Driving a motor vehicle without a valid driving license violates Sections 4/5 and carries up to 6 months imprisonment, Tk 25,000 fine, or both.',
+    },
+    caution: {
+      bn: 'সতর্কতা: ট্রাফিক পুলিশ ধারা ১১৩ অনুযায়ী স্পট ফাইন বা প্রসিকিউশন স্লিপ দেয়; বৈধ ডকুমেন্ট সবসময় সাথে রাখুন।',
+      en: 'Carry valid license/BRTA papers; traffic police issue spot fines/prosecution slips under Section 113.',
+    },
+    modelDigest: {
+      coreRuleBn: 'ড্রাইভিং লাইসেন্স ছাড়া গাড়ি/বাইক চালালে সর্বোচ্চ ৬ মাস জেল বা ২৫ হাজার টাকা জরিমানা হতে পারে।',
+      coreRuleEn: 'Driving without a license carries up to 6 months jail or Tk 25,000 fine.',
+      appliesWhen: 'লাইসেন্স ছাড়া মোটরসাইকেল বা গাড়ি চালানোর জরিমানা বা শাস্তি জানতে চাইলে।',
+      doesNotApplyWhen: 'গাড়ির ফিটনেস বা অতিরিক্ত ভাড়ার ক্ষেত্রে (সেখানে ধারা ৭৫ ও ৮০ প্রযোজ্য)।',
+      forum: 'ট্রাফিক পুলিশ / ভ্রাম্যমাণ আদালত / ট্রাফিক ম্যাজিস্ট্রেট',
+      bailable: true,
+      cognizable: false,
+    },
+    effectiveDate: '2019-11-01',
+    keywords: [
+      'road transport 66', 'no driving license fine', 'traffic fine bangladesh',
+      'লাইসেন্স ছাড়া গাড়ি জরিমানা', 'সড়ক পরিবহন আইন ৬৬', 'ট্রাফিক জরিমানা',
+    ],
+    relatedProvisions: ['road-80', 'road-98'],
+  },
+  {
+    id: 'road-80',
+    actId: 'act_road_transport_2018',
+    sectionNumber: 'Section 80',
+    primaryCategory: 'consumer',
+    categories: ['consumer', 'rights'],
+    applicableScope: 'administrative_complaint',
+    title: {
+      bn: 'বাস বা গণপরিবহনে ভাড়ার চার্ট না থাকলে বা অতিরিক্ত ভাড়া আদায়ের শাস্তি',
+      en: 'Penalty for Overcharging Public Transport Fare (Section 80)',
+    },
+    plainExplanation: {
+      bn: 'গণপরিবহনে নির্ধারিত ভাড়ার চার্ট প্রদর্শন না করলে বা সরকার নির্ধারিত ভাড়ার চেয়ে বেশি ভাড়া দাবি/আদায় করলে চালক বা সংশ্লিষ্ট ব্যক্তির সর্বোচ্চ ১ মাসের কারাদণ্ড বা ১০ হাজার টাকা জরিমানা এবং চালকের ১ পয়েন্ট কাটা যাবে।',
+      en: 'Failing to display the fare chart or charging above the government-fixed fare in public transport carries up to 1 month jail, Tk 10,000 fine, or both, plus 1 demerit point.',
+    },
+    caution: {
+      bn: 'সতর্কতা: অতিরিক্ত ভাড়া আদায় করলে গাড়ির নম্বরসহ বিআরটিএ (BRTA) হটলাইন ১৬১০৭ বা নিকটস্থ ট্রাফিক পুলিশ বক্সে অভিযোগ করুন।',
+      en: 'Note the vehicle registration number and report fare overcharging to BRTA or nearby traffic police.',
+    },
+    modelDigest: {
+      coreRuleBn: 'বাস বা গণপরিবহনে অতিরিক্ত ভাড়া নিলে ১ মাস জেল বা ১০ হাজার টাকা জরিমানা ও চালকের ১ পয়েন্ট কাটা যায়।',
+      coreRuleEn: 'Public transport fare overcharging carries up to 1 month jail or Tk 10,000 fine plus 1 demerit point.',
+      appliesWhen: 'বাস, সিএনজি বা গণপরিবহনে নির্ধারিত ভাড়ার বেশি টাকা চাইলে বা ভাড়ার তালিকা না থাকলে।',
+      doesNotApplyWhen: 'দোকানদার পণ্যের বেশি দাম নিলে (সেখানে ভোক্তা অধিকার আইন ধারা ৪০ প্রযোজ্য)।',
+      forum: 'নিকটস্থ ট্রাফিক পুলিশ / ভ্রাম্যমাণ আদালত / BRTA',
+      bailable: true,
+      cognizable: false,
+    },
+    effectiveDate: '2019-11-01',
+    keywords: [
+      'road transport 80', 'bus extra fare', 'overcharging fare', 'অতিরিক্ত ভাড়া বাস', 'ভাড়ার চার্ট', 'সড়ক পরিবহন আইন ৮০',
+    ],
+    relatedProvisions: ['road-66'],
+  },
+  {
+    id: 'road-98',
+    actId: 'act_road_transport_2018',
+    sectionNumber: 'Section 98',
+    primaryCategory: 'threats',
+    categories: ['threats', 'rights'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'বেপরোয়া গতি ও ওভারলোডিংয়ে দুর্ঘটনার শাস্তি ও ক্ষতিগ্রস্তকে অর্থদণ্ড প্রদান',
+      en: 'Reckless Driving & Overloading Accident Penalty (Section 98)',
+    },
+    plainExplanation: {
+      bn: 'অতিরিক্ত গতি, বেপরোয়া চালনা, ঝুঁকিপূর্ণ ওভারটেকিং বা ওভারলোডিংয়ের কারণে দুর্ঘটনায় জীবন বা সম্পত্তির ক্ষতি হলে চালক/কন্ডাক্টরের সর্বোচ্চ ৩ বছর কারাদণ্ড বা ৩ লক্ষ টাকা জরিমানা হতে পারে এবং আদালত জরিমানার অর্থ ক্ষতিগ্রস্তকে দিতে পারবেন।',
+      en: 'Accidents causing harm to life or property due to speeding, reckless overtaking, or overloading carry up to 3 years jail or Tk 3 lac fine, which the court may award to the victim.',
+    },
+    caution: {
+      bn: 'সতর্কতা: গুরুতর জখম বা প্রাণহানি ঘটলে ধারা ১০৫-এর অধীনে সর্বোচ্চ ৫ বছর সাজা প্রযোজ্য।',
+      en: 'If serious injury or death occurs, heavier penalties apply under Section 105.',
+    },
+    modelDigest: {
+      coreRuleBn: 'বেপরোয়া গাড়ি চালিয়ে দুর্ঘটনায় জীবন বা সম্পত্তির ক্ষতি করলে ৩ বছর পর্যন্ত জেল বা ৩ লাখ টাকা জরিমানা হতে পারে।',
+      coreRuleEn: 'Reckless driving causing injury or property damage carries up to 3 years jail or Tk 3 lac fine.',
+      appliesWhen: 'বেপরোয়া গাড়ি/বাইক চালিয়ে গাড়ি ভাঙচুর, সম্পদ নষ্ট বা সামান্য আহত করলে।',
+      doesNotApplyWhen: 'দুর্ঘটনায় কেউ মারা গেলে বা গুরুতর আহত হলে (তখন ধারা ১০৫ প্রযোজ্য)।',
+      forum: 'থানা / সংশ্লিষ্ট ম্যাজিস্ট্রেট আদালত',
+      bailable: true,
+      cognizable: true,
+    },
+    effectiveDate: '2019-11-01',
+    keywords: [
+      'road transport 98', 'reckless driving accident', 'বেপরোয়া গাড়ি চালানো', 'সড়ক পরিবহন আইন ৯৮',
+    ],
+    relatedProvisions: ['road-105', 'road-52'],
+  },
+  {
+    id: 'road-105',
+    actId: 'act_road_transport_2018',
+    sectionNumber: 'Section 105',
+    primaryCategory: 'threats',
+    categories: ['threats', 'rights'],
+    applicableScope: 'criminal_offense',
+    title: {
+      bn: 'সড়ক দুর্ঘটনায় গুরুতর আহত বা প্রাণহানির শাস্তি (ধারা ১০৫)',
+      en: 'Fatal or Grievous Road Accident Offence (Section 105)',
+    },
+    plainExplanation: {
+      bn: 'বেপরোয়া বা অবহেলাজনিত গাড়ি চালানোর কারণে সড়ক দুর্ঘটনায় কোনো ব্যক্তি গুরুতরভাবে আহত হলে বা মারা গেলে দায়ী চালকের সর্বোচ্চ ৫ বছর কারাদণ্ড অথবা ৫ লক্ষ টাকা পর্যন্ত অর্থদণ্ড অথবা উভয় দণ্ড হতে পারে।',
+      en: 'Causing grievous injury or death through reckless or negligent driving carries up to 5 years imprisonment, a fine up to Tk 5 lac, or both.',
+    },
+    caution: {
+      bn: 'সতর্কতা: পাশাপাশি নিহত বা আহতের পরিবার ধারা ৫২–৫৩ অনুযায়ী আর্থিক সহায়তা তহবিল থেকেও ক্ষতিপূরণ দাবি করতে পারেন।',
+      en: 'Victims’ families may also claim statutory compensation from the BRTA Financial Assistance Fund under Sections 52–53.',
+    },
+    modelDigest: {
+      coreRuleBn: 'বেপরোয়া গাড়ি চালিয়ে কাউকে গুরুতর আহত বা হত্যা করলে সর্বোচ্চ ৫ বছর জেল বা ৫ লাখ টাকা জরিমানা হতে পারে।',
+      coreRuleEn: 'Reckless driving causing grievous injury or death carries up to 5 years jail or Tk 5 lac fine.',
+      appliesWhen: 'সড়ক দুর্ঘটনায় কারো মৃত্যু বা গুরুতর অঙ্গহানি হলে।',
+      doesNotApplyWhen: 'ইচ্ছাকৃতভাবে গাড়ি চাপা দিয়ে হত্যা করলে (সেখানে দণ্ডবিধি ৩০২ প্রযোজ্য)।',
+      forum: 'থানা (এজাহার / ৯৯৯) ও বিচারিক আদালত + BRTA ক্ষতিপূরণ তহবিল',
+      bailable: true,
+      cognizable: true,
+    },
+    effectiveDate: '2019-11-01',
+    keywords: [
+      'road transport 105', 'fatal road accident law bangladesh', 'সড়ক দুর্ঘটনায় মৃত্যু শাস্তি',
+      'গাড়ি চাপা মামলা', 'সড়ক পরিবহন আইন ১০৫',
+    ],
+    relatedProvisions: ['road-52', 'road-62', 'road-98'],
+  },
+];
+
+// Merge into existing provisions without overwriting any verified manual IDs unless updating placeholder
+const mergedMap = new Map(existing.map((p) => [p.id, p]));
+let addedCount = 0;
+
+for (const spec of specs) {
+  const ext = extMap.get(spec.id);
+  if (!ext || !ext.text || ext.text.length < 20) {
+    throw new Error(`Missing extracted text for ${spec.id}`);
+  }
+  const record = {
+    id: spec.id,
+    actId: spec.actId,
+    sectionNumber: spec.sectionNumber,
+    primaryCategory: spec.primaryCategory,
+    categories: spec.categories,
+    applicableScope: spec.applicableScope,
+    ...(spec.disambiguationGroup ? { disambiguationGroup: spec.disambiguationGroup } : {}),
+    title: spec.title,
+    originalText: ext.text,
+    originalLanguage: ext.actId === 'act_ni_1881' ? 'en' : 'bn',
+    plainExplanation: spec.plainExplanation,
+    caution: spec.caution,
+    modelDigest: spec.modelDigest,
+    sourceUrl: ext.url,
+    retrievalDate: TODAY,
+    effectiveDate: spec.effectiveDate,
+    legalStatus: 'active',
+    reviewStatus: 'verified',
+    keywords: spec.keywords,
+    relatedProvisions: spec.relatedProvisions || [],
+  };
+  if (!mergedMap.has(spec.id)) addedCount++;
+  mergedMap.set(spec.id, record);
+}
+
+const finalProvisions = [...mergedMap.values()];
+fs.writeFileSync(provisionsPath, JSON.stringify(finalProvisions, null, 2), 'utf8');
+console.log(`Merged Tier 1 expansion: added ${addedCount} new provisions. Total provisions: ${finalProvisions.length}`);

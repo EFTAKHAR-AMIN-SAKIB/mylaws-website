@@ -1,52 +1,67 @@
 import type { AndroidReleaseManifest, PackState } from '@/types/contracts';
+import corpusVersion from './corpus/version.json';
 
 export const legalPackManifest: PackState = {
-  id: 'bd-release-2026-11-01.1',
+  id: `bd-release-${corpusVersion.corpusVersion}`,
   modelVersion: 'deterministic-statutory-v2',
-  legalVersion: '2026.11.01-fundamental-rights-whistleblower-complete',
-  indexVersion: 'fts-bm25-v2',
+  // Always the compiled corpus version (src/data/corpus/version.json), never a hand-typed copy.
+  legalVersion: corpusVersion.corpusVersion,
+  indexVersion: 'fts-bm25-v3',
   templateVersion: 'templates-v2',
   status: 'ready',
   compatible: true,
   coverage: [
-    '1,046 statutory provisions across 7 core categories from 49 Bangladesh statutes',
-    'Labour Act 2006, Labour Rules 2015 & RMG Minimum Wages (Wages, retrenchment, maternity, working hours)',
-    'The Penal Code 1860, CrPC 1898, Police Act 1861, Arms Act 1878 & Narcotics 2018 (Crimes, GD, arrest, bail)',
-    'Cyber Protection Act 2026, Pornography Control Act 2012, Copyright Act 2023 & BTRC Directives (Cyber extortion, piracy, telecom)',
-    'Consumers’ Right Protection Act 2009, Food Safety Act 2013, BSTI Act 2018, Drugs Control 1982 & E-commerce Guidelines 2021',
-    'Land Crime Act 2023, SRA 1877, Rent Control 1991, Real Estate Act 2010, Acquisition 2017 & Partition Act 1893',
-    'Family Courts Act 2023, MFLO 1961, Domestic Violence Act 2010, Dowry 2018, Parents Care 2013, Children Act 2013, Succession 1925 & Special Marriage 1872',
-    'Constitution of Bangladesh 1972 (Fundamental Rights), Legal Aid Act 2000, Whistleblower Protection Act 2011 & Supreme Court BLAST Guidelines'
+    '1,736 statutory & Supreme Court provisions across 7 core categories from 115 Bangladesh statutes',
+    'Threats & Criminal Reforms (Tier 14): CrPC 2026 Amendment (act-1640: arrest memo, 24h family/12h lawyer access s.46A, digital arrest boards ss.46B–C, medical exam s.46E, necessity-based s.54/54A, 15d remand medical exam s.167(2A), shown-arrest hearing s.167A, interim discharge s.173A, 60-wd investigation s.173B), Nari o Shishu 2026 (s.24A/26A/32B), Narcotics 2026 (s.36A/39), Acid Crime 2002, Speedy Trial Acts 2002 (act-888 & act-896), Anti-Terrorism 2009/2026, Mobile Court 2009 (2-yr cap), Special Powers 1974, Explosive Substances 1908, Fire Prevention 2003 & Food Hoarding 2023',
+    'Digital Expansion (Tier 13): Consolidated Telecom Regulation Act 2001/2026 (act-1680: Online Complaint s.59A, AI voice cloning s.70(3), SIM/device surveillance s.71(2), CDR protection s.72A, s.66A, bail s.77, lawful interception safeguards ss.97A–97B), ICT Act 2006 e-contracts & digital signatures (ss.5–9, 13–17, 64–65, Cyber Tribunal s.68, safe harbor s.79; repealed ss.54/56/57 flagged), Cyber Protection Act 2026 procedure/blocking/search/bail (ss.8, 19, 23, 26, 31–46), & BTRC 10-SIM limit + NEIR (*16161#/16002)',
+    'Land Reforms 2023 (60 bigha, benami ban, tebhaga/borga), Agricultural Land Protection 2026, Enforced Disappearance 2026, Human Trafficking 2026, BMDC 2010 & Clinics 1982, Tobacco 2026 (100m buffer), Labour WPPF 5% (80:10:10) & Trade Union 196A, and 2009 Supreme Court Sexual Harassment Guidelines',
+    'Prevention of Gambling Act 2026 (online betting/ads/wallet freeze), Personal Data Protection Act 2026 (consent, erasure, breach, fines), Customs Act 2023 (baggage/DM detention/appeals), Money Laundering Act 2012 & FERA 1947 (BFIU freeze, hundi), Cooperative Societies Act 2001 & DMP Ordinance 1976',
+    'Legal Aid Services Act 2000 (mandatory pre-case mediation s.21B & enforceable decree settlement s.21C), NI Act 2026 (s.141 Joint Sessions trial), Nari o Shishu s.9B, Stamp Act 1899, Court-Fees Act 1870, Easements Act 1882 (landlocked right of way & 20-yr prescription), SAT 1950 (7-yr khaikhalashi & diluvion) & CPC/CrPC revision/execution',
+    'Cyber Protection Act 2026 (replacing repealed 2025 Ordinance), Pourashava Act 2009, Public Service Act 2018 (retirement 59/60, arrest s.41, pensions), Partnership Act 1932 (s.69 unregistered suit bar) & NHRC Act 2026 (interim orders, 3m magistrate recovery)',
+    'Union Parishad & City Corporation Acts 2009 (Citizen Charters, holding tax & clinic reg), VAT & SD Act 2012 (BIN, Mushak-6.3, 3-month refunds), Bank Company Act 1991 (Nominees, 10-yr unclaimed deposits, Willful Defaulters), Deposit Protection Act 2026 (2 lakh BDT, 7-day payout), Insurance Act 2010 (+5% penalty interest >90d, 2-yr incontestability) & Labour (Amendment) Act 2026 (120d maternity, 13d festival holidays, 12m wage/PF claims)',
+    'Income Tax Act 2023 (Finance Act 2026 consolidated), Companies Act 1994 (incl. OPC s.392B), Arbitration Act 2001, Building Construction Act 1952 (BNBC), NID Act 2010 (EC), Passport Order 1973, Shariat Act 1937, Muslim Marriage Reg 1974, Transfer of Property Act usufruct gifts (s.122A–B) & Disability Rights Act 2013',
+    'Complete Constitution of Bangladesh 1972 (All 153 active Articles across Parts I–XI: Fundamental Rights, State Principles, Judiciary, Parliament, Elections, Emergency)',
+    'Drugs & Cosmetics Act 2023, Overseas Employment & Migrants Act 2013, Artha Rin Adalat Ain 2003, Microcredit Regulatory Authority Act 2006, Village Courts Act 2006 (3 lakh BDT) & Administrative Tribunals Act 1980',
+    'Evidence Act 1872 (Police confession bars s.24–26, 2022 Digital Evidence s.45A/65A/65B/85A), CPC 1908 (Jurisdiction, Res Judicata, Govt Notice s.80, Mediation s.89A, Revision s.115), Environment Conservation Act 1995 & ACC Act 2004',
+    'Labour Act 2006, EPZ Labour Act 2019, Labour Rules 2015 & RMG Minimum Wages (Wages, retrenchment, maternity, working hours)',
+    'The Penal Code 1860, CrPC 1898, Nari o Shishu Act 2000, Torture Prevention 2013, Road Transport 2018 & Police Act 1861',
+    'Cyber Protection Act 2026, Pornography Control Act 2012, Copyright Act 2023, ICT Act 2006 (e-contracts/digital signatures) & BTRC Directives (10-SIM cap, NEIR, *16001#, DND)',
+    'Consumers’ Right Protection Act 2009, NI Act 1881 (Cheque Dishonour), Contract Act 1872, Food Safety 2013, BSTI 2018 & E-commerce 2021',
+    'Land Crime Act 2023, SAT Act 1950 (Mutation & Pre-emption), Power of Attorney 2012, Registration 1908, SRA 1877, Rent Control 1991 & Real Estate 2010',
+    'Family Courts 2023, MFLO 1961, Hindu Marriage 2012 & Property 1937, Christian Marriage 1872, Divorce 1869, Birth & Death 2004, RTI 2009 & Limitation 1908'
   ],
-  sizeBytes: 2500000,
-  freeBytesRequired: 5000000,
-  completedBytes: 2500000,
+  // Size of public/packs/mylaws_corpus_latest.json (checked within 10% by tests/api.test.ts).
+  sizeBytes: 10008208,
+  freeBytesRequired: 25000000,
+  completedBytes: 10008208,
   error: null,
 };
 
+/**
+ * The APK offered on /download. There is no release keystore yet, so the build is signed with the
+ * Android debug key and offered as a preview for direct download. It is not a Play Store release.
+ * fileSizeBytes and sha256Checksum are checked against public/downloads/<file> by
+ * tests/audit_regression.test.ts whenever the file is present.
+ */
 export const androidReleaseManifest: AndroidReleaseManifest = {
-  version: '1.0.0-preview',
-  versionCode: 1,
-  releaseDate: '2026-11-01',
-  status: 'available',
-  apkUrl: '/downloads/mylaws-v1-preview.apk',
-  fileSizeBytes: 10335330, // 10.3 MB
-  sha256Checksum: 'b7b95f475a836ed1d6ba39d4d7e116989126a588c99a8412cccbd3a6563f5445',
+  version: '1.1.0',
+  versionCode: 2,
+  releaseDate: '2026-12-05',
+  status: 'preview',
+  signing: 'debug',
+  distribution: 'direct_download_preview',
+  apkUrl: '/downloads/MyLaws-1.1.0-preview-debug.apk',
+  fileSizeBytes: 75763519,
+  sha256Checksum: 'ca8564e774ede04d3ff4e35f3ee2741ae519482d218c6d22cfe5a889dcaff76e',
   minimumAndroidVersion: 'Android 8.0 (API level 26)',
-  recommendedRam: 'Ultra-lightweight: Runs smoothly on low-end devices with minimal RAM (1 GB / 2 GB), as well as standard 4 GB devices',
-  testedDevices: [
-    'Pixel 6 / 7 / 8 (Android 14 & 15) - Full Jetpack Compose & Noto Bengali typography verified',
-    'Samsung Galaxy A14 / A04 & Budget Entry Devices (1 GB / 2 GB / 4 GB RAM) - Tested UI & PDF generation',
-    'Xiaomi Redmi Go & Entry-Level Smartphones (1 GB / 2 GB RAM) - Tested low-memory FTS search',
-    'Android Studio Emulator (API 26 to API 35, x86_64)',
-  ],
+  recommendedRam: 'Not yet measured on low-RAM phones',
+  // Only devices this exact build was actually run on. None yet: automated tests only.
+  testedDevices: [],
   changeLog: [
-    'Phase 1: Full bilingual Jetpack Compose interface with Noto Bengali typography & zero layout shift',
-    'Action Checklist: Dynamic state persistence with undo capability and evidence preservation tips',
-    'Offline Corpus: 1,046 statutory provisions across 49 Bangladesh Acts pre-indexed with FTS-BM25 v2',
-    'Draft Studio: 10 standardized statutory legal templates (GD, DIFE, Domestic Violence, Family Court, Land Crime, SRA 9, Mutation, NI Act 138, Bail)',
-    'Ultra-low RAM optimization: Memory footprint < 45 MB RSS, smooth operation on 1 GB / 2 GB budget smartphones',
-    'Deterministic service contracts matching web backend API schema with zero cloud tracking',
-    'Multi-page print-ready A4 PDF rendering with embedded Bengali font support',
+    'Online answers come from the same checked service as the website (sign-in needed); without sign-in or internet the app answers from the law pack on the phone.',
+    'Bundled law pack: the same corpus as the website (115 Acts, 1,736 provisions), with its version and hash shown in Downloads.',
+    'Sign-in through Firebase with secure session storage; account deletion removes your data on the server.',
+    'Option to keep or not keep your questions in your account history.',
+    'Preview build: signed with a development (debug) key, not published on Google Play.',
   ],
 };

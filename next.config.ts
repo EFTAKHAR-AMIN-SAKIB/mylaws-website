@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Server code reads the corpus with fs at runtime (src/data/legal.generated.ts), and the dense retrieval
+  // index too (src/lib/hybridRetrieval.ts; optional, without it retrieval is BM25 + subword). Ship them
+  // with every server function.
+  outputFileTracingIncludes: {
+    '/**': ['./src/data/corpus/provisions.json', './src/data/corpus/acts.json', './src/data/corpus/version.json'],
+    '/api/answer': ['./src/data/corpus/semantic_index.json'],
+    '/api/translate': ['./src/data/corpus/semantic_index.json'],
+  },
   redirects: async () => [
     {
       source: "/application",
@@ -17,10 +25,14 @@ const nextConfig: NextConfig = {
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "X-Frame-Options", value: "DENY" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
       ],
     },
     {
-      source: "/api/:path*",
+      // Personal/dynamic APIs are never cached. /api/sources serves the immutable, versioned corpus
+      // and sets its own CDN-friendly Cache-Control + ETag.
+      source: "/api/:path((?!sources).*)",
       headers: [
         { key: "Cache-Control", value: "no-store, max-age=0" },
       ],

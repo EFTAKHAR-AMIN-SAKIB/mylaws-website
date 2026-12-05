@@ -1,0 +1,415 @@
+{
+  "status": 200,
+  "body": {
+    "schemaVersion": 1,
+    "answerId": "contract_req",
+    "mode": "online",
+    "status": "completed",
+    "questions": [],
+    "userFacts": [
+      {
+        "fieldId": "issue_type",
+        "value": "land_dispossession_recovery",
+        "status": "user_confirmed",
+        "provenance": "intent_classification"
+      }
+    ],
+    "checklist": [
+      {
+        "id": "step-land-disp-1",
+        "text": "Safeguard documentary proof of prior peaceful possession (utility bills, tax receipts, rent rolls, photos).",
+        "sourceIds": [
+          "sra-9"
+        ],
+        "condition": "Proof of prior possession required"
+      },
+      {
+        "id": "step-land-disp-2",
+        "text": "Lodge an urgent petition before the Executive Magistrate Court under Section 145 CrPC to maintain public peace.",
+        "sourceIds": [
+          "crpc-145",
+          "land-crime-8"
+        ]
+      },
+      {
+        "id": "step-land-disp-3",
+        "text": "Institute a summary suit for recovery of possession under Section 9 of the Specific Relief Act 1877 within 6 months.",
+        "sourceIds": [
+          "sra-9",
+          "sra-8"
+        ],
+        "condition": "6-month statutory limit under Section 9"
+      },
+      {
+        "id": "step-land-disp-4",
+        "text": "Contact National Legal Aid (16699) to obtain free legal assistance and panel counsel.",
+        "sourceIds": [
+          "legalaid-16"
+        ],
+        "officeId": "bd-national-legal-aid"
+      }
+    ],
+    "explanation": [
+      {
+        "text": "Under Section 9 of the Specific Relief Act 1877, any person dispossessed of immovable property without consent and otherwise than in due course of law may recover possession within 6 months based purely on prior peaceful possession, without needing to establish title.",
+        "sourceIds": [
+          "sra-9",
+          "sra-8"
+        ]
+      },
+      {
+        "text": "Under Section 8 of the Land Crime Prevention and Redress Act 2023, forcibly dispossessing anyone from their home or land without due process of law constitutes a punishable statutory offense.",
+        "sourceIds": [
+          "land-crime-8"
+        ]
+      },
+      {
+        "text": "Under Section 145 of the CrPC, Executive Magistrates possess statutory authority to maintain peace and preserve possession pending adjudication by civil courts.",
+        "sourceIds": [
+          "crpc-145"
+        ]
+      }
+    ],
+    "limitations": [
+      "Suits under Section 9 of the Specific Relief Act must be filed strictly within 6 months of dispossession; otherwise, regular title-based suits under Section 8 are required."
+    ],
+    "sourcePackVersion": "2026.12.05-tier14-digest-placeholders-removed",
+    "allowedDraftOptions": [],
+    "problemSummary": {
+      "identifiedIssue": "Unlawful Dispossession & Recovery of Possession",
+      "understanding": "You described a dispute over possession of land or a house. If someone is put out of their property without their consent and not through due legal process, the law gives ways to recover possession.",
+      "additionalInfoNeeded": []
+    },
+    "plainLanguageExplanation": {
+      "heading": "Specific Relief Act 1877 (Sections 8 & 9) and Land Crime Prevention and Redress Act 2023 (Section 8)",
+      "meaning": "In plain language, kicking anyone out of their peaceful home without a court decree is illegal. Under Section 9 of the Specific Relief Act, you can sue in civil court within 6 months to recover possession based on prior occupation alone, without having to prove title deeds first. You can also petition the Executive Magistrate under Section 145 CrPC.",
+      "userRightsAndOptions": [
+        "Statutory right to recover possession within 6 months under Section 9.",
+        "Emergency petition before Executive Magistrate under Section 145 CrPC.",
+        "Criminal redress under Section 8 of the Land Crime Prevention and Redress Act 2023."
+      ],
+      "whatToDoNext": "Safeguard proof of possession (utility bills, receipts) and seek prompt counsel through a civil advocate or National Legal Aid (16699) to file under Section 145 CrPC and Section 9 SRA."
+    },
+    "engineProvenance": "online_guided_fallback",
+    "relevantProvisions": [
+      {
+        "id": "rent-control-13",
+        "category": "land",
+        "primaryCategory": "land",
+        "categories": [
+          "land"
+        ],
+        "applicableScope": "private_dispute",
+        "actId": "act_premises_rent_1991",
+        "act": {
+          "en": "Premises Rent Control Act, 1991",
+          "bn": "বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১"
+        },
+        "section": "Section 13",
+        "title": {
+          "bn": "ভাড়া আদায়ের লিখিত রসিদ প্রদান (ধারা 13)",
+          "en": "Landlord Obligation to Provide Signed Written Rent Receipt (Section 13)"
+        },
+        "quote": "১৩৷ (১) ভাড়াটিয়া কর্তৃক ভাড়া পরিশোধ করা হইলে বাড়ী-মালিক তত্ক্ষণাত্ ভাড়া প্রাপ্তির একটি রশিদ বিধি দ্বারা নির্ধারিত ফরমে স্বাক্ষর করিয়া ভাড়াটিয়াকে প্রদান করিবেন৷ \n(২) বাড়ী-মালিক ভাড়ার রশিদের একটি চেকমুড়ি সংরক্ষণ করিবেন৷",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30643.html",
+        "checkedOn": "2026-11-01",
+        "effectiveDate": "1991-03-23",
+        "legalStatus": "active",
+        "reviewStatus": "verified",
+        "contentHash": "177f21b42acc4fac0f928aed626f3a5a513ed85ee9c6b5a932f26b4ec8af5596",
+        "explanation": {
+          "bn": "ভাড়া পরিশোধ করার সাথে সাথে বাড়িওয়ালা স্বাক্ষরিত লিখিত ভাড়ার রসিদ দিতে আইনত বাধ্য, যাতে টাকার অঙ্ক ও মাসের উল্লেখ থাকবে।",
+          "en": "Mandates that the landlord must immediately issue a signed written rent receipt upon receiving rent payment, specifying period and amount."
+        },
+        "caution": {
+          "bn": "রসিদ না দেওয়া ধারা ২৭ অনুযায়ী দণ্ডনীয় অপরাধ (দ্বিগুণ জরিমানা)। প্রমাণ ছাড়া নগদ টাকা পরিশোধ করবেন না; ব্যাংক বা এমএফএস ব্যবহার করুন।",
+          "en": "Failure to issue receipt is punishable under Section 27 with fine up to double rent. Always preserve written receipts or bank/MFS transfers."
+        },
+        "modelDigest": {
+          "coreRuleBn": "ভাড়া পরিশোধ করার সাথে সাথে বাড়িওয়ালা স্বাক্ষরিত লিখিত ভাড়ার রসিদ দিতে আইনত বাধ্য, যাতে টাকার অঙ্ক ও মাসের উল্লেখ থাকবে।",
+          "coreRuleEn": "Mandates that the landlord must immediately issue a signed written rent receipt upon receiving rent payment, specifying period and amount.",
+          "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
+        },
+        "keywords": [
+          "rent receipt mandatory",
+          "written rent receipt",
+          "bhara roshid",
+          "ভাড়ার রসিদ",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ১৩",
+          "rent-control-13",
+          "বাড়িওয়ালা প্রতি মাসে ভাড়া নিচ্ছে কিন্তু কোনো লিখিত রসিদ দেয় না",
+          "কোনো লিখিত রসিদ দেয় না",
+          "ভাড়া রসিদ দেয় না",
+          "রসিদ প্রদানের বাধ্যবাধকতা",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 13",
+          "premises rent act 13",
+          "rent control 13",
+          "বাড়িভাড়া ধারা 13",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন",
+          "tenant rights bangladesh",
+          "landlord tenant dispute",
+          "বাড়িভাড়া আইন"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30643.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30643.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "premises-rent-15",
+        "category": "land",
+        "primaryCategory": "land",
+        "categories": [
+          "land"
+        ],
+        "applicableScope": "private_dispute",
+        "actId": "act_premises_rent_1991",
+        "act": {
+          "en": "Premises Rent Control Act, 1991",
+          "bn": "বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১"
+        },
+        "section": "Section 15",
+        "title": {
+          "bn": "নিয়ন্ত্রকের ক্ষমতা ও দায়িত্ব (মানসম্মত ভাড়া নির্ধারণ) (ধারা 15)",
+          "en": "Powers and Duties of Rent Controller in Fixing Standard Rent (Section 15)"
+        },
+        "quote": "১৫৷ নিয়ন্ত্রক, বাড়ী-মালিক বা ভাড়াটিয়ার আবেদনের ভিত্তিতে, কোন বাড়ীর মানসম্মত ভাড়া নির্ধারণ করিবেন এবং এমনভাবে উহা নির্ধারণ করিবেন যেন উহার বাত্সরিক পরিমাণ বিধি দ্বারা নির্ধারিত পদ্ধতিতে স্থিরকৃত উক্ত বাড়ীর বাজার মূল্যের ১৫% শতাংশের সমান হয় :\nতবে শর্ত থাকে যে, যেক্ষেত্রে মানসম্মত ভাড়ার পরিমাণ Premises Rent Control Ordinance, 1986 (XXII of 1986) এর অধীন নির্ধারণ করা হইয়াছে সেক্ষেত্রে অনুরূপভাবে নির্ধারিত মানসম্মত ভাড়া, নিয়ন্ত্রক কর্তৃক সংশোধন বা পরিবর্তন না করা পর্যন্ত, এই ধারার অধীন নির্ধারিত মানসম্মত ভাড়া হিসাবে গণ্য হইবে৷",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30645.html",
+        "checkedOn": "2026-11-01",
+        "effectiveDate": "1991-03-23",
+        "legalStatus": "active",
+        "reviewStatus": "verified",
+        "contentHash": "daab3f7098f508501478961bc9d874a54c850a8edf0942f52487b661c777d7e6",
+        "explanation": {
+          "bn": "বাড়িওয়ালা বা ভাড়াটিয়ার আবেদনের প্রেক্ষিতে কন্ট্রোলার জমির মূল্য ও নির্মাণ ব্যয়ের সর্বোচ্চ ১৫% বার্ষিক হারে মানসম্মত ভাড়া নির্ধারণ করেন।",
+          "en": "Empowers the Controller, on application by landlord or tenant, to fix the standard rent of premises based on 15% per annum of market value plus taxes."
+        },
+        "caution": {
+          "bn": "মানসম্মত ভাড়া নির্ধারণের জন্য কন্ট্রোলার আদালতে আরজি দাখিল করতে হয়। আবেদন বিচারাধীন থাকা অবস্থায় উচ্ছেদ করা যায় না।",
+          "en": "Application must be formally filed before Rent Controller. Standard rent determination stays arbitrary eviction."
+        },
+        "modelDigest": {
+          "coreRuleBn": "বাড়িওয়ালা বা ভাড়াটিয়ার আবেদনের প্রেক্ষিতে কন্ট্রোলার জমির মূল্য ও নির্মাণ ব্যয়ের সর্বোচ্চ ১৫% বার্ষিক হারে মানসম্মত ভাড়া নির্ধারণ করেন।",
+          "coreRuleEn": "Empowers the Controller, on application by landlord or tenant, to fix the standard rent of premises based on 15% per annum of market value plus taxes.",
+          "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
+        },
+        "keywords": [
+          "fixing standard rent controller",
+          "15 percent market value rent",
+          "manshommoto bhara nirdharon",
+          "মানসম্মত ভাড়া নির্ধারণ",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ১৫",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 15",
+          "premises rent act 15",
+          "rent control 15",
+          "বাড়িভাড়া ধারা 15",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন",
+          "tenant rights bangladesh",
+          "landlord tenant dispute",
+          "বাড়িভাড়া আইন"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30645.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30645.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "premises-rent-27",
+        "category": "land",
+        "primaryCategory": "land",
+        "categories": [
+          "land"
+        ],
+        "applicableScope": "private_dispute",
+        "actId": "act_premises_rent_1991",
+        "act": {
+          "en": "Premises Rent Control Act, 1991",
+          "bn": "বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১"
+        },
+        "section": "Section 27",
+        "title": {
+          "bn": "রশিদ প্রদানে ব্যর্থতার দণ্ড (ধারা 27)",
+          "en": "Penalty for Failure to Issue Rent Receipt (Section 27)"
+        },
+        "quote": "২৭৷ যদি কোন বাড়ী-মালিক ধারা ১৩ এর বিধান অনুসারে ভাড়াটিয়াকে ভাড়া গ্রহণের লিখিত রশিদ প্রদানে অস্বীকার করেন বা ব্যর্থ হন, তাহা হইলে তিনি ভাড়াটিয়ার অভিযোগের ভিত্তিতে, আদায়কৃত টাকার দ্বিগুণ অর্থদণ্ডে দণ্ডনীয় হইবেন৷",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30657.html",
+        "checkedOn": "2026-11-01",
+        "effectiveDate": "1991-03-23",
+        "legalStatus": "active",
+        "reviewStatus": "verified",
+        "contentHash": "61a6969cc7832fa600738e4c2a511e98714d3ef69d56f93a157847174333588b",
+        "explanation": {
+          "bn": "ধারা ১৩ অনুযায়ী ভাড়া গ্রহণের লিখিত রসিদ দিতে অস্বীকৃতি বা ব্যর্থ হলে বাড়িওয়ালাকে গৃহীত ভাড়ার দ্বিগুণ পর্যন্ত অর্থদণ্ডে দণ্ডিত করা যাবে।",
+          "en": "Punishes a landlord who fails or refuses to issue a signed written rent receipt under Section 13, with fine up to double the amount received."
+        },
+        "caution": {
+          "bn": "ধারা ২৯ অনুযায়ী রসিদ না দেওয়ার ৬ মাসের মধ্যে কন্ট্রোলারের নিকট লিখিত অভিযোগ দাখিল করতে হবে।",
+          "en": "Statutory limitation: file complaint before Rent Controller within 6 months of refusal under Section 29."
+        },
+        "modelDigest": {
+          "coreRuleBn": "ধারা ১৩ অনুযায়ী ভাড়া গ্রহণের লিখিত রসিদ দিতে অস্বীকৃতি বা ব্যর্থ হলে বাড়িওয়ালাকে গৃহীত ভাড়ার দ্বিগুণ পর্যন্ত অর্থদণ্ডে দণ্ডিত করা যাবে।",
+          "coreRuleEn": "Punishes a landlord who fails or refuses to issue a signed written rent receipt under Section 13, with fine up to double the amount received.",
+          "deadline": "6 months",
+          "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
+        },
+        "keywords": [
+          "penalty failure issue receipt",
+          "rent receipt refusal fine",
+          "roshid na deyar dondo",
+          "রসিদ না দেওয়ার দণ্ড",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ২৭",
+          "ভাড়া রসিদ জরিমানা",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 27",
+          "premises rent act 27",
+          "rent control 27",
+          "বাড়িভাড়া ধারা 27",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন",
+          "tenant rights bangladesh",
+          "landlord tenant dispute",
+          "বাড়িভাড়া আইন"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30657.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30657.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "sra-9",
+        "category": "land",
+        "primaryCategory": "land",
+        "categories": [
+          "land",
+          "rights"
+        ],
+        "applicableScope": "private_dispute",
+        "disambiguationGroup": "land_possession_vs_topsoil",
+        "actId": "act_specific_relief_1877",
+        "act": {
+          "en": "Specific Relief Act, 1877",
+          "bn": "সুনির্দিষ্ট প্রতিকার আইন, ১৮৭৭"
+        },
+        "section": "Section 9",
+        "title": {
+          "bn": "স্থাবর সম্পত্তি থেকে অবৈধভাবে বেদখল ব্যক্তির দখল পুনরুদ্ধারের মামলা (ধারা 9)",
+          "en": "Suit by Person Dispossessed of Immoveable Property Without Consent (Section 9)"
+        },
+        "quote": "9. If any person is dispossessed without his consent of immoveable property otherwise than in due course of law, he or any person claiming through him may, by suit recover possession thereof, notwithstanding any other title that may be set up in such suit.\nNothing in this section shall bar any person from suing to establish his title to such property and to recover possession thereof.\nNo suit under this section shall be brought against the Government.\nNo appeal shall lie from any order or decree passed in any suit instituted under this section, nor shall any review of any such order or decree be allowed.",
+        "sourceLanguage": "en",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-36/section-24720.html",
+        "checkedOn": "2026-11-01",
+        "effectiveDate": "1877-05-01",
+        "legalStatus": "active",
+        "reviewStatus": "verified",
+        "contentHash": "e16c1ef689e3d1b773f0f83fe674e325408236119d5f69d0585c2fdc6d141718",
+        "explanation": {
+          "bn": "আইনবহির্ভূতভাবে বা বিনা সম্মতিতে জোরপূর্বক বেদখলকৃত ব্যক্তি মালিকানা প্রমাণ না করেই কেবল পূর্ববর্তী দখল প্রমাণের মাধ্যমে দখল ফিরে পাওয়ার সংক্ষিপ্ত মামলা করতে পারেন।",
+          "en": "Provides a summary civil remedy allowing any person dispossessed without consent otherwise than in due course of law to recover possession without proving title."
+        },
+        "caution": {
+          "bn": "বেদখল হওয়ার তারিখ থেকে অনধিক ৬ মাসের মধ্যে মামলা করতে হবে (তামাদি আইনের ৩ অনুচ্ছেদ)। সরকারের বিরুদ্ধে এই ধারায় মামলা চলে না। আদেশের বিরুদ্ধে আপিল বা রিভিউ নেই, কেবল সিভিল রিভিশন (Section 115 CPC) চলে।",
+          "en": "Limitation is strictly 6 months from dispossession under Article 3 of the Limitation Act, 1908. Court fee is half of ad valorem. No suit lies against Government; no appeal or review lies from order/decree."
+        },
+        "modelDigest": {
+          "coreRuleBn": "আইনবহির্ভূতভাবে বা বিনা সম্মতিতে জোরপূর্বক বেদখলকৃত ব্যক্তি মালিকানা প্রমাণ না করেই কেবল পূর্ববর্তী দখল প্রমাণের মাধ্যমে দখল ফিরে পাওয়ার সংক্ষিপ্ত মামলা করতে পারেন।",
+          "coreRuleEn": "Provides a summary civil remedy allowing any person dispossessed without consent otherwise than in due course of law to recover possession without proving title.",
+          "appliesWhen": "বৈধ সম্মতি ছাড়া বেদখল হওয়ার ৬ মাসের মধ্যে মালিকানা প্রমাণ ছাড়াই দ্রুত দখল ফেরত পেতে।",
+          "forum": "দেওয়ানি আদালত (তামাদি মাত্র ৬ মাস)",
+          "deadline": "6 months",
+          "doesNotApplyWhen": "বেদখল হওয়ার ৬ মাস পেরিয়ে গেলে (তখন ধারা ৮ এসআরএ-তে স্বত্ব প্রমাণের ১২ বছরের মামলা করতে হবে) বা সরকারের বিরুদ্ধে মামলায়।"
+        },
+        "keywords": [
+          "summary possession suit",
+          "section 9 sra",
+          "6 months dispossession",
+          "bedokhol mamla 6 mash",
+          "নির্দিষ্ট প্রতিকার আইন ধারা ৯",
+          "বেদখল ৬ মাস",
+          "নির্দিষ্ট প্রতিকার আইন ধারা 9",
+          "specific relief act 9",
+          "sra 9",
+          "specific relief section 9",
+          "সুনির্দিষ্ট প্রতিকার",
+          "specific relief act 1877",
+          "civil court remedy"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-36/section-24720.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-36/section-24720.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "sra-8",
+        "category": "land",
+        "primaryCategory": "land",
+        "categories": [
+          "land",
+          "rights"
+        ],
+        "applicableScope": "private_dispute",
+        "disambiguationGroup": "land_possession_vs_topsoil",
+        "actId": "act_specific_relief_1877",
+        "act": {
+          "en": "Specific Relief Act, 1877",
+          "bn": "সুনির্দিষ্ট প্রতিকার আইন, ১৮৭৭"
+        },
+        "section": "Section 8",
+        "title": {
+          "bn": "স্বত্বসহ সুনির্দিষ্ট স্থাবর সম্পত্তির দখল পুনরুদ্ধার (ধারা 8)",
+          "en": "Recovery of Specific Immoveable Property Based on Title (Section 8)"
+        },
+        "quote": "8. A person entitled to the possession of specific immoveable property may recover it in the manner prescribed by the Code of Civil Procedure.",
+        "sourceLanguage": "en",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-36/section-24719.html",
+        "checkedOn": "2026-11-01",
+        "effectiveDate": "1877-05-01",
+        "legalStatus": "active",
+        "reviewStatus": "verified",
+        "contentHash": "9f62bac2823e8adee48b8e459743f759676c65db9d4d2634b1f264c91566e2cd",
+        "explanation": {
+          "bn": "মালিকানা স্বত্বের অধিকারী ব্যক্তি সিপিসির বিধান অনুযায়ী উপযুক্ত দেওয়ানি আদালতে স্বত্ব সাব্যস্তপূর্বক জমির দখল পুনরুদ্ধারের মামলা করতে পারেন।",
+          "en": "Authorizes a person entitled to the possession of specific immovable property to recover it in the manner prescribed by the Code of Civil Procedure (CPC) based on title."
+        },
+        "caution": {
+          "bn": "তামাদি আইন ১৯০৮-এর ১৪২ ও ১৪৪ অনুচ্ছেদ অনুযায়ী মামলা দায়েরের তামাদির মেয়াদ ১২ বছর। সম্পত্তির মূল্যের ওপর অ্যাডভ্যালোরেম কোর্ট ফি পরিশোধ বাধ্যতামূলক।",
+          "en": "Limitation is strictly 12 years under Articles 142 and 144 of the Limitation Act, 1908. Requires payment of ad valorem court fees based on valuation."
+        },
+        "modelDigest": {
+          "coreRuleBn": "মালিকানা স্বত্বের অধিকারী ব্যক্তি সিপিসির বিধান অনুযায়ী উপযুক্ত দেওয়ানি আদালতে স্বত্ব সাব্যস্তপূর্বক জমির দখল পুনরুদ্ধারের মামলা করতে পারেন।",
+          "coreRuleEn": "Authorizes a person entitled to the possession of specific immovable property to recover it in the manner prescribed by the Code of Civil Procedure (CPC) based on title.",
+          "appliesWhen": "বৈধ মালিকানা (স্বত্ব) প্রমাণ করে বেদখল স্থাবর সম্পত্তির স্থায়ী দখল পুনরুদ্ধারের মামলা করতে (তামাদি ১২ বছর)।",
+          "forum": "দেওয়ানি আদালত (সহকারী জজ / যুগ্ম জেলা জজ)",
+          "deadline": "12 years",
+          "doesNotApplyWhen": "স্বত্ব ছাড়া কেবল ৬ মাসের মধ্যে দ্রুত দখল পুনরুদ্ধার (সেখানে ধারা ৯ এসআরএ প্রযোজ্য) বা ফৌজদারি জবরদখল (ভূমি অপরাধ আইন ধারা ৮)।"
+        },
+        "keywords": [
+          "recovery of immovable property",
+          "section 8 sra",
+          "title suit 12 years",
+          "jomir shotto dokhol",
+          "নির্দিষ্ট প্রতিকার আইন ধারা ৮",
+          "দখল পুনরুদ্ধার ১২ বছর",
+          "নির্দিষ্ট প্রতিকার আইন ধারা 8",
+          "specific relief act 8",
+          "sra 8",
+          "specific relief section 8",
+          "সুনির্দিষ্ট প্রতিকার",
+          "specific relief act 1877",
+          "civil court remedy"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-36/section-24719.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-36/section-24719.html; স্থিতি: active."
+        }
+      }
+    ],
+    "userQuota": {
+      "dailyLimit": 30,
+      "usedToday": 4,
+      "remaining": 26,
+      "canQuery": true
+    }
+  }
+}

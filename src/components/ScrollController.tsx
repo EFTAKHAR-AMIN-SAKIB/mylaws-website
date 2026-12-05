@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from './AppContext';
 import { ChevronUp, ArrowUp } from 'lucide-react';
+import { scrollBehavior } from '@/lib/motion';
 
 export function ScrollController() {
   const { lang, t } = useApp();
@@ -30,7 +31,7 @@ export function ScrollController() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: scrollBehavior(),
     });
   };
 

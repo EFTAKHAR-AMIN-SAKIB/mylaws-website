@@ -1,0 +1,64 @@
+{
+  "status": 200,
+  "body": {
+    "schemaVersion": 1,
+    "answerId": "contract_req",
+    "mode": "online",
+    "engineProvenance": "online_guided_fallback",
+    "status": "completed",
+    "questions": [],
+    "userFacts": [],
+    "checklist": [],
+    "explanation": [],
+    "limitations": [],
+    "sourcePackVersion": "2026.12.05-tier14-digest-placeholders-removed",
+    "allowedDraftOptions": [],
+    "isFollowUp": true,
+    "isOutOfScope": true,
+    "followUpResponse": {
+      "directAnswer": "Cooking and good recipes are always wonderful! Good food certainly makes every day better.\n\nWhile I can appreciate culinary questions, my core specialty is protecting your citizen rights in Bangladesh—including Consumer Protection laws against adulterated food, expired products, or false weight, as well as employment and property matters.\n\nWould you like to know more about consumer rights or any other legal protection?",
+      "keyPoints": [
+        "Labour & Wages: Labour Act 2006 for unpaid salary and termination relief.",
+        "Land & Property: Land Crime Prevention Act 2023 for grabbing & forged deeds.",
+        "Cyber & Privacy: Pornography Control Act & Cyber Security laws.",
+        "Consumer Protection: Consumers Rights Act 2009 (25% fine reward & remedies)."
+      ],
+      "suggestedNextStep": "Select any topic below or describe your situation in your own words.",
+      "suggestedTopics": [
+        {
+          "title": "💼 Unpaid Wages & Employment",
+          "query": "How to recover unpaid salary under Bangladesh Labour Act?"
+        },
+        {
+          "title": "🏡 Land Fraud & Property Disputes",
+          "query": "What is the legal remedy for land grabbing or forged deeds?"
+        },
+        {
+          "title": "🛡️ Cyber Blackmail & Fake Accounts",
+          "query": "How to report fake Facebook accounts or online blackmail?"
+        },
+        {
+          "title": "🛒 Consumer Fraud & Expired Goods",
+          "query": "How to file a consumer complaint for defective products?"
+        },
+        {
+          "title": "⚖️ Family Rights & Maintenance",
+          "query": "What are the legal procedures for child maintenance and dower?"
+        }
+      ],
+      "sourceIds": [
+        "constitution-31"
+      ]
+    },
+    "problemSummary": {
+      "identifiedIssue": "General Conversation & Legal Guidance",
+      "understanding": "Cooking and good recipes are always wonderful! Good food certainly makes every day better.\n\nWhile I can appreciate culinary questions, my core specialty is protecting your citizen rights in Bangladesh—including Consumer Protection laws against adulterated food, expired products, or false weight, as well as employment and property matters.\n\nWould you like to know more about consumer rights or any other legal protection?"
+    },
+    "userQuota": {
+      "dailyLimit": 30,
+      "usedToday": 4,
+      "remaining": 26,
+      "canQuery": true
+    }
+  }
+}

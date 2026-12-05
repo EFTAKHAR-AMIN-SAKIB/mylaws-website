@@ -187,7 +187,7 @@ export default function HomePage() {
       sections: t('সংবিধানের অনুচ্ছেদ ৩৩ ও লিগ্যাল এইড বিধিমালা', 'Constitution Article 33 & Legal Aid Rules'),
       remedies: [
         t('গ্রেফতারের কারণ জানা ও ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের নিকট উপস্থাপনের অধিকার', 'Constitutional safeguards: knowing charges and production within 24 hours'),
-        t('জাতীয় আইনগত সহায়তা সংস্থার (১৬৪৩০) মাধ্যমে নিখরচায় আইনজীবী নিয়োগ', 'Steps to obtain free government legal aid counsel via National Helpline 16430'),
+        t('জাতীয় আইনগত সহায়তা সংস্থার (১৬৬৯৯) মাধ্যমে নিখরচায় আইনজীবী নিয়োগ', 'Steps to obtain free government legal aid counsel via National Helpline 16699'),
         t('জেলা লিগ্যাল এইড কর্মকর্তার নিকট সহায়তার আনুষ্ঠানিক দরখাস্তের ফরম্যাট', 'Ready application draft for District Legal Aid Office eligibility screening'),
       ],
       sampleQuery: t(
@@ -216,13 +216,13 @@ export default function HomePage() {
         'No fabricated statutes or hallucinated legal advice. Every claim is strictly grounded in verified legislation from the official Bangladesh Code with verbatim quotations.'
       ),
       metrics: [
-        { value: t('১,০৪৬টি', '1,046+'), label: t('যাচাইকৃত ধারা', 'Sections') },
-        { value: t('৪৯টি', '49'), label: t('প্রধান আইন', 'Major Acts') },
+        { value: t('১,৭৩৬টি', '1,736'), label: t('যাচাইকৃত ধারা', 'Sections') },
+        { value: t('১১৫টি', '115'), label: t('প্রধান আইন', 'Major Acts') },
         { value: '100%', label: t('bdlaws লিঙ্ক', 'Official Link') },
       ],
       highlights: [
         t('বাংলাদেশ কোডের প্রামাণিক গেজেট ও ধারা থেকে হুবহু উদ্ধৃতি', 'Verbatim Bangladesh Code text & official gazette links'),
-        t('শ্রম, জমি, পারিবারিক, ভোক্তা ও সাইবারসহ ৪৯টি প্রধান আইন', 'Cross-referenced coverage across 49 Acts and 7 core domains'),
+        t('শ্রম, জমি, পারিবারিক, ভোক্তা ও সাইবারসহ ১১৫টি প্রধান আইন', 'Cross-referenced coverage across 115 Acts and 7 core domains'),
       ],
       ctaText: t('আইনি ডাটাবেজ অন্বেষণ করুন', 'EXPLORE LEGAL CORPUS'),
       ctaLink: '/sources',
@@ -247,7 +247,7 @@ export default function HomePage() {
       ],
       highlights: [
         t('প্রমাণ ও দালিলিক কাগজপত্র সংরক্ষণের সুনির্দিষ্ট দিকনির্দেশনা', 'Specific instructions for preserving essential evidence & documents'),
-        t('জরুরি হটলাইন (৯৯৯ / ১৬১০৪) ও সরকারি আইনি সহায়তা (১৬৪৩০)', 'Hotlines: DIFE (16104), Police (999), and Legal Aid (16430 / 16699)'),
+        t('জরুরি হটলাইন (৯৯৯ / ১৬১০৪) ও সরকারি আইনি সহায়তা (১৬৬৯৯)', 'Hotlines: DIFE (16104), Police (999), and Legal Aid (16699)'),
       ],
       ctaText: t('অনলাইন সহকারী ব্যবহার করুন', 'TRY ACTION ASSISTANT'),
       ctaLink: '/ask',
@@ -899,7 +899,7 @@ export default function HomePage() {
             <div className="mt-8 sm:mt-10 text-center">
               <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full border border-border-light/80 bg-surface-cardLight text-xs text-[#5A534A] font-hind shadow-2xs">
                 <ShieldCheck className="h-4 w-4 text-accent-light shrink-0" />
-                <span>{t('বাংলাদেশ কোডের ৪৯টি আইন ও ১,০৪৬টি যাচাইকৃত ধারা অন্তর্ভুক্ত।', 'Verified against 49 Bangladesh statutes and 1,046 provisions.')}</span>
+                <span>{t('বাংলাদেশ কোডের ১১৫টি আইন ও ১,৭৩৬টি যাচাইকৃত ধারা অন্তর্ভুক্ত।', 'Verified against 115 Bangladesh statutes and 1,736 provisions.')}</span>
                 <Link href="/sources" className="text-accent-light font-bold hover:underline ml-1">
                   {t('সকল আইন দেখুন →', 'Browse All Statutes →')}
                 </Link>
@@ -1181,7 +1181,7 @@ export default function HomePage() {
                       {currentAdvocate.isLegalAid && (
                         <div className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 text-[11px] font-hind flex items-center gap-1.5">
                           <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                          <span>{t('সরকারি বিনামূল্যে আইনি সহায়তা হটলাইন: ১৬৪৩০ / ১৬৬৯৯', 'Govt Free Legal Aid Hotline: 16430 / 16699')}</span>
+                          <span>{t('সরকারি বিনামূল্যে আইনি সহায়তা হটলাইন: ১৬৬৯৯', 'Govt Free Legal Aid Hotline: 16699')}</span>
                         </div>
                       )}
 
@@ -1251,7 +1251,7 @@ export default function HomePage() {
               <div className="p-5 sm:p-6 rounded-2xl border border-border-light bg-surface-light space-y-3.5 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-cinzel font-bold text-[#231F1C]">
                   <Smartphone className="h-5 w-5 text-accent-light" />
-                  <span>{t('জেটপ্যাক কম্পোজ অ্যান্ড্রয়েড অ্যাপ', 'Native Android Application')}</span>
+                  <span>{t('ফ্লাটার নেটিভ অ্যান্ড্রয়েড অ্যাপ', 'Native Android App (Flutter)')}</span>
                 </div>
                 <ul className="text-xs space-y-2 text-[#5A534A] font-hind">
                   <li className="flex items-start gap-2">
@@ -1292,8 +1292,8 @@ export default function HomePage() {
 
             <p className="text-xs sm:text-sm md:text-base text-secondary-light font-hind max-w-2xl mx-auto leading-relaxed">
               {t(
-                'বাংলাদেশ কোডের ১,০৪৬টি যাচাইকৃত ধারা এবং সরকারি ফরম্যাট অনুযায়ী প্রস্তুত খসড়া—সম্পূর্ণ বিনামূল্যে ও ১০০% ব্যক্তিগত গোপনীয়তায়। কোনো সাইন-আপ ছাড়াই শুরু করুন।',
-                'Verified against 1,046 Bangladesh Code sections with formal draft generation. Completely free, confidential, and instant without sign-up.'
+                'বাংলাদেশ কোডের ১,৭৩৬টি যাচাইকৃত ধারা এবং সরকারি ফরম্যাট অনুযায়ী প্রস্তুত খসড়া—সম্পূর্ণ বিনামূল্যে ও ১০০% ব্যক্তিগত গোপনীয়তায়। কোনো সাইন-আপ ছাড়াই শুরু করুন।',
+                'Verified against 1,736 Bangladesh Code sections with formal draft generation. Completely free, confidential, and instant without sign-up.'
               )}
             </p>
 
@@ -1330,7 +1330,7 @@ export default function HomePage() {
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-accent-light" />
-                {t('জাতীয় আইনি সহায়তা: ১৬৪৩০', 'Govt Legal Aid: 16430')}
+                {t('জাতীয় আইনি সহায়তা: ১৬৬৯৯', 'Govt Legal Aid: 16699')}
               </span>
             </div>
           </div>

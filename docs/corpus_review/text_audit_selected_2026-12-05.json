@@ -1,0 +1,133 @@
+{
+  "auditedAt": "2026-12-05",
+  "status": "selected",
+  "complete": true,
+  "checked": 17,
+  "of": 17,
+  "method": "word-bigram recall of originalText in the bdlaws section body (#sec-dec)",
+  "summary": {
+    "mismatch": 14,
+    "match": 3
+  },
+  "results": [
+    {
+      "id": "children-2013-100",
+      "actId": "act_children_2013",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1119/section-42812.html",
+      "verdict": "mismatch",
+      "score": 0.294
+    },
+    {
+      "id": "ict-54",
+      "actId": "act_ict_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-950/section-28865.html",
+      "verdict": "mismatch",
+      "score": 0
+    },
+    {
+      "id": "ict-56",
+      "actId": "act_ict_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-950/section-28867.html",
+      "verdict": "mismatch",
+      "score": 0
+    },
+    {
+      "id": "ict-57",
+      "actId": "act_ict_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-950/section-28868.html",
+      "verdict": "mismatch",
+      "score": 0
+    },
+    {
+      "id": "labour-100",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29427.html",
+      "verdict": "mismatch",
+      "score": 0.25
+    },
+    {
+      "id": "labour-108",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29435.html",
+      "verdict": "mismatch",
+      "score": 0.231
+    },
+    {
+      "id": "labour-109",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29436.html",
+      "verdict": "mismatch",
+      "score": 0.16
+    },
+    {
+      "id": "labour-121",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29448.html",
+      "verdict": "mismatch",
+      "score": 0.353
+    },
+    {
+      "id": "labour-122",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29449.html",
+      "verdict": "mismatch",
+      "score": 0.25
+    },
+    {
+      "id": "labour-123",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29450.html",
+      "verdict": "mismatch",
+      "score": 0.095
+    },
+    {
+      "id": "labour-124a",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-43728.html",
+      "verdict": "mismatch",
+      "score": 0.143
+    },
+    {
+      "id": "labour-22",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-30092.html",
+      "verdict": "mismatch",
+      "score": 0.095
+    },
+    {
+      "id": "labour-26",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29913.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-28",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29915.html",
+      "verdict": "mismatch",
+      "score": 0.081
+    },
+    {
+      "id": "labour-30",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29917.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-33",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29920.html",
+      "verdict": "match",
+      "score": 1
+    },
+    {
+      "id": "labour-99",
+      "actId": "act_labour_2006",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29981.html",
+      "verdict": "mismatch",
+      "score": 0.045
+    }
+  ]
+}

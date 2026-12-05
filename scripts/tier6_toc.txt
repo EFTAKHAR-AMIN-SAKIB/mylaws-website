@@ -1,0 +1,1811 @@
+
+=== ACT-11 ===
+/act-11/section-34407.html | Preamble
+/act-11/section-1944.html | 1. Title and extent of operation of the Code
+/act-11/section-1945.html | 2. Punishment of offences committed within Bangladesh
+/act-11/section-1946.html | 3. Punishment of offences committed beyond, but which by law may be tried within Bangladesh
+/act-11/section-19904.html | 4.Extension of Code to extra-territorial offences
+/act-11/section-1948.html | 5. Certain laws not to be affected by this Act
+/act-11/section-2001.html | 6. Definitions in the Code to be understood subject to exceptions
+/act-11/section-2002.html | 7. Sense of expression once explained
+/act-11/section-2003.html | 8. Gender
+/act-11/section-2004.html | 9. Number
+/act-11/section-2005.html | 10. “Man” “Woman”
+/act-11/section-2006.html | 11. “Person”
+/act-11/section-2007.html | 12. “Public”
+/act-11/section-2008.html | 13. [Omitted]
+/act-11/section-2009.html | 14. “Servant of the State”
+/act-11/section-2010.html | 15. [Repealed]
+/act-11/section-2011.html | 16. [Repealed]
+/act-11/section-8354.html | 17. “Government”
+/act-11/section-2013.html | 18. [Repealed]
+/act-11/section-2014.html | 19. “Judge”
+/act-11/section-2015.html | 20. “Court of justice”
+/act-11/section-2016.html | 21. “Public servant”
+/act-11/section-2017.html | 22. “Moveable property”
+/act-11/section-2109.html | 23. “Wrongful gain”
+/act-11/section-2110.html | “Wrongful loss”
+/act-11/section-2111.html | Gaining wrongfully. Losing wrongfully.
+/act-11/section-2112.html | 24. “Dishonestly”
+/act-11/section-2113.html | 25. “Fraudulently"
+/act-11/section-2114.html | 26. “Reason to believe”
+/act-11/section-2115.html | 27. Property in possession of wife, clerk or servant.
+/act-11/section-2116.html | 28. “Counterfeit”
+/act-11/section-2117.html | 29. “Document”
+/act-11/section-2118.html | 30. “Valuable security”
+/act-11/section-2119.html | 31. “A will”
+/act-11/section-2120.html | 32. Words referring to acts include illegal omissions
+/act-11/section-2121.html | 33. “Act” “Omission”
+/act-11/section-2122.html | 34. Acts done by several persons in furtherance of common intention
+/act-11/section-2123.html | 35. When such an act is criminal by reason of its being done with a criminal knowledge or intention
+/act-11/section-2124.html | 36. Effect caused partly by act and partly by omission
+/act-11/section-2125.html | 37. Co-operation by doing one of several Acts constituting an offence
+/act-11/section-2126.html | 38. Persons concerned in criminal act may be guilty of different offences
+/act-11/section-2127.html | 39. “Voluntarily”
+/act-11/section-2128.html | 40. “Offence”
+/act-11/section-2129.html | 41. “Special law”
+/act-11/section-2130.html | 42. “Local law”
+/act-11/section-2131.html | 43. “Illegal” “Legally bound to do”
+/act-11/section-2132.html | 44. “Injury”
+/act-11/section-2133.html | 45. “Life”
+/act-11/section-2134.html | 46. “Death”
+/act-11/section-2135.html | 47. “Animal”
+/act-11/section-2136.html | 48. “Vessel”
+/act-11/section-2143.html | 49. “Year” “Month”
+/act-11/section-2144.html | 50. “Section”
+/act-11/section-2145.html | 51. “Oath”
+/act-11/section-2146.html | 52. “Good faith”
+/act-11/section-2147.html | 52A. “Harbour”
+/act-11/section-2188.html | 53. Punishments
+/act-11/section-2189.html | 53A. Construction of reference to transportation
+/act-11/section-2190.html | 54. Commutation of sentence of death
+/act-11/section-2191.html | 55. Commutation of sentence of [ imprisonment ] for life
+/act-11/section-2192.html | 55A. Saving for President’s prerogative
+/act-11/section-2193.html | 56. [Repealed]
+/act-11/section-2194.html | 57. Fractions of terms of punishment
+/act-11/section-2195.html | 58. [Omitted]
+/act-11/section-2196.html | 59. [Omitted]
+/act-11/section-2197.html | 60. Sentence may be (in certain cases of imprisonment, wholly or partly rigorous or simple
+/act-11/section-2198.html | 61. [Repealed]
+/act-11/section-2199.html | 62. [Repealed]
+/act-11/section-2200.html | 63. Amount of fine
+/act-11/section-2201.html | 64. Sentence of imprisonment for non-payment of fine
+/act-11/section-2202.html | 65. Limit to imprisonment for non-payment of fine, when imprisonment and fine awardable
+/act-11/section-2203.html | 66. Description of imprisonment for non-payment of fine
+/act-11/section-2204.html | 67. Imprisonment for non-payment of fine, when offence punishable with fine only
+/act-11/section-2205.html | 68. Imprisonment to terminate on payment of fine
+/act-11/section-2206.html | 69. Termination of imprisonment on payment of propor-tional part of fine
+/act-11/section-2271.html | 70. Fine leviable within six years, or during imprisonment Death not to discharge property from liability
+/act-11/section-2272.html | 71. Limit of punishment of offence made up of several offences
+/act-11/section-2273.html | 72. Punishment of person guilty of one of several offences, the judgment stating that it is doubtful of which
+/act-11/section-2274.html | 73. Solitary confinement
+/act-11/section-2275.html | 74. Limit of solitary confinement
+/act-11/section-2276.html | 75. Enhanced punishment for certain offences under Chapter XII or Chapter XVII after previous conviction
+/act-11/section-2749.html | 76. Act done by a person bound, or by mistake of fact believing himself bound, by law
+/act-11/section-2750.html | 77. Act of judge when acting judicially
+/act-11/section-2751.html | 78. Act done pursuant to the judgment or order of Court
+/act-11/section-2752.html | 79. Act done by a person justified, or by mistake of fact believing himself justified, by law
+/act-11/section-2753.html | 80. Accident in doing a lawful act
+/act-11/section-2754.html | 81. Act likely to cause harm, but done without criminal intent and to prevent other harm
+/act-11/section-2755.html | 82. Act of a child under nine years of age
+/act-11/section-2756.html | 83. Act of a child above nine and under twelve of immature understanding
+/act-11/section-2757.html | 84. Act of a person of unsound mind
+/act-11/section-2758.html | 85. Act of a person incapable of judgment by reason of intoxication caused against his will
+/act-11/section-2759.html | 86. Offence requiring a particular intent or knowledge committed by one who is intoxicated
+/act-11/section-2760.html | 87. Act not intended and not known to be likely to cause death or grievous hurt, done by consent
+/act-11/section-2761.html | 88. Act not intended to cause death, done by consent in good faith for person’s benefit
+/act-11/section-2762.html | 89. Act done in good faith for benefit of child or insane person, by or by consent of guardian
+/act-11/section-2763.html | 90. Consent known to be given under fear or misconception
+/act-11/section-2764.html | Consent of insane person
+/act-11/section-2765.html | Consent of child
+/act-11/section-2766.html | 91. Exclusion of acts which are offences independently of harm caused
+/act-11/section-2767.html | 92. Act done in good faith for benefit of a person without consent
+/act-11/section-2768.html | 93. Communication made in good faith
+/act-11/section-2769.html | 94. Act to which a person is compelled by threats
+/act-11/section-2770.html | 95. Act causing slight harm
+/act-11/section-2771.html | 96. Things done in private defence
+/act-11/section-2772.html | 97. Right of private defence of the body and of property
+/act-11/section-2773.html | 98. Right of private defence against the act of a person of unsound mind, etc.
+/act-11/section-2774.html | 99. Acts against which there is no right private defence
+/act-11/section-2775.html | Extent to which the right may be exercised
+/act-11/section-2776.html | 100. When the right of private defence of the body extends to causing death
+/act-11/section-2777.html | 101. When such right extends to causing any harm other than death
+/act-11/section-2778.html | 102. Commencement and continuance of the right of private defence of the body
+/act-11/section-2779.html | 103. When the right of private defence of property extends to causing death
+/act-11/section-2780.html | 104. When such right extends to causing any harm other than death
+/act-11/section-2781.html | 105. Commencement and continuance of the right of private defence of property
+/act-11/section-2782.html | 106. Right of private defence against deadly assault when there is risk of harm to innocent person
+/act-11/section-2784.html | 107. Abetment of a thing
+/act-11/section-2786.html | 108A. Abetment in Bangladesh, of offences outside it
+/act-11/section-2785.html | 108. Abettor
+/act-11/section-2787.html | 109. Punishment of abetment if the act abetted is committed in consequence and where no express provision is made for its punishment.
+/act-11/section-2788.html | 110. Punishment of abetment if person abetted does act with different intention from that of abettor
+/act-11/section-2789.html | 111. Liability of abettor when one act abetted and different act done
+/act-11/section-2790.html | 112. Abettor when liable to cumulative punishment for act abetted and for act done
+/act-11/section-2791.html | 113. Liability of abettor for an effect caused by the act abetted different from that intended by the abettor
+/act-11/section-2792.html | 114. Abettor present when offence is committed
+/act-11/section-2793.html | 115. Abetment of offence punishable with death or imprisonment for life- if offence be not committed; if act causing harm be done in consequence
+/act-11/section-2794.html | 116. Abetment of offence punishable with imprisonment- if offence be not committed; if abettor or person abetted be a public servant whose duty it is to prevent offence
+/act-11/section-2795.html | 117. Abetting commission of offence by the public, or by more than ten persons
+/act-11/section-2796.html | 118. Concealing design to commit offence punishable with death or imprisonment for life- if offence be committed; if offence be not committed
+/act-11/section-2797.html | 119. Public servant concealing design to commit offence which it is his duty to prevent-
+/act-11/section-2798.html | if offence be committed;
+/act-11/section-2799.html | if offence be punishable with death, etc;
+/act-11/section-2800.html | if offence be not committed
+/act-11/section-2801.html | 120. Concealing design to commit offence punishable with imprisonment
+/act-11/section-2802.html | if offence be committed; if offence be not committed
+/act-11/section-2835.html | 120B. Punishment of criminal conspiracy
+/act-11/section-2834.html | 120A. Definition of criminal conspiracy.
+/act-11/section-2838.html | 121. Waging or attempting to wage war, or abeting waging of war, against Bangladesh
+/act-11/section-2839.html | 121A. Conspiracy to commit offences punishable by section 121.
+/act-11/section-2840.html | 122. Collecting arms, etc., with intention of waging war against Bangladesh
+/act-11/section-2841.html | 123. Concealing with intent to facilitate design to wage war
+/act-11/section-2842.html | 123A. Condemnation of the creation of the State, and advocacy of abolition of its sovereignty
+/act-11/section-2843.html | 124. Assaulting President, The Government, etc., with intent to compel or restrain the exercise of any lawful power
+/act-11/section-2844.html | 124A. Sedition
+/act-11/section-2845.html | 125. Waging war against any Asiatic Power in alliance with Bangladesh
+/act-11/section-2846.html | 126. Committing depredation on territories of Power at peace with Bangladesh
+/act-11/section-2847.html | 127. Receiving property taken by war or depredation mentioned in sections 125 and 126
+/act-11/section-2848.html | 128. Public servant voluntarily allowing prisoner of State or war to escape
+/act-11/section-2849.html | 129. Public servant negligently suffering such prisoner to escape
+/act-11/section-2850.html | 130. Aiding escape of, rescuing or harbouring such prisoner
+/act-11/section-2853.html | 131. Abetting mutiny, or attempting to seduce a soldier, sailor or airman from his duty
+/act-11/section-2854.html | 132. Abetment of mutiny, if mutiny is committed in consequence thereof
+/act-11/section-2855.html | 133. Abetment of assault by soldier, sailor or airman on his superior officer, when in execution of his office
+/act-11/section-2856.html | 134. Abetment of such assault, if the assault is committed
+/act-11/section-2857.html | 135. Abetment of desertion of soldier, sailor or airman
+/act-11/section-2858.html | 136. Harbouring deserter
+/act-11/section-2859.html | 137. Deserter concealed on board merchant vessel through negligence of master
+/act-11/section-2860.html | 138. Abetment of act of insubordination by soldier, sailor or airman
+/act-11/section-2861.html | 138A. [Repealed]
+/act-11/section-2862.html | 139. Persons subject to certain acts
+/act-11/section-2863.html | 140. Wearing garb or carrying token used by soldier, sailor or airman
+/act-11/section-2866.html | 141. Unlawful assembly
+/act-11/section-2867.html | 142. Being member of unlawful assembly
+/act-11/section-2868.html | 143. Punishment
+/act-11/section-2869.html | 144. Joining unlawful assembly, armed with deadly weapon
+/act-11/section-2870.html | 145. Joining or continuing in unlawful assembly, knowing it has been commanding to disperse
+/act-11/section-2871.html | 146. Rioting
+/act-11/section-2872.html | 147. Punishment for rioting
+/act-11/section-2873.html | 148. Rioting, armed with deadly weapon
+/act-11/section-2874.html | 149. Every member of unlawful assembly guilty of offence committed in prosecution of common object
+/act-11/section-2875.html | 150. Hiring, or conniving at hiring, of persons to join unlawful assembly
+/act-11/section-2876.html | 151. Knowingly joining or continuing in assembly of five or more persons after it has been commanded to disperse
+/act-11/section-2877.html | 152. Assaulting or obstructing public servant when suppressing riot, etc.
+/act-11/section-2878.html | 153. Wantonly giving provocation with intent to cause riot- if rioting be committed; if not committed
+/act-11/section-2879.html | 153A. Promoting enmity between classes
+/act-11/section-2880.html | 153B. Inducing students, etc. to take part in political activity
+/act-11/section-2881.html | 154. Owner or occupier of land on which an unlawful assembly is held
+/act-11/section-2882.html | 155. Liability of person for whose benefit riot is committed
+/act-11/section-2883.html | 156. Liability of agent of owner or occupier for whose benefit riot is committed
+/act-11/section-2884.html | 157. Harbouring persons hired for an unlawful assembly
+/act-11/section-2885.html | 158. Being hired to take part in an unlawful assembly or riot; or to go armed
+/act-11/section-2886.html | 159. Affray
+/act-11/section-2887.html | 160. Punishment for committing affray
+/act-11/section-2896.html | 161. Public servant taking gratification other than legal remuneration in respect of an official ac
+/act-11/section-2897.html | 162. Taking gratification, in order, by corrupt or illegal means, to influence public servant
+/act-11/section-2898.html | 163. Taking gratification, for exercise of personal influence with public servant
+/act-11/section-2899.html | 164. Punishment for abetment by public servant of offences defined in section 162 or 163
+/act-11/section-2901.html | 165A. Punishment for abetment of offences defined in sections 161 and 165
+/act-11/section-2902.html | 165B. Certain abettors excepted
+/act-11/section-2900.html | 165. Public servant obtaining valuable thing, without consideration, from person concerned in proceeding or business transacted by such public servant
+/act-11/section-2903.html | 166. Public servant disobeying law, with intent to cause injury to any person
+/act-11/section-2904.html | 167. Public servant framing an incorrect document with intent to cause injury
+/act-11/section-2905.html | 168. Public servant unlawfully engaging in trade
+/act-11/section-2906.html | 169. Public servant unlawfully buying or bidding for property
+/act-11/section-2907.html | 170. Personating a public servant
+/act-11/section-2908.html | 171. Wearing garb or carrying token used by public servant with fraudulent intent
+/act-11/section-2909.html | 171A. “Candidate”, “Electoral right” defined
+/act-11/section-2912.html | 171D. Personation at elections
+/act-11/section-2913.html | 171E. Punishment of bribery
+/act-11/section-2910.html | 171B. Bribery
+/act-11/section-2911.html | 171C. Undue influence at elections
+/act-11/section-2914.html | 171F. Punishment for undue influence or personation at an election
+/act-11/section-2915.html | 171G. False statement in connection with an election
+/act-11/section-2916.html | 171H. Illegal payments in connection with an election
+/act-11/section-2917.html | 171-I. Failure to keep election accounts
+/act-11/section-2925.html | 172. Absconding to avoid service of summons or other proceeding
+/act-11/section-2926.html | 173. Preventing service of summons or other proceeding or preventing publication thereof
+/act-11/section-2927.html | 174. Non-attendance in obedience to an order from public servant
+/act-11/section-2928.html | 175. Omission to produce document to public servant by person legally bound to produce it
+/act-11/section-2929.html | 176. Omission to give notice or information to public servant by person legally bound to give it
+/act-11/section-2930.html | 177. Furnishing false information
+/act-11/section-2931.html | 178. Refusing oath or affirmation when duly required by public servant to make it
+/act-11/section-2932.html | 179. Refusing to answer public servant authorized to question
+/act-11/section-2933.html | 180. Refusing to sign statement
+/act-11/section-2934.html | 181. False statement on oath or affirmation to public servant or person authorized to administer an oath or affirmation
+/act-11/section-2935.html | 182. False information with intent to cause public servant to use his lawful power to the injury of another person
+/act-11/section-2936.html | 183. Resistance to the taking of property by the lawful authority of a public servant
+/act-11/section-2937.html | 184. Obstructing sale of property offered for sale by authority of public servant
+/act-11/section-2938.html | 185. Illegal purchase or bid for property offered for sale by authority of public servant
+/act-11/section-2939.html | 186. Obstructing public servant in discharge of public functions
+/act-11/section-2940.html | 187. Omission to assist public servant when bound by law to give assistance
+/act-11/section-2941.html | 188. Disobedience to order duly promulgated by public servant
+/act-11/section-2942.html | 189. Threat of injury to public servant
+/act-11/section-2943.html | 190. Threat of injury to induce person to refrain from applying for protection to public servant
+/act-11/section-2960.html | 191. Giving false evidence
+/act-11/section-2961.html | 192. Fabricating false evidence
+/act-11/section-2962.html | 193. Punishment for false evidence
+/act-11/section-2963.html | 194. Giving or fabricating false evidence with intent to procure conviction of capital offence; if innocent person be thereby convicted and executed
+/act-11/section-2964.html | 195. Giving or fabricating false evidence with intent to procure conviction of offence punishable with imprisonment for life or imprisonment
+/act-11/section-2965.html | 196. Using evidence known to be false
+/act-11/section-2966.html | 197. Issuing or signing false certificate
+/act-11/section-2967.html | 198. Using as true a certificate known to be false
+/act-11/section-2968.html | 199. False statement made in declaration which is by law receivable as evidence
+/act-11/section-2969.html | 200. Using as true such declaration knowing it to be false
+/act-11/section-2970.html | 201. Causing disappearance of evidence of offence, or giving false information to screen offender- if a capital offence; if punishable with imprisonment for life; if punishable with less than ten years’ imprisonment
+/act-11/section-2971.html | 202. Intentional omission to give information of offence by person bound to inform
+/act-11/section-2972.html | 203. Giving false information respecting an offence committed
+/act-11/section-2973.html | 204. Destruction of document to prevent its production as evidence
+/act-11/section-2974.html | 205. False personation for purpose of act or proceeding in suit or prosecution
+/act-11/section-2975.html | 206. Fraudulent removal or concealment of property to prevent its seizure as forfeited or in execution
+/act-11/section-2976.html | 207. Fraudulent claim to property to prevent its seizure as forfeited or in execution
+/act-11/section-2977.html | 208. Fraudulently suffering decree for sum not due
+/act-11/section-2978.html | 209. Dishonestly making false claim in Court
+/act-11/section-2979.html | 210. Fraudulently obtaining decree for sum not due
+/act-11/section-2980.html | 211. False charge of offence made with intent to injure
+/act-11/section-2981.html | 212. Harbouring offender if a capital offence; if punishable with imprisonment for life, or with imprisonment
+/act-11/section-2982.html | 213. Taking gift, etc., to screen an offender from punishment- if a capital offence; if punishable with imprisonment for life, or with imprisonment
+/act-11/section-2983.html | 214. Offering gift or restoration of property in consideration of screening offender- if a capital offence; if punishable with imprisonment for life, or with imprisonment
+/act-11/section-2984.html | 215. Taking gift to help to recover stolen property, etc.
+/act-11/section-2987.html | 216B. [Omitted]
+/act-11/section-2985.html | 216. Harbouring offender who has escaped from custody or whose apprehension has been ordered- if a capital offence; if punishable with imprisonment for life, or with imprisonment
+/act-11/section-2986.html | 216A. Penalty for harbouring robbers or dacoits
+/act-11/section-2988.html | 217. Public servant disobeying direction of law with intent to save person from punishment or property from forfeiture
+/act-11/section-2989.html | 218. Public servant framing incorrect record or writing with intent to save person from punishment or property from forfeiture
+/act-11/section-2990.html | 219. Public servant in judicial proceeding corruptly making report, etc., contrary to law
+/act-11/section-2991.html | 220. Commitment for trial or confinement by person having authority who knows that he is acting contrary to law
+/act-11/section-2992.html | 221. Intentional omission to apprehend on the part of public servant bound to apprehend
+/act-11/section-2993.html | 222. Intentional omission to apprehend on the part of public servant bound to apprehend person under sentence or lawfully committed
+/act-11/section-2994.html | 223. Escape from confinement or custody negligently suffered by public servant
+/act-11/section-2995.html | 224. Resistance or obstruction by a person to his lawful apprehension
+/act-11/section-2998.html | 225B. Resistance or obstruction to lawful apprehension, or escape or rescue, in cases not otherwise provided for
+/act-11/section-2996.html | 225. Resistance or obstruction to lawful apprehension of another person
+/act-11/section-2997.html | 225A. Omission to apprehend, or sufferance of escape, on part of public servant, in cases not otherwise provided for
+/act-11/section-2999.html | 226. [Omitted]
+/act-11/section-3000.html | 227. Violation of condition of remission of punishment
+/act-11/section-3009.html | 228. Intentional insult or interruption to public servant sitting in judicial proceeding
+/act-11/section-3010.html | 229. Personation of a juror or assessor
+/act-11/section-3022.html | 230. “Coin” defined Bangladesh coin
+/act-11/section-3023.html | 231. Counterfeiting coin
+/act-11/section-3024.html | 232. Counterfeiting Bangladesh coin
+/act-11/section-3025.html | 233. Making or selling instrument for counterfeiting coin
+/act-11/section-3026.html | 234. Making or selling instrument for counterfeiting Bangladesh coin
+/act-11/section-3027.html | 235. Possession of instrument or material for the purpose of using the same for counterfeiting coin; if Bangladesh coin
+/act-11/section-3028.html | 236. Abetting in Bangladesh the counterfeiting out of Bangladesh of coin
+/act-11/section-3029.html | 237. Import or export of counterfeit coin
+/act-11/section-3030.html | 238. Import or export of counterfeits of Bangladesh coin
+/act-11/section-3031.html | 239. Delivery of coin, possessed with knowledge that it is counterfeit
+/act-11/section-3032.html | 240. Delivery of Bangladesh coin, possessed with knowledge that it is counterfeit
+/act-11/section-3033.html | 241. Delivery of coin as genuine, which, when first possessed, the deliverer did not know to be counterfeit
+/act-11/section-3034.html | 242. Possession of counterfeit coin by person who knew it to be counterfeit when he became possessed thereof
+/act-11/section-3035.html | 243. Possession of Bangladesh coin by person who knew it to be counterfeit when he became possessed thereof
+/act-11/section-3036.html | 244. Person employed in mint causing coin to be of different weight or composition from that fixed by law
+/act-11/section-3037.html | 245. Unlawfully taking coining instrument from mint
+/act-11/section-3038.html | 246. Fraudulently or dishonesty diminishing weight or altering composition of coin
+/act-11/section-3039.html | 247. Fraudulently or dishonestly diminishing weight or altering composition of Bangladesh coin
+/act-11/section-3040.html | 248. Altering appearance of coin with intent that it shall pass as coin of different description
+/act-11/section-3041.html | 249. Altering appearance of Bangladesh coin, with intent that it shall pass as coin of different description
+/act-11/section-3042.html | 250. Delivery of coin, possessed with knowledge that it is altered
+/act-11/section-3043.html | 251. Delivery of Bangladesh coin, possessed with knowledge that it is altered
+/act-11/section-3044.html | 252. Possession of coin by person who knew it to be altered when he became possessed thereof
+/act-11/section-3045.html | 253. Possession of Bangladesh coin by person who knew it to be altered when he became possessed thereof
+/act-11/section-3046.html | 254. Delivery of coin as genuine which, when first possessed, the deliverer did not know to be altered
+/act-11/section-3047.html | 255. Counterfeiting Government stamp
+/act-11/section-3048.html | 256. Having possession of instrument or material for counterfeiting Government stamp
+/act-11/section-3049.html | 257. Making or selling instrument for counterfeiting Government stamp
+/act-11/section-3050.html | 258. Sale of counterfeit Government stamp
+/act-11/section-3051.html | 259. Having possession of counterfeit Government stamp
+/act-11/section-3052.html | 260. Using as genuine a Government stamp known to be counterfeit
+/act-11/section-3053.html | 261. Effacing writing from substance bearing Government stamp, or removing from document a stamp used for it, with intent to cause loss to Government
+/act-11/section-3054.html | 262. Using Government stamp known to have been before used
+/act-11/section-3055.html | 263. Erasure of mark denoting that stamp has been used
+/act-11/section-3056.html | 263A. Prohibition of fictitious stamps
+/act-11/section-3060.html | 264. Fraudulent use of false instrument for weighing
+/act-11/section-3061.html | 265. Fraudulent use of false weight or measure
+/act-11/section-3062.html | 266. Being in possession of false weight or measure
+/act-11/section-3063.html | 267. Making or selling false weight or measure
+/act-11/section-3086.html | 268. Public nuisance
+/act-11/section-3087.html | 269. Negligent act likely to spread infection of disease dangerous to life
+/act-11/section-3088.html | 270. Malignant act likely to spread infection of disease dangerous to life
+/act-11/section-3089.html | 271. Disobedience to quarantine rule
+/act-11/section-3090.html | 272. Adulteration of food or drink intended for sale
+/act-11/section-3091.html | 273. Sale of noxious food or drink
+/act-11/section-3092.html | 274. Adulteration of drugs
+/act-11/section-3093.html | 275. Sale of adulterated drugs
+/act-11/section-3094.html | 276. Sale of drug as a different drug or preparation
+/act-11/section-3095.html | 277. Fouling water or public spring or reservoir
+/act-11/section-3096.html | 278. Making atmosphere noxious to health
+/act-11/section-3097.html | 279. Rash driving or riding on a public way
+/act-11/section-3098.html | 280. Rash navigation of vessel
+/act-11/section-3099.html | 281. Exhibition of false light, mark or buoy
+/act-11/section-3100.html | 282. Conveying person by water for hire in unsafe or over-loaded vessel
+/act-11/section-3101.html | 283. Danger or obstruction in public way or line of navigation
+/act-11/section-3102.html | 284. Negligent conduct with respect to poisonous substance
+/act-11/section-3103.html | 285. Negligent conduct with respect to fire or combustible matter
+/act-11/section-3104.html | 286. Negligent conduct with respect to explosive substance
+/act-11/section-3105.html | 287. Negligent conduct with respect to machinery
+/act-11/section-3106.html | 288. Negligent conduct with respect to pulling down or repairing buildings
+/act-11/section-3107.html | 289. Negligent conduct with respect to animal
+/act-11/section-3108.html | 290. Punishment for public nuisance in cases not otherwise provided for
+/act-11/section-3109.html | 291. Continuance of nuisance after injunction to discontinue
+/act-11/section-3110.html | 292. Sale, etc., of obscene books, etc.
+/act-11/section-3111.html | 293. Sale, etc., of obscene objects to young person
+/act-11/section-3112.html | 294. Obscene acts and songs
+/act-11/section-3113.html | 294A. Keeping lottery-office
+/act-11/section-3114.html | 294B. Offering of prize in connection with trade, etc.
+/act-11/section-3115.html | 295. Injuring or defiling place of worship, with intent to insult the religion of any class
+/act-11/section-3116.html | 295A. Deliberate and malicious acts intended to outrage religious feelings of any class by insulting its religion or religious beliefs
+/act-11/section-3117.html | 296. Disturbing religious assembly
+/act-11/section-3118.html | 297. Trespassing on burial places, etc.
+/act-11/section-3119.html | 298. Uttering words, etc., with deliberate intent to wound religious feelings
+/act-11/section-3128.html | 299. Culpable homicide
+/act-11/section-3160.html | 300. Murder
+/act-11/section-3161.html | When culpable homicide is not murder
+/act-11/section-3130.html | 301. Culpable homicide by causing death of person other than person whose death was intended
+/act-11/section-3131.html | 302. Punishment for murder
+/act-11/section-3132.html | 303. Punishment for murder by life-convict
+/act-11/section-3134.html | 304A. Causing death by negligence
+/act-11/section-3135.html | 304B. Causing death by rash driving or riding on a public way
+/act-11/section-3133.html | 304. Punishment for culpable homicide not amounting to murder
+/act-11/section-3136.html | 305. Abetment of suicide of child or insane person
+/act-11/section-3137.html | 306. Abetment of suicide
+/act-11/section-3138.html | 307. Attempt to murder Attempts by life-convicts
+/act-11/section-3139.html | 308. Attempt to commit culpable homicide
+/act-11/section-3140.html | 309. Attempt to commit suicide
+/act-11/section-3141.html | 310. Thug
+/act-11/section-3142.html | 311. Punishment
+/act-11/section-3162.html | 312. Causing miscarriage
+/act-11/section-3163.html | 313. Causing miscarriage without women's consent
+/act-11/section-3164.html | 314. Death caused by act done with intent to cause miscarriage
+/act-11/section-3165.html | If act done without women's consent
+/act-11/section-3166.html | 315. Act done with intent to prevent child being born alive or to cause it to die after birth
+/act-11/section-3167.html | 316. Causing death of quick unborn child by act amounting to culpable homicide
+/act-11/section-3168.html | 317. Exposure and abandonment of child under twelve years by parent or person having care of it
+/act-11/section-3169.html | 318. Concealment of birth by secret disposal of dead body
+/act-11/section-3170.html | 319. Hurt
+/act-11/section-3171.html | 320. Grievous hurt
+/act-11/section-3172.html | 321. Voluntarily causing hurt
+/act-11/section-3173.html | 322. Voluntarily causing grievous hurt
+/act-11/section-3174.html | 323. Punishment for voluntarily causing hurt
+/act-11/section-3175.html | 324. Voluntarily causing hurt by dangerous weapons or means
+/act-11/section-3176.html | 325. Punishment for voluntarily causing grievous hurt
+/act-11/section-3177.html | 326. Voluntarily causing grievous hurt by dangerous weapons or means
+/act-11/section-3178.html | 326A. Voluntarily causing grievous hurt in respect of both eyes, hand or face by means of corrosive substance, etc.
+/act-11/section-3179.html | 327. Voluntarily causing hurt to extort property or to constrain to an illegal act
+/act-11/section-3180.html | 328. Causing hurt by means of poison, etc., with intent to commit an offence
+/act-11/section-3181.html | 329. Voluntarily causing grievous hurt to extort property, or to constrain to an illegal act
+/act-11/section-3182.html | 330. Voluntarily causing hurt to extort confession, or to compel restoration of property
+/act-11/section-3183.html | 331. Voluntarily causing grievous hurt to extort confession, or to compel restoration of property
+/act-11/section-3184.html | 332. Voluntarily causing hurt to deter public servant from his duty
+/act-11/section-3185.html | 333. Voluntarily causing grievous hurt to deter public servant from his duty
+/act-11/section-3186.html | 334. Voluntarily causing hurt on provocation
+/act-11/section-3187.html | 335. Voluntarily causing grievous hurt on provocation
+/act-11/section-3188.html | 336. Act endangering life or personal safety to others
+/act-11/section-3189.html | 337. Causing hurt by act endangering life or personal safety of others
+/act-11/section-3190.html | 338. Causing grievous hurt by act endangering life or personal safety of others
+/act-11/section-3191.html | 338A. Causing grievous hurt by rush driving or riding on a public way
+/act-11/section-3192.html | 339. Wrongful restraint
+/act-11/section-3193.html | 340. Wrongful confinement
+/act-11/section-3194.html | 341. Punishment for wrongful restraint
+/act-11/section-3195.html | 342. Punishment for wrongful confinement
+/act-11/section-3196.html | 343. Wrongful confinement for three or more days
+/act-11/section-3197.html | 344. Wrongful confinement for ten or more days
+/act-11/section-3198.html | 345. Wrongful confinement of person for whose liberation writ has been issued
+/act-11/section-3199.html | 346. Wrongful confinement in secret
+/act-11/section-3200.html | 347. Wrongful confinement to extort property or constrain to illegal act
+/act-11/section-3201.html | 348. Wrongful confinement to extort confession or compel restoration of property
+/act-11/section-3202.html | 349. Force
+/act-11/section-3203.html | 350. Criminal force
+/act-11/section-3204.html | 351. Assault
+/act-11/section-3205.html | 352. Punishment for assault or criminal force otherwise than on grave provocation
+/act-11/section-3206.html | 353. Assault or criminal force to deter public servant from discharge of his duty
+/act-11/section-3207.html | 354. Assault or criminal force to woman with intent to outage her modesty
+/act-11/section-3208.html | 355. Assault or criminal force with intent to dishonour person, otherwise than on grave provocation
+/act-11/section-3209.html | 356. Assault or criminal force in attempt to commit theft of property carried by a person
+/act-11/section-3210.html | 357. Assault or criminal force in attempt wrongfully to confine a person
+/act-11/section-3211.html | 358. Assault or criminal force on grave provocation.
+/act-11/section-3212.html | 359. Kidnapping
+/act-11/section-3213.html | 360. Kidnapping from Bangladesh, etc.
+/act-11/section-3214.html | 361. Kidnapping from lawful guardianship
+/act-11/section-3215.html | 362. Abduction
+/act-11/section-3216.html | 363. Punishment for kidnapping
+/act-11/section-3218.html | 364A. Kidnapping or abducting a person under the age of ten
+/act-11/section-3217.html | 364. Kidnapping or abducting in order to murder
+/act-11/section-3219.html | 365. Kidnapping or abducting with intent secretly and wrongfully to confine person
+/act-11/section-3220.html | 366. Kidnapping or abducting or inducing woman to compel her marriage, etc.
+/act-11/section-3221.html | 366A. Procuration of minor girl
+/act-11/section-3222.html | 366B. Importation of girl from foreign country
+/act-11/section-3223.html | 367. Kidnapping or abducting in order to subject person to grievous hurt, slavery, etc.
+/act-11/section-3224.html | 368. Wrongfully concealing or keeping in confinement, kidnapped or abducted person
+/act-11/section-3225.html | 369. Kidnapping or abducting child under ten years with intent to steal from its person
+/act-11/section-3226.html | 370. Buying or disposing of any person as a slave
+/act-11/section-3227.html | 371. Habitual dealing in slaves
+/act-11/section-3228.html | 372. Selling minor for purposes of prostitution, etc.
+/act-11/section-3229.html | 373. Buying minor for purposes of prostitution, etc.
+/act-11/section-3230.html | 374. Unlawful compulsory labour
+/act-11/section-3231.html | 375. Rape
+/act-11/section-3232.html | 376. Punishment for rape
+/act-11/section-3233.html | 377. Unnatural offences
+/act-11/section-3234.html | 378. Theft
+/act-11/section-3235.html | 379. Punishment for theft
+/act-11/section-3236.html | 380. Theft in dwelling-house, etc.
+/act-11/section-3237.html | 381. Theft by clerk or servant of property in possession of master
+/act-11/section-3238.html | 382. Theft after preparation made for causing death, hurt or restraint, in order to the committing of the theft
+/act-11/section-3239.html | 383. Extortion
+/act-11/section-3240.html | 384. Punishment for extortion
+/act-11/section-3241.html | 385. Putting person in fear of injury in order to commit extortion
+/act-11/section-3242.html | 386. Extortion by putting a person in fear of death or grievous hurt
+/act-11/section-3243.html | 387. Putting person in fear of death or of grievous hurt, in order to commit extortion
+/act-11/section-3244.html | 388. Extortion by threat of accusation of an offence punishable with death or imprisonment, etc.
+/act-11/section-3245.html | 389. Putting person in fear of accusation of offence in order to commit extortion
+/act-11/section-3246.html | 390. Robbery
+/act-11/section-3247.html | When theft is robbery
+/act-11/section-3248.html | When extortion is robbery
+/act-11/section-3249.html | 391. Dacoity
+/act-11/section-3250.html | 392. Punishment for robbery
+/act-11/section-3251.html | 393. Attempt to commit robbery
+/act-11/section-3252.html | 394. Voluntarily causing hurt in committing robbery
+/act-11/section-3253.html | 395. Punishment for dacoity
+/act-11/section-3254.html | 396. Dacoity with murder
+/act-11/section-3255.html | 397. Robbery or dacoity, with attempt to cause death or grievous hurt
+/act-11/section-3256.html | 398. Attempt to commit robbery or dacoity when armed with deadly weapon
+/act-11/section-3257.html | 399. Making preparation to commit dacoity
+/act-11/section-3258.html | 400. Punishment for belonging to gang of dacoits
+/act-11/section-3259.html | 401. Punishment for belonging to gang of thieves
+/act-11/section-3260.html | 402. Assembling for purpose of committing dacoity
+/act-11/section-3266.html | 403. Dishonestly misappropriation of property
+/act-11/section-3267.html | 404. Dishonestly misappropriation of property possessed by deceased person at the time of his death
+/act-11/section-3270.html | 405. Criminal breach of trust
+/act-11/section-3271.html | 406. Punishment for criminal breach of trust
+/act-11/section-3272.html | 407. Criminal breach of trust by carrier, etc.
+/act-11/section-3273.html | 408. Criminal breach of trust by clerk or servant
+/act-11/section-3274.html | 409. Criminal breach of trust by public servant, or by banker, merchant or agent
+/act-11/section-3275.html | 410. Stolen property
+/act-11/section-3281.html | 411. Dishonestly receiving stolen property
+/act-11/section-3282.html | 412. Dishonestly receiving property stolen in the commission of a dacoity
+/act-11/section-3283.html | 413. Habitually dealing in stolen property
+/act-11/section-3284.html | 414. Assisting in concealment of stolen property
+/act-11/section-3291.html | 415. Cheating
+/act-11/section-3292.html | 416. Cheating by personation
+/act-11/section-3293.html | 417. Punishment for cheating
+/act-11/section-3294.html | 418. Cheating with knowledge that wrongful loss may ensue to person whose interest offender is bound to protect
+/act-11/section-3295.html | 419. Punishment for cheating by personation
+/act-11/section-3366.html | 420. Cheating and dishonestly inducing deliver of property
+/act-11/section-3367.html | 421. Dishonest or fraudulent removal or concealment of property to prevent distribution among creditors
+/act-11/section-3368.html | 422. Dishonestly or fraudulently preventing debt being available for creditors
+/act-11/section-3369.html | 423. Dishonest or fraudulent execution of deed of transfer containing false statement of consideration
+/act-11/section-3370.html | 424. Dishonest or fraudulent removal or concealment of property
+/act-11/section-3404.html | 425. Mischief
+/act-11/section-3405.html | 426. Punishment for mischief
+/act-11/section-3406.html | 427. Mischief causing damage to the amount of fifty taka
+/act-11/section-3407.html | 428. Mischief by killing or maiming animal of the value of ten taka
+/act-11/section-3408.html | 429. Mischief by killing or maiming cattle, etc., of any value or any animal of the value of fifty taka
+/act-11/section-3409.html | 430. Mischief by injury to works of irrigation or by wrongfully diverting water
+/act-11/section-3410.html | 431. Mischief by injury to public road, bridge, river or channel
+/act-11/section-3411.html | 432. Mischief by causing inundation or obstruction to public drainage attended with damage
+/act-11/section-3412.html | 433. Mischief by destroying, moving or rendering less useful a light-house or sea-mark
+/act-11/section-3413.html | 434. Mischief of destroying or moving, etc., a land-mark fixed by public authority
+/act-11/section-3414.html | 435. Mischief by fire or explosive substance with intent to cause damage to amount of one hundred or (in case of agricultural produce) ten taka
+/act-11/section-3415.html | 436. Mischief by fire or explosive substance with intent to destroy house, etc.
+/act-11/section-3416.html | 437. Mischief with intent to destroy or make unsafe a decked vessel or one of twenty tons burden
+/act-11/section-3417.html | 438. Punishment for the mischief described in section 437 committed by fire or explosive substance
+/act-11/section-3418.html | 439. Punishment for intentionally running vessel aground or ashore with intent to commit theft, etc.
+/act-11/section-3419.html | 440. Mischief committed after preparation made for causing death or hurt
+/act-11/section-3420.html | 441. Criminal trespass
+/act-11/section-3421.html | 442. House-trespass
+/act-11/section-3422.html | 443. Lurking house-trespass
+/act-11/section-3423.html | 444. Lurking house trespass by night
+/act-11/section-3424.html | 445. House-breaking
+/act-11/section-3425.html | 446. House-breaking by night
+/act-11/section-3426.html | 447. Punishment for criminal trespass
+/act-11/section-3427.html | 448. Punishment for house-trespass
+/act-11/section-3428.html | 449. House-trespass in order to commit offence punishable with death
+/act-11/section-3429.html | 450. House-trespass in order to commit offence punishable with imprisonment for life
+/act-11/section-3430.html | 451. House-trespass in order to commit offence punishable with imprisonment
+/act-11/section-3431.html | 452. House-trespass after preparation for hurt, assault or wrongful restraint
+/act-11/section-3432.html | 453. Punishment for lurking house-trespass or house-breaking
+/act-11/section-3433.html | 454. Lurking house-trespass or house-breaking in order to commit offence punishable with imprisonment
+/act-11/section-3434.html | 455. Lurking house-trespass or house-breaking after preparation for hurt, assault or wrongful restraint
+/act-11/section-3435.html | 456. Punishment for lurking house-trespass or house-breaking by night
+/act-11/section-3436.html | 457. Lurking house-trespass or house-breaking by night in order to commit offence punishable with imprisonment
+/act-11/section-3437.html | 458. Lurking house-trespass or house-breaking by night, after preparation for hurt, assault or wrongful restraint
+/act-11/section-3438.html | 459. Grievous hurt caused whilst committing lurking house-trespass or house-breaking
+/act-11/section-3439.html | 460. All persons jointly concerned in lurking house-trespass or house breaking by night punishable where death or grievous hurt caused by one of them
+/act-11/section-3440.html | 461. Dishonestly breaking open receptacle containing property
+/act-11/section-3441.html | 462. Punishment for same offence when committed by person entrusted with custody
+/act-11/section-3445.html | 462A. Penalty for negligent conduct of bank officers and employees
+/act-11/section-3446.html | 462B. Penalty for defrauding banking company
+/act-11/section-3447.html | 463. Forgery
+/act-11/section-3448.html | 464. Making a false document
+/act-11/section-3449.html | 465. Punishment for forgery
+/act-11/section-3450.html | 466. Forgery of record of Court or of public register, etc.
+/act-11/section-3451.html | 467. Forgery of valuable security, will, etc.
+/act-11/section-3452.html | 468. Forgery for purpose of cheating
+/act-11/section-3453.html | 469. Forgery for purpose of harming reputation
+/act-11/section-3454.html | 470. Forged document
+/act-11/section-3455.html | 471. Using as genuine a forged document
+/act-11/section-3456.html | 472. Making or possessing counterfeit seal, etc., with intent to commit forgery punishable under section 467
+/act-11/section-3457.html | 473. Making or possessing counterfeit seal, etc., with intent to commit forgery punishable otherwise
+/act-11/section-3458.html | 474. Having possession of document described in section 466 or 467, knowing it to be forged and intending to use it as genuine
+/act-11/section-3459.html | 475. Counterfeiting device or mark used for authenticating documents described in section 467, or possessing counterfeit marked material
+/act-11/section-3460.html | 476. Counterfeiting device or mark used for authenticating documents other than those described in section 467, or possessing counterfeit marked material
+/act-11/section-3461.html | 477. Fraudulent cancellation, destruction, etc., of will, authority to adopt, or valuable security
+/act-11/section-3462.html | 477A. Falsification of accounts
+/act-11/section-3499.html | 478. Trade mark
+/act-11/section-3500.html | 479. Property mark
+/act-11/section-3501.html | 480. Using a false trade mark
+/act-11/section-3502.html | 481. Using a false property mark
+/act-11/section-3503.html | 482. Punishment for using a false trade mark or property mark
+/act-11/section-3504.html | 483. Counterfeiting a trade mark or property mark used by another
+/act-11/section-3505.html | 484. Counterfeiting a mark used by a public servant
+/act-11/section-3506.html | 485. Making or possession of any instrument for counterfeiting a trade mark or property mark
+/act-11/section-3507.html | 486. Selling goods marked with a counterfeit trade mark or property mark
+/act-11/section-3508.html | 487. Making a false mark upon any receptacle containing goods
+/act-11/section-3509.html | 488. Punishment for making use of any such false mark
+/act-11/section-3510.html | 489. Tampering with property mark with intent to cause injury
+/act-11/section-3522.html | 489A. Counterfeiting currency-notes or bank-notes
+/act-11/section-3523.html | 489B. Using as genuine a forged document
+/act-11/section-3524.html | 489C. Possession of forged or counterfeit currency-notes or bank-notes
+/act-11/section-3525.html | 489D. Making or possessing instrument or materials for forging or counterfeiting currency-notes or bank-notes
+/act-11/section-3526.html | 489E. Making or using documents resembling currency-notes or bank-notes
+/act-11/section-3527.html | 490. [Repealed]
+/act-11/section-3528.html | 491. Breach of contract to attend on and supply wants of helpless person
+/act-11/section-3529.html | 492. [Repealed]
+/act-11/section-3530.html | 493. Cohabitation caused by a man deceitfully inducing a belief of lawful marriage
+/act-11/section-3531.html | 494. Marrying again during lifetime of husband or wife
+/act-11/section-3532.html | 495. Same offence with concealment of former marriage from person with whom subsequent marriage is contracted
+/act-11/section-3533.html | 496. Marriage ceremony fraudulently gone through without lawful marriage
+/act-11/section-3534.html | 497. Adultery
+/act-11/section-3535.html | 498. Enticing or taking away or detaining with criminal intent a married woman
+/act-11/section-3541.html | Imputation of truth which public good requires to be made or published
+/act-11/section-3540.html | 499. Defamation
+/act-11/section-3542.html | Public conduct of public servants
+/act-11/section-3543.html | Conduct of any person touching any public question
+/act-11/section-3544.html | Publication of reports of proceedings of Courts
+/act-11/section-3548.html | Accusation preferred in good faith to authorized person
+/act-11/section-3550.html | Caution intended for good of person to whom conveyed or for public good
+/act-11/section-3545.html | Merits of case decided in Court, or conduct of witnesses and others concerned
+/act-11/section-3546.html | Merits of public performance
+/act-11/section-3547.html | Censure passed in good faith by person having lawful authority over another
+/act-11/section-3549.html | Imputation made in good faith by person for protection of his or other’s interests
+/act-11/section-3551.html | 500. Punishment for defamation
+/act-11/section-3552.html | 501. Printing or engraving matter known to be defamatory
+/act-11/section-3553.html | 502. Sale of printed or engraved substance containing defamatory matter
+/act-11/section-3564.html | 503. Criminal intimidation
+/act-11/section-3565.html | 504. Intentional insult with intent to provoke breach of the peace
+/act-11/section-3566.html | 505. Statements conducing to public mischief
+/act-11/section-3567.html | 505A. Prejudicial act by words, etc.
+/act-11/section-3568.html | 506. Punishment for criminal intimidation
+/act-11/section-3569.html | If threat be to cause death or grievous hurt, etc.
+/act-11/section-3570.html | 507. Criminal intimidation by an anonymous communication
+/act-11/section-3571.html | 508. Act caused by inducing person to believe that he will be rendered an object of the Divine displeasure
+/act-11/section-3572.html | 509. Word, gesture or act intended to insult the modesty of a woman
+/act-11/section-3573.html | 510. Misconduct in public by a drunken person
+/act-11/section-3574.html | 511. Punishment for attempting to commit offences punishable with imprisonment for life or imprisonment
+
+=== ACT-75 ===
+/act-75/section-14268.html | 1. Short title Commencement
+/act-75/section-14269.html | Extent
+/act-75/section-14270.html | 2. Repealed
+/act-75/section-22875.html | 3.(1) Omitted
+/act-75/section-24401.html | (2) Expressions in former Acts
+/act-75/section-26049.html | Words referring to acts
+/act-75/section-26050.html | Words to have same meaning as in Penal Code
+/act-75/section-26048.html | 4. Definitions
+/act-75/section-38034.html | 4A. Construction of references.
+/act-75/section-14274.html | 5. Trial of offences under Penal Code
+/act-75/section-14275.html | Trial of offences against other laws
+/act-75/section-14288.html | 6. Classes of Criminal Courts
+/act-75/section-14289.html | 7. Sessions divisions and districts
+/act-75/section-14290.html | Power to alter divisions and districts
+/act-75/section-14291.html | Existing divisions and districts maintained till altered
+/act-75/section-14292.html | 8. Power to divide districts into Upazilas etc
+/act-75/section-14293.html | Existing sub-divisions maintained
+/act-75/section-14299.html | 9. Court of Sessions
+/act-75/section-14300.html | 10.Executive Magistrates
+/act-75/section-14301.html | 11. Judicial Magistrates
+/act-75/section-14302.html | 12. Special Magistrate
+/act-75/section-14308.html | 15. Benches of Magistrates
+/act-75/section-14309.html | Powers exercisable by Bench in absence of special direction
+/act-75/section-14310.html | 16. Power to frame rules for guidance of Benches
+/act-75/section-14311.html | 17. Subordination of Executive,Judicial and Metropolitan Magistrates.
+/act-75/section-38035.html | 17A. Subordination of Joint Sessions Judges
+/act-75/section-14314.html | 18. Appointment of Metropolitan Magistrates
+/act-75/section-14315.html | 19. Benches
+/act-75/section-14316.html | 20. Local limits of jurisdiction
+/act-75/section-14317.html | 21. Chief Metropolitan Magistrate
+/act-75/section-14328.html | 22. Justice of the peace for the mafassal
+/act-75/section-14329.html | 23-24. Repealed
+/act-75/section-14330.html | 25. Ex-officio Justices of the Peace.
+/act-75/section-14334.html | 26-27. Repealed
+/act-75/section-14335.html | 28. Offences under Penal Code
+/act-75/section-14336.html | 29. Offences under other laws
+/act-75/section-14337.html | 29A. Omitted
+/act-75/section-14338.html | 29B. Jurisdiction in the case of juveniles
+/act-75/section-14339.html | 29C. Offences not punishable with death
+/act-75/section-14340.html | 30. Omitted
+/act-75/section-14347.html | 31. Sentences which High Court Division and Sessions Judges may pass
+/act-75/section-14348.html | 32. Sentences which Magistrates may pass
+/act-75/section-14420.html | 33. Power of Magistrates to sentence to imprisonment in default of fine
+/act-75/section-14421.html | Proviso as to certain cases
+/act-75/section-14422.html | 33A. Higher powers of certain Magistrates
+/act-75/section-14423.html | 34. Omitted
+/act-75/section-14424.html | 34A. Omitted
+/act-75/section-14425.html | 35. Sentence in cases of conviction of several offences at one trial Maximum term of punishment
+/act-75/section-14427.html | 35A. Deduction of imprisonment in cases where convicts may have been in custody
+/act-75/section-14367.html | 36. Ordinary powers of Magistrates
+/act-75/section-14368.html | 37. Additional powers conferrable on Magistrates.
+/act-75/section-14369.html | 38. Control of District Magistrates investing power
+/act-75/section-14434.html | 39. Mode of conferring powers
+/act-75/section-14435.html | 40. Powers of officers appointed
+/act-75/section-14436.html | 41. Withdrawal of powers.
+/act-75/section-14457.html | 42. Public when to assist
+/act-75/section-14458.html | 43. Aid to person, other than police-officer, executing warrant
+/act-75/section-14459.html | 44. Public to give information of certain offences
+/act-75/section-14460.html | 45.Village-headmen,accountants, landholders and others bound to report certain matters.
+/act-75/section-40234.html | Appointment of village-headman by District Magistrate [***] in certain cases for purposes of this section
+/act-75/section-14463.html | 46. Arrest how made
+/act-75/section-14464.html | Resisting endeavour to arrest
+/act-75/section-55082.html | 46A. Procedure of arrest and duties of officer making arrest
+/act-75/section-55083.html | 46B. Entry of arrest in official register, general diary and providing information relating to arrest
+/act-75/section-55084.html | 46C. Designated Police-Officer for maintaining and displaying information of arrest
+/act-75/section-55085.html | 46D. Health and safety of arrested person
+/act-75/section-55086.html | 46E. Examination of arrested person by medical officer
+/act-75/section-14465.html | 47. Search of place entered by person sought to be arrested
+/act-75/section-14466.html | 48. Procedure where ingress not obtainable
+/act-75/section-14467.html | Breaking open zanana
+/act-75/section-14468.html | 49. Power to break open doors and windows for purposes of liberation
+/act-75/section-14469.html | 50. No unnecessary restraint
+/act-75/section-14470.html | 51. Search of arrested persons
+/act-75/section-14471.html | 52. Mode of searching women
+/act-75/section-14472.html | 53. Power to seize offensive weapons
+/act-75/section-14518.html | 54. When police may arrest without warrant
+/act-75/section-55087.html | 54A. Person arrested to be informed of reason of arrest
+/act-75/section-14519.html | 55. Arrest of vagabonds, habitual robbers, etc.
+/act-75/section-14520.html | 56. Procedure when police-officer deputes subordinate to arrest without warrant
+/act-75/section-14521.html | 57. Refusal to give name and residence
+/act-75/section-14522.html | 58. Pursuit of offenders into other jurisdictions
+/act-75/section-14523.html | 59. Arrest by private persons and procedure on such arrest
+/act-75/section-14524.html | 60. Person arrested to be taken before Magistrate or officer in charge of police-station
+/act-75/section-14525.html | 61. Person arrested not to be detained more than twenty-four hours
+/act-75/section-14526.html | 62. Police to report apprehensions.
+/act-75/section-14527.html | 63. Discharge of person apprehended
+/act-75/section-14528.html | 64. Offence committed in Magistrate's presence
+/act-75/section-14529.html | 65. Arrest by or in presence of Magistrate.
+/act-75/section-14530.html | 66. Power, on escape, to pursue and retake
+/act-75/section-14531.html | 67. Provisions of sections 47, 48 and 49 to apply to arrest under section 66
+/act-75/section-55088.html | 67A. Procedure in case of non-compliance with provisions relating to arrest
+/act-75/section-14564.html | 68. Form of summons
+/act-75/section-14565.html | Summons by whom served
+/act-75/section-14566.html | 69. Summons how served
+/act-75/section-14567.html | Signature of receipt for summons
+/act-75/section-14568.html | 70. Service when person summoned cannot be found
+/act-75/section-14569.html | 71. Procedure when service cannot be effected as before provided
+/act-75/section-14570.html | 72. Service on servant of Republic
+/act-75/section-14571.html | 73. Service of summons outside local limits
+/act-75/section-14572.html | 74. Proof of service in such cases and when serving officer not present
+/act-75/section-14683.html | 75. Form of warrant of arrest Continuance of warrant of arrest
+/act-75/section-14685.html | Recognizance to be forwarded
+/act-75/section-14684.html | 76. Court may direct security to be taken
+/act-75/section-14686.html | 77. Warrants to whom directed
+/act-75/section-14780.html | Warrants to several persons
+/act-75/section-14781.html | 78. Warrant may be directed to landholders, etc.
+/act-75/section-14782.html | 79. Warrant directed to police-officer
+/act-75/section-14783.html | 80. Notification of substance of warrant
+/act-75/section-14784.html | 81. Person arrested to be brought before Court without delay
+/act-75/section-14785.html | 82. Where warrant may be executed
+/act-75/section-14786.html | 83. Warrant forwarded for execution outside jurisdiction
+/act-75/section-14787.html | 84. Warrant directed to police-officer for execution outside jurisdiction
+/act-75/section-14788.html | 85. Procedure on arrest of person against whom warrant issued
+/act-75/section-14789.html | 86. Procedure by Magistrate before whom person arrested is brought.
+/act-75/section-14822.html | 87. Proclamation for person absconding
+/act-75/section-14823.html | 88. Attachment of property of person absconding
+/act-75/section-14824.html | 89. Restoration of attached property
+/act-75/section-14837.html | 90. Issue of warrant in lieu of, or in addition to, summons
+/act-75/section-14838.html | 91. Power to take bond for appearance
+/act-75/section-14839.html | 92. Arrest by breach of bond for appearance
+/act-75/section-14840.html | 93. Provisions of this Chapter generally applicable to summonses and warrants of arrest
+/act-75/section-14844.html | 93A. Sending of summons for service outside Bangladesh
+/act-75/section-14845.html | 93B. Sending of warrants for execution outside Bangladesh
+/act-75/section-14846.html | 93C. Service and execution in Bangladesh of processes received from outside Bangladesh
+/act-75/section-14847.html | 94. Summons to produce document or other thing
+/act-75/section-14848.html | 95. Procedure as to letters and telegrams
+/act-75/section-14871.html | 96. When search-warrant may be issued
+/act-75/section-14872.html | 97. Power to restrict warrant
+/act-75/section-14873.html | 98. Search of house
+/act-75/section-14874.html | 99. Disposal of things found in search beyond jurisdiction
+/act-75/section-14875.html | 99A. Power to declare certain publications forfeited and to issue search warrants for the same
+/act-75/section-14876.html | 99B. Application to High Court Division to set aside order of forfeiture
+/act-75/section-14877.html | 99C. Hearing by Special Bench
+/act-75/section-14878.html | 99D. Order of Special Bench setting aside forfeiture
+/act-75/section-14879.html | 99E. Evidence to prove nature or tendency of newspapers
+/act-75/section-14880.html | 99F. Procedure in High Court Division
+/act-75/section-14881.html | 99G. Jurisdiction barred
+/act-75/section-14884.html | 100. Search for persons wrongfully confined.
+/act-75/section-14903.html | 101. Direction, etc., of search-warrants
+/act-75/section-14904.html | 102. Persons in charge of closed place to allow search
+/act-75/section-14905.html | 103. Search to be made in presence of witnesses
+/act-75/section-14906.html | Occupant of place searched may attend
+/act-75/section-14937.html | 104. Power to impound document, etc., produced
+/act-75/section-14938.html | 105. Magistrate may direct search in his presence
+/act-75/section-14957.html | 106. Security for keeping the peach on conviction
+/act-75/section-15014.html | 107. Security for keeping the peace in other cases
+/act-75/section-15015.html | Procedure of Magistrate not empowered to act under sub-section (1)
+/act-75/section-15016.html | 108. Security for good behaviour from persons disseminating seditious matter
+/act-75/section-15017.html | 109. Security for good behaviour from vagrants and suspected persons
+/act-75/section-15018.html | 110. Security for good behaviour from habitual offenders
+/act-75/section-15019.html | 111. Repealed
+/act-75/section-15020.html | 112. Order to be made
+/act-75/section-15021.html | 113. Procedure in respect of person present in Court
+/act-75/section-15022.html | 114. Summons or warrant in case of person not so present
+/act-75/section-15023.html | 115. Copy of order under section 112 to accompany summons or warrant
+/act-75/section-15024.html | 116. Power to dispense with personal attendance
+/act-75/section-15025.html | 117. Inquiry as to truth of information
+/act-75/section-15026.html | 118. Order to give security
+/act-75/section-15027.html | 119. Discharge of person informed against
+/act-75/section-15081.html | 120. Commencement of period for which security is required
+/act-75/section-15082.html | 121. Contents of bond
+/act-75/section-15083.html | 122. Power to reject sureties
+/act-75/section-15084.html | 123. Imprisonment in default of security
+/act-75/section-15085.html | Proceedings when to be laid before High Court Division or Court of Sessions
+/act-75/section-15086.html | Kind of imprisonment
+/act-75/section-15087.html | 124. Power to release persons imprisoned for failing to give security
+/act-75/section-15088.html | 125. Power of District Magistrate to cancel any bond for keeping the peach or good behaviour
+/act-75/section-15089.html | 126. Discharge of sureties
+/act-75/section-15090.html | 126A. Security for unexpired period of bond
+/act-75/section-20746.html | 127. Assembly to disperse on command of Magistrate or police officer
+/act-75/section-20747.html | 128. Use of civil force to disperse
+/act-75/section-20748.html | 129. Use of military force
+/act-75/section-20749.html | 130. Duty of officer commanding troops required by Magistrate to disperse assembly
+/act-75/section-20750.html | 131. Power of commissioned military officers to disperse assembly
+/act-75/section-20751.html | 132. Protection against prosecution for acts done under this Chapter
+/act-75/section-20764.html | 132A. Application
+/act-75/section-20765.html | 133. Conditional order for removal of nuisance
+/act-75/section-20766.html | 134. Service or notification of order
+/act-75/section-20767.html | 135. Person to whom order is addressed to obey or show cause or claim jury
+/act-75/section-20768.html | 136. Consequence of his failing to do so
+/act-75/section-20769.html | 137. Procedure where he appears to show cause
+/act-75/section-20770.html | 138. Omitted & 139. Omitted
+/act-75/section-20771.html | 139A. Procedure where existence of public right is denied
+/act-75/section-20772.html | 140. Procedure on order being made absolute Consequences of disobedience to order
+/act-75/section-20773.html | 141. Omitted
+/act-75/section-20776.html | 142. Injunction pending inquiry
+/act-75/section-20777.html | 143. Magistrate may prohibit repetition or continuance of public nuisance
+/act-75/section-20789.html | 144. Power to issue order
+/act-75/section-20792.html | 145. Procedure where dispute concerning land, etc., is likely to cause breach of peach
+/act-75/section-20793.html | Inquiry as to possession
+/act-75/section-20794.html | Party in possession to retain possession until legally evicted
+/act-75/section-20795.html | 146. Power to attach subject of dispute
+/act-75/section-20796.html | 147. Disputes concerning rights of use of immovable property, etc.
+/act-75/section-20797.html | 148. Local inquiry
+/act-75/section-20798.html | Order as to costs
+/act-75/section-20799.html | 149. Police to prevent cognizable offences
+/act-75/section-20800.html | 150. Information of design to commit such offences
+/act-75/section-20801.html | 151. Arrest to prevent such offences
+/act-75/section-20802.html | 152. Prevention of injury to public property
+/act-75/section-20803.html | 153. Inspection of weights and measures
+/act-75/section-20845.html | 154. Information in cognizable cases
+/act-75/section-20846.html | 155. Information in non-cognizable cases
+/act-75/section-20847.html | Investigation into non-cognizable cases
+/act-75/section-20848.html | 156. Investigation into cognizable cases
+/act-75/section-20849.html | 157. Procedure where cognizable offence suspected
+/act-75/section-20850.html | Where local investigation dispensed with
+/act-75/section-20851.html | Where police-officer in charge sees no sufficient ground for investigation
+/act-75/section-20852.html | 158. Reports under section 157 how submitted
+/act-75/section-20853.html | 159. Power to hold investigation or preliminary inquiry
+/act-75/section-20854.html | 160. Police-officer's power to require attendance of witnesses
+/act-75/section-20855.html | 161. Examination of witnesses by police
+/act-75/section-20856.html | 162. Statements to police not to be signed; use of such statements in evidence
+/act-75/section-20857.html | 163. No inducement to be offered
+/act-75/section-20858.html | 164. Power to record statements and confessions
+/act-75/section-20859.html | 165. Search by police-officer
+/act-75/section-20860.html | 166. When officer-in-charge of police station may require another to issue search-warrant
+/act-75/section-20861.html | 167. Procedure when investigation cannot be completed in twenty-four hours
+/act-75/section-55089.html | 167A. Duties of Magistrates in relation to shown arrest and detention
+/act-75/section-20862.html | 168. Report of investigation by subordinate police-officer
+/act-75/section-20863.html | 169. Release of accused when evidence deficient
+/act-75/section-20864.html | 170. Case to be sent to Magistrate when evidence is sufficient
+/act-75/section-20865.html | 171. Complainants and witnesses not to be required to accompany Police-Officer
+/act-75/section-20866.html | Complainants and witnesses not to be subjected to restraint
+/act-75/section-20867.html | Recusant complainant or witness may be forwarded in custody
+/act-75/section-20868.html | 172. Diary of proceedings in investigation
+/act-75/section-20869.html | 173. Report of police-officer
+/act-75/section-55013.html | 173A. Interim investigation report, etc
+/act-75/section-55090.html | 173B. Provisions for completion of investigation
+/act-75/section-20870.html | 174. Police to inquire and report on suicide, etc.
+/act-75/section-20871.html | 175. Power to summon persons
+/act-75/section-20872.html | 176. Inquiry by Magistrate into cause of death
+/act-75/section-20873.html | Power to disinter corpses
+/act-75/section-20959.html | 177. Ordinary place of inquiry and trial
+/act-75/section-20960.html | 178. Power to order cases to be tried in different sessions divisions
+/act-75/section-20961.html | 179. Accused triable in district where act is done or where consequence ensues
+/act-75/section-20962.html | 180. Place of trial where act is offence by reason of relation to other offence
+/act-75/section-20963.html | 181. Being a thug or belonging to a gang of dacoits, escape from custody, etc.
+/act-75/section-20964.html | Criminal misappropriation and criminal breach of trust
+/act-75/section-20965.html | Theft
+/act-75/section-20966.html | Kidnapping and abduction
+/act-75/section-20967.html | 182. Place of inquiry or trial where scene of offence is uncertain or not in one district only or where offence is continuing or consists of several acts
+/act-75/section-20968.html | 183. Offence committed on a journey
+/act-75/section-20969.html | 184. Repealed
+/act-75/section-20970.html | 185. High Court Division to decide, in case of doubt, district where inquiry or trial shall take place
+/act-75/section-20971.html | 186. Power to issue summons or warrant for offence committed beyond local jurisdiction
+/act-75/section-20972.html | Magistrate's procedure on arrest
+/act-75/section-20973.html | 187. Procedure where warrant issued by subordinate Magistrate
+/act-75/section-20974.html | 188. Liability for offences committed outside Bangladesh
+/act-75/section-20975.html | Political Agents to certify fitness of inquiry into charge
+/act-75/section-20976.html | 189. Power to direct copies of depositions and exhibits to be received in evidence
+/act-75/section-21014.html | 190. Cognizance of offences by Magistrates
+/act-75/section-21015.html | 191. Transfer [***] on application of accused
+/act-75/section-21016.html | 192. Transfer of cases by Magistrates
+/act-75/section-21017.html | 193. Cognizance offences by Courts of Session
+/act-75/section-21018.html | 194. Omitted
+/act-75/section-21019.html | 195. Prosecution for contempt of lawful authority of public servants
+/act-75/section-21020.html | Prosecution for certain offences against public justice
+/act-75/section-21021.html | Prosecution for certain offences relating to documents given in evidence
+/act-75/section-21022.html | 196. Prosecution for offences against the State
+/act-75/section-21023.html | 196A. Prosecution for certain classes of criminal conspiracy
+/act-75/section-21024.html | 196B. Preliminary inquiry in certain cases
+/act-75/section-21025.html | 197. Prosecution of Judges and public servants
+/act-75/section-21026.html | Power of Government as to prosecution
+/act-75/section-21027.html | 198. Prosecution for breach of contract, defamation and offences against marriage
+/act-75/section-21028.html | 199. Prosecution for adultery or enticing a married woman
+/act-75/section-21029.html | 199A. Objection by lawful guardian to compliant by person other than person aggrieved
+/act-75/section-21030.html | 199B. Form of authorization under second proviso to section 198 or 199
+/act-75/section-21041.html | 200. Examination of complainant
+/act-75/section-21042.html | 201. Procedure by Magistrate not competent to take cognizance of the case
+/act-75/section-21043.html | 202. Postponement for issue of process
+/act-75/section-21044.html | 203. Dismissal of complaint
+/act-75/section-21094.html | 204. Issue of process
+/act-75/section-21095.html | 205. Magistrate may dispense with personal attendance of accused
+/act-75/section-21096.html | 205A. [Omitted] & 205B. [Omitted]
+/act-75/section-21097.html | 205C. Transfer of case of Court of Session when offence is trial exclusively by it
+/act-75/section-21098.html | 205CC. Transfer of case to [Chief Metropolitan Magistrate, Chief Judicial Magistrate], etc.
+/act-75/section-21099.html | 205D. Procedure to be followed when there is a complaint case and police investigation in respect of the same offence
+/act-75/section-26120.html | (206-220) Omitted
+/act-75/section-21218.html | 221. Charge to state offence
+/act-75/section-21219.html | Specific name of offence sufficient description
+/act-75/section-21220.html | How stated where offence has no specific name
+/act-75/section-21221.html | What implied in charge
+/act-75/section-21222.html | Language of charge
+/act-75/section-21223.html | Previous conviction when to be set out
+/act-75/section-21224.html | 222. Particulars as to time, place and person
+/act-75/section-21225.html | 223. When manner of committing offence must be stated
+/act-75/section-21226.html | 224. Words in charge taken in sense of law under which offence is punishable
+/act-75/section-21227.html | 225. Effect of errors
+/act-75/section-21228.html | 226. Omitted
+/act-75/section-21229.html | 227. Court may alter charge
+/act-75/section-21230.html | 228. When trial may proceed immediately after alteration
+/act-75/section-21231.html | 229. When new trial may be directed, or trial suspended
+/act-75/section-21232.html | 230. Stay of proceedings if prosecution of offence in altered charge require previous sanction
+/act-75/section-21233.html | 231. Recall of witnesses when charge altered
+/act-75/section-21234.html | 232. Effect of material error
+/act-75/section-21244.html | 233. Separate charges for distinct offences
+/act-75/section-21245.html | 234. Three offences of same kind within year may be charged together
+/act-75/section-21246.html | 235. Trial for more than one offence
+/act-75/section-21247.html | Offence falling within two definitions
+/act-75/section-21248.html | Acts constituting one offence, but constituting when combined a different offence
+/act-75/section-21249.html | 236. Where it is doubtful what offence has been committed
+/act-75/section-21250.html | 237. When a person is charged with one offence, he can be convicted of another
+/act-75/section-21251.html | 238. When offence proved included in offence charged
+/act-75/section-21252.html | 239. What persons may be charged jointly
+/act-75/section-21253.html | 240. Withdrawal of remaining charges on conviction on one of several charges
+/act-75/section-21262.html | 241. Procedure in cases
+/act-75/section-21263.html | 241A. When accused shall be discharged
+/act-75/section-21264.html | 242. Charge to be framed
+/act-75/section-21265.html | 243. Conviction on admission of truth of accusation
+/act-75/section-21266.html | 244. Procedure when no such admission is made
+/act-75/section-21267.html | 245. Acquittal
+/act-75/section-21268.html | Sentence
+/act-75/section-21269.html | 246. Omitted
+/act-75/section-21270.html | 247. Non-appearance of complainant
+/act-75/section-21271.html | 248. Withdrawal of complaint
+/act-75/section-21272.html | 249. Power to stop proceedings when no complainant
+/act-75/section-21277.html | 250. False, frivolous or vexatious accusations
+/act-75/section-26121.html | (251-259) Omitted
+/act-75/section-21312.html | 260. Power to try summarily
+/act-75/section-21313.html | 261. Power to invest Bench of Magistrates invested with less power
+/act-75/section-21314.html | 262. [Procedure for summary trials]
+/act-75/section-21315.html | Limit of imprisonment
+/act-75/section-21316.html | 263. Record in cases where is no appeal
+/act-75/section-21317.html | 264. Record in appealable cases
+/act-75/section-55091.html | 264A. Special procedure for summary trials
+/act-75/section-21318.html | 265. Language of record and judgment
+/act-75/section-21319.html | Bench may be authorised to employ clerk
+/act-75/section-21328.html | 265A. Trial to be conducted by Public Prosecutor
+/act-75/section-21329.html | 265B. Opening case for prosecution
+/act-75/section-21330.html | 265C. Discharge
+/act-75/section-21331.html | 265D. Framing charge
+/act-75/section-21332.html | 265E. Conviction of plea of guilty
+/act-75/section-21333.html | 265F. Date for prosecution evidence
+/act-75/section-21334.html | 265G. Evidence of prosecution
+/act-75/section-21335.html | 265H. Acquittal
+/act-75/section-21337.html | 265J. Arguments
+/act-75/section-21338.html | 265K. Judgment of acquittal or conviction
+/act-75/section-21336.html | 265I. Entering upon defence
+/act-75/section-21339.html | 265L. Previous conviction
+/act-75/section-21403.html | 337. Tender of pardon to accomplice
+/act-75/section-21404.html | 338. Power to direct tender of pardon
+/act-75/section-21409.html | 339D. Omitted
+/act-75/section-21405.html | 339. [Trial] of person to whom pardon has been tendered
+/act-75/section-21406.html | 339A. Procedure in trial of person under section 339
+/act-75/section-21407.html | 339B. Trial in absentia
+/act-75/section-21408.html | 339C. Time for disposal of cases
+/act-75/section-21410.html | 340. Right of person against whom proceedings are instituted to be defended and his competency to be a witness
+/act-75/section-21411.html | 341. Procedure where accused does not understand proceedings
+/act-75/section-21412.html | 342. Power to examine the accused
+/act-75/section-21413.html | 343. No influence to be used to induce disclosures
+/act-75/section-21414.html | 344. Power to postpone or adjourn proceedings
+/act-75/section-21415.html | Remand
+/act-75/section-21416.html | Reasonable cause for remand
+/act-75/section-21417.html | 345. Compounding offences
+/act-75/section-21418.html | 346. Procedure of [* * *] [Chief Judicial Magistrate] in cases which he cannot dispose of.
+/act-75/section-21419.html | 347. Procedure when, higher punishment should be inflicted on accused
+/act-75/section-21420.html | 348. Trial of persons previously convicted of offences against coinage, stamp-law or property
+/act-75/section-21421.html | 349. Procedure when Magistrate cannot pass sentence sufficiently severe
+/act-75/section-21422.html | 349A. Conviction on evidence partly recorded by one Sessions Judge, etc., and partly by another
+/act-75/section-21424.html | 350A. Changes in constitution of Benches
+/act-75/section-21423.html | 350. Conviction [***] on evidence partly recorded by one Magistrate and partly by another
+/act-75/section-21425.html | 351. Detention of offenders attending Court
+/act-75/section-21426.html | 352. Courts to be open
+/act-75/section-21464.html | 353. Evidence to be taken in presence of accused
+/act-75/section-21465.html | 354. Manner of recording evidence
+/act-75/section-21466.html | 355. Record [***] in trials of certain offences by first and second class Magistrates
+/act-75/section-21467.html | 356. Record in other cases
+/act-75/section-21469.html | Memorandum when evidence not taken down by the Magistrate or Judge himself
+/act-75/section-21468.html | Evidence given in English
+/act-75/section-21470.html | 357. Language of record of evidence
+/act-75/section-21471.html | 358. Option to Magistrate in cases under section 355
+/act-75/section-21472.html | 359. Mode of recording evidence under section 356 or section 357
+/act-75/section-21473.html | 360. Procedure in regard to such evidence when completed
+/act-75/section-21474.html | 361. Interpretation of evidence to accused or his pleader
+/act-75/section-21475.html | 362. Omitted
+/act-75/section-21476.html | 363. Remarks respecting demeanor of witness
+/act-75/section-21477.html | 364. Examination of accused how recorded
+/act-75/section-21478.html | 365. Record of evidence in High Court Division
+/act-75/section-21498.html | 366. Mode of delivering judgment
+/act-75/section-21499.html | 367. Language of judgment Contents of judgment
+/act-75/section-21500.html | Judgment in alternative
+/act-75/section-21501.html | 368. Sentence of death.
+/act-75/section-21502.html | Sentence of transportation
+/act-75/section-21503.html | 369. Court not to alter judgment
+/act-75/section-21504.html | 370. Omitted
+/act-75/section-21517.html | 371. Copy of judgment, etc., to be given to accused on application.Case of person sentenced to death
+/act-75/section-21519.html | 372. Judgment when to be translated
+/act-75/section-21520.html | 373. Court of Session to send copy of finding and sentence to District Magistrate
+/act-75/section-21528.html | 374. Sentence of death to be submitted by Court of Session
+/act-75/section-21529.html | 375. Power to direct further inquiry to be made or additional evidence to be taken
+/act-75/section-21530.html | 376. Power of High Court Division to confirm sentence or annul conviction
+/act-75/section-21531.html | 377. Confirmation of new sentence to be signed by two Judges
+/act-75/section-21532.html | 378. Procedure in case of difference of opinion
+/act-75/section-21533.html | 379. Procedure in cases submitted to High Court Division for confirmation
+/act-75/section-21534.html | 380. Repealed
+/act-75/section-21548.html | 381. Execution of order passed under section 376
+/act-75/section-21549.html | 382. Postponement of capital sentence on pregnant woman
+/act-75/section-21550.html | 383. Execution of sentence of transportation or imprisonment in other cases
+/act-75/section-21551.html | 384. Direction of warrant for execution
+/act-75/section-21552.html | 385. Warrant with whom to be lodged
+/act-75/section-21553.html | 386. Warrant for levy of fine
+/act-75/section-21554.html | 387. Effect of such warrant
+/act-75/section-21555.html | 388. Suspension of execution of sentence of imprisonment.
+/act-75/section-21556.html | 389. Who may issue warrant
+/act-75/section-21557.html | 390. [Omitted]
+/act-75/section-21558.html | 391. [Omitted]
+/act-75/section-21559.html | 392. [Omitted]
+/act-75/section-21596.html | 393. [Omitted]
+/act-75/section-21598.html | 394. [Omitted]
+/act-75/section-21600.html | 395. [Omitted]
+/act-75/section-21601.html | 396. Execution of sentences on escaped convicts
+/act-75/section-21602.html | 397. Sentence on offender already sentenced for another offence
+/act-75/section-21603.html | 398. Saving as to sections 396 and 397
+/act-75/section-21604.html | 399. Confinement of youthful offenders in reformatories
+/act-75/section-21605.html | 400. Return of warrant on execution of sentence
+/act-75/section-21619.html | 401. Power to suspend or remit sentences
+/act-75/section-21620.html | 402. Power to commute punishment
+/act-75/section-21621.html | 402A. Sentences of death
+/act-75/section-21632.html | 403. Person once convicted or acquitted not to be tried for same offence
+/act-75/section-21694.html | 404. Unless otherwise provided, no appeal to lie
+/act-75/section-21695.html | 405. Appeal from order rejecting application for restoration of attached property
+/act-75/section-21696.html | 406. Appeal from order requiring security for keeping the peace or for good behaviour
+/act-75/section-21697.html | 406A. Appeal from order refusing to accept or rejecting a surety
+/act-75/section-21768.html | 407. Appeal from sentence of Magistrate of the second or third class
+/act-75/section-21769.html | 408. Appeal from sentence of Joint Sessions Judge and Magistrates of the first class
+/act-75/section-21770.html | 409. Appeals to Court of Session how heard
+/act-75/section-21771.html | 410. Appeal from sentence of Court of Session
+/act-75/section-21772.html | 411. Omitted
+/act-75/section-21773.html | 411A. Omitted
+/act-75/section-21774.html | 412. No appeal in certain cases when accused pleads guilty
+/act-75/section-21775.html | 413. No appeal in petty cases
+/act-75/section-21776.html | 414. No appeal from certain summary convictions
+/act-75/section-21777.html | 415. Proviso to sections 413 and 414
+/act-75/section-21778.html | 415A. Special right of appeal in certain cases
+/act-75/section-21779.html | 416. Repealed
+/act-75/section-21780.html | 417. Appeal in case of acquittal
+/act-75/section-21781.html | 417A. Appeal against inadequacy of sentence
+/act-75/section-21782.html | 418. Appeals on what matters admissible
+/act-75/section-21783.html | 419. Petition of appeal
+/act-75/section-21784.html | 420. Procedure when appellant in jail
+/act-75/section-21785.html | 421. Summary dismissal of appeal
+/act-75/section-21786.html | 422. Notice of appeal
+/act-75/section-21787.html | 423. Powers of Appellate Court in disposing of appeal
+/act-75/section-21788.html | 424. Judgments of subordinate Appellate Courts
+/act-75/section-21789.html | 425. Order by High Court Division on appeal to be certified to lower Court
+/act-75/section-21822.html | 426. Suspension of sentence pending appeal Release of appellant on bail
+/act-75/section-21823.html | 427. Arrest of accused in appeal from acquittal
+/act-75/section-21824.html | 428. Appellate Court may take further evidence or direct it to be taken
+/act-75/section-21825.html | 429. Procedure where Judges of Court of Appeal are equally divided
+/act-75/section-21826.html | 430. Finality of orders on appeal
+/act-75/section-21827.html | 431. Abatement of appeals
+/act-75/section-21828.html | 432. & 433. Omitted
+/act-75/section-21829.html | 434. Omitted
+/act-75/section-21830.html | 435. Power to call for records of inferior Courts
+/act-75/section-21831.html | 436. Power to order inquiry
+/act-75/section-21832.html | 437. Omitted
+/act-75/section-21833.html | 438. Omitted
+/act-75/section-21834.html | 439. High Court Division's powers of revision
+/act-75/section-21835.html | 439A. Sessions Judge's powers of revision
+/act-75/section-21836.html | 440. Optional with Court to hear parties
+/act-75/section-21837.html | 441. Omitted
+/act-75/section-21838.html | 442. High Court Division's order to be certified to lower Court or Magistrate
+/act-75/section-21843.html | 442A. Time for disposal of appeals and Revision
+/act-75/section-26122.html | (443-463) Omitted
+/act-75/section-21877.html | 464. Procedure in case of accused being lunatic
+/act-75/section-21878.html | 465. Procedure in case of person being lunatic before Court of Sessions
+/act-75/section-21879.html | 466. Release of lunatic pending investigation or trial
+/act-75/section-21880.html | Custody of lunatic
+/act-75/section-21881.html | 467. Resumption of inquiry or trial
+/act-75/section-21882.html | 468. Procedure on accused appearing before Magistrate or Court
+/act-75/section-21883.html | 469. When accused appears to have been insane
+/act-75/section-21884.html | 470. Judgment of acquittal on ground of lunacy
+/act-75/section-21911.html | Power of Government to relieve Inspector General of certain functions
+/act-75/section-21910.html | 471. Person acquitted on such ground to be detained in safe custody
+/act-75/section-21912.html | 472. Repealed
+/act-75/section-21913.html | 473. Procedure where lunatic prisoner is reported capable of making his defence
+/act-75/section-21914.html | 474. Procedure where lunatic detained under section 466 or 471 is declared fit to be released.
+/act-75/section-21915.html | 475. Delivery of lunatic to care of relative or friend
+/act-75/section-21945.html | 476. Procedure in cases mentioned in section 195.
+/act-75/section-21946.html | 476A. Superior Court may complain where subordinate Court has committed to do so
+/act-75/section-21947.html | 476B. Appeals
+/act-75/section-21948.html | 477. Repealed
+/act-75/section-21949.html | 478. [Omitted] & 479. [Omitted]
+/act-75/section-21950.html | 480. Procedure in certain cases of contempt
+/act-75/section-21951.html | 481. Record in such cases
+/act-75/section-21952.html | 482. Procedure where Court considers that case should not be dealt with under section 480
+/act-75/section-21953.html | 483. When Registrar or Sub-Registrar to be deemed a Civil Court within sections 480 and 482
+/act-75/section-21954.html | 484. Discharge of offender on submission or apology
+/act-75/section-21955.html | 485. Imprisonment or committal of person refusing to answer or produce document
+/act-75/section-21956.html | 485A. Summary procedure for punishment for non-attendance by a witness in obedience to summons
+/act-75/section-21957.html | 486. Appeals from convictions in contempt cases
+/act-75/section-21958.html | 487. Certain Judges and Magistrates not to try offences referred to in section 195 when committed before themselves
+/act-75/section-21961.html | Omitted
+/act-75/section-21978.html | 491A. Omitted
+/act-75/section-21977.html | 491. Power to issue directions of the nature of a habeas corpus
+/act-75/section-21984.html | 492. Power to appoint Public Procecutors
+/act-75/section-21985.html | 493. Public Prosecutor may plead in all Court in cases under his charge Pleaders privately instructed to be under his direction
+/act-75/section-21986.html | 494. Effect of withdrawal from prosecution
+/act-75/section-21987.html | 495. Permission to conduct prosecution
+/act-75/section-22015.html | 496. In what cases bail to be taken
+/act-75/section-22017.html | 497A. Omitted
+/act-75/section-22016.html | 497. When bail may be taken in case of non-bailable offence
+/act-75/section-22018.html | 498. Power to direct admission to bail or reduction of bail
+/act-75/section-22019.html | 499. Bond of accused and sureties
+/act-75/section-22020.html | 500. Discharge from custody
+/act-75/section-22021.html | 501. Power to order sufficient bail when that first taken is insufficient
+/act-75/section-22022.html | 502. Discharge of sureties
+/act-75/section-22037.html | 503. When attendance of witness may be dispensed with Issue of commission and procedure thereunder
+/act-75/section-22038.html | 504. Commission in case of witness being within [a] Metropolitan Area
+/act-75/section-22039.html | 505. Parties may examine witnesses
+/act-75/section-22040.html | 506. Power of Subordinate Magistrate to apply for issue of commission
+/act-75/section-22041.html | 507. Return of commission
+/act-75/section-22042.html | 508. Adjournment of inquiry or trial
+/act-75/section-22043.html | 508A. Application of this Chapter to Commissions issued in Burma
+/act-75/section-22056.html | 509. Deposition of medical witness
+/act-75/section-22057.html | Power to summon medical witness
+/act-75/section-22058.html | 509A. Report of post-mortem examination
+/act-75/section-22059.html | 510. Report of Chemical Examiner, serologist, etc.
+/act-75/section-22060.html | 510A. Evidence of formal character on Affidavit
+/act-75/section-22061.html | 511. Previous conviction or acquittal how proved
+/act-75/section-22062.html | 512. Record of evidence in absence of accused
+/act-75/section-22063.html | Record of evidence when offender unknown
+/act-75/section-22077.html | 513. Deposit instead of recognizance
+/act-75/section-22078.html | 514. Procedure on forfeiture of bond
+/act-75/section-22079.html | 514A. Procedure in case of insolvency or death of surety or when a bond is forfeited
+/act-75/section-22080.html | 514B. Bond required from a minor
+/act-75/section-22081.html | 515. Appeal from, and revision of, orders under section 514
+/act-75/section-22082.html | 516. Power to direct levy of amount due on certain recognizances
+/act-75/section-22083.html | 516A. Order for custody and disposal of property pending trial in certain cases
+/act-75/section-24388.html | 517. Order for disposal of property regarding which offence committed
+/act-75/section-22085.html | 518. Order may take form of reference to District [***] Magistrate.
+/act-75/section-22086.html | 519. Payment to innocent purchaser of money found on accused
+/act-75/section-22087.html | 520. Stay of order under sections 517, 518 or 519
+/act-75/section-22088.html | 521. Destruction of libelous and other matter
+/act-75/section-22089.html | 522. Power to restore possession of immovable property
+/act-75/section-22090.html | 523. Procedure by police upon seizure of property taken under section 51 or stolen
+/act-75/section-22091.html | Procedure where owner of property seized unknown
+/act-75/section-22092.html | 524. Procedure where no claimant appears within six months
+/act-75/section-22093.html | 525. Power to sell perishable property
+/act-75/section-22094.html | 525A. Power of Appellate Division to transfer cases and appeals
+/act-75/section-22095.html | 526. High Court Division may transfer case or itself try it
+/act-75/section-22096.html | Notice to Public Prosecutor of application under this section
+/act-75/section-22097.html | Adjournment on application under this section
+/act-75/section-22098.html | 526A. Omitted
+/act-75/section-22099.html | 526B. Power of Sessions Judge to transfer cases
+/act-75/section-22100.html | 527. Omitted
+/act-75/section-22101.html | 528. Sessions Judge may withdraw cases from Assistant Sessions Judge.
+/act-75/section-22102.html | [Chief Metropolitan Magistrate, Chief Judicial Magistrate or District ] Magistrate may withdraw or refer cases.
+/act-75/section-22103.html | Power to authorise [Chief Metropolitan Magistrate or the Chief Judicial Magistrate] to withdraw classes of cases.
+/act-75/section-22105.html | 529. Irregularities which do not vitiate proceedings
+/act-75/section-22106.html | 530. Irregularities which vitiate proceedings
+/act-75/section-22107.html | 531. Proceedings in wrong place
+/act-75/section-22108.html | 532. Omitted
+/act-75/section-22109.html | 533. Non-compliance with provisions of section 164 or 364
+/act-75/section-22110.html | 534. Omitted
+/act-75/section-22111.html | 535. Effect of omission to prepare charge
+/act-75/section-22112.html | 536. Omitted
+/act-75/section-22113.html | 537. Finding or sentence when reversible by reason of error or omission in charge or other proceedings
+/act-75/section-22114.html | 538. Attachment not illegal, person making same not trespasser for defect or want of form in proceedings
+/act-75/section-22115.html | 539. Courts and persons before whom affidavits may be sworn
+/act-75/section-22116.html | 539A. Affidavit in proof of conduct of public servant
+/act-75/section-22117.html | 539B. Local inspection
+/act-75/section-22118.html | 540. Power to summon material witness or examine person present
+/act-75/section-22119.html | 540A. Provision for inquiries and trial being held in the absence of accused in certain cases
+/act-75/section-22120.html | 541. Power to appoint place of imprisonment
+/act-75/section-22121.html | Removal to criminal jail of accused or convicted persons who are in confinement in civil jail, and their return to the civil jail
+/act-75/section-22122.html | 542. Repealed
+/act-75/section-22123.html | 543. Interpreter to be bound to interpret truthfully
+/act-75/section-22124.html | 544. [Expenses and protection of complainants, witnesses and victims]
+/act-75/section-22125.html | 545. Power of Court to pay expenses or compensation out of fine
+/act-75/section-22126.html | 546. Payments to be taken into account in subsequent suit
+/act-75/section-22127.html | 546A. Order of payment of certain fees paid by complainant in non-cognizable cases
+/act-75/section-22128.html | 547. Moneys ordered to be paid recoverable as fines
+/act-75/section-22129.html | 548. Copies of proceedings
+/act-75/section-22131.html | Apprehension of such persons
+/act-75/section-22130.html | 549. Delivery to military authorities of persons liable to the tried by Court-martial
+/act-75/section-22132.html | 550. Powers to police to seize property suspected to be stolen
+/act-75/section-22133.html | 551. Power of superior officers of police
+/act-75/section-22134.html | 552. Power to compel restoration of abducted females
+/act-75/section-22135.html | 553. Repealed
+/act-75/section-22136.html | 554. Power of chartered High Court Division to make rules for inspection of records of subordinate Courts
+/act-75/section-22137.html | Power of other High Court Division to make rules for other purposes
+/act-75/section-22138.html | 555. Forms
+/act-75/section-22139.html | 556. Case in which Judge or Magistrate is personally interested
+/act-75/section-22140.html | 557. Practicing pleader not to sit as Magistrate in certain Courts
+/act-75/section-22141.html | 558. Power to decide language of Courts
+/act-75/section-22142.html | 559. Provision for powers of Judges and Magistrates being exercised by their successors in office
+/act-75/section-22143.html | 560. Officers concerned in sales not to purchase or bid for property
+/act-75/section-22145.html | 561A. Saving of inherent power of High Court Division
+/act-75/section-22144.html | 561. Special provisions with respect to offence of rape by a husband
+/act-75/section-24415.html | 562. Repealed
+/act-75/section-24416.html | 563. Repealed
+/act-75/section-24417.html | 564. Repealed
+/act-75/section-22170.html | 565. Order for notifying address of previously convicted offender
+
+=== ACT-86 ===
+/act-86/section-13590.html | 1. Short title, commencement and extent.
+/act-86/section-13591.html | 2. Definitions
+/act-86/section-13592.html | 3. Subordination of Courts.
+/act-86/section-13593.html | 4. Savings
+/act-86/section-13594.html | 5. Application of the Code of Revenue Courts.
+/act-86/section-13595.html | 6. Pecuniary Jurisdiction.
+/act-86/section-13596.html | 7. Small Cause Courts.
+/act-86/section-25983.html | 8. [Omitted]
+/act-86/section-13604.html | 9. Courts to try all civil suits unless barred.
+/act-86/section-13605.html | 10. Stay of suit.
+/act-86/section-13606.html | 11. Res Judicata
+/act-86/section-13607.html | 12. Bar to further suit.
+/act-86/section-13608.html | 13. When foreign judgment not conclusive.
+/act-86/section-13609.html | 14. Presumption as to foreign judgments.
+/act-86/section-13617.html | 15. Court in which suits to be instituted.
+/act-86/section-13618.html | 16. Suits to be instituted where subject-matter situate.
+/act-86/section-13619.html | 17. Suits for immovable property situate within jurisdiction of different Courts.
+/act-86/section-13620.html | 18. Place of institution of suit where local limits of jurisdiction of Courts are uncertain.
+/act-86/section-13621.html | 19. Suits for compensation for wrongs to person or movables.
+/act-86/section-13622.html | 20. Others suits to be instituted where defendants reside or cause of action arises.
+/act-86/section-13623.html | 21. Objections to jurisdiction.
+/act-86/section-13624.html | 22. Power to transfer suits which may be instituted in more than one Court.
+/act-86/section-13625.html | 23. To what Court application lies.
+/act-86/section-13626.html | 24. General power of transfer and withdrawal.
+/act-86/section-13627.html | 24A. Appearance of parties on transfer of suit, etc.
+/act-86/section-13628.html | 25. [Omitted]
+/act-86/section-13630.html | 26. Institution of suits.
+/act-86/section-24408.html | 27. Summons to defendants.
+/act-86/section-24409.html | 28. [Omitted]
+/act-86/section-24410.html | 29. Service of foreign summonses.
+/act-86/section-24411.html | 30. Power to order discovery and the like.
+/act-86/section-24412.html | 31. Summons to witness.
+/act-86/section-24413.html | 32. Penalty for default.
+/act-86/section-13707.html | 33. Judgment and decree.
+/act-86/section-17726.html | 34. Interest
+/act-86/section-13709.html | 35. Costs
+/act-86/section-13710.html | 35A. Compensatory costs in respect of false or vexatious claims or defences.
+/act-86/section-13711.html | 35B. Cost for delay in making applications, etc., in respect of interlocutory matters.
+/act-86/section-13790.html | 36. Application to orders.
+/act-86/section-13791.html | 37. Definition of Court which passed a decree.
+/act-86/section-14886.html | 38. Court by which decree may be executed.
+/act-86/section-14887.html | 39. Transfer of decree.
+/act-86/section-14888.html | 40. [Omitted]
+/act-86/section-14889.html | 41. Result of execution proceedings to be certified.
+/act-86/section-14890.html | 42. Powers of Court in executing transferred decree.
+/act-86/section-14891.html | 43. Execution of decrees passed by British Courts in places to which this Part does not extend or in foreign territory.
+/act-86/section-14892.html | 44. [Omitted]
+/act-86/section-14893.html | 44A. Execution of decrees passed by Courts in the United Kingdom and other reciprocating territory.
+/act-86/section-14894.html | 45. [Omitted]
+/act-86/section-14895.html | 46. Precepts
+/act-86/section-14896.html | 47. [Omitted]
+/act-86/section-14898.html | 48. Execution barred in certain cases.
+/act-86/section-14929.html | 49. Transferee
+/act-86/section-14930.html | 50. Legal representative
+/act-86/section-14952.html | 51. Powers of Court to enforce execution.
+/act-86/section-14953.html | 52. Enforcement of decree against legal representative.
+/act-86/section-14954.html | 53. Liability of ancestral property.
+/act-86/section-14955.html | 54. Partition of estate or separation of share.
+/act-86/section-14959.html | 55. Arrest and detention.
+/act-86/section-14960.html | 56. Prohibition of arrest or detention of women in execution of decree for money.
+/act-86/section-14961.html | 57. [Omitted]
+/act-86/section-14962.html | 58. Detention and release.
+/act-86/section-14963.html | 59. Release on ground of illness.
+/act-86/section-24418.html | 60. Property liable to attachment and sale in execution of decree.
+/act-86/section-24419.html | 61. Partial exemption of agricultural produce.
+/act-86/section-24420.html | 62. Seizure of property in dwelling-house.
+/act-86/section-24421.html | 63. Property attached in execution of decrees of several Courts.
+/act-86/section-24422.html | 64. Private alienation of property after attachment to be void.
+/act-86/section-14985.html | 65. Purchaser's title
+/act-86/section-14986.html | 66. Suit against purchaser not maintainable on ground of purchase being on behalf of plaintiff.
+/act-86/section-14987.html | 67. Power for Government to make rules as to sales of land in execution of decrees for payment of money.
+/act-86/section-14993.html | 68. Power to prescribe rules for transferring to Collector execution of certain decrees.
+/act-86/section-14994.html | 69. Provisions of Third Schedule to apply.
+/act-86/section-14995.html | 70. Rules of procedure.
+/act-86/section-32980.html | Jurisdiction of Civil Courts barred.
+/act-86/section-14996.html | 71. Collector deemed to be acting judicially.
+/act-86/section-14997.html | 72. Where Court may authorise Collector to stay public sale of land.
+/act-86/section-25099.html | 73. Proceeds of execution-sale to be rateably distributed among decree-holders.
+/act-86/section-24426.html | 74. Resistance to execution.
+/act-86/section-15071.html | 75. Power of Court to issue commissions.
+/act-86/section-15072.html | 76. [Omitted]
+/act-86/section-15073.html | 77. Letter of request.
+/act-86/section-15074.html | 78. Commissions issued by foreign Courts.
+/act-86/section-15123.html | 79. Suits by or against the Government.
+/act-86/section-15124.html | 80. Notice
+/act-86/section-15125.html | 81. Exemption from arrest and personal appearance.
+/act-86/section-15126.html | 82. Execution of decree.
+/act-86/section-17778.html | 83. When aliens may sue.
+/act-86/section-17779.html | 84. When foreign States may sue.
+/act-86/section-17780.html | 85. Persons specially appointed by Government to prosecute or defend for Rules of foreign States.
+/act-86/section-17781.html | 86. Suits against Rulers.
+/act-86/section-17782.html | 86A. Suits against diplomatic agents.
+/act-86/section-17783.html | 87. Style of Rulers as parties to suits.
+/act-86/section-15163.html | 87A. [Omitted]
+/act-86/section-15183.html | 88. Where interpleader suit may be instituted.
+/act-86/section-15218.html | 89. [Omitted]
+/act-86/section-15219.html | 89A. Mediation
+/act-86/section-15220.html | 89B. Arbitration
+/act-86/section-25101.html | 89C. Mediation in Appeal.
+/act-86/section-42206.html | 89D. Special provisions for mediation
+/act-86/section-42207.html | 89E. Application and commencement of the provisions of sections 89A and 89C
+/act-86/section-15228.html | 90. Power to state case for opinion of Court.
+/act-86/section-15241.html | 91. Public nuisances
+/act-86/section-15242.html | 92. Public charities
+/act-86/section-15243.html | 93. Exercise of powers of Attorney General.
+/act-86/section-15266.html | 94. Supplemental proceedings
+/act-86/section-54567.html | 94A. Direction in execution of orders, etc
+/act-86/section-15267.html | 95. Compensation for obtaining arrest, attachment or injunction on insufficient grounds.
+/act-86/section-15275.html | 96. Appeal from original decree.
+/act-86/section-15276.html | 97. Appeal from final decree where no appeal from preliminary decree.
+/act-86/section-15277.html | 98. Decision where appeal heard by two or more Judges.
+/act-86/section-15278.html | 99. No decree to be reversed or modified for error or irregularity not affecting merits or jurisdiction.
+/act-86/section-15296.html | 100-103. [Omitted]
+/act-86/section-15306.html | 104. Orders from which appeal lies.
+/act-86/section-15307.html | 105. Other orders
+/act-86/section-15308.html | 106. What Courts to hear appeals.
+/act-86/section-15318.html | 107. Powers of Appellate Court.
+/act-86/section-15319.html | 108. Procedure in appeals from appellate decrees and orders.
+/act-86/section-15340.html | 109. When appeals lie to the Supreme Court.
+/act-86/section-15341.html | 110. Value of subject-matter.
+/act-86/section-15342.html | 111. Bar of certain appeals.
+/act-86/section-15343.html | 111A [Omitted]
+/act-86/section-15344.html | 112. Savings
+/act-86/section-15354.html | 113. Reference of High Court Division.
+/act-86/section-15355.html | 114. Review
+/act-86/section-15356.html | 115. Revision
+/act-86/section-15370.html | 116. Part to apply only to certain High Court Division.
+/act-86/section-15371.html | 117. Application of Code to High Court Division.
+/act-86/section-15372.html | 118. Execution of decree before ascertainment of costs.
+/act-86/section-15373.html | 119. Unauthorised persons not to Address Court.
+/act-86/section-15374.html | 120. Provisions not applicable to High Court Division in original civil jurisdiction.
+/act-86/section-15392.html | 121. Effect of rules in First Schedule.
+/act-86/section-15393.html | 122. Power of Supreme Court to make rules.
+/act-86/section-15394.html | 123. Constitution of Rule Committees.
+/act-86/section-15395.html | 124. Committee to report to Supreme Court.
+/act-86/section-15396.html | 125. [Omitted]
+/act-86/section-15397.html | 126. Rules to be subject to approval.
+/act-86/section-15398.html | 127. Publication of rules.
+/act-86/section-15399.html | 128. Matters for which rules may provide.
+/act-86/section-15400.html | 129. [Omitted]
+/act-86/section-15401.html | 130. [Omitted]
+/act-86/section-15402.html | 131. [Omitted]
+/act-86/section-15427.html | 132. Exemption of certain women from personal appearance.
+/act-86/section-15428.html | 133. Exemption of other persons.
+/act-86/section-15429.html | 134. Arrest other than in execution of decree.
+/act-86/section-15430.html | 135. Exemption from arrest under civil process.
+/act-86/section-15431.html | 135A.Exemption of members of legislative bodies from arrest and detention under civil process.
+/act-86/section-15432.html | 136. Procedure where person to be arrested or property to be attached is outside district.
+/act-86/section-15433.html | 137. Language of subordinate Courts.
+/act-86/section-15434.html | 138. Power of High Court Division to require evidence to be recorded in English.
+/act-86/section-15435.html | 139. Oath on affidavit by whom to be administered.
+/act-86/section-15436.html | 140. Assessors in causes of salvage, etc.
+/act-86/section-15437.html | 141. Miscellaneous proceedings.
+/act-86/section-15438.html | 142. Orders and notices to be in writing.
+/act-86/section-15439.html | 143. Postage
+/act-86/section-15440.html | 144. Application for restitution.
+/act-86/section-15441.html | 145. Enforcement of liability of surety.
+/act-86/section-15442.html | 146. Proceedings by or against representatives.
+/act-86/section-15443.html | 147. Consent or agreement by persons under disability.
+/act-86/section-15444.html | 148. Enlargement of time.
+/act-86/section-15445.html | 149. Power to make up deficiency of court-fees.
+/act-86/section-15446.html | 150. Transfer of business.
+/act-86/section-15447.html | 151. Saving of inherent powers of Court.
+/act-86/section-15448.html | 152. Amendment of judgments, decrees or orders.
+/act-86/section-15449.html | 153. General power to amend.
+/act-86/section-24402.html | 154. Saving of present right of appeal.
+/act-86/section-24403.html | 155. Amendment of certain Acts.
+/act-86/section-24404.html | 156. [Repealed]
+/act-86/section-24405.html | 157-158. [Omitted]
+
+=== ACT-24 ===
+/act-24/section-4649.html | 1. Short title
+/act-24/section-4650.html | Extent
+/act-24/section-4651.html | Commencement of Act
+/act-24/section-4652.html | 2. [Repealed]
+/act-24/section-4653.html | 3. Interpretation-clause
+/act-24/section-4654.html | 4. "May presume"
+/act-24/section-4655.html | “Shall presume”
+/act-24/section-4656.html | “Conclusive proof”
+/act-24/section-4688.html | 5. Evidence may be given of facts in issue and relevant facts
+/act-24/section-4689.html | 6. Relevancy of facts forming part of same transaction
+/act-24/section-4690.html | 7. Facts which are the occasion cause or effect of facts in issue
+/act-24/section-4691.html | 8. Motive, preparation and previous or subsequent conduct
+/act-24/section-4692.html | 9. Facts necessary to explain or introduce relevant facts
+/act-24/section-4693.html | 10. Things said or done by conspirator in reference to common design
+/act-24/section-4694.html | 11. When facts not otherwise relevant become relevant
+/act-24/section-4695.html | 12. In suits for damages, facts tending to enable Court to determine amount are relevant
+/act-24/section-4696.html | 13. Facts relevant when right or custom is in question
+/act-24/section-4697.html | 14. Facts showing existence of state of mind, or of body, or bodily feeling
+/act-24/section-4698.html | 15. Facts bearing on question whether act was accidental or intentional
+/act-24/section-4699.html | 16. Existence of course of business when relevant
+/act-24/section-8449.html | 17. Admission defined
+/act-24/section-8385.html | 18. Admission -by party to proceeding or his agent;
+/act-24/section-8386.html | by suit or in representative character;
+/act-24/section-8387.html | by party interested in subject-matter;
+/act-24/section-8388.html | by person from whom interest derived
+/act-24/section-4773.html | 19. Admissions by persons whose position must be proved as against party to suit
+/act-24/section-4774.html | 20. Admissions by persons expressly referred to by party to suit
+/act-24/section-4775.html | 21. Proof of admissions, against persons making them, and by or on their behalf
+/act-24/section-4776.html | 22. When oral admissions as to contents of documents are relevant
+/act-24/section-51385.html | 22A. When oral admissions as to contents of digital records are relevant
+/act-24/section-4777.html | 23. Admissions in civil cases when relevant
+/act-24/section-4778.html | 24. Confession caused by inducement, threat or promise, when irrelevant in criminal proceeding
+/act-24/section-4779.html | 25. Confession to police-officer not to be proved
+/act-24/section-4780.html | 26. Confession by accused while in custody of police not to be proved against him
+/act-24/section-4781.html | 27. How much of information received from accused may be proved
+/act-24/section-4782.html | 28. Confession made after removal of impression caused by inducement, threat or promise, relevant
+/act-24/section-4783.html | 29. Confession otherwise relevant not to become irrelevant because of promise of secrecy, etc.
+/act-24/section-4784.html | 30. Consideration of proved confession affecting person making it and others jointly under trial for same offence
+/act-24/section-4785.html | 31. Admissions not conclusive proof, but may be stop
+/act-24/section-8407.html | 32. Cases in which statement of relevant fact by person who is dead or cannot be found, etc., is relevant
+/act-24/section-8408.html | When it relates to cause of death;
+/act-24/section-8409.html | or is made in course of business;
+/act-24/section-8410.html | or against interest of maker;
+/act-24/section-8411.html | or gives opinion as to public right or custom, or matters of general interest;
+/act-24/section-8412.html | or relates to existence of relationship;
+/act-24/section-8413.html | or is made in will or deed relating to family affairs;
+/act-24/section-8414.html | or in document relating to transaction mentioned in section 13, clause (a);
+/act-24/section-8415.html | or is made by several persons, and expresses feelings relevant to matter in question
+/act-24/section-4828.html | 33. Relevancy of certain evidence for proving, in subsequent proceeding, the truth of facts therein stated
+/act-24/section-4842.html | 34. Entries in books of account [or digital record] when relevant
+/act-24/section-4843.html | 35. Relevancy of entry in public record [or digital record], made in performance of duty
+/act-24/section-4844.html | 36. Relevancy of statements in maps, charts [, plans and digital record]
+/act-24/section-4845.html | 37. Relevancy of statement as to fact of public nature contained in certain Acts or notifications
+/act-24/section-4846.html | 38. Relevancy of statements as to any law contained in law-books
+/act-24/section-4857.html | 39.What evidence to be given when statement forms part of a conversation, document, [book, digital record] or series of letters or papers.
+/act-24/section-4862.html | 40. Previous judgments relevant to bar a second suit or trial
+/act-24/section-4863.html | 41. Relevancy of certain judgments in probate, etc., jurisdiction
+/act-24/section-4864.html | 42. Relevancy and effect of judgments, orders or decrees, other than those mentioned in section 41
+/act-24/section-4865.html | 43. Judgments, etc., other than those mentioned in sections 40 to 42, when relevant
+/act-24/section-4866.html | 44. Fraud or collusion in obtaining judgment, or in-competency of Court, may be proved
+/act-24/section-4938.html | 45. Opinion of Experts
+/act-24/section-51386.html | 45A. Opinion of experts on physical or forensic evidence
+/act-24/section-4939.html | 46. Facts bearing upon opinions of experts
+/act-24/section-4940.html | 47. Opinion as to handwriting, when relevant
+/act-24/section-51387.html | 47A. Opinion as to digital signature where relevant
+/act-24/section-4941.html | 48. Opinion as to existence of right or custom, when relevant
+/act-24/section-4942.html | 49. Opinion as to usages, tenets, etc., when relevant
+/act-24/section-4943.html | 50. Opinion on relationship, when relevant
+/act-24/section-4944.html | 51. Grounds of opinion, when relevant
+/act-24/section-4945.html | 52. In civil cases, character to prove conduct imputed, irrelevant
+/act-24/section-4946.html | 53. In criminal cases, previous good character relevant
+/act-24/section-4947.html | 54. Previous bad character not relevant, except in reply
+/act-24/section-4948.html | 55. Character as affecting damages
+/act-24/section-4979.html | 56. Fact judicially noticeable need not be proved
+/act-24/section-4980.html | 57. Facts of which Court must take judicial notice
+/act-24/section-4981.html | 58. Facts admitted need not be proved
+/act-24/section-4982.html | 59. Proof of facts by oral evidence
+/act-24/section-4983.html | 60. Oral evidence must be direct
+/act-24/section-5003.html | 61. Proof of contents of documents
+/act-24/section-5004.html | 62. Primary evidence
+/act-24/section-5005.html | 63. Secondary evidence
+/act-24/section-5006.html | 64. Proof of documents by primary evidence
+/act-24/section-5007.html | 65. Cases in which secondary evidence relating to documents may be given
+/act-24/section-51388.html | 65A. Special provisions as to evidence relating to digital record
+/act-24/section-51389.html | 65B. Admissibility of Digital Records
+/act-24/section-5008.html | 66. Rules as to notice to produce
+/act-24/section-5009.html | 67. Proof of signature and handwriting of person alleged to have signed or written document produced
+/act-24/section-51391.html | 67A. Proof as to digital signature
+/act-24/section-5010.html | 68. Proof of execution of document required by law to be attested
+/act-24/section-5011.html | 69. Proof where no attesting witness found
+/act-24/section-5012.html | 70. Admission of execution by party to attested document
+/act-24/section-5013.html | 71. Proof when attesting witness denies the execution
+/act-24/section-5014.html | 72. Proof of document not required by law to be attested
+/act-24/section-5015.html | 73. Comparison of signature, writing or seal with others, admitted or proved
+/act-24/section-51392.html | 73A. Proof as to verification of digital signature
+/act-24/section-51393.html | 73B. Comparison of physical or forensic evidence with others, admitted or proved
+/act-24/section-5057.html | 74. Public documents
+/act-24/section-5058.html | 75. Private documents
+/act-24/section-5059.html | 76. Certified copies of public documents
+/act-24/section-5060.html | 77. Proof of documents by production of certified copies
+/act-24/section-5061.html | 78. Proof of other official documents
+/act-24/section-5080.html | 79. Presumption as to genuineness of certified copies
+/act-24/section-5081.html | 80. Presumption as to documents produced as record of evidence
+/act-24/section-5082.html | 81. [Omitted]
+/act-24/section-51390.html | 81A. Presumption as to Gazettes in digital forms
+/act-24/section-5083.html | 82. Presumption as to document admissible in England without proof of seal or signature
+/act-24/section-5084.html | 83. Presumption as to maps or plans made by authority of Government
+/act-24/section-5085.html | 84. Presumption as to collections of laws and reports of decisions
+/act-24/section-5086.html | 85. Presumption as to powers-of-attorney
+/act-24/section-51394.html | 85A. Presumption as to agreements in digital forms
+/act-24/section-51395.html | 85B. Presumption as to digital record and digital signatures
+/act-24/section-51396.html | 85C. Presumption as to Digital Signature Certificates
+/act-24/section-5087.html | 86. Presumption as to certified copies of foreign judicial records
+/act-24/section-5088.html | 87. Presumption as to books, maps and charts
+/act-24/section-5089.html | 88. Presumption as to telegraphic messages
+/act-24/section-51397.html | 88A. Presumption as to digital communication
+/act-24/section-5090.html | 89. Presumption as to due execution, etc., of documents not produced
+/act-24/section-51398.html | 89A. Presumption as to physical or forensic evidence
+/act-24/section-5091.html | 90. Presumption as to documents thirty years old
+/act-24/section-51399.html | 90A. Presumption as to digital records five years old
+/act-24/section-5107.html | 91. Evidence of terms of contracts, grants and other dispositions of property reduced to form of document
+/act-24/section-5108.html | 92. Exclusion of evidence of oral agreement
+/act-24/section-5109.html | 93. Exclusion of evidence to explain or amend ambiguous document
+/act-24/section-5110.html | 94. Exclusion of evidence against application of document of existing facts
+/act-24/section-5111.html | 95. Evidence as to document unmeaning in reference to existing facts
+/act-24/section-5112.html | 96. Evidence as to application of language which can apply to one only of several persons
+/act-24/section-5113.html | 97. Evidence as to application of language to one of two sets of facts, to neither of which the whole correctly applies
+/act-24/section-5114.html | 98. Evidence as to meaning of illegible characters, etc.
+/act-24/section-5115.html | 99. Who may give evidence of agreement varying terms of document
+/act-24/section-5116.html | 100. Saving of provisions of Succession Act relating to wills
+/act-24/section-5120.html | 101. Burden of proof
+/act-24/section-5121.html | 102. On whom burden of proof lies
+/act-24/section-5122.html | 103. Burden of proof as to particular fact
+/act-24/section-5123.html | 104. Burden of proving fact to be proved to make evidence admissible
+/act-24/section-5124.html | 105. Burden of proving that case of accused comes within exceptions
+/act-24/section-5125.html | 106. Burden of proving fact especially within knowledge
+/act-24/section-5126.html | 107. Burden of proving death of person known to have been alive within thirty years
+/act-24/section-5127.html | 108. Burden of proving that person is alive who has not been heard of for seven years
+/act-24/section-5128.html | 109. Burden of proof as to relationship in the cases of partners, landlord and tenant, principal and agent
+/act-24/section-5129.html | 110. Burden of proof as to ownership
+/act-24/section-5130.html | 111. Proof of good faith in transactions where one party is in relation of active confidence
+/act-24/section-5131.html | 112. Birth during marriage conclusive proof of legitimacy
+/act-24/section-5132.html | 113. [Omitted]
+/act-24/section-5133.html | 114. Court may presume existence of certain facts
+/act-24/section-5147.html | 115. Estoppel
+/act-24/section-5148.html | 116. Estoppel of tenant; and of licensee of person in possession
+/act-24/section-5149.html | 117. Estoppel of acceptor of bill of exchange, bailee or licensee
+/act-24/section-5192.html | 118. Who may testify
+/act-24/section-5193.html | 119. Dumb witnesses
+/act-24/section-5194.html | 120. Parties to civil suit, and their wives or husbands Husband or wife of person under criminal trail
+/act-24/section-5195.html | 121. Judges and Magistrates
+/act-24/section-5196.html | 122. Communications during marriage
+/act-24/section-5197.html | 123. Evidence as to affairs of State
+/act-24/section-5198.html | 124. Official communications
+/act-24/section-5199.html | 125. Information as to commission of offences
+/act-24/section-5200.html | 126. Professional communications
+/act-24/section-5201.html | 127. Section 126 to apply to interpreters, etc.
+/act-24/section-5202.html | 128. Privilege not waived by volunteering evidence
+/act-24/section-5203.html | 129. Confidential communications with legal advisers
+/act-24/section-5204.html | 130. Production of title-deed of witness, not a party
+/act-24/section-5205.html | 131. Production of documents which another person, having possession, could refuse to produce
+/act-24/section-5206.html | 132. Witness not excused from answering on ground that answer will criminate
+/act-24/section-5207.html | 133. Accomplice
+/act-24/section-5208.html | 134. Number of witnesses
+/act-24/section-5248.html | 135. Order of production and examination of witnesses
+/act-24/section-5249.html | 136. Judge to decide as to admissibility of evidence
+/act-24/section-5250.html | 137. Examination-in-chief
+/act-24/section-5251.html | Cross-examination
+/act-24/section-5252.html | Re-examination
+/act-24/section-5253.html | 138. Order of examinations
+/act-24/section-5254.html | Direction of re-examination
+/act-24/section-5255.html | 139. Cross-examination of person called to produce a document
+/act-24/section-5256.html | 140. Witnesses to character
+/act-24/section-5257.html | 141. Leading questions
+/act-24/section-5258.html | 142. When they must not be asked
+/act-24/section-5259.html | 143. When they may be asked
+/act-24/section-5260.html | 144. Evidence as to matters in writing
+/act-24/section-5261.html | 145. Cross-examination as to previous statements in writing
+/act-24/section-5262.html | 146. Questions lawful in cross-examination
+/act-24/section-5263.html | 147. When witness to be compelled to answer
+/act-24/section-5264.html | 148. Court to decide when question shall be asked and when witness compelled to answer
+/act-24/section-5265.html | 149. Question not to be asked without reasonable grounds
+/act-24/section-5266.html | 150. Procedure of Court in case of question being asked without reasonable grounds
+/act-24/section-5267.html | 151. Indecent and scandalous questions
+/act-24/section-5268.html | 152. Questions intended to insult or annoy
+/act-24/section-5269.html | 153. Exclusion of evidence to contradict answers to questions testing veracity
+/act-24/section-5270.html | 154. Question by party to his own witness
+/act-24/section-5271.html | 155. Impeaching credit of witness
+/act-24/section-5272.html | 156. Questions tending to corroborate evidence of relevant fact admissible
+/act-24/section-5273.html | 157. Former statements of witness may be proved to corroborate later testimony as to same fact
+/act-24/section-5274.html | 158. What matters may be proved in connection with proved statement relevant under section 32 or 33
+/act-24/section-5275.html | 159. Refreshing memory
+/act-24/section-5276.html | When witness may use copy of document to refresh memory
+/act-24/section-5277.html | 160. Testimony to facts stated in document mentioned in section 159
+/act-24/section-5278.html | 161. Right of adverse party as to writing used to refresh memory
+/act-24/section-5279.html | 162. Production of documents
+/act-24/section-5280.html | Translation of documents
+/act-24/section-5281.html | 163. Giving, as evidence, of document called for and produced on notice
+/act-24/section-5282.html | 164. Using, as evidence, of document production of which was refused on notice
+/act-24/section-5283.html | 165. Judge’s power to put questions or order production
+/act-24/section-5284.html | 166. Power of jury or assessors to put questions
+/act-24/section-5312.html | 167. No new trial for improper admission or rejection of evidence
+
+=== ACT-26 ===
+/act-26/section-160.html | 1. Short title
+/act-26/section-161.html | Extent Commencement
+/act-26/section-162.html | Enactments repealed
+/act-26/section-163.html | 2. Interpretation-clause
+/act-26/section-164.html | 3. Communication, acceptance and revocation of proposals
+/act-26/section-165.html | 4. Communication when complete
+/act-26/section-166.html | 5. Revocation of proposals and acceptances
+/act-26/section-167.html | 6. Revocation how made
+/act-26/section-168.html | 7. Acceptance must be absolute
+/act-26/section-169.html | 8. Acceptance by performing, conditions, or receiving consideration
+/act-26/section-170.html | 9. Promises, express and implied
+/act-26/section-172.html | 10. What agreements are contracts
+/act-26/section-173.html | 11. Who are competent to contract
+/act-26/section-174.html | 12. What is a sound mind for the purposes of contracting
+/act-26/section-175.html | 13. "Consent” defined
+/act-26/section-176.html | 14. "Free consent" defined
+/act-26/section-177.html | 15. "Coercion" defined
+/act-26/section-178.html | 16. "Undue influence" defined
+/act-26/section-179.html | 17. "Fraud" defined
+/act-26/section-180.html | 18. "Misrepresentation" defined
+/act-26/section-181.html | 19. Void ability of agreements without free consent
+/act-26/section-182.html | 19A. Power to set aside contract induced by undue influence
+/act-26/section-183.html | 20. Agreement void where both parties are under mistake as to matter of fact
+/act-26/section-184.html | 21. Effect of mistakes as to law
+/act-26/section-185.html | 22. Contract caused by mistake of one party as to matter of fact
+/act-26/section-186.html | 23. What considerations and objects are lawful and what not
+/act-26/section-5911.html | 24. Agreements void, if considerations and objects unlawful in part
+/act-26/section-188.html | 25. Agreement without consideration void, unless it is in writing and registered, or is a promise to compensate for something done, or is a promise to pay a debt barred by limitation law
+/act-26/section-189.html | 26. Agreement in restraint of marriage void
+/act-26/section-190.html | 27. Agreement in restraint of trade void Saving of agreement not to carry on business of which good- will is sold
+/act-26/section-191.html | 28. Agreements in restraint of legal proceedings void Saving of contract to refer to arbitration dispute that may arise Suits barred by such contracts Saving of contract to refer questions that have already arisen
+/act-26/section-192.html | 29. Agreements void for uncertainty
+/act-26/section-193.html | 30. Agreements by way of wager void Exceptions in favour of certain prizes for horse-racing. Section 294A of the Penal Code not affected
+/act-26/section-194.html | 30A. Agreements collateral to wagering agreements void
+/act-26/section-195.html | 30B. No suit for recovery of money, commission etc., in respect of void agreements
+/act-26/section-196.html | 30C. Payment by guardian, executor, etc., in respect of void agreements not to be allowed credit
+/act-26/section-198.html | 31. "Contingent contract" defined
+/act-26/section-199.html | 32. Enforcement of contracts contingent on an event happening
+/act-26/section-200.html | 33. Enforcement of contracts contingent on an event not happening
+/act-26/section-201.html | 34. When event on which contract is contingent to be deemed impossible, if it is the future conduct of a living person
+/act-26/section-202.html | 35. When contracts become void which are contingent on happening of specified event within fixed time
+/act-26/section-203.html | When contracts may be enforced which are contingent on specified event not happening within fixed time
+/act-26/section-204.html | 36. Agreement contingent on impossible events void
+/act-26/section-205.html | 37. Obligation of parties to contracts
+/act-26/section-206.html | 38. Effect of refusal to accept offer of performance
+/act-26/section-207.html | 39. Effect of refusal of party to perform promise wholly
+/act-26/section-208.html | 40. Person by whom promise is to be performed
+/act-26/section-209.html | 41. Effect of accepting performance from third person
+/act-26/section-210.html | 42. Devolution of joint liabilities
+/act-26/section-211.html | 43. Any one of joint promisors may be compelled to perform Each promisor may compel contribution Sharing of loss by default in contribution
+/act-26/section-212.html | 44. Effect of release of one joint promisor
+/act-26/section-213.html | 45. Devolution of joint rights
+/act-26/section-219.html | 46. Time for performance of promise where no application is to be made and no time is specified
+/act-26/section-220.html | 47. Time and place for performance of promise where time is specified and no application to be made
+/act-26/section-221.html | 48. Application for performance on certain day to be at proper time and place
+/act-26/section-222.html | 49. Place for performance of promise were no application to be made and no place fixed for performance
+/act-26/section-223.html | 50. Performance in manner or at time prescribed or sanctioned by promisee
+/act-26/section-224.html | 51. Promisor not bound to perform, unless reciprocal promisee ready and willing to perform
+/act-26/section-225.html | 52. Order of performance of reciprocal promises
+/act-26/section-226.html | 53. Liability of party preventing event on which the contract is to take effect
+/act-26/section-227.html | 54. Effect of default as to that promise which should be first performed, in contract consisting of reciprocal promises
+/act-26/section-236.html | 55. Effect of failure to perform at fixed time, in contract in which time is essential
+/act-26/section-237.html | Effect of such failure when time is not essential
+/act-26/section-238.html | Effect of acceptance of performance at time other than that agreed upon
+/act-26/section-239.html | 56. Agreement to do impossible act
+/act-26/section-240.html | Contract to do act afterwards becoming impossible or unlawful
+/act-26/section-241.html | Compensation for loss through non-performance of act known to be impossible or unlawful
+/act-26/section-242.html | 57. Reciprocal promise to do things legal, and also other things illegal
+/act-26/section-243.html | 58. Alternative promise, one branch being illegal
+/act-26/section-244.html | 59. Application of payment, where debt to be discharged is indicated
+/act-26/section-245.html | 60. Application of payment, where debt to be discharged is not indicated
+/act-26/section-246.html | 61. Application of payment where neither party appropriates
+/act-26/section-248.html | 62. Effect of novation, rescission and alteration of contract
+/act-26/section-249.html | 63. Promisee may dispense with or remit performance of promise
+/act-26/section-250.html | 64. Consequences of rescission of voidable contract
+/act-26/section-251.html | 65. Obligation of person who has received advantage under void agreement or contract that becomes void
+/act-26/section-252.html | 66. Mode of communicating or revoking rescission of voidable contract
+/act-26/section-253.html | 67. Effect of neglect of promisee to afford promisor reasonable facilities for performance
+/act-26/section-254.html | 68. Claim for necessaries supplied to person incapable of contracting or on his account
+/act-26/section-255.html | 69. Reimbursement of person paying money due by another in payment of which he is interested
+/act-26/section-256.html | 70. Obligation of person enjoying benefit of non- gratuitous act
+/act-26/section-257.html | 71. Responsibility of finder of goods
+/act-26/section-258.html | 72. Liability of person to whom money is paid or thing delivered by mistake or under coercion
+/act-26/section-259.html | 73. Compensation for loss or damage caused by breach of contract
+/act-26/section-260.html | Compensation for failure to discharge obligation resembling those created by contract
+/act-26/section-5640.html | 74. Compensation for breach of contract where penalty stipulated for
+/act-26/section-262.html | 75. Party rightfully rescinding contract entitled to compensation
+/act-26/section-263.html | 76-123. [Repealed]
+/act-26/section-264.html | 124. "Contract of indemnity" defined
+/act-26/section-265.html | 125. Rights of indemnity- holder when sued
+/act-26/section-266.html | 126. "Contract of guarantee", "surety", "principal debtor" and "creditor"
+/act-26/section-267.html | 127. Consideration for guarantee
+/act-26/section-268.html | 128. Surety's liability
+/act-26/section-269.html | 129. "Continuing guarantee"
+/act-26/section-270.html | 130. Revocation of continuing guarantee
+/act-26/section-271.html | 131. Revocation of continuing guarantee by surety's death
+/act-26/section-272.html | 132. Liability of two persons primarily liable, not affected by arrangement between them that one shall be surety on other’s default
+/act-26/section-273.html | 133. Discharge of surety by variance in terms of contract
+/act-26/section-274.html | 134. Discharge of surety by release or discharge of principal debtor
+/act-26/section-275.html | 135. Discharge of surety when creditor compounds with, gives time to, or agrees not to sue, principal debtor
+/act-26/section-276.html | 136. Surety not discharged when agreement made with third person to give time to principal debtor
+/act-26/section-277.html | 137. Creditor's forbearance to sue does not discharge surety
+/act-26/section-278.html | 138. Release of one co-surety does not discharge others
+/act-26/section-279.html | 139. Discharge of surety by creditor's act or omission impairing surety's eventual remedy
+/act-26/section-280.html | 140. Rights of surety on payment or performance
+/act-26/section-281.html | 141. Surety's right to benefit of creditor's securities
+/act-26/section-282.html | 142. Guarantee obtained by misrepresentation invalid
+/act-26/section-283.html | 143. Guarantee obtained by concealment invalid
+/act-26/section-284.html | 144. Guarantee on contract that creditor shall not act on it until co-surety joins
+/act-26/section-285.html | 145. Implied promise to indemnify surety
+/act-26/section-286.html | 146. Co-sureties liable to contribute equally
+/act-26/section-287.html | 147. Liability of co-sureties bound in different sums
+/act-26/section-288.html | 148. "Bailment", "bailor", and "bailee" defined
+/act-26/section-289.html | 149. Delivery to bailee how made
+/act-26/section-290.html | 150. Bailor’s duty to disclose faults in goods bailed
+/act-26/section-291.html | 151. Care to be taken by bailee
+/act-26/section-292.html | 152. Bailee when not liable for loss, etc., of thing bailed
+/act-26/section-293.html | 153. Termination of bailment by bailee's act inconsistent with conditions
+/act-26/section-294.html | 154. Liability of bailee making unauthorised use of goods bailed
+/act-26/section-295.html | 155. Effect of mixture, with bailor's consent, of his goods with bailee's
+/act-26/section-296.html | 156. Effect of mixture, without bailor's consent, when the goods can be separated
+/act-26/section-297.html | 157. Effect of mixture, without bailor's consent, when the goods cannot be separated
+/act-26/section-298.html | 158. Repayment by bailor of necessary expenses
+/act-26/section-299.html | 159. Restoration of goods lent gratuitously
+/act-26/section-300.html | 160. Return of goods bailed on expiration of time or accomplishment of purpose
+/act-26/section-301.html | 161. Bailee's responsibility when goods are not duly returned
+/act-26/section-302.html | 162. Termination of gratuitous bailment by death
+/act-26/section-303.html | 163. Bailor entitled to increase or profit from goods bailed
+/act-26/section-304.html | 164. Bailor's responsibility to bailee
+/act-26/section-305.html | 165. Bailment by several joint owners
+/act-26/section-306.html | 166. Bailee not responsible on re-delivery to bailor without title
+/act-26/section-307.html | 167. Right of third person claiming goods bailed
+/act-26/section-308.html | 168. Right of finder of goods; may sue for specific reward offered
+/act-26/section-309.html | 169. When finder of thing commonly on sale may sell it
+/act-26/section-310.html | 170. Bailee's particular lien
+/act-26/section-311.html | 171. General lien of bankers, factors, wharfingers, attorneys and policy- brokers
+/act-26/section-312.html | 172. "Pledge", "Pawnor" and "Pawnee" defined
+/act-26/section-313.html | 173. Pawnee's right of retainer
+/act-26/section-314.html | 174. Pawnee not to retain for debt or promise other than that for which goods pledged Presumption in case of subsequent advances
+/act-26/section-315.html | 175. Pawnee's right as to extraordinary expenses incurred
+/act-26/section-316.html | 176. Pawnee’s right where pawnor makes default
+/act-26/section-317.html | 177. Defaulting pawnor's right to redeem
+/act-26/section-319.html | 178A. Pledge by person in possession under voidable contract
+/act-26/section-318.html | 178. Pledge by mercantile agent
+/act-26/section-320.html | 179. Pledge where pawnor has only a limited interest
+/act-26/section-323.html | 180. Suit by bailor or bailee against wrong-doer
+/act-26/section-324.html | 181. Apportionment of relief or compensation obtained by such suits
+/act-26/section-325.html | 182. "Agent" and "principal" defined
+/act-26/section-326.html | 183. Who may employ agent
+/act-26/section-327.html | 184. Who may be an agent
+/act-26/section-328.html | 185. Consideration not necessary
+/act-26/section-329.html | 186. Agent's authority may be expressed or implied
+/act-26/section-330.html | 187. Definitions of express and implied authority
+/act-26/section-331.html | 188. Extent of agent's authority
+/act-26/section-332.html | 189. Agent's authority in an emergency
+/act-26/section-333.html | 190. When agent cannot delegate
+/act-26/section-334.html | 191. "Sub-agent" defined
+/act-26/section-335.html | 192. Representation of principal by sub-agent properly appointed
+/act-26/section-336.html | Agent's responsibility for sub-agent
+/act-26/section-337.html | Sub-agent's responsibility
+/act-26/section-338.html | 193. Agent's responsibility for sub-agent appointed without authority
+/act-26/section-339.html | 194. Relation between principal and person duly appointed by agent to act in business of agency
+/act-26/section-340.html | 195. Agent's duty in naming such person
+/act-26/section-341.html | 196. Right of person as to acts done for him without his authority. Effect of ratification
+/act-26/section-342.html | 197. Ratification may be expressed or implied
+/act-26/section-343.html | 198. Knowledge requisite for valid ratification
+/act-26/section-344.html | 199. Effect of ratifying unauthorized act forming part of a transaction
+/act-26/section-345.html | 200. Ratification of unauthorized act cannot injure third person
+/act-26/section-346.html | 201. Termination of agency
+/act-26/section-347.html | 202. Termination of agency where agent has an interest in subject-matter
+/act-26/section-348.html | 203. When principal may revoke agent's authority
+/act-26/section-349.html | 204. Revocation where authority has been partly exercised
+/act-26/section-350.html | 205. Compensation for revocation by principal or renunciation by agent
+/act-26/section-351.html | 206. Notice of revocation or renunciation
+/act-26/section-352.html | 207. Revocation and renunciation may be expressed or implied
+/act-26/section-353.html | 208. When termination of agent's authority takes effect as to agent, and as to third persons
+/act-26/section-354.html | 209. Agent's duty on termination of agency by principal's death or insanity
+/act-26/section-355.html | 210. Termination of sub-agent's authority
+/act-26/section-356.html | 211. Agent's duty in conducting principal's business
+/act-26/section-357.html | 212. Skill and diligence required from agent
+/act-26/section-358.html | 213. Agent's accounts
+/act-26/section-359.html | 214. Agent's duty to communicate with principal
+/act-26/section-360.html | 215. Right of principal when agent deals, on his own account, in business of agency without principal's consent
+/act-26/section-361.html | 216. Principal's right to benefit gained by agent dealing on his own account in business of agency
+/act-26/section-362.html | 217. Agent's right of retainer out of sums received on principal's account
+/act-26/section-363.html | 218. Agent's duty to pay sums received for principal
+/act-26/section-364.html | 219. When agent's remuneration becomes due
+/act-26/section-369.html | 220. Agent not entitled to remuneration for business mis-conducted
+/act-26/section-370.html | 221. Agent's lien on principal's property
+/act-26/section-371.html | 222. Agent to be indemnified against consequences of lawful acts
+/act-26/section-372.html | 223. Agent to be indemnified against consequences of acts done in good faith
+/act-26/section-373.html | 224. Non-liability of employer of agent to do a criminal act
+/act-26/section-374.html | 225. Compensation to agent for injury caused by principal's neglect
+/act-26/section-375.html | 226. Enforcement and consequences of agent's contracts
+/act-26/section-376.html | 227. Principal how far bound, when agent exceeds authority
+/act-26/section-377.html | 228. Principal not bound when excess of agent's authority is not separable
+/act-26/section-378.html | 229. Consequences of notice given to agent
+/act-26/section-379.html | 230. Agent cannot personally enforce, nor be bound by, contracts on behalf of principal
+/act-26/section-380.html | Presumption of contract to contrary
+/act-26/section-5681.html | 231. Rights of parties to a contract made by agent not disclosed
+/act-26/section-5703.html | 232. Performance of contract with agent supposed to be principal
+/act-26/section-5704.html | 233. Right of person dealing with agent personally liable
+/act-26/section-5705.html | 234. Consequence of inducing agent or principal to act on belief that principal or agent will be held exclusively liable
+/act-26/section-5706.html | 235. Liability of pretended agent
+/act-26/section-5707.html | 236. Person falsely contracting as agent not entitled to performance
+/act-26/section-5708.html | 237. Liability of principal inducing belief that agent's unauthorized acts were authorized
+/act-26/section-5709.html | 238. Effect, on agreement, of misrepresentation or fraud by agent
+/act-26/section-389.html | 239-266. [Repealed]
+
+=== ACT-835 ===
+/act-835/section-32515.html | ১৷ সংক্ষিপ্ত শিরোনামা
+/act-835/section-32516.html | ২৷ সংজ্ঞা
+/act-835/section-32517.html | ৩৷ আইনের প্রাধান্য
+/act-835/section-32518.html | ৪৷ দহনকারী, ইত্যাদি পদার্থ দ্বারা সংঘটিত অপরাধের শাস্তি
+/act-835/section-32519.html | ৫। [রহিত]
+/act-835/section-32520.html | ৬। [রহিত]
+/act-835/section-32521.html | ৭৷ নারী ও শিশু অপহরণের শাস্তি
+/act-835/section-32522.html | ৮৷ মুক্তিপণ আদায়ের শাস্তি
+/act-835/section-32523.html | ৯৷ ধর্ষণ, ধর্ষণজনিত কারণে মৃত্যু, ইত্যাদির শাস্তি
+/act-835/section-32524.html | ৯ক। নারীর আত্মহত্যায় প্ররোচনা, ইত্যাদির শাস্তি
+/act-835/section-54456.html | ৯খ। বিয়ের প্রলোভনের মাধ্যমে যৌনকর্ম করিবার দণ্ড
+/act-835/section-32525.html | ১০৷ যৌন পীড়ন, ইত্যাদির দণ্ড
+/act-835/section-32526.html | ১১৷ যৌতুকের জন্য মৃত্যু ঘটানো, ইত্যাদির শাস্তি
+/act-835/section-32527.html | ১২৷ ভিক্ষাবৃত্তি, ইত্যাদির উদ্দেশ্যে শিশুকে অঙ্গহানি করার শাস্তি
+/act-835/section-32528.html | ১৩। ধর্ষণের ফলশ্রুতিতে জন্মলাভকারী শিশু সংক্রান্ত বিধান
+/act-835/section-32529.html | ১৪। সংবাদ মাধ্যমে [নির্যাতনের শিকার] নারী ও শিশুর পরিচয় প্রকাশের ব্যাপারে বাধা-নিষেধ
+/act-835/section-32530.html | ১৫। ভবিষ্যত্ সম্পত্তি হইতে অর্থদণ্ড আদায়
+/act-835/section-32531.html | ১৬৷ অর্থদণ্ড বা ক্ষতিপূরণ আদায়ের পদ্ধতি
+/act-835/section-32532.html | ১৭৷ মিথ্যা মামলা, অভিযোগ দায়ের ইত্যাদির শাস্তি
+/act-835/section-32533.html | ১৮৷ অপরাধের তদন্ত
+/act-835/section-32534.html | ১৯৷ অপরাধ বিচারার্থ গ্রহণ, ইত্যাদি
+/act-835/section-32535.html | ২০৷ বিচার পদ্ধতি
+/act-835/section-32536.html | ২১। আসামীর অনুপস্থিতিতে বিচার
+/act-835/section-32537.html | ২২৷ ম্যাজিষ্ট্রেট কর্তৃক যে কোন স্থানে জবানবন্দি গ্রহণের ক্ষমতা
+/act-835/section-32538.html | ২৩৷ রাসায়নিক পরীক্ষক, রক্ত পরীক্ষক, ইত্যাদির সাক্ষ্য
+/act-835/section-32539.html | ২৪৷ সাক্ষীর উপস্থিতি
+/act-835/section-54457.html | ২৪ক। সম্মতি সংক্রান্ত অনুমান
+/act-835/section-32540.html | ২৫৷ ফৌজদারী কার্যবিধির প্রয়োগ, ইত্যাদি
+/act-835/section-54458.html | ২৫ক। থানার অফিসার ইনচার্জের দায়িত্ব
+/act-835/section-32541.html | ২৬৷ নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল
+/act-835/section-54459.html | ২৬ক। শিশু সহিংসতা দমন ট্রাইব্যুনাল
+/act-835/section-32542.html | ২৭৷ ট্রাইব্যুনালের এখ্‌তিয়ার
+/act-835/section-32543.html | ২৮৷ আপীল
+/act-835/section-32544.html | ২৯৷ মৃত্যুদণ্ড অনুমোদন
+/act-835/section-32545.html | ৩০৷ অপরাধে প্ররোচনা বা সহায়তার শাস্তি
+/act-835/section-32546.html | ৩১। নিরাপত্তামূলক হেফাজত
+/act-835/section-32547.html | ৩১ক৷ ট্রাইব্যুনাল, ইত্যাদির জবাবদিহিতা
+/act-835/section-32548.html | ৩২৷ [অপরাধে অভিযুক্ত ব্যক্তি এবং অপরাধের শিকার ব্যক্তির মেডিক্যাল পরীক্ষা]
+/act-835/section-49338.html | ৩২ক। অভিযুক্ত ব্যক্তি এবং অপরাধের শিকার ব্যক্তির ডিঅক্সিরাইবোনিউক্লিক এসিড (ডিএনএ) পরীক্ষা
+/act-835/section-54461.html | ৩২খ। সাক্ষী, ইত্যাদির সুরক্ষা ও ভাতা
+/act-835/section-32549.html | ৩৩৷ বিধি প্রণয়নের ক্ষমতা
+/act-835/section-32550.html | ৩৪৷ ১৯৯৫ সনের ১৮ নং আইনের রহিতকরণ ও হেফাজত
+/act-835/section-54462.html | ৩৫। ধারা ১১ এর দফা (গ) এ বর্ণিত অপরাধ সম্পর্কে বিশেষ বিধান

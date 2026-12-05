@@ -1,0 +1,835 @@
+=== ACT 1027 | স্থানীয় সরকার (ইউনিয়ন পরিষদ) আইন, ২০০৯ | repealedBanner=false ===
+https://bdlaws.minlaw.gov.bd/act-1027/section-39939.html | ১। সংক্ষিপ্ত শিরোনাম, প্রয়োগ ও প্রবর্তন
+https://bdlaws.minlaw.gov.bd/act-1027/section-39940.html | ২। সংজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39941.html | ৩। ওয়ার্ড গঠন
+https://bdlaws.minlaw.gov.bd/act-1027/section-39942.html | ৪। ওয়ার্ড সভা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39943.html | ৫। ওয়ার্ড পর্যায়ে উন্মুক্ত সভা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39944.html | ৬। ওয়ার্ড সভার ক্ষমতা, কার্যাবলী, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1027/section-39945.html | ৭। ওয়ার্ড সভার দায়িত্ব
+https://bdlaws.minlaw.gov.bd/act-1027/section-39946.html | ৮। ইউনিয়নকে প্রশাসনিক একাংশ ঘোষণা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39947.html | ৯। পরিষদ সৃষ্টি
+https://bdlaws.minlaw.gov.bd/act-1027/section-39948.html | ১০। পরিষদ গঠন
+https://bdlaws.minlaw.gov.bd/act-1027/section-39949.html | ১১। ইউনিয়ন গঠন
+https://bdlaws.minlaw.gov.bd/act-1027/section-39950.html | ১২। সীমানা নির্ধারণ কর্মকর্তা নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1027/section-39951.html | ১৩। ওয়ার্ডের সীমানা নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-39952.html | ১৪। পরিষদের এলাকা রদবদলের ফল
+https://bdlaws.minlaw.gov.bd/act-1027/section-39953.html | ১৫। কোন ইউনিয়ন পরিষদ বা অংশ বিশেষ পৌরসভা বা সিটি কর্পোরেশন ইত্যাদিতে অর্ন্তভুক্তির ফল
+https://bdlaws.minlaw.gov.bd/act-1027/section-39954.html | ১৬। পৌরসভা, ইত্যাদির সমগ্র বা আংশিক এলাকা নিয়া ইউনিয়ন পরিষদ গঠন
+https://bdlaws.minlaw.gov.bd/act-1027/section-39955.html | ১৭। নদী ভাঙ্গন, প্রাকৃতিক দুর্যোগ, ইত্যাদি কারণে পরিষদ পুনর্গঠন
+https://bdlaws.minlaw.gov.bd/act-1027/section-39956.html | ১৮। প্রশাসক নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1027/section-39957.html | ১৯। ভোটার তালিকা ও ভোটাধিকার
+https://bdlaws.minlaw.gov.bd/act-1027/section-44601.html | [***]
+https://bdlaws.minlaw.gov.bd/act-1027/section-39958.html | ২০। নির্বাচন পরিচালনা, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1027/section-39959.html | ২১। নিবার্চনী ফলাফল প্রকাশ
+https://bdlaws.minlaw.gov.bd/act-1027/section-39960.html | ২২। নির্বাচনী দরখাস্ত দাখিল
+https://bdlaws.minlaw.gov.bd/act-1027/section-39961.html | ২৩। নির্বাচন ট্রাইব্যুনাল ও নির্বাচন আপিল ট্রাইব্যুনাল গঠন
+https://bdlaws.minlaw.gov.bd/act-1027/section-39962.html | ২৪। নির্বাচনী দরখাস্ত ও আপিল বদলীকরণের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39963.html | ২৫। নিবার্চনী দরখাস্ত, আপিল, ইত্যাদি নিষ্পত্তি
+https://bdlaws.minlaw.gov.bd/act-1027/section-39964.html | ২৬। পরিষদের সদস্যগণের যোগ্যতা ও অযোগ্যতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39965.html | ২৭। একাধিক পদে প্রার্থীতায় বাঁধা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39966.html | ২৮। পরিষদের চেয়ারম্যান ও সদস্যগণের শপথ বা ঘোষণা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39967.html | ২৯। পরিষদের চেয়ারম্যান ও সদস্যগণের কার্যকাল
+https://bdlaws.minlaw.gov.bd/act-1027/section-39968.html | ৩০। দায়িত্ব হস্তান্তর
+https://bdlaws.minlaw.gov.bd/act-1027/section-39969.html | ৩১। ব্যত্যয়ের দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1027/section-39970.html | ৩২। চেয়ারম্যান বা সদস্যগণের পদত্যাগ
+https://bdlaws.minlaw.gov.bd/act-1027/section-39971.html | ৩৩। চেয়ারম্যানের প্যানেল
+https://bdlaws.minlaw.gov.bd/act-1027/section-39972.html | ৩৪। চেয়ারম্যান বা সদস্যগণের সাময়িক বরখাস্তকরণ ও অপসারণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-39973.html | ৩৫। চেয়ারম্যান বা সদস্য পদ শূন্য হওয়া
+https://bdlaws.minlaw.gov.bd/act-1027/section-39974.html | ৩৬। শূন্য পদ পূরণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-39975.html | ৩৭। সদস্যপদ পুনর্বহাল
+https://bdlaws.minlaw.gov.bd/act-1027/section-39976.html | ৩৮। চেয়ারম্যান বা সদস্যগণের অধিকার ও দায়বদ্ধতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39977.html | ৩৯। অনাস্থা প্রস্তাব
+https://bdlaws.minlaw.gov.bd/act-1027/section-39978.html | ৪০। চেয়ারম্যান ও সদস্যগণের ছুটি
+https://bdlaws.minlaw.gov.bd/act-1027/section-39979.html | ৪১। সম্পত্তি সম্পর্কিত ঘোষণা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39980.html | ৪২। পরিষদের সভা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39981.html | ৪৩। পরিষদের সভায় সম্পাদনীয় কার্য তালিকা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39982.html | ৪৪। পরিষদের কার্যাবলী নিষ্পন্ন
+https://bdlaws.minlaw.gov.bd/act-1027/section-39983.html | ৪৫। স্থায়ী কমিটি গঠন ও উহার কার্যাবলী
+https://bdlaws.minlaw.gov.bd/act-1027/section-39984.html | ৪৬। পরিষদের নির্বাহী ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39985.html | ৪৭। পরিষদের কাযাবর্লী
+https://bdlaws.minlaw.gov.bd/act-1027/section-39986.html | ৪৮। ইউনিয়ন পরিষদের পুলিশ ও গ্রাম প্রতিরক্ষা বিষয়ক কার্যাবলী
+https://bdlaws.minlaw.gov.bd/act-1027/section-39987.html | ৪৯। নাগরিক সনদ প্রকাশ
+https://bdlaws.minlaw.gov.bd/act-1027/section-39988.html | ৫০। উন্নততর তথ্য প্রযুক্তির ব্যবহার ও সুশাসন
+https://bdlaws.minlaw.gov.bd/act-1027/section-39989.html | ৫১। পরিষদের সম্পত্তি অর্জন, দখলে রাখিবার ও নিষ্পত্তি করিবার ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-39990.html | ৫২। পরিষদে সম্পদ হস্তান্তর
+https://bdlaws.minlaw.gov.bd/act-1027/section-39991.html | ৫৩। পরিষদের তহবিল
+https://bdlaws.minlaw.gov.bd/act-1027/section-39992.html | ৫৪। পরিষদের ব্যয়
+https://bdlaws.minlaw.gov.bd/act-1027/section-39993.html | ৫৫। পরিষদের তহবিল সংরক্ষণ বা বিনিয়োগ এবং বিশেষ তহবিল গঠন
+https://bdlaws.minlaw.gov.bd/act-1027/section-39994.html | ৫৬। দায়যুক্ত ব্যয়
+https://bdlaws.minlaw.gov.bd/act-1027/section-39996.html | ৫৭। বাজেট
+https://bdlaws.minlaw.gov.bd/act-1027/section-39997.html | ৫৮। হিসাব
+https://bdlaws.minlaw.gov.bd/act-1027/section-39998.html | ৫৯। নিরীক্ষক নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1027/section-39999.html | ৬০। নিরীক্ষকগণের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-40000.html | ৬১। নিরীক্ষা সংক্রান্ত বিধি প্রণয়ন
+https://bdlaws.minlaw.gov.bd/act-1027/section-40001.html | ৬২। ইউনিয়ন পরিষদের কর্মকর্তা ও কর্মচারী
+https://bdlaws.minlaw.gov.bd/act-1027/section-40002.html | ৬৩। সরকারি কর্মকর্তা ও কর্মচারীদের পরিষদে হস্তান্তরে সরকারের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-40003.html | ৬৪। পরিষদের নির্বাচিত প্রতিনিধি ও কর্মকর্তা বা কর্মচারীগণের সম্পর্ক
+https://bdlaws.minlaw.gov.bd/act-1027/section-40004.html | ৬৫। পরিষদ কর্তৃক করারোপ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40005.html | ৬৬। আদর্শ কর তফসিল
+https://bdlaws.minlaw.gov.bd/act-1027/section-40006.html | ৬৭। কর সংক্রান্ত দায়
+https://bdlaws.minlaw.gov.bd/act-1027/section-40007.html | ৬৮। কর সংগ্রহ ও আদায়, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1027/section-40008.html | ৬৯। কর নির্ধারণ, মূল্যায়ন ইত্যাদির বিরুদ্ধে আপত্তি
+https://bdlaws.minlaw.gov.bd/act-1027/section-40009.html | ৭০। কর বিধি
+https://bdlaws.minlaw.gov.bd/act-1027/section-40010.html | ৭১। পরিষদের রেকর্ড, ইত্যাদি পরিদর্শনের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-40011.html | ৭২। কারিগরি তদারকি ও পরিদর্শন
+https://bdlaws.minlaw.gov.bd/act-1027/section-40012.html | ৭৩। সরকারের দিক নির্দেশনা প্রদান এবং তদন্ত করিবার ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-40013.html | ৭৪। পরিষদ, পরিষদের চেয়ারম্যান, সদস্য ও দায়িত্বপ্রাপ্ত কর্মকর্তাদের বিরুদ্ধে ব্যবস্থা গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40014.html | ৭৫। পরিষদের সিদ্ধান্ত, কার্যবিবরণী, ইত্যাদি বাতিল বা স্থগিতকরণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40015.html | ৭৬। পরিষদের বার্ষিক, আর্থিক ও প্রশাসনিক প্রতিবেদন
+https://bdlaws.minlaw.gov.bd/act-1027/section-40016.html | ৭৭। পরিষদ বাতিল ও পুনঃনির্বাচন
+https://bdlaws.minlaw.gov.bd/act-1027/section-40017.html | ৭৮। তথ্য প্রাপ্তির অধিকার
+https://bdlaws.minlaw.gov.bd/act-1027/section-40018.html | ৭৯। তথ্য সরবরাহের পদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-1027/section-40019.html | ৮০। তথ্য প্রদানের বাধ্যবাধকতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-40020.html | ৮১। সরল বিশ্বাসে কৃত কার্য রক্ষণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40021.html | ৮২। টিউটোরিয়াল স্কুল, কোচিং সেন্টার ইত্যাদি নিবন্ধিকরণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40022.html | ৮৩। প্রাইভেট হাসপাতাল, ইত্যাদি নিবন্ধিকরণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40023.html | ৮৪। নিবন্ধিকরণে ব্যর্থতার দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1027/section-40024.html | ৮৫। পরিষদ কর্তৃক ফি আদায়
+https://bdlaws.minlaw.gov.bd/act-1027/section-40025.html | ৮৬। পুনঃনিবন্ধিকরণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40026.html | ৮৭। যৌথ কমিটি
+https://bdlaws.minlaw.gov.bd/act-1027/section-40027.html | ৮৮। পরিষদ ও পৌরসভার মধ্যে বিরোধ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40028.html | ৮৯। অপরাধ ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1027/section-40029.html | ৯০। অপরাধের আপোষ রফা
+https://bdlaws.minlaw.gov.bd/act-1027/section-40030.html | ৯১। অপরাধ বিচারার্থে গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40031.html | ৯২। পুলিশ কর্মকর্তার দায়িত্ব ও কর্তব্য
+https://bdlaws.minlaw.gov.bd/act-1027/section-40032.html | ৯৩। অবৈধ দখল
+https://bdlaws.minlaw.gov.bd/act-1027/section-40033.html | ৯৪। আপীল আদেশ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40034.html | ৯৫। স্থায়ী আদেশ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40035.html | ৯৬। বিধি প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-40036.html | ৯৭। প্রবিধান প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1027/section-40037.html | ৯৮। বিধি ও প্রবিধান সংক্রান্ত সাধারণ বিধান, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1027/section-40038.html | ৯৯। নির্ধারিত কতিপয় বিষয়
+https://bdlaws.minlaw.gov.bd/act-1027/section-40039.html | ১০০। প্রথম নিবার্চনের জন্য পরিষদ এবং ওয়ার্ড
+https://bdlaws.minlaw.gov.bd/act-1027/section-40040.html | ১০১। অসুবিধা দূরীকরণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40041.html | ১০২। ক্ষমতা অর্পণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40042.html | ১০৩। লাইসেন্স ও অনুমোদন
+https://bdlaws.minlaw.gov.bd/act-1027/section-40043.html | ১০৪। পরিষদের বিরুদ্ধে মোকদ্দমা দায়ের
+https://bdlaws.minlaw.gov.bd/act-1027/section-40044.html | ১০৫। নোটিশ ও উহা জারিকরণ
+https://bdlaws.minlaw.gov.bd/act-1027/section-40045.html | ১০৬। প্রকাশ্য রেকর্ড
+https://bdlaws.minlaw.gov.bd/act-1027/section-40046.html | ১০৭। পরিষদের চেয়ারম্যান, সদস্য, ইত্যাদি জনসেবক (Public Servant) হইবেন
+https://bdlaws.minlaw.gov.bd/act-1027/section-40048.html | ১০৮। রহিতকরণ এবং হেফাজত
+
+=== ACT 1026 | স্থানীয় সরকার (সিটি কর্পোরেশন) আইন, ২০০৯ | repealedBanner=false ===
+https://bdlaws.minlaw.gov.bd/act-1026/section-39938.html | ১৷ সংক্ষিপ্ত শিরোনাম ও প্রবর্তন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39937.html | ২৷ সংজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39933.html | ৩৷ সিটি কর্পোরেশন প্রতিষ্ঠা
+https://bdlaws.minlaw.gov.bd/act-1026/section-41686.html | ৩ক। ঢাকা সিটি কর্পোরেশন বিভক্তিকরণ, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1026/section-39935.html | ৪৷ সিটি কর্পোরেশনের এলাকা সম্প্রসারণ বা সংকোচন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39936.html | ৫৷ সিটি কর্পোরেশন গঠন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39931.html | ৬৷ সিটি কর্পোরেশনের মেয়াদ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39932.html | ৭৷ মেয়র ও কাউন্সিলরগণের শপথ বা ঘোষণা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39934.html | ৮৷ সম্পত্তি সম্পর্কিত ঘোষণা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39930.html | ৯৷ মেয়র এবং কাউন্সিলরগণের যোগ্যতা ও অযোগ্যতা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39927.html | ১০৷ একাধিক পদে প্রার্থিতায় বাধা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39928.html | ১১৷ মেয়র ও কাউন্সিলরগণের পদত্যাগ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39929.html | ১২৷ মেয়র ও কাউন্সিলরগণের সাময়িক বরখাস্তকরণ৷
+https://bdlaws.minlaw.gov.bd/act-1026/section-39926.html | ১৩৷ মেয়র এবং কাউন্সিলরগণের অপসারণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-54156.html | ১৩ক। বিশেষ পরিস্থিতিতে মেয়র ও কাউন্সিলরগণের অপসারণের ক্ষেত্রে সরকার এর ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39925.html | ১৪৷ অনাস্থা প্রস্তাব
+https://bdlaws.minlaw.gov.bd/act-1026/section-39920.html | ১৫৷ মেয়র ও কাউন্সিলরগণের পদ শূন্য হওয়া
+https://bdlaws.minlaw.gov.bd/act-1026/section-39921.html | ১৬৷ আকস্মিক পদ শূন্যতা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39922.html | ১৭৷ মেয়র ও কাউন্সিলরগণের অনুপস্থিতির ছুটি
+https://bdlaws.minlaw.gov.bd/act-1026/section-39923.html | ১৮৷ মেয়র ও কাউন্সিলরগণের সম্মানী ও অন্যান্য সুবিধা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39924.html | ১৯৷ মেয়র ও কাউন্সিলর কর্তৃক রেকর্ডপত্র দেখিবার অধিকার
+https://bdlaws.minlaw.gov.bd/act-1026/section-39910.html | ২০৷ মেয়রের প্যানেল
+https://bdlaws.minlaw.gov.bd/act-1026/section-39911.html | ২১৷ মেয়র প্যানেলের সদস্য কর্তৃক মেয়রের দায়িত্ব পালন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39912.html | ২২৷ সদস্যপদ পুনর্বহাল
+https://bdlaws.minlaw.gov.bd/act-1026/section-39913.html | ২৩৷ দায়িত্ব হস্তান্তর
+https://bdlaws.minlaw.gov.bd/act-1026/section-39914.html | ২৪৷ ব্যত্যয়ের দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1026/section-39915.html | ২৫৷ অবস্থা বিশেষে প্রশাসক নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1026/section-54157.html | ২৫ক। বিশেষ পরিস্থিতিতে প্রশাসক নিয়োগ ও কমিটি গঠনের ক্ষেত্রে সরকার এর ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39916.html | ২৬৷ গেজেট নোটিফিকেশন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39917.html | ২৭৷ কর্পোরেশনকে ওয়ার্ডে বিভক্তিকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39918.html | ২৮৷ সীমানা নির্ধারণ কর্মকর্তা নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39919.html | ২৯৷ ওয়ার্ডের সীমানা নির্ধারণ৷
+https://bdlaws.minlaw.gov.bd/act-1026/section-39907.html | ৩০৷ সংরক্ষিত আসনের ওয়ার্ড সীমানা নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39908.html | ৩১৷ ভোটার তালিকা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39909.html | ৩২৷ ভোটাধিকার
+https://bdlaws.minlaw.gov.bd/act-1026/section-44599.html | ৩২ ক। [বিলুপ্ত]
+https://bdlaws.minlaw.gov.bd/act-1026/section-39904.html | ৩৩৷ মেয়র ও কাউন্সিলর নির্বাচন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39905.html | ৩৪৷ নির্বাচনের সময়, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1026/section-39906.html | ৩৫৷ নির্বাচন পরিচালনা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39898.html | ৩৬৷ মেয়র ও কাউন্সিলর নির্বাচনের ফলাফল প্রকাশ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39899.html | ৩৭৷ নির্বাচনী দরখাস্ত দাখিল
+https://bdlaws.minlaw.gov.bd/act-1026/section-39902.html | ৩৮৷ নির্বাচনী ট্রাইব্যুনাল ও নির্বাচনী আপিল ট্রাইব্যুনাল গঠন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39903.html | ৩৯৷ নির্বাচনী দরখাস্ত স্থানান্তর
+https://bdlaws.minlaw.gov.bd/act-1026/section-39897.html | ৪০৷ নির্বাচনী দরখাস্ত, আপিল, ইত্যাদি নিষ্পত্তি
+https://bdlaws.minlaw.gov.bd/act-1026/section-39901.html | ৪১৷ কর্পোরেশনের দায়িত্ব ও কার্যাবলী
+https://bdlaws.minlaw.gov.bd/act-1026/section-39900.html | ৪২৷ সরকারের নিকট কর্পোরেশনের কার্যক্রম হস্তান্তর, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1026/section-39894.html | ৪৩৷ কর্পোরেশনের বার্ষিক প্রশাসনিক প্রতিবেদন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39896.html | ৪৪৷ নাগরিক সনদ প্রকাশ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39895.html | ৪৫৷ উন্নততর তথ্য প্রযুক্তির ব্যবহার
+https://bdlaws.minlaw.gov.bd/act-1026/section-39891.html | ৪৬৷ নির্বাহী ক্ষমতা ও কার্য পরিচালনা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39892.html | ৪৭৷ সিটি কর্পোরেশনের এলাকাকে অঞ্চলে বিভক্তিকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39893.html | ৪৮৷ কার্য সম্পাদন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39890.html | ৪৯৷ কর্পোরেশনের সভা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39864.html | ৫০৷ স্থায়ী কমিটি গঠন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39865.html | ৫১৷ স্থায়ী কমিটির কার্যাবলী
+https://bdlaws.minlaw.gov.bd/act-1026/section-39862.html | ৫২৷ অন্যান্য কমিটি গঠন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39863.html | ৫৩৷ যে কোন ব্যক্তিকে কর্পোরেশনের কাজে সম্পৃক্তকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39887.html | ৫৪৷ কর্পোরেশনের সভায় জনসাধারণের প্রবেশাধিকার
+https://bdlaws.minlaw.gov.bd/act-1026/section-39888.html | ৫৫৷ কাউন্সিলরগণের ভোটদানের উপর বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39889.html | ৫৬৷ সভার কার্য পদ্ধতি ও কার্য পরিচালনা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39872.html | ৫৭৷ সভার কার্যবিবরণী লিপিবদ্ধকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39873.html | ৫৮৷ কার্যাবলী ও কার্যধারা বৈধকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39874.html | ৫৯৷ চুক্তি
+https://bdlaws.minlaw.gov.bd/act-1026/section-39875.html | ৬০৷ পূর্ত কাজ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39876.html | ৬১৷ নথিপত্র, প্রতিবেদন, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1026/section-39877.html | ৬২৷ প্রধান নির্বাহী কর্মকর্তা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39878.html | ৬৩৷ প্রধান নির্বাহী কর্মকর্তার বিশেষ ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39879.html | ৬৪৷ প্রধান নির্বাহী কর্মকর্তার সভা সম্পর্কিত অধিকার
+https://bdlaws.minlaw.gov.bd/act-1026/section-39880.html | ৬৫৷ সচিব
+https://bdlaws.minlaw.gov.bd/act-1026/section-39881.html | ৬৬৷ কর্পোরেশনের কর্মকর্তা ও কর্মচারী
+https://bdlaws.minlaw.gov.bd/act-1026/section-39882.html | ৬৭৷ শ্রমিক নিয়োজিত করা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39883.html | ৬৮৷ কর্মকর্তা ও কর্মচারী বদলী
+https://bdlaws.minlaw.gov.bd/act-1026/section-39884.html | ৬৯৷ কর্পোরেশনের নির্বাচিত জন প্রতিনিধি ও কর্মকর্তা বা কর্মচারীগণের সম্পর্ক
+https://bdlaws.minlaw.gov.bd/act-1026/section-39885.html | ৭০৷ কর্পোরেশনের তহবিল
+https://bdlaws.minlaw.gov.bd/act-1026/section-39886.html | ৭১৷ তহবিল সংরক্ষণ, বিনিয়োগ, ইত্যাদি৷
+https://bdlaws.minlaw.gov.bd/act-1026/section-39871.html | ৭২৷ তহবিলের প্রয়োগ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39870.html | ৭৩৷ তহবিলের উপর দায়
+https://bdlaws.minlaw.gov.bd/act-1026/section-39868.html | ৭৪৷ বাজেট মঞ্জুরী বহির্ভূত অর্থ ব্যয়ের ক্ষেত্রে বাধা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39869.html | ৭৫৷ কর্পোরেশন তহবিল হইতে জনস্বার্থে অর্থ ব্যয়
+https://bdlaws.minlaw.gov.bd/act-1026/section-39867.html | ৭৬৷ বাজেট
+https://bdlaws.minlaw.gov.bd/act-1026/section-39866.html | ৭৭৷ হিসাব
+https://bdlaws.minlaw.gov.bd/act-1026/section-39857.html | ৭৮৷ হিসাব নিরীক্ষা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39860.html | ৭৯৷ ঋণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39861.html | ৮০৷ কর্পোরেশনের সম্পত্তি
+https://bdlaws.minlaw.gov.bd/act-1026/section-39851.html | ৮১৷ কর্পোরেশনের নিকট দায়
+https://bdlaws.minlaw.gov.bd/act-1026/section-39853.html | ৮২। কর আরোপ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39854.html | ৮৩। প্রজ্ঞাপন ও কর বলবৎকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39855.html | ৮৪। আদর্শ কর তফসিল
+https://bdlaws.minlaw.gov.bd/act-1026/section-39856.html | ৮৫। কর আরোপের ক্ষেত্রে নির্দেশাবলী
+https://bdlaws.minlaw.gov.bd/act-1026/section-39858.html | ৮৬। কর সংক্রান্ত দায়
+https://bdlaws.minlaw.gov.bd/act-1026/section-39859.html | ৮৭৷ কর সংগ্রহ ও আদায়
+https://bdlaws.minlaw.gov.bd/act-1026/section-39841.html | ৮৮৷ কর নিরূপণের বিরুদ্ধে আপত্তি
+https://bdlaws.minlaw.gov.bd/act-1026/section-39842.html | ৮৯। বেতনাদি হইতে কর কর্তন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39843.html | ৯০। কর, ইত্যাদি আরোপণ পদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-1026/section-39844.html | ৯১। কর্পোরেশনের বার্ষিক পরিচালনা প্রতিবেদন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39845.html | ৯২৷ অপরাধ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39846.html | ৯৩৷ দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1026/section-39847.html | ৯৪৷ অভিযোগ প্রত্যাহার
+https://bdlaws.minlaw.gov.bd/act-1026/section-39848.html | ৯৫৷ অপরাধ বিচারার্থে গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39849.html | ৯৬৷ পুলিশ কর্মকর্তার দায়িত্ব ও কর্তব্য
+https://bdlaws.minlaw.gov.bd/act-1026/section-39850.html | ৯৭। নথিপত্র, ইত্যাদি তলব
+https://bdlaws.minlaw.gov.bd/act-1026/section-39839.html | ৯৮। পরিদর্শন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39840.html | ৯৯। প্রশাসনিক ব্যাপারে সরকারের নির্দেশ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39838.html | ১০০৷ ধারা ৯৯ এর অধীনে আদেশ কার্যকরীকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39836.html | ১০১। বে-আইনী কার্যক্রম বাতিল
+https://bdlaws.minlaw.gov.bd/act-1026/section-39837.html | ১০২। কর্পোরেশনের কোন বিশেষ বিভাগ বা প্রতিষ্ঠানের কাজকর্ম সাময়িকভাবে স্থগিতকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39835.html | ১০৩। কর্পোরেশনের রেকর্ড ইত্যাদি পরিদর্শনের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39834.html | ১০৪। কারিগরি তদারকি ও পরিদর্শন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39833.html | ১০৫৷ সরকারের দিক-নির্দেশনা প্রদান এবং তদন্ত করিবার ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39832.html | ১০৬৷ কর্পোরেশনের কর্মকর্তা বা কর্মচারীগণের বিরুদ্ধে গাফিলতির জন্য ব্যবস্থা গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39831.html | ১০৭৷ কর্পোরেশনের সিদ্ধান্ত, কার্যবিবরণী, ইত্যাদি বাতিল বা স্থগিতকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39829.html | ১০৮। কর্পোরেশনের গঠন বাতিল[, বিলুপ্ত]ও পুনঃনির্বাচন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39828.html | ১০৯। স্থায়ী আদেশ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39827.html | ১১০। তথ্যাদি প্রাপ্তির অধিকার
+https://bdlaws.minlaw.gov.bd/act-1026/section-39830.html | ১১১৷ টিউটোরিয়াল স্কুল, কোচিং সেন্টার, ইত্যাদি নিবন্ধিকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39824.html | ১১২। প্রাইভেট হাসপাতাল, ক্লিনিক, ইত্যাদির নিবন্ধিকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39826.html | ১১৩। নিবন্ধিকরণে ব্যর্থতার দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1026/section-39825.html | ১১৪। কর্পোরেশনের অধীন নিবন্ধিত প্রতিষ্ঠানের বাৎসরিক নবায়ন
+https://bdlaws.minlaw.gov.bd/act-1026/section-39821.html | ১১৫৷ পুনঃনিবন্ধিকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39822.html | ১১৬৷ আপিল
+https://bdlaws.minlaw.gov.bd/act-1026/section-39823.html | ১১৭৷ ক্ষমতা অর্পণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39819.html | ১১৮৷ প্রকাশ্য রেকর্ড
+https://bdlaws.minlaw.gov.bd/act-1026/section-39820.html | ১১৯। মেয়র, কাউন্সিলর, ইত্যাদি জনসেবক
+https://bdlaws.minlaw.gov.bd/act-1026/section-39817.html | ১২০। বিধি প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39818.html | ১২১৷ প্রবিধান প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39815.html | ১২২৷ উপ-আইন প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1026/section-39816.html | ১২৩৷ সরল বিশ্বাসে কৃত কার্য রক্ষণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39813.html | ১২৪৷ অসুবিধা দূরীকরণ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39814.html | ১২৫। আইনের ইংরেজী পাঠ
+https://bdlaws.minlaw.gov.bd/act-1026/section-39812.html | ১২৬৷ রহিতকরণ ও হেফাজত
+
+=== ACT 1106 | মূল্য সংযোজন কর ও সম্পূরক শুল্ক আইন, ২০১২ | repealedBanner=false ===
+https://bdlaws.minlaw.gov.bd/act-1106/section-42294.html | ১। সংক্ষিপ্ত শিরোনাম ও প্রবর্তন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42295.html | ২। সংজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42296.html | ৩। আইনের প্রাধান্য
+https://bdlaws.minlaw.gov.bd/act-1106/section-42297.html | ৪। মূসক নিবন্ধনযোগ্য ব্যক্তি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42298.html | ৫। নিবন্ধন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42299.html | ৬। মূসক নিবন্ধন পদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42300.html | ৭। নিবন্ধিত ব্যক্তিবর্গের তালিকা প্রকাশ ও সংরক্ষণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42301.html | ৮। স্বেচ্ছা মূসক নিবন্ধন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42302.html | ৯। মূসক নিবন্ধন বাতিল
+https://bdlaws.minlaw.gov.bd/act-1106/section-42303.html | ১০। তালিকাভুক্তিযোগ্য ব্যক্তি ও তালিকাভুক্তি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42304.html | ১১। তালিকাভুক্তি বাতিল
+https://bdlaws.minlaw.gov.bd/act-1106/section-42305.html | ১২। [***] স্ব-উদ্যোগে নিবন্ধনযোগ্য ও তালিকাভুক্তিযোগ্য ব্যক্তিকে নিবন্ধন বা তালিকাভুক্তিকরণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42306.html | ১৩। সনদপত্র প্রদর্শনে নিবন্ধিত বা তালিকাভুক্ত ব্যক্তির দায়িত্ব
+https://bdlaws.minlaw.gov.bd/act-1106/section-42307.html | ১৪। পরিবর্তিত তথ্য অবহিতকরণে নিবন্ধিত বা তালিকাভুক্ত ব্যক্তির দায়িত্ব
+https://bdlaws.minlaw.gov.bd/act-1106/section-42308.html | ১৫। মূসক আরোপ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42309.html | ১৬। মূল্য সংযোজন কর পরিশোধে দায়ী ব্যক্তি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42310.html | ১৭। বাংলাদেশে প্রদত্ত সরবরাহ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42311.html | ১৮। নিবন্ধিত সরবরাহকারী এবং সরবরাহগ্রহীতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42312.html | ১৯। অনাবাসিক ব্যক্তির মূসক এজেন্ট
+https://bdlaws.minlaw.gov.bd/act-1106/section-42313.html | ২০। আমদানিকৃত সেবার উপর মূল্য সংযোজন কর আরোপ ও আদায়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42314.html | ২১। শূন্যহার বিশিষ্ট সরবরাহ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42315.html | ২২। বাংলাদেশের বাহিরে অবস্থিত ভূমি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42316.html | ২৩। রপ্তানির নিমিত্ত পণ্য সরবরাহ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42317.html | ২৪। শূন্যহার বিশিষ্ট সেবা সরবরাহ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42319.html | ২৫। ট্রাভেল এজেন্ট এবং ট্যুর অপারেটর
+https://bdlaws.minlaw.gov.bd/act-1106/section-42320.html | ২৬। অব্যাহতিপ্রাপ্ত সরবরাহ বা অব্যাহতিপ্রাপ্ত আমদানি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42321.html | ২৭। করযোগ্য আমদানির ক্ষেত্রে মূসক আদায় পদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42322.html | ২৮। করযোগ্য আমদানির মূসক আরোপযোগ্য ভিত্তিমূল্য নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42324.html | ২৯। পুনঃআমদানিকৃত পণ্যের মূল্য নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42325.html | ৩০। রপ্তানির নিমিত্ত আমদানি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42326.html | ৩১। আমদানিকালে আগাম কর পরিশোধ ও সমন্বয়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42327.html | ৩২। করযোগ্য সরবরাহের মূল্য নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-49117.html | ৩২ক। বোর্ড কর্তৃক ব্যাখ্যা প্রদান
+https://bdlaws.minlaw.gov.bd/act-1106/section-42328.html | ৩৩। করযোগ্য সরবরাহের উপর মূসক প্রদানকাল
+https://bdlaws.minlaw.gov.bd/act-1106/section-42329.html | ৩৪। আনুক্রমিক বা পর্যাবৃত্ত সরবরাহ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42330.html | ৩৫। একই চালানে একাধিক ধরনের পণ্য ও সেবা সরবরাহ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42332.html | ৩৬। চলমান ব্যবসা হিসাবে প্রতিষ্ঠান বিক্রয়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42333.html | ৩৭। অধিকার (rights), ভবিষ্য ক্রয় বা বিক্রয়ের অধিকার (option) এবং ভাউচার
+https://bdlaws.minlaw.gov.bd/act-1106/section-42334.html | ৩৮। আগাম মূল্য পরিশোধিত টেলিযোগাযোগ দ্রব্য বা সেবা সরবরাহ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42335.html | ৩৯। লটারী, লাকী ড্র, হাউজি, র‌্যাফেল ড্র এবং অনুরূপ উদ্যোগ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42336.html | ৪০। কর্মচারী বা কর্মকর্তাকে নগদ অর্থের পরিবর্তে দ্রব্যের মাধ্যমে প্রদত্ত সুবিধার মূল্য
+https://bdlaws.minlaw.gov.bd/act-1106/section-42337.html | ৪১। কিস্তিতে পণ্য বিক্রয়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42338.html | ৪২। বাতিলকৃত লেনদেন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42339.html | ৪৩। ঋণ পরিশোধে সম্পত্তি বিক্রয়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42340.html | ৪৪। বিক্রয় যন্ত্র
+https://bdlaws.minlaw.gov.bd/act-1106/section-42341.html | ৪৫। সরবরাহের উপর প্রদেয় নীট কর নিরূপণ ও পরিশোধ পদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42342.html | ৪৬। উপকরণ কর রেয়াত
+https://bdlaws.minlaw.gov.bd/act-1106/section-42343.html | ৪৭। আংশিক উপকরণ কর রেয়াত
+https://bdlaws.minlaw.gov.bd/act-1106/section-42344.html | ৪৮। সমন্বয়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42345.html | ৪৯। উৎসে কর কর্তনকারী সত্তা কর্তৃক উৎসে কর কর্তন ও বৃদ্ধিকারী সমন্বয়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42346.html | ৫০। উৎসে কর কর্তনের পর সরবরাহকারী কর্তৃক হ্রাসকারী সমন্বয়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42347.html | ৫১। কর চালানপত্র
+https://bdlaws.minlaw.gov.bd/act-1106/section-42348.html | ৫২। ক্রেডিট নোট এবং ডেবিট নোট
+https://bdlaws.minlaw.gov.bd/act-1106/section-42349.html | ৫৩। উৎসে কর কর্তন সনদপত্র
+https://bdlaws.minlaw.gov.bd/act-1106/section-42350.html | ৫৪। কর দলিলাদি সংক্রান্ত অন্যান্য বিধান
+https://bdlaws.minlaw.gov.bd/act-1106/section-42351.html | ৫৫। সম্পূরক শুল্ক আরোপ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42352.html | ৫৬। সম্পূরক শুল্ক পরিশোধে দায়ী ব্যক্তি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42353.html | ৫৭। সম্পূরক শুল্ক আরোপযোগ্য মূল্য
+https://bdlaws.minlaw.gov.bd/act-1106/section-42354.html | ৫৮। বিশেষ পরিকল্প (special scheme)
+https://bdlaws.minlaw.gov.bd/act-1106/section-42355.html | ৫৯। আমদানির উপর সম্পূরক শুল্ক আদায়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42356.html | ৬০। সরবরাহের উপর সম্পূরক শুল্ক আদায়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42357.html | ৬১। সম্পূরক শুল্ক আরোপযোগ্য পণ্যের অনুমিত সরবরাহ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42358.html | ৬২। সম্পূরক শুল্কের নিমিত্ত হ্রাসকারী সমন্বয়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42359.html | ৬৩। টার্নওভার কর আরোপ ও আদায়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42360.html | ৬৪। দাখিলপত্র পেশ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42361.html | ৬৫। বিলম্বে দাখিলপত্র পেশ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42362.html | ৬৬। দাখিলপত্রে সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42363.html | ৬৭। পূর্ণ, অতিরিক্ত বা বিকল্প দাখিলপত্র পেশ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42364.html | ৬৮। ঋণাত্নক নীট অর্থ জের টানা ও ফেরত প্রদান
+https://bdlaws.minlaw.gov.bd/act-1106/section-42365.html | ৬৯। ঋণাত্মক নীট পরিমাণ অর্থ জের টানা ব্যতিরেকে ফেরৎ প্রদান
+https://bdlaws.minlaw.gov.bd/act-1106/section-42366.html | ৭০। ফেরৎ প্রদত্ত অর্থের প্রয়োগ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42367.html | ৭১। কূটনৈতিক এবং অন্যান্য আন্তর্জাতিক সংস্থা কর্তৃক প্রদত্ত কর ফেরত প্রদান
+https://bdlaws.minlaw.gov.bd/act-1106/section-42368.html | ৭২। অতিরিক্ত পরিশোধিত কর সমন্বয় বা ফেরত প্রদান
+https://bdlaws.minlaw.gov.bd/act-1106/section-42369.html | ৭৩। কর নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42370.html | ৭৪। সরবরাহ গ্রহীতার মিথ্যা ঘোষণা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42371.html | ৭৫। সরবরাহকারীর মিথ্যা বর্ণনা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42372.html | ৭৬। কর সুবিধা প্রদান ও রদকরণ (negation)
+https://bdlaws.minlaw.gov.bd/act-1106/section-42373.html | ৭৭। কর নির্ধারণী নোটিশের গ্রহণযোগ্যতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42374.html | ৭৮। মূল্য সংযোজন কর কর্তৃপক্ষ এবং উহার কর্মকর্তা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42375.html | ৭৯। মূসক কর্তৃপক্ষের দায়িত্ব এবং কর্তব্য
+https://bdlaws.minlaw.gov.bd/act-1106/section-42376.html | ৮০। মূসক কর্মকর্তার আদেশ বা সিদ্ধান্ত সংশোধনে বোর্ডের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42377.html | ৮১। ক্ষমতা অর্পণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42378.html | ৮২। মূসক কর্মকর্তাকে সহায়তা প্রদান
+https://bdlaws.minlaw.gov.bd/act-1106/section-42379.html | ৮৩। মূসক কর্মকর্তার প্রবেশ ও তল্লাশির ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42380.html | ৮৪। পণ্য জব্দকরণ ও উহার নিষ্পত্তি
+https://bdlaws.minlaw.gov.bd/act-1106/section-44530.html | ৮৫। [ব্যর্থতা, অনিয়ম বা কর ফাঁকির ক্ষেত্রে] জরিমানা আরোপ
+https://bdlaws.minlaw.gov.bd/act-1106/section-44531.html | ৮৬। ন্যায় নির্ণয়ার্থ (adjudication) কার্যধারা গ্রহণে মূসক কর্মকর্তাগণের আর্থিক সীমা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42381.html | ৮৭। সমন প্রেরণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42382.html | ৮৮। কাস্টমস কর্মকর্তাগণের দায়িত্ব এবং ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42383.html | ৮৯। গোপনীয়তা
+https://bdlaws.minlaw.gov.bd/act-1106/section-49180.html | ৮৯ক। মূল্য সংযোজন কর আইনের ক্ষেত্রে অন্যান্য আইনের প্রয়োগ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42384.html | ৯০। করদাতার অর্থনৈতিক কার্যক্রম নিরীক্ষা এবং অনুসন্ধান
+https://bdlaws.minlaw.gov.bd/act-1106/section-50376.html | ৯০ক। বার্ষিক নিরীক্ষিত আর্থিক বিবরণী দাখিল
+https://bdlaws.minlaw.gov.bd/act-1106/section-42385.html | ৯১। মূসক কর্মকর্তাগণের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42386.html | ৯২। তত্ত্বাবধানাধীন সরবরাহ, পর্যবেক্ষণ ও নজরদারী
+https://bdlaws.minlaw.gov.bd/act-1106/section-42387.html | ৯৩। একাধিক দাপ্তরিক নিরীক্ষা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42388.html | ৯৪। বিশেষ নিরীক্ষা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42389.html | ৯৫। বকেয়া কর আদায়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42390.html | ৯৬। দেওয়ানী কার্যবিধির অধীন মূসক কর্মকর্তার ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42391.html | ৯৭। বকেয়া কর আদায়ের ক্ষেত্রে অধিক্ষেত্রের পরিবর্তন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42392.html | ৯৮। আদায়কৃত অর্থ বা জামানতের বিলিবন্টন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42393.html | ৯৯। খেলাপি করদাতার স্থাবর সম্পত্তির উপর সরকারের পূর্বস্বত্ব (lien) ও উহার ক্রোক
+https://bdlaws.minlaw.gov.bd/act-1106/section-42394.html | ১০০। পণ্য জব্দকরণ, উহার বিক্রয় ও বিক্রয়লব্ধ অর্থের বিলিবন্টন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42395.html | ১০১। প্রতিনিধির দায়দায়িত্ব এবং বাধ্যবাধকতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42396.html | ১০২। রিসিভারের দায়িত্ব
+https://bdlaws.minlaw.gov.bd/act-1106/section-42397.html | ১০৩। কোম্পানী বা ব্যক্তি সংঘ বা সম্পত্তি উন্নয়নে যৌথ উদ্যোগের পরিচালক বা উদ্যোক্তার দায়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42398.html | ১০৪। অংশীদারি কারবার বা অনিগমিত সংঘের ধারাবাহিকতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42399.html | ১০৫। করদাতার মৃত্যু বা দেউলিয়াত্ব ঘোষণা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42402.html | ১০৬। বকেয়া কর কিস্তিতে পরিশোধ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42401.html | ১০৭। রেকর্ডপত্র এবং হিসাব সংরক্ষণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42403.html | ১০৮। ফরম, নোটিশ এবং দলিলাদির সত্যায়ন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42404.html | ১০৯। নোটিশ জারি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42405.html | ১১০। দলিলপত্রের বৈধতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42406.html | ১১১। মূসক নিবন্ধন বা টার্নওভার কর সনদপত্র ও কর দলিল সংক্রান্ত অপরাধ ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1106/section-42407.html | ১১২। মিথ্যা বা বিভ্রান্তিকর বিবৃতি বা বিবরণ প্রদানের অপরাধ ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1106/section-42408.html | ১১৩। প্রতিবন্ধকতা সৃষ্টির অপরাধ ও দণ্ড
+https://bdlaws.minlaw.gov.bd/act-1106/section-42409.html | ১১৪। অপরাধের তদন্ত, বিচার ও আপীল
+https://bdlaws.minlaw.gov.bd/act-1106/section-42410.html | ১১৫। জুডিসিয়াল ম্যাজিস্ট্রেট বা মেট্রোপলিটন ম্যাজিস্ট্রেটের অতিরিক্ত ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42411.html | ১১৬। কোম্পানী, ব্যক্তি সংঘ বা সম্পত্তি উন্নয়নে যৌথ উদ্যোগ কর্তৃক অপরাধ সংঘটন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42412.html | ১১৭। অপরাধে সহায়তাকারী
+https://bdlaws.minlaw.gov.bd/act-1106/section-42413.html | ১১৮। মামলা দায়েরের পূর্বানুমোদন।
+https://bdlaws.minlaw.gov.bd/act-1106/section-42414.html | ১১৯। অপরাধের আপোষরফা
+https://bdlaws.minlaw.gov.bd/act-1106/section-42415.html | ১২০। অর্থদণ্ড প্রদেয় করের অতিরিক্ত
+https://bdlaws.minlaw.gov.bd/act-1106/section-42416.html | ১২১। কমিশনার (আপীল) এর নিকট আপীল
+https://bdlaws.minlaw.gov.bd/act-1106/section-42417.html | ১২২। [আপিল ট্রাইব্যুনালে] আপীল
+https://bdlaws.minlaw.gov.bd/act-1106/section-42418.html | ১২৩। কার্যধারায় সাক্ষ্য প্রমাণের দায়
+https://bdlaws.minlaw.gov.bd/act-1106/section-42419.html | ১২৪। হাইকোর্ট বিভাগে [আপিল]
+https://bdlaws.minlaw.gov.bd/act-1106/section-42420.html | ১২৫। বিকল্প উপায়ে বিরোধ নিষ্পত্তি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42421.html | ১২৬। অব্যাহতি
+https://bdlaws.minlaw.gov.bd/act-1106/section-49181.html | ১২৬ক। পুরস্কার ও কর্মদক্ষতা প্রণোদনা প্রদান
+https://bdlaws.minlaw.gov.bd/act-1106/section-42422.html | ১২৭। প্রদেয় করের উপর সুদ আরোপ
+https://bdlaws.minlaw.gov.bd/act-1106/section-49182.html | ১২৭ক। সরকারি পাওনা অবলোপনের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-49183.html | ১২৭খ। কতিপয় পণ্য বা সেবার ক্ষেত্রে কর পরিশোধের সময় ও পদ্ধতি নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42423.html | ১২৮। অনলাইনে কার্যসম্পাদন, দাখিলপত্র পেশকরণ এবং কর পরিশোধ, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42424.html | ১২৯। আদালতে মামলা দায়েরের ক্ষেত্রে প্রতিবন্ধকতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-49184.html | ১২৯ক। সরল বিশ্বাসে কৃত কাজকর্ম রক্ষণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42425.html | ১৩০। মূসক পরামর্শক নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42426.html | ১৩১। করণিক ত্রুটি, ইত্যাদির সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42427.html | ১৩২। দলিলপত্রের প্রত্যায়িত অনুলিপি
+https://bdlaws.minlaw.gov.bd/act-1106/section-42428.html | ১৩৩। মূসক ছাড়পত্র প্রদান
+https://bdlaws.minlaw.gov.bd/act-1106/section-42429.html | ১৩৪। ব্যক্তি মালিকানাধীন প্রতিষ্ঠানের মাধ্যমে কার্যক্রম সম্পাদন
+https://bdlaws.minlaw.gov.bd/act-1106/section-42430.html | ১৩৫। বিধি প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1106/section-49185.html | ১৩৫ক। মূসক কর্মকর্তা ও কর্মচারীদের ইউনিফর্ম এবং ভাতা নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42431.html | ১৩৬। ইংরেজিতে অনূদিত পাঠ প্রকাশ
+https://bdlaws.minlaw.gov.bd/act-1106/section-42432.html | ১৩৭। রহিতকরণ ও হেফাজত
+https://bdlaws.minlaw.gov.bd/act-1106/section-59176.html | ১৩৭ক। প্রদেয় কর বা অর্থদণ্ড বা পাওনা পরিশোধ সংক্রান্ত বিশেষ বিধান
+https://bdlaws.minlaw.gov.bd/act-1106/section-42433.html | ১৩৮। ক্রান্তিকালীন কর হিসাব
+https://bdlaws.minlaw.gov.bd/act-1106/section-42434.html | ১৩৯। এই আইন প্রবর্তনের পর আবদ্ধ চুক্তি
+
+=== ACT 751 | ব্যাংক-কোম্পানী আইন, ১৯৯১ | repealedBanner=false ===
+https://bdlaws.minlaw.gov.bd/act-751/section-30704.html | ১৷ সংক্ষিপ্ত শিরোনামা
+https://bdlaws.minlaw.gov.bd/act-751/section-30705.html | ২৷ অন্যান্য আইনের প্রয়োগ
+https://bdlaws.minlaw.gov.bd/act-751/section-30706.html | ৩। সমবায় সমিতি ও অন্যান্য আর্থিক প্রতিষ্ঠানের ক্ষেত্রে আইনের সীমিত প্রয়োগ।
+https://bdlaws.minlaw.gov.bd/act-751/section-30707.html | ৪৷ [***]
+https://bdlaws.minlaw.gov.bd/act-751/section-30708.html | ৫৷ সংজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-751/section-30709.html | ৬৷ সংঘ স্মারক ইত্যাদির উপর আইনের প্রাধান্য
+https://bdlaws.minlaw.gov.bd/act-751/section-30756.html | ৭৷ ব্যাংক-কোম্পানীর কার্যাবলী
+https://bdlaws.minlaw.gov.bd/act-751/section-30757.html | ৮৷ "ব্যাংক" বা তদুদ্‌ভূত অন্যান্য শব্দের ব্যবহার
+https://bdlaws.minlaw.gov.bd/act-751/section-30758.html | ৯৷ কতিপয় ব্যবসায় নিষিদ্ধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30759.html | ১০৷ ব্যাংক ব্যবসায়ে ব্যবহৃত নয় এমন সম্পত্তি হস্তান্তর
+https://bdlaws.minlaw.gov.bd/act-751/section-30760.html | ১১৷ ব্যবস্থাপক প্রতিনিধি নিয়োগ নিষিদ্ধকরণ ও কতিপয় নিয়োগের উপর বাধা নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30761.html | ১২৷ দলিল ও [নথিপত্র এবং কর্মপ্রক্রিয়া] অপসারণের উপর বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30762.html | ১৩। [ মূলধন সংরক্ষণ]
+https://bdlaws.minlaw.gov.bd/act-751/section-30763.html | ১৩ক৷ [বিলুপ্ত]
+https://bdlaws.minlaw.gov.bd/act-751/section-30764.html | ১৪৷ [পরিশোধিত মূলধন], প্রতিশ্রুত মূলধন, অনুমোদিত মূলধন ও শেয়ার হোল্ডারগণের ভোটাধিকার নিয়ন্ত্রণ
+https://bdlaws.minlaw.gov.bd/act-751/section-30765.html | ১৪ক৷ ব্যাংকের শেয়ার ক্রয়ে বাধা-নিষেধ ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-751/section-43511.html | ১৪খ। উল্লেখযোগ্য শেয়ার ধারক
+https://bdlaws.minlaw.gov.bd/act-751/section-30766.html | ১৫৷ [পরিচালক নির্বাচন, ব্যবস্থাপনা পরিচালক বা প্রধান নির্বাহী কর্মকর্তা নিয়োগ, ইত্যাদি]
+https://bdlaws.minlaw.gov.bd/act-751/section-30767.html | ১৫ক৷ প্রধান নির্বাহী কর্মকর্তার পদ পূরণ, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-751/section-30768.html | ১৫কক। পরিচালক পদের মেয়াদ, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-751/section-51791.html | ১৫ককক। বিকল্প পরিচালক নিয়োগ, মেয়াদ, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-751/section-43512.html | ১৫খ। পর্ষদের ভূমিকা
+https://bdlaws.minlaw.gov.bd/act-751/section-43513.html | ১৫গ। অভ্যন্তরীণ নিরীক্ষা ও নিয়ন্ত্রণ
+https://bdlaws.minlaw.gov.bd/act-751/section-30769.html | ১৬৷ [বিলুপ্ত]
+https://bdlaws.minlaw.gov.bd/act-751/section-30770.html | ১৭৷ পরিচালক পদে শূন্যতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30771.html | ১৮৷ [ব্যাংক-কোম্পানীর পরিচালক, কর্মকর্তা ও কর্মচারীদের সহিত লেনদেন সম্পর্কিত বিধান।]
+https://bdlaws.minlaw.gov.bd/act-751/section-30772.html | ১৯৷ শেয়ার বিক্রীর কমিশন, দালালী বা বাট্টা ইত্যাদি সম্পর্কে বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30773.html | ২০৷ অনাদায়ী মূলধনের উপর [দায়যুক্তকরণ] অবৈধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30800.html | ২১৷ সম্পদকে অনির্দিষ্ট [দায়যুক্তকরণ] (floating charge) অবৈধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30801.html | ২২৷ লভ্যাংশ (dividend) প্রদানের উপর বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30802.html | ২৩৷ [সাধারণ পরিচালক, ইত্যাদি নিয়োগে বাধা-নিষেধ]
+https://bdlaws.minlaw.gov.bd/act-751/section-30803.html | ২৪৷ [সংবিধিবদ্ধ সঞ্চিতি]
+https://bdlaws.minlaw.gov.bd/act-751/section-30804.html | ২৫৷ সংরক্ষিত নগদ তহবিল
+https://bdlaws.minlaw.gov.bd/act-751/section-30805.html | ২৬৷ সাবসিডিয়ারী কোম্পানী
+https://bdlaws.minlaw.gov.bd/act-751/section-43701.html | ২৬ক। ব্যাংক-কোম্পানী কর্তৃক অন্য কোন কোম্পানীর শেয়ার ধারণ
+https://bdlaws.minlaw.gov.bd/act-751/section-43702.html | ২৬খ। ঋণ-সীমার সাধারণ সীমাবদ্ধতা
+https://bdlaws.minlaw.gov.bd/act-751/section-43703.html | ২৬গ। ব্যাংক-সংশ্লিষ্ট [ব্যক্তি বা প্রতিষ্ঠানের] সহিত লেনদেন
+https://bdlaws.minlaw.gov.bd/act-751/section-43704.html | ২৬ঘ। ব্যাংক-কর্মচারীর ঋণ-সীমা
+https://bdlaws.minlaw.gov.bd/act-751/section-30806.html | ২৭৷ ঋণ ও অগ্রিম প্রদানের উপর বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30807.html | ২৭ক। দেনাদার কোম্পানী বা প্রতিষ্ঠানের পরিচালক বা পরিচালনা কর্তৃপক্ষের সদস্যের উপর বিধি-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30808.html | ২৭কক৷ খেলাপী ঋণ গ্রহীতার তালিকা, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-751/section-51837.html | ২৭খ। ইচ্ছাকৃত খেলাপী ঋণ গ্রহীতার তালিকা, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-751/section-30809.html | ২৮। সুদ বা মুনাফা মওকুফের উপর বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30810.html | ২৮ক৷ মন্দ বা কু-ঋণ ইত্যাদি সম্পর্কিত বিশেষ বিধান
+https://bdlaws.minlaw.gov.bd/act-751/section-30811.html | ২৯৷ অগ্রিম প্রদান নিয়ন্ত্রণে বাংলাদেশ ব্যাংকের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-51838.html | ২৯ক। জামানত মূল্যায়নকারী প্রতিষ্ঠান বা কোম্পানীর তালিকাভুক্তিকরণ
+https://bdlaws.minlaw.gov.bd/act-751/section-30812.html | ৩০৷ সুদের হার সম্পর্কে আদালতের এখ্‌তিয়ার
+https://bdlaws.minlaw.gov.bd/act-751/section-30813.html | ৩১৷ ব্যাংক-কোম্পানীর লাইসেন্স
+https://bdlaws.minlaw.gov.bd/act-751/section-30814.html | ৩২৷ নূতন ব্যবসা কেন্দ্র চালু বা বর্তমান ব্যবসা কেন্দ্র স্থানান্তরের উপর বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30856.html | ৩৩৷ সহজে বিনিময়যোগ্য সম্পদ সংরক্ষণ
+https://bdlaws.minlaw.gov.bd/act-751/section-30857.html | ৩৪৷ বাংলাদেশের অভ্যন্তরস্থ সম্পদ
+https://bdlaws.minlaw.gov.bd/act-751/section-30858.html | ৩৫৷ অদাবীকৃত আমানত এবং মূল্যবান সামগ্রী
+https://bdlaws.minlaw.gov.bd/act-751/section-30859.html | ৩৬৷ ষান্মাসিক বিবরণী ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-751/section-30860.html | ৩৭৷ তথ্যাদি প্রকাশের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30861.html | ৩৮৷ [আর্থিক প্রতিবেদন বা বিবরণী]
+https://bdlaws.minlaw.gov.bd/act-751/section-30862.html | ৩৯৷ নিরীক্ষা
+https://bdlaws.minlaw.gov.bd/act-751/section-30863.html | ৩৯ক৷ বিশেষ নিরীক্ষা
+https://bdlaws.minlaw.gov.bd/act-751/section-30864.html | ৩৯খ৷ নিরীক্ষককে অযোগ্য ঘোষণা
+https://bdlaws.minlaw.gov.bd/act-751/section-30865.html | ৪০৷ বিবরণী দাখিল
+https://bdlaws.minlaw.gov.bd/act-751/section-30866.html | ৪১৷ রেজিষ্ট্রারের নিকট ব্যালেন্সশীট ইত্যাদি প্রেরণ
+https://bdlaws.minlaw.gov.bd/act-751/section-30867.html | ৪২। বাংলাদেশে কার্যরত ব্যাংক-কোম্পানী কর্তৃক নিরীক্ষীত ব্যালেন্সশীট প্রদর্শন
+https://bdlaws.minlaw.gov.bd/act-751/section-30868.html | ৪৩৷ হিসাব সংক্রান্ত বিধানাবলীর ভবিষ্যাপেক্ষতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30869.html | ৪৪৷ পরিদর্শন
+https://bdlaws.minlaw.gov.bd/act-751/section-51839.html | ৪৪ক। প্রতিষ্ঠান বা ফাউন্ডেশন পরিদর্শন
+https://bdlaws.minlaw.gov.bd/act-751/section-51840.html | ৪৪খ। ব্যাংক কোম্পানীর সহিত লেনদেন রহিয়াছে এইরূপ ব্যক্তি, প্রতিষ্ঠান বা কোম্পানীর হিসাবপত্র, ইত্যাদি পরীক্ষা-নিরীক্ষার জন্য বাংলাদেশ ব্যাংকের বিশেষ ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30870.html | ৪৫৷ বাংলাদেশ ব্যাংকের নির্দেশ দানের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30871.html | ৪৬৷ ব্যাংক-কোম্পানীর পরিচালক, ইত্যাদির অপসারণের ব্যাপারে বাংলাদেশ ব্যাংকের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30872.html | ৪৭৷ বাংলাদেশ ব্যাংক কর্তৃক ব্যাংক-কোম্পানীর পরিচালক-পর্ষদ বাতিল করার ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30873.html | ৪৮৷ সীমাবদ্ধতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30874.html | ৪৯৷ বাংলাদেশ ব্যাংকের অধিকতর ক্ষমতা ও কার্যাবলী
+https://bdlaws.minlaw.gov.bd/act-751/section-30875.html | ৫০৷ কতিপয় ব্যাংক-কোম্পানীর ক্ষেত্রে কতিপয় বিধান প্রযোজ্য হইবে না
+https://bdlaws.minlaw.gov.bd/act-751/section-30897.html | ৫১৷ কতিপয় তথ্য, ইত্যাদি তলব করিবার ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30898.html | ৫২৷ ঘোষণা প্রদানের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30899.html | ৫৩৷ ধারা ৫২ এর অধীন প্রদত্ত ঘোষণার পরিণতি
+https://bdlaws.minlaw.gov.bd/act-751/section-30900.html | ৫৪৷ নগদ জমা এবং সম্পদ সংরক্ষণ ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-751/section-30901.html | ৫৫৷ বাংলাদেশ ব্যাংকের নিকট সম্পদ এবং দায় সম্বলিত বিবৃতি দাখিল
+https://bdlaws.minlaw.gov.bd/act-751/section-30902.html | ৫৬৷ অবসায়ন ইত্যাদির জন্য আনুষংগিক বিধান
+https://bdlaws.minlaw.gov.bd/act-751/section-30903.html | ৫৭৷ ব্যাংক-কোম্পানী সম্পর্কিত কতিপয় তত্পরতার শাস্তি
+https://bdlaws.minlaw.gov.bd/act-751/section-30904.html | ৫৮৷ ব্যাংক-কোম্পানীর [***] অধিগ্রহণ
+https://bdlaws.minlaw.gov.bd/act-751/section-30905.html | ৫৯৷ সরকারের স্কীম প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30906.html | ৬০৷ অধিগৃহীত-ব্যাংকের শেয়ার-হোল্ডারগণকে ক্ষতিপূরণ প্রদান
+https://bdlaws.minlaw.gov.bd/act-751/section-30907.html | ৬১৷ ট্রাইব্যুনালের গঠন
+https://bdlaws.minlaw.gov.bd/act-751/section-30908.html | ৬২৷ ট্রাইব্যুনালের দেওয়ানী আদালতের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30909.html | ৬৩৷ ট্রাইব্যুনালের কার্যপদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-751/section-30938.html | ৬৪৷ সাময়িকভাবে ব্যবসা বন্ধ রাখা
+https://bdlaws.minlaw.gov.bd/act-751/section-30939.html | ৬৫৷ হাইকোর্ট বিভাগ কর্তৃক অবসায়ন
+https://bdlaws.minlaw.gov.bd/act-751/section-30940.html | ৬৬৷ আদালত-অবসায়ক
+https://bdlaws.minlaw.gov.bd/act-751/section-30941.html | ৬৭৷ বাংলাদেশ ব্যাংক ইত্যাদির অবসায়ক হিসাবে নিয়োগ
+https://bdlaws.minlaw.gov.bd/act-751/section-30942.html | ৬৮৷ অবসায়কের উপর কোম্পানী আইন প্রয়োগ
+https://bdlaws.minlaw.gov.bd/act-751/section-30943.html | ৬৯৷ কার্যধারা স্থগিত করা সম্পর্কে বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30944.html | ৭০৷ সরকারী অবসায়ক কর্তৃক প্রাথমিক প্রতিবেদন দাখিল
+https://bdlaws.minlaw.gov.bd/act-751/section-30945.html | ৭১৷ অগ্রাধিকারসম্পন্ন দাবীদার ইত্যাদির প্রতি নোটিশ
+https://bdlaws.minlaw.gov.bd/act-751/section-30946.html | ৭২৷ পাওনাদারদের সভা আহ্বান ইত্যাদির প্রয়োজনীয়তা রহিত করার ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30947.html | ৭৩৷ হিসাবের খাতাদৃষ্টে আমানতকারীদের জমা প্রমাণিত গণ্য
+https://bdlaws.minlaw.gov.bd/act-751/section-30948.html | ৭৪৷ আমানতকারীগণের অগ্রাধিকারভিত্তিক পাওনা প্রদান
+https://bdlaws.minlaw.gov.bd/act-751/section-30949.html | ৭৫৷ স্বেচ্ছায় অবসায়নে বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30950.html | ৭৬৷ ব্যাংক-কোম্পানী এবং পাওনাদারদের মধ্যে আপোষ-মীমাংসা বা বিশেষ ব্যবস্থার উপর বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-30951.html | ৭৭৷ ব্যাংক-কোম্পানীর ব্যবসা সাময়িকভাবে স্থগিতকরণ এবং ব্যাংক-কোম্পানীর পূনর্গঠন বা একত্রীকরণ
+https://bdlaws.minlaw.gov.bd/act-751/section-51841.html | ৭৭ক। বাংলাদেশ ব্যাংক কর্তৃক ব্যাংক-কোম্পানীর দ্রুত সংশোধনমূলক ব্যবস্থা সম্পর্কিত বিধানাবলী
+https://bdlaws.minlaw.gov.bd/act-751/section-30962.html | ৭৮৷ অন্যান্য আইনের উপর সপ্তম খণ্ডের প্রাধান্য
+https://bdlaws.minlaw.gov.bd/act-751/section-30963.html | ৭৯৷ ব্যাংক-কোম্পানীর সকল দাবীর ব্যাপারে হাইকোর্ট বিভাগের সিদ্ধান্ত প্রদানের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30964.html | ৮০৷ বিচারাধীন মামলা স্থানান্তর
+https://bdlaws.minlaw.gov.bd/act-751/section-30965.html | ৮১৷ দেনাদারগণের তালিকা
+https://bdlaws.minlaw.gov.bd/act-751/section-30966.html | ৮২৷ প্রদায়ক কর্তৃক (Contributaries) টাকা প্রদানের বিশেষ বিধান
+https://bdlaws.minlaw.gov.bd/act-751/section-30967.html | ৮৩৷ ব্যাংক-কোম্পানীর দলিল সাক্ষ্য হিসাবে গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-751/section-30968.html | ৮৪৷ পরিচালকদের জিজ্ঞাসাবাদ এবং হিসাব নিরীক্ষা
+https://bdlaws.minlaw.gov.bd/act-751/section-30969.html | ৮৫৷ দোষী পরিচালক, ইত্যাদি সম্পর্কে বিশেষ বিধান
+https://bdlaws.minlaw.gov.bd/act-751/section-30970.html | ৮৬৷ সম্পত্তি উদ্ধার, ইত্যাদিতে ব্যাংক-কোম্পানীর পরিচালক ও কর্মকর্তাগণ কর্তৃক সাহায্য প্রদানের দায়িত্ব
+https://bdlaws.minlaw.gov.bd/act-751/section-30971.html | ৮৭৷ অবসায়নাধীন ব্যাংক-কোম্পানী সম্পর্কিত অপরাধের শাস্তির বিশেষ বিধান
+https://bdlaws.minlaw.gov.bd/act-751/section-30972.html | ৮৮৷ কতিপয় ক্ষেত্রে ব্যাংক-কোম্পানীর পরিচালক, ইত্যাদিকে প্রকাশ্যে জেরা
+https://bdlaws.minlaw.gov.bd/act-751/section-30973.html | ৮৯৷ আইন প্রবর্তনের সময় কার্যকর স্কীম বা ব্যবস্থার অধীনে কার্যরত ব্যাংক-কোম্পানীর জন্য বিশেষ বিধান
+https://bdlaws.minlaw.gov.bd/act-751/section-30974.html | ৯০৷ আপীল
+https://bdlaws.minlaw.gov.bd/act-751/section-30975.html | ৯১৷ বিশেষ তামাদি মেয়াদ
+https://bdlaws.minlaw.gov.bd/act-751/section-30976.html | ৯২৷ অবসায়ন কার্যধারায় বাংলাদেশ ব্যাংকের পরামর্শ
+https://bdlaws.minlaw.gov.bd/act-751/section-30977.html | ৯৩৷ তদন্তের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30978.html | ৯৪৷ প্রতিবেদন ও তথ্য আহ্বান করার ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30979.html | ৯৫৷ অবসায়ক কর্তৃক অবসায়নাধীন ব্যাংক-কোম্পানীর সম্পত্তির দায়িত্ব গ্রহণে জেলা ম্যাজিষ্ট্রেটের সাহায্য
+https://bdlaws.minlaw.gov.bd/act-751/section-30980.html | ৯৬৷ হাইকোর্ট বিভাগের আদেশ ও সিদ্ধান্ত কার্যকরকরণ
+https://bdlaws.minlaw.gov.bd/act-751/section-30981.html | ৯৭৷ হাইকোর্ট বিভাগের বিধি প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30982.html | ৯৮৷ পরিচালক প্রভৃতি উল্লেখে প্রাক্তন পরিচালক প্রভৃতিও অন্তর্ভুক্ত
+https://bdlaws.minlaw.gov.bd/act-751/section-30983.html | ৯৯৷ অবসায়নাধীন কোন ব্যাংক-কোম্পানীর ক্ষেত্রে দ্বিতীয় খণ্ডের অপ্রযোজ্যতা
+https://bdlaws.minlaw.gov.bd/act-751/section-30984.html | ১০০৷ কতিপয় কার্যধারা ইত্যাদির বৈধতা
+https://bdlaws.minlaw.gov.bd/act-751/section-31043.html | ১০১। নথিপত্র সংরক্ষণের বিষয়ে সরকারের বিধি প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-31044.html | ১০২৷ পরিশোধিত দাবী সম্বলিত দলিল গ্রাহকের নিকট ফেরত প্রদান
+https://bdlaws.minlaw.gov.bd/act-751/section-31045.html | ১০৩৷ আমানতী অর্থ পরিশোধের জন্য মনোনয়ন দান
+https://bdlaws.minlaw.gov.bd/act-751/section-31046.html | ১০৪৷ আমানত সম্পর্কে অন্য কোন ব্যক্তির দাবী অগ্রহণযোগ্য
+https://bdlaws.minlaw.gov.bd/act-751/section-31047.html | ১০৫৷ ব্যাংক-কোম্পানীর নিরাপদ জিম্মায় রক্ষিত সামগ্রী ফেরত্ প্রদানের জন্য মনোনয়ন
+https://bdlaws.minlaw.gov.bd/act-751/section-31048.html | ১০৬৷ জিম্মায় রক্ষিত কোন সামগ্রী সম্পর্কে অন্য কোন ব্যক্তির দাবী অগ্রহণযোগ্য
+https://bdlaws.minlaw.gov.bd/act-751/section-31049.html | ১০৭৷ নিরাপদ লকারে রক্ষিত সামগ্রী ফেরত্ প্রদান
+https://bdlaws.minlaw.gov.bd/act-751/section-31050.html | ১০৮৷ নিরাপদ লকারে রক্ষিত সামগ্রী সম্পর্কে অন্য কোন ব্যক্তির দাবী অগ্রহণযোগ্য
+https://bdlaws.minlaw.gov.bd/act-751/section-31051.html | ১০৯৷ দণ্ড
+https://bdlaws.minlaw.gov.bd/act-751/section-31052.html | ১১০৷ ব্যাংক-কোম্পানীর চেয়ারম্যান, পরিচালক ইত্যাদি জনসেবক
+https://bdlaws.minlaw.gov.bd/act-751/section-31053.html | ১১১। অপরাধ বিচারার্থ গ্রহণ
+https://bdlaws.minlaw.gov.bd/act-751/section-51842.html | ১১১ক। এই আইনের কতিপয় বিধান ও অন্যান্য আইনের প্রয়োগযোগ্যতা
+https://bdlaws.minlaw.gov.bd/act-751/section-31054.html | ১১২। ব্যাংক-কোম্পানীর বিরুদ্ধে শাস্তিমূলক কার্যধারা গ্রহণের পদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-751/section-31055.html | ১১৩৷ আদায়কৃত অর্থ ব্যবহার
+https://bdlaws.minlaw.gov.bd/act-751/section-31056.html | ১১৪৷ প্রাইভেট ব্যাংক-কোম্পানীর জন্য বিশেষ বিধান
+https://bdlaws.minlaw.gov.bd/act-751/section-31057.html | ১১৫। চেক দ্বারা প্রত্যাহারযোগ্য আমানত গ্রহণের উপর বাধা-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-751/section-31058.html | ১১৬৷ ব্যাংক-কোম্পানীর নাম পরিবর্তন
+https://bdlaws.minlaw.gov.bd/act-751/section-31059.html | ১১৭৷ ব্যাংক-কোম্পানীর সংঘ স্মারক পরিবর্তন
+https://bdlaws.minlaw.gov.bd/act-751/section-31060.html | ১১৮৷ কতিপয় ক্ষতিপূরণের দাবী নিষিদ্ধ
+https://bdlaws.minlaw.gov.bd/act-751/section-31061.html | ১১৯৷ তথ্য বিনিময়
+https://bdlaws.minlaw.gov.bd/act-751/section-31062.html | ১২০৷ বিধি প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-31063.html | ১২১৷ কতিপয় ক্ষেত্রে অব্যাহতি প্রদানের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-751/section-31064.html | ১২২৷ সরল বিশ্বাসে কৃত কাজকর্ম রক্ষণ
+https://bdlaws.minlaw.gov.bd/act-751/section-31065.html | ১২৩৷ রহিতকরণ ও হেফাজত
+
+=== ACT 1037 | বীমা আইন, ২০১০ | repealedBanner=false ===
+https://bdlaws.minlaw.gov.bd/act-1037/section-38212.html | ১৷ সংক্ষিপ্ত শিরোনাম ও প্রবর্তন৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-40548.html | ২। সংজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-1037/section-38214.html | ৩৷ দায়যুক্ত বীমাকারীর ক্ষেত্রে আইনের প্রযোজ্যতা
+https://bdlaws.minlaw.gov.bd/act-1037/section-38215.html | ৪৷ বীমা বা পুনঃবীমা ব্যবসা করার ক্ষেত্রে বিধি-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-1037/section-38216.html | ৫৷ বীমা ব্যবসার শ্রেণীবিন্যাস৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38217.html | ৬৷ গ্রামীণ বা সামাজিক খাতে বীমা ব্যবসা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38218.html | ৭৷ ইসলামী বীমা ব্যবসা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38219.html | ৮৷ নিবন্ধন সনদ, ইত্যাদি৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38220.html | ৯৷ নিবন্ধন সনদ প্রদান৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38221.html | ১০৷ নিবন্ধন স্থগিত বা বাতিলকরণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38222.html | ১১৷ নিবন্ধন সনদের নবায়ন৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38223.html | ১২৷ নিবন্ধনের আবেদনের সাথে দাখিলকৃত তথ্যের পরিবর্তন অবহিতকরণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38224.html | ১৩৷ একই বীমাকারী কর্তৃক লাইফ ইন্স্যুরেন্স ও নন-লাইফ ইন্স্যুরেন্স ব্যবসার নিবন্ধনে বিধিনিষেধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38225.html | ১৪৷ বীমাকারীর শাখা ও কার্যালয় স্থাপনে লাইসেন্স প্রদান৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38226.html | ১৫৷ বীমাকারীর নাম সম্পর্কিত বিধি-নিষেধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38227.html | ১৬৷ লাইফ ইন্স্যুরেন্স এর জন্য প্রিমিয়াম হারের যথার্থতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38228.html | ১৭৷ নন-লাইফ ইন্স্যুরেন্স এর জন্য প্রিমিয়াম হার নির্ধারণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38229.html | ১৮৷ প্রিমিয়াম সংগ্রহ সংক্রান্ত বিধানাবলী৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38230.html | ১৯৷ বিদেশে বীমা সংক্রান্ত বিধানাবলী৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38231.html | ২০৷ বিদেশে পুনঃবীমা সংক্রান্ত বিধানাবলী৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38232.html | ২১৷ মূলধন ও শেয়ারধারণ সম্পর্কিত পূরণীয় শর্ত৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38233.html | ২২৷ বিদেশী উদ্যোক্তার শেয়ার৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38234.html | ২৩৷ জামানত (Deposit)৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38235.html | ২৪৷ জামানত সংরক্ষণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38236.html | ২৫। জামানত ফেরৎ প্রদান
+https://bdlaws.minlaw.gov.bd/act-1037/section-38237.html | ২৬৷ পৃথক হিসাব এবং তহবিল৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38238.html | ২৭। হিসাব স্থিতিপত্র, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1037/section-38239.html | ২৮৷ নিরীক্ষা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38240.html | ২৯৷ বিশেষ নিরীক্ষা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38241.html | ৩০। একচ্যুয়ারি প্রতিবেদন ও সংক্ষিপ্তসার
+https://bdlaws.minlaw.gov.bd/act-1037/section-38242.html | ৩১৷ পলিসি ও দাবীর রেজিস্টার৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38243.html | ৩২৷ বিবরণী দাখিলকরণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38244.html | ৩৩৷ কোম্পানী আইন এর কতিপয় বিধান হইতে অব্যাহতি৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38245.html | ৩৪৷ প্রতিবেদন দাখিল ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38246.html | ৩৫৷ বার্ষিক সাধারণ সভার কার্যধারার সংক্ষিপ্তসার৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38247.html | ৩৬৷ দলিলাদির সংরক্ষণ ও পরিদর্শন এবং অনুলিপি সরবরাহ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38248.html | ৩৭৷ রিটার্ন প্রসংগে কর্তৃপক্ষের ক্ষমতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38249.html | ৩৮৷ পুনঃমূল্যায়নের নির্দেশ প্রদানে কর্তৃপক্ষের ক্ষমতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38250.html | ৩৯৷ দলিলাদির প্রমাণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38251.html | ৪০৷ রিটার্নসমূহ সংবিধিবদ্ধ ছকে প্রকাশ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38252.html | ৪১৷ সম্পদ বিনিয়োগ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38253.html | ৪২৷ সাবসিডিয়ারী কোম্পানী ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38254.html | ৪৩৷ সলভেন্সি মার্জিন বিষয়ে পূরণীয় শর্তাবলী৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38255.html | ৪৪৷ ঋণ, অগ্রিম ও আর্থিক সুবিধা প্রদানে বিধিনিষেধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38256.html | ৪৫৷ ক্ষতির জন্য পরিচালক ও অন্যান্যদের দায়৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38257.html | ৪৬৷ বীমাকারীর সম্পদ সংরক্ষণের পদ্ধতি ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38258.html | ৪৭৷ ম্যানেজিং এজেন্ট নিয়োগে বিধিনিষেধ ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38259.html | ৪৮৷ বীমাকারীর কার্যক্রম তদন্ত ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38260.html | ৪৯। কর্তৃপক্ষ কর্তৃক পরিদর্শন ও তথ্য চাহিবার ক্ষমতা, ইত্যাদি।
+https://bdlaws.minlaw.gov.bd/act-1037/section-38261.html | ৫০৷ বীমাকারীকে নির্দেশ প্রদানে কর্তৃপক্ষের ক্ষমতা ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38262.html | ৫১৷ বীমাকারীর পরিচালকদের সভা আহ্বান করার নির্দেশ প্রদানে কর্তৃপক্ষের ক্ষমতা, ইত্যাদি ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38263.html | ৫২৷ লাইফ ইন্স্যুরেন্স ব্যবসা একত্রীকরণ ও হস্তান্তর৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38264.html | ৫৩৷ একত্রীকরণ এবং হস্তান্তরের ক্ষেত্রে কর্তৃপক্ষের অনুমোদন৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38265.html | ৫৪৷ একত্রীকরণ ও হস্তান্তরোত্তর আবশ্যকীয় বিবরণী ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38266.html | ৫৫৷ নন-লাইফ একত্রীকরণ পরিকল্পনা প্রস্তুতকরণে কর্তৃপক্ষের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1037/section-38267.html | ৫৬৷ লাইফ ইন্স্যুরেন্স পলিসির স্বত্ব প্রদান ও হস্তান্তর৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38268.html | ৫৭৷ বীমা পলিসি গ্রাহক কর্তৃক মনোনয়ন৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38269.html | ৫৮৷ ব্যবসা সংগ্রহের উদ্দেশ্যে কমিশন কিংবা অন্য কোন প্রকার পারিশ্রমিক পরিশোধে বিধিনিষেধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38270.html | ৫৯৷ কমিশন ব্যয়ের সীমা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38271.html | ৬০৷ রেয়াত প্রদানে বিধিনিষেধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38272.html | ৬১৷ কমিশন পরিশোধ অবসানে বিধিনিষেধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38273.html | ৬২৷ লাইফ ইন্স্যুরেন্স ব্যবসায় ব্যবস্থাপনা ব্যয়ের সীমা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38274.html | ৬৩৷ নন-লাইফ ইন্স্যুরেন্স ব্যবসায় ব্যবস্থাপনা ব্যয়ের সীমা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38275.html | ৬৪৷ পারিশ্রমিক৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38276.html | ৬৫৷ অতিরিক্ত পারিশ্রমিক পরিশোধ সীমিত করণের ক্ষমতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38277.html | ৬৬৷ ব্যবস্থাপক ও অন্যান্য বিধানাবলী৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38278.html | ৬৭। একচ্যুয়ারির নিযুক্তি
+https://bdlaws.minlaw.gov.bd/act-1037/section-38279.html | ৬৮৷ দুই বৎসর উত্তর পলিসি অসত্য তথ্য প্রদানের কারণে প্রশ্নসাপেক্ষ না করা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38280.html | ৬৯৷ বাংলাদেশে ইস্যুকৃত পলিসির ক্ষেত্রে বাংলাদেশের আইনের প্রযোজ্যতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38281.html | ৭০৷ আদালতে অর্থ পরিশোধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38282.html | ৭১৷ স্বল্প অংকের লাইফ ইন্স্যুরেন্স ও নন-লাইফ ইন্স্যুরেন্স দাবী সংশ্লিষ্ট বিরোধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38283.html | ৭২৷ বিলম্বে দাবী পরিশোধের সুদ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38284.html | ৭৩৷ বিরোধ নিষ্পত্তি কমিটি ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38285.html | ৭৪৷ বীমা এজেন্ট, এজেন্ট নিয়োগকারী, জরিপকারী এবং বীমা ব্রোকারদের বীমা কোম্পানীর পরিচালক হওয়ার ক্ষেত্রে বিধিনিষেধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38286.html | ৭৫৷ যুগপত্‍ভাবে একই শ্রেণীর একাধিক বীমাকারীর বা বীমাকারী ও ব্যাংক-কোম্পানীর বা আর্থিক প্রতিষ্ঠানের পরিচালক হওয়ার ক্ষেত্রে বিধিনিষেধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38287.html | ৭৬। বীমাকারীর পরিচালনা পর্ষদ
+https://bdlaws.minlaw.gov.bd/act-1037/section-38288.html | ৭৭৷ মনোনীত পরিচালক মনোনয়নে বিধি-নিষেধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38289.html | ৭৮। পরিচালক কর্তৃক চাকুরী করার ক্ষেত্রে বিধিনিষেধ
+https://bdlaws.minlaw.gov.bd/act-1037/section-38290.html | ৭৯৷ পরিচালক পর্ষদের সভাপতি ও সহ-সভাপতি নির্বাচন৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38291.html | ৮০৷ মূখ্য নির্বাহী কর্মকর্তা নিয়োগ ও অপসারণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38292.html | ৮১৷ উপদেষ্টা নিয়োগ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38293.html | ৮২৷ লভ্যাংশ, বোনাস প্রদানে বিধিনিষেধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38294.html | ৮৩৷ লাইফ ইন্স্যুরেন্স ব্যবসায় বীমা গ্রহীতাদের মধ্যে মুনাফা বন্টন৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38295.html | ৮৪৷ অন্তর্বর্তীকালীন বোনাস ঘোষণা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38296.html | ৮৫৷ পলিসি তামাদির ক্ষেত্রে বীমাকৃতের প্রাপ্তব্য সুবিধাদি সম্পর্কে নোটিশ প্রদান৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38297.html | ৮৬৷ গোষ্ঠি লাইফ ইন্স্যুরেন্স পলিসির অধীন মনোনয়ন৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38298.html | ৮৭৷ প্রাসংগিক পলিসির বিশেষ সংজ্ঞায়ন ও ব্যাখ্যা
+https://bdlaws.minlaw.gov.bd/act-1037/section-38299.html | ৮৮৷ প্রত্যর্পণ মূল্য অর্জন৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38300.html | ৮৯৷ বীমা পলিসি গ্রাহকের ইচ্ছানুসারে পলিসি প্রত্যর্পণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38301.html | ৯০৷ বীমাকারীর ইচ্ছানুসারে পলিসি প্রত্যর্পণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38302.html | ৯১৷ পলিসি গ্রাহকের ইচ্ছানুসারে পলিসি পরিশোধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38303.html | ৯২৷ বাজেয়াপ্তকরণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38304.html | ৯৩৷ প্রস্তাব পত্র এবং মেডিক্যাল রিপোর্টের অনুলিপি সরবরাহকরণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38305.html | ৯৪৷ বিভাজন নীতিতে ব্যবসায়ে বিধিনিষেধ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38324.html | ৯৫৷ বীমা ব্যবসা ব্যবস্থাপনায় প্রশাসক নিয়োগ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38325.html | ৯৬৷ প্রশাসকের ক্ষমতা ও দায়িত্ববলী৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38326.html | ৯৭৷ ক্রোকযোগ্য সম্পত্তির ক্ষেত্রে প্রশাসকের ক্ষমতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38327.html | ৯৮৷ চুক্তি বাতিল করণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38328.html | ৯৯৷ প্রশাসক নিয়োগের অবসান৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38329.html | ১০০৷ প্রশাসক নিয়োগ এবং নিয়োগ আদেশ বাতিল সংক্রান্ত চূড়ান্ত সিদ্ধান্ত৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38330.html | ১০১৷ দলিলাদি বা সম্পত্তি প্রশাসকের অগোচরে রাখার শাস্তি৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38331.html | ১০২৷ ধারা ৯৫ হইতে ৯৯ এর অধীনে গৃহীত ব্যবস্থাদির সংরক্ষণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38332.html | ১০৩৷ আদালত দ্বারা অবলুপ্তি৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38333.html | ১০৪৷ অপরিশোধিত শেয়ার মূলধন৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38334.html | ১০৫৷ স্বেচ্ছায় অবলুপ্তি৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38335.html | ১০৬৷ দায়সমূহের মূল্যায়ন৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38336.html | ১০৭৷ অবসায়ন বা দেউলিয়াত্বের ক্ষেত্রে লাইফ ইন্স্যুরেন্স তহবিলের উদ্বৃত্ত সম্পদের প্রয়োগ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38337.html | ১০৮৷ সাবসিডিয়ারী কোম্পানীসমূহের অবলুপ্তি৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38338.html | ১০৯৷ বীমাকারীর আংশিক অবলুপ্তির পরিকল্পনা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38339.html | ১১০৷ জামানত ফেরত
+https://bdlaws.minlaw.gov.bd/act-1037/section-38340.html | ১১১৷ পলিসি মূল্যের নোটিশ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38341.html | ১১২৷ বীমা চুক্তি হ্রাসে আদালতের ক্ষমতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38342.html | ১১৩৷ অ-বাংলাদেশী কোম্পানীসমূহের উপর পারষ্পরিক অক্ষমতা আরোপে সরকারের ক্ষমতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38343.html | ১১৪৷ বাংলাদেশের বাহিরে স্থাপিত বীমাকারী কর্তৃক দাখিলযোগ্য তথ্যাদি৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38344.html | ১১৫৷ বাংলাদেশের বাহিরে স্থাপিত বীমাকারী কর্তৃক রক্ষিতব্য বইসমূহ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38345.html | ১১৬৷ সংজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-1037/section-38346.html | ১১৭৷ মিউচ্যুয়াল বীমা কোম্পানী ও সমবায় বীমা সমিতির ক্ষেত্রে আইনের প্রয়োগ
+https://bdlaws.minlaw.gov.bd/act-1037/section-38347.html | ১১৮৷ মিউচ্যুয়াল বীমা কোম্পানী ও সমবায় বীমা সমিতির চলতি মূলধন৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38348.html | ১১৯৷ মিউচ্যুয়াল বীমা কোম্পানী এবং সমবায় বীমা সমিতি কর্তৃক রক্ষিতব্য জামানত৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38349.html | ১২০। ঋণ সম্পর্কিত বিধি-নিষেধ
+https://bdlaws.minlaw.gov.bd/act-1037/section-38350.html | ১২১৷ পলিসি হস্তান্তরভোগী ও স্বত্বনিয়োগী সদস্য হইতে পরিবেন না৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38351.html | ১২২। মিউচ্যুয়াল বীমা কোম্পানী ও সমবায় বীমা সমিতির নোটিশ ও দলিলাদি প্রকাশ
+https://bdlaws.minlaw.gov.bd/act-1037/section-38352.html | ১২৩৷ সদস্যগণকে দলিলাদি সরবরাহকরণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38356.html | ১২৭৷ বীমা জরিপকারীদের লাইসেন্স প্রদান৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38354.html | ১২৫৷ বীমা এজেন্ট নিয়োগকারী নিয়োগ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38355.html | ১২৬৷ বীমা ব্রোকার লাইসেন্সধারী হইবে৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38353.html | ১২৪৷ বীমা এজেন্ট নিয়োগ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38358.html | ১২৯৷ কতিপয় বিধান পরিপালন নিশ্চিত করণের ক্ষমতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38357.html | ১২৮৷ দ্বিতীয় জরিপ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38361.html | ১৩২৷ কতিপয় ধারা লংঘনপূর্বক বীমা ব্যবসা পরিচালনার দণ্ড৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38365.html | ১৩৬৷ কতিপয় ক্ষেত্রে বীমাকারীর সম্পত্তি পুনরুদ্ধার বা ক্ষতিপূরণ দানের আদেশ প্রদানে আদালতের ক্ষমতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38370.html | ১৪১৷ অপরাধের আমলযোগ্যতা ও জামিনযোগ্যতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38359.html | ১৩০। এই আইন পরিপালনে ব্যর্থতা কিংবা লংঘনজনিত কর্মকান্ডের জন্য জরিমানা আরোপ
+https://bdlaws.minlaw.gov.bd/act-1037/section-38360.html | ১৩১৷ দলিল, বিবরণী, হিসাব, রিটার্ন ইত্যাদিতে মিথ্যা তথ্য প্রদানের শাস্তি৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38362.html | ১৩৩৷ বীমাচুক্তি সম্পাদনে প্রলুদ্ধ করার জন্য বিভ্রান্তিকর বিবরণী, আশ্বাস বা পূর্বাভাস৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38363.html | ১৩৪। আইনের বিধান পালনে ব্যর্থতা কিংবা লংঘনজনিত কর্মকাণ্ডের ক্ষেত্রে ব্যক্তিগত জরিমানা
+https://bdlaws.minlaw.gov.bd/act-1037/section-38364.html | ১৩৫৷ অবৈধভাবে সম্পত্তি অর্জন ও ধারণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38366.html | ১৩৭৷ কর্তৃপক্ষকে নোটিশ প্রদান এবং শুনানী৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38367.html | ১৩৮৷ কার্যধারা দায়ের করিবার ক্ষেত্রে অ্যাটর্নি জেনারেল এর পূর্বানুমোদন
+https://bdlaws.minlaw.gov.bd/act-1037/section-38368.html | ১৩৯৷ প্রতিকার মঞ্জুর করিবার ক্ষেত্রে আদালতের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1037/section-38369.html | ১৪০৷ অপরাধ বিচারার্থ গ্রহণ ও বিচার৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38371.html | ১৪২৷ আপীল৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38375.html | ১৪৬৷ বিধি প্রণয়নের ক্ষমতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38376.html | ১৪৭৷ তফসিল সংশোধনে সরকারের ক্ষমতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38377.html | ১৪৮৷ প্রবিধান প্রণয়নের ক্ষমতা৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38378.html | ১৪৯৷ রিটার্নের সারাংশ প্রকাশকরণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38382.html | ১৫৩। এই আইনের অধীন জমাকৃত সিকিউরিটিজের বাজার মূল্য নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1037/section-38383.html | ১৫৪৷ উপদেষ্টা কমিটি৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38384.html | ১৫৫৷ নীট প্রিমিয়াম আয়ের উপর কর ধার্যকরণ
+https://bdlaws.minlaw.gov.bd/act-1037/section-38372.html | ১৪৩৷ কর্তৃপক্ষের ক্ষমতা ও কর্তব্য অর্পণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38373.html | ১৪৪৷ দলিলাদি স্বাক্ষর৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38374.html | ১৪৫৷ নোটিশ জারী৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38379.html | ১৫০৷ অনুমোদিত এজেন্টের জ্ঞাত বিষয় ও বিবৃতি বীমাকারী বা ব্রোকার বা এজেন্ট নিয়োগকারীর জ্ঞাত বিষয় ও বিবৃতি হিসেবে গণ্য৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38380.html | ১৫১৷ কোম্পানী আইন এর বিধানসমূহের সংরক্ষণ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38381.html | ১৫২৷ প্রকাশিত প্রসপেক্টাস ইত্যাদি পরিদর্শন এবং অনুলিপি সরবরাহ৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38385.html | ১৫৬৷ বীমা পলিসি গ্রাহকদের নিরাপত্তা তহবিল, ইত্যাদি৷
+https://bdlaws.minlaw.gov.bd/act-1037/section-38386.html | ১৫৭। পরিসংখ্যান
+https://bdlaws.minlaw.gov.bd/act-1037/section-38387.html | ১৫৮। গোপনীয়তা
+https://bdlaws.minlaw.gov.bd/act-1037/section-38390.html | ১৫৯। আইনের ইংরেজী অনুবাদ প্রকাশ
+https://bdlaws.minlaw.gov.bd/act-1037/section-38391.html | ১৬০। রহিতকরণ ও হেফাজত
+
+=== ACT 1703 | আমানত সুরক্ষা আইন, ২০২৬ | repealedBanner=false ===
+https://bdlaws.minlaw.gov.bd/act-1703/section-57796.html | ১। সংক্ষিপ্ত শিরোনাম ও প্রবর্তন
+https://bdlaws.minlaw.gov.bd/act-1703/section-57797.html | ২। সংজ্ঞা
+https://bdlaws.minlaw.gov.bd/act-1703/section-57798.html | ৩। আইনের প্রাধান্য
+https://bdlaws.minlaw.gov.bd/act-1703/section-57799.html | ৪। আমানত সুরক্ষার দায়িত্ব ও কর্তৃত্ব
+https://bdlaws.minlaw.gov.bd/act-1703/section-57800.html | ৫। আমানত সুরক্ষা বিভাগ
+https://bdlaws.minlaw.gov.bd/act-1703/section-57801.html | ৬। আমানত সুরক্ষা বিভাগের ক্ষমতা ও দায়িত্ব
+https://bdlaws.minlaw.gov.bd/act-1703/section-57802.html | ৭। আমানত সুরক্ষার ক্ষেত্রে বাংলাদেশ ব্যাংকের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1703/section-57803.html | ৮। ট্রাস্টি বোর্ড, ইত্যাদি
+https://bdlaws.minlaw.gov.bd/act-1703/section-57804.html | ৯। ট্রাস্টি বোর্ডের সভা
+https://bdlaws.minlaw.gov.bd/act-1703/section-57805.html | ১০। আমানত সুরক্ষা তহবিল গঠন ও ব্যবস্থাপনা
+https://bdlaws.minlaw.gov.bd/act-1703/section-57806.html | ১১। আমানত সুরক্ষা তহবিলের উৎস
+https://bdlaws.minlaw.gov.bd/act-1703/section-57807.html | ১২। সদস্যতা (Membership)
+https://bdlaws.minlaw.gov.bd/act-1703/section-57808.html | ১৩। প্রারম্ভিক প্রিমিয়াম
+https://bdlaws.minlaw.gov.bd/act-1703/section-57809.html | ১৪। নিয়মিত প্রিমিয়াম
+https://bdlaws.minlaw.gov.bd/act-1703/section-57810.html | ১৫। বিশেষ প্রিমিয়াম
+https://bdlaws.minlaw.gov.bd/act-1703/section-57811.html | ১৬। আমানত সুরক্ষা তহবিলের ব্যবহার
+https://bdlaws.minlaw.gov.bd/act-1703/section-57812.html | ১৭। তহবিলের পরিমাণ নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1703/section-57813.html | ১৮। তহবিলের অর্থ বিনিয়োগ
+https://bdlaws.minlaw.gov.bd/act-1703/section-57814.html | ১৯। তহবিলের ঘাটতি অর্থায়ন
+https://bdlaws.minlaw.gov.bd/act-1703/section-57815.html | ২০। কর অব্যাহতি
+https://bdlaws.minlaw.gov.bd/act-1703/section-57816.html | ২১। সুরক্ষিত আমানতের সীমা
+https://bdlaws.minlaw.gov.bd/act-1703/section-57817.html | ২২। সুরক্ষিত আমানতের পরিমাণ নির্ধারণ
+https://bdlaws.minlaw.gov.bd/act-1703/section-57818.html | ২৩। সুরক্ষিত আমানত পরিশোধ পদ্ধতি
+https://bdlaws.minlaw.gov.bd/act-1703/section-57819.html | ২৪। আমানতকারীর আপত্তি নিষ্পত্তিকরণ
+https://bdlaws.minlaw.gov.bd/act-1703/section-57820.html | ২৫। অ-দাবিকৃত সুরক্ষিত আমানত পরিশোধ
+https://bdlaws.minlaw.gov.bd/act-1703/section-57821.html | ২৬। তহবিল হইতে ব্যয়িত অর্থের সমন্বয়
+https://bdlaws.minlaw.gov.bd/act-1703/section-57822.html | ২৭। প্রিমিয়াম পরিশোধে ব্যর্থতার জরিমানা
+https://bdlaws.minlaw.gov.bd/act-1703/section-57823.html | ২৮। বিবিধ জরিমানা
+https://bdlaws.minlaw.gov.bd/act-1703/section-57824.html | ২৯। আইনগত সুরক্ষা
+https://bdlaws.minlaw.gov.bd/act-1703/section-57825.html | ৩০। আমানত সুরক্ষা তহবিলের নিরীক্ষা
+https://bdlaws.minlaw.gov.bd/act-1703/section-57826.html | ৩১। নিরীক্ষিত প্রতিবেদন দাখিল
+https://bdlaws.minlaw.gov.bd/act-1703/section-57827.html | ৩২। বাংলাদেশ ব্যাংক ও অর্থ মন্ত্রণালয়ের সংশ্লিষ্ট বিভাগের মধ্যে তথ্য বিনিময়
+https://bdlaws.minlaw.gov.bd/act-1703/section-57828.html | ৩৩। বিধি প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1703/section-57829.html | ৩৪। প্রবিধান প্রণয়নের ক্ষমতা
+https://bdlaws.minlaw.gov.bd/act-1703/section-57830.html | ৩৫। রহিতকরণ ও হেফাজত
+https://bdlaws.minlaw.gov.bd/act-1703/section-57831.html | ৩৬। ইংরেজিতে অনূদিত পাঠ প্রকাশ
+
+=== ACT 1672 | বাংলাদেশ শ্রম (সংশোধন) আইন, ২০২৬ | repealedBanner=false ===
+https://bdlaws.minlaw.gov.bd/act-1672/section-58550.html | ১। সংক্ষিপ্ত শিরোনাম ও প্রবর্তন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58551.html | ২। ২০০৬ সনের ৪২ নং আইনের কতিপয় শব্দের সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58552.html | ৩। ২০০৬ সনের ৪২ নং আইনের ধারা ১ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58553.html | ৪। ২০০৬ সনের ৪২ নং আইনের ধারা ২ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58554.html | ৫। ২০০৬ সনের ৪২ নং আইনের ধারা ৩ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58555.html | ৬। ২০০৬ সনের ৪২ নং আইনের ধারা ৪ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58556.html | ৭। ২০০৬ সনের ৪২ নং আইনের ধারা ১২ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58557.html | ৮। ২০০৬ সনের ৪২ নং আইনের ধারা ১৪ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58558.html | ৯। ২০০৬ সনের ৪২ নং আইনের ধারা ১৬ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58559.html | ১০। ২০০৬ সনের ৪২ নং আইনের ধারা ১৭ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58560.html | ১১। ২০০৬ সনের ৪২ নং আইনের ধারা ১৯ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58561.html | ১২।২০০৬ সনের ৪২ নং আইনের ধারা ২৩ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58562.html | ১৩। ২০০৬ সনের ৪২ নং আইনের ধারা ২৭ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58563.html | ১৪। ২০০৬ সনের ৪২ নং আইনের ধারা ৩২ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58564.html | ১৫। ২০০৬ সনের ৪২ নং আইনের ধারা ৪৫ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58565.html | ১৬। ২০০৬ সনের ৪২ নং আইনের ধারা ৪৬ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58566.html | ১৭। ২০০৬ সনের ৪২ নং আইনের ধারা ৪৭ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58567.html | ১৮। ২০০৬ সনের ৪২ নং আইনের ধারা ৪৮ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58568.html | ১৯। ২০০৬ সনের ৪২ নং আইনের ধারা ৪৯ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58569.html | ২০। ২০০৬ সনের ৪২ নং আইনের ধারা ৫০ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58570.html | ২১। ২০০৬ সনের ৪২ নং আইনের ধারা ৬১ক এর সন্নিবেশ
+https://bdlaws.minlaw.gov.bd/act-1672/section-58571.html | ২২। ২০০৬ সনের ৪২নং আইনের ধারা ৮০ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58572.html | ২৩। ২০০৬ সনের ৪২ নং আইনের ধারা ৮১ এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58573.html | ২৪। ২০০৬ সনের ৪২ নং আইনের ধারা ৮২ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58574.html | ২৫। ২০০৬ সনের ৪২ নং আইনের ধারা ৮৫ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58575.html | ২৬। ২০০৬ সনের ৪২ নং আইনের ধারা ৯০ক এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58576.html | ২৭। ২০০৬ সনের ৪২ নং আইনের ধারা ১১৭ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58577.html | ২৮। ২০০৬ সনের ৪২ নং আইনের ধারা ১১৮ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58578.html | ২৯। ২০০৬ সনের ৪২ নং আইনের ধারা ১৩২ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58579.html | ৩০। ২০০৬ সনের ৪২ নং আইনের ধারা ১৩৯ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58580.html | ৩১। ২০০৬ সনের ৪২ নং আইনের ধারা ১৫১ক এর সন্নিবেশ
+https://bdlaws.minlaw.gov.bd/act-1672/section-58581.html | ৩২। ২০০৬ সনের ৪২ নং আইনের ধারা ১৭৫ এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58582.html | ৩৩। ২০০৬ সনের ৪২ নং আইনের ধারা ১৭৬ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58583.html | ৩৪। ২০০৬ সনের ৪২ নং আইনের ধারা ১৭৮ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58584.html | ৩৫। ২০০৬ সনের ৪২ নং আইনের ধারা ১৭৯ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58585.html | ৩৬। ২০০৬ সনের ৪২ নং আইনের ধারা ১৮০ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58586.html | ৩৭। ২০০৬ সনের ৪২ নং আইনের ধারা ১৮২ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58587.html | ৩৮। ২০০৬ সনের ৪২ নং আইনের ধারা ১৮৩ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58588.html | ৩৯। ২০০৬ সনের ৪২ নং আইনের ধারা ১৮৪ এর বিলুপ্তি
+https://bdlaws.minlaw.gov.bd/act-1672/section-58589.html | ৪০। ২০০৬ সনের ৪২ নং আইনের ধারা ১৮৫ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58590.html | ৪১। ২০০৬ সনের ৪২ নং আইনের ধারা ১৮৫ক এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58591.html | ৪২। ২০০৬ সনের ৪২ নং আইনের ধারা ১৮৮ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58593.html | ৪৩। ২০০৬ সনের ৪২ নং আইনের ধারা ১৯০ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58594.html | ৪৪। ২০০৬ সনের ৪২ নং আইনের ধারা ১৯৫ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58595.html | ৪৫। ২০০৬ সনের ৪২ নং আইনের ধারা ১৯৬ক এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58596.html | ৪৬। ২০০৬ সনের ৪২ নং আইনের ধারা ১৯৬খ এর সন্নিবেশ
+https://bdlaws.minlaw.gov.bd/act-1672/section-58597.html | ৪৭। ২০০৬ সনের ৪২ নং আইনের ধারা ২০২ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58598.html | ৪৮। ২০০৬ সনের ৪২ নং আইনের ধারা ২০৩ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58599.html | ৪৯। ২০০৬ সনের ৪২ নং আইনের ধারা ২০৩ক এর সন্নিবেশ
+https://bdlaws.minlaw.gov.bd/act-1672/section-58600.html | ৫০। ২০০৬ সনের ৪২ নং আইনের ধারা ২০৪ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58601.html | ৫১। ২০০৬ সনের ৪২ নং আইনের ধারা ২০৮ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58602.html | ৫২। ২০০৬ সনের ৪২ নং আইনের ধারা ২১১ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58604.html | ৫৩। ২০০৬ সনের ৪২ নং আইনের ধারা ২১৩ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58605.html | ৫৪। ২০০৬ সনের ৪২ নং আইনের ধারা ২৩৫ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58606.html | ৫৫। ২০০৬ সনের ৪২ নং আইনের ধারা ২৪২ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58607.html | ৫৬। ২০০৬ সনের ৪২ নং আইনের ধারা ২৬৪ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58608.html | ৫৭। ২০০৬ সনের ৪২ নং আইনের ধারা ২৬৬ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58609.html | ৫৮। ২০০৬ সনের ৪২ নং আইনের ধারা ২৮৩ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58610.html | ৫৯। ২০০৬ সনের ৪২ নং আইনের ধারা ২৮৪ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58611.html | ৬০। ২০০৬ সনের ৪২ নং আইনের ধারা ২৮৫ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58612.html | ৬১। ২০০৬ সনের ৪২ নং আইনের ধারা ২৮৬ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58614.html | ৬২। ২০০৬ সনের ৪২ নং আইনের ধারা ২৮৯ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58615.html | ৬৩। ২০০৬ সনের ৪২ নং আইনের ধারা ২৯০ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58616.html | ৬৪। ২০০৬ সনের ৪২ নং আইনের ধারা ২৯১ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58617.html | ৬৫। ২০০৬ সনের ৪২ নং আইনের ধারা ২৯২ এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58618.html | ৬৬। ২০০৬ সনের ৪২ নং আইনের ধারা ২৯৪ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58619.html | ৬৭। ২০০৬ সনের ৪২ নং আইনের ধারা ২৯৫ এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58620.html | ৬৮। ২০০৬ সনের ৪২ নং আইনের ধারা ২৯৬ এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58621.html | ৬৯। ২০০৬ সনের ৪২ নং আইনের ধারা ২৯৯ এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58622.html | ৭০। ২০০৬ সনের ৪২ নং আইনের ধারা ৩০০ এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58623.html | ৭১। ২০০৬ সনের ৪২ নং আইনের ধারা ৩০১ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58624.html | ৭২। ২০০৬ সনের ৪২ নং আইনের ধারা ৩০২ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58625.html | ৭৩। ২০০৬ সনের ৪২ নং আইনের ধারা ৩০৭ এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58626.html | ৭৪। ২০০৬ সনের ৪২ নং আইনের ধারা ৩০৭ক ও ৩০৭খ এর সন্নিবেশ
+https://bdlaws.minlaw.gov.bd/act-1672/section-58627.html | ৭৫। ২০০৬ সনের ৪২ নং আইনের ধারা ৩০৯ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58628.html | ৭৬। ২০০৬ সনের ৪২ নং আইনের ধারা ৩১৭ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58629.html | ৭৭। ২০০৬ সনের ৪২ নং আইনের ধারা ৩১৮ক এর সন্নিবেশ
+https://bdlaws.minlaw.gov.bd/act-1672/section-58630.html | ৭৮। ২০০৬ সনের ৪২ নং আইনের ধারা ৩১৯ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58631.html | ৭৯। ২০০৬ সনের ৪২ নং আইনের ধারা ৩১৯ক এর সন্নিবেশ
+https://bdlaws.minlaw.gov.bd/act-1672/section-58632.html | ৮০। ২০০৬ সনের ৪২ নং আইনের ধারা ৩২৩ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58633.html | ৮১। ২০০৬ সনের ৪২ নং আইনের ধারা ৩২৬ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58634.html | ৮২। ২০০৬ সনের ৪২ নং আইনের ধারা ৩৩২ এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58635.html | ৮৩। ২০০৬ সনের ৪২ নং আইনে ধারা ৩৩২ক এর সন্নিবেশ
+https://bdlaws.minlaw.gov.bd/act-1672/section-58636.html | ৮৪। ২০০৬ সনের ৪২ নং আইনে ধারা ৩৩৮ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58637.html | ৮৫। ২০০৬ সনের ৪২ নং আইনে ধারা ৩৪৫ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58638.html | ৮৬। ২০০৬ সনের ৪২ নং আইনে ধারা ৩৪৫ক, ৩৪৫খ ও ৩৪৫গ এর সন্নিবেশ
+https://bdlaws.minlaw.gov.bd/act-1672/section-58639.html | ৮৭। ২০০৬ সনের ৪২ নং আইনের ধারা ৩৪৮ এর সংশোধন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58640.html | ৮৮। ২০০৬ সনের ৪২ নং আইনের ধারা ৩৪৮ক এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58641.html | ৮৯। ২০০৬ সনের ৪২ নং আইনের ধারা ৩৪৮খ ও ৩৪৮গ এর সন্নিবেশ
+https://bdlaws.minlaw.gov.bd/act-1672/section-58642.html | ৯০। ২০০৬ সনের ৪২ নং আইনের প্রথম তফসিল এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58643.html | ৯১। ২০০৬ সনের ৪২ নং আইনের দ্বিতীয় তফসিল এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58644.html | ৯২। ২০০৬ সনের ৪২ নং আইনের তৃতীয় তফসিল এর প্রতিস্থাপন
+https://bdlaws.minlaw.gov.bd/act-1672/section-58645.html | ৯৩। রহিতকরণ ও হেফাজত

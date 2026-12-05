@@ -1,0 +1,14 @@
+{
+  "status": 429,
+  "body": {
+    "error": "quota_exceeded",
+    "message": "আপনার আজকের দৈনিক কোটা (30টি প্রশ্ন) পূর্ণ হয়েছে। দয়া করে আগামীকাল আবার চেষ্টা করুন।",
+    "messageEn": "Daily limit of 30 questions reached. Please try again tomorrow.",
+    "userQuota": {
+      "dailyLimit": 30,
+      "usedToday": 30,
+      "remaining": 0,
+      "canQuery": false
+    }
+  }
+}

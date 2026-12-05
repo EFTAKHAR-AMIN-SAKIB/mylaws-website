@@ -57,7 +57,7 @@ export default function RootLayout({
             </Suspense>
 
             {/* Main Application Shell */}
-            <div className="min-h-screen flex flex-col pb-16 md:pb-0 relative z-10">
+            <div className="min-h-screen flex flex-col pb-16 lg:pb-0 relative z-10">
               {children}
             </div>
 

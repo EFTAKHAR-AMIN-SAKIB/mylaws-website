@@ -191,6 +191,11 @@ export interface AnswerResult {
   allowedDraftOptions: DocumentType[];
   relevantProvisions?: any[];
   isOutOfScope?: boolean;
+  /**
+   * 'statutory': the main explanation is backed by cited, verified provisions.
+   * 'general_guidance': no verified provision covered the question; the UI must say so.
+   */
+  groundingLevel?: 'statutory' | 'general_guidance';
   disclaimer?: string;
   followUpQuestion?: string;
   // Conversational Multi-turn Response
@@ -302,6 +307,10 @@ export interface AndroidReleaseManifest {
   versionCode: number;
   releaseDate: string;
   status: 'available' | 'preview' | 'not_yet_available';
+  /** 'debug': signed with the Android development key (no release keystore yet). Never a Play Store build. */
+  signing: 'debug' | 'release';
+  /** Where the APK comes from. A Play Store release is only claimed when it is actually published there. */
+  distribution: 'direct_download_preview' | 'play_store';
   apkUrl: string | null;
   fileSizeBytes: number | null;
   sha256Checksum: string | null;

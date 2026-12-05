@@ -1,0 +1,21 @@
+# Files the Vercel CLI must never upload (it does not read .gitignore when this file exists).
+.env
+.env.*
+!.env.example
+.git
+.cache
+.next
+node_modules
+backups/
+scratch/
+*.zip
+*.pdf
+*.aab
+*.jks
+*.keystore
+google-services.json
+flutter-app/
+docs/ux/
+tests/eval/reports/latest.json
+src/data/corpus/semantic_index.json.partial
+src/data/corpus/semantic_index.json

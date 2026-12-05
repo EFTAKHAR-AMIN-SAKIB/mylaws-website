@@ -1,0 +1,439 @@
+{
+  "status": 200,
+  "body": {
+    "schemaVersion": 1,
+    "answerId": "contract_req",
+    "mode": "online",
+    "status": "clarifying",
+    "questions": [
+      "কর্মস্থলটি কোন জেলা ও উপজেলায় অবস্থিত ছিল? (সঠিক ঠিকানা না দিয়ে এলাকা জানালেই হবে)",
+      "চাকরিটি কি বেসরকারি প্রতিষ্ঠান, ইপিজেড (EPZ), নাকি সরকারি প্রতিষ্ঠানে ছিল?"
+    ],
+    "clarificationQuestions": [
+      {
+        "id": "clarify-workplace",
+        "fieldId": "workplace",
+        "question": {
+          "bn": "কর্মস্থলটি কোন জেলা ও উপজেলায় অবস্থিত ছিল?",
+          "en": "Which district and upazila was the workplace located in?"
+        },
+        "importance": {
+          "bn": "সঠিক আঞ্চলিক শ্রম পরিদর্শক দপ্তর (DIFE) ও আঞ্চলিক এখতিয়ার নির্ধারণের জন্য কর্মস্থলের জেলা প্রয়োজন।",
+          "en": "Workplace district is necessary to determine regional DIFE inspectorate jurisdiction."
+        },
+        "answerType": "text"
+      },
+      {
+        "id": "clarify-employment",
+        "fieldId": "employment",
+        "question": {
+          "bn": "চাকরিটি কি বেসরকারি প্রতিষ্ঠান, ইপিজেড (EPZ), নাকি সরকারি প্রতিষ্ঠানে ছিল?",
+          "en": "Was the employment in a private enterprise, an Export Processing Zone (EPZ), or government service?"
+        },
+        "importance": {
+          "bn": "বাংলাদেশ শ্রম আইন ২০০৬ বেসরকারি প্রতিষ্ঠানে প্রযোজ্য; ইপিজেড বা সরকারি চাকরিতে ভিন্ন আইন ও কর্তৃপক্ষ কার্যকর।",
+          "en": "Bangladesh Labour Act 2006 applies to private establishments; EPZ or government employment follows separate legal frameworks."
+        },
+        "answerType": "choice",
+        "options": [
+          {
+            "label": {
+              "bn": "বেসরকারি প্রতিষ্ঠান / কারখানা / দোকান",
+              "en": "Private enterprise / shop / factory"
+            },
+            "value": "private"
+          },
+          {
+            "label": {
+              "bn": "ইপিজেড (EPZ) এলাকার কারখানা",
+              "en": "Export Processing Zone (EPZ)"
+            },
+            "value": "epz"
+          },
+          {
+            "label": {
+              "bn": "সরকারি / স্বায়ত্তশাসিত প্রতিষ্ঠান",
+              "en": "Government service"
+            },
+            "value": "public"
+          }
+        ]
+      }
+    ],
+    "userFacts": [
+      {
+        "fieldId": "issue_type",
+        "value": "unpaid_wages",
+        "status": "inferred",
+        "provenance": "intent_classification"
+      }
+    ],
+    "checklist": [
+      {
+        "id": "step-wage-preserve-1",
+        "text": "নিয়োগ সংক্রান্ত নথিপত্র এবং পরিচয়পত্র (ID card), উপস্থিতি রেকর্ড বা পে-স্লিপ আলাদা করুন।",
+        "sourceIds": [
+          "labour-5"
+        ],
+        "condition": "আপনার হেফাজতে থাকা বৈধ নথির কপি রাখুন",
+        "requiredDocuments": [
+          "নিয়োগপত্র বা কাজের প্রমাণ",
+          "বকেয়া হিসাব"
+        ]
+      },
+      {
+        "id": "step-wage-preserve-2",
+        "text": "আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কার্যদিবস; ১০০০-এর বেশি শ্রমিক থাকলে ১০ কার্যদিবস)।",
+        "sourceIds": [
+          "labour-123"
+        ],
+        "condition": "ধারা ১২৩ এর সময়সীমা প্রযোজ্য"
+      },
+      {
+        "id": "step-wage-preserve-3",
+        "text": "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) অথবা জাতীয় আইনি সহায়তা হেল্পলাইনে (১৬৬৯৯) যোগাযোগ করে আপনার এলাকার এখতিয়ার যাচাই করুন।",
+        "sourceIds": [
+          "labour-124a",
+          "constitution-27"
+        ],
+        "officeId": "bd-dife-hq"
+      }
+    ],
+    "explanation": [
+      {
+        "text": "বাংলাদেশ শ্রম আইন, ২০০৬-এর ধারা ১২৩ অনুযায়ী নিয়মিত মজুরি মজুরিকাল শেষ হওয়ার পরবর্তী ৭ কার্যদিবসের মধ্যে পরিশোধ বাধ্যতামূলক।",
+        "sourceIds": [
+          "labour-123"
+        ]
+      },
+      {
+        "text": "বকেয়া বা কর্তিত মজুরির জন্য ধারা ১২৪ক অনুযায়ী শ্রম পরিদর্শকের নিকট আপসের আবেদন করা যায়, অথবা ধারা ১৩২ অনুযায়ী শ্রম আদালতে ১২ মাসের মধ্যে আবেদন করা যায়।",
+        "sourceIds": [
+          "labour-124a",
+          "labour-132"
+        ]
+      }
+    ],
+    "limitations": [
+      "কর্মস্থলের ধরন ও এলাকা নিশ্চিত না হওয়া পর্যন্ত নির্দিষ্ট আঞ্চলিক দপ্তর বা প্রমিত খসড়া চূড়ান্ত করা সম্ভব নয়।"
+    ],
+    "sourcePackVersion": "2026.12.05-tier14-digest-placeholders-removed",
+    "allowedDraftOptions": [
+      "dife"
+    ],
+    "problemSummary": {
+      "identifiedIssue": "বকেয়া মজুরি ও শ্রম অধিকারের লঙ্ঘন",
+      "understanding": "আমরা আপনার অভিযোগটি বুঝতে পেরেছি। তবে সঠিক আইনের ধারা ও সংশ্লিষ্ট দপ্তর নির্ধারণে উপরের তথ্যগুলো প্রয়োজন।",
+      "additionalInfoNeeded": [
+        "কর্মস্থলটি কোন জেলা ও উপজেলায় অবস্থিত ছিল? (সঠিক ঠিকানা না দিয়ে এলাকা জানালেই হবে)",
+        "চাকরিটি কি বেসরকারি প্রতিষ্ঠান, ইপিজেড (EPZ), নাকি সরকারি প্রতিষ্ঠানে ছিল?"
+      ]
+    },
+    "plainLanguageExplanation": {
+      "heading": "বাংলাদেশ শ্রম আইন ২০০৬ ও বিধিবদ্ধ অধিকার",
+      "meaning": "সহজ ভাষায় বলতে গেলে, মালিক চাইলেই আপনার বেতন অনির্দিষ্টকাল আটকে রাখতে পারেন না। আইন অনুযায়ী মজুরির মেয়াদ শেষ হওয়ার পরবর্তী ৭ কার্যদিবসের মধ্যে পুরো পাওনা পরিশোধ করা নিয়োগদাতার আইনি বাধ্যবাধকতা।",
+      "userRightsAndOptions": [
+        "কাজের বিনিময়ে অর্জিত মজুরি যথাসময়ে বুঝে পাওয়ার মৌলিক অধিকার।",
+        "কলকারখানা পরিদর্শন অধিদপ্তরে (DIFE) লিখিত অভিযোগ বা মধ্যস্থতার আবেদন।"
+      ],
+      "whatToDoNext": "উপরে উল্লিখিত কর্মস্থলের তথ্যগুলো নির্বাচন করুন যাতে আমরা আপনার জন্য সুনির্দিষ্ট আইনি চেকলিস্ট তৈরি করতে পারি।"
+    },
+    "draftOffer": {
+      "prompt": "আপনি কি এই ঘটনার ভিত্তিতে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) বরাবর লিখিত অভিযোগ খসড়া করতে চান?",
+      "documentType": "dife",
+      "documentTitle": "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) বরাবর লিখিত অভিযোগ",
+      "description": "MyLaws আপনার নিশ্চিত তথ্যের ভিত্তিতে শ্রম পরিদর্শক বরাবর দাখিলযোগ্য একটি প্রমিত অভিযোগপত্র তৈরি করবে। বাকি বিবরণ সরাসরি সম্পাদনা করে A4 PDF ডাউনলোড করতে পারবেন।",
+      "missingDetails": [
+        "কর্মস্থলটি কোন জেলা ও উপজেলায় অবস্থিত ছিল? (সঠিক ঠিকানা না দিয়ে এলাকা জানালেই হবে)",
+        "চাকরিটি কি বেসরকারি প্রতিষ্ঠান, ইপিজেড (EPZ), নাকি সরকারি প্রতিষ্ঠানে ছিল?"
+      ]
+    },
+    "engineProvenance": "online_guided_fallback",
+    "relevantProvisions": [
+      {
+        "id": "labour-123",
+        "category": "work",
+        "primaryCategory": "work",
+        "categories": [
+          "work"
+        ],
+        "applicableScope": "private_dispute",
+        "disambiguationGroup": "labour_private_vs_epz",
+        "actId": "act_labour_2006",
+        "act": {
+          "en": "Bangladesh Labour Act, 2006",
+          "bn": "বাংলাদেশ শ্রম আইন, ২০০৬"
+        },
+        "section": "Section 123",
+        "title": {
+          "bn": "মজুরি পরিশোধের আইনগত সময়সীমা (৭/১০ দিনের মধ্যে)",
+          "en": "Mandatory deadline for payment of wages (within 7/10 days)"
+        },
+        "quote": "মজুরি মেয়াদ শেষ হইবার পরবর্তী ৭ কার্যদিবসের মধ্যে এবং ১০০০-এর অধিক শ্রমিক থাকিলে ১০ কার্যদিবসের মধ্যে শ্রমিকের মজুরি পরিশোধ করিতে হইবে।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-952/section-29450.html",
+        "checkedOn": "2026-11-01",
+        "effectiveDate": "2006-01-01",
+        "legalStatus": "active",
+        "reviewStatus": "verified",
+        "contentHash": "935eecd9f275f3037886c39805b8a76755f259d33e18f1e678c7807cc326dbd8",
+        "explanation": {
+          "bn": "মজুরি মেয়াদের পরবর্তী ৭ কার্যদিবসের মধ্যে (১০০০-এর বেশি শ্রমিক থাকলে ১০ দিনের মধ্যে) মালিককে বকেয়া মজুরি পরিশোধ করতে হবে। বিলম্ব করা শ্রম আইনের সুস্পষ্ট লঙ্ঘন।",
+          "en": "Section 123 imposes a strict statutory deadline: wages must be paid within 7 working days after the wage period ends (10 working days if the establishment has 1,000+ workers)."
+        },
+        "caution": {
+          "bn": "নির্দিষ্ট সময়ের মধ্যে মজুরি না দিলে কলকারখানা অধিদপ্তর বা শ্রম আদালতে অভিযোগ দায়ের করা যায়।",
+          "en": "Delay beyond statutory period allows workers to file a formal complaint to the DIFE Inspector or Labour Court."
+        },
+        "modelDigest": {
+          "coreRuleBn": "মজুরি মেয়াদের পরবর্তী ৭ কার্যদিবসের মধ্যে (১০০০-এর বেশি শ্রমিক থাকলে ১০ দিনের মধ্যে) মালিককে বকেয়া মজুরি পরিশোধ করতে হবে। বিলম্ব করা শ্রম আইনের সুস্পষ্ট লঙ্ঘন।",
+          "coreRuleEn": "Section 123 imposes a strict statutory deadline: wages must be paid within 7 working days after the wage period ends (10 working days if the establishment has 1,000+ workers).",
+          "appliesWhen": "বেসরকারি প্রতিষ্ঠানে মজুরির মেয়াদ শেষে ৭ কার্যদিবস (১,০০০+ শ্রমিকে ১০ দিন) পার হয়ে গেলে।",
+          "doesNotApplyWhen": "ইপিজেড কারখানা (সেখানে ইপিজেড শ্রম আইন ২০১৯) বা সরকারি কর্মচারীর বেতন (প্রশাসনিক ট্রাইব্যুনাল)।",
+          "forum": "DIFE হেল্পলাইন 16104 / শ্রম আদালত (Labour Court)"
+        },
+        "keywords": [
+          "unpaid wages",
+          "delayed salary",
+          "wage deadline",
+          "beton baki",
+          "বকেয়া বেতন",
+          "মজুরি পরিশোধের সময়",
+          "বেতন না দেওয়া",
+          "এ মাসের টাকা দেয়নি",
+          "মাসের টাকা দেয়নি",
+          "ম্যানেজার বকাঝকা টাকা দেয়নি"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-952/section-29450.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-952/section-29450.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "labour-148",
+        "category": "work",
+        "primaryCategory": "work",
+        "categories": [
+          "work"
+        ],
+        "applicableScope": "private_dispute",
+        "disambiguationGroup": "labour_private_vs_epz",
+        "actId": "act_labour_2006",
+        "act": {
+          "en": "Bangladesh Labour Act, 2006",
+          "bn": "বাংলাদেশ শ্রম আইন, ২০০৬"
+        },
+        "section": "Section 148",
+        "title": {
+          "bn": "ন্যূনতম মজুরি প্রদান ও কম মজুরি দেওয়ার শাস্তি",
+          "en": "Minimum wage compliance & criminal penalty for underpayment"
+        },
+        "quote": "সরকার কর্তৃক ঘোষিত ন্যূনতম মজুরির হারের চেয়ে কম হারে কোনো শ্রমিককে মজুরি দেওয়া যাইবে না; কম দিলে তা দণ্ডনীয় অপরাধ এবং ১ বৎসর পর্যন্ত কারাদণ্ডে দণ্ডনীয় হইবে।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-957/section-29881.html",
+        "checkedOn": "2026-10-30",
+        "effectiveDate": "2006-01-01",
+        "legalStatus": "active",
+        "reviewStatus": "auto_checked",
+        "contentHash": "4ef2035b422bf2439fd6e970a6b9bcbc04e4f9180a94c52197e7d87778acb935",
+        "explanation": {
+          "bn": "সরকার কর্তৃক ঘোষিত ন্যূনতম মজুরির চেয়ে কম বেতন দেওয়া ফৌজদারি অপরাধ। কোনো মালিক গেজেটকৃত মজুরির চেয়ে কম দিলে ১ বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ডে দণ্ডিত হতে পারেন।",
+          "en": "Employers in sectors governed by Minimum Wage Board gazettes (e.g. RMG, transport, tannery) cannot pay less than the gazetted minimum wage. Paying less is punishable with up to 1 year imprisonment or fines."
+        },
+        "caution": {
+          "bn": "কম মজুরি পাওয়ার বিষয়ে কলকারখানা অধিদপ্তরের ন্যূনতম মজুরি পর্যবেক্ষণ সেলে অভিযোগ করা যায়।",
+          "en": "Workers underpaying complaints can be submitted directly to DIFE minimum wage enforcement cell."
+        },
+        "modelDigest": {
+          "coreRuleBn": "সরকার কর্তৃক ঘোষিত ন্যূনতম মজুরির চেয়ে কম বেতন দেওয়া ফৌজদারি অপরাধ। কোনো মালিক গেজেটকৃত মজুরির চেয়ে কম দিলে ১ বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ডে দণ্ডিত হতে পারেন।",
+          "coreRuleEn": "Employers in sectors governed by Minimum Wage Board gazettes (e.g. RMG, transport, tannery) cannot pay less than the gazetted minimum wage. Paying less is punishable with up to 1 year imprisonment or fines.",
+          "doesNotApplyWhen": "Not for EPZ factory workers (use EPZ Labour Act 2019) or govt civil servants (Administrative Tribunal).",
+          "forum": "DIFE Helpline 16104 / Labour Court"
+        },
+        "keywords": [
+          "minimum wage",
+          "gazetted salary",
+          "rmg wages",
+          "nyunotomo mojuri",
+          "ন্যূনতম মজুরি",
+          "কম বেতন",
+          "গেজেট বেতন"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-957/section-29881.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-957/section-29881.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "labour-122",
+        "category": "work",
+        "primaryCategory": "work",
+        "categories": [
+          "work"
+        ],
+        "applicableScope": "private_dispute",
+        "disambiguationGroup": "labour_private_vs_epz",
+        "actId": "act_labour_2006",
+        "act": {
+          "en": "Bangladesh Labour Act, 2006",
+          "bn": "বাংলাদেশ শ্রম আইন, ২০০৬"
+        },
+        "section": "Section 122",
+        "title": {
+          "bn": "মজুরি মেয়াদ নির্ধারণ: সর্বোচ্চ ১ মাস (ধারা ১২২)",
+          "en": "Fixation of Wage Period Not Exceeding One Month (Section 122)"
+        },
+        "quote": "১২২। (১) মজুরী পরিশোধের দায়িত্বপ্রাপ্ত ব্যক্তি মজুরী পরিশোধের জন্য একটি মেয়াদ নির্ধারণ করিবেন: তবে শর্ত থাকে যে, কোনো মজুরী মেয়াদ এক মাসের অধিক হইবে না।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-952/section-29449.html",
+        "checkedOn": "2026-11-01",
+        "effectiveDate": "2006-10-11",
+        "legalStatus": "active",
+        "reviewStatus": "verified",
+        "contentHash": "3d4d0aa6f4d60a8ab01f790fe87d94ee90bef721d6ba2783f000c152485ef18a",
+        "explanation": {
+          "bn": "শ্রম আইন ২০০৬-এর ১২২ ধারা অনুযায়ী মজুরি পরিশোধের সময়কাল সর্বোচ্চ ১ মাস হতে পারে। মালিক কোনো অবস্থাতেই ১ মাসের বেশি সময় ধরে মজুরি পুঞ্জীভূত বা বকেয়া রাখতে পারবেন না।",
+          "en": "Under Section 122 of the Labour Act 2006, wage periods must be explicitly fixed and cannot exceed one month in duration."
+        },
+        "caution": {
+          "bn": "মজুরি মেয়াদ শেষ হওয়ার পরবর্তী ৭ কার্যদিবসের মধ্যে ১২৩ ধারা অনুযায়ী পরিশোধ বাধ্যতামূলক।",
+          "en": "Must be paid within 7 working days following the end of the wage period under Section 123."
+        },
+        "modelDigest": {
+          "coreRuleBn": "শ্রম আইন ২০০৬-এর ১২২ ধারা অনুযায়ী মজুরি পরিশোধের সময়কাল সর্বোচ্চ ১ মাস হতে পারে। মালিক কোনো অবস্থাতেই ১ মাসের বেশি সময় ধরে মজুরি পুঞ্জীভূত বা বকেয়া রাখতে পারবেন না।",
+          "coreRuleEn": "Under Section 122 of the Labour Act 2006, wage periods must be explicitly fixed and cannot exceed one month in duration.",
+          "doesNotApplyWhen": "Not for EPZ factory workers (use EPZ Labour Act 2019) or govt civil servants (Administrative Tribunal).",
+          "forum": "DIFE Helpline 16104 / Labour Court",
+          "deadline": "7 working days"
+        },
+        "keywords": [
+          "wage period",
+          "monthly salary deadline",
+          "mojuri meyad",
+          "মজুরি মেয়াদ",
+          "এক মাস",
+          "শ্রম আইন ধারা ১২২"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-952/section-29449.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-952/section-29449.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "labour-124a",
+        "category": "work",
+        "primaryCategory": "work",
+        "categories": [
+          "work"
+        ],
+        "applicableScope": "private_dispute",
+        "disambiguationGroup": "labour_private_vs_epz",
+        "actId": "act_labour_2006",
+        "act": {
+          "en": "Bangladesh Labour Act, 2006",
+          "bn": "বাংলাদেশ শ্রম আইন, ২০০৬"
+        },
+        "section": "Section 124A",
+        "title": {
+          "bn": "মজুরি ও পাওনার বিরোধে কলকারখানা পরিদর্শকের মধ্যস্থতা",
+          "en": "Conciliation for unpaid wages and dues by DIFE"
+        },
+        "quote": "মজুরি বা চাকরির অবসানজনিত পাওনা পরিশোধে বিরোধ দেখা দিলে সরকার কর্তৃক নিযুক্ত মধ্যস্থতাকারী (DIFE) উভয় পক্ষকে ডাকিয়া বিরোধ নিষ্পত্তির উদ্যোগ গ্রহণ করিবেন।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-952/section-43728.html",
+        "checkedOn": "2026-11-01",
+        "effectiveDate": "2006-01-01",
+        "legalStatus": "active",
+        "reviewStatus": "verified",
+        "contentHash": "19f32cd2a98a81ea4c2e8b45c4437bc64a6207aa7c01cced2f81d2c797184662",
+        "explanation": {
+          "bn": "বকেয়া বেতন বা সার্ভিস বেনিফিট নিয়ে বিরোধ দেখা দিলে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) উভয় পক্ষকে ডেকে বাধ্যতামূলক মধ্যস্থতার মাধ্যমে দ্রুত পাওনা আদায়ের উদ্যোগ নেয়।",
+          "en": "Section 124A enables government labor officers (DIFE) to conciliate disputes regarding unpaid wages or dues, summoning employers for speedy amicable settlement without initial court litigation."
+        },
+        "caution": {
+          "bn": "DIFE-তে অভিযোগ পেশ সম্পূর্ণ বিনামূল্যে এবং হেল্পলাইন ১৬১০৪-এ ফোন করে পরামর্শ নেওয়া যায়।",
+          "en": "DIFE conciliation is free of cost and can be triggered by filing a written application or calling hotline 16104."
+        },
+        "modelDigest": {
+          "coreRuleBn": "বকেয়া বেতন বা সার্ভিস বেনিফিট নিয়ে বিরোধ দেখা দিলে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) উভয় পক্ষকে ডেকে বাধ্যতামূলক মধ্যস্থতার মাধ্যমে দ্রুত পাওনা আদায়ের উদ্যোগ নেয়।",
+          "coreRuleEn": "Section 124A enables government labor officers (DIFE) to conciliate disputes regarding unpaid wages or dues, summoning employers for speedy amicable settlement without initial court litigation.",
+          "doesNotApplyWhen": "Not for EPZ factory workers (use EPZ Labour Act 2019) or govt civil servants (Administrative Tribunal).",
+          "forum": "DIFE Helpline 16104 / Labour Court"
+        },
+        "keywords": [
+          "dife conciliation",
+          "labor conciliation",
+          "16104 hotline",
+          "কলকারখানা পরিদর্শন",
+          "১৬১০৪",
+          "মধ্যস্থতা",
+          "বকেয়া পাওনা আদায়"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-952/section-43728.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-952/section-43728.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "labour-132",
+        "category": "work",
+        "primaryCategory": "work",
+        "categories": [
+          "work",
+          "rights"
+        ],
+        "applicableScope": "private_dispute",
+        "actId": "act_labour_2006",
+        "act": {
+          "en": "Bangladesh Labour Act, 2006",
+          "bn": "বাংলাদেশ শ্রম আইন, ২০০৬"
+        },
+        "section": "Section 132",
+        "title": {
+          "en": "Labour Court Claim Within 12 Months for Unpaid/Delayed Wages, Gratuity or PF + 25% Compensation",
+          "bn": "বকেয়া মজুরি, গ্র্যাচুইটি বা পিএফ পরিশোধে বিলম্ব/কর্তনে ১২ মাসের মধ্যে শ্রম আদালতে মামলা ও ২৫% ক্ষতিপূরণ"
+        },
+        "quote": "১৩২। (১) যে ক্ষেত্রে এই আইনের বিধানের খেলাপ [ করিয়া] কোন শ্রমিকের মজুরী হইতে কোন কর্তন করা হয় অথবা কোন শ্রমিকের মজুরী পরিশোধ করা না হয় অথবা তাহার মজুরী কিংবা কোন বিধির আওতায় প্রদেয় গ্রাচুইটি বা ভবিষ্য তহবিলের প্রাপ্য পরিশোধে বিলম্বে ঘটে সে ক্ষেত্রে তিনি, অথবা তাহার মৃতু্য হইলে তাহার কোন উত্তরাধিকারী অথবা কোন আইনসঙ্গত প্রতিনিধি [বা কোনো পরিদর্শক] কর্তৃক মজুরী ফেরত পাওয়ার জন্য অথবা বকেয়া বা বিলম্বিত মজুরী ও অন্যান্য পাওনা আদায়ের জন্য শ্রম আদালতে দরখাসত্দ করিতে পারিবেন। (২) উক্তরূপ দরখাসত্দ, সংশিস্নষ্ট শ্রমিক যে স্থানে কাজ করিতেন অথবা যে স্থানে তাহাকে মজুরী পরিশোধ করা হইত সে স্থান যে শ্রম আদালতের এখতিয়ারাধীন, সে শ্রম আদালতে মজুরী কর্তনের তারিখ হইতে অথবা, ক্ষেত্রমত, মজুরী প্রদেয় হওয়ার তারিখ হইতে বারো মাসের মধ্যে পেশ করিতে হইবেঃ তবে শর্ত থাকে যে, উক্তরূপ কোন দরখাস্ত উক্ত সময়ের পরেও পেশ করা যাইবে যদি দরখাস্তকারী শ্রম আদালতকে এই মর্মে সন্তুষ্ট করিতে পারেন যে, উক্ত সময়ের মধ্যে দরখাসত্দ দাখিল না করার পিছনে তাহার যথেষ্ট কারণ ছিল। (৩) শ্রম আদালত উপ-ধারা (১) এর অধীন কোন দরখাসত্দ প্রাপ্তির পর উহার উপর দরখাসত্দকারী এবং মালিক অথবা মজুরী পরিশোধের জন্য এই অধ্যায়ের বিধান অনুযায়ী দায়ী অন্য কোন ব্যক্তিকে শুনানীর জন্য যুক্তসংগত সুযোগ দান করিবে এবং প্রয়োজনীয় সাৰ্য প্রমাণ গ্রহণ করিবে, এবং যে মজুরী কর্তন করা হইয়াছে বা যে মজুরী পরিশোধ করা হয় নাই বা পরিশোধে বিলম্ব করা হইতেছে উহা দরখাসত্দকারীকে পরিশোধ করিবার জন্য মালিক বা মজুরী পরিশোধের জন্য দায়ী উক্ত ব্যক্তিকে নির্দেশ দিতে পারিবে। (৪) উপ-ধারা (৩) এর অধীন কোন আদেশ এই আইনের অধীন উক্ত মালিক বা মজুরী পরিশোধের জন্য দায়ী ব্যক্তির বিরম্নদ্ধে গ্রহণীয় কোন শাসত্দিমূলক ব্যবস্থার হানি করিবে না। (৫) শ্রম আদালত উপ-ধারা (৩) এর অধীন প্রদত্ত নির্দেশের সময় মজুরীর শতকরা পঁচিশ ভাগ ৰতিপূরণ হিসাবে দরখাসত্দকারীকে প্রদানের জন্যও মালিক বা মজুরী পরিশোধের জন্য দায়ী ব্যক্তিকে নির্দেশ দিতে পারিবে। (৬) মজুরী পরিশোধে বিলম্বের ক্ষেত্রে উপ-ধারা (৫) এর অধীন ৰতিপূরণ প্রদানের জন্য কোন নির্দেশ দেওয়া যাইবে না, যদি শ্রম আদালত এই মর্মে সন্তুষ্ট হয় যে, উক্ত বিলম্বের কারণ ছিল- (ক) শ্রমিককে প্রদেয় মজুরীর পরিমাণ সম্পর্কে প্রকৃত ভুল বা প্রকৃত বিরোধ; (খ) কোন জরম্নরী অবস্থা অথবা বিশেষ পরিস্থিতির কারণে মজুরী পরিশোধের জন্য দায়ী ব্যক্তি কর্তৃক তাহার যুক্তিসংগত চেষ্টা সত্ত্বেও যথাসময়ে উহা প্রদান করিতে অৰমতা; অথবা (গ) মজুরী গ্রহণে অথবা উহার জন্য দরখাসত্দ করিতে শ্রমিকের ব্যর্থতা। (৭) এই ধারার অধীন কোন দরখাসত্দ শুনানীকালে যদি শ্রম আদালত এই মর্মে সন্তুষ্ট হয় যে, উক্ত দরখাসত্দ বিদ্বেষ প্রসূত অথবা বিরক্তিকর তাহা হইলে আদালত দরখাসত্দকারীকে অনধিক দুইশত টাকা পর্যনত্দ জরিমানা করিতে পারিবে এবং উহা মালিক বা মজুরী পরিশোধের জন্য দায়ী ব্যক্তিকে প্রদান করিবার নির্দেশ দিতে পারিবে।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-952/section-29459.html",
+        "checkedOn": "2026-12-03",
+        "effectiveDate": "2006-10-11",
+        "legalStatus": "active",
+        "reviewStatus": "verified",
+        "contentHash": "6f5de1d32bb6bc1165bf52011a958fdef98ea86a7fe20b96a79677129846ea74",
+        "explanation": {
+          "en": "Verbatim consolidated s.132: where unlawful wage deductions, unpaid wages, or delayed gratuity or provident fund (PF) dues occur, the worker, heirs/legal representative, or an Inspector may apply to the Labour Court within 12 MONTHS (condonable on sufficient cause), and the Court may order full payment PLUS up to 25% compensation (barring bona fide disputes/emergencies/worker default).",
+          "bn": "ধারা ১৩২ অনুযায়ী বেআইনি মজুরি কর্তন, বকেয়া মজুরি অথবা গ্র্যাচুইটি ও ভবিষ্য তহবিল (PF) প্রদানে বিলম্ব হলে শ্রমিক, তার ওয়ারিশ বা পরিদর্শক ১২ (বার) মাসের মধ্যে শ্রম আদালতে আবেদন করতে পারবেন এবং আদালত মূল পাওনার পাশাপাশি ২৫% পর্যন্ত ক্ষতিপূরণের আদেশ দিতে পারবেন।"
+        },
+        "caution": {
+          "en": "Corrects the stale 6-month note: s.132(2) explicitly provides TWELVE (12) months from deduction/due date to file (and up to 25% compensation — malicious/frivolous applications face up to 200 BDT fine).",
+          "bn": "মজুরি/গ্র্যাচুইটি/পিএফ দাবির সময়সীমা ৬ মাস নয় বরং ১২ মাস (যৌক্তিক কারণে বিলম্ব মওকুফযোগ্য)।"
+        },
+        "modelDigest": {
+          "coreRuleBn": "শ্রম আইন ধারা ১৩২: বকেয়া মজুরি, বেআইনি কর্তন, গ্র্যাচুইটি বা পিএফ আটকে রাখলে শ্রমিক/ওয়ারিশ/পরিদর্শক ১২ মাসের মধ্যে শ্রম আদালতে আবেদন করতে পারেন এবং পাওনার অতিরিক্ত ২৫% পর্যন্ত ক্ষতিপূরণ পেতে পারেন।",
+          "coreRuleEn": "Labour Act 2006 s.132: For deducted/unpaid wages or delayed gratuity/PF, worker/heirs/inspector may apply to Labour Court within 12 months and recover dues plus up to 25% compensation.",
+          "appliesWhen": "বেতন বকেয়া, গ্র্যাচুইটি বা প্রভিডেন্ট ফান্ড না দিলে কত দিনের মধ্যে শ্রম আদালতে মামলা করা যায় জানতে চাইলে।",
+          "doesNotApplyWhen": "চাকরিচ্যুতি পুনর্বহালের সাধারণ ৩০-দিনের অভিযোগ (ধারা ৩৩) বা ইপিজেড কারখানা।",
+          "forum": "শ্রম আদালত / DIFE ১৬১০৪"
+        },
+        "keywords": [
+          "unpaid wages gratuity pf labour court 12 months",
+          "25 percent compensation delayed wage labour 132",
+          "বকেয়া বেতন গ্র্যাচুইটি পিএফ ১২ মাস",
+          "মজুরি কর্তন ক্ষতিপূরণ ২৫ শতাংশ",
+          "শ্রম আইন ধারা ১৩২"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-952/section-29459.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-952/section-29459.html; স্থিতি: active."
+        }
+      }
+    ],
+    "userQuota": {
+      "dailyLimit": 30,
+      "usedToday": 4,
+      "remaining": 26,
+      "canQuery": true
+    }
+  }
+}

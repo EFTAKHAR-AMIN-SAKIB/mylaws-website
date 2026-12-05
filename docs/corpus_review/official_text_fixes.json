@@ -1,0 +1,179 @@
+{
+  "about": "Provisions whose stored text was replaced with the official bdlaws section text (scripts/apply_official_text.mjs). Explanations and digests were rewritten to say only what the official text says. Each 'applied' entry records the URL, retrieval date and a SHA-256 of the official text used.",
+  "fixes": [
+    {
+      "id": "labour-26",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29913.html",
+      "expectHeading": "চাকুরীর অবসান",
+      "reason": "Stored text was a one-sentence paraphrase marked verified: it left out the 60-day notice for workers not paid monthly, the 30/14-day notice for temporary workers and the gratuity alternative.",
+      "allowNumbers": [
+        23,
+        24,
+        33,
+        2006
+      ],
+      "set": {
+        "plainExplanation": {
+          "en": "Apart from the other ways this chapter allows, an employer may end a permanent worker's job by written notice: 120 days for a worker paid monthly, 60 days for any other worker. For a temporary worker the notice is 30 days (paid monthly) or 14 days (others), unless the job ends because the temporary work itself is finished, stopped or abandoned. Instead of notice, the employer may pay wages for the notice period. A permanent worker whose job is ended under this section must also get compensation of 30 days' wages for every completed year of service, or gratuity if payable, whichever is more, on top of the other benefits under the Act.",
+          "bn": "এই অধ্যায়ের অন্য পন্থা ছাড়াও মালিক লিখিত নোটিশ দিয়ে স্থায়ী শ্রমিকের চাকরির অবসান করতে পারেন: মাসিক মজুরির শ্রমিকের জন্য ১২০ দিনের, অন্য শ্রমিকের জন্য ৬০ দিনের নোটিশ। অস্থায়ী শ্রমিকের জন্য নোটিশ ৩০ দিন (মাসিক মজুরি) বা ১৪ দিন (অন্যরা), তবে অস্থায়ী কাজটি শেষ, বন্ধ বা পরিত্যক্ত হওয়ায় চাকরি গেলে এই নোটিশ লাগে না। নোটিশের বদলে মালিক নোটিশ মেয়াদের মজুরি দিতে পারেন। এই ধারায় স্থায়ী শ্রমিকের চাকরি গেলে প্রতিটি সম্পূর্ণ বছরের চাকরির জন্য ৩০ দিনের মজুরি, অথবা প্রদেয় হলে গ্রাচ্যুইটি, যেটি বেশি, ক্ষতিপূরণ হিসেবে দিতে হবে; এটি আইনের অন্যান্য সুবিধার অতিরিক্ত।"
+        },
+        "caution": {
+          "en": "This section is for ending a job without a misconduct finding. Dismissal for misconduct follows Sections 23 and 24. Under Section 33, a termination under this section can be challenged only if it was because of trade union activity, was made with an ulterior motive, or the worker did not get the benefits this section gives.",
+          "bn": "এই ধারা অসদাচরণ প্রমাণ ছাড়া চাকরি অবসানের জন্য। অসদাচরণের জন্য বরখাস্ত ধারা ২৩ ও ২৪ অনুযায়ী হয়। ধারা ৩৩ অনুযায়ী এই ধারায় দেওয়া অবসানের বিরুদ্ধে অভিযোগ করা যায় কেবল তখন, যদি তা ট্রেড ইউনিয়ন কর্মকাণ্ডের কারণে বা উদ্দেশ্যপ্রণোদিতভাবে দেওয়া হয়ে থাকে, অথবা শ্রমিক এই ধারার প্রাপ্য সুবিধা না পান।"
+        },
+        "modelDigest": {
+          "coreRuleEn": "Labour Act 2006 s.26: employer may end a permanent worker's job by written notice of 120 days (monthly-paid) or 60 days (others); temporary workers 30 or 14 days; wages for the notice period may be paid instead of notice; a permanent worker also gets 30 days' wages per completed year of service, or gratuity if payable, whichever is more.",
+          "coreRuleBn": "শ্রম আইন ২০০৬ ধারা ২৬: স্থায়ী শ্রমিকের চাকরি অবসানে লিখিত নোটিশ ১২০ দিন (মাসিক মজুরি) বা ৬০ দিন (অন্যরা); অস্থায়ী শ্রমিকের ৩০ বা ১৪ দিন; নোটিশের বদলে নোটিশ মেয়াদের মজুরি দেওয়া যায়; স্থায়ী শ্রমিক প্রতি সম্পূর্ণ বছরের জন্য ৩০ দিনের মজুরি বা প্রদেয় হলে গ্রাচ্যুইটি, যেটি বেশি, পাবেন।",
+          "appliesWhen": "মালিক অসদাচরণের অভিযোগ ছাড়া নোটিশ দিয়ে বা না দিয়ে চাকরি শেষ করলে নোটিশ ও ক্ষতিপূরণ জানতে।"
+        }
+      },
+      "unset": [
+        "modelDigest.deadline"
+      ]
+    },
+    {
+      "id": "labour-33",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29920.html",
+      "expectHeading": "অভিযোগ পদ্ধতি",
+      "reason": "Stored text was a paraphrase marked verified and stated the employer has 15 days to decide; the official text says 30 days (replaced from 'পনের' by the Bangladesh Labour (Amendment) Act 2013). It also left out the Labour Court remedies, the appeal, the court-fee exemption and the limit on challenging a Section 26 termination.",
+      "allowNumbers": [
+        23,
+        26,
+        2013,
+        2006
+      ],
+      "set": {
+        "plainExplanation": {
+          "en": "Any worker, including one whose job ended by lay-off, retrenchment, discharge, dismissal, removal or otherwise, who has a complaint about a matter in this chapter and wants a remedy, must send the complaint in writing to the employer by registered post within 30 days of learning of the cause (handing it over is enough if the employer acknowledges receipt in writing). The employer must inquire, give the worker a hearing and send a written decision within 30 days. If the employer gives no decision, or the worker is not satisfied, the worker may complain in writing to the Labour Court within 30 days. The Labour Court can order reinstatement, with or without back wages, or reduce a dismissal to a lesser penalty. Appeal lies to the Tribunal within 30 days of the order. No court fee is payable. A termination under Section 26 can be challenged only if it was for trade union activity, was made with an ulterior motive, or the worker was denied the Section 26 benefits.",
+          "bn": "লে-অফ, ছাঁটাই, ডিসচার্জ, বরখাস্ত, অপসারণ বা অন্য কারণে চাকরি গেছে এমন শ্রমিকসহ যে কোনো শ্রমিকের এই অধ্যায়ের কোনো বিষয়ে অভিযোগ থাকলে, অভিযোগের কারণ জানার ৩০ দিনের মধ্যে লিখিত অভিযোগ রেজিস্ট্রি ডাকে মালিকের কাছে পাঠাতে হবে (মালিক সরাসরি গ্রহণ করে লিখিত প্রাপ্তিস্বীকার দিলে ডাকে না পাঠালেও চলে)। মালিক ৩০ দিনের মধ্যে তদন্ত করে, শ্রমিককে শুনানির সুযোগ দিয়ে লিখিত সিদ্ধান্ত জানাবেন। মালিক সিদ্ধান্ত না দিলে বা শ্রমিক অসন্তুষ্ট হলে ৩০ দিনের মধ্যে শ্রম আদালতে লিখিত অভিযোগ করা যায়। শ্রম আদালত বকেয়া মজুরিসহ বা ছাড়া চাকরিতে পুনর্বহালের আদেশ দিতে পারে, বা বরখাস্তকে লঘুদণ্ডে বদলাতে পারে। আদেশের ৩০ দিনের মধ্যে ট্রাইব্যুনালে আপীল করা যায়। কোনো কোর্ট-ফি লাগে না। ধারা ২৬-এর অবসানের বিরুদ্ধে অভিযোগ করা যায় কেবল ট্রেড ইউনিয়ন কর্মকাণ্ডের কারণে বা উদ্দেশ্যপ্রণোদিত অবসান হলে, অথবা ধারা ২৬-এর সুবিধা না পেলে।"
+        },
+        "caution": {
+          "en": "Each step has a 30-day limit: the complaint to the employer, then the complaint to the Labour Court. Keep the registered-post receipt or the employer's written acknowledgement.",
+          "bn": "প্রতিটি ধাপে ৩০ দিনের সীমা আছে: মালিকের কাছে অভিযোগ, তারপর শ্রম আদালতে অভিযোগ। রেজিস্ট্রি ডাকের রসিদ বা মালিকের লিখিত প্রাপ্তিস্বীকার রেখে দিন।"
+        },
+        "modelDigest": {
+          "coreRuleEn": "Labour Act 2006 s.33: written complaint to the employer by registered post within 30 days of learning the cause; employer must inquire, hear and decide in writing within 30 days; if no decision or not satisfied, complaint to the Labour Court within 30 days; court may order reinstatement with or without back wages; appeal to the Tribunal within 30 days; no court fee.",
+          "coreRuleBn": "শ্রম আইন ২০০৬ ধারা ৩৩: অভিযোগের কারণ জানার ৩০ দিনের মধ্যে রেজিস্ট্রি ডাকে মালিকের কাছে লিখিত অভিযোগ; মালিক ৩০ দিনের মধ্যে তদন্ত ও শুনানি করে লিখিত সিদ্ধান্ত দেবেন; সিদ্ধান্ত না পেলে বা অসন্তুষ্ট হলে ৩০ দিনের মধ্যে শ্রম আদালতে অভিযোগ; আদালত বকেয়া মজুরিসহ বা ছাড়া পুনর্বহাল করতে পারে; ৩০ দিনের মধ্যে ট্রাইব্যুনালে আপীল; কোর্ট-ফি লাগে না।",
+          "forum": "মালিক (রেজিস্ট্রি ডাকে লিখিত অভিযোগ), তারপর শ্রম আদালত (Labour Court)"
+        }
+      }
+    },
+    {
+      "id": "labour-24",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-30094.html",
+      "expectHeading": "শাস্তির পদ্ধতি",
+      "reason": "Stored text was a short paraphrase marked verified; it left out the 60-day limit on the inquiry and on suspension, the hearing, approval by the employer or manager, and the rest of the section. The caution stated a 50% subsistence allowance that is not in this section.",
+      "allowNumbers": [
+        23,
+        2006,
+        2013
+      ],
+      "set": {
+        "plainExplanation": {
+          "en": "No punishment under Section 23 may be ordered unless: the charge is made in writing; the worker gets a copy and at least seven days to reply; the worker is given a hearing; an inquiry committee with an equal number of employer and worker representatives finds the worker guilty, and that inquiry is finished within 60 days; and the employer or manager approves the dismissal order. A worker charged with misconduct may be suspended pending the inquiry, for no more than 60 days in total unless the matter is before a court, and must be paid subsistence allowance and other allowances in full during the suspension. A suspension order must be in writing. A copy of any punishment order must be given to the worker.",
+          "bn": "ধারা ২৩-এর অধীন শাস্তির আদেশ দেওয়া যাবে না, যদি না: অভিযোগ লিখিতভাবে করা হয়; শ্রমিককে তার কপি দিয়ে জবাবের জন্য অন্তত সাত দিন সময় দেওয়া হয়; শুনানির সুযোগ দেওয়া হয়; মালিক ও শ্রমিকের সমান সংখ্যক প্রতিনিধি নিয়ে গঠিত তদন্ত কমিটির তদন্তে দোষী সাব্যস্ত হন, এবং সেই তদন্ত ৬০ দিনের মধ্যে শেষ হয়; এবং মালিক বা ব্যবস্থাপক বরখাস্তের আদেশ অনুমোদন করেন। অসদাচরণে অভিযুক্ত শ্রমিককে তদন্ত চলাকালে সাময়িক বরখাস্ত করা যায়, মামলা আদালতে না থাকলে মোট ৬০ দিনের বেশি নয়; এ সময় খোরাকী ভাতা ও অন্যান্য ভাতা পূর্ণহারে দিতে হবে। সাময়িক বরখাস্তের আদেশ লিখিত হতে হবে। শাস্তির আদেশের কপি শ্রমিককে দিতে হবে।"
+        },
+        "caution": {
+          "en": "If the inquiry does not prove the charge, the worker is treated as having been at work during the suspension and is owed wages for that time, adjusted for the subsistence allowance paid.",
+          "bn": "তদন্তে অপরাধ প্রমাণিত না হলে সাময়িক বরখাস্তের সময়টুকু কর্মরত ছিলেন বলে গণ্য হবে এবং খোরাকী ভাতা সমন্বয় করে ঐ সময়ের মজুরি প্রাপ্য হবে।"
+        },
+        "modelDigest": {
+          "coreRuleEn": "Labour Act 2006 s.24: no s.23 punishment unless the charge is in writing, the worker gets a copy and at least seven days to reply, a hearing, and an inquiry committee (equal employer and worker members) finds guilt within 60 days, with employer or manager approval; suspension pending inquiry at most 60 days unless in court, with subsistence and other allowances.",
+          "coreRuleBn": "শ্রম আইন ২০০৬ ধারা ২৪: লিখিত অভিযোগ, কপি দিয়ে অন্তত সাত দিনের জবাবের সময়, শুনানি, সমসংখ্যক প্রতিনিধির তদন্ত কমিটিতে ৬০ দিনের মধ্যে দোষী সাব্যস্ত হওয়া এবং মালিক বা ব্যবস্থাপকের অনুমোদন ছাড়া ধারা ২৩-এর শাস্তি দেওয়া যায় না; তদন্তকালীন সাময়িক বরখাস্ত মামলা আদালতে না থাকলে সর্বোচ্চ ৬০ দিন, খোরাকী ভাতা ও অন্যান্য ভাতা পূর্ণহারে।"
+        }
+      }
+    },
+    {
+      "id": "labour-30",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29917.html",
+      "expectHeading": "চূড়ান্ত পাওনা",
+      "reason": "Stored text was a paraphrase marked verified (same rule, different words). Replaced with the official wording.",
+      "allowNumbers": [
+        33,
+        2006
+      ],
+      "set": {
+        "plainExplanation": {
+          "en": "When a worker's employment ends for any reason, including retirement, discharge, retrenchment, dismissal or termination, the employer must pay all the worker's dues within at most 30 working days.",
+          "bn": "অবসর, ডিসচার্জ, ছাঁটাই, বরখাস্ত বা চাকরির অবসান, যে কোনো কারণে চাকরি শেষ হলে চাকরি ছেদের পর সর্বোচ্চ ৩০ কর্মদিবসের মধ্যে নিয়োগকারী কর্তৃপক্ষকে শ্রমিকের সকল পাওনা পরিশোধ করতে হবে।"
+        },
+        "caution": {
+          "en": "If the dues are not paid, the worker can use the complaint procedure in Section 33.",
+          "bn": "পাওনা না দিলে শ্রমিক ধারা ৩৩-এর অভিযোগ পদ্ধতি অনুসরণ করতে পারেন।"
+        },
+        "modelDigest": {
+          "coreRuleEn": "Labour Act 2006 s.30: after employment ends for any reason (retirement, discharge, retrenchment, dismissal, termination), all dues must be paid within at most 30 working days.",
+          "coreRuleBn": "শ্রম আইন ২০০৬ ধারা ৩০: অবসর, ডিসচার্জ, ছাঁটাই, বরখাস্ত বা চাকরির অবসান, যে কোনো কারণে চাকরি ছেদের পর সর্বোচ্চ ৩০ কর্মদিবসের মধ্যে সকল পাওনা পরিশোধ করতে হবে।",
+          "deadline": "30 working days"
+        }
+      }
+    },
+    {
+      "id": "labour-123",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29450.html",
+      "expectHeading": "মজুরী পরিশোধের সময়",
+      "reason": "Stored text was a paraphrase marked verified, and title, explanation and digest stated a rule that is not in the section: \"10 working days where more than 1,000 workers are employed\". Section 123 says 7 working days after the wage period, 30 working days after the job ends, and payment on a working day.",
+      "allowNumbers": [
+        2006,
+        16104
+      ],
+      "set": {
+        "title": {
+          "bn": "মজুরি পরিশোধের সময় (মজুরিকাল শেষে ৭ কর্মদিবস; চাকরি শেষে ৩০ কর্মদিবস)",
+          "en": "When wages must be paid (7 working days after the wage period; 30 working days after the job ends)"
+        },
+        "plainExplanation": {
+          "bn": "মজুরিকাল শেষ হওয়ার পরবর্তী সাত কর্মদিবসের মধ্যে শ্রমিকের মজুরি পরিশোধ করতে হবে। অবসর, ছাঁটাই, ডিসচার্জ, অপসারণ, শ্রমিকের নিজের চাকরি ছাড়া বা অন্য যে কোনো কারণে চাকরি শেষ হলে, চাকরি অবসানের তারিখ থেকে পরবর্তী ত্রিশ কর্মদিবসের মধ্যে সকল প্রাপ্য মজুরি দিতে হবে। সকল মজুরি কর্মদিবসে পরিশোধ করতে হবে।",
+          "en": "Wages for a wage period must be paid within seven working days after that period ends. When the job ends, whether by retirement, retrenchment, discharge, removal, the worker resigning or any other reason, all wages due must be paid within thirty working days from the date the job ended. All wages must be paid on a working day."
+        },
+        "modelDigest": {
+          "coreRuleBn": "মজুরিকাল শেষ হওয়ার পরবর্তী ৭ কর্মদিবসের মধ্যে মজুরি দিতে হবে; চাকরি যে কারণেই শেষ হোক, অবসানের তারিখ থেকে ৩০ কর্মদিবসের মধ্যে সকল প্রাপ্য মজুরি দিতে হবে; মজুরি কর্মদিবসে দিতে হবে।",
+          "coreRuleEn": "Wages must be paid within 7 working days after the wage period ends; when the job ends for any reason, all wages due must be paid within 30 working days of the end date; wages are paid on a working day.",
+          "appliesWhen": "বেসরকারি প্রতিষ্ঠানে মজুরিকাল শেষে ৭ কর্মদিবস, বা চাকরি শেষ হওয়ার পর ৩০ কর্মদিবস পার হয়ে গেলে।"
+        }
+      }
+    }
+  ],
+  "applied": [
+    {
+      "id": "labour-26",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29913.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "বরখাস্ত, ইত্যাদি ব্যতীত অন্যভাবে মালিক কতৃর্ক শ্রমিকের চাকুরীর অবসান",
+      "officialTextSha256": "f1ad8e902758009006d25c5ab8c47e1ecf077ae1e42706b8731cfbac6d21eba4",
+      "reason": "Stored text was a one-sentence paraphrase marked verified: it left out the 60-day notice for workers not paid monthly, the 30/14-day notice for temporary workers and the gratuity alternative."
+    },
+    {
+      "id": "labour-33",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29920.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "অভিযোগ পদ্ধতি",
+      "officialTextSha256": "b51d8d4626a62a621acdd96236c1b407a273228f3f4788b95f7577b0c94b5870",
+      "reason": "Stored text was a paraphrase marked verified and stated the employer has 15 days to decide; the official text says 30 days (replaced from 'পনের' by the Bangladesh Labour (Amendment) Act 2013). It also left out the Labour Court remedies, the appeal, the court-fee exemption and the limit on challenging a Section 26 termination."
+    },
+    {
+      "id": "labour-24",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-30094.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "শাস্তির পদ্ধতি",
+      "officialTextSha256": "46f4aeaf0b19ad26d000dd58ca86e84d865e4cc3385e4edf65b4fad53f2d77a5",
+      "reason": "Stored text was a short paraphrase marked verified; it left out the 60-day limit on the inquiry and on suspension, the hearing, approval by the employer or manager, and the rest of the section. The caution stated a 50% subsistence allowance that is not in this section."
+    },
+    {
+      "id": "labour-30",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29917.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "শ্রমিকের চূড়ান্ত পাওনা পরিশোধের মেয়াদ",
+      "officialTextSha256": "543a8d1e01bfc3e9963a2ffd703acf68467c0d7076914c58e0a60d1d016775f5",
+      "reason": "Stored text was a paraphrase marked verified (same rule, different words). Replaced with the official wording."
+    },
+    {
+      "id": "labour-123",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29450.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "মজুরী পরিশোধের সময়",
+      "officialTextSha256": "720cc02e866e10606121c923ba15ee4d27be5ad4f45b3297510233371b415ac2",
+      "reason": "Stored text was a paraphrase marked verified, and title, explanation and digest stated a rule that is not in the section: \"10 working days where more than 1,000 workers are employed\". Section 123 says 7 working days after the wage period, 30 working days after the job ends, and payment on a working day."
+    }
+  ]
+}

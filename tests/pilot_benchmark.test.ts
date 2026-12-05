@@ -77,7 +77,7 @@ const benchmarkQuestions: BenchmarkQuestion[] = [
     category: 'work',
     language: 'en',
     text: 'I was working in Dhaka EPZ garment factory and unpaid for 2 months, which authority do I complain to?',
-    expectedSourceIds: ['labour-123', 'labour-132', 'labour-26'],
+    expectedSourceIds: ['epz-labour-26', 'epz-labour-137', 'labour-123', 'labour-132', 'labour-26'],
     description: 'EPZ Labour Act context and unpaid wages'
   },
   {
@@ -345,8 +345,8 @@ const benchmarkQuestions: BenchmarkQuestion[] = [
     category: 'consumer',
     language: 'en',
     text: 'The pressure cooker had a manufacturing defect and exploded causing severe burns to my hands.',
-    expectedSourceIds: ['consumer-48', 'consumer-47'],
-    description: 'Hazardous consumer goods threatening safety'
+    expectedSourceIds: ['consumer-29', 'consumer-43'],
+    description: 'Hazardous or dangerously manufactured consumer goods threatening life and safety (Sections 29 & 43)'
   },
 
   // -------------------------------------------------------------

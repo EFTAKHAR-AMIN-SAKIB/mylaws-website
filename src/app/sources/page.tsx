@@ -1,10 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useApp } from '@/components/AppContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { provisions, type Category } from '@/data/legal';
+import type { Category, Provision } from '@/data/legal';
+import corpusVersion from '@/data/corpus/version.json';
+import { registerProvisions } from '@/lib/provisionClientCache';
 import { SourceDrawer } from '@/components/SourceDrawer';
 import {
   BookOpen,
@@ -15,6 +17,7 @@ import {
   Filter,
   AlertCircle,
 } from 'lucide-react';
+import { scrollBehavior } from '@/lib/motion';
 
 export default function SourcesPage() {
   const { lang, t } = useApp();
@@ -25,7 +28,7 @@ export default function SourcesPage() {
   const PAGE_SIZE = 24;
 
   const categories: Array<{ id: Category | 'all'; label: string }> = [
-    { id: 'all', label: t(`সকল বিষয় (${provisions.length}টি)`, `All Topics (${provisions.length})`) },
+    { id: 'all', label: t(`সকল বিষয় (${corpusVersion.provisionCount}টি)`, `All Topics (${corpusVersion.provisionCount})`) },
     { id: 'work', label: t('শ্রম ও কর্মসংস্থান', 'Employment & Labor') },
     { id: 'threats', label: t('হুমকি, হয়রানি ও জিডি', 'Threats, Harassment & GD') },
     { id: 'digital', label: t('সাইবার ও ডিজিটাল নিরাপত্তা', 'Cyber & Digital Security') },
@@ -45,29 +48,45 @@ export default function SourcesPage() {
     setCurrentPage(1);
   };
 
-  const filteredProvisions = provisions.filter((p) => {
-    const matchesCat =
-      selectedCategory === 'all' ||
-      (p.categories && p.categories.length > 0
-        ? p.categories.includes(selectedCategory)
-        : p.category === selectedCategory);
-    const term = searchTerm.toLowerCase().trim();
-    const matchesSearch =
-      !term ||
-      p.title.en.toLowerCase().includes(term) ||
-      p.title.bn.toLowerCase().includes(term) ||
-      p.act.en.toLowerCase().includes(term) ||
-      p.act.bn.toLowerCase().includes(term) ||
-      p.section.toLowerCase().includes(term) ||
-      p.quote.toLowerCase().includes(term);
-    return matchesCat && matchesSearch;
-  });
+  // Server-side search & pagination over the verified corpus (/api/sources). The browser downloads one
+  // page of results instead of the whole ~10 MB corpus.
+  const [paginatedProvisions, setPaginatedProvisions] = useState<Provision[]>([]);
+  const [totalMatches, setTotalMatches] = useState<number>(corpusVersion.provisionCount);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [debouncedTerm, setDebouncedTerm] = useState('');
 
-  const totalPages = Math.ceil(filteredProvisions.length / PAGE_SIZE) || 1;
-  const paginatedProvisions = filteredProvisions.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE
-  );
+  useEffect(() => {
+    const id = setTimeout(() => setDebouncedTerm(searchTerm.trim()), 300);
+    return () => clearTimeout(id);
+  }, [searchTerm]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const params = new URLSearchParams({ page: String(currentPage), pageSize: String(PAGE_SIZE) });
+    if (selectedCategory !== 'all') params.set('category', selectedCategory);
+    if (debouncedTerm) params.set('q', debouncedTerm);
+    setLoading(true);
+    setLoadError(false);
+    fetch(`/api/sources?${params.toString()}`, { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((data) => {
+        const list: Provision[] = Array.isArray(data.provisions) ? data.provisions : [];
+        registerProvisions(list);
+        setPaginatedProvisions(list);
+        setTotalMatches(typeof data.total === 'number' ? data.total : list.length);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (err?.name === 'AbortError') return;
+        setLoadError(true);
+        setLoading(false);
+      });
+    return () => controller.abort();
+  }, [currentPage, selectedCategory, debouncedTerm]);
+
+  const filteredProvisions = { length: totalMatches };
+  const totalPages = Math.ceil(totalMatches / PAGE_SIZE) || 1;
 
   return (
     <div className="min-h-screen flex flex-col bg-bg-light text-primary-light transition-colors bg-parchment-grid">
@@ -87,8 +106,8 @@ export default function SourcesPage() {
 
           <p className="font-hind text-xs sm:text-sm text-secondary-light leading-relaxed">
             {t(
-              `MyLaws কোনো অনুমাননির্ভর তথ্য বা কাল্পনিক আইনের উদ্ধৃতি প্রদান করে না। বর্তমান ভেরিফাইড ডাটাবেজে বাংলাদেশ সরকারের আইন মন্ত্রণালয়ের অফিশিয়াল পোর্টাল (bdlaws.minlaw.gov.bd) থেকে সংগৃহীত ৭টি মৌলিক ক্যাটাগরিতে নির্বাচিত ${provisions.length}টি প্রামাণ্য বিধান সংরক্ষিত রয়েছে। এটি সমগ্র বাংলাদেশ আইনের পূর্ণাঙ্গ ডাটাবেজ নয়, বরং সাধারণ নাগরিক অধিকার ও নিত্যদিনের আইনি বিরোধ সংক্রান্ত বাছাইকৃত গুরুত্বপূর্ণ বিধান।`,
-              `MyLaws does not hallucinate statutes. The current verified corpus contains ${provisions.length} selected provisions across 7 core legal categories from the official Bangladesh Code portal (bdlaws.minlaw.gov.bd). It covers selected citizen-facing statutory provisions, not the entire body of Bangladesh law.`
+              `MyLaws কোনো অনুমাননির্ভর তথ্য বা কাল্পনিক আইনের উদ্ধৃতি প্রদান করে না। বর্তমান ভেরিফাইড ডাটাবেজে বাংলাদেশ সরকারের আইন মন্ত্রণালয়ের অফিশিয়াল পোর্টাল (bdlaws.minlaw.gov.bd) থেকে সংগৃহীত ৭টি মৌলিক ক্যাটাগরিতে নির্বাচিত ${corpusVersion.provisionCount}টি প্রামাণ্য বিধান সংরক্ষিত রয়েছে। এটি সমগ্র বাংলাদেশ আইনের পূর্ণাঙ্গ ডাটাবেজ নয়, বরং সাধারণ নাগরিক অধিকার ও নিত্যদিনের আইনি বিরোধ সংক্রান্ত বাছাইকৃত গুরুত্বপূর্ণ বিধান।`,
+              `MyLaws does not hallucinate statutes. The current verified corpus contains ${corpusVersion.provisionCount} selected provisions across 7 core legal categories from the official Bangladesh Code portal (bdlaws.minlaw.gov.bd). It covers selected citizen-facing statutory provisions, not the entire body of Bangladesh law.`
             )}
           </p>
         </div>
@@ -98,12 +117,12 @@ export default function SourcesPage() {
           <div className="p-5 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark space-y-2">
             <span className="text-xs font-bold text-primary-light dark:text-primary-dark flex items-center gap-1.5">
               <Calendar className="h-4 w-4 text-accent-light dark:text-accent-dark" />
-              <span>{t('উৎস দেখার তারিখ: ২৯ অক্টোবর ২০২৬', 'Audited: 29 October 2026')}</span>
+              <span>{t('উৎস সংগ্রহের তারিখ', 'Retrieval dates')}</span>
             </span>
             <p className="text-xs text-secondary-light dark:text-secondary-dark leading-relaxed">
               {t(
-                'এটি সরকারি পোর্টাল থেকে উদ্ধৃতি সংগ্রহের তারিখ; কোনো সংশোধনী বা আদালতের চূড়ান্ত রায়ের তারিখ নয়।',
-                'Indicates when official online text was referenced; not an amendment or judicial enactment date.'
+                'প্রতিটি বিধানের সঙ্গে সরকারি পোর্টাল (bdlaws) থেকে পাঠ সংগ্রহের তারিখ দেখানো হয়; এটি কোনো সংশোধনী বা আদালতের রায়ের তারিখ নয়।',
+                'Each provision shows the date its text was taken from the official portal (bdlaws); it is not an amendment or judgment date.'
               )}
             </p>
           </div>
@@ -111,12 +130,12 @@ export default function SourcesPage() {
           <div className="p-5 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark space-y-2">
             <span className="text-xs font-bold text-primary-light dark:text-primary-dark flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-accent-light dark:text-accent-dark" />
-              <span>{t('অক্ষরে অক্ষরে উদ্ধৃতি (Verbatim Excerpt)', 'Verbatim Excerpts')}</span>
+              <span>{t('সরকারি পাঠ ও লিংক', 'Official text and link')}</span>
             </span>
             <p className="text-xs text-secondary-light dark:text-secondary-dark leading-relaxed">
               {t(
-                'প্রতিটি বিধানে সরকারি গেজেটের মূল পাঠের ২৫ শব্দের কম দৈর্ঘ্যের অবিকল উদ্ধৃতি রাখা হয়েছে।',
-                'Each provision preserves a verbatim excerpt under 25 words directly from statutory text.'
+                'প্রতিটি বিধানে bdlaws.minlaw.gov.bd থেকে নেওয়া ধারার পাঠ ও সেই পাতার লিংক রয়েছে। কিছু ধারা এখনো পোর্টালের সঙ্গে পুনরায় মেলানো হচ্ছে; পার্থক্য দেখলে লিংকের পাঠই চূড়ান্ত।',
+                'Each provision stores the section text taken from bdlaws.minlaw.gov.bd, with a link to that page. Some sections are still being re-checked against the portal; if you see a difference, the linked text is the authority.'
               )}
             </p>
           </div>
@@ -180,8 +199,18 @@ export default function SourcesPage() {
           )}
         </div>
 
+        {(loading || loadError || paginatedProvisions.length === 0) && (
+          <p className="py-6 text-center text-sm text-secondary-light dark:text-secondary-dark" role="status" aria-live="polite">
+            {loading
+              ? t('আইনের ধারাগুলো লোড হচ্ছে…', 'Loading law sections…')
+              : loadError
+                ? t('ইন্টারনেট সংযোগে সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন।', 'Could not load sections. Please check your connection and try again.')
+                : t('এই শব্দে কোনো ধারা পাওয়া যায়নি। অন্য সহজ শব্দে খুঁজে দেখুন।', 'No sections match. Try a simpler word.')}
+          </p>
+        )}
+
         {/* Provisions Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ${loading ? 'opacity-60' : ''}`}>
           {paginatedProvisions.map((p) => (
             <div
               key={p.id}
@@ -221,7 +250,7 @@ export default function SourcesPage() {
             <button
               onClick={() => {
                 setCurrentPage((prev) => Math.max(prev - 1, 1));
-                window.scrollTo({ top: 400, behavior: 'smooth' });
+                window.scrollTo({ top: 400, behavior: scrollBehavior() });
               }}
               disabled={currentPage === 1}
               className="px-4 py-2 rounded-xl text-xs font-medium border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark disabled:opacity-40 disabled:cursor-not-allowed hover:border-accent-light transition-colors"
@@ -234,7 +263,7 @@ export default function SourcesPage() {
             <button
               onClick={() => {
                 setCurrentPage((prev) => Math.min(prev + 1, totalPages));
-                window.scrollTo({ top: 400, behavior: 'smooth' });
+                window.scrollTo({ top: 400, behavior: scrollBehavior() });
               }}
               disabled={currentPage === totalPages}
               className="px-4 py-2 rounded-xl text-xs font-medium border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark disabled:opacity-40 disabled:cursor-not-allowed hover:border-accent-light transition-colors"
