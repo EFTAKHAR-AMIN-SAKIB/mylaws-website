@@ -30,6 +30,42 @@ import {
   consumeQuotaAndRecordQuery,
 } from '@/lib/userDb';
 import type { AnswerRequest, AnswerResult, FactValue } from '@/types/contracts';
+import { provisions as corpusProvisions, type Provision } from '@/data/legal';
+
+let provisionIndex: Map<string, Provision> | null = null;
+function provisionById(id: string): Provision | undefined {
+  if (!provisionIndex) provisionIndex = new Map(corpusProvisions.map((p) => [p.id, p]));
+  return provisionIndex.get(id);
+}
+
+function mergeProvisions(...lists: Provision[][]): Provision[] {
+  const seen = new Set<string>();
+  const out: Provision[] = [];
+  for (const list of lists) {
+    for (const p of list) {
+      if (p && !seen.has(p.id)) {
+        seen.add(p.id);
+        out.push(p);
+      }
+    }
+  }
+  return out;
+}
+
+/** Corpus provisions cited by the deterministic workflow (explanation + checklist), in citation order. */
+function collectWorkflowCitedProvisions(result: AnswerResult, alreadyRetrieved: Provision[]): Provision[] {
+  const ids: string[] = [];
+  for (const e of result.explanation || []) ids.push(...(e.sourceIds || []));
+  for (const s of result.checklist || []) ids.push(...(s.sourceIds || []));
+  const retrievedIds = new Set(alreadyRetrieved.map((p) => p.id));
+  const out: Provision[] = [];
+  for (const id of ids) {
+    if (out.some((p) => p.id === id)) continue;
+    const p = retrievedIds.has(id) ? alreadyRetrieved.find((r) => r.id === id) : provisionById(id);
+    if (p) out.push(p);
+  }
+  return out;
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -309,15 +345,18 @@ export async function POST(req: NextRequest) {
         },
       };
 
-      const recordRes = await consumeQuotaAndRecordQuery({
-        userId: verifiedUser.uid,
-        question: originalMessage,
-        language: effectiveLanguage,
-        engineProvenance: provenance,
-        status: 'completed',
-        responseSnippet: generalRes.directAnswer,
-        dailyLimit: DAILY_LIMIT,
-      });
+      // The synthetic local test account must never write to the live database.
+      const recordRes = isSyntheticTestAccount
+        ? { allowed: true, quota: quotaCheck }
+        : await consumeQuotaAndRecordQuery({
+            userId: verifiedUser.uid,
+            question: originalMessage,
+            language: effectiveLanguage,
+            engineProvenance: provenance,
+            status: 'completed',
+            responseSnippet: generalRes.directAnswer,
+            dailyLimit: DAILY_LIMIT,
+          });
       answerResult.userQuota = recordRes.quota;
       return NextResponse.json(answerResult, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
     }
@@ -373,7 +412,13 @@ export async function POST(req: NextRequest) {
     // 2. Generate canonical Action Checklist & legal workflow (keep deterministic fallback display focused on top 3)
     const workflowResult = createLegalWorkflow(request, 'online', candidateProvisions.slice(0, 3));
     workflowResult.engineProvenance = 'online_guided_fallback';
-    workflowResult.relevantProvisions = candidateProvisions.slice(0, 3);
+
+    // The workflow's explanation and checklist can cite verified procedure provisions that retrieval did
+    // not rank in its top 5 (e.g. consumer-60 "how to file" and consumer-76 "25% reward" next to
+    // consumer-51 "selling expired medicine"). Keep them: they are real corpus records, and the model
+    // must see them in its context, otherwise it can never cite the procedure the citizen needs.
+    const workflowCitedProvisions = collectWorkflowCitedProvisions(workflowResult, candidateProvisions);
+    workflowResult.relevantProvisions = mergeProvisions(candidateProvisions.slice(0, 3), workflowCitedProvisions).slice(0, 5);
 
     if (isCloudflareConfigured()) {
       workflowResult.sourcePackVersion = `${workflowResult.sourcePackVersion} · Cloudflare D1`;
@@ -416,13 +461,13 @@ export async function POST(req: NextRequest) {
     // 3. If Meta API is configured and inquiry is concrete, attempt model-assisted verification
     if (isMetaConfigured() && workflowResult.status !== 'clarifying') {
       try {
-        const enrichedCandidates = [...candidateProvisions];
-        for (const wp of workflowResult.relevantProvisions) {
-          if (!enrichedCandidates.some((c) => c.id === wp.id)) {
-            enrichedCandidates.push(wp);
-          }
-        }
-        const modelContextProvisions = enrichedCandidates.slice(0, 6);
+        // Top retrieval hits first, then the procedure provisions the workflow cites (bounded to keep
+        // the prompt small). Every id here is a real corpus record, so grounding stays as strict as before.
+        const modelContextProvisions = mergeProvisions(
+          candidateProvisions.slice(0, 4),
+          workflowCitedProvisions.slice(0, 3),
+          candidateProvisions.slice(4)
+        ).slice(0, 7);
 
         const metaRes = await generateMetaVerifiedAnswer(
           request.originalMessage,
