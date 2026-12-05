@@ -364,19 +364,30 @@ Rule (item 1c): `originalText` is replaced only with the exact body of the offic
   - `npm run build` passed.
   - `flutter analyze`: no issues.
   - `flutter test`: 173 passed.
-- **App:** online answers use the website corpus. The offline corpus inside the released APK (`release-2026-12-05`) is still pass 3 until a new APK is built and released.
+- **App:** online answers use the website corpus; the offline corpus is pass 4 from APK 1.1.1 (section 9).
 - **Shipped:** commit `e4819b0` pushed to `mylaws-a-to-z` and fast-forwarded to `main`. Git-triggered production `dpl_BZse63bBL8fsW3x8X2EuQEMV4pJS` READY; `node scripts/smoke_deployment.mjs https://mylaws-bd.vercel.app --production` **16/16** (`/api/sources` reports `2026.12.05-tier14-official-text-pass4`, APK still served from the GitHub Release with matching size and SHA-256).
+
+### 9. APK 1.1.1 with the pass-4 offline corpus (2026-12-05, night)
+
+- **Build:** `pubspec` `1.1.1+3`, `flutter build apk --flavor prod --release` with `FIREBASE_WEB_API_KEY` read from `.env` (not printed), debug-signed. The APK bundles `2026.12.05-tier14-official-text-pass4` (hash `9217d07f…`, the same as the web), versionCode 3, and the same debug certificate as 1.1.0 (SHA-256 `d13ba9eb…`), so it installs as an update.
+- **Release:** GitHub Release *MyLaws 1.1.1 preview (2026-12-05, corpus pass 4)*, tag `release-2026-12-05-pass4` on commit `72b3650`, pre-release. Asset `MyLaws-1.1.1-preview-debug.apk`, **75,789,427 bytes, SHA-256 `a19dc20d…2db58`**; downloaded anonymously and checked. The 1.1.0 release is unchanged.
+- **Code (`72b3650`):** manifest and Flutter fixture point at the new asset (version, versionCode, size, SHA-256, changelog); `/downloads/MyLaws-1.1.0-preview-debug.apk` and `/downloads/MyLaws-1.1.1-preview-debug.apk` both redirect (307) to it.
+- **Checks:** tsc, lint, `npm test` 53 files / 388 passed (incl. the byte check against `release/MyLaws-1.1.1-preview-debug.apk`), eval, build, `flutter analyze` clean, `flutter test` 173 passed.
+- **Shipped:** `main` fast-forwarded to `72b3650`; Git-triggered production `dpl_Cpuu3qH9PwrYNYXMySzhj2t5Cfvf` READY; production smoke all passed (APK from github.com, 75,789,427 bytes, SHA matches; old 1.1.0 link 307 to 1.1.1).
+- **Local incidents (fixed, nothing deployed or committed by them):**
+  - Removing a temporary HEAD worktree whose `node_modules` was a junction to the project deleted `node_modules/.bin`. `npm ci` then stopped on a file locked by a background `next dev` that Antigravity had started.
+  - Restored with `npm install` (lockfile unchanged). Stale local `next start` servers (ports 3100 to 3106) and a hung `vercel deploy` from earlier were stopped. That deploy had the Vercel token on its command line, so the token was visible in the local process list.
+  - A later PROGRESS edit passed backticked text through the shell, which ran some of it as commands: `npm test`, a failed `npm ci`, failed `flutter` and `next` calls, and a partial `npm install`. It was stopped before any later command; no CLI deployment was created (all deployments listed are Git-triggered). `npm install` then completed (up to date), and tsc and `npm test` passed again.
 
 ## Open items / could not verify
 - **New APK builds:** upload them as an asset of a new release tag, then update `apkUrl`, `fileSizeBytes` and `sha256Checksum` in `src/data/manifest.ts` (and the Flutter fixture); keep the file in `release/` so the test can check it.
 - **Corpus text:** 7 `auto_checked` provisions remain, plus sra-1 and labour-104. Each needs a fuller official source than its bdlaws section page (see section 8). The 29 non-bdlaws entries have not been compared with their sources. Explanations of verified provisions were checked for numbers, not for every wording claim. For example, mflo-10 explains prompt and deferred dower, which s.10 itself does not mention.
-- **Offline corpus in the APK** is pass 3; a new APK release would bring it to pass 4.
 - **Semantic index:** 1,052/1,736 (61%), off; resume on a day with Gemini quota.
 - **Not checked:** the app on a real phone against the live API; screen-reader and contrast checks; the live LLM eval (`EVAL_LIVE=true`).
 - **AGP 9** will soon be required (AGP is 8.11.1).
 
 ## Decisions waiting for you
-1. **Rotate `MODEL_API_KEY`** (was stored in plain text on the retired Worker), **revoke the GitHub token** pasted in chat, and **change the test account's password** (it was pasted in chat).
+1. **Rotate `MODEL_API_KEY`** (was stored in plain text on the retired Worker), **revoke the GitHub token** pasted in chat, **rotate the Vercel token** (it was passed on a deploy command line, see section 9), and **change the test account's password** (it was pasted in chat).
 2. ~~Delete the remaining test-shaped D1 users~~: done, see section 7.
 3. **Release keystore** for a Play Store build (the APK is debug-signed).
 4. **Upstash / Vercel KV** for shared rate limiting.
