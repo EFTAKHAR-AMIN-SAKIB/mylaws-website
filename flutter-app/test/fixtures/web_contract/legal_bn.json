@@ -1,0 +1,405 @@
+{
+  "status": 200,
+  "body": {
+    "schemaVersion": 1,
+    "answerId": "contract_req",
+    "mode": "online",
+    "status": "completed",
+    "questions": [],
+    "clarificationQuestions": [],
+    "userFacts": [
+      {
+        "fieldId": "issue_type",
+        "value": "consumer_expired_medicine",
+        "status": "user_confirmed",
+        "provenance": "intent_classification"
+      }
+    ],
+    "checklist": [
+      {
+        "id": "step-consumer-1",
+        "text": "ফার্মেসির ক্রয় রশিদ/ক্যাশ মেমো এবং মেয়াদোত্তীর্ণ ওষুধের মোড়ক/স্ট্রিপ (যাতে ব্যাচ নম্বর ও মেয়াদ স্পষ্ট থাকে) নিরাপদ হেফাজতে সংরক্ষণ করুন।",
+        "sourceIds": [
+          "consumer-51"
+        ],
+        "condition": "মেয়াদোত্তীর্ণ ওষুধের নমুনা ও ক্যাশ মেমো সংরক্ষণ",
+        "requiredDocuments": [
+          "ক্রয় রসিদ/ক্যাশ মেমো",
+          "ওষুধের মোড়কের ছবি"
+        ]
+      },
+      {
+        "id": "step-consumer-2",
+        "text": "ভোক্তা অধিকার সংরক্ষণ আইনের ধারা ৬০ অনুযায়ী কারণ উদ্ভব হওয়ার ৩০ দিনের মধ্যে প্রতিকার চাওয়ার সংবিধিবদ্ধ সময়সীমা নিশ্চিত করুন।",
+        "sourceIds": [
+          "consumer-60"
+        ],
+        "condition": "ধারা ৬০ অনুযায়ী ৩০ দিনের সময়সীমা"
+      },
+      {
+        "id": "step-consumer-3",
+        "text": "জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর (DNCRP হটলাইন ১৬১২১) বা মহাপরিচালক বরাবর লিখিত অভিযোগ দাখিল করুন।",
+        "sourceIds": [
+          "consumer-51",
+          "consumer-60"
+        ],
+        "officeId": "bd-dncrp"
+      },
+      {
+        "id": "step-consumer-4",
+        "text": "ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯-এর ধারা ৭৬(৪) অনুযায়ী বিক্রেতার ওপর আরোপিত ও আদায়কৃত প্রশাসনিক জরিমানার ২৫ শতাংশ অর্থ অভিযোগকারী হিসেবে পাওয়ার দাবি রাখুন।",
+        "sourceIds": [
+          "consumer-76"
+        ]
+      }
+    ],
+    "explanation": [
+      {
+        "text": "ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৫১ অনুযায়ী কোনো মেয়াদোত্তীর্ণ ওষুধ বা পণ্য বিক্রয় করা বা বিক্রয়ের প্রস্তাব করা দণ্ডনীয় অপরাধ (অনূর্ধ্ব ১ বছর কারাদণ্ড বা ৫০,০০০ টাকা অর্থদণ্ড বা উভয় দণ্ড)।",
+        "sourceIds": [
+          "consumer-51"
+        ]
+      },
+      {
+        "text": "ভোক্তা অধিকার সংরক্ষণ আইনের ধারা ৬০ অনুযায়ী কারণ উদ্ভব হওয়ার ৩০ দিনের মধ্যে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে লিখিত অভিযোগ দাখিল করতে হয়।",
+        "sourceIds": [
+          "consumer-60"
+        ]
+      },
+      {
+        "text": "ধারা ৭৬(৪) অনুযায়ী বিক্রেতার ওপর আরোপিত ও আদায়কৃত প্রশাসনিক জরিমানার ২৫ শতাংশ অর্থ অভিযোগকারী সরকারি পুরস্কার হিসেবে পাওয়ার অধিকারী (দোকানদার কর্তৃক অন-দ্য-স্পট তাৎক্ষণিক নগদ ক্ষতিপূরণ নয়)।",
+        "sourceIds": [
+          "consumer-76"
+        ]
+      }
+    ],
+    "limitations": [
+      "ধারা ৬০ অনুযায়ী ঘটনার ৩০ দিন অতিক্রান্ত হলে ভোক্তা অধিদপ্তরে অভিযোগ দায়ের করা যায় না।"
+    ],
+    "sourcePackVersion": "2026.12.04-tier14-crpc26-acid-speedy-ata-mobile-spa-explosive-fire-food",
+    "allowedDraftOptions": [
+      "dncrp"
+    ],
+    "problemSummary": {
+      "identifiedIssue": "মেয়াদোত্তীর্ণ ওষুধ বিক্রয় ও ভোক্তা অধিকার লঙ্ঘন",
+      "understanding": "আমরা আপনার বিষয়টি পর্যালোচনা করেছি: ফার্মেসি থেকে মেয়াদোত্তীর্ণ ওষুধ বিক্রয় করা হয়েছে। ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯ অনুযায়ী এটি সরাসরি শাস্তিযোগ্য অপরাধ এবং আপনি প্রতিকার পাওয়ার অধিকারী।",
+      "additionalInfoNeeded": []
+    },
+    "plainLanguageExplanation": {
+      "heading": "ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯ (ধারা ৫১, ৬০ ও ৭৬(৪))",
+      "meaning": "সহজ কথায়, মেয়াদোত্তীর্ণ ওষুধ বিক্রয় ভোক্তা অধিকার সংরক্ষণ আইনের ৫১ ধারা অনুযায়ী দণ্ডনীয় অপরাধ (১ বছর পর্যন্ত কারাদণ্ড বা ৫০ হাজার টাকা অর্থদণ্ড)। ঘটনার ৩০ দিনের মধ্যে ভোক্তা অধিকার অধিদপ্তরে অভিযোগ দিলে অধিদপ্তর বিক্রেতাকে জরিমানা করতে পারে এবং ধারা ৭৬(৪) অনুযায়ী আদায়কৃত জরিমানার ২৫% অর্থ অভিযোগকারীকে প্রদান করা হয়।",
+      "userRightsAndOptions": [
+        "ধারা ৫১ অনুযায়ী মেয়াদোত্তীর্ণ ওষুধ বিক্রয়কারীর বিরুদ্ধে শাস্তিমূলক পদক্ষেপের দাবি।",
+        "জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে (হটলাইন ১৬১২১) ধারা ৬০ অনুযায়ী ৩০ দিনের মধ্যে লিখিত অভিযোগ দাখিল।",
+        "ধারা ৭৬(৪) অনুযায়ী বিক্রেতার ওপর আরোপিত ও আদায়কৃত প্রশাসনিক জরিমানার ২৫ শতাংশ অর্থ পাওয়ার আইনগত অধিকার।"
+      ],
+      "whatToDoNext": "ক্রয় রসিদ/ক্যাশ মেমো ও ওষুধের ছবি নিরাপদে রাখুন এবং ৩০ দিনের সময়সীমার মধ্যে ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর বরাবর অভিযোগ দাখিল করুন।"
+    },
+    "draftOffer": {
+      "prompt": "আপনি কি এই ঘটনার ভিত্তিতে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর (DNCRP) বরাবর একটি আনুষ্ঠানিক লিখিত অভিযোগ খসড়া প্রস্তুত করতে চান?",
+      "documentType": "dncrp",
+      "documentTitle": "জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর (DNCRP) বরাবর লিখিত অভিযোগ",
+      "description": "MyLaws আপনার নিশ্চিত তথ্যের ভিত্তিতে ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর বরাবর দাখিলযোগ্য একটি প্রমিত অভিযোগপত্র তৈরি করবে। আপনি বাংলায় সরাসরি সম্পাদনা করে প্রিন্ট-রেডি A4 PDF ডাউনলোড করতে পারবেন।",
+      "missingDetails": [
+        "বিক্রেতা বা প্রতিষ্ঠানের নাম ও যোগাযোগের মাধ্যম",
+        "লেনদেন বা অর্ডারের তারিখ ও রসিদ নম্বর"
+      ]
+    },
+    "engineProvenance": "online_guided_fallback",
+    "relevantProvisions": [
+      {
+        "id": "consumer-51",
+        "category": "consumer",
+        "primaryCategory": "consumer",
+        "categories": [
+          "consumer"
+        ],
+        "applicableScope": "administrative_complaint",
+        "actId": "act_consumer_2009",
+        "act": {
+          "en": "Consumers' Right Protection Act, 2009",
+          "bn": "ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯"
+        },
+        "section": "Section 51",
+        "title": {
+          "bn": "মেয়াদ উত্তীর্ণ পণ্য বা ঔষধ বিক্রয়ের দণ্ড",
+          "en": "Penalty for Selling Expired Goods or Medicines"
+        },
+        "quote": "কোন ব্যক্তি মেয়াদ উত্তীর্ণ কোন পণ্য বা ঔষধ বিক্রয় করিলে বা বিক্রয়ের প্রস্তাব করিলে তিনি অনূর্ধ্ব এক বৎসর কারাদণ্ড, বা অনধিক পঞ্চাশ হাজার টাকা অর্থদণ্ড, বা উভয় দণ্ডে দণ্ডিত হইবেন।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-32533.html",
+        "checkedOn": "2026-10-30",
+        "effectiveDate": "2009-04-06",
+        "legalStatus": "active",
+        "reviewStatus": "auto_checked",
+        "contentHash": "c7012c7864124ab8a91ad92c688c9df75be33f0a22d37b2fd0435ef6a114233b",
+        "explanation": {
+          "bn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৫১ ধারা অনুযায়ী মেয়াদোত্তীর্ণ যেকোনো খাদ্যপণ্য, ওষুধ বা সামগ্রী বিক্রয় বা বিক্রয়ের প্রস্তাব করা একটি অপরাধ, যাতে অনূর্ধ্ব ১ বছর কারাদণ্ড বা অনধিক ৫০,০০০ টাকা অর্থদণ্ড অথবা উভয় দণ্ড হতে পারে।",
+          "en": "Under Section 51 of the Consumer Rights Protection Act 2009, selling or offering for sale any expired commodity or medicine is a punishable offense carrying imprisonment for up to 1 year or a fine up to 50,000 Taka, or both."
+        },
+        "caution": {
+          "bn": "ক্রয় রসিদ (ক্যাশ মেমো) এবং পণ্যের মোড়কে মুদ্রিত এক্সপায়ারি ডেটের ছবি অক্ষত প্রমাণ হিসেবে সংরক্ষণ করুন।",
+          "en": "Preserve the sales receipt and photographic evidence showing the printed expiry date on the packaging."
+        },
+        "modelDigest": {
+          "coreRuleBn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৫১ ধারা অনুযায়ী মেয়াদোত্তীর্ণ যেকোনো খাদ্যপণ্য, ওষুধ বা সামগ্রী বিক্রয় বা বিক্রয়ের প্রস্তাব করা একটি অপরাধ, যাতে অনূর্ধ্ব ১ বছর কারাদণ্ড বা অনধিক ৫০,০০০ টাকা অর্থদণ্ড অথবা উভয় দণ্ড হতে পারে।",
+          "coreRuleEn": "Under Section 51 of the Consumer Rights Protection Act 2009, selling or offering for sale any expired commodity or medicine is a punishable offense carrying imprisonment for up to 1 year or a fine up to 50,000 Taka, or both.",
+          "appliesWhen": "প্যাকেটের গায়ে লেখা মেয়াদ (Expiry Date) পেরিয়ে যাওয়া পণ্য বা ওষুধ বিক্রি করলে।",
+          "forum": "DNCRP হটলাইন 16121 (৩০ দিনের মধ্যে অভিযোগ)",
+          "doesNotApplyWhen": "নকল পণ্য উৎপাদন (ধারা ৫০), ওজনে কম (ধারা ৪৬) বা অনলাইন ডেলিভারি বিলম্ব (ধারা ৪৫)।"
+        },
+        "keywords": [
+          "expired goods",
+          "expired medicine",
+          "meyadottirno ponno",
+          "মেয়াদোত্তীর্ণ পণ্য",
+          "মেয়াদোত্তীর্ণ ওষুধ",
+          "baby milk expired",
+          "date expired",
+          "consumer act section 51"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-1014/section-32533.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-1014/section-32533.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "drugs-2023-40",
+        "category": "consumer",
+        "primaryCategory": "consumer",
+        "categories": [
+          "consumer",
+          "threats"
+        ],
+        "applicableScope": "criminal_offense",
+        "actId": "act_drugs_cosmetics_2023",
+        "act": {
+          "en": "Drugs and Cosmetics Act, 2023",
+          "bn": "ঔষধ ও কসমেটিকস্ আইন, ২০২৩"
+        },
+        "section": "Section 40",
+        "title": {
+          "en": "Ban on Selling Expired Medicines, Govt Drugs, Physician Samples & Prescription-Free Antibiotics (Section 40)",
+          "bn": "মেয়াদোত্তীর্ণ ও সরকারি ঔষধ, ফিজিশিয়ান স্যাম্পল এবং প্রেসক্রিপশন ছাড়া এন্টিবায়োটিক বিক্রয় নিষিদ্ধ (ধারা ৪০)"
+        },
+        "quote": "৪০। কোনো ব্যক্তি বা প্রতিষ্ঠান নিম্নবর্ণিত ঔষধ বিক্রয় করিতে পারিবেন না বা, প্রযোজ্য ক্ষেত্রে, বিক্রয়ের উদ্দেশ্যে মজুত বা প্রদর্শন করিতে পারিবেন না, যথা:- (ক) সরকারি ঔষধ; (খ) মেয়াদোত্তীর্ণ ঔষধ ও সরকার কর্তৃক নিষিদ্ধ ঔষধ; (গ) ফিজিশিয়ান স্যাম্পল জাতীয় ঔষধ; অথবা (ঘ) Over the Counter ঔষধ ছাড়া রেজিস্টার্ড চিকিৎসকের ব্যবস্থাপত্র ব্যতীত এন্টিবায়োটিক বা অন্য কোনো ঔষধ।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1447/section-52497.html",
+        "checkedOn": "2026-12-03",
+        "effectiveDate": "2023-09-18",
+        "legalStatus": "active",
+        "reviewStatus": "verified",
+        "contentHash": "344aabe533a1118db8cd49c20734b1a970beffc98bc066b3c9b4cf70e62f7000",
+        "explanation": {
+          "en": "Strictly prohibits selling, stocking, or displaying: (a) Government medicines, (b) expired or government-banned medicines, (c) physician sample medicines, and (d) antibiotics or non-OTC medicines without a registered doctor’s prescription.",
+          "bn": "ধারা ৪০ অনুযায়ী ৪ ধরনের ঔষধ বিক্রি, মজুদ বা প্রদর্শন নিষিদ্ধ: (ক) সরকারি হাসপাতালের বিনামূল্যের ঔষধ, (খ) মেয়াদোত্তীর্ণ ও নিষিদ্ধ ঔষধ, (গ) ফিজিশিয়ান স্যাম্পল, এবং (ঘ) OTC তালিকাভুক্ত ঔষধ ছাড়া রেজিস্টার্ড ডাক্তারের প্রেসক্রিপশন ব্যতীত এন্টিবায়োটিক বা অন্যান্য প্রেসক্রিপশন ঔষধ।"
+        },
+        "caution": {
+          "en": "If a pharmacy sells expired medicine or govt stock, preserve receipt & packaging and report to DGDA, Mobile Court, or DNCRP 16121.",
+          "bn": "ফার্মেসি মেয়াদোত্তীর্ণ বা সরকারি ঔষধ বিক্রি করলে রসিদ ও মোড়কসহ ঔষধ প্রশাসন (DGDA), মোবাইল কোর্ট বা ভোক্তা অধিদপ্তর 16121-এ জানান।"
+        },
+        "modelDigest": {
+          "coreRuleBn": "ঔষধ ও কসমেটিকস্ আইন ২০২৩ ধারা ৪০: সরকারি ঔষধ, মেয়াদোত্তীর্ণ ও নিষিদ্ধ ঔষধ, ফিজিশিয়ান স্যাম্পল এবং প্রেসক্রিপশন ছাড়া এন্টিবায়োটিক বিক্রয় ও মজুদ সম্পূর্ণ নিষিদ্ধ।",
+          "coreRuleEn": "Drugs & Cosmetics Act 2023 s.40: Bans sale/stocking of govt drugs, expired/banned medicines, physician samples, and antibiotics/non-OTC drugs without prescription.",
+          "appliesWhen": "ফার্মেসিতে মেয়াদোত্তীর্ণ ঔষধ, সরকারি ঔষধ বিক্রি বা প্রেসক্রিপশন ছাড়া এন্টিবায়োটিক বিক্রি করলে।",
+          "doesNotApplyWhen": "সাধারণ খাদ্য/পানীয় মেয়াদোত্তীর্ণ হওয়ার ক্ষেত্রে (সেখানে ভোক্তা অধিকার আইন ধারা ৫১ প্রযোজ্য)।",
+          "forum": "ঔষধ প্রশাসন অধিদপ্তর (DGDA) / মোবাইল কোর্ট / ভোক্তা অধিদপ্তর 16121"
+        },
+        "keywords": [
+          "expired medicine act 2023",
+          "antibiotic without prescription bangladesh",
+          "government medicine sale illegal",
+          "physician sample sale",
+          "মেয়াদোত্তীর্ণ ঔষধ আইন ২০২৩",
+          "প্রেসক্রিপশন ছাড়া এন্টিবায়োটিক",
+          "সরকারি ঔষধ বিক্রি",
+          "ফিজিশিয়ান স্যাম্পল বিক্রি",
+          "ঔষধ ও কসমেটিকস আইন ৪০"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-1447/section-52497.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-1447/section-52497.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "drugs-2023-63",
+        "category": "consumer",
+        "primaryCategory": "consumer",
+        "categories": [
+          "consumer",
+          "rights"
+        ],
+        "applicableScope": "administrative_complaint",
+        "actId": "act_drugs_cosmetics_2023",
+        "act": {
+          "en": "Drugs and Cosmetics Act, 2023",
+          "bn": "ঔষধ ও কসমেটিকস্ আইন, ২০২৩"
+        },
+        "section": "Section 63",
+        "title": {
+          "en": "Application of Mobile Courts Act, 2009 to Drug & Cosmetic Offences (Section 63)",
+          "bn": "ঔষধ ও কসমেটিকস্ অপরাধে মোবাইল কোর্ট (ভ্রাম্যমাণ আদালত) পরিচালনা (ধারা ৬৩)"
+        },
+        "quote": "৬৩। আপাতত বলবৎ অন্য কোনো আইনে যাহা কিছুই থাকুক না কেন, এই আইনের অধীন সংঘটিত অপরাধের ক্ষেত্রে, মোবাইল কোর্ট আইন, ২০০৯ (২০০৯ সনের ৫৯ নং আইন) এর তফসিলভুক্ত হওয়ার সাপেক্ষ, মোবাইল কোর্ট দণ্ড আরোপ করিতে পারিবে।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1447/section-52520.html",
+        "checkedOn": "2026-12-03",
+        "effectiveDate": "2023-09-18",
+        "legalStatus": "active",
+        "reviewStatus": "verified",
+        "contentHash": "c033837763cba6f638fe2af07307a9c852d503413f8ec9dd2dab2088a0cab8fc",
+        "explanation": {
+          "en": "Authorizes Executive Magistrates under the Mobile Court Act, 2009 to take instant summary cognizance and penalize scheduled offences under the Drugs and Cosmetics Act, 2023 on the spot.",
+          "bn": "ধারা ৬৩ অনুযায়ী মোবাইল কোর্ট আইন, ২০০৯-এর অধীনে নির্বাহী ম্যাজিস্ট্রেট ঘটনাস্থলেই তাৎক্ষণিকভাবে নকল, ভেজাল, মেয়াদোত্তীর্ণ বা লাইসেন্সহীন ঔষধ ও কসমেটিকস্ বিক্রয়ের বিচার ও দণ্ড দিতে পারেন।"
+        },
+        "caution": {
+          "en": "Report urgent pharmacy violations to the local UNO/DC Executive Magistrate or DGDA district officer for rapid mobile-court inspection.",
+          "bn": "মেয়াদোত্তীর্ণ বা নকল ঔষধ বিক্রির তাৎক্ষণিক প্রতিকারের জন্য স্থানীয় ইউএনও/ডিসি বা ঔষধ প্রশাসন কর্মকর্তাকে জানান।"
+        },
+        "modelDigest": {
+          "coreRuleBn": "ঔষধ ও কসমেটিকস্ আইন ২০২৩ ধারা ৬৩: এই আইনের অধীন অপরাধসমূহে মোবাইল কোর্ট আইন ২০০৯ অনুযায়ী তাৎক্ষণিক ভ্রাম্যমাণ আদালত পরিচালনা করা যায়।",
+          "coreRuleEn": "Drugs & Cosmetics Act 2023 s.63: Empowers Executive Magistrates to conduct spot trials under the Mobile Court Act 2009 for drug/cosmetic offences.",
+          "appliesWhen": "অবৈধ ফার্মেসি বা নকল ঔষধ বিক্রির বিরুদ্ধে দ্রুত ভ্রাম্যমাণ আদালতের অভিযানের প্রক্রিয়া জানতে।",
+          "doesNotApplyWhen": "গুরুতর অ-জামিনযোগ্য মামলার পূর্ণাঙ্গ বিচার (যা ঔষধ আদালতে দায়ের হয়)।",
+          "forum": "এক্সিকিউটিভ ম্যাজিস্ট্রেট (মোবাইল কোর্ট) / জেলা প্রশাসন / DGDA"
+        },
+        "keywords": [
+          "drugs mobile court 2023",
+          "executive magistrate pharmacy raid",
+          "drugs section 63",
+          "ফার্মেসিতে মোবাইল কোর্ট",
+          "ভ্রাম্যমাণ আদালত ঔষধ",
+          "ঔষধ ও কসমেটিকস আইন ৬৩"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-1447/section-52520.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-1447/section-52520.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "consumer-60",
+        "category": "consumer",
+        "primaryCategory": "consumer",
+        "categories": [
+          "consumer"
+        ],
+        "applicableScope": "administrative_complaint",
+        "actId": "act_consumer_2009",
+        "act": {
+          "en": "Consumers' Right Protection Act, 2009",
+          "bn": "ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯"
+        },
+        "section": "Section 60",
+        "title": {
+          "bn": "ভোক্তা অধিকার অধিদপ্তরে অভিযোগ দায়েরের সংবিধিবদ্ধ সময়সীমা (৩০ দিন)",
+          "en": "Mandatory 30-Day Statutory Limitation for Filing Consumer Complaints"
+        },
+        "quote": "কোন ব্যক্তি, কারণ উদ্ভব হইবার ৩০ (ত্রিশ) দিনের মধ্যে এই আইনের অধীন ভোক্তা-অধিকার বিরোধী কার্য সম্পর্কে মহাপরিচালক কিংবা অধিদপ্তরের ক্ষমতাপ্রাপ্ত কোন কর্মকর্তার নিকট অভিযোগ না করিলে উক্ত অভিযোগ গ্রহণযোগ্য হইবে না।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39167.html",
+        "checkedOn": "2026-10-30",
+        "effectiveDate": "2009-04-06",
+        "legalStatus": "active",
+        "reviewStatus": "auto_checked",
+        "contentHash": "5cc3be2ee136762e5c202d0e25d83f612e28b2e053fcde957c69925ec3d4b5ed",
+        "explanation": {
+          "bn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৬০ ধারা অনুযায়ী প্রতারণা বা ঘটনার কারণ উদ্ভব হওয়ার তারিখ থেকে অবশ্যই ৩০ দিনের মধ্যে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে লিখিত অভিযোগ দায়ের করতে হবে। ৩০ দিন অতিক্রান্ত হলে কোনো অভিযোগ গ্রহণযোগ্য হবে না।",
+          "en": "Under Section 60 of the Consumer Rights Protection Act 2009, an administrative complaint must be formally submitted to the Directorate of National Consumer Rights Protection within 30 days from the occurrence of the grievance; otherwise, it is time-barred."
+        },
+        "caution": {
+          "en": "Act immediately within 30 calendar days; do not wait for indefinite verbal promises from sellers.",
+          "bn": "ঘটনার ৩০ দিনের মধ্যে অভিযোগ দায়ের বাধ্যতামূলক; মৌখিক আশ্বাসে সময় পার করবেন না।"
+        },
+        "modelDigest": {
+          "coreRuleBn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৬০ ধারা অনুযায়ী প্রতারণা বা ঘটনার কারণ উদ্ভব হওয়ার তারিখ থেকে অবশ্যই ৩০ দিনের মধ্যে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে লিখিত অভিযোগ দায়ের করতে হবে। ৩০ দিন অতিক্রান্ত হলে কোনো অভিযোগ গ্রহণযোগ্য হবে না।",
+          "coreRuleEn": "Under Section 60 of the Consumer Rights Protection Act 2009, an administrative complaint must be formally submitted to the Directorate of National Consumer Rights Protection within 30 days from the occurrence of the grievance; otherwise, it is time-barred.",
+          "appliesWhen": "ভোক্তা অধিকার অধিদপ্তরে অভিযোগ দায়েরের ৩০ দিনের সংবিধিবদ্ধ সময়সীমা যাচাই করতে।",
+          "forum": "DNCRP হেল্পলাইন 16121 / মহাপরিচালক (অবশ্যই ৩০ দিনের মধ্যে)",
+          "doesNotApplyWhen": "দেওয়ানি আদালতের চুক্তিভঙ্গ মামলা (সেখানে তামাদি আইন অনুযায়ী ৩ বছর) বা ফৌজদারি প্রতারণা।"
+        },
+        "keywords": [
+          "30 days deadline",
+          "consumer complaint limitation",
+          "dncrp time limit",
+          "৩০ দিনের সময়সীমা",
+          "ভোক্তা অভিযোগ তামাদি",
+          "30 days limitation",
+          "consumer complaint deadline",
+          "৩০ দিনের মধ্যে অভিযোগ",
+          "অভিযোগের সময়সীমা ৬০ ধারা",
+          "cash memo required for complaint",
+          "cash memo evidence",
+          "ক্যাশ মেমো প্রমাণ"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-1014/section-39167.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-1014/section-39167.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "consumer-76",
+        "category": "consumer",
+        "primaryCategory": "consumer",
+        "categories": [
+          "consumer"
+        ],
+        "applicableScope": "administrative_complaint",
+        "actId": "act_consumer_2009",
+        "act": {
+          "en": "Consumers' Right Protection Act, 2009",
+          "bn": "ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯"
+        },
+        "section": "Section 76(1)",
+        "title": {
+          "bn": "অভিযোগ দায়েরের পদ্ধতি এবং আদায়কৃত জরিমানার ২৫% অভিযোগকারীর প্রাপ্তি",
+          "en": "Administrative Complaint Procedure & Complainant’s 25% Fine Reward"
+        },
+        "quote": "অভিযোগের ভিত্তিতে প্রশাসনিক তদন্তে কোনো অর্থদণ্ড আদায় করা হইলে, আদায়কৃত অর্থদণ্ডের ২৫ (পঁচিশ) শতাংশ অর্থ অভিযোগকারীকে প্রদান করিতে হইবে।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-32558.html",
+        "checkedOn": "2026-10-30",
+        "effectiveDate": "2009-01-01",
+        "legalStatus": "active",
+        "reviewStatus": "auto_checked",
+        "contentHash": "f36547454bcb2750432c234671d0ca9cba261e303d45f906fbb39fcd2c741f29",
+        "explanation": {
+          "bn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৭৬ ধারা অনুযায়ী যেকোনো ভোক্তা সরাসরি মহাপরিচালক বরাবরে লিখিত অভিযোগ দিতে পারেন। তদন্তে অভিযোগ প্রমাণিত হয়ে প্রশাসনিকভাবে জরিমানা আদায় হলে জরিমানার শতকরা ২৫ ভাগ অর্থ তাৎক্ষণিকভাবে অভিযোগকারীকে পুরস্কার হিসেবে প্রদান করা হয়।",
+          "en": "Under Section 76 of the Consumer Rights Protection Act 2009, any consumer may submit a written complaint to the Director General. Upon realization of administrative fines, 25% of the fine is paid directly to the complainant as a statutory incentive."
+        },
+        "caution": {
+          "bn": "অভিযোগপত্রে জাতীয় পরিচয়পত্র নম্বর ও ব্যাংক একাউন্ট বা বিকাশ নম্বর সঠিকভাবে উল্লেখ করুন।",
+          "en": "Ensure your valid NID and bank or mobile financial service details are stated on your complaint form."
+        },
+        "modelDigest": {
+          "coreRuleBn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৭৬ ধারা অনুযায়ী যেকোনো ভোক্তা সরাসরি মহাপরিচালক বরাবরে লিখিত অভিযোগ দিতে পারেন। তদন্তে অভিযোগ প্রমাণিত হয়ে প্রশাসনিকভাবে জরিমানা আদায় হলে জরিমানার শতকরা ২৫ ভাগ অর্থ তাৎক্ষণিকভাবে অভিযোগকারীকে পুরস্কার হিসেবে প্রদান করা হয়।",
+          "coreRuleEn": "Under Section 76 of the Consumer Rights Protection Act 2009, any consumer may submit a written complaint to the Director General. Upon realization of administrative fines, 25% of the fine is paid directly to the complainant as a statutory incentive.",
+          "appliesWhen": "ভোক্তা অধিদপ্তরে অভিযোগের পদ্ধতি ও আদায়কৃত জরিমানার ২৫% পুরস্কার পাওয়ার নিয়ম জানতে।",
+          "forum": "DNCRP মহাপরিচালক / জেলা কার্যালয় (হটলাইন 16121)",
+          "doesNotApplyWhen": "সরাসরি ১০০% পণ্যের দাম ফেরত পাওয়া নয়; প্রশাসনিক জরিমানা আদায়ের পর কেবল সেই জরিমানার ২৫% পাওয়া যায়।"
+        },
+        "keywords": [
+          "25 percent reward",
+          "fine reward",
+          "cash incentive",
+          "jorimanar 25",
+          "২৫% পুরস্কার",
+          "জরিমানার টাকা",
+          "ভোক্তা পুরস্কার",
+          "complaint procedure",
+          "জরিমানার ২৫ ভাগ",
+          "পুরস্কার"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-1014/section-32558.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-1014/section-32558.html; স্থিতি: active."
+        }
+      }
+    ],
+    "userQuota": {
+      "dailyLimit": 30,
+      "usedToday": 4,
+      "remaining": 26,
+      "canQuery": true
+    }
+  }
+}

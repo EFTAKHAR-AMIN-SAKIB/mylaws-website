@@ -599,3 +599,7 @@ console.log('Successfully compiled release!');
 console.log(`Provisions: ${provisions.length}`);
 console.log(`Acts: ${acts.length}`);
 console.log(`Release Hash: ${releaseHash}`);
+
+// 6. One corpus for web and app: write the Flutter app's bundled corpus assets from the same files.
+const { exportAppCorpus } = await import('./export_app_corpus.mjs');
+exportAppCorpus();

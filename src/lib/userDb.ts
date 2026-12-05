@@ -307,6 +307,17 @@ export async function getUserHistoryFromD1(
 }
 
 /**
+ * Permanently delete every row that belongs to a user (stored questions, then the profile/quota row).
+ * Returns false if the database could not be reached, so the caller can refuse to report success.
+ */
+export async function deleteAllUserDataFromD1(userId: string): Promise<boolean> {
+  const history = await queryD1('DELETE FROM user_queries WHERE userId = ?', [userId]);
+  if (history === null) return false;
+  const profile = await queryD1('DELETE FROM users WHERE id = ?', [userId]);
+  return profile !== null;
+}
+
+/**
  * Delete a user's question history (single query or purge all) from Cloudflare D1
  */
 export async function deleteUserHistoryFromD1(
