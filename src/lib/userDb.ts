@@ -1,4 +1,5 @@
 import { queryD1 } from './cloudflare';
+import { verifyFirebaseIdTokenLocally } from './firebaseToken';
 
 export interface VerifiedUser {
   uid: string;
@@ -29,7 +30,8 @@ export interface SavedUserQuery {
 export const DEFAULT_DAILY_LIMIT = parseInt(process.env.DAILY_QUERY_LIMIT || '30', 10);
 
 /**
- * Verifies a client-provided Firebase ID token using Google's Identity Toolkit REST API
+ * Verifies a client-provided Firebase ID token: locally with jose (src/lib/firebaseToken.ts) when a
+ * Firebase project id is configured, otherwise through Google's Identity Toolkit REST API.
  */
 export async function verifyFirebaseToken(idToken: string): Promise<VerifiedUser | null> {
   const isProduction =
@@ -83,8 +85,19 @@ export async function verifyFirebaseToken(idToken: string): Promise<VerifiedUser
     return null;
   }
 
+  if (!idToken) return null;
+
+  // Preferred: verify the signature and claims locally against Google's published keys (no per-request
+  // call to Google). The REST lookup below is kept only for deployments without a project id.
+  const projectId = process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+  if (projectId) {
+    const local = await verifyFirebaseIdTokenLocally(idToken, { projectId });
+    if (local) return local;
+    if (!isLocalDevOrTest) return null;
+  }
+
   const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
-  if (!apiKey || !idToken) {
+  if (!apiKey) {
     return null;
   }
 
