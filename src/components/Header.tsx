@@ -187,7 +187,7 @@ export function Header() {
           <Link
             href="/download"
             className="glassy-action-btn glassy-delay group hidden xl:flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg font-cinzel font-bold tracking-wider uppercase transition-all cursor-pointer shadow-sm hover:scale-[1.02] active:scale-95"
-            title={t('অ্যান্ড্রয়েড অফলাইন অ্যাপ্লিকেশন (v১.১ প্রোডাকশন এপিকে)', 'Download Android App (v1.1 Production APK)')}
+            title={t('অ্যান্ড্রয়েড অ্যাপ (v১.১ প্রিভিউ এপিকে, ডিবাগ-স্বাক্ষরিত)', 'Download Android App (v1.1 preview APK, debug-signed)')}
           >
             <span className="glassy-shimmer-beam" aria-hidden="true" />
             <span className="relative z-10 flex items-center gap-1.5">

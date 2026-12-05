@@ -40,8 +40,10 @@ export const legalPackManifest: PackState = {
 /**
  * The APK offered on /download. There is no release keystore yet, so the build is signed with the
  * Android debug key and offered as a preview for direct download. It is not a Play Store release.
- * fileSizeBytes and sha256Checksum are checked against public/downloads/<file> by
- * tests/audit_regression.test.ts whenever the file is present.
+ * The file is a GitHub Release asset (tag release-2026-12-05), not part of the Vercel build, so a
+ * Git-triggered deployment serves the same download as a CLI one. fileSizeBytes and sha256Checksum
+ * are checked against the local build in release/<file> by tests/audit_regression.test.ts when it is
+ * present, and against the downloaded asset by scripts/smoke_deployment.mjs.
  */
 export const androidReleaseManifest: AndroidReleaseManifest = {
   version: '1.1.0',
@@ -50,7 +52,7 @@ export const androidReleaseManifest: AndroidReleaseManifest = {
   status: 'preview',
   signing: 'debug',
   distribution: 'direct_download_preview',
-  apkUrl: '/downloads/MyLaws-1.1.0-preview-debug.apk',
+  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-2026-12-05/MyLaws-1.1.0-preview-debug.apk',
   fileSizeBytes: 75763519,
   sha256Checksum: 'ca8564e774ede04d3ff4e35f3ee2741ae519482d218c6d22cfe5a889dcaff76e',
   minimumAndroidVersion: 'Android 8.0 (API level 26)',

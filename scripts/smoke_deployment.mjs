@@ -9,11 +9,14 @@
  *   questions must cite at least one expected provision or say "closest verified provision".
  *   Emergency questions must mention 999.
  * - /api/dev/demo-answer must be 404 on production.
+ * - The APK named in the deployment's /api/manifest downloads from its URL (a GitHub Release asset)
+ *   with the manifest's size and SHA-256, and the old /downloads/<file> path redirects to it.
  *
  * Run: node scripts/smoke_deployment.mjs https://<deployment-url> [--production]
  * Sends no personal data: the questions are the fixed eval questions.
  */
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 
 const base = (process.argv[2] || 'http://localhost:3100').replace(/\/+$/, '');
 const isProduction = process.argv.includes('--production');
@@ -57,6 +60,27 @@ check(sources.status === 200 && sources.body?.corpusVersion === version.corpusVe
 if (isProduction) {
   const demo = await json('/api/dev/demo-answer?lang=en');
   check(demo.status === 404, 'demo route is 404 on production', `HTTP ${demo.status}`);
+}
+
+// The APK is served from GitHub Releases, not the Vercel build: download it and check it against the manifest.
+const manifest = await json('/api/manifest');
+const apk = manifest.body?.androidRelease;
+check(manifest.status === 200 && Boolean(apk?.apkUrl), 'GET /api/manifest androidRelease', `HTTP ${manifest.status}`);
+if (apk?.apkUrl) {
+  const apkUrl = new URL(apk.apkUrl, base).toString();
+  try {
+    const res = await fetch(apkUrl, { redirect: 'follow', signal: AbortSignal.timeout(300000) });
+    const bytes = res.ok ? Buffer.from(await res.arrayBuffer()) : Buffer.alloc(0);
+    const sha = crypto.createHash('sha256').update(bytes).digest('hex');
+    const ok = res.ok && bytes.length === apk.fileSizeBytes && sha === String(apk.sha256Checksum || '').toLowerCase();
+    check(ok, 'APK download matches manifest size and SHA-256', `HTTP ${res.status}, ${bytes.length} bytes, sha ${sha.slice(0, 12)}… from ${new URL(apkUrl).host}`);
+  } catch (e) {
+    check(false, 'APK download matches manifest size and SHA-256', String(e));
+  }
+  const fileName = apkUrl.split('/').pop();
+  const old = await fetch(`${base}/downloads/${fileName}`, { redirect: 'manual', signal: AbortSignal.timeout(60000) });
+  const loc = old.headers.get('location') || '';
+  check(old.status >= 300 && old.status < 400 && loc === apkUrl, 'old /downloads path redirects to the release asset', `HTTP ${old.status}`);
 }
 
 const bnChars = /[ঀ-৿]/;

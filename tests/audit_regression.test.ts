@@ -249,8 +249,9 @@ describe('Audit Regression & Acceptance Suite (Section 12 Verification)', () => 
   }, 25000);
 
   // 15. The APK offered on /download: honest labels everywhere, and the file matches the manifest.
-  // APKs are never committed, so the byte check runs only where the file is present (a release
-  // machine); the labelling checks always run.
+  // The APK is a GitHub Release asset, never committed and never part of the Vercel build. The byte
+  // check runs where the local build is present (release/<file>, a release machine); the labelling
+  // and hosting checks always run. scripts/smoke_deployment.mjs checks the downloaded asset itself.
   it('APK on /download is labelled honestly and matches the manifest when present', async () => {
     const fs = await import('fs');
     const path = await import('path');
@@ -263,17 +264,26 @@ describe('Audit Regression & Acceptance Suite (Section 12 Verification)', () => 
     }
     const page = fs.readFileSync(path.resolve(process.cwd(), 'src/app/download/page.tsx'), 'utf8');
     const content = fs.readFileSync(path.resolve(process.cwd(), 'src/data/applicationContent.ts'), 'utf8');
-    for (const text of [page, content]) {
+    const header = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Header.tsx'), 'utf8');
+    for (const text of [page, content, header]) {
       expect(text).not.toMatch(/Production (Release|APK)|Signed Binary|Zero Telemetry|100% Offline AI|Play Store release ready/i);
+      expect(text).not.toMatch(/প্রোডাকশন এপিকে/);
     }
     // The page takes the URL, size and checksum from the manifest, not hard-coded copies.
-    expect(page).not.toMatch(/MyLaws-Production-Release\.apk|~75 MB/);
+    expect(page).not.toMatch(/MyLaws-Production-Release\.apk|~75 MB|\/downloads\/[^'"]*\.apk/);
 
-    const apkPath = path.resolve(process.cwd(), 'public', (m.apkUrl || '').replace(/^\/+/, ''));
-    // Old, mislabelled or Worker-backed builds must not be served next to it.
-    const served = fs.readdirSync(path.resolve(process.cwd(), 'public/downloads')).filter((f) => f.endsWith('.apk'));
-    for (const f of served) expect(path.resolve(process.cwd(), 'public/downloads', f)).toBe(apkPath);
+    // Hosted as a GitHub Release asset of this repo, on a release tag, with the file name of a preview build.
+    const m2 = /^https:\/\/github\.com\/EFTAKHAR-AMIN-SAKIB\/mylaws-website\/releases\/download\/(release-[\w.-]+)\/([\w.-]+\.apk)$/.exec(m.apkUrl || '');
+    expect(m2, 'apkUrl must be a GitHub Release asset URL').not.toBeNull();
+    const fileName = m2![2];
+    if (m.signing === 'debug') expect(fileName).toMatch(/preview-debug\.apk$/);
 
+    // No APK is served from the Vercel build (public/), where Git-triggered deployments would lack it.
+    const walk = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+    expect(walk(path.resolve(process.cwd(), 'public')).filter((f) => /\.(apk|aab)$/i.test(f))).toEqual([]);
+
+    const apkPath = path.resolve(process.cwd(), 'release', fileName);
     if (!fs.existsSync(apkPath)) return;
     expect(fs.statSync(apkPath).size).toBe(m.fileSizeBytes);
     const hash = crypto.createHash('sha256').update(fs.readFileSync(apkPath)).digest('hex');

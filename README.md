@@ -118,7 +118,7 @@ The platform covers **1,736 verified statutory & precedent provisions across 115
 
 ## 📱 Flutter Mobile Application & Preview APK
 
-The **MyLaws Flutter** client is integrated directly in [`flutter-app/`](./flutter-app/) The preview APK is served from `public/downloads/MyLaws-1.1.0-preview-debug.apk` (v1.1.0, versionCode 2, debug-signed). APKs are not committed to git (`*.apk` is ignored); the file is uploaded with a CLI deployment. A Play Store release needs a release keystore, which does not exist yet.
+The **MyLaws Flutter** client is integrated directly in [`flutter-app/`](./flutter-app/) The preview APK (v1.1.0, versionCode 2, debug-signed) is a [GitHub Release asset](https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-2026-12-05/MyLaws-1.1.0-preview-debug.apk) on tag `release-2026-12-05`; `/download` links to it through `src/data/manifest.ts`. APKs are not committed to git and are not part of the Vercel build. Keep the local build in `release/` (ignored) so `tests/audit_regression.test.ts` can check its size and SHA-256; `scripts/smoke_deployment.mjs` downloads the asset and checks both. A Play Store release needs a release keystore, which does not exist yet.
 
 - **Offline Corpus & Search**: Pre-indexed **1,736 provisions across 115 Bangladesh Acts** powered by SQLite (Drift) + FTS5, Bangla stemmer, IDF BM25F, trigram matching, and 1-hop graph expansion.
 - **Online and offline**: signed-in users get online answers from the same checked service as the website; without sign-in or internet the app answers from the law pack on the phone.
@@ -135,8 +135,7 @@ The **MyLaws Flutter** client is integrated directly in [`flutter-app/`](./flutt
 │   ├── assets/corpus/              # 1,736 provisions & 115 acts synced with web corpus
 │   ├── test/                       # Flutter unit & widget tests
 │   └── pubspec.yaml
-├── public/downloads/
-│   └── MyLaws-1.1.0-preview-debug.apk # v1.1.0 preview, debug-signed (untracked; uploaded by CLI deploy)
+├── release/                      # local APK builds (ignored); the APK itself is a GitHub Release asset
 ├── src/
 │   ├── app/
 │   │   ├── api/                    # /answer, /drafts/prepare, /manifest, /offices, /sources, /status, /translate, /user/*
