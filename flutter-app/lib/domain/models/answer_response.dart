@@ -22,8 +22,10 @@ enum ProcessingEngine {
       case 'offline_guided':
         return ProcessingEngine.offlineGuided;
       case 'demo_fixture':
-      default:
         return ProcessingEngine.demoFixture;
+      default:
+        // Unknown or missing provenance from a server is never shown as a demo/sample answer.
+        return ProcessingEngine.onlineGuidedFallback;
     }
   }
 
@@ -45,7 +47,7 @@ enum ProcessingEngine {
   String get labelBn {
     switch (this) {
       case ProcessingEngine.onlineMeta:
-        return 'অনলাইন সহকারী (Meta AI)';
+        return 'অনলাইন সহকারী, যাচাইকৃত আইনের সাথে মেলানো';
       case ProcessingEngine.onlineGuidedFallback:
         return 'অনলাইন নির্দেশিকা';
       case ProcessingEngine.offlineModel:
@@ -60,7 +62,7 @@ enum ProcessingEngine {
   String get labelEn {
     switch (this) {
       case ProcessingEngine.onlineMeta:
-        return 'Online Assistant (Meta AI)';
+        return 'Online assistant, checked against verified law';
       case ProcessingEngine.onlineGuidedFallback:
         return 'Online Guided';
       case ProcessingEngine.offlineModel:
@@ -263,6 +265,24 @@ class DraftOffer {
       };
 }
 
+/// Why an answer came from the offline pack instead of the online service (shown above the answer).
+class ServiceNotice {
+  /// offline | timeout | signin_required | quota | rate_limited | server
+  final String kind;
+  final String messageBn;
+  final String messageEn;
+
+  const ServiceNotice({required this.kind, required this.messageBn, required this.messageEn});
+
+  factory ServiceNotice.fromJson(Map<String, dynamic> j) => ServiceNotice(
+        kind: j['kind'] as String? ?? 'server',
+        messageBn: j['messageBn'] as String? ?? '',
+        messageEn: j['messageEn'] as String? ?? '',
+      );
+
+  Map<String, dynamic> toJson() => {'kind': kind, 'messageBn': messageBn, 'messageEn': messageEn};
+}
+
 class AnswerResponse {
   final int schemaVersion;
   final String answerId;
@@ -287,6 +307,14 @@ class AnswerResponse {
   final DraftOffer? draftOffer;
   final UserQuota? userQuota;
 
+  /// statutory: backed by cited verified provisions; general_guidance: no verified provision covered it.
+  final String? groundingLevel;
+
+  /// Ids of the verified provisions the server matched (same ids as the bundled corpus).
+  final List<String> relevantSourceIds;
+
+  final ServiceNotice? serviceNotice;
+
   const AnswerResponse({
     this.schemaVersion = 1,
     required this.answerId,
@@ -310,7 +338,40 @@ class AnswerResponse {
     this.plainLanguageExplanation,
     this.draftOffer,
     this.userQuota,
+    this.groundingLevel,
+    this.relevantSourceIds = const [],
+    this.serviceNotice,
   });
+
+  bool get isGeneralGuidance => groundingLevel == 'general_guidance';
+
+  AnswerResponse withNotice(ServiceNotice notice) => AnswerResponse(
+        schemaVersion: schemaVersion,
+        answerId: answerId,
+        caseId: caseId,
+        turnId: turnId,
+        revision: revision,
+        supersedesAnswerId: supersedesAnswerId,
+        engineProvenance: engineProvenance,
+        outcome: outcome,
+        intent: intent,
+        status: status,
+        questions: questions,
+        clarificationQuestions: clarificationQuestions,
+        userFacts: userFacts,
+        checklist: checklist,
+        explanation: explanation,
+        limitations: limitations,
+        sourcePackVersion: sourcePackVersion,
+        allowedDraftOptions: allowedDraftOptions,
+        problemSummary: problemSummary,
+        plainLanguageExplanation: plainLanguageExplanation,
+        draftOffer: draftOffer,
+        userQuota: userQuota,
+        groundingLevel: groundingLevel,
+        relevantSourceIds: relevantSourceIds,
+        serviceNotice: notice,
+      );
 
   factory AnswerResponse.fromJson(Map<String, dynamic> json) {
     return AnswerResponse(
@@ -372,6 +433,14 @@ class AnswerResponse {
               : null),
       userQuota: json['userQuota'] != null
           ? UserQuota.fromJson(json['userQuota'] as Map<String, dynamic>)
+          : null,
+      groundingLevel: json['groundingLevel'] as String?,
+      relevantSourceIds: (json['relevantSourceIds'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          const [],
+      serviceNotice: json['serviceNotice'] is Map<String, dynamic>
+          ? ServiceNotice.fromJson(json['serviceNotice'] as Map<String, dynamic>)
           : null,
     );
   }
@@ -499,5 +568,8 @@ class AnswerResponse {
           'plainLanguageExplanation': plainLanguageExplanation!.toJson(),
         if (draftOffer != null) 'draftOffer': draftOffer!.toJson(),
         if (userQuota != null) 'userQuota': userQuota!.toJson(),
+        if (groundingLevel != null) 'groundingLevel': groundingLevel,
+        if (relevantSourceIds.isNotEmpty) 'relevantSourceIds': relevantSourceIds,
+        if (serviceNotice != null) 'serviceNotice': serviceNotice!.toJson(),
       };
 }

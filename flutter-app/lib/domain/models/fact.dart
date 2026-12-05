@@ -9,6 +9,7 @@ enum FactStatus {
   static FactStatus fromString(String? val) {
     switch (val) {
       case 'user_stated':
+      case 'user_reported': // web contract name for the same status
         return FactStatus.userStated;
       case 'user_confirmed':
         return FactStatus.userConfirmed;

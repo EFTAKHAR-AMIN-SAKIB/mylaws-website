@@ -20,7 +20,6 @@ void main() {
   runApp(
     ProviderScope(
       overrides: [
-        demoFixtureAdapterProvider.overrideWithValue(fixtureAdapter),
         authRepositoryProvider.overrideWithValue(fixtureAdapter),
         answerRepositoryProvider.overrideWithValue(fixtureAdapter),
         sourceRepositoryProvider.overrideWithValue(fixtureAdapter),

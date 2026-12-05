@@ -274,13 +274,11 @@ class DemoFixtureAdapter
   }
 
   @override
-  Future<AuthUser> signInWithGoogle([String idToken = 'mock_id_token', String? email]) async {
-    _currentUser = AuthUser(
+  Future<AuthUser> signInWithGoogle() async {
+    _currentUser = const AuthUser(
       uid: 'google_syn_123',
-      email: email ?? 'google_user@example.com',
-      displayName: email != null && email.contains('@')
-          ? email.split('@').first
-          : 'Google User',
+      email: 'google_user@example.com',
+      displayName: '[DEV FIXTURE] Google User',
     );
     _authController.add(_currentUser);
     return _currentUser!;

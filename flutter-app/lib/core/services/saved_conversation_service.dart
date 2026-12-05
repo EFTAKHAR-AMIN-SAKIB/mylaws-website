@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/providers.dart';
@@ -166,7 +165,6 @@ class SavedConversationService {
     } catch (_) {}
   }
 
-  /// Clears the in-memory cache so the next read comes from storage. Tests only.
-  @visibleForTesting
+  /// Clears the in-memory cache so the next read comes from storage (tests, and after erasing data).
   static void resetCacheForTest() => _memoryCache = null;
 }

@@ -2,60 +2,126 @@ import '../../core/logging/app_logger.dart';
 import '../../core/services/offline_legal_inference_engine.dart';
 import '../../domain/models/answer_request.dart';
 import '../../domain/models/answer_response.dart';
+import '../../domain/models/app_failure.dart';
 import '../../domain/repositories/answer_repository.dart';
 import 'online_api_client.dart';
+import 'web_answer_adapter.dart';
 
+/// Answers come from the website's /api/answer (same grounding, same corpus, real quota).
+/// When that is not possible the citizen still gets the verified offline-pack answer, with a calm
+/// bilingual notice saying why (no internet, slow server, sign-in needed, daily quota used...).
 class OnlineAnswerRepository implements AnswerRepository {
   final OnlineApiClient _client;
-  final Map<String, bool> _cancelledRequests = {};
 
-  OnlineAnswerRepository(this._client);
+  /// True when a signed-in session exists. Guests go straight to the offline pack.
+  final Future<bool> Function()? _hasSession;
+  final Set<String> _cancelled = {};
+
+  OnlineAnswerRepository(this._client, {Future<bool> Function()? hasSession})
+      : _hasSession = hasSession;
+
+  static const answerPath = '/api/answer';
 
   @override
   Future<AnswerResponse> sendTurn(AnswerRequest request) async {
-    _cancelledRequests[request.requestId] = false;
+    _cancelled.remove(request.requestId);
 
-    // 1. If explicit offline mode requested, run directly on-device without network latency
-    if (request.requestedMode == 'offline' &&
-        OfflineLegalInferenceEngine.isAvailable()) {
-      AppLogger.i(
-          'Offline mode requested. Executing on-device Local AI Model inference.');
-      _cancelledRequests.remove(request.requestId);
-      return await OfflineLegalInferenceEngine.generateOfflineAnswer(request);
+    if (request.requestedMode == 'offline') {
+      return OfflineLegalInferenceEngine.generateOfflineAnswer(request);
+    }
+
+    final signedIn = _hasSession == null ? true : await _hasSession();
+    if (!signedIn) {
+      return _offline(
+        request,
+        const ServiceNotice(
+          kind: 'signin_required',
+          messageBn: 'অনলাইন উত্তরের জন্য সাইন ইন করুন। এখন অফলাইন আইন ভাণ্ডার থেকে উত্তর দেখানো হচ্ছে।',
+          messageEn: 'Sign in for online answers. This answer comes from the offline law pack.',
+        ),
+      );
     }
 
     try {
-      final json = await _client.post('/api/v1/answer', request.toJson());
-
-      if (_cancelledRequests[request.requestId] == true) {
-        _cancelledRequests.remove(request.requestId);
-        throw Exception('Request cancelled by user');
-      }
-
-      _cancelledRequests.remove(request.requestId);
-      return AnswerResponse.fromJson(json);
-    } catch (e) {
-      if (_cancelledRequests[request.requestId] == true) {
-        _cancelledRequests.remove(request.requestId);
-        rethrow;
-      }
-
-      AppLogger.w(
-          'Online API turn failed or offline ($e). Executing seamless on-device local legal reasoning.');
-
-      // Seamless On-Device Inference Fallback
-      if (OfflineLegalInferenceEngine.isAvailable()) {
-        _cancelledRequests.remove(request.requestId);
-        return await OfflineLegalInferenceEngine.generateOfflineAnswer(request);
-      }
-
-      _cancelledRequests.remove(request.requestId);
+      final json = await _client.post(answerPath, WebAnswerAdapter.toWebRequest(request));
+      _throwIfCancelled(request.requestId);
+      return WebAnswerAdapter.fromWebJson(json);
+    } on _Cancelled {
       rethrow;
+    } on AppFailure catch (f) {
+      _throwIfCancelled(request.requestId);
+      AppLogger.w('Online answer unavailable (${f.runtimeType}/${f.code}); using offline pack.');
+      return _offline(request, noticeFor(f));
+    } catch (e) {
+      _throwIfCancelled(request.requestId);
+      AppLogger.w('Online answer failed (${e.runtimeType}); using offline pack.');
+      return _offline(request, noticeFor(null));
+    }
+  }
+
+  void _throwIfCancelled(String id) {
+    if (_cancelled.remove(id)) throw const _Cancelled();
+  }
+
+  Future<AnswerResponse> _offline(AnswerRequest request, ServiceNotice notice) async {
+    final res = await OfflineLegalInferenceEngine.generateOfflineAnswer(request);
+    return res.withNotice(notice);
+  }
+
+  /// The notice shown above an offline answer, from the failure that caused the fallback.
+  static ServiceNotice noticeFor(AppFailure? f) {
+    String bn(String fallback) => (f?.messageBn?.isNotEmpty ?? false) ? f!.messageBn! : fallback;
+    String en(String fallback) => (f?.messageEn?.isNotEmpty ?? false) ? f!.messageEn! : fallback;
+    const offlineSuffixBn = ' এখন অফলাইন আইন ভাণ্ডার থেকে উত্তর দেখানো হচ্ছে।';
+    const offlineSuffixEn = ' This answer comes from the offline law pack.';
+    switch (f) {
+      case QuotaFailure():
+        return ServiceNotice(
+          kind: 'quota',
+          messageBn: bn('আজকের অনলাইন প্রশ্নের সীমা শেষ হয়েছে।') + offlineSuffixBn,
+          messageEn: en('You have used today\'s online questions.') + offlineSuffixEn,
+        );
+      case RateLimitFailure():
+        return const ServiceNotice(
+          kind: 'rate_limited',
+          messageBn: 'অল্প সময়ে অনেক প্রশ্ন পাঠানো হয়েছে, এক মিনিট পর আবার চেষ্টা করুন।$offlineSuffixBn',
+          messageEn: 'Too many questions in a short time; please try again in a minute.$offlineSuffixEn',
+        );
+      case AuthFailure():
+        return const ServiceNotice(
+          kind: 'signin_required',
+          messageBn: 'আপনার লগইন সেশনের মেয়াদ শেষ হয়েছে, অনলাইন উত্তরের জন্য আবার সাইন ইন করুন।$offlineSuffixBn',
+          messageEn: 'Your session has expired; sign in again for online answers.$offlineSuffixEn',
+        );
+      case NetworkFailure(code: 'timeout'):
+        return const ServiceNotice(
+          kind: 'timeout',
+          messageBn: 'সার্ভার থেকে উত্তর আসতে দেরি হচ্ছে।$offlineSuffixBn',
+          messageEn: 'The server is taking too long.$offlineSuffixEn',
+        );
+      case NetworkFailure():
+        return const ServiceNotice(
+          kind: 'offline',
+          messageBn: 'ইন্টারনেট সংযোগ নেই।$offlineSuffixBn',
+          messageEn: 'No internet connection.$offlineSuffixEn',
+        );
+      default:
+        return const ServiceNotice(
+          kind: 'server',
+          messageBn: 'এই মুহূর্তে অনলাইন সহায়তা পাওয়া যাচ্ছে না।$offlineSuffixBn',
+          messageEn: 'Online help is unavailable right now.$offlineSuffixEn',
+        );
     }
   }
 
   @override
   void cancel(String requestId) {
-    _cancelledRequests[requestId] = true;
+    _cancelled.add(requestId);
   }
+}
+
+class _Cancelled implements Exception {
+  const _Cancelled();
+  @override
+  String toString() => 'Request cancelled by user';
 }

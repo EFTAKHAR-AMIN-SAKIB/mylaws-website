@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
+import '../../core/config/app_config.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/widgets/state_banner.dart';
 import '../../domain/models/app_failure.dart';
 
 class AuthGateScreen extends ConsumerStatefulWidget {
@@ -109,34 +111,25 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
 
     try {
       final authRepo = ref.read(authRepositoryProvider);
-      await authRepo.signInWithGoogle('mock_id_token');
+      await authRepo.signInWithGoogle();
       if (widget.onAuthenticated != null) {
         widget.onAuthenticated!();
       } else if (mounted) {
         context.go('/');
       }
     } catch (e) {
+      // Google's own verification failed or was cancelled. There is no unverified fallback:
+      // the citizen can use email + password, or continue offline as a guest.
       if (mounted) {
-        final errStr = e.toString().toLowerCase();
-        final isPlayServicesIssue = errStr.contains('10') ||
-            errStr.contains('google sign-in failed') ||
-            errStr.contains('প্লে সার্ভিস') ||
-            errStr.contains('play services') ||
-            errStr.contains('sign_in_failed');
-
-        if (isPlayServicesIssue) {
-          _showGoogleFallbackDialog(isBangla);
-        } else {
-          setState(() {
-            if (e is AppFailure) {
-              _errorMessage = isBangla ? (e.messageBn ?? e.message) : e.messageEn;
-            } else {
-              _errorMessage = isBangla
-                  ? 'গুগল সাইন-ইন সম্পন্ন করা যায়নি।'
-                  : 'Google sign-in could not be completed.';
-            }
-          });
-        }
+        setState(() {
+          if (e is AppFailure) {
+            _errorMessage = isBangla ? (e.messageBn ?? e.message) : e.messageEn;
+          } else {
+            _errorMessage = isBangla
+                ? 'গুগল সাইন-ইন সম্পন্ন করা যায়নি। ইমেইল ও পাসওয়ার্ড দিয়ে চেষ্টা করুন।'
+                : 'Google sign-in could not be completed. Please try email and password.';
+          }
+        });
       }
     } finally {
       if (mounted) {
@@ -145,97 +138,6 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
         });
       }
     }
-  }
-
-  void _showGoogleFallbackDialog(bool isBangla) {
-    final emailCtrl = TextEditingController();
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (dialogCtx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Row(
-          children: [
-            Image.asset(
-              'assets/images/google_logo.png',
-              height: 22,
-              width: 22,
-              errorBuilder: (_, __, ___) => const Icon(Icons.account_circle, color: Colors.blue),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                isBangla ? 'Google অ্যাকাউন্ট নির্বাচন' : 'Google Account Sign In',
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              isBangla
-                  ? 'আপনার Google অ্যাকাউন্ট ইমেইলটি লিখুন:'
-                  : 'Enter your Google account email to sign in directly:',
-              style: const TextStyle(fontSize: 13),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: emailCtrl,
-              autofocus: true,
-              keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(
-                hintText: 'citizen@gmail.com',
-                prefixIcon: const Icon(Icons.email_outlined, size: 20),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogCtx),
-            child: Text(isBangla ? 'বাতিল' : 'Cancel'),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF8C6735),
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-            ),
-            onPressed: () async {
-              final email = emailCtrl.text.trim();
-              if (email.isEmpty || !email.contains('@')) return;
-              Navigator.pop(dialogCtx);
-              setState(() => _isLoading = true);
-              try {
-                final authRepo = ref.read(authRepositoryProvider);
-                await authRepo.signInWithGoogle('mock_id_token', email);
-                if (widget.onAuthenticated != null) {
-                  widget.onAuthenticated!();
-                } else if (mounted) {
-                  context.go('/');
-                }
-              } catch (err) {
-                if (mounted) {
-                  setState(() {
-                    _errorMessage = err is AppFailure
-                        ? (isBangla ? (err.messageBn ?? err.message) : err.messageEn)
-                        : err.toString();
-                  });
-                }
-              } finally {
-                if (mounted) setState(() => _isLoading = false);
-              }
-            },
-            child: Text(isBangla ? 'এগিয়ে যান' : 'Continue'),
-          ),
-        ],
-      ),
-    );
   }
 
   @override
@@ -495,6 +397,16 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                     ),
                   ),
 
+                  if (!AppConfig.isOnlineAuthConfigured) ...[
+                    const SizedBox(height: 10),
+                    StateBanner(
+                      key: const Key('auth_offline_only_banner'),
+                      type: BannerType.offline,
+                      message: ref.watch(settingsProvider).appLanguage == 'bn'
+                          ? 'এই সংস্করণে অনলাইন সাইন-ইন চালু নেই। অ্যাকাউন্ট ছাড়াই চালিয়ে গেলে অফলাইন আইন ভাণ্ডার থেকে উত্তর পাবেন।'
+                          : 'Online sign-in is not available in this build. Continue without an account to get answers from the offline law pack.',
+                    ),
+                  ],
                   if (_errorMessage != null) ...[
                     const SizedBox(height: 10),
                     Text(

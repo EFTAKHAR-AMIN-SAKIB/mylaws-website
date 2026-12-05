@@ -1,194 +1,165 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show SocketException;
+
 import 'package:http/http.dart' as http;
 
 import '../../core/config/app_config.dart';
 import '../../core/logging/app_logger.dart';
 import '../../domain/models/app_failure.dart';
 
+/// Supplies a valid Firebase ID token, refreshing it when needed. Returns null when signed out.
+typedef IdTokenProvider = Future<String?> Function({bool forceRefresh});
+
+/// HTTP client for the website backend (the same /api/* routes the website uses).
+///
+/// - Sends `Authorization: Bearer <Firebase ID token>` when the citizen is signed in.
+/// - On 401 it refreshes the token once and retries; a second 401 becomes [AuthFailure].
+/// - Maps 429 to [QuotaFailure] (daily quota) or [RateLimitFailure] (too many requests), timeouts
+///   and missing connectivity to [NetworkFailure], 5xx to [ServiceUnavailableFailure]; every failure
+///   carries a Bangla and an English message for the UI.
+/// - Never logs request bodies, tokens or the citizen's text.
 class OnlineApiClient {
   final String baseUrl;
-  final String fallbackUrl;
   final http.Client _client;
-  String? Function()? _tokenProvider;
+  IdTokenProvider? _tokenProvider;
 
   OnlineApiClient({
     this.baseUrl = AppConfig.apiBaseUrl,
-    this.fallbackUrl = AppConfig.remoteApiBaseUrl,
     http.Client? client,
-    String? Function()? tokenProvider,
+    IdTokenProvider? tokenProvider,
   })  : _client = client ?? http.Client(),
         _tokenProvider = tokenProvider;
 
-  void updateTokenProvider(String? Function() provider) {
+  void updateTokenProvider(IdTokenProvider provider) {
     _tokenProvider = provider;
   }
 
-  Map<String, String> _buildHeaders() {
+  Future<Map<String, String>> _headers({bool forceRefresh = false, bool json = true}) async {
     final headers = <String, String>{
-      'Content-Type': 'application/json',
       'Accept': 'application/json',
+      if (json) 'Content-Type': 'application/json',
       'X-Client-Platform': 'flutter-android',
-      'X-Client-Version': '1.0.0-pilot',
     };
-
-    final token = _tokenProvider?.call();
+    final token = await _tokenProvider?.call(forceRefresh: forceRefresh);
     if (token != null && token.isNotEmpty) {
       headers['Authorization'] = 'Bearer $token';
     }
     return headers;
   }
 
-  Future<Map<String, dynamic>> get(String path) async {
+  bool get hasTokenProvider => _tokenProvider != null;
+
+  Future<Map<String, dynamic>> get(String path, {Duration? timeout}) =>
+      _send('GET', path, timeout: timeout ?? AppConfig.standardApiTimeout);
+
+  Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body, {Duration? timeout}) =>
+      _send('POST', path, body: body, timeout: timeout ?? AppConfig.onlineApiTimeout);
+
+  Future<Map<String, dynamic>> delete(String path, {Duration? timeout}) =>
+      _send('DELETE', path, timeout: timeout ?? AppConfig.standardApiTimeout);
+
+  Future<Map<String, dynamic>> _send(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+    required Duration timeout,
+  }) async {
     final uri = Uri.parse('$baseUrl$path');
-    AppLogger.d('GET $path');
+    AppLogger.d('$method $path');
 
-    try {
-      final res = await _client
-          .get(uri, headers: _buildHeaders())
-          .timeout(const Duration(seconds: 15));
-
-      return _handleResponse(res);
-    } catch (e) {
-      if (fallbackUrl.isNotEmpty && baseUrl != fallbackUrl) {
-        try {
-          final fallbackUri = Uri.parse('$fallbackUrl$path');
-          final res = await _client
-              .get(fallbackUri, headers: _buildHeaders())
-              .timeout(const Duration(seconds: 15));
-          return _handleResponse(res);
-        } catch (_) {}
-      }
-
-      if (e is TimeoutException) {
-        throw const AppFailure.network(
-          messageBn:
-              'সার্ভারের সাথে সংযোগ স্থাপন করতে দেরি হচ্ছে। অনুগ্রহ করে আপনার ইন্টারনেট যাচাই করুন।',
-          messageEn: 'Request timed out. Please check your network connection.',
-        );
-      }
-      if (e is AppFailure) rethrow;
-      throw AppFailure.network(
-        messageBn: 'নেটওয়ার্ক সংযোগ ত্রুটি ঘটেছে।',
-        messageEn: 'Network connection error: ${e.toString()}',
-      );
+    Future<http.Response> attempt({bool forceRefresh = false}) async {
+      final headers = await _headers(forceRefresh: forceRefresh, json: body != null);
+      final req = http.Request(method, uri)..headers.addAll(headers);
+      if (body != null) req.body = jsonEncode(body);
+      final streamed = await _client.send(req).timeout(timeout);
+      return http.Response.fromStream(streamed).timeout(timeout);
     }
-  }
-
-  Future<Map<String, dynamic>> post(
-      String path, Map<String, dynamic> body) async {
-    final uri = Uri.parse('$baseUrl$path');
-    AppLogger.d('POST $path');
 
     try {
-      final res = await _client
-          .post(
-            uri,
-            headers: _buildHeaders(),
-            body: jsonEncode(body),
-          )
-          .timeout(AppConfig.onlineApiTimeout);
-
-      return _handleResponse(res);
-    } catch (e) {
-      if (fallbackUrl.isNotEmpty && baseUrl != fallbackUrl) {
-        try {
-          final fallbackUri = Uri.parse('$fallbackUrl$path');
-          final res = await _client
-              .post(
-                fallbackUri,
-                headers: _buildHeaders(),
-                body: jsonEncode(body),
-              )
-              .timeout(AppConfig.onlineApiTimeout);
-          return _handleResponse(res);
-        } catch (_) {}
+      var res = await attempt();
+      if (res.statusCode == 401 && _tokenProvider != null) {
+        // The ID token may have expired between our check and the server's: refresh once.
+        res = await attempt(forceRefresh: true);
       }
-
-      if (e is TimeoutException) {
-        throw const AppFailure.network(
-          messageBn:
-              'আইনি বিশ্লেষণ সম্পন্ন হতে অতিরিক্ত সময় লাগছে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।',
-          messageEn: 'Analysis timed out. Please try again.',
-        );
-      }
-      if (e is AppFailure) rethrow;
-      throw AppFailure.network(
-        messageBn: 'সার্ভারে অনুরোধ পাঠানো সম্ভব হয়নি।',
-        messageEn: 'Could not send request: ${e.toString()}',
-      );
-    }
-  }
-
-  Future<Map<String, dynamic>> delete(String path) async {
-    final uri = Uri.parse('$baseUrl$path');
-    AppLogger.d('DELETE $path');
-
-    try {
-      final res = await _client
-          .delete(uri, headers: _buildHeaders())
-          .timeout(const Duration(seconds: 15));
-
-      return _handleResponse(res);
+      return handleResponse(res);
+    } on AppFailure {
+      rethrow;
     } on TimeoutException {
       throw const AppFailure.network(
-        messageBn: 'অনুরোধের সময় শেষ হয়ে গেছে।',
-        messageEn: 'Request timed out.',
+        code: 'timeout',
+        messageBn: 'সার্ভার থেকে উত্তর আসতে দেরি হচ্ছে। অফলাইন আইন ভাণ্ডার থেকে উত্তর দেখানো হচ্ছে।',
+        messageEn: 'The server is taking too long. Showing an answer from the offline law pack.',
       );
-    } catch (e) {
-      if (e is AppFailure) rethrow;
-      throw AppFailure.network(
-        messageBn: 'অ্যাকাউন্ট মোছা সম্ভব হয়নি।',
-        messageEn: 'Deletion request failed: ${e.toString()}',
-      );
+    } on SocketException {
+      throw _offline();
+    } on http.ClientException {
+      throw _offline();
     }
   }
 
-  Map<String, dynamic> _handleResponse(http.Response res) {
+  static AppFailure _offline() => const AppFailure.network(
+        code: 'offline',
+        messageBn: 'ইন্টারনেট সংযোগ নেই। অফলাইন আইন ভাণ্ডার থেকে উত্তর দেখানো হচ্ছে।',
+        messageEn: 'No internet connection. Showing an answer from the offline law pack.',
+      );
+
+  /// Exposed for tests: maps a raw response to data or a typed, bilingual failure.
+  static Map<String, dynamic> handleResponse(http.Response res) {
     final statusCode = res.statusCode;
     Map<String, dynamic> body = {};
-
     try {
       if (res.bodyBytes.isNotEmpty) {
-        body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+        final decoded = jsonDecode(utf8.decode(res.bodyBytes));
+        if (decoded is Map<String, dynamic>) body = decoded;
       }
     } catch (_) {}
 
-    if (statusCode >= 200 && statusCode < 300) {
-      return body;
-    }
+    if (statusCode >= 200 && statusCode < 300) return body;
+
+    final bn = body['message'] as String?;
+    final en = body['messageEn'] as String?;
+    final error = body['error'] as String?;
 
     if (statusCode == 401) {
       throw AppFailure.auth(
-        messageBn:
-            body['message'] as String? ?? 'অনুগ্রহ করে পুনরায় সাইন ইন করুন।',
-        messageEn: body['messageEn'] as String? ??
-            'Authentication expired or invalid.',
+        code: 'unauthorized',
+        messageBn: bn ?? 'আপনার লগইন সেশনের মেয়াদ শেষ হয়েছে। দয়া করে আবার সাইন ইন করুন।',
+        messageEn: en ?? 'Your session has expired. Please sign in again.',
       );
     }
-
+    if (statusCode == 429 && error == 'quota_exceeded') {
+      final q = body['userQuota'] as Map<String, dynamic>?;
+      throw QuotaFailure(
+        messageBn: bn ?? 'আজকের অনলাইন প্রশ্নের সীমা শেষ হয়েছে।',
+        messageEn: en ?? 'You have used today\'s online questions.',
+        remaining: (q?['remaining'] as num?)?.toInt() ?? 0,
+      );
+    }
     if (statusCode == 429) {
-      throw AppFailure.quotaExceeded(
-        messageBn:
-            body['message'] as String? ?? 'দৈনিক প্রশ্ন করার কোটা শেষ হয়েছে।',
-        messageEn:
-            body['messageEn'] as String? ?? 'Daily query quota exceeded.',
+      throw RateLimitFailure(
+        messageBn: bn ?? 'অল্প সময়ে অনেক প্রশ্ন পাঠানো হয়েছে। এক মিনিট পর আবার চেষ্টা করুন।',
+        messageEn: en ?? (error ?? 'Too many requests. Please wait a minute and try again.'),
       );
     }
-
-    if (statusCode == 503) {
+    if (statusCode == 409 && error == 'requires_recent_login') {
+      throw AppFailure.auth(
+        code: 'requires_recent_login',
+        messageBn: bn ?? 'নিরাপত্তার জন্য আবার সাইন ইন করে চেষ্টা করুন।',
+        messageEn: en ?? 'For your security, please sign in again and retry.',
+      );
+    }
+    if (statusCode == 400) {
       throw AppFailure.server(
-        messageBn: body['message'] as String? ??
-            'সার্ভার রক্ষণাবেক্ষণ চলছে। কিছুক্ষণ পর চেষ্টা করুন।',
-        messageEn:
-            body['messageEn'] as String? ?? 'Service temporarily unavailable.',
+        code: 'invalid_request',
+        messageBn: 'প্রশ্নটি পাঠানো যায়নি। লেখাটি একটু ছোট করে আবার চেষ্টা করুন।',
+        messageEn: en ?? (error ?? 'The question could not be sent. Please shorten it and try again.'),
       );
     }
-
     throw AppFailure.server(
-      messageBn:
-          body['message'] as String? ?? 'সার্ভার ত্রুটি ঘটেছে ($statusCode)।',
-      messageEn: body['messageEn'] as String? ?? 'Server error ($statusCode)',
+      code: error ?? 'http_$statusCode',
+      messageBn: bn ?? 'এই মুহূর্তে অনলাইন সহায়তা পাওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।',
+      messageEn: en ?? 'Online help is unavailable right now. Please try again shortly.',
     );
   }
 }

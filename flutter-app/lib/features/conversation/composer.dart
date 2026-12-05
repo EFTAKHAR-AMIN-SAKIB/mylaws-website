@@ -60,12 +60,12 @@ class _ComposerState extends State<Composer> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final text = widget.controller.text;
-    final hasQuota = widget.quota == null ||
-        (widget.quota!.canQuery && widget.quota!.remaining > 0);
+    // An exhausted online quota never blocks the citizen: the answer then comes from the offline
+    // law pack, and the hint says so. The limit shown is the server's, never a hard-coded number.
+    final hasQuota = widget.quota == null || !widget.quota!.isExhausted;
     final canSend = text.trim().isNotEmpty &&
         !widget.isWorking &&
-        text.length <= maxChars &&
-        hasQuota;
+        text.length <= maxChars;
     final showCounter = text.length > 2500;
 
     final warmSurface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
@@ -197,8 +197,8 @@ class _ComposerState extends State<Composer> {
                         isDense: true,
                         hintText: !hasQuota
                             ? (widget.isBangla
-                                ? 'আজকের দৈনিক 30টি কোটা পূর্ণ হয়েছে। রাত 12টায় নবায়ন হবে।'
-                                : 'Daily 30 query quota reached. Resets at midnight.')
+                                ? 'আজকের অনলাইন প্রশ্ন শেষ। এখন অফলাইন আইন ভাণ্ডার থেকে উত্তর পাবেন।'
+                                : "Today's online questions are used. Answers now come from the offline law pack.")
                             : (widget.isBangla
                                 ? 'কী সাহায্য চান? এখানে লিখুন...'
                                 : 'Type or describe your situation...'),
@@ -276,13 +276,13 @@ class _ComposerState extends State<Composer> {
                             : (isDark
                                 ? const Color(0xFF6B6258)
                                 : const Color(0xFFA59A8B)),
-                        minimumSize: const Size(42, 42),
+                        minimumSize: const Size(48, 48),
                         padding: EdgeInsets.zero,
                       ),
                       tooltip: !hasQuota
                           ? (widget.isBangla
-                                ? 'আজকের দৈনিক কোটা শেষ'
-                                : 'Daily quota exceeded')
+                                ? 'অফলাইন উত্তরের জন্য পাঠান'
+                                : 'Send for an offline answer')
                           : (widget.isBangla ? 'পাঠান' : 'Send'),
                       onPressed: canSend
                           ? () {

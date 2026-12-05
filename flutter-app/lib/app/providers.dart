@@ -1,7 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/services/saved_conversation_service.dart';
-import '../data/fixtures/demo_fixture_adapter.dart';
+import '../data/local/bundled_pack_repository.dart';
+import '../data/local/local_draft_repository.dart';
+import '../data/local/local_settings_repository.dart';
+import '../data/remote/catalog_source_repository.dart';
+import '../data/remote/cloud_history_repository.dart';
+import '../data/remote/online_answer_repository.dart';
+import '../data/remote/online_api_client.dart';
+import '../data/remote/online_auth_repository.dart';
+import '../data/remote/online_quota_repository.dart';
+import '../data/remote/remote_office_repository.dart';
 import '../domain/models/answer_request.dart';
 import '../domain/models/answer_response.dart';
 import '../domain/models/app_failure.dart';
@@ -19,41 +28,55 @@ import '../domain/repositories/quota_repository.dart';
 import '../domain/repositories/settings_repository.dart';
 import '../domain/repositories/source_repository.dart';
 
-// --- Fixture Adapter & Service Registries ---
-final demoFixtureAdapterProvider = Provider<DemoFixtureAdapter>((ref) {
-  return DemoFixtureAdapter();
-});
+// --- Service Registries ---
+// Defaults are the REAL implementations. Demo fixtures exist only in lib/app/dev_overrides.dart,
+// which only lib/main_dev.dart imports (enforced by test/release_wiring_test.dart).
+final apiClientProvider = Provider<OnlineApiClient>((ref) => OnlineApiClient());
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return ref.watch(demoFixtureAdapterProvider);
+  return OnlineAuthRepository(ref.watch(apiClientProvider));
+});
+
+/// True when a signed-in Firebase session exists (guests and signed-out users: false).
+final hasSessionProvider = Provider<Future<bool> Function()>((ref) {
+  final auth = ref.watch(authRepositoryProvider);
+  return () async {
+    if (auth is OnlineAuthRepository) return (await auth.getIdToken()) != null;
+    final u = auth.currentUser;
+    return u != null && !u.isGuest;
+  };
 });
 
 final answerRepositoryProvider = Provider<AnswerRepository>((ref) {
-  return ref.watch(demoFixtureAdapterProvider);
+  return OnlineAnswerRepository(ref.watch(apiClientProvider), hasSession: ref.watch(hasSessionProvider));
 });
 
 final sourceRepositoryProvider = Provider<SourceRepository>((ref) {
-  return ref.watch(demoFixtureAdapterProvider);
+  return CatalogSourceRepository(ref.watch(apiClientProvider));
 });
 
 final officeRepositoryProvider = Provider<OfficeRepository>((ref) {
-  return ref.watch(demoFixtureAdapterProvider);
+  return RemoteOfficeRepository(ref.watch(apiClientProvider));
 });
 
 final draftRepositoryProvider = Provider<DraftRepository>((ref) {
-  return ref.watch(demoFixtureAdapterProvider);
+  return LocalDraftRepository();
 });
 
 final packRepositoryProvider = Provider<PackRepository>((ref) {
-  return ref.watch(demoFixtureAdapterProvider);
+  return BundledPackRepository();
 });
 
 final quotaRepositoryProvider = Provider<QuotaRepository>((ref) {
-  return ref.watch(demoFixtureAdapterProvider);
+  return OnlineQuotaRepository(ref.watch(apiClientProvider), hasSession: ref.watch(hasSessionProvider));
 });
 
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
-  return ref.watch(demoFixtureAdapterProvider);
+  return LocalSettingsRepository();
+});
+
+final cloudHistoryRepositoryProvider = Provider<CloudHistoryRepository>((ref) {
+  return CloudHistoryRepository(ref.watch(apiClientProvider));
 });
 
 // --- Auth State ---
@@ -63,6 +86,8 @@ final authStateProvider = StreamProvider<AuthUser?>((ref) {
 
 // --- Quota State ---
 final quotaStateProvider = StreamProvider<UserQuota>((ref) {
+  // Re-read the server quota whenever the citizen signs in or out.
+  ref.watch(authStateProvider);
   return ref.watch(quotaRepositoryProvider).watchQuota();
 });
 
@@ -246,17 +271,8 @@ class ConversationNotifier extends StateNotifier<ConversationState> {
       {required String language}) async {
     if (userText.trim().isEmpty) return;
 
-    // Pre-flight check: verify daily limit before sending request
-    final currentQuota = await _quotaRepo.getQuota();
-    if (!currentQuota.canQuery || currentQuota.remaining <= 0) {
-      state = state.copyWith(
-        errorMessage: language == 'bn'
-            ? 'আজকের দৈনিক 30টি আইনি পরামর্শের কোটা পূর্ণ হয়েছে। আগামীকাল রাত 12:00টায় কোটা আবার নবায়ন হবে।'
-            : 'Daily limit of 30 legal queries reached. Quota will renew tomorrow at 12:00 AM.',
-        preservedInput: userText,
-      );
-      return;
-    }
+    // No local quota gate: the server owns the daily quota. If it is used up, the server answers 429
+    // and the citizen still gets the offline-pack answer with a calm notice saying why.
 
     final userMsg = ChatMessage(
       id: 'turn_${DateTime.now().millisecondsSinceEpoch}',
@@ -279,7 +295,7 @@ class ConversationNotifier extends StateNotifier<ConversationState> {
           .where((m) => m.text.trim().isNotEmpty)
           .map((m) => {
                 'role': m.role,
-                'text': m.text.trim(),
+                'content': m.text.trim(),
               })
           .toList();
 
@@ -319,8 +335,7 @@ class ConversationNotifier extends StateNotifier<ConversationState> {
         shouldAnimate: true,
       );
 
-      // Decrement and persist query count locally, synchronizing state
-      await _quotaRepo.recordQuery();
+      // The server counted this question (or not, for greetings); show what it reports.
       if (res.userQuota != null) {
         _quotaRepo.updateQuota(res.userQuota!);
       }

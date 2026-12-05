@@ -25,8 +25,8 @@ abstract class AuthRepository {
   /// Sign up with email and password
   Future<AuthUser> signUpWithEmail(String email, String password);
 
-  /// Sign in with Google ID token from platform credential UI or direct verified Google account email
-  Future<AuthUser> signInWithGoogle([String idToken = 'mock_id_token', String? email]);
+  /// Sign in with Google (verified by Google and exchanged for a Firebase session)
+  Future<AuthUser> signInWithGoogle();
 
   /// Continue without account (Guest mode)
   Future<AuthUser> continueAsGuest();
@@ -34,6 +34,7 @@ abstract class AuthRepository {
   /// Sign out
   Future<void> signOut();
 
-  /// In-app account deletion
+  /// Permanent in-app account deletion: server data (history, profile, login) first, then local
+  /// content and sign-out. Throws [AppFailure] when the server could not delete the account.
   Future<void> deleteAccount();
 }

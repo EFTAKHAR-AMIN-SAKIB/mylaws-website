@@ -12,6 +12,7 @@ import '../../domain/models/draft_document.dart';
 import '../../domain/models/fact.dart';
 import '../checklist/checklist_step_tile.dart';
 import '../drafts/draft_editor_screen.dart';
+import 'answer_notices.dart';
 
 /// Unified Legal Answer Card
 ///
@@ -1058,6 +1059,23 @@ class _AnswerCardState extends State<AnswerCard> {
 
   @override
   Widget build(BuildContext context) {
+    final notice = widget.response.serviceNotice;
+    final showGuidanceNote = widget.response.isGeneralGuidance &&
+        widget.response.outcome == Outcome.answered;
+    if (notice == null && !showGuidanceNote) return _buildCard(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (notice != null)
+          ServiceNoticeBanner(notice: notice, isBangla: _isBangla),
+        if (showGuidanceNote) GeneralGuidanceNote(isBangla: _isBangla),
+        _buildCard(context),
+      ],
+    );
+  }
+
+  Widget _buildCard(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Palette tokens for warm aged parchment & deep dark mode with optimal legibility

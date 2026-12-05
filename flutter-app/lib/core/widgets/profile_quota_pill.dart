@@ -28,16 +28,19 @@ class ProfileQuotaPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bronzeColor =
-        isDark ? const Color(0xFFD8AE6A) : const Color(0xFF8C6735);
+    final bronzeColor = isDark ? const Color(0xFFD8AE6A) : const Color(0xFF8C6735);
 
-    final remaining = quota?.remaining ?? 30;
-    final dailyLimit = quota?.dailyLimit ?? 30;
-    final Color quotaColor = remaining == 0
-        ? (isDark ? const Color(0xFFEF4444) : const Color(0xFFDC2626))
-        : remaining <= 5
-            ? const Color(0xFFF59E0B)
-            : bronzeColor;
+    // Only the server's quota is shown; an unknown quota (guest, offline) is never shown as a number.
+    final known = quota != null && quota!.isKnown;
+    final remaining = known ? quota!.remaining : 0;
+    final dailyLimit = known ? quota!.dailyLimit : 0;
+    final Color quotaColor = !known
+        ? bronzeColor
+        : remaining == 0
+            ? (isDark ? const Color(0xFFEF4444) : const Color(0xFFDC2626))
+            : remaining <= 5
+                ? const Color(0xFFF59E0B)
+                : bronzeColor;
 
     return PopupMenuButton<String>(
       constraints: const BoxConstraints(minWidth: 260, maxWidth: 320),
@@ -45,9 +48,7 @@ class ProfileQuotaPill extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(
-          color: isDark
-              ? AppColors.darkOutlineVariant
-              : AppColors.lightOutlineVariant,
+          color: isDark ? AppColors.darkOutlineVariant : AppColors.lightOutlineVariant,
         ),
       ),
       color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
@@ -98,26 +99,20 @@ class ProfileQuotaPill extends StatelessWidget {
                           user?.displayName ??
                               (user != null
                                   ? (user?.email?.split('@').first ?? 'Citizen')
-                                  : (isBangla
-                                      ? 'অতিথি নাগরিক'
-                                      : 'Guest Citizen')),
+                                  : (isBangla ? 'অতিথি নাগরিক' : 'Guest Citizen')),
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 13.5,
-                            color: isDark
-                                ? AppColors.darkText
-                                : AppColors.lightText,
+                            color: isDark ? AppColors.darkText : AppColors.lightText,
                           ),
                           overflow: TextOverflow.ellipsis,
                         ),
                         Text(
-                          user?.email ??
-                              (isBangla ? 'লগইন করা নেই' : 'Not signed in'),
+                          user?.email ?? (isBangla ? 'লগইন করা নেই' : 'Not signed in'),
                           style: TextStyle(
                             fontSize: 11,
-                            color: isDark
-                                ? AppColors.darkSecondaryText
-                                : AppColors.lightSecondaryText,
+                            color:
+                                isDark ? AppColors.darkSecondaryText : AppColors.lightSecondaryText,
                           ),
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -128,17 +123,12 @@ class ProfileQuotaPill extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 decoration: BoxDecoration(
-                  color: isDark
-                      ? const Color(0xFF28231E)
-                      : const Color(0xFFF2ECE1),
+                  color: isDark ? const Color(0xFF28231E) : const Color(0xFFF2ECE1),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: isDark
-                        ? const Color(0xFF38312B)
-                        : const Color(0xFFE5DFD3),
+                    color: isDark ? const Color(0xFF38312B) : const Color(0xFFE5DFD3),
                   ),
                 ),
                 child: Column(
@@ -147,35 +137,43 @@ class ProfileQuotaPill extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
+                        Flexible(
+                            child: Text(
                           isBangla ? 'দৈনিক আইনি কোটা' : 'Daily Legal Quota',
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: bronzeColor,
                           ),
-                        ),
-                        Text(
-                          '$remaining/$dailyLimit',
+                        )),
+                        const SizedBox(width: 8),
+                        Flexible(
+                            child: Text(
+                          known
+                              ? '$remaining/$dailyLimit'
+                              : (isBangla ? 'সাইন ইন করলে দেখাবে' : 'Shown after sign-in'),
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             color: quotaColor,
                           ),
-                        ),
+                          textAlign: TextAlign.end,
+                        )),
                       ],
                     ),
-                    const SizedBox(height: 6),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(3),
-                      child: LinearProgressIndicator(
-                        value: (remaining / dailyLimit).clamp(0.0, 1.0),
-                        backgroundColor:
-                            isDark ? Colors.white12 : Colors.black12,
-                        color: quotaColor,
-                        minHeight: 4.5,
+                    if (known) const SizedBox(height: 6),
+                    if (known)
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(3),
+                        child: LinearProgressIndicator(
+                          value: known && dailyLimit > 0
+                              ? (remaining / dailyLimit).clamp(0.0, 1.0)
+                              : 0.0,
+                          backgroundColor: isDark ? Colors.white12 : Colors.black12,
+                          color: quotaColor,
+                          minHeight: 4.5,
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -234,16 +232,13 @@ class ProfileQuotaPill extends StatelessWidget {
             value: 'signout',
             child: Row(
               children: [
-                const Icon(Icons.logout_rounded,
-                    size: 17, color: AppColors.lightError),
+                const Icon(Icons.logout_rounded, size: 17, color: AppColors.lightError),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     isBangla ? 'সাইন আউট' : 'Sign Out',
                     style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.lightError),
+                        fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.lightError),
                   ),
                 ),
               ],
@@ -259,10 +254,7 @@ class ProfileQuotaPill extends StatelessWidget {
                 Expanded(
                   child: Text(
                     isBangla ? 'সাইন ইন করুন' : 'Sign In',
-                    style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                        color: bronzeColor),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: bronzeColor),
                   ),
                 ),
               ],
@@ -302,15 +294,17 @@ class ProfileQuotaPill extends StatelessWidget {
                       color: Colors.white,
                     ),
             ),
-            const SizedBox(width: 5),
-            Text(
-              '$remaining',
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: quotaColor,
+            if (known) ...[
+              const SizedBox(width: 5),
+              Text(
+                '$remaining',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: quotaColor,
+                ),
               ),
-            ),
+            ],
             const SizedBox(width: 3),
             Icon(
               Icons.keyboard_arrow_down_rounded,

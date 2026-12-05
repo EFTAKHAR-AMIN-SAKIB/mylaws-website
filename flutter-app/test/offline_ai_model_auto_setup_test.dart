@@ -20,7 +20,7 @@ class FailingOnlineApiClient extends OnlineApiClient {
   FailingOnlineApiClient() : super(baseUrl: 'http://mock.offline');
 
   @override
-  Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body) async {
+  Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body, {Duration? timeout}) async {
     throw Exception('SocketException: Connection refused (No Internet / Network Offline)');
   }
 }

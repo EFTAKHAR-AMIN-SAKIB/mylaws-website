@@ -1,318 +1,258 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/logging/app_logger.dart';
+import '../../core/services/local_data_eraser.dart';
 import '../../domain/models/app_failure.dart';
 import '../../domain/repositories/auth_repository.dart';
+import 'firebase_auth_rest_client.dart';
 import 'online_api_client.dart';
+import 'session_store.dart';
 
+/// Real authentication against the shared Firebase project, producing Firebase ID tokens that the
+/// website's /api/* routes verify. Replaces the earlier local-only sign-in, which stored passwords in
+/// plain text and accepted any typed "Google email" without verification.
 class OnlineAuthRepository implements AuthRepository {
+  static const _guestKey = 'auth_guest';
+  static const _googleWebClientId =
+      '1098361838653-2psmqpql99chqdf16hf4gnuhdveahf59.apps.googleusercontent.com';
+
   final OnlineApiClient _client;
+  final FirebaseAuthRestClient _firebase;
+  final SessionStore _store;
   final GoogleSignIn _googleSignIn;
   final _authStateController = StreamController<AuthUser?>.broadcast();
+
   AuthUser? _currentUser;
-  String? _idToken;
+  FirebaseSession? _session;
+  Future<FirebaseSession?>? _refreshing;
+  late final Future<void> ready;
 
   OnlineAuthRepository(
     this._client, {
+    FirebaseAuthRestClient? firebase,
+    SessionStore? sessionStore,
     GoogleSignIn? googleSignIn,
-  }) : _googleSignIn = googleSignIn ??
+  })  : _firebase = firebase ?? FirebaseAuthRestClient(apiKey: AppConfig.firebaseWebApiKey),
+        _store = sessionStore ?? SecureSessionStore(),
+        _googleSignIn = googleSignIn ??
             GoogleSignIn(
-              serverClientId:
-                  '1098361838653-2psmqpql99chqdf16hf4gnuhdveahf59.apps.googleusercontent.com',
-              // On Android, clientId must be null. Setting clientId on Android causes ApiException 10.
-              clientId: kIsWeb
-                  ? '1098361838653-2psmqpql99chqdf16hf4gnuhdveahf59.apps.googleusercontent.com'
-                  : null,
+              // The web OAuth client of the shared Firebase project: Google issues an ID token for
+              // it, and Firebase accepts that token in accounts:signInWithIdp.
+              serverClientId: _googleWebClientId,
+              clientId: kIsWeb ? _googleWebClientId : null,
               scopes: const ['email', 'profile'],
             ) {
-    _client.updateTokenProvider(() => _idToken);
-    _restoreSession();
+    _client.updateTokenProvider(getIdToken);
+    ready = _restoreSession();
   }
+
+  bool get isOnlineAuthAvailable => _firebase.isConfigured;
 
   Future<void> _restoreSession() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final isSignedOut = prefs.getBool('auth_signed_out') ?? false;
-      if (isSignedOut) {
-        _currentUser = null;
-        _idToken = null;
-        _authStateController.add(null);
+      // Remove everything the old fake sign-in left behind (including plain-text passwords).
+      await LocalDataEraser.purgeLegacyPasswords(prefs);
+      for (final k in const ['auth_uid', 'auth_email', 'auth_display_name', 'auth_token', 'auth_signed_out']) {
+        await prefs.remove(k);
+      }
+
+      final session = await _store.read();
+      if (session != null) {
+        _session = session;
+        _setUser(_userFrom(session));
         return;
       }
-
-      final uid = prefs.getString('auth_uid');
-      if (uid != null) {
-        // Automatically purge corrupted stale fallback user from previous bug
-        if (uid == 'google_user_syn') {
-          await _clearSession();
-          _currentUser = null;
-          _idToken = null;
-          _authStateController.add(null);
-          return;
-        }
-
-        final email = prefs.getString('auth_email');
-        final displayName = prefs.getString('auth_display_name') ??
-            (email != null && email.contains('@')
-                ? email.split('@').first
-                : 'Citizen');
-        _currentUser = AuthUser(
-          uid: uid,
-          email: email,
-          displayName: displayName,
-          isGuest: false,
-        );
-        _idToken = prefs.getString('auth_token') ?? 'token_$uid';
-        _authStateController.add(_currentUser);
-      } else {
-        // Initial state before sign in
-        _currentUser = null;
-        _idToken = null;
-        _authStateController.add(null);
+      if (prefs.getBool(_guestKey) ?? false) {
+        _setUser(_guest);
+        return;
       }
-    } catch (_) {
-      _currentUser = null;
-      _idToken = null;
-      _authStateController.add(null);
+      _setUser(null);
+    } catch (e) {
+      AppLogger.w('Session restore failed: ${e.runtimeType}');
+      _setUser(null);
     }
   }
 
-  Future<void> _saveSession(AuthUser user, String token) async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('auth_uid', user.uid);
-      if (user.email != null) await prefs.setString('auth_email', user.email!);
-      if (user.displayName != null) {
-        await prefs.setString('auth_display_name', user.displayName!);
-      }
-      await prefs.setString('auth_token', token);
-      await prefs.setBool('auth_signed_out', false);
-    } catch (_) {}
+  static const _guest = AuthUser(uid: 'guest_local_user', displayName: 'অতিথি নাগরিক', isGuest: true);
+
+  static AuthUser _userFrom(FirebaseSession s) => AuthUser(
+        uid: s.uid,
+        email: s.email,
+        displayName: s.displayName ??
+            (s.email != null && s.email!.contains('@') ? s.email!.split('@').first : null),
+      );
+
+  void _setUser(AuthUser? user) {
+    _currentUser = user;
+    _authStateController.add(user);
   }
 
-  Future<void> _clearSession() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.remove('auth_uid');
-      await prefs.remove('auth_email');
-      await prefs.remove('auth_display_name');
-      await prefs.remove('auth_token');
-    } catch (_) {}
+  /// A valid Firebase ID token for the signed-in citizen, refreshed when close to expiry.
+  /// Returns null for guests and signed-out users.
+  Future<String?> getIdToken({bool forceRefresh = false}) async {
+    await ready;
+    final s = _session;
+    if (s == null) return null;
+    if (!forceRefresh && !s.needsRefresh) return s.idToken;
+
+    _refreshing ??= _doRefresh(s).whenComplete(() => _refreshing = null);
+    final refreshed = await _refreshing;
+    return refreshed?.idToken;
   }
 
-  String? get currentIdToken => _idToken;
+  Future<FirebaseSession?> _doRefresh(FirebaseSession s) async {
+    try {
+      final next = await _firebase.refresh(s);
+      _session = next;
+      await _store.write(next);
+      return next;
+    } on AuthFailure {
+      // Refresh token revoked or account deleted elsewhere: sign out quietly, the UI asks to sign in.
+      await _clearSession();
+      _setUser(null);
+      return null;
+    } on AppFailure {
+      // Offline: keep the old token; the request will fail as "offline" and use the offline pack.
+      return s;
+    }
+  }
+
+  Future<AuthUser> _establish(FirebaseSession session) async {
+    _session = session;
+    await _store.write(session);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_guestKey);
+    final user = _userFrom(session);
+    _setUser(user);
+    // Create/refresh the profile + quota row on the server; failure is harmless (fails open).
+    unawaited(_client.post('/api/user/sync', const {}).then((_) {}, onError: (_) {}));
+    return user;
+  }
 
   @override
   Stream<AuthUser?> authStateChanges() {
-    if (_currentUser != null) {
-      scheduleMicrotask(() => _authStateController.add(_currentUser));
-    }
+    scheduleMicrotask(() => _authStateController.add(_currentUser));
     return _authStateController.stream;
   }
 
   @override
   AuthUser? get currentUser => _currentUser;
 
-  @override
-  Future<AuthUser> signInWithEmail(String email, String password) async {
-    final trimmedEmail = email.trim();
-    if (!trimmedEmail.contains('@') || !trimmedEmail.contains('.')) {
+  static void _validate(String email, String password) {
+    if (!email.contains('@') || !email.contains('.')) {
       throw const AppFailure.auth(
         messageBn: 'অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা দিন।',
         messageEn: 'Please enter a valid email address.',
+        code: 'invalid_email',
       );
     }
     if (password.length < 6) {
       throw const AppFailure.auth(
-        messageBn: 'পাসওয়ার্ড কমপক্ষে 6 অক্ষরের হতে হবে।',
+        messageBn: 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।',
         messageEn: 'Password must be at least 6 characters.',
+        code: 'weak_password',
       );
     }
+  }
 
-    final prefs = await SharedPreferences.getInstance();
-    final pwdKey = 'user_pwd_${trimmedEmail.toLowerCase()}';
-    final storedPwd = prefs.getString(pwdKey);
-    if (storedPwd != null && storedPwd != password) {
-      throw const AppFailure.auth(
-        messageBn: 'ভুল পাসওয়ার্ড। অনুগ্রহ করে পুনরায় পরীক্ষা করুন।',
-        messageEn: 'Incorrect password. Please verify and try again.',
-      );
-    }
-    if (storedPwd == null) {
-      await prefs.setString(pwdKey, password);
-    }
-
-    _currentUser = AuthUser(
-      uid: 'user_${trimmedEmail.hashCode.abs()}',
-      email: trimmedEmail,
-      displayName: trimmedEmail.split('@').first,
-      isGuest: false,
-    );
-    _idToken = 'token_${_currentUser!.uid}';
-    await _saveSession(_currentUser!, _idToken!);
-    _authStateController.add(_currentUser);
-    return _currentUser!;
+  @override
+  Future<AuthUser> signInWithEmail(String email, String password) async {
+    final e = email.trim();
+    _validate(e, password);
+    return _establish(await _firebase.signInWithPassword(e, password));
   }
 
   @override
   Future<AuthUser> signUpWithEmail(String email, String password) async {
-    final trimmedEmail = email.trim();
-    if (!trimmedEmail.contains('@') || !trimmedEmail.contains('.')) {
-      throw const AppFailure.auth(
-        messageBn: 'অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা দিন।',
-        messageEn: 'Please enter a valid email address.',
-      );
-    }
-    if (password.length < 6) {
-      throw const AppFailure.auth(
-        messageBn: 'পাসওয়ার্ড কমপক্ষে 6 অক্ষরের হতে হবে।',
-        messageEn: 'Password must be at least 6 characters.',
-      );
-    }
-
-    final prefs = await SharedPreferences.getInstance();
-    final pwdKey = 'user_pwd_${trimmedEmail.toLowerCase()}';
-    final storedPwd = prefs.getString(pwdKey);
-    if (storedPwd != null) {
-      throw const AppFailure.auth(
-        messageBn:
-            'এই ইমেইল দিয়ে ইতিমধ্যে অ্যাকাউন্ট খোলা আছে। অনুগ্রহ করে সাইন ইন করুন।',
-        messageEn: 'An account with this email already exists. Please sign in.',
-      );
-    }
-
-    await prefs.setString(pwdKey, password);
-    _currentUser = AuthUser(
-      uid: 'user_${trimmedEmail.hashCode.abs()}',
-      email: trimmedEmail,
-      displayName: trimmedEmail.split('@').first,
-      isGuest: false,
-    );
-    _idToken = 'token_${_currentUser!.uid}';
-    await _saveSession(_currentUser!, _idToken!);
-    _authStateController.add(_currentUser);
-    return _currentUser!;
+    final e = email.trim();
+    _validate(e, password);
+    return _establish(await _firebase.signUpWithPassword(e, password));
   }
 
   @override
-  Future<AuthUser> signInWithGoogle([String idToken = 'mock_id_token', String? email]) async {
-    // If explicit/fallback Google email provided, sign in directly
-    if (email != null && email.trim().isNotEmpty) {
-      final trimmedEmail = email.trim().toLowerCase();
-      _currentUser = AuthUser(
-        uid: 'google_user_${trimmedEmail.hashCode.abs()}',
-        email: trimmedEmail,
-        displayName: trimmedEmail.contains('@')
-            ? trimmedEmail.split('@').first
-            : 'Google User',
-        isGuest: false,
+  Future<AuthUser> signInWithGoogle() async {
+    if (!_firebase.isConfigured) {
+      throw const AppFailure.auth(
+        code: 'auth_not_configured',
+        messageBn: 'এই সংস্করণে অনলাইন সাইন-ইন চালু নেই। অফলাইন আইন ভাণ্ডার থেকে উত্তর পাবেন।',
+        messageEn: 'Online sign-in is not available in this build. Answers come from the offline law pack.',
       );
-      _idToken = 'google_token_${_currentUser!.uid}';
-      await _saveSession(_currentUser!, _idToken!);
-      _authStateController.add(_currentUser);
-      return _currentUser!;
     }
-
+    GoogleSignInAccount? account;
     try {
-      // Disconnect or sign out previous cached Google credentials before prompt
-      // to ensure account picker dialog always appears
+      // Always show the account picker.
       try {
         await _googleSignIn.signOut();
       } catch (_) {}
-
-      final googleUser = await _googleSignIn.signIn().timeout(
-            const Duration(seconds: 45),
-            onTimeout: () => null,
-          );
-
-      if (googleUser == null) {
-        throw const AppFailure.auth(
-          messageBn: 'গুগল সাইন-ইন বাতিল করা হয়েছে।',
-          messageEn: 'Google sign-in was cancelled.',
-        );
-      }
-
-      final auth = await googleUser.authentication;
-      final resolvedToken = auth.idToken ?? idToken;
-      _idToken = resolvedToken;
-      _currentUser = AuthUser(
-        uid: googleUser.id,
-        email: googleUser.email,
-        displayName: googleUser.displayName ??
-            (googleUser.email.contains('@')
-                ? googleUser.email.split('@').first
-                : 'Google User'),
-        isGuest: false,
-      );
-      await _saveSession(_currentUser!, _idToken!);
-      _authStateController.add(_currentUser);
-      return _currentUser!;
-    } on AppFailure {
-      rethrow;
+      account = await _googleSignIn.signIn().timeout(const Duration(seconds: 60), onTimeout: () => null);
     } catch (e) {
-      AppLogger.e('Google Sign In error: $e');
-      final errStr = e.toString().toLowerCase();
-      final isConfigOrPlayServicesError = errStr.contains('10') ||
-          errStr.contains('12500') ||
-          errStr.contains('developer_error') ||
-          errStr.contains('sign_in_failed');
-
-      if (isConfigOrPlayServicesError) {
-        throw const AppFailure.auth(
-          messageBn:
-              'গুগল প্লে সার্ভিসে সমস্যা পাওয়া গেছে (কোড ১০)। অনুগ্রহ করে সরাসরি আপনার গুগল ইমেইল দিয়ে এগিয়ে যান।',
-          messageEn:
-              'Google Play Services configuration issue (Code 10). Please sign in directly with your Google account email.',
-        );
-      }
+      AppLogger.e('Google sign-in error: ${e.runtimeType}');
       throw const AppFailure.auth(
-        messageBn:
-            'গুগল সাইন-ইন সম্পন্ন করা যায়নি। অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ ও গুগল অ্যাকাউন্ট সেটিংস পরীক্ষা করুন।',
-        messageEn:
-            'Google sign-in failed. Please verify your internet and Google account settings.',
+        code: 'google_unavailable',
+        messageBn: 'গুগল সাইন-ইন এখন কাজ করছে না। ইমেইল ও পাসওয়ার্ড দিয়ে সাইন ইন করুন, অথবা পরে চেষ্টা করুন।',
+        messageEn: 'Google sign-in is not working right now. Please sign in with email and password, or try later.',
       );
     }
+    if (account == null) {
+      throw const AppFailure.auth(
+        code: 'google_cancelled',
+        messageBn: 'গুগল সাইন-ইন বাতিল করা হয়েছে।',
+        messageEn: 'Google sign-in was cancelled.',
+      );
+    }
+    final googleIdToken = (await account.authentication).idToken;
+    if (googleIdToken == null || googleIdToken.isEmpty) {
+      throw const AppFailure.auth(
+        code: 'google_no_token',
+        messageBn: 'গুগল থেকে যাচাইকৃত পরিচয় পাওয়া যায়নি। ইমেইল ও পাসওয়ার্ড দিয়ে সাইন ইন করুন।',
+        messageEn: 'Google did not return a verified identity. Please sign in with email and password.',
+      );
+    }
+    return _establish(await _firebase.signInWithGoogleIdToken(googleIdToken));
   }
 
   @override
   Future<AuthUser> continueAsGuest() async {
-    _idToken = null;
-    _currentUser = const AuthUser(
-      uid: 'guest_local_user',
-      displayName: 'অতিথি নাগরিক',
-      isGuest: true,
-    );
+    await _clearSession();
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('auth_signed_out', false);
-    await prefs.setString('auth_uid', _currentUser!.uid);
-    _authStateController.add(_currentUser);
-    return _currentUser!;
+    await prefs.setBool(_guestKey, true);
+    _setUser(_guest);
+    return _guest;
+  }
+
+  Future<void> _clearSession() async {
+    _session = null;
+    await _store.clear();
   }
 
   @override
   Future<void> signOut() async {
     try {
       await _googleSignIn.signOut();
-      await _googleSignIn.disconnect();
     } catch (_) {}
     await _clearSession();
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('auth_signed_out', true);
-    _idToken = null;
-    _currentUser = null;
-    _authStateController.add(null);
+    await prefs.remove(_guestKey);
+    _setUser(null);
   }
 
   @override
   Future<void> deleteAccount() async {
-    if (_currentUser != null && !_currentUser!.isGuest) {
+    final user = _currentUser;
+    if (user != null && !user.isGuest && _session != null) {
+      // Server first: if it fails, the citizen is told and nothing is silently "deleted".
+      await _client.delete('/api/user/account');
       try {
-        await _client.delete('/api/v1/user/account');
+        await _googleSignIn.disconnect();
       } catch (_) {}
     }
+    await LocalDataEraser.eraseAll();
     await signOut();
   }
 }

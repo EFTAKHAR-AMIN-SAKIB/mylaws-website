@@ -6,6 +6,7 @@ import '../../app/providers.dart';
 import '../../core/theme/theme_extension.dart';
 import '../../core/widgets/app_bar_shell.dart';
 import '../../core/widgets/confirm_sheet.dart';
+import '../../domain/models/app_failure.dart';
 import '../../domain/repositories/settings_repository.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -112,20 +113,33 @@ class SettingsScreen extends ConsumerWidget {
                                   ? 'অ্যাকাউন্ট মুছে ফেলবেন?'
                                   : 'Delete Account?',
                               description: isBn
-                                  ? 'আপনার অ্যাকাউন্ট এবং সমস্ত সার্ভার ডেটা স্থায়ীভাবে মুছে ফেলা হবে। এই কাজটি আর পূর্বাবস্থায় ফিরিয়ে আনা যাবে না।'
-                                  : 'Your account and all associated server data will be permanently deleted. This action cannot be undone.',
+                                  ? 'আপনার প্রশ্নের ইতিহাস, প্রোফাইল ও লগইন অ্যাকাউন্ট সার্ভার থেকে স্থায়ীভাবে মুছে যাবে। এই ফোনে সংরক্ষিত আলাপ ও খসড়াও মুছে যাবে। এটি আর ফেরানো যাবে না।'
+                                  : 'Your question history, profile and login will be permanently deleted from our server, along with the conversations and drafts saved on this phone. This cannot be undone.',
                               confirmLabel: isBn
                                   ? 'স্থায়ীভাবে মুছুন'
                                   : 'Delete Permanently',
                               isDestructive: true,
                             );
-                            if (confirmed) {
+                            if (!confirmed || !context.mounted) return;
+                            final messenger = ScaffoldMessenger.of(context);
+                            try {
                               await ref
                                   .read(authRepositoryProvider)
                                   .deleteAccount();
-                              if (context.mounted) {
-                                context.go('/auth');
-                              }
+                              messenger.showSnackBar(SnackBar(
+                                content: Text(isBn
+                                    ? 'আপনার অ্যাকাউন্ট ও তথ্য মুছে ফেলা হয়েছে।'
+                                    : 'Your account and data have been deleted.'),
+                              ));
+                              if (context.mounted) context.go('/auth');
+                            } on AppFailure catch (f) {
+                              // Never pretend it worked: say exactly what happened.
+                              messenger.showSnackBar(SnackBar(
+                                duration: const Duration(seconds: 8),
+                                content: Text(isBn
+                                    ? (f.messageBn ?? f.message)
+                                    : (f.messageEn ?? f.message)),
+                              ));
                             }
                           },
                           child: Text(

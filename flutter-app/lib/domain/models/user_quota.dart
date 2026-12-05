@@ -6,6 +6,10 @@ class UserQuota {
   final String? resetAt;
   final String? store;
 
+  /// False when the server has not told us the quota (guest, signed out, or never synced).
+  /// An unknown quota is never displayed as a number and never blocks the citizen.
+  final bool isKnown;
+
   const UserQuota({
     required this.dailyLimit,
     required this.usedToday,
@@ -13,14 +17,24 @@ class UserQuota {
     required this.canQuery,
     this.resetAt,
     this.store,
+    this.isKnown = true,
   });
+
+  const UserQuota.unknown()
+      : dailyLimit = 0,
+        usedToday = 0,
+        remaining = 0,
+        canQuery = true,
+        resetAt = null,
+        store = null,
+        isKnown = false;
 
   /// Fraction of daily quota remaining (0.0 to 1.0)
   double get progress =>
       dailyLimit > 0 ? (remaining / dailyLimit).clamp(0.0, 1.0) : 0.0;
 
   /// Whether the user has exhausted their questions today
-  bool get isExhausted => remaining <= 0 || !canQuery;
+  bool get isExhausted => isKnown && (remaining <= 0 || !canQuery);
 
   UserQuota copyWith({
     int? dailyLimit,
@@ -37,15 +51,17 @@ class UserQuota {
       canQuery: canQuery ?? this.canQuery,
       resetAt: resetAt ?? this.resetAt,
       store: store ?? this.store,
+      isKnown: isKnown,
     );
   }
 
   factory UserQuota.fromJson(Map<String, dynamic> json) {
     return UserQuota(
-      dailyLimit: json['dailyLimit'] as int? ?? 30,
-      usedToday: json['usedToday'] as int? ?? 0,
-      remaining: json['remaining'] as int? ?? 30,
+      dailyLimit: (json['dailyLimit'] as num?)?.toInt() ?? 0,
+      usedToday: (json['usedToday'] as num?)?.toInt() ?? 0,
+      remaining: (json['remaining'] as num?)?.toInt() ?? 0,
       canQuery: json['canQuery'] as bool? ?? true,
+      isKnown: json['isKnown'] as bool? ?? json['dailyLimit'] is num,
       resetAt: json['resetAt'] as String?,
       store: json['store'] as String?,
     );
@@ -58,5 +74,6 @@ class UserQuota {
         'canQuery': canQuery,
         if (resetAt != null) 'resetAt': resetAt,
         if (store != null) 'store': store,
+        if (!isKnown) 'isKnown': false,
       };
 }

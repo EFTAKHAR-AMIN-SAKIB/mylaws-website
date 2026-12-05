@@ -1,3 +1,5 @@
+// A local dev helper run from the terminal; printing is its output.
+// ignore_for_file: avoid_print
 import 'dart:io';
 
 void main(List<String> args) async {

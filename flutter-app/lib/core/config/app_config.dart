@@ -1,10 +1,29 @@
 /// Central application configuration for MyLaws
 class AppConfig {
-  /// Dedicated standalone Cloudflare API Worker endpoints
-  static const String localApiBaseUrl = 'http://127.0.0.1:8787';
-  static const String remoteApiBaseUrl =
+  /// The app uses the SAME backend as the website (one service for web and app):
+  /// /api/answer, /api/user/sync, /api/user/history, /api/user/account, /api/sources.
+  /// Override per build with --dart-define=API_BASE_URL=https://<preview>.vercel.app
+  static const String defaultApiBaseUrl = 'https://mylaws-bd.vercel.app';
+  static const String apiBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: defaultApiBaseUrl,
+  );
+
+  /// Firebase Web API key of the shared Firebase project, used only for the Firebase Auth REST
+  /// endpoints (sign-in, token refresh). It is a public project identifier (the website ships the
+  /// same value in its browser bundle), but it is still injected at build time and never committed:
+  /// --dart-define=FIREBASE_WEB_API_KEY=... (see docs/SECRETS_SETUP.md).
+  /// Without it the app works offline only and says so on the sign-in screen.
+  static const String firebaseWebApiKey =
+      String.fromEnvironment('FIREBASE_WEB_API_KEY');
+
+  static bool get isOnlineAuthConfigured => firebaseWebApiKey.isNotEmpty;
+
+  /// Deprecated standalone Worker backend (scripts/worker_api). Not used by any entrypoint:
+  /// it had no auth on /api/v1/answer, a fake quota and a fake account deletion.
+  @Deprecated('Use apiBaseUrl (website backend). Kept only for the migration note.')
+  static const String deprecatedWorkerApiBaseUrl =
       'https://mylaws-api.fork-x-master.workers.dev';
-  static const String apiBaseUrl = remoteApiBaseUrl;
 
   /// Maximum time the app will wait for Meta Model API online response
   /// before handing over to the on-device Local AI model.
