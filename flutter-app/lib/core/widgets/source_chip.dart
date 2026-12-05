@@ -81,12 +81,12 @@ class SourceChip extends StatelessWidget {
                     isDark ? const Color(0xFF26211C) : const Color(0xFFF6F0E6),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
-                  color: primaryColor.withOpacity(0.35),
+                  color: primaryColor.withValues(alpha: 0.35),
                   width: 1.2,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(isDark ? 0.2 : 0.04),
+                    color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
                     blurRadius: 4,
                     offset: const Offset(0, 2),
                   ),
@@ -97,7 +97,7 @@ class SourceChip extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(7),
                     decoration: BoxDecoration(
-                      color: primaryColor.withOpacity(0.12),
+                      color: primaryColor.withValues(alpha: 0.12),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
@@ -145,13 +145,13 @@ class SourceChip extends StatelessWidget {
                       color: (isDark
                               ? AppColors.darkVerified
                               : AppColors.lightVerified)
-                          .withOpacity(0.12),
+                          .withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
                         color: (isDark
                                 ? AppColors.darkVerified
                                 : AppColors.lightVerified)
-                            .withOpacity(0.35),
+                            .withValues(alpha: 0.35),
                       ),
                     ),
                     child: Row(
@@ -182,7 +182,7 @@ class SourceChip extends StatelessWidget {
                   Icon(
                     Icons.chevron_right_rounded,
                     size: 18,
-                    color: primaryColor.withOpacity(0.7),
+                    color: primaryColor.withValues(alpha: 0.7),
                   ),
                 ],
               ),
@@ -209,11 +209,11 @@ class SourceChip extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
             decoration: BoxDecoration(
               color: isDark
-                  ? const Color(0xFF382B18).withOpacity(0.4)
+                  ? const Color(0xFF382B18).withValues(alpha: 0.4)
                   : const Color(0xFFF4ECE0),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: bronzeColor.withOpacity(isDark ? 0.5 : 0.35),
+                color: bronzeColor.withValues(alpha: isDark ? 0.5 : 0.35),
                 width: 1.1,
               ),
             ),
@@ -236,7 +236,7 @@ class SourceChip extends StatelessWidget {
                 Icon(
                   Icons.arrow_forward_rounded,
                   size: 11.5,
-                  color: bronzeColor.withOpacity(0.7),
+                  color: bronzeColor.withValues(alpha: 0.7),
                 ),
               ],
             ),

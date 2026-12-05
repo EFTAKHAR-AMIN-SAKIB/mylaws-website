@@ -91,7 +91,7 @@ class GovernmentOffices extends Table {
   GovernmentOffices,
 ])
 class AppDatabase extends _$AppDatabase {
-  AppDatabase(QueryExecutor e) : super(e);
+  AppDatabase(super.e);
 
   @override
   int get schemaVersion => 1;

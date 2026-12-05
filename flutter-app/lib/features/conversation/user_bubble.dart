@@ -33,8 +33,8 @@ class UserBubble extends StatelessWidget {
           ),
           border: Border.all(
             color: isDark
-                ? AppColors.darkPrimary.withOpacity(0.3)
-                : AppColors.lightPrimary.withOpacity(0.3),
+                ? AppColors.darkPrimary.withValues(alpha: 0.3)
+                : AppColors.lightPrimary.withValues(alpha: 0.3),
             width: 0.8,
           ),
         ),

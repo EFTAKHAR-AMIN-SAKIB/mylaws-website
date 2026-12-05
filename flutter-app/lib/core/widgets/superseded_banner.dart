@@ -26,8 +26,8 @@ class _SupersededBannerState extends State<SupersededBanner> {
       margin: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
         color: isDark
-            ? AppColors.darkSurfaceVariant.withOpacity(0.5)
-            : AppColors.lightSurfaceVariant.withOpacity(0.6),
+            ? AppColors.darkSurfaceVariant.withValues(alpha: 0.5)
+            : AppColors.lightSurfaceVariant.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isDark

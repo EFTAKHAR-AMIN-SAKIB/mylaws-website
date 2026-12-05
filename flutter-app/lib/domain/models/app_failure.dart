@@ -49,16 +49,12 @@ class NetworkFailure extends AppFailure {
   const NetworkFailure({
     String message =
         'ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। আপনার লেখা সংরক্ষিত আছে।',
-    String? messageBn,
-    String? messageEn,
-    String? code,
-    String? requestId,
+    super.messageBn,
+    super.messageEn,
+    super.code,
+    super.requestId,
   }) : super(
           message: messageBn ?? message,
-          code: code,
-          requestId: requestId,
-          messageBn: messageBn,
-          messageEn: messageEn,
         );
 }
 
@@ -66,16 +62,12 @@ class AuthFailure extends AppFailure {
   const AuthFailure({
     String message =
         'আপনার লগইন সেশনের মেয়াদ শেষ হয়েছে। দয়া করে পুনরায় সাইন ইন করুন।',
-    String? messageBn,
-    String? messageEn,
-    String? code = 'AUTH_REQUIRED',
-    String? requestId,
+    super.messageBn,
+    super.messageEn,
+    super.code = 'AUTH_REQUIRED',
+    super.requestId,
   }) : super(
           message: messageBn ?? message,
-          code: code,
-          requestId: requestId,
-          messageBn: messageBn,
-          messageEn: messageEn,
         );
 }
 
@@ -86,18 +78,14 @@ class QuotaFailure extends AppFailure {
   const QuotaFailure({
     String message =
         'আজকের অনলাইন প্রশ্নের সীমা শেষ হয়েছে। ইনস্টল করা আইনের তথ্য ও খসড়া আগের মতোই ব্যবহার করতে পারবেন।',
-    String? messageBn,
-    String? messageEn,
-    String? code = 'DAILY_QUOTA_REACHED',
-    String? requestId,
+    super.messageBn,
+    super.messageEn,
+    super.code = 'DAILY_QUOTA_REACHED',
+    super.requestId,
     this.remaining = 0,
     this.resetAt,
   }) : super(
           message: messageBn ?? message,
-          code: code,
-          requestId: requestId,
-          messageBn: messageBn,
-          messageEn: messageEn,
         );
 }
 
@@ -105,16 +93,12 @@ class RateLimitFailure extends AppFailure {
   const RateLimitFailure({
     String message =
         'অল্প সময়ে অতিরিক্ত অনুরোধ পাঠানো হয়েছে। অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন।',
-    String? messageBn,
-    String? messageEn,
-    String? code = 'RATE_LIMITED',
-    String? requestId,
+    super.messageBn,
+    super.messageEn,
+    super.code = 'RATE_LIMITED',
+    super.requestId,
   }) : super(
           message: messageBn ?? message,
-          code: code,
-          requestId: requestId,
-          messageBn: messageBn,
-          messageEn: messageEn,
         );
 }
 
@@ -122,38 +106,34 @@ class ServiceUnavailableFailure extends AppFailure {
   const ServiceUnavailableFailure({
     String message =
         'এই মুহূর্তে অনলাইন সহায়তা পাওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।',
-    String? messageBn,
-    String? messageEn,
-    String? code = 'SERVICE_UNAVAILABLE',
-    String? requestId,
+    super.messageBn,
+    super.messageEn,
+    super.code = 'SERVICE_UNAVAILABLE',
+    super.requestId,
   }) : super(
           message: messageBn ?? message,
-          code: code,
-          requestId: requestId,
-          messageBn: messageBn,
-          messageEn: messageEn,
         );
 }
 
 class PackCorruptFailure extends AppFailure {
   const PackCorruptFailure({
-    String message =
+    super.message =
         'আইন ভাণ্ডার ফাইলটি ত্রুটিপূর্ণ পাওয়া গেছে। অনুগ্রহ করে পুনরায় ডাউনলোড করুন।',
-    String? code = 'PACK_CORRUPT',
-  }) : super(message: message, code: code);
+    super.code = 'PACK_CORRUPT',
+  });
 }
 
 class StorageFullFailure extends AppFailure {
   const StorageFullFailure({
-    String message = 'ফোনে পর্যাপ্ত মেমোরি খালি নেই।',
-    String? code = 'STORAGE_FULL',
-  }) : super(message: message, code: code);
+    super.message = 'ফোনে পর্যাপ্ত মেমোরি খালি নেই।',
+    super.code = 'STORAGE_FULL',
+  });
 }
 
 class MigrationFailure extends AppFailure {
   const MigrationFailure({
-    String message =
+    super.message =
         'পূর্ববর্তী অ্যাপের তথ্য রূপান্তর করা সম্ভব হয়নি। মূল ফাইল সুরক্ষিত রয়েছে।',
-    String? code = 'MIGRATION_FAILED',
-  }) : super(message: message, code: code);
+    super.code = 'MIGRATION_FAILED',
+  });
 }

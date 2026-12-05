@@ -25,7 +25,7 @@ class DraftPreviewPage extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.08),
+              color: Colors.black.withValues(alpha: 0.08),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -61,11 +61,11 @@ class DraftPreviewPage extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
                     color: document.isReadyToExport
-                        ? const Color(0xFF2E7D32).withOpacity(0.12)
+                        ? const Color(0xFF2E7D32).withValues(alpha: 0.12)
                         : (isDark
                                 ? const Color(0xFFFFB74D)
                                 : const Color(0xFFEF6C00))
-                            .withOpacity(0.12),
+                            .withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(

@@ -275,7 +275,7 @@ class ProfileQuotaPill extends StatelessWidget {
           color: isDark ? const Color(0xFF26201B) : const Color(0xFFF2ECE1),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: quotaColor.withOpacity(0.45),
+            color: quotaColor.withValues(alpha: 0.45),
             width: 1.1,
           ),
         ),

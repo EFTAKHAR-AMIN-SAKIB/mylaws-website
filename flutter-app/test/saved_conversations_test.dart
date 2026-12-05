@@ -8,116 +8,158 @@ import 'package:mylaws/core/services/saved_conversation_service.dart';
 import 'package:mylaws/core/theme/app_theme.dart';
 import 'package:mylaws/features/library/saved_conversations_screen.dart';
 
+/// Builds a conversation the way the app does: from what the citizen actually typed.
+ConversationState _conversation(String caseId, String question, String answer,
+    {int extraTurns = 0}) {
+  final now = DateTime(2026, 12, 1, 10);
+  return ConversationState(
+    caseId: caseId,
+    messages: [
+      ChatMessage(
+          id: '$caseId-u', role: 'user', text: question, timestamp: now),
+      ChatMessage(
+          id: '$caseId-a', role: 'assistant', text: answer, timestamp: now),
+      for (var i = 0; i < extraTurns; i++)
+        ChatMessage(
+          id: '$caseId-x$i',
+          role: i.isEven ? 'user' : 'assistant',
+          text: 'turn $i',
+          timestamp: now,
+        ),
+    ],
+  );
+}
+
+Widget _app() => ProviderScope(
+      child: MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: const SavedConversationsScreen(),
+      ),
+    );
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
+    SavedConversationService.resetCacheForTest();
   });
 
-  group('SavedConversationService Tests', () {
-    test('Starts with an empty history for a new user (no invented sample cases)', () async {
+  group('SavedConversationService', () {
+    test(
+        'starts with an empty history for a new user (no invented sample cases)',
+        () async {
       final list = await SavedConversationService.getConversations();
       expect(list, isEmpty);
     });
 
-    test('Persists and updates conversation state', () async {
-      final initial = await SavedConversationService.getConversations();
-      final initialCount = initial.length;
-
-      final testState = ConversationState(
-        caseId: 'test_case_999',
-        messages: [
-          ChatMessage(
-            id: 'm1',
-            role: 'user',
-            text: 'জমি খারিজের আবেদন কীভাবে করতে হয়?',
-            timestamp: DateTime.now(),
-          ),
-          ChatMessage(
-            id: 'm2',
-            role: 'assistant',
-            text: 'ই-নামজারি সেবার মাধ্যমে অনলাইনে আবেদন করতে হয়।',
-            timestamp: DateTime.now(),
-          ),
-        ],
+    test('persists and updates conversation state', () async {
+      await SavedConversationService.saveConversation(
+        _conversation('test_case_999', 'জমি খারিজের আবেদন কীভাবে করতে হয়?',
+            'ই-নামজারি সেবার মাধ্যমে অনলাইনে আবেদন করতে হয়।'),
       );
 
-      await SavedConversationService.saveConversation(testState);
+      // Read back from storage, not from the in-memory cache.
+      SavedConversationService.resetCacheForTest();
       final updated = await SavedConversationService.getConversations();
 
-      expect(updated.length, initialCount + 1);
-      final saved = updated.firstWhere((c) => c.id == 'test_case_999');
+      expect(updated.length, 1);
+      final saved = updated.single;
+      expect(saved.id, 'test_case_999');
       expect(saved.title, contains('জমি খারিজের'));
       expect(saved.turnCount, 2);
     });
 
-    test('Deletes conversation by ID', () async {
-      final list = await SavedConversationService.getConversations();
-      final target = list.first;
+    test('deletes a conversation by id', () async {
+      await SavedConversationService.saveConversation(
+        _conversation('a', 'Question A about wages', 'Answer A'),
+      );
+      await SavedConversationService.saveConversation(
+        _conversation('b', 'Question B about land', 'Answer B'),
+      );
 
-      await SavedConversationService.deleteConversation(target.id);
+      await SavedConversationService.deleteConversation('a');
+      SavedConversationService.resetCacheForTest();
       final afterDelete = await SavedConversationService.getConversations();
 
-      expect(afterDelete.any((c) => c.id == target.id), false);
+      expect(afterDelete.map((c) => c.id), ['b']);
     });
   });
 
-  group('SavedConversationsScreen Widget Tests', () {
-    testWidgets('Renders app bar, search bar, and conversation cards',
+  group('SavedConversationsScreen', () {
+    testWidgets('a new user sees an empty state, not sample conversations',
         (tester) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: const SavedConversationsScreen(),
-          ),
-        ),
-      );
-
+      await tester.pumpWidget(_app());
       await tester.pumpAndSettle();
 
-      // App bar title in English by default
       expect(find.text('Saved Conversations'), findsOneWidget);
-
-      // Search bar
-      expect(find.byType(TextField), findsOneWidget);
-      expect(find.text('Search conversations...'), findsOneWidget);
-
-      // Conversation cards
       expect(
-          find.text('মোবাইল ফোন হারানোর সাধারণ ডায়েরি (GD)'), findsOneWidget);
-      expect(find.text('বকেয়া বেতন ও শ্রম আদালত অভিযোগ'), findsOneWidget);
-      expect(find.text('4 turns'), findsOneWidget);
-      expect(find.text('6 turns'), findsOneWidget);
+          find.byKey(const Key('saved_conversations_empty')), findsOneWidget);
+      expect(find.text('No saved conversations yet'), findsOneWidget);
+      expect(find.text('Start a new conversation'), findsOneWidget);
+      expect(find.byType(Card), findsNothing);
+      // The removed fixture titles must never come back.
+      expect(find.text('মোবাইল ফোন হারানোর সাধারণ ডায়েরি (GD)'), findsNothing);
+      expect(find.text('বকেয়া বেতন ও শ্রম আদালত অভিযোগ'), findsNothing);
     });
 
-    testWidgets('Live search filters conversations accurately', (tester) async {
-      await tester.pumpWidget(
-        ProviderScope(
-          child: MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: const SavedConversationsScreen(),
-          ),
-        ),
-      );
+    testWidgets('renders the user\'s own saved conversations', (tester) async {
+      await tester.runAsync(() async {
+        await SavedConversationService.saveConversation(
+          _conversation('gd', 'আমার মোবাইল হারিয়েছে, জিডি করব কীভাবে?',
+              'থানায় জিডি করা যায়।',
+              extraTurns: 2),
+        );
+        await SavedConversationService.saveConversation(
+          _conversation(
+              'wage',
+              'মালিক তিন মাসের বেতন দিচ্ছে না, শ্রম আদালতে যাব?',
+              'শ্রম আদালতে মামলা করা যায়।'),
+        );
+      });
 
+      await tester.pumpWidget(_app());
       await tester.pumpAndSettle();
 
-      // Search for 'শ্রম'
+      expect(find.byType(TextField), findsOneWidget);
+      expect(find.text('Search conversations...'), findsOneWidget);
+      expect(find.byType(Card), findsNWidgets(2));
+      expect(
+          find.text('আমার মোবাইল হারিয়েছে, জিডি করব কীভাবে?'), findsOneWidget);
+      expect(find.text('4 turns'), findsOneWidget);
+      expect(find.text('2 turns'), findsOneWidget);
+    });
+
+    testWidgets('live search filters conversations and can be cleared',
+        (tester) async {
+      await tester.runAsync(() async {
+        await SavedConversationService.saveConversation(
+          _conversation('gd', 'মোবাইল হারানোর জিডি', 'থানায় জিডি করা যায়।'),
+        );
+        await SavedConversationService.saveConversation(
+          _conversation('wage', 'বকেয়া বেতন ও শ্রম আদালত',
+              'শ্রম আদালতে মামলা করা যায়।'),
+        );
+      });
+
+      await tester.pumpWidget(_app());
+      await tester.pumpAndSettle();
+
       await tester.enterText(find.byType(TextField), 'শ্রম');
       await tester.pumpAndSettle();
+      expect(find.text('বকেয়া বেতন ও শ্রম আদালত'), findsOneWidget);
+      expect(find.text('মোবাইল হারানোর জিডি'), findsNothing);
 
-      expect(find.text('বকেয়া বেতন ও শ্রম আদালত অভিযোগ'), findsOneWidget);
-      expect(find.text('মোবাইল ফোন হারানোর সাধারণ ডায়েরি (GD)'), findsNothing);
+      await tester.enterText(find.byType(TextField), 'zzz-not-there');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('saved_conversations_no_results')),
+          findsOneWidget);
+      expect(find.byKey(const Key('saved_conversations_empty')), findsNothing);
 
-      // Clear search
       await tester.tap(find.byIcon(Icons.clear));
       await tester.pumpAndSettle();
-
-      expect(
-          find.text('মোবাইল ফোন হারানোর সাধারণ ডায়েরি (GD)'), findsOneWidget);
-      expect(find.text('বকেয়া বেতন ও শ্রম আদালত অভিযোগ'), findsOneWidget);
+      expect(find.text('মোবাইল হারানোর জিডি'), findsOneWidget);
+      expect(find.text('বকেয়া বেতন ও শ্রম আদালত'), findsOneWidget);
     });
   });
 }

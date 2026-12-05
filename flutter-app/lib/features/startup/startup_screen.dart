@@ -15,7 +15,7 @@ class StartupScreen extends ConsumerStatefulWidget {
 }
 
 class _StartupScreenState extends ConsumerState<StartupScreen> {
-  bool _isMigrating = false;
+  final bool _isMigrating = false;
 
   @override
   void initState() {

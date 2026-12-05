@@ -150,55 +150,23 @@ class _SavedConversationsScreenState
                       child: CircularProgressIndicator(strokeWidth: 2.5),
                     )
                   : filtered.isEmpty
-                      ? Center(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 32),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(Icons.forum_outlined,
-                                    size: 52, color: ext.outlineVariant),
-                                const SizedBox(height: 14),
-                                Text(
-                                  isBn
-                                      ? 'কোনো সংরক্ষিত আলাপ পাওয়া যায়নি'
-                                      : 'No saved conversations found',
-                                  style: theme.textTheme.titleSmall?.copyWith(
-                                    color: ext.onSurfaceVariant,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  isBn
-                                      ? 'নতুন আইনি অনুসন্ধান শুরু করুন, আপনার কথোপকথন স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।'
-                                      : 'Start a legal inquiry, and your conversation will be securely saved here.',
-                                  textAlign: TextAlign.center,
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: ext.onSurfaceVariant
-                                        .withValues(alpha: 0.8),
-                                  ),
-                                ),
-                                const SizedBox(height: 20),
-                                ElevatedButton.icon(
-                                  onPressed: () {
-                                    ref
-                                        .read(conversationProvider.notifier)
-                                        .startNewConversation();
-                                    context.go('/');
-                                  },
-                                  icon: const Icon(Icons.add_comment_rounded,
-                                      size: 18),
-                                  label: Text(
-                                    isBn
-                                        ? 'নতুন আলাপ শুরু করুন'
-                                        : 'Start New Conversation',
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        )
+                      ? (_conversations.isEmpty
+                          ? _EmptyHistory(
+                              isBn: isBn,
+                              onStart: () {
+                                ref
+                                    .read(conversationProvider.notifier)
+                                    .startNewConversation();
+                                context.go('/');
+                              },
+                            )
+                          : _NoSearchResults(
+                              isBn: isBn,
+                              onClear: () {
+                                _searchController.clear();
+                                setState(() => _searchQuery = '');
+                              },
+                            ))
                       : RefreshIndicator(
                           onRefresh: _loadConversations,
                           child: ListView.separated(
@@ -249,7 +217,7 @@ class _SavedConversationsScreenState
                                               color: ext.onSurfaceVariant,
                                               padding: EdgeInsets.zero,
                                               constraints: const BoxConstraints(
-                                                  minWidth: 32, minHeight: 32),
+                                                  minWidth: 48, minHeight: 48),
                                               tooltip: isBn
                                                   ? 'মুছে ফেলুন'
                                                   : 'Delete',
@@ -320,6 +288,106 @@ class _SavedConversationsScreenState
                             },
                           ),
                         ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// First-run state: a new user has no history. It must never be filled with sample cases.
+class _EmptyHistory extends StatelessWidget {
+  const _EmptyHistory({required this.isBn, required this.onStart});
+
+  final bool isBn;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final ext = context.appTheme;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+        child: Column(
+          key: const Key('saved_conversations_empty'),
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.forum_outlined, size: 52, color: ext.outlineVariant),
+            const SizedBox(height: 14),
+            Text(
+              isBn
+                  ? 'এখনো কোনো সংরক্ষিত আলাপ নেই'
+                  : 'No saved conversations yet',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: ext.onSurface,
+                fontWeight: FontWeight.w600,
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              isBn
+                  ? 'আপনার সমস্যার কথা লিখে প্রশ্ন করুন। আপনার আলাপ শুধু এই ফোনেই সংরক্ষিত থাকবে।'
+                  : 'Ask about your problem. Your conversations are saved on this phone only.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: ext.onSurfaceVariant,
+                height: 1.6,
+              ),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: onStart,
+              icon: const Icon(Icons.add_comment_rounded, size: 18),
+              label: Text(
+                  isBn ? 'নতুন আলাপ শুরু করুন' : 'Start a new conversation'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NoSearchResults extends StatelessWidget {
+  const _NoSearchResults({required this.isBn, required this.onClear});
+
+  final bool isBn;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final ext = context.appTheme;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          key: const Key('saved_conversations_no_results'),
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.search_off_rounded, size: 44, color: ext.outlineVariant),
+            const SizedBox(height: 12),
+            Text(
+              isBn
+                  ? 'এই শব্দে কোনো আলাপ পাওয়া যায়নি'
+                  : 'No conversations match your search',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: ext.onSurfaceVariant,
+                fontWeight: FontWeight.w600,
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextButton(
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: onClear,
+              child: Text(isBn ? 'খোঁজা মুছুন' : 'Clear search'),
             ),
           ],
         ),

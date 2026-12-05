@@ -48,7 +48,7 @@ class SettingsScreen extends ConsumerWidget {
                   Row(
                     children: [
                       CircleAvatar(
-                        backgroundColor: ext.primary.withOpacity(0.15),
+                        backgroundColor: ext.primary.withValues(alpha: 0.15),
                         child: Icon(Icons.person, color: ext.primary),
                       ),
                       const SizedBox(width: 14),
@@ -151,59 +151,49 @@ class SettingsScreen extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: ext.outlineVariant),
               ),
-              child: Column(
-                children: [
-                  RadioListTile<AppThemeMode>(
-                    title: Text(isBn ? 'সিস্টেম ডিফল্ট' : 'System Default'),
-                    value: AppThemeMode.system,
-                    groupValue: settings.themeMode,
-                    activeColor: ext.primary,
-                    onChanged: (val) {
-                      if (val != null) {
-                        ref.read(settingsProvider.notifier).setTheme(val);
-                      }
-                    },
-                  ),
-                  RadioListTile<AppThemeMode>(
-                    title: Text(isBn ? 'লাইট থিম' : 'Light Theme'),
-                    value: AppThemeMode.light,
-                    groupValue: settings.themeMode,
-                    activeColor: ext.primary,
-                    onChanged: (val) {
-                      if (val != null) {
-                        ref.read(settingsProvider.notifier).setTheme(val);
-                      }
-                    },
-                  ),
-                  RadioListTile<AppThemeMode>(
-                    title: Text(isBn ? 'ডার্ক থিম' : 'Dark Theme'),
-                    value: AppThemeMode.dark,
-                    groupValue: settings.themeMode,
-                    activeColor: ext.primary,
-                    onChanged: (val) {
-                      if (val != null) {
-                        ref.read(settingsProvider.notifier).setTheme(val);
-                      }
-                    },
-                  ),
-                  const Divider(height: 1),
-                  SwitchListTile(
-                    title:
-                        Text(isBn ? 'বড় হরফ (সহজ পাঠ্য)' : 'Larger Text Mode'),
-                    subtitle: Text(
-                      isBn
-                          ? 'আইনি ধারা ও খসড়ায় লেখার আকার বড় করুন'
-                          : 'Increase reading font size',
+              child: RadioGroup<AppThemeMode>(
+                groupValue: settings.themeMode,
+                onChanged: (val) {
+                  if (val != null) {
+                    ref.read(settingsProvider.notifier).setTheme(val);
+                  }
+                },
+                child: Column(
+                  children: [
+                    RadioListTile<AppThemeMode>(
+                      title: Text(isBn ? 'সিস্টেম ডিফল্ট' : 'System Default'),
+                      value: AppThemeMode.system,
+                      activeColor: ext.primary,
                     ),
-                    value: settings.largerText,
-                    activeColor: ext.primary,
-                    onChanged: (val) {
-                      ref
-                          .read(settingsProvider.notifier)
-                          .update(settings.copyWith(largerText: val));
-                    },
-                  ),
-                ],
+                    RadioListTile<AppThemeMode>(
+                      title: Text(isBn ? 'লাইট থিম' : 'Light Theme'),
+                      value: AppThemeMode.light,
+                      activeColor: ext.primary,
+                    ),
+                    RadioListTile<AppThemeMode>(
+                      title: Text(isBn ? 'ডার্ক থিম' : 'Dark Theme'),
+                      value: AppThemeMode.dark,
+                      activeColor: ext.primary,
+                    ),
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      title: Text(
+                          isBn ? 'বড় হরফ (সহজ পাঠ্য)' : 'Larger Text Mode'),
+                      subtitle: Text(
+                        isBn
+                            ? 'আইনি ধারা ও খসড়ায় লেখার আকার বড় করুন'
+                            : 'Increase reading font size',
+                      ),
+                      value: settings.largerText,
+                      activeThumbColor: ext.primary,
+                      onChanged: (val) {
+                        ref
+                            .read(settingsProvider.notifier)
+                            .update(settings.copyWith(largerText: val));
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 24),
@@ -220,33 +210,29 @@ class SettingsScreen extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: ext.outlineVariant),
               ),
-              child: Column(
-                children: [
-                  RadioListTile<String>(
-                    title: const Text('বাংলা (Bangla)'),
-                    subtitle: const Text('নম্র "আপনি" সম্বোধন'),
-                    value: 'bn',
-                    groupValue: settings.appLanguage,
-                    activeColor: ext.primary,
-                    onChanged: (val) {
-                      if (val != null) {
-                        ref.read(settingsProvider.notifier).setLocale(val);
-                      }
-                    },
-                  ),
-                  RadioListTile<String>(
-                    title: const Text('English'),
-                    subtitle: const Text('Plain legal English'),
-                    value: 'en',
-                    groupValue: settings.appLanguage,
-                    activeColor: ext.primary,
-                    onChanged: (val) {
-                      if (val != null) {
-                        ref.read(settingsProvider.notifier).setLocale(val);
-                      }
-                    },
-                  ),
-                ],
+              child: RadioGroup<String>(
+                groupValue: settings.appLanguage,
+                onChanged: (val) {
+                  if (val != null) {
+                    ref.read(settingsProvider.notifier).setLocale(val);
+                  }
+                },
+                child: Column(
+                  children: [
+                    RadioListTile<String>(
+                      title: const Text('বাংলা (Bangla)'),
+                      subtitle: const Text('নম্র "আপনি" সম্বোধন'),
+                      value: 'bn',
+                      activeColor: ext.primary,
+                    ),
+                    RadioListTile<String>(
+                      title: const Text('English'),
+                      subtitle: const Text('Plain legal English'),
+                      value: 'en',
+                      activeColor: ext.primary,
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 24),
@@ -275,7 +261,7 @@ class SettingsScreen extends ConsumerWidget {
                           : 'Download packages only when connected to Wi-Fi',
                     ),
                     value: settings.wifiOnly,
-                    activeColor: ext.primary,
+                    activeThumbColor: ext.primary,
                     onChanged: (val) {
                       ref
                           .read(settingsProvider.notifier)
@@ -293,7 +279,7 @@ class SettingsScreen extends ConsumerWidget {
                           : 'Keep statutory provisions automatically current',
                     ),
                     value: settings.autoUpdateLaws,
-                    activeColor: ext.primary,
+                    activeThumbColor: ext.primary,
                     onChanged: (val) {
                       ref
                           .read(settingsProvider.notifier)
@@ -311,7 +297,7 @@ class SettingsScreen extends ConsumerWidget {
                           : 'Prioritize local SQLite database when available',
                     ),
                     value: settings.preferOffline,
-                    activeColor: ext.primary,
+                    activeThumbColor: ext.primary,
                     onChanged: (val) {
                       ref
                           .read(settingsProvider.notifier)

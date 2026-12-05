@@ -164,7 +164,7 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.06),
+                      color: Colors.black.withValues(alpha: 0.06),
                       blurRadius: 4,
                       offset: const Offset(0, 1),
                     ),
@@ -280,7 +280,7 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: bronzePrimary.withOpacity(0.35)),
+            border: Border.all(color: bronzePrimary.withValues(alpha: 0.35)),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -288,7 +288,7 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: bronzePrimary.withOpacity(0.15),
+                  color: bronzePrimary.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
                 child:
@@ -397,10 +397,10 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 3.5),
                             decoration: BoxDecoration(
-                              color: bronzePrimary.withOpacity(0.12),
+                              color: bronzePrimary.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(6),
                               border: Border.all(
-                                color: bronzePrimary.withOpacity(0.3),
+                                color: bronzePrimary.withValues(alpha: 0.3),
                                 width: 0.8,
                               ),
                             ),
@@ -428,7 +428,7 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
-                              color: ext.onSurfaceVariant.withOpacity(0.6),
+                              color: ext.onSurfaceVariant.withValues(alpha: 0.6),
                             ),
                           ),
                         ],
@@ -490,7 +490,7 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
                           style: OutlinedButton.styleFrom(
                             foregroundColor: bronzePrimary,
                             side: BorderSide(
-                              color: bronzePrimary.withOpacity(0.8),
+                              color: bronzePrimary.withValues(alpha: 0.8),
                               width: 1.2,
                             ),
                             padding: const EdgeInsets.symmetric(vertical: 10),
@@ -541,7 +541,7 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
         backgroundColor: Colors.transparent,
         selectedColor: bronzePrimary,
         side: BorderSide(
-          color: isSelected ? bronzePrimary : bronzePrimary.withOpacity(0.35),
+          color: isSelected ? bronzePrimary : bronzePrimary.withValues(alpha: 0.35),
           width: 1,
         ),
         shape: RoundedRectangleBorder(
@@ -592,7 +592,7 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
                   Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: bronzePrimary.withOpacity(0.12),
+                      color: bronzePrimary.withValues(alpha: 0.12),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
@@ -689,7 +689,7 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
-                              color: bronzePrimary.withOpacity(0.12),
+                              color: bronzePrimary.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Row(
@@ -716,8 +716,8 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
                                 horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
                               color: isReviewed
-                                  ? ext.verified.withOpacity(0.15)
-                                  : ext.secondary.withOpacity(0.15),
+                                  ? ext.verified.withValues(alpha: 0.15)
+                                  : ext.secondary.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Row(

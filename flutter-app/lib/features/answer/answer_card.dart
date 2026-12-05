@@ -1081,7 +1081,7 @@ class _AnswerCardState extends State<AnswerCard> {
         decoration: BoxDecoration(
           color: isDark ? const Color(0xFF3B1E1E) : const Color(0xFFFFF0F0),
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.lightError.withOpacity(0.5)),
+          border: Border.all(color: AppColors.lightError.withValues(alpha: 0.5)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1183,11 +1183,7 @@ class _AnswerCardState extends State<AnswerCard> {
     // Contextual Source Validation & Alignment:
     // If backend returned incongruent arrest/remand or arms guidelines due to generic default categories,
     // dynamically align sources with authoritative Bangladesh statutory provisions for the specific citizen situation.
-    final fullTextContext = ((widget.response.plainLanguageExplanation?.meaning ?? '') +
-            ' ' +
-            (widget.response.problemSummary?.understanding ?? '') +
-            ' ' +
-            (widget.response.problemSummary?.identifiedIssue ?? ''))
+    final fullTextContext = ('${widget.response.plainLanguageExplanation?.meaning ?? ''} ${widget.response.problemSummary?.understanding ?? ''} ${widget.response.problemSummary?.identifiedIssue ?? ''}')
         .toLowerCase();
 
     final isSimOrTelecomIssue = fullTextContext.contains('সিম') ||
@@ -1403,7 +1399,7 @@ class _AnswerCardState extends State<AnswerCard> {
           border: Border.all(color: cardBorder, width: 1.2),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(isDark ? 0.28 : 0.04),
+              color: Colors.black.withValues(alpha: isDark ? 0.28 : 0.04),
               blurRadius: 10,
               offset: const Offset(0, 3),
             ),
@@ -1425,7 +1421,7 @@ class _AnswerCardState extends State<AnswerCard> {
             Divider(
               height: 22,
               thickness: 1,
-              color: cardBorder.withOpacity(0.65),
+              color: cardBorder.withValues(alpha: 0.65),
             ),
 
             // Empathetic Header Card with issueTitle & understanding
@@ -1629,7 +1625,7 @@ class _AnswerCardState extends State<AnswerCard> {
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: bronzePrimary
-                                .withOpacity(_sourcesExpanded ? 0.6 : 0.35),
+                                .withValues(alpha: _sourcesExpanded ? 0.6 : 0.35),
                             width: 1.1,
                           ),
                         ),
@@ -1675,7 +1671,7 @@ class _AnswerCardState extends State<AnswerCard> {
                               : const Color(0xFFFAF7F0),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: bronzePrimary.withOpacity(0.25),
+                            color: bronzePrimary.withValues(alpha: 0.25),
                             width: 1.0,
                           ),
                         ),
@@ -1717,7 +1713,7 @@ class _AnswerCardState extends State<AnswerCard> {
                             : const Color(0xFFFBF4E7),
                         borderRadius: BorderRadius.circular(10),
                         border:
-                            Border.all(color: bronzePrimary.withOpacity(0.35)),
+                            Border.all(color: bronzePrimary.withValues(alpha: 0.35)),
                       ),
                       child: Row(
                         children: [
@@ -1947,7 +1943,7 @@ class _AnswerCardState extends State<AnswerCard> {
                               ),
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(
-                                color: bronzePrimary.withOpacity(0.4),
+                                color: bronzePrimary.withValues(alpha: 0.4),
                                 width: 1.2,
                               ),
                             ),
@@ -1973,7 +1969,7 @@ class _AnswerCardState extends State<AnswerCard> {
                                       padding: const EdgeInsets.all(6),
                                       margin: const EdgeInsets.only(top: 2),
                                       decoration: BoxDecoration(
-                                        color: bronzePrimary.withOpacity(0.15),
+                                        color: bronzePrimary.withValues(alpha: 0.15),
                                         shape: BoxShape.circle,
                                       ),
                                       child: Icon(
@@ -2063,7 +2059,7 @@ class _AnswerCardState extends State<AnswerCard> {
                     style: TextStyle(
                       fontSize: 11,
                       fontStyle: FontStyle.italic,
-                      color: secondaryTextColor.withOpacity(0.8),
+                      color: secondaryTextColor.withValues(alpha: 0.8),
                     ),
                   ),
                 ],
@@ -2101,12 +2097,12 @@ class _AnswerCardState extends State<AnswerCard> {
             color: isDark ? const Color(0xFF26201B) : const Color(0xFFF2ECE1),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: bronzePrimary.withOpacity(0.4),
+              color: bronzePrimary.withValues(alpha: 0.4),
               width: 1.1,
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(isDark ? 0.25 : 0.05),
+                color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.05),
                 blurRadius: 4,
                 offset: const Offset(0, 1.5),
               ),
@@ -2292,7 +2288,7 @@ class _AnswerCardState extends State<AnswerCard> {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(isDark ? 0.25 : 0.12),
+                          color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.12),
                           blurRadius: 4,
                           offset: const Offset(0, 1.5),
                         ),

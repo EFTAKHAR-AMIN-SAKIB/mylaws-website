@@ -69,9 +69,6 @@ class _ComposerState extends State<Composer> {
     final showCounter = text.length > 2500;
 
     final warmSurface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final borderUnfocused =
-        isDark ? AppColors.darkOutline : AppColors.subtleGridBorder;
-    final goldAccent = isDark ? AppColors.darkGold : AppColors.antiqueGold;
 
     return SafeArea(
       top: false,

@@ -209,7 +209,7 @@ class _SourcesLibraryScreenState extends ConsumerState<SourcesLibraryScreen> {
                     selected: isSelected,
                     onSelected: (_) =>
                         setState(() => _selectedCategory = cat['key']!),
-                    selectedColor: ext.primary.withOpacity(0.18),
+                    selectedColor: ext.primary.withValues(alpha: 0.18),
                     labelStyle: TextStyle(
                       color: isSelected ? ext.primary : ext.onSurfaceVariant,
                       fontWeight:
@@ -265,7 +265,7 @@ class _SourcesLibraryScreenState extends ConsumerState<SourcesLibraryScreen> {
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 8, vertical: 3),
                                         decoration: BoxDecoration(
-                                          color: ext.primary.withOpacity(0.12),
+                                          color: ext.primary.withValues(alpha: 0.12),
                                           borderRadius:
                                               BorderRadius.circular(6),
                                         ),

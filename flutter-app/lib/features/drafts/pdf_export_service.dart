@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -150,7 +149,7 @@ class PdfExportService {
             child: pw.Text(
               trimmed,
               textAlign: pw.TextAlign.center,
-              style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 13),
+              style: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 13),
             ),
           ),
         );
@@ -164,7 +163,7 @@ class PdfExportService {
             child: pw.Text(
               trimmed,
               textAlign: pw.TextAlign.center,
-              style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11),
+              style: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11),
             ),
           ),
         );
@@ -178,7 +177,7 @@ class PdfExportService {
             child: pw.Text(
               '— বনাম —',
               textAlign: pw.TextAlign.center,
-              style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11),
+              style: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11),
             ),
           ),
         );
@@ -197,7 +196,7 @@ class PdfExportService {
             child: pw.Text(
               trimmed,
               style:
-                  pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10.5),
+                  const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10.5),
             ),
           ),
         );
@@ -209,7 +208,7 @@ class PdfExportService {
             padding: const pw.EdgeInsets.only(bottom: 8),
             child: pw.Text(
               trimmed,
-              style: pw.TextStyle(
+              style: const pw.TextStyle(
                   fontWeight: pw.FontWeight.bold,
                   fontSize: 10,
                   color: PdfColors.grey800),
@@ -246,7 +245,7 @@ class PdfExportService {
                 trimmed,
                 textAlign: pw.TextAlign.right,
                 style:
-                    pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
+                    const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
               ),
             ),
           ),
@@ -285,7 +284,7 @@ class PdfExportService {
 
       // Recipient & Office
       pw.Text('বরাবর,',
-          style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11)),
+          style: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11)),
       pw.SizedBox(height: 4),
       pw.Text(draft.recipient, style: const pw.TextStyle(fontSize: 11)),
       if (draft.officeName.isNotEmpty && draft.officeName != draft.recipient) ...[
@@ -299,7 +298,7 @@ class PdfExportService {
         padding: const pw.EdgeInsets.symmetric(vertical: 4),
         child: pw.Text(
           'বিষয়: ${draft.subject}',
-          style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11),
+          style: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11),
         ),
       ),
       pw.SizedBox(height: 14),
@@ -319,14 +318,14 @@ class PdfExportService {
       if (draft.facts.isNotEmpty) ...[
         pw.Text(
           'ঘটনাবলির সারসংক্ষেপ:',
-          style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
+          style: const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
         ),
         pw.SizedBox(height: 6),
         pw.TableHelper.fromTextArray(
           headers: ['বিষয় / বিবরণ', 'তথ্য'],
           data: draft.facts.map((f) => [f.label, f.value]).toList(),
           headerStyle:
-              pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
+              const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
           cellStyle: const pw.TextStyle(fontSize: 9),
           headerDecoration: const pw.BoxDecoration(color: PdfColors.grey200),
           cellHeight: 20,
@@ -357,7 +356,7 @@ class PdfExportService {
                     draft.applicantName.isNotEmpty
                         ? draft.applicantName
                         : '[আবেদনকারীর নাম ও স্বাক্ষর]',
-                    style: pw.TextStyle(
+                    style: const pw.TextStyle(
                         fontWeight: pw.FontWeight.bold, fontSize: 10),
                   ),
                   if (draft.applicantPhone.isNotEmpty)

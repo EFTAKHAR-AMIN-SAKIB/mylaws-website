@@ -261,14 +261,14 @@ class OnlineAuthRepository implements AuthRepository {
           errStr.contains('sign_in_failed');
 
       if (isConfigOrPlayServicesError) {
-        throw AppFailure.auth(
+        throw const AppFailure.auth(
           messageBn:
               'গুগল প্লে সার্ভিসে সমস্যা পাওয়া গেছে (কোড ১০)। অনুগ্রহ করে সরাসরি আপনার গুগল ইমেইল দিয়ে এগিয়ে যান।',
           messageEn:
               'Google Play Services configuration issue (Code 10). Please sign in directly with your Google account email.',
         );
       }
-      throw AppFailure.auth(
+      throw const AppFailure.auth(
         messageBn:
             'গুগল সাইন-ইন সম্পন্ন করা যায়নি। অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ ও গুগল অ্যাকাউন্ট সেটিংস পরীক্ষা করুন।',
         messageEn:

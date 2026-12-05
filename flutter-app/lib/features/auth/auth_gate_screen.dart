@@ -370,7 +370,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                       splashColor: isDark ? Colors.white10 : Colors.black12,
                       highlightColor: isDark
                           ? Colors.white12
-                          : Colors.black.withOpacity(0.04),
+                          : Colors.black.withValues(alpha: 0.04),
                       child: Container(
                         height: 52,
                         decoration: BoxDecoration(
@@ -386,7 +386,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black
-                                  .withOpacity(isDark ? 0.25 : 0.06),
+                                  .withValues(alpha: isDark ? 0.25 : 0.06),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),

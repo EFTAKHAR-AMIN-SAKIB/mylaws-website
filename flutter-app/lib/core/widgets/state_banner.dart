@@ -57,7 +57,7 @@ class StateBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: textCol.withOpacity(0.3)),
+        border: Border.all(color: textCol.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [

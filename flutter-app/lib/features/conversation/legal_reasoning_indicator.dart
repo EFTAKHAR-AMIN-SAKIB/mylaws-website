@@ -161,7 +161,7 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
         border: Border.all(color: cardBorder, width: 1.2),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(isDark ? 0.3 : 0.04),
+            color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.04),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -317,7 +317,7 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
           height: 3.5,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: bronzePrimary.withOpacity(0.12),
+            color: bronzePrimary.withValues(alpha: 0.12),
           ),
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -335,9 +335,9 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
                         gradient: LinearGradient(
                           colors: [
                             Colors.transparent,
-                            goldGlow.withOpacity(0.35),
+                            goldGlow.withValues(alpha: 0.35),
                             goldGlow,
-                            goldGlow.withOpacity(0.35),
+                            goldGlow.withValues(alpha: 0.35),
                             Colors.transparent,
                           ],
                         ),
@@ -373,8 +373,8 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
             color: isActive
                 ? bronzePrimary
                 : (isDone
-                    ? bronzePrimary.withOpacity(0.65)
-                    : bronzePrimary.withOpacity(0.22)),
+                    ? bronzePrimary.withValues(alpha: 0.65)
+                    : bronzePrimary.withValues(alpha: 0.22)),
             borderRadius: BorderRadius.circular(3),
           ),
         );

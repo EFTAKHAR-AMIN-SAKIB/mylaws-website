@@ -114,7 +114,7 @@ class SourceSheet extends StatelessWidget {
         border: Border.all(color: cardBorder, width: 1.2),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(isDark ? 0.45 : 0.12),
+            color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.12),
             blurRadius: 24,
             offset: const Offset(0, 8),
           ),
@@ -131,9 +131,9 @@ class SourceSheet extends StatelessWidget {
             decoration: BoxDecoration(
               color: isDark
                   ? const Color(0xFF26201B)
-                  : const Color(0xFFF5EFE3).withOpacity(0.65),
+                  : const Color(0xFFF5EFE3).withValues(alpha: 0.65),
               border: Border(
-                  bottom: BorderSide(color: cardBorder.withOpacity(0.7))),
+                  bottom: BorderSide(color: cardBorder.withValues(alpha: 0.7))),
             ),
             child: Row(
               children: [
@@ -214,10 +214,10 @@ class SourceSheet extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 3.5),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF2E7D32).withOpacity(0.12),
+                        color: const Color(0xFF2E7D32).withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                          color: const Color(0xFF2E7D32).withOpacity(0.35),
+                          color: const Color(0xFF2E7D32).withValues(alpha: 0.35),
                         ),
                       ),
                       child: Text(
@@ -331,10 +331,10 @@ class SourceSheet extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
                     decoration: BoxDecoration(
-                      color: bronzeColor.withOpacity(0.08),
+                      color: bronzeColor.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: bronzeColor.withOpacity(0.25),
+                        color: bronzeColor.withValues(alpha: 0.25),
                         width: 1,
                       ),
                     ),
@@ -379,7 +379,7 @@ class SourceSheet extends StatelessWidget {
                 ],
 
                 const SizedBox(height: 20),
-                Divider(color: cardBorder.withOpacity(0.65), height: 1),
+                Divider(color: cardBorder.withValues(alpha: 0.65), height: 1),
                 const SizedBox(height: 14),
 
                 // Verification Date & Portal External Link
@@ -413,7 +413,7 @@ class SourceSheet extends StatelessWidget {
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 7),
-                        side: BorderSide(color: bronzeColor.withOpacity(0.5)),
+                        side: BorderSide(color: bronzeColor.withValues(alpha: 0.5)),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),

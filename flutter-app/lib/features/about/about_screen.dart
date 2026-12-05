@@ -50,7 +50,7 @@ class AboutScreen extends ConsumerWidget {
                 border: Border.all(color: cardBorder),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(isDark ? 0.2 : 0.04),
+                    color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -102,10 +102,10 @@ class AboutScreen extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: bronzePrimary.withOpacity(0.12),
+                          color: bronzePrimary.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(20),
                           border:
-                              Border.all(color: bronzePrimary.withOpacity(0.3)),
+                              Border.all(color: bronzePrimary.withValues(alpha: 0.3)),
                         ),
                         child: Text(
                           isBn
@@ -122,10 +122,10 @@ class AboutScreen extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF008069).withOpacity(0.12),
+                          color: const Color(0xFF008069).withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                              color: const Color(0xFF008069).withOpacity(0.3)),
+                              color: const Color(0xFF008069).withValues(alpha: 0.3)),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -159,9 +159,9 @@ class AboutScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: ext.critical.withOpacity(0.08),
+                color: ext.critical.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: ext.critical.withOpacity(0.3)),
+                border: Border.all(color: ext.critical.withValues(alpha: 0.3)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -439,7 +439,7 @@ class AboutScreen extends ConsumerWidget {
                     ? '© ২০২৬ MyLaws • নাগরিক আইনি অধিকার সুরক্ষা'
                     : '© 2026 MyLaws • Empowering Citizen Legal Rights',
                 style: theme.textTheme.bodySmall?.copyWith(
-                  color: ext.onSurfaceVariant.withOpacity(0.8),
+                  color: ext.onSurfaceVariant.withValues(alpha: 0.8),
                   fontSize: 12,
                 ),
               ),
@@ -481,7 +481,7 @@ class AboutScreen extends ConsumerWidget {
           width: 38,
           height: 38,
           decoration: BoxDecoration(
-            color: accentColor.withOpacity(0.12),
+            color: accentColor.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Icon(icon, color: accentColor, size: 20),
@@ -513,9 +513,9 @@ class AboutScreen extends ConsumerWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
-            color: accentColor.withOpacity(0.1),
+            color: accentColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: accentColor.withOpacity(0.3)),
+            border: Border.all(color: accentColor.withValues(alpha: 0.3)),
           ),
           child: Text(
             number,

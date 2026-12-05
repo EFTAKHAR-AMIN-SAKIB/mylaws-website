@@ -28,8 +28,8 @@ class DraftOfferCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isDark
-              ? AppColors.darkPrimary.withOpacity(0.4)
-              : AppColors.lightPrimary.withOpacity(0.4),
+              ? AppColors.darkPrimary.withValues(alpha: 0.4)
+              : AppColors.lightPrimary.withValues(alpha: 0.4),
           width: 1.2,
         ),
       ),
@@ -43,7 +43,7 @@ class DraftOfferCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color:
                       (isDark ? AppColors.darkPrimary : AppColors.lightPrimary)
-                          .withOpacity(0.15),
+                          .withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(

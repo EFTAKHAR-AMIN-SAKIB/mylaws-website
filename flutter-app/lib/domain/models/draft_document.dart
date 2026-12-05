@@ -1,3 +1,5 @@
+// Enum names are wire values shared with the web contract (e.g. "cheque_dishonour"); keep them.
+// ignore_for_file: constant_identifier_names
 import 'fact.dart';
 
 enum DocumentType {

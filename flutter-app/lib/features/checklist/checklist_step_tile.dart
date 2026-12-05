@@ -71,7 +71,7 @@ class ChecklistStepTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
                   color: step.completed
-                      ? goldAccent.withOpacity(0.55)
+                      ? goldAccent.withValues(alpha: 0.55)
                       : (step.needsRecheck
                           ? (isDark
                               ? const Color(0xFFFFB74D)
@@ -82,7 +82,7 @@ class ChecklistStepTile extends StatelessWidget {
                 boxShadow: step.completed
                     ? [
                         BoxShadow(
-                          color: goldAccent.withOpacity(0.08),
+                          color: goldAccent.withValues(alpha: 0.08),
                           blurRadius: 6,
                           offset: const Offset(0, 2),
                         ),
@@ -105,20 +105,20 @@ class ChecklistStepTile extends StatelessWidget {
                           margin: const EdgeInsets.only(right: 8),
                           decoration: BoxDecoration(
                             color: step.completed
-                                ? goldAccent.withOpacity(0.2)
-                                : goldAccent.withOpacity(0.12),
+                                ? goldAccent.withValues(alpha: 0.2)
+                                : goldAccent.withValues(alpha: 0.12),
                             shape: BoxShape.circle,
                             border: Border.all(
                               color: step.completed
                                   ? goldAccent
-                                  : goldAccent.withOpacity(0.35),
+                                  : goldAccent.withValues(alpha: 0.35),
                               width: 1.1,
                             ),
                           ),
                           alignment: Alignment.center,
                           child: Text(
                             '$stepNumber',
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w800,
                               color: goldAccent,
@@ -194,7 +194,7 @@ class ChecklistStepTile extends StatelessWidget {
                             color: (isDark
                                     ? const Color(0xFFFFB74D)
                                     : const Color(0xFFEF6C00))
-                                .withOpacity(0.15),
+                                .withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -285,17 +285,17 @@ class ChecklistStepTile extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 5),
                             decoration: BoxDecoration(
-                              color: goldAccent.withOpacity(0.12),
+                              color: goldAccent.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color: goldAccent.withOpacity(0.45),
+                                color: goldAccent.withValues(alpha: 0.45),
                                 width: 1.1,
                               ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.edit_document,
+                                const Icon(Icons.edit_document,
                                     size: 13, color: goldAccent),
                                 const SizedBox(width: 5),
                                 Text(
@@ -303,14 +303,14 @@ class ChecklistStepTile extends StatelessWidget {
                                       (isBangla
                                           ? 'এই বিষয়ে খসড়া তৈরি করুন'
                                           : 'Prepare Draft for this'),
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w700,
                                     color: goldAccent,
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                Icon(Icons.arrow_forward_ios_rounded,
+                                const Icon(Icons.arrow_forward_ios_rounded,
                                     size: 10, color: goldAccent),
                               ],
                             ),
