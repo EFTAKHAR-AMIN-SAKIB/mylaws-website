@@ -241,38 +241,72 @@ The smoke test found three real bugs, now fixed (commit `04f5443`):
 
 ---
 
-## Open items / could not verify
-- **Corpus text.**
-  - 66 provisions store text that is not the official bdlaws wording (paraphrase or Bangla rendering).
-  - 10 sections are not found on bdlaws, and 8 have no section URL.
-  - List: `docs/corpus_review/`. They stay `auto_checked`. Fixing them means copying the official text from bdlaws, then rerunning the review and compile.
-- **Scoped rules.** 14 scoped-rule sentences are dropped until their provisions are added from bdlaws. List: `tests/scoped_rules_backing.test.ts`.
-- **Dense index.** 990 of 1,736 vectors; the daily Gemini quota stopped it, and the digest cleanup invalidated part of the cache. Resume with `node scripts/build_semantic_index.mjs` on the next quota days, then run the live eval. At runtime the dense ranker shares that quota, so it is best-effort. The ranker turns itself on only at 90% coverage or more (`src/lib/hybridRetrieval.ts`), so it is off today. The partial `src/data/corpus/semantic_index.json` stays uncommitted until it is complete.
-- **Not built.**
-  - LLM intent router (the regexes are still the only router).
-  - Grounded regeneration in the app's answer card.
-  - FTS5 search in the app.
-  - Cold-start measurement on a device.
-- **Not checked.**
-  - Live LLM eval (`EVAL_LIVE=true`): needs keys and costs money.
-  - A device run of the app against the live API with a real Firebase key.
-  - Screen-reader and colour-contrast checks.
-- **Workflow routing.** "Dismissed without notice" goes to the unpaid-wages template (eval `work-05`). Cited-provision rate is 56%: the templates are the main ceiling now that retrieval is at 89% top-3.
-- **Repo hygiene.**
-  - `public/downloads/mylaws-v1-preview.apk` was committed on `main` on 2026-10-28, before this work. I left it alone; removing it from history is your call.
-  - `public/downloads/MyLaws-Production-Release.apk` stays untracked, and `.vercelignore` does not exclude it, because `/download` serves it.
-- **AGP 9.** Flutter warns that AGP 9 will soon be required (AGP is now 8.11.1).
+## Session 2 — approved mission (2026-12-05, evening)
 
-## Decisions waiting for approval
-1. **Production promote** of this branch (Vercel). It is not done. It would also:
-   - activate the daily retention cron, which needs `CRON_SECRET` set in Vercel;
-   - start local Firebase token verification, which needs `FIREBASE_PROJECT_ID` or the existing `NEXT_PUBLIC_FIREBASE_PROJECT_ID`.
-2. **Live D1.**
-   - A read-only check for rows written by the synthetic test user `test_uid_123` (Phase 1 finding), and cleanup if any exist.
-   - Any move off the D1 REST API. Proposal: a small authenticated Worker with a D1 binding.
-3. **Cloudflare Worker.** It is deprecated (the app no longer calls it) but still deployed; retiring it needs your yes.
-4. **Release APK.** A signed release needs your keystore: the release build type still uses the debug signing config. Not built for publishing.
-5. **Shared rate limiting.** It needs an Upstash or Vercel KV store (`UPSTASH_REDIS_REST_URL` / `TOKEN`); creating the account is yours.
-6. **Secrets.**
-   - Revoke the GitHub token pasted in chat.
-   - Remove the token embedded in the `origin` URL in `.git/config`, for example with `git remote set-url origin https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website.git` plus a credential manager.
+Starting point: `b97cffe`. Every step below has its own commit on `mylaws-a-to-z`.
+
+### 1. Code and quality gaps
+
+| Item | Status | Evidence |
+|---|---|---|
+| 1a work-05 ("dismissed without notice") | **done, verified** | `0b593b1`: `isTerminationQuestion` + `terminationWorkflow` (labour-26/23/24/30/33, official text). `tests/termination_routing.test.ts`: 11 phrasings (4 bn, 3 Banglish, 4 en) route to termination, 8 look-alikes do not. Smoke work-05 passes. |
+| 1b semantic index | **kept off** | Resumed twice; Gemini quota stopped it both times. **1,052 of 1,736 vectors (61%)**. The ranker only switches on at ≥90%, so it stays off; the file stays uncommitted and is now in `.vercelignore`. |
+| 1c auto_checked provisions | **done for 11, 73 left and listed** | `7b80308`. `scripts/fix_auto_checked_text.mjs` applies official text only for a whole section whose page starts with the same number and when every number shown to the model is in the official text. Report: `docs/corpus_review/auto_checked_fix_2026-12-05.json` (URL and date per entry). Left: 6 wrong/omitted pages, 7 sub-clauses, 7 without a section page, 10 bdlaws 404, 1 not a numbered section, the rest state numbers not in the official text. |
+| 1c dropped scoped-rule facts | **all 14 backed** | Cause: the rule prefixes named no provisions (`artha-` vs `artharin-`, `village-` vs `gram-`, `pourashava-` vs `pouro-`, …). Every sentence was read against the verified official section text; three unverifiable dates were removed and four phrasings tightened. Report: `docs/corpus_review/scoped_rules_backing_2026-12-05.json`. New test: every prefix must name existing provisions; dropped sentences must be 0 (was ≤14). |
+| 1c extra: verified-text audit | **in progress, report-only** | `scripts/audit_verified_text.mjs` over all 1,652 verified provisions (still running at the time of writing; partial report `docs/corpus_review/text_audit_verified_2026-12-05.json`, not committed). Re-check of its 17 mismatches against the current corpus (`text_audit_selected_2026-12-05.json`): labour-26/30/33 were stale and match; ict-54/56/57 are repealed sections (empty pages); 11 labour/children provisions are paraphrases. |
+| 1c extra: Labour Act s.123 | **fixed** | `25c81a7`. labour-123 and three workflow templates stated "10 working days where more than 1,000 workers are employed" — not in s.123. Now the official text: 7 working days after the wage period, 30 working days after the job ends. labour-121 and labour-124a also got the official text. labour-22, 28, 99, 100, 108, 109, 122 and children-2013-100 state numbers not in the official text: **unchanged, need a human review** (`docs/corpus_review/selected_fix_2026-12-05.json`). |
+| 1d APK honesty | **done** | `5eb0293`. No release keystore exists, so the APK is a **debug-signed preview** (`signing: 'debug'`, `distribution: 'direct_download_preview'`), never "Production" or "Play Store". `/download`, `applicationContent.ts`, README and the manifest were rewritten; tests check size and SHA against the file. `mylaws-v1-preview.apk` removed from the repo (it stays in git history); the old untracked `MyLaws-Production-Release.apk` moved to `backups/`. |
+
+Corpus now: **`2026.12.05-tier14-official-text-pass3`, hash `0d5d9cec…`**, 1,736 provisions / 115 Acts, identical in web, generated module, `public/packs` and `flutter-app/assets/corpus` (`verify_corpus_consistency.mjs`: 0 hash mismatches).
+
+### 2. Live Cloudflare
+
+- **2a D1 cleanup — done.** Backup `backups/d1_backup_2026-12-05T11-51-15-252Z.json`; all 6 tables match the live row counts. Read-only counts: `users.id` 2, `user_queries.userId` 262 (test_uid_123: 188 queries, test_uid_staging_123: 74). Deleted only those; re-count 0. Users 572 → 570; non-test users **11 before and after**, their queries **161 before and after**.
+  - Root cause fixed (`5623f32`): `next dev` without a token mapped to `test_uid_123` and wrote to the **production** D1 (rows as recent as today). `isSyntheticTestUid()` now skips D1 for the two synthetic uids outside production.
+  - **Not deleted (not approved):** 559 more test-shaped users — `test_uid_<uuid>` (created 2026-10-29 … 11-04), `test_uid_suite`, `quota-test-user-*` — and their queries. They come from older test runs. Deleting them needs your yes.
+- **2b mylaws-api Worker — retired.** `883606d`. `retired.js` uploaded as `mylaws-api` with no bindings: `GET /`, `/api/v1/status`, `/api/v1/quota` and `POST /api/v1/answer` return **410** (before: `/api/v1/answer` answered without auth). `index.js` kept; the deployed script is backed up under `backups/`. `mylaws-app`, `mylaws-model-uploader` and D1 untouched (same modified dates).
+  - **Security:** the old Worker held `MODEL_API_KEY` as a *plain-text* variable (visible in the dashboard). Retirement removed it from the Worker, but the key has been exposed in plain text and is the same value Vercel uses: **rotate it**.
+- **2c D1 proxy — skipped, plan only.** Plan: a small Worker `mylaws-d1-proxy` with a D1 binding and two endpoints (`POST /quota/consume`, `POST /history`), authenticated with an HMAC of the body using a shared secret; `src/lib/userDb.ts` gets a `D1_TRANSPORT=proxy|rest` flag, default `rest`. Switch-over and load test are yours to approve.
+
+### 3. Vercel
+
+- **3a env — done.** Existing names (prod/preview/dev): CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, CLOUDFLARE_D1_DATABASE_ID, CLOUDFLARE_VECTORIZE_INDEX, DAILY_QUERY_LIMIT, META_MODEL, MODEL_API_KEY, NEXT_PUBLIC_FIREBASE_* (7). Already equal to `.env`: DAILY_QUERY_LIMIT (30), MODEL_API_KEY, META_MODEL. **Added** for production + preview (encrypted, values checked equal to `.env` without printing): GEMINI_API_KEY, GEMINI_MODEL, GROQ_API_KEY, GROQ_MODEL, LLM_PROVIDER_ORDER, CRON_SECRET (new, 32 random bytes, also in local `.env`), RATE_LIMIT_SALT (new; the code otherwise uses a public default). Nothing was overwritten.
+- **3b preview — BLOCKED by Vercel.** `npx vercel deploy` created `dpl_CGHVSmVdZaNK2cEwD3Jxmi8Ve2j6`, state **BLOCKED**: "The deployment was blocked because the commit author doesn't have permission to create deployments for this project" (`TEAM_ACCESS_REQUIRED`, author not verified, Hobby plan). Not worked around (no stripping of git metadata, no author change).
+- **Push — not done.** `origin` still has the GitHub token pasted earlier embedded in its URL; I did not use it. A push to the plain URL failed: Git Credential Manager has no stored login.
+- **3c live quality check — run locally instead** (dev server, real Gemini/Groq, same 20-question mix: 7 bn, 7 Banglish, 6 en, 2 emergencies, 2 out of scope). Not a substitute for the preview check.
+  - AI answered **14/20**; fallback **6/20 = 30%** — all six are unpaid-wages questions that got the deterministic clarifying question (the model is not called then). **0 validator rejections, 0 provider failures.**
+  - Wrong language: **1** (English maternity-leave question answered in Bangla) → the validator had no language check; added (`afdcf3a`), rerun **0**.
+  - Ungrounded numbers: **0**. My checker flagged one ("অনুচ্ছেদ 3.1.4") — it is the clause number of the cited e-commerce guideline (`Clause 3.1.4 & 3.1.5`), so a checker false positive.
+  - Smoke test against the local dev server: **12/12 pass** (incl. work-05); the 13th check (demo route 404) only runs against production. Cron: **401** without and with a wrong secret; the authorised call was not made locally because it purges the live D1.
+
+### 4. Final verification (local) — production NOT deployed
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit` | pass |
+| `npm run lint` | pass, 0 warnings |
+| `npm test` | **52 files, 385 passed**, 1 skipped (opt-in live LLM test) |
+| `npm run build` | pass |
+| `npm run eval` | top-3 89.3%, top-5 94.7%, cited 57.3% (was 56.0% in FINAL above), generic 24.2%, out of scope 87.5%, clarifying 83.3%, 999 in emergencies 100%, language 99.4%, false OOS 1.3%. No metric worse. Report `tests/eval/reports/after-labour-123.json` |
+| `flutter analyze lib test` | no issues |
+| `flutter test` | **173 passed** |
+| `flutter build apk --flavor prod --debug` | pass (rebuilt on the pass3 corpus) |
+| Preview APK (`--release`, debug-signed) | `public/downloads/MyLaws-1.1.0-preview-debug.apk`: bd.mylaws.frontend 1.1.0 / versionCode 2, Android Debug certificate, **75,763,519 bytes, SHA-256 `ca8564e7…ff76e`**. Bundled corpus `2026.12.05-tier14-official-text-pass3` / `0d5d9cec…` = web. Untracked (`*.apk`); it reaches Vercel only with a CLI deploy. |
+
+Production was **not** touched: the preview smoke test and the preview live check could not run (3b blocked), so 4b's conditions are not met. **Rollback point recorded anyway: `dpl_3aQsmCJQhxapYxSwT7BKWc7JTd7H`** (current production, 2026-11-24). No tag, no merge into `main`.
+
+## Open items / could not verify
+- **Vercel preview and production** (blocked, see 3b). To unblock: make the commit author's email a verified email of the Vercel account that owns the project (or deploy from the GitHub integration with a linked account), then run `npx vercel deploy`, `node scripts/smoke_deployment.mjs <preview-url>`, the cron check and the 20-question live check on the preview.
+- **Push** of `mylaws-a-to-z`: sign in once with Git Credential Manager (or `gh auth login`), remove the token from the `origin` URL, then push.
+- **Corpus text:** 73 `auto_checked` provisions and 9 paraphrased "verified" labour/children provisions listed in `docs/corpus_review/`. The full verified-text audit was still running; rerun `node scripts/audit_verified_text.mjs --status verified` to finish it.
+- **Semantic index:** 1,052/1,736; resume on a day with Gemini quota.
+- **Not checked:** the app on a real phone against the live API; screen-reader and contrast checks; the live LLM eval (`EVAL_LIVE=true`).
+- **AGP 9** will soon be required (AGP is 8.11.1).
+
+## Decisions waiting for you
+1. **Rotate `MODEL_API_KEY`** (was stored in plain text on the retired Worker) and **revoke the GitHub token** pasted in chat; then remove it from the `origin` URL.
+2. **Unblock Vercel** (3b), then re-run 3b–4c. Production promote stays conditional on the preview passing.
+3. **Delete the remaining 559 test-shaped D1 users** (`test_uid_<uuid>`, `test_uid_suite`, `quota-test-user-*`) and their queries.
+4. **Release keystore** for a Play Store build (the APK is debug-signed).
+5. **Upstash / Vercel KV** for shared rate limiting.
+6. **D1 proxy** switch-over (plan above).
