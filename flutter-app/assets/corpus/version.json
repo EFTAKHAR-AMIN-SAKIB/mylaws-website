@@ -1,7 +1,7 @@
 {
-  "corpusVersion": "2026.12.05-tier14-digest-placeholders-removed",
-  "publishedAt": "2026-12-05T07:44:11.185Z",
-  "contentHash": "fc52e80f9db325a2ab5ed9761a5bf22483c9c7cfc4c3e9b8df55aecfa0a39744",
+  "corpusVersion": "2026.12.05-tier14-source-urls-repaired",
+  "publishedAt": "2026-12-05T09:40:59.695Z",
+  "contentHash": "cae8c67888032202a210a7a78a8f4365b96ef2ba8703d9c26b8f942c84d2090c",
   "provisionCount": 1736,
   "actsCount": 115
 }

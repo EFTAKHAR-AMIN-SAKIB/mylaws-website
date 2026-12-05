@@ -13810,12 +13810,12 @@
       "bn": "মোড়কের গায়ে এমআরপি বা উৎপাদন/মেয়াদ তারিখ না থাকার স্পষ্ট ছবি সংরক্ষণ করুন।",
       "en": "Photograph the packaging clearly showing missing MRP, manufacture date, or expiry details."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-32519.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39145.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-01-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "e91ba3199da29892863f9009c25d26e653628099abb269a72b8654444764e6c9",
+    "reviewStatus": "verified",
+    "contentHash": "fa7ac766bbdb79f908acd9a5f9da44ea72e43b16462234afa287aff384338a6c",
     "keywords": [
       "packaging requirements",
       "mandatory labeling",
@@ -14046,12 +14046,12 @@
       "bn": "ভেজাল পণ্যের অবিকৃত নমুনা এবং বিক্রেতার ক্রয় রসিদ/ক্যাশ মেমো দালিলিক প্রমাণ হিসেবে নিরাপদ হেফাজতে সংরক্ষণ করুন।",
       "en": "Preserve an intact sample of the adulterated product and the vendor purchase receipt as documentary evidence."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-32523.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39149.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-01-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "07a6d0f6135526611d019bbe486a3501f80399a718094c1459ac5887aba36147",
+    "reviewStatus": "verified",
+    "contentHash": "a90bac39030b9b12d2bb0ea282ad8281f1a285d18177b8c6b5fa5cc6b7f4823d",
     "keywords": [
       "adulterated goods sale",
       "selling adulterated medicine",
@@ -14093,12 +14093,12 @@
       "bn": "খাদ্যে বিষাক্ত রাসায়নিক বা ক্ষতিকর উপাদান মিশ্রণের প্রমাণে ল্যাবরেটরি টেস্ট রিপোর্ট অত্যন্ত কার্যকর প্রমাণ।",
       "en": "Laboratory analysis reports serve as critical evidence for prohibited chemical mixing in foods."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-31411.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39150.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-01-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "eac7d565e61c82fa65fb2511ac7f540a44f5e7d0ed45a7e9bfb21c890033ae4a",
+    "reviewStatus": "verified",
+    "contentHash": "0754a894fb4ecdf194722caf0d0ca2105835343524d8ff3d4424346eeee31eff",
     "keywords": [
       "food adulteration mixing",
       "harmful chemical in food",
@@ -14139,12 +14139,12 @@
       "bn": "অপরাধ প্রমাণের জন্য উক্ত উৎপাদন প্রক্রিয়াটি কোনো আইন বা বিধির অধীন স্পষ্টভাবে নিষিদ্ধ হতে হবে।",
       "en": "Requires that the manufacturing or processing method is explicitly prohibited under an existing law or statutory rule."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-31412.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39151.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-01-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "5edd23c600bc0f499651b91c348f5697518ebe2dcd8c2514e5361bd51fcb68ac",
+    "reviewStatus": "verified",
+    "contentHash": "dbec1e6937285b1238b1ee97783ba6ec3fa451fb741800225b2aa03c61707dea",
     "keywords": [
       "hazardous goods",
       "toxic food",
@@ -14285,11 +14285,11 @@
       "bn": "দোকানদার কর্তৃক ওজন কম দেওয়ার ক্ষেত্রে ওজনের ডিজিটাল স্কেলের ছবি ও মেমো সংরক্ষণ করুন।",
       "en": "Preserve digital weight scale readings and transaction receipts."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-31415.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39154.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-04-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "short weight",
       "ojone kom",
@@ -14305,7 +14305,7 @@
       "consumer-60",
       "consumer-76"
     ],
-    "contentHash": "791400f6c15a323fc04399d9d964a75019b0fad1f393850d547e65c0ac5913fe",
+    "contentHash": "7993d0d79518ff5239b8462c3b5c53d073502326b53dc30e028fddccc0453485",
     "primaryCategory": "consumer",
     "applicableScope": "administrative_complaint",
     "modelDigest": {
@@ -14337,12 +14337,12 @@
       "bn": "বিএসটিআই সিলবিহীন বা ভেরিফিকেশন মেয়াদোত্তীর্ণ বাটখারা ব্যবহারও দণ্ডনীয়।",
       "en": "Using scales lacking valid BSTI verification stamps is punishable under BSTI Act as well."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-31416.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39155.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-04-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "57a693bfb7406a1cc6620e6f277b72e1b010bd591417e10b33b77dbefa19d0b9",
+    "reviewStatus": "verified",
+    "contentHash": "2d6e390573309900b0a34a5b33e12b7c993e4201fbc4aa8c760575d8d83c4126",
     "keywords": [
       "tampered scale",
       "batkhara karchupi",
@@ -14381,12 +14381,12 @@
       "bn": "পেট্রোল পাম্প বা তরল জ্বালানির পরিমাপে কম দেওয়ার ক্ষেত্রে ডিসপেনসার মিটারের রসিদ ও পরিমাপের প্রমাণ সংরক্ষণ করুন।",
       "en": "Preserve fuel dispenser receipts and volume measurement records for petrol pump disputes."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-31417.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39156.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-04-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "64e9eac6f4509d78cc5151bd73d97278db25d139696c729d4687fceb1f1340f1",
+    "reviewStatus": "verified",
+    "contentHash": "9d811de0b8facdf7949af5b643dc955458af77f372d333bdfb11bb4a65ac707b",
     "keywords": [
       "short measure",
       "porimepe kom",
@@ -14428,11 +14428,11 @@
       "bn": "কাপড়ের দোকানে গজ বা মিটারের দাগ কেটে ছোট করা সুস্পষ্ট দণ্ডনীয় অপরাধ।",
       "en": "Cutting length scales to deliver shorter fabrics violates this explicit prohibition."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-31418.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39157.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-04-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "measuring tape fraud",
       "doirgho kom",
@@ -14441,7 +14441,7 @@
       "ফিতা কারচুপি",
       "ভোক্তা অধিকার আইন ধারা ৪৯"
     ],
-    "contentHash": "47bbc0b94bf2c0908ab9b2c21e2583feb0cfd0d08c9c6d3aa212870fbbdebd69",
+    "contentHash": "5578cc035c7575541ff234092b540ae968cd9014be3f7c63f130e2f283158169",
     "primaryCategory": "consumer",
     "applicableScope": "administrative_complaint",
     "modelDigest": {
@@ -14528,12 +14528,12 @@
       "bn": "নকল উৎপাদনের ক্ষেত্রে কারখানা বা গোডাউনের অবস্থান এবং নকল পণ্য প্রস্তুতের সরঞ্জামাদির প্রমাণ গুরুত্বপূর্ণ।",
       "en": "Evidence of the manufacturing facility and production equipment is required for Section 50."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-31419.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39158.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-04-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "021a9da26247276002e803de338a94c0ff8f712180fc337fb4581541cd8e6eaf",
+    "reviewStatus": "verified",
+    "contentHash": "dffe39690f3d062499ffd0af9555c8f192fe79f8e19db4e2c65b4dbbfeb1e462",
     "keywords": [
       "counterfeit manufacture",
       "counterfeit production",
@@ -14575,12 +14575,12 @@
       "bn": "ক্রয় রসিদ (ক্যাশ মেমো) এবং পণ্যের মোড়কে মুদ্রিত এক্সপায়ারি ডেটের ছবি অক্ষত প্রমাণ হিসেবে সংরক্ষণ করুন।",
       "en": "Preserve the sales receipt and photographic evidence showing the printed expiry date on the packaging."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-32533.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39159.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-04-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "67f4a721d17b60c1ac30d9e8fb95ff969d1119679405f7b12b5ec6f452554970",
+    "reviewStatus": "verified",
+    "contentHash": "9983c01b11fb4b8825d3426c74d9ea9201368bd8f7a79e1ca8b1de6f946e851b",
     "keywords": [
       "expired goods",
       "expired medicine",
@@ -14807,12 +14807,12 @@
       "bn": "ভ্রাম্যমাণ আদালত বা ম্যাজিস্ট্রেট অপরাধ প্রমাণের পর ঘটনাস্থলেই মালামাল বাজেয়াপ্ত ও ধ্বংসের আদেশ দিতে পারেন।",
       "en": "Courts may order immediate seizure and destruction of contraband materials upon conviction."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-31425.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39164.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-04-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "095fc1f0e817ffdb3f7feaeec737d56241d32684ce60b6ac8c0a64b378c4a28b",
+    "reviewStatus": "verified",
+    "contentHash": "1ef545e98be9a55a5e43025167a0b94c66d0a4ae8a78c2fc80995dce84ca5c48",
     "keywords": [
       "forfeiture of goods",
       "seizure of stock",
@@ -15078,10 +15078,10 @@
       "bn": "ঘটনার ৩০ দিনের মধ্যে অভিযোগ দায়ের বাধ্যতামূলক; মৌখিক আশ্বাসে সময় পার করবেন না।"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39167.html",
-    "retrievalDate": "2026-10-30",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2009-04-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "contentHash": "4050e18ff8d898007f0b330b468dfa1d506baa571883796f25b092dbe3e2dd99",
     "keywords": [
       "30 days deadline",
@@ -16883,12 +16883,12 @@
       "en": "Section 107 is a preventive civil-criminal remedy and does not impose immediate jail sentences unless the bond is breached.",
       "bn": "১০৭ ধারা একটি প্রতিরোধমূলক ব্যবস্থা; মুচলেকা ভঙ্গ না করা পর্যন্ত তাৎক্ষণিক সাজা দেওয়া হয় না।"
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-75/section-6228.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-75/section-15014.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1898-07-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "b9e5cbd5a4eb344fda8d2fa8eb049c097f83e46336bc19c6f49206c39ef707f2",
+    "reviewStatus": "verified",
+    "contentHash": "c7d425287aa389b7eaec8034ba48911e78a3a6a14d40739681b2c0055bdb4965",
     "keywords": [
       "peace bond",
       "crpc 107",
@@ -17677,12 +17677,12 @@
       "bn": "২৪ ঘণ্টার বেশি থানায় আটকে রাখলে পরিবারের পক্ষ থেকে দ্রুত চিফ জুডিশিয়াল ম্যাজিস্ট্রেট আদালতে আবেদন জমা দিন।",
       "en": "If detained over 24 hours without court production, family members should file an urgent application before the Chief Judicial/Metropolitan Magistrate."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-75/section-2300.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-75/section-14525.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1898-01-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "b111f9b0275c31ede7147735efb4497f0390a1e5264a12fe88c1bbecdb9646b5",
+    "reviewStatus": "verified",
+    "contentHash": "f33c755c302faf40d194e5d0d01d39f9801f92c51b443d47ef86712a708bf96e",
     "keywords": [
       "24 hours court",
       "police lockup",
@@ -24124,12 +24124,12 @@
       "en": "The husband cannot compel the wife to travel to his district to pursue her claims.",
       "bn": "মামলা করার জন্য স্ত্রীকে স্বামীর জেলায় যেতে বাধ্য করা যায় না।"
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1444/section-52078.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1444/section-52392.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "2023-03-20",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "b5ab9a143b22fa5bc5af4cf6df0395227c192e6f3b28e79083eef13c07473dc9",
+    "reviewStatus": "verified",
+    "contentHash": "94fe92a2aedea7c6ce3157426cec7b13bd30f47c5e027e5cd1412729fdeedfc6",
     "keywords": [
       "family court jurisdiction",
       "place of suing",
@@ -29180,12 +29180,12 @@
       "bn": "আদালতের আদেশ ছাড়া বাবা বা তার পরিবার মায়ের হেফাজত থেকে জোরপূর্বক বাচ্চাকে ছিনিয়ে নিতে পারেন না।",
       "en": "A father cannot forcibly snatch a child from the mother’s custody without a Family Court order."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-64/section-2200.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-64/section-19374.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1890-01-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "34e4f04859f10891d923f47a76c17cde58bdd3b2b9151dbbf388368758cb13c7",
+    "reviewStatus": "verified",
+    "contentHash": "b5aae2a2a540adee34442d2e0473bed2624625a29aabb3670b61e5474834ea89",
     "keywords": [
       "child custody",
       "welfare of child",
@@ -37988,12 +37988,12 @@
       "en": "Every member of an unlawful assembly can be held criminally liable for crimes committed in prosecution of the common object.",
       "bn": "বেআইনি সমাবেশের যেকোনো সদস্য দ্বারা সংঘটিত অপরাধের জন্য দলের সকল সদস্য সমভাবে দায়ী হতে পারে।"
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-2869.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-2866.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1860-10-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "471663e3835a82d472ea24de8224455b483b6ffa48b5775826c50f7ed7138cac",
+    "reviewStatus": "verified",
+    "contentHash": "bb354b4cff87e09cd30a812d6b4f38681437d46b9593fde40710893a8d6864ce",
     "keywords": [
       "unlawful assembly",
       "beaini shomabesh",
@@ -38036,12 +38036,12 @@
       "en": "Police can arrest members of an unlawful assembly without an arrest warrant.",
       "bn": "বেআইনি সমাবেশে জড়িত ব্যক্তিদের পুলিশ ওয়ারেন্ট ছাড়াই গ্রেপ্তার করতে পারে।"
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-2871.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-2868.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1860-10-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "88d23eb88ef68c3af7ede0ecd5f77294b29ff7b1c2f674e4957acc38eadbc7e0",
+    "reviewStatus": "verified",
+    "contentHash": "b7776904c4ea62d2919c7d4c6da0fdedb8a9e81234718e47a80814158ec563dc",
     "keywords": [
       "unlawful assembly punishment",
       "beaini shomabesh shasti",
@@ -38079,12 +38079,12 @@
       "en": "Carrying deadly weapons during a riot increases punishment up to 3 years under Section 148.",
       "bn": "মারাত্মক অস্ত্র সহ দাঙ্গা হাঙ্গামা করলে ধারা ১৪৮ মতে শাস্তি ৩ বছর পর্যন্ত বর্ধিত হয়।"
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-2875.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-2872.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1860-10-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "c60e7cfa396e60aea378ef21dee3e88ed266e7c314ad4190ad06b4a9b2637af4",
+    "reviewStatus": "verified",
+    "contentHash": "9b6c742fe4a1de31d58f50f895f6a630565d1bb1b02d4e700c458825e6ad816f",
     "keywords": [
       "rioting",
       "danga",
@@ -38416,12 +38416,12 @@
       "bn": "রাস্তা বা বাড়ির প্রবেশদ্বার জোরপূর্বক বন্ধ করে অবরুদ্ধ করলে জরুরি সেবা ৯৯৯-এ ফোন দিয়ে পুলিশি সহায়তা নিন।",
       "en": "If a path or house entry is blocked by force, call 999 immediately for police assistance."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3069.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3194.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1860-01-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "455d5ae309c116097f577c5c436f2ee957376005a6d4e68a2de7f9bd91d25632",
+    "reviewStatus": "verified",
+    "contentHash": "fc506c064835798dcb800f160367b28cfed054b4775302ea047498bc15b26c27",
     "keywords": [
       "wrongful restraint",
       "blocking road",
@@ -38733,12 +38733,12 @@
       "en": "Preserve call recordings, SMS messages, extortion slips, or witness names as corroborating evidence.",
       "bn": "চাঁদা দাবির ফোন কল রেকর্ড, মেসেজ বা চিঠির মতো প্রমাণ সংরক্ষণ করা আইনি ব্যবস্থার জন্য জরুরি।"
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3111.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3239.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1860-10-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "43d408cc3023a800ac775ed1aee5c91c51eb4a69a2f20c61ad59e6c98dac0bb5",
+    "reviewStatus": "verified",
+    "contentHash": "caf63e11c9d1cec80c2a9878a43db105836933e2c706abb02cd046df32952203",
     "keywords": [
       "extortion definition",
       "chandabaji shongga",
@@ -38776,12 +38776,12 @@
       "bn": "কল রেকর্ড, মেসেজ বা চাঁদার স্লিপ সংরক্ষণ করুন এবং নিকটস্থ থানায় দ্রুত এজাহার দাখিল করুন।",
       "en": "Preserve call recordings, SMS, or written chada slips; do not pay extortion money without alerting the police."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3112.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3240.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1860-01-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "e7a9cf35ce9f7628e369422b019e591c13a9b61d0ccab05e08d15320f4981da2",
+    "reviewStatus": "verified",
+    "contentHash": "f86b9160c15dc4fe6b6b7fbbe9d27dfac86d3e813f2623ff6c515f8f6f6517c1",
     "keywords": [
       "extortion",
       "blackmail money",
@@ -38824,12 +38824,12 @@
       "en": "File an immediate General Diary (GD) or FIR specifying the caller’s number and exact threat statements.",
       "bn": "হুমকিদাতার মোবাইল নম্বর ও কথোপকথনের সময় উল্লেখ করে থানায় দ্রুত অভিযোগ দায়ের করুন।"
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3113.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3241.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1860-10-06",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "47d75ee8103e6a00510aff98d3888aa9b493520898edd28dff56bd30c620839a",
+    "reviewStatus": "verified",
+    "contentHash": "c54bf5d9c398693dc9e6a311686cb8d8bee195f76ba98479a89f896324b9b53a",
     "keywords": [
       "fear for extortion",
       "chanda humki",
@@ -39723,12 +39723,12 @@
       "bn": "হুমকির প্রমাণ হিসেবে অডিও রেকর্ড, মেসেজ বা সাক্ষীদের বক্তব্য সংরক্ষণ করুন।",
       "en": "Preserve evidence such as SMS, voice messages, call recordings, or witness statements before filing a report."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3231.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3564.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1860-01-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "5b53572f7e4935f937dabe3d2c4c42e4ec268f673f9ecc1158d8c40a4d3b3714",
+    "reviewStatus": "verified",
+    "contentHash": "ca37bdb518dc0e7b43568edc25c43cf44864bbdc4762a00243629dd9b1be9951",
     "keywords": [
       "threat",
       "intimidation",
@@ -39815,12 +39815,12 @@
       "bn": "অচেনা নম্বর বা বেনামি মেসেজ ডিলিট করবেন না; সময় ও তারিখসহ স্ক্রিনশট ও রেকর্ড সংরক্ষণ করুন।",
       "en": "Do not delete the anonymous call logs or SMS; police cyber and tracking units require exact timestamps and sender details."
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3235.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3570.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1860-01-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "729223f197c92d69bfceffc28e62729cccbb93306befc5012e3a7934d076a187",
+    "reviewStatus": "verified",
+    "contentHash": "2c7ceee059a700c7a95d5b203cc4c226d0cdf794c14b45299ca6a1884b4e5ee7",
     "keywords": [
       "anonymous threat",
       "unknown number",
@@ -42559,12 +42559,12 @@
       "en": "Leases for terms exceeding one year must be registered by law.",
       "bn": "এক বছরের অধিক মেয়াদের যেকোনো ইজারা দলিল নিবন্ধন বাধ্যতামূলক।"
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-4386.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-16320.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1882-07-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "caa06998ef1f923df0af836661a9a16faff0f1b26b3b37d15dc1054b6808dfff",
+    "reviewStatus": "verified",
+    "contentHash": "59d6587c0b6b58253cec1b94263fbf466e71fb1689dafba0d5a9c7be4abded5a",
     "keywords": [
       "lease of land",
       "ijara",
@@ -42733,12 +42733,12 @@
       "en": "Heiba-bil-ewaz and family gifts also require statutory registration under amended Bangladesh registration laws.",
       "bn": "পারিবারিক হেবা দলিলও বর্তমানে সরকার নির্ধারিত নামমাত্র ফিতে রেজিস্ট্রি করা বাধ্যতামূলক।"
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-4404.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-16344.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1882-07-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "30e2e0ea9110862eababc22642285fbf5c19184487c10dd6c643df9afd0f9dff",
+    "reviewStatus": "verified",
+    "contentHash": "e373152a47cd7169f516ec75a28730cc86d7cd66d10aa6a2ba57d17e4df57ca9",
     "keywords": [
       "gift registration",
       "heba registration",
@@ -42776,12 +42776,12 @@
       "en": "Transfers to non-existent or unborn persons must comply with strict rules against perpetuities.",
       "bn": "অজাত ব্যক্তির নিকট হস্তান্তরের ক্ষেত্রে আইনের বিশেষ নিয়ম অনুসরণ বাধ্যতামূলক।"
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-4286.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-15975.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1882-07-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "78e2cc580a7bca63c9cc942ff85d85f287ddf906d68385e3930d792e576022be",
+    "reviewStatus": "verified",
+    "contentHash": "db1670d702736b33ed2bccb7ff112e62b92a74f70ac75e268733173e8389f530",
     "keywords": [
       "transfer of property",
       "shompotti hostantor",
@@ -42955,12 +42955,12 @@
       "en": "Mortgages above statutory amounts must be registered under the Registration Act to be valid against third parties.",
       "bn": "বন্ধকী দলিল সাব-রেজিস্ট্রারের কার্যালয়ে নিবন্ধিত হওয়া আবশ্যক।"
     },
-    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-4339.html",
-    "retrievalDate": "2026-10-30",
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-26415.html",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1882-07-01",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
-    "contentHash": "a3ad05bfaecf96ecb2cc00252061730aa144bd21a011b596685d8df86f2e4111",
+    "reviewStatus": "verified",
+    "contentHash": "7a083249b104d55bee6548033691f3b35c9e657c923acb4b9369d93d3d0ed60e",
     "keywords": [
       "mortgage defined",
       "bondhok",
@@ -56575,10 +56575,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট — অনুচ্ছেদ ১০২)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24548.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 2",
       "constitution 2",
@@ -56730,10 +56730,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট — অনুচ্ছেদ ১০২)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24551.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 4",
       "constitution 4",
@@ -56780,10 +56780,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট — অনুচ্ছেদ ১০২)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24552.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 4a",
       "constitution 4a",
@@ -56830,10 +56830,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট — অনুচ্ছেদ ১০২)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24553.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 5",
       "constitution 5",
@@ -57146,10 +57146,10 @@
       "forum": "রাষ্ট্রীয় নীতি-নির্দেশনা (সরাসরি আদালতে বলবৎযোগ্য নয় — অনুচ্ছেদ ৮(২))"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24557.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 9",
       "constitution 9",
@@ -57196,10 +57196,10 @@
       "forum": "রাষ্ট্রীয় নীতি-নির্দেশনা (সরাসরি আদালতে বলবৎযোগ্য নয় — অনুচ্ছেদ ৮(২))"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24558.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 10",
       "constitution 10",
@@ -57298,10 +57298,10 @@
       "forum": "রাষ্ট্রীয় নীতি-নির্দেশনা (সরাসরি আদালতে বলবৎযোগ্য নয় — অনুচ্ছেদ ৮(২))"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24561.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 13",
       "constitution 13",
@@ -57452,10 +57452,10 @@
       "forum": "রাষ্ট্রীয় নীতি-নির্দেশনা (সরাসরি আদালতে বলবৎযোগ্য নয় — অনুচ্ছেদ ৮(২))"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24564.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 16",
       "constitution 16",
@@ -57763,10 +57763,10 @@
       "forum": "রাষ্ট্রীয় নীতি-নির্দেশনা (সরাসরি আদালতে বলবৎযোগ্য নয় — অনুচ্ছেদ ৮(২))"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24571.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 23",
       "constitution 23",
@@ -57865,10 +57865,10 @@
       "forum": "রাষ্ট্রীয় নীতি-নির্দেশনা (সরাসরি আদালতে বলবৎযোগ্য নয় — অনুচ্ছেদ ৮(২))"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24572.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 24",
       "constitution 24",
@@ -57915,10 +57915,10 @@
       "forum": "রাষ্ট্রীয় নীতি-নির্দেশনা (সরাসরি আদালতে বলবৎযোগ্য নয় — অনুচ্ছেদ ৮(২))"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24573.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 25",
       "constitution 25",
@@ -58017,10 +58017,10 @@
       "forum": "হাইকোর্ট বিভাগ / সংবিধানিক পর্যালোচনা"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24594.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 46",
       "constitution 46",
@@ -58067,10 +58067,10 @@
       "forum": "হাইকোর্ট বিভাগ / সংবিধানিক পর্যালোচনা"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24595.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 47",
       "constitution 47",
@@ -58117,10 +58117,10 @@
       "forum": "হাইকোর্ট বিভাগ / সংবিধানিক পর্যালোচনা"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24596.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 47a",
       "constitution 47a",
@@ -58271,10 +58271,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24599.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 50",
       "constitution 50",
@@ -58321,10 +58321,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24600.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 51",
       "constitution 51",
@@ -58371,10 +58371,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24601.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 52",
       "constitution 52",
@@ -58421,10 +58421,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24602.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 53",
       "constitution 53",
@@ -58471,10 +58471,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24603.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 54",
       "constitution 54",
@@ -58574,10 +58574,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24605.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 56",
       "constitution 56",
@@ -58624,10 +58624,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24606.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 57",
       "constitution 57",
@@ -58674,10 +58674,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24607.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 58",
       "constitution 58",
@@ -58775,10 +58775,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24614.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 60",
       "constitution 60",
@@ -58825,10 +58825,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24615.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 61",
       "constitution 61",
@@ -58875,10 +58875,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24616.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 62",
       "constitution 62",
@@ -58925,10 +58925,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট) / প্রশাসনিক কর্তৃপক্ষ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24617.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 63",
       "constitution 63",
@@ -59131,10 +59131,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24621.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 67",
       "constitution 67",
@@ -59181,10 +59181,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24622.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 68",
       "constitution 68",
@@ -59231,10 +59231,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24623.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 69",
       "constitution 69",
@@ -59333,10 +59333,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24625.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 71",
       "constitution 71",
@@ -59383,10 +59383,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24626.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 72",
       "constitution 72",
@@ -59433,10 +59433,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24627.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 73",
       "constitution 73",
@@ -59483,10 +59483,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24628.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 73a",
       "constitution 73a",
@@ -59533,10 +59533,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24629.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 74",
       "constitution 74",
@@ -59583,10 +59583,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24630.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 75",
       "constitution 75",
@@ -59633,10 +59633,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24631.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 76",
       "constitution 76",
@@ -59735,10 +59735,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24633.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 78",
       "constitution 78",
@@ -59785,10 +59785,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24634.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 79",
       "constitution 79",
@@ -59835,10 +59835,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24636.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 80",
       "constitution 80",
@@ -59885,10 +59885,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24637.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 81",
       "constitution 81",
@@ -59935,10 +59935,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24638.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 82",
       "constitution 82",
@@ -60037,10 +60037,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24640.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 84",
       "constitution 84",
@@ -60087,10 +60087,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24641.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 85",
       "constitution 85",
@@ -60137,10 +60137,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24642.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 86",
       "constitution 86",
@@ -60187,10 +60187,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24643.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 87",
       "constitution 87",
@@ -60237,10 +60237,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24644.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 88",
       "constitution 88",
@@ -60287,10 +60287,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24645.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 89",
       "constitution 89",
@@ -60337,10 +60337,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24646.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 90",
       "constitution 90",
@@ -60387,10 +60387,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24647.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 91",
       "constitution 91",
@@ -60437,10 +60437,10 @@
       "forum": "জাতীয় সংসদ / হাইকোর্ট বিভাগ (সাংবিধানিক প্রশ্ন)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24648.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 92",
       "constitution 92",
@@ -60643,10 +60643,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24653.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 96",
       "constitution 96",
@@ -60745,10 +60745,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24655.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 98",
       "constitution 98",
@@ -60795,10 +60795,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24656.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 99",
       "constitution 99",
@@ -60845,10 +60845,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24657.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 100",
       "constitution 100",
@@ -60998,10 +60998,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24661.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 104",
       "constitution 104",
@@ -61100,10 +61100,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24663.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 106",
       "constitution 106",
@@ -61150,10 +61150,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24664.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 107",
       "constitution 107",
@@ -61200,10 +61200,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24665.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 108",
       "constitution 108",
@@ -61302,10 +61302,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24667.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 110",
       "constitution 110",
@@ -61456,10 +61456,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24670.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 113",
       "constitution 113",
@@ -61506,10 +61506,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24671.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 114",
       "constitution 114",
@@ -61556,10 +61556,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24672.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 115",
       "constitution 115",
@@ -61606,10 +61606,10 @@
       "forum": "বাংলাদেশ সুপ্রিম কোর্ট (হাইকোর্ট ও আপিল বিভাগ) / প্রশাসনিক ট্রাইব্যুনাল"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24673.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 116",
       "constitution 116",
@@ -61812,10 +61812,10 @@
       "forum": "বাংলাদেশ নির্বাচন কমিশন / নির্বাচনী ট্রাইব্যুনাল / হাইকোর্ট"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24678.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 119",
       "constitution 119",
@@ -61862,10 +61862,10 @@
       "forum": "বাংলাদেশ নির্বাচন কমিশন / নির্বাচনী ট্রাইব্যুনাল / হাইকোর্ট"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24679.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 120",
       "constitution 120",
@@ -61912,10 +61912,10 @@
       "forum": "বাংলাদেশ নির্বাচন কমিশন / নির্বাচনী ট্রাইব্যুনাল / হাইকোর্ট"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24680.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 121",
       "constitution 121",
@@ -62014,10 +62014,10 @@
       "forum": "বাংলাদেশ নির্বাচন কমিশন / নির্বাচনী ট্রাইব্যুনাল / হাইকোর্ট"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24682.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 123",
       "constitution 123",
@@ -62064,10 +62064,10 @@
       "forum": "বাংলাদেশ নির্বাচন কমিশন / নির্বাচনী ট্রাইব্যুনাল / হাইকোর্ট"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24683.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 124",
       "constitution 124",
@@ -62114,10 +62114,10 @@
       "forum": "বাংলাদেশ নির্বাচন কমিশন / নির্বাচনী ট্রাইব্যুনাল / হাইকোর্ট"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24684.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 125",
       "constitution 125",
@@ -62164,10 +62164,10 @@
       "forum": "বাংলাদেশ নির্বাচন কমিশন / নির্বাচনী ট্রাইব্যুনাল / হাইকোর্ট"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24685.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 126",
       "constitution 126",
@@ -62214,10 +62214,10 @@
       "forum": "মহাহিসাব-নিরীক্ষক ও নিয়ন্ত্রক (CAG) / জাতীয় সংসদ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24686.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 127",
       "constitution 127",
@@ -62264,10 +62264,10 @@
       "forum": "মহাহিসাব-নিরীক্ষক ও নিয়ন্ত্রক (CAG) / জাতীয় সংসদ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24687.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 128",
       "constitution 128",
@@ -62314,10 +62314,10 @@
       "forum": "মহাহিসাব-নিরীক্ষক ও নিয়ন্ত্রক (CAG) / জাতীয় সংসদ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24688.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 129",
       "constitution 129",
@@ -62364,10 +62364,10 @@
       "forum": "মহাহিসাব-নিরীক্ষক ও নিয়ন্ত্রক (CAG) / জাতীয় সংসদ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24689.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 130",
       "constitution 130",
@@ -62414,10 +62414,10 @@
       "forum": "মহাহিসাব-নিরীক্ষক ও নিয়ন্ত্রক (CAG) / জাতীয় সংসদ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24690.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 131",
       "constitution 131",
@@ -62464,10 +62464,10 @@
       "forum": "মহাহিসাব-নিরীক্ষক ও নিয়ন্ত্রক (CAG) / জাতীয় সংসদ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24691.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 132",
       "constitution 132",
@@ -62514,10 +62514,10 @@
       "forum": "প্রশাসনিক ট্রাইব্যুনাল (ধারা ১১৭) / সরকারি কর্ম কমিশন (PSC)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24692.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 133",
       "constitution 133",
@@ -62564,10 +62564,10 @@
       "forum": "প্রশাসনিক ট্রাইব্যুনাল (ধারা ১১৭) / সরকারি কর্ম কমিশন (PSC)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24693.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 134",
       "constitution 134",
@@ -62666,10 +62666,10 @@
       "forum": "প্রশাসনিক ট্রাইব্যুনাল (ধারা ১১৭) / সরকারি কর্ম কমিশন (PSC)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24695.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 136",
       "constitution 136",
@@ -62716,10 +62716,10 @@
       "forum": "প্রশাসনিক ট্রাইব্যুনাল (ধারা ১১৭) / সরকারি কর্ম কমিশন (PSC)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24697.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 137",
       "constitution 137",
@@ -62766,10 +62766,10 @@
       "forum": "প্রশাসনিক ট্রাইব্যুনাল (ধারা ১১৭) / সরকারি কর্ম কমিশন (PSC)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24698.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 138",
       "constitution 138",
@@ -62816,10 +62816,10 @@
       "forum": "প্রশাসনিক ট্রাইব্যুনাল (ধারা ১১৭) / সরকারি কর্ম কমিশন (PSC)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24699.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 139",
       "constitution 139",
@@ -62866,10 +62866,10 @@
       "forum": "প্রশাসনিক ট্রাইব্যুনাল (ধারা ১১৭) / সরকারি কর্ম কমিশন (PSC)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24700.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 140",
       "constitution 140",
@@ -62916,10 +62916,10 @@
       "forum": "হাইকোর্ট বিভাগ (সাংবিধানিক রিট পর্যালোচনা)"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24701.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 141",
       "constitution 141",
@@ -63173,10 +63173,10 @@
       "forum": "দেওয়ানি আদালত / হাইকোর্ট বিভাগ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24707.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 143",
       "constitution 143",
@@ -63223,10 +63223,10 @@
       "forum": "দেওয়ানি আদালত / হাইকোর্ট বিভাগ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24708.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 144",
       "constitution 144",
@@ -63273,10 +63273,10 @@
       "forum": "দেওয়ানি আদালত / হাইকোর্ট বিভাগ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24709.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 145",
       "constitution 145",
@@ -63323,10 +63323,10 @@
       "forum": "দেওয়ানি আদালত / হাইকোর্ট বিভাগ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24710.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 145a",
       "constitution 145a",
@@ -63425,10 +63425,10 @@
       "forum": "দেওয়ানি আদালত / হাইকোর্ট বিভাগ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24712.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 147",
       "constitution 147",
@@ -63475,10 +63475,10 @@
       "forum": "দেওয়ানি আদালত / হাইকোর্ট বিভাগ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24713.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 148",
       "constitution 148",
@@ -63525,10 +63525,10 @@
       "forum": "দেওয়ানি আদালত / হাইকোর্ট বিভাগ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24714.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 149",
       "constitution 149",
@@ -63575,10 +63575,10 @@
       "forum": "দেওয়ানি আদালত / হাইকোর্ট বিভাগ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24715.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 150",
       "constitution 150",
@@ -63625,10 +63625,10 @@
       "forum": "দেওয়ানি আদালত / হাইকোর্ট বিভাগ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24716.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 151",
       "constitution 151",
@@ -63675,10 +63675,10 @@
       "forum": "দেওয়ানি আদালত / হাইকোর্ট বিভাগ"
     },
     "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24717.html",
-    "retrievalDate": "2026-12-03",
+    "retrievalDate": "2026-12-05",
     "effectiveDate": "1972-12-16",
     "legalStatus": "active",
-    "reviewStatus": "auto_checked",
+    "reviewStatus": "verified",
     "keywords": [
       "constitution article 152",
       "constitution 152",
