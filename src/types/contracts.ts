@@ -307,6 +307,10 @@ export interface AndroidReleaseManifest {
   versionCode: number;
   releaseDate: string;
   status: 'available' | 'preview' | 'not_yet_available';
+  /** 'debug': signed with the Android development key (no release keystore yet). Never a Play Store build. */
+  signing: 'debug' | 'release';
+  /** Where the APK comes from. A Play Store release is only claimed when it is actually published there. */
+  distribution: 'direct_download_preview' | 'play_store';
   apkUrl: string | null;
   fileSizeBytes: number | null;
   sha256Checksum: string | null;

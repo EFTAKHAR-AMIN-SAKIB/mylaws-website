@@ -56,11 +56,27 @@ describe('Server & API Security Integrity', () => {
   });
 
   it('verifies honest Android release manifest metadata', () => {
-    expect(androidReleaseManifest.version).toBe('1.1.0');
-    expect(androidReleaseManifest.status).toBe('available');
     expect(androidReleaseManifest.minimumAndroidVersion).toContain('Android 8.0');
-    expect(androidReleaseManifest.recommendedRam).toContain('4 GB');
-    expect(androidReleaseManifest.sha256Checksum).toBeTruthy();
-    expect(androidReleaseManifest.fileSizeBytes).toBe(78774876);
+    expect(androidReleaseManifest.sha256Checksum).toMatch(/^[0-9a-f]{64}$/);
+    expect(androidReleaseManifest.fileSizeBytes).toBeGreaterThan(0);
+    // No release keystore exists: the APK is a debug-signed preview, never presented as a Play Store release.
+    if (androidReleaseManifest.signing === 'debug') {
+      expect(androidReleaseManifest.status).toBe('preview');
+      expect(androidReleaseManifest.distribution).toBe('direct_download_preview');
+      expect(androidReleaseManifest.apkUrl).toMatch(/preview-debug\.apk$/);
+    }
+    // Device claims only for devices this build actually ran on.
+    for (const d of androidReleaseManifest.testedDevices) expect(d).not.toMatch(/verified|tested ui/i);
+  });
+
+  it('legal pack manifest reports the real pack size', async () => {
+    const fs = await import('node:fs');
+    const actual = fs.statSync('public/packs/mylaws_corpus_latest.json').size;
+    expect(Math.abs(legalPackManifest.sizeBytes - actual) / actual).toBeLessThan(0.1);
+  });
+
+  it('legal pack manifest reports the compiled corpus version', async () => {
+    const version = (await import('../src/data/corpus/version.json')).default;
+    expect(legalPackManifest.legalVersion).toBe(version.corpusVersion);
   });
 });

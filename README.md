@@ -17,7 +17,7 @@
 3. [System Architecture & Flow](#-system-architecture--flow)
 4. [Dual-Engine Grounding (Multi-LLM Failover + Deterministic FSM)](#-dual-engine-grounding-multi-llm-failover--deterministic-fsm)
 5. [Live Features & User Journeys](#-live-features--user-journeys)
-6. [Flutter Mobile Application & Production APK](#-flutter-mobile-application--production-apk)
+6. [Flutter Mobile Application & Preview APK](#-flutter-mobile-application--preview-apk)
 7. [Codebase Structure](#-codebase-structure)
 8. [API Endpoints](#-api-endpoints)
 9. [Bangla PDF Generation (Complex Script Shaping)](#-bangla-pdf-generation-complex-script-shaping)
@@ -112,16 +112,16 @@ The platform covers **1,736 verified statutory & precedent provisions across 115
 - **Interactive Sources Directory (`/sources`)**: Searchable repository of 1,736 provisions across 115 statutes with category filtering, verbatim Bangla text, and direct links to `bdlaws.minlaw.gov.bd`.
 - **Bangla Draft Generator (`/drafts`)**: 10 standardized formal complaint templates (Police GD, DIFE Labour, DNCRP Consumer, Family Court, Domestic Violence, Land Crime, SRA 9, Mutation, NI Act 138, Bail) with print-ready A4 PDF export.
 - **Verified Lawyers Directory (`/lawyers`)**: 64-district Bar Council & NLASO legal aid advocate directory with domain and court-level filtering.
-- **Production Android App Showcase (`/download`)**: Direct download of the signed v1.1.0 Flutter APK (`~75 MB`) with SHA-256 checksum verification and hardware specs.
+- **Android preview download (`/download`)**: Direct download of the v1.1.0 preview APK. It is signed with the Android debug key (no release keystore yet) and is not a Play Store release. Size and SHA-256 come from `src/data/manifest.ts` and are checked against the file by the tests.
 
 ---
 
-## 📱 Flutter Mobile Application & Production APK
+## 📱 Flutter Mobile Application & Preview APK
 
-The **MyLaws Flutter** client is integrated directly in [`flutter-app/`](./flutter-app/) alongside the compiled production release binary at [`public/downloads/MyLaws-Production-Release.apk`](./public/downloads/MyLaws-Production-Release.apk) (`v1.1.0`, `78,774,876` bytes).
+The **MyLaws Flutter** client is integrated directly in [`flutter-app/`](./flutter-app/) The preview APK is served from `public/downloads/MyLaws-1.1.0-preview-debug.apk` (v1.1.0, versionCode 2, debug-signed). APKs are not committed to git (`*.apk` is ignored); the file is uploaded with a CLI deployment. A Play Store release needs a release keystore, which does not exist yet.
 
 - **Offline Corpus & Search**: Pre-indexed **1,736 provisions across 115 Bangladesh Acts** powered by SQLite (Drift) + FTS5, Bangla stemmer, IDF BM25F, trigram matching, and 1-hop graph expansion.
-- **Dual-Engine Architecture**: 100% offline local mode (with optional on-device quantized LLM support) plus seamless sync with the shared backend API.
+- **Online and offline**: signed-in users get online answers from the same checked service as the website; without sign-in or internet the app answers from the law pack on the phone.
 - **Draft Studio & A4 PDF**: 10 standardized formal legal templates rendered to multi-page A4 PDF with embedded Bengali typography (`NotoSansBengali`, `AnekBangla`, `Hind`).
 - **Low-RAM Optimization**: Tuned for 1 GB / 2 GB entry-level Android smartphones (Android 8.0+ / API 26+).
 
@@ -136,12 +136,12 @@ The **MyLaws Flutter** client is integrated directly in [`flutter-app/`](./flutt
 │   ├── test/                       # Flutter unit & widget tests
 │   └── pubspec.yaml
 ├── public/downloads/
-│   └── MyLaws-Production-Release.apk  # Signed v1.1.0 Production APK (~75 MB)
+│   └── MyLaws-1.1.0-preview-debug.apk # v1.1.0 preview, debug-signed (untracked; uploaded by CLI deploy)
 ├── src/
 │   ├── app/
 │   │   ├── api/                    # /answer, /drafts/prepare, /manifest, /offices, /sources, /status, /translate, /user/*
 │   │   ├── ask/page.tsx            # Bilingual AI Assistant + Local/D1 History & Purge Controls
-│   │   ├── download/page.tsx       # Production Flutter APK v1.1.0 download & specs
+│   │   ├── download/page.tsx       # Preview APK v1.1.0 download, honest labels & checksum
 │   │   ├── drafts/page.tsx         # Bangla Draft Editor & A4 PDF preview
 │   │   ├── lawyers/page.tsx        # 64-district Advocates & Legal Aid Directory
 │   │   ├── login/page.tsx          # Firebase authentication

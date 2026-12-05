@@ -248,24 +248,36 @@ describe('Audit Regression & Acceptance Suite (Section 12 Verification)', () => 
     expect(data.checklist.length).toBeGreaterThanOrEqual(3);
   }, 25000);
 
-  // 15. APK file on disk matches metadata and SHA256 checksum in manifest
-  it('verifies actual APK metadata matches byte size and SHA256 in manifest', async () => {
+  // 15. The APK offered on /download: honest labels everywhere, and the file matches the manifest.
+  // APKs are never committed, so the byte check runs only where the file is present (a release
+  // machine); the labelling checks always run.
+  it('APK on /download is labelled honestly and matches the manifest when present', async () => {
     const fs = await import('fs');
     const path = await import('path');
     const crypto = await import('crypto');
-    const { androidReleaseManifest } = await import('../src/data/manifest');
+    const { androidReleaseManifest: m } = await import('../src/data/manifest');
 
-    const apkFileName = (androidReleaseManifest.apkUrl || '').replace(/^\/+/, '');
-    const apkPath = path.resolve(process.cwd(), 'public', apkFileName);
-    expect(fs.existsSync(apkPath)).toBe(true);
+    if (m.signing === 'debug') {
+      expect(m.status).toBe('preview');
+      expect(m.distribution).toBe('direct_download_preview');
+    }
+    const page = fs.readFileSync(path.resolve(process.cwd(), 'src/app/download/page.tsx'), 'utf8');
+    const content = fs.readFileSync(path.resolve(process.cwd(), 'src/data/applicationContent.ts'), 'utf8');
+    for (const text of [page, content]) {
+      expect(text).not.toMatch(/Production (Release|APK)|Signed Binary|Zero Telemetry|100% Offline AI|Play Store release ready/i);
+    }
+    // The page takes the URL, size and checksum from the manifest, not hard-coded copies.
+    expect(page).not.toMatch(/MyLaws-Production-Release\.apk|~75 MB/);
 
-    const stats = fs.statSync(apkPath);
-    expect(stats.size).toBe(androidReleaseManifest.fileSizeBytes);
+    const apkPath = path.resolve(process.cwd(), 'public', (m.apkUrl || '').replace(/^\/+/, ''));
+    // Old, mislabelled or Worker-backed builds must not be served next to it.
+    const served = fs.readdirSync(path.resolve(process.cwd(), 'public/downloads')).filter((f) => f.endsWith('.apk'));
+    for (const f of served) expect(path.resolve(process.cwd(), 'public/downloads', f)).toBe(apkPath);
 
-    expect(androidReleaseManifest.sha256Checksum).toBeDefined();
-    const fileBuffer = fs.readFileSync(apkPath);
-    const hash = crypto.createHash('sha256').update(fileBuffer).digest('hex');
-    expect(hash.toLowerCase()).toBe(androidReleaseManifest.sha256Checksum?.toLowerCase());
+    if (!fs.existsSync(apkPath)) return;
+    expect(fs.statSync(apkPath).size).toBe(m.fileSizeBytes);
+    const hash = crypto.createHash('sha256').update(fs.readFileSync(apkPath)).digest('hex');
+    expect(hash).toBe(m.sha256Checksum?.toLowerCase());
   });
 
   // 16. Live Meta API verification with source-grounding safeguards
