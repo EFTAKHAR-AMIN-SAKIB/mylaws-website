@@ -11,6 +11,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { planRetrieval, type ChatTurn } from '@/lib/answerRetrieval';
 import { createLegalWorkflow } from '@/lib/workflow';
+import { emergencyStep, isImmediateDanger } from '@/lib/emergency';
 import { generateMetaVerifiedAnswer, isMetaConfigured } from '@/lib/meta';
 import { checkRateLimitShared } from '@/lib/rateLimit';
 import { verifyFirebaseToken } from '@/lib/userDb';
@@ -48,6 +49,24 @@ function sanitizeHistory(raw: unknown): ChatTurn[] {
     }
   }
   return out;
+}
+
+/** Provisions the deterministic answer rests on: every source cited by its explanation and checklist. */
+function workflowSourceIds(w: { relevantProvisions?: Provision[]; explanation?: { sourceIds?: string[] }[]; checklist?: { sourceIds?: string[] }[] }): string[] {
+  const ids = [
+    ...(w.relevantProvisions || []).map((p) => p.id),
+    ...(w.explanation || []).flatMap((e) => e.sourceIds || []),
+    ...(w.checklist || []).flatMap((c) => c.sourceIds || []),
+  ];
+  return [...new Set(ids)].filter((id) => byId.has(id));
+}
+
+/** In an emergency the regenerated answer leads with the same 999 step as /api/answer. */
+function withEmergency(answer: RegeneratedAnswer, question: string, lang: 'en' | 'bn'): RegeneratedAnswer {
+  if (!isImmediateDanger(question)) return answer;
+  const step = emergencyStep(lang).text;
+  if (answer.whatToDoNext?.startsWith(step)) return answer;
+  return { ...answer, whatToDoNext: answer.whatToDoNext ? `${step} ${answer.whatToDoNext}` : step };
 }
 
 export async function POST(req: NextRequest) {
@@ -119,12 +138,17 @@ export async function POST(req: NextRequest) {
       return json({
         targetLang,
         provenance: 'online_meta',
-        translated: {
-          understanding: res.understanding || deterministic.understanding,
-          meaning: res.answer,
-          whatToDoNext: res.whatToDoNext || deterministic.whatToDoNext,
-          directAnswer: res.answer,
-        } satisfies RegeneratedAnswer,
+        sourceIds: res.sourceIds,
+        translated: withEmergency(
+          {
+            understanding: res.understanding || deterministic.understanding,
+            meaning: res.answer,
+            whatToDoNext: res.whatToDoNext || deterministic.whatToDoNext,
+            directAnswer: res.answer,
+          },
+          question,
+          targetLang
+        ),
       });
     } catch {
       // The model failed or the source checker rejected it twice: fall back to the verified workflow.
@@ -132,5 +156,10 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  return json({ targetLang, provenance: 'deterministic', translated: deterministic });
+  return json({
+    targetLang,
+    provenance: 'deterministic',
+    sourceIds: workflowSourceIds(workflow),
+    translated: withEmergency(deterministic, question, targetLang),
+  });
 }

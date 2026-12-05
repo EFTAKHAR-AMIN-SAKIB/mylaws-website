@@ -2845,7 +2845,7 @@ function createLegalWorkflowCore(
     const topAct = topP.act ? topP.act[isBn ? 'bn' : 'en'] : topP.actId || 'আইন';
     const topQuote = topP.quote || '';
     const topExplanation = topP.explanation ? topP.explanation[isBn ? 'bn' : 'en'] : '';
-    const forumHint = topP.modelDigest?.forum;
+    const forumHint = localizeForum(topP.modelDigest?.forum, isBn);
     const deadlineHint = topP.modelDigest?.deadline;
 
     const checklistSteps: ChecklistStep[] = [
@@ -3037,3 +3037,26 @@ function createLegalWorkflowCore(
   };
 }
 
+
+/**
+ * Digest forums are written once, sometimes in Bangla ("শ্রম আদালত (Labour Court) / DIFE 16104").
+ * Bangla answers use them as written. English answers keep only English: a Bangla part with an
+ * English gloss in brackets becomes the gloss, a Bangla-only part is dropped, and if nothing English
+ * is left the hint is omitted rather than shown in the wrong language.
+ */
+export function localizeForum(forum: string | undefined, isBn: boolean): string | undefined {
+  if (!forum) return undefined;
+  if (isBn) return forum;
+  const bangla = /[\u0980-\u09FF]/;
+  if (!bangla.test(forum)) return forum;
+  const parts = forum
+    .split('/')
+    .map((part) => {
+      const p = part.trim();
+      if (!bangla.test(p)) return p;
+      const gloss = p.match(/\(([^()\u0980-\u09FF]+)\)/);
+      return gloss ? gloss[1].trim() : '';
+    })
+    .filter(Boolean);
+  return parts.length ? parts.join(' / ') : undefined;
+}
