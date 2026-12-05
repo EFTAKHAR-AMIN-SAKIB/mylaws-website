@@ -6,7 +6,7 @@ describe('Tier 14 Threats Expansion: CrPC 2026 (act-1640), Nari/Narcotics 2026, 
   it('registers >= 115 Acts and >= 1,736 verified provisions at Tier 14', () => {
     expect(canonicalActs.length).toBeGreaterThanOrEqual(115);
     expect(canonicalProvisions.length).toBeGreaterThanOrEqual(1736);
-    expect(CORPUS_VERSION).toBe('2026.12.05-tier14-labour-official-text');
+    expect(CORPUS_VERSION).toBe('2026.12.05-tier14-official-text-pass2');
   });
 
   it('verifies 2026 CrPC Reforms (act-1640) and retrieves arrest memo, shown-arrest, interim discharge & 60-wd investigation', () => {

@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.05-tier14-labour-official-text",
-  "publishedAt": "2026-12-05T11:09:53.871Z",
-  "contentHash": "010dcc565639eb9bf11283ff45afb125b6ea7756ed9fce313b0f4186f0190695",
+  "version": "2026.12.05-tier14-official-text-pass2",
+  "publishedAt": "2026-12-05T11:41:37.665Z",
+  "contentHash": "8f71baaecff2aadfded695d3fd4c04da84ce0c081151c8459cb81d1119a68573",
   "provisionCount": 1736,
   "actsCount": 115,
   "acts": [
@@ -14024,14 +14024,14 @@
         "bn": "গণতন্ত্র ও মৌলিক মানবাধিকারের নিশ্চয়তা (অনুচ্ছেদ ১১)",
         "en": "Democracy and Fundamental Human Rights (Article 11)"
       },
-      "quote": "১১। প্রজাতন্ত্র হইবে একটি গণতন্ত্র, যেখানে মৌলিক মানবাধিকার ও স্বাধীনতার নিশ্চয়তা থাকিবে, মানবসত্তার মর্যাদা ও মূল্যের প্রতি শ্রদ্ধাবোধ নিশ্চিত হইবে এবং প্রশাসনের সকল পর্যায়ে নির্বাচিত প্রতিনিধিদের মাধ্যমে জনগণের কার্যকর অংশগ্রহণ নিশ্চিত হইবে।",
-      "sourceLanguage": "bn",
+      "quote": "11. The Republic shall be a democracy in which fundamental human rights and freedoms and respect for the dignity and worth of the human person shall be guaranteed [* * *] [, and in which effective participation by the people through their elected representatives in administration at all levels shall be ensured].",
+      "sourceLanguage": "en",
       "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-367/section-24559.html",
-      "checkedOn": "2026-10-30",
+      "checkedOn": "2026-12-05",
       "effectiveDate": "1972-12-16",
       "legalStatus": "active",
-      "reviewStatus": "auto_checked",
-      "contentHash": "4a9369e82c697aa83c478e4868b42f7c7bb23c6f1eff9874e7c7897f563fed7f",
+      "reviewStatus": "verified",
+      "contentHash": "07d2112905d83bfc546bb267d1f059340b3a82b276628598599a96fc750c59ba",
       "explanation": {
         "bn": "সংবিধানের ১১ অনুচ্ছেদ অনুযায়ী বাংলাদেশ একটি গণতান্ত্রিক রাষ্ট্র যেখানে প্রত্যেক নাগরিকের মৌলিক মানবাধিকার, ব্যক্তিস্বাধীনতা এবং মানুষের মর্যাদার সাংবিধানিক নিশ্চয়তা দেওয়া হয়েছে।",
         "en": "Article 11 of the Constitution establishes Bangladesh as a democracy where fundamental human rights, civil freedoms, and respect for the dignity and worth of the human person are guaranteed."
@@ -20691,14 +20691,14 @@
         "bn": "ম্যাজিস্ট্রেট আদালতে নালিশি (CR) মামলায় বাদীর প্রাথমিক জবানবন্দি গ্রহণ (ধারা ২০০)",
         "en": "Examination of Complainant upon Filing CR Case (Section 200)"
       },
-      "quote": "২০০। কোনো ম্যাজিস্ট্রেট নালিশের ভিত্তিতে অপরাধ আমলে গ্রহণ করিবার সময় অবিলম্বে শপথপূর্বক বাদীর জবানবন্দি গ্রহণ করিবেন এবং উক্ত জবানবন্দির সারসংক্ষেপ লিপিবদ্ধ করিয়া বাদীর স্বাক্ষর গ্রহণ করিবেন।",
-      "sourceLanguage": "bn",
-      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-75/section-2960.html",
-      "checkedOn": "2026-10-30",
+      "quote": "200. A Magistrate taking cognizance of an offence on complaint shall at once examine [upon oath the complainant and such of the witnesses present, if any, as he may consider necessary,] and the substance of the examination shall be reduced to writing and shall be signed [by the complainant or witness so examined], and also by the Magistrate: Provided as follows:- (a) when the complaint is made in writing, nothing herein contained shall be deemed to require [such examination] before transferring the case under section 192; (aa) when the complaint is made in writing nothing herein contained shall be deemed to require [such examination] in any case in which the complaint has been made by a Court or by a public servant acting or purporting to act in the discharge of his official duties; [* * *] (c) when the case has been transferred under section 192 and the Magistrate so transferring it has already [examined the complainant and witness if any,] the Magistrate to whom it is so transferred shall not be bound to [re-examine them].",
+      "sourceLanguage": "en",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-75/section-21041.html",
+      "checkedOn": "2026-12-05",
       "effectiveDate": "1898-07-01",
       "legalStatus": "active",
-      "reviewStatus": "auto_checked",
-      "contentHash": "b60b47718a0891811c5dd7ec1d2b9b3d0f10bf6db88b7bd5029a9e51e2f84cbd",
+      "reviewStatus": "verified",
+      "contentHash": "235076478a5eb3b26492c37ab4585008cf22d8ea6a2a103f9f3f8077470a126b",
       "explanation": {
         "bn": "ফৌজদারি কার্যবিধির ২০০ ধারা অনুযায়ী সরাসরি আদালতে নালিশি মামলা (CR Case) দায়ের করলে ম্যাজিস্ট্রেট বাদীর শপথপূর্বক জবানবন্দি শোনেন এবং সন্তুষ্ট হলে আসামির বিরুদ্ধে সমন বা ওয়ারেন্ট জারি করেন।",
         "en": "Under Section 200 of the CrPC 1898, a Magistrate taking cognizance of an offense on a direct complaint must examine the complainant on solemn oath, record the substance in writing, and obtain the complainant's signature."
@@ -20740,14 +20740,14 @@
         "bn": "সিআর মামলায় পরোয়ানা স্থগিত ও বিচারিক তদন্তের আদেশ (ধারা ২০২)",
         "en": "Postponement of Issue of Process and Judicial Inquiry (Section 202)"
       },
-      "quote": "২০২। (১) কোনো ম্যাজিস্ট্রেট যদি নালিশের সত্যতা সম্পর্কে সন্দিহান হন, তবে তিনি আসামির বিরুদ্ধে সমন বা পরোয়ানা জারি স্থগিত রাখিয়া কোনো অধস্তন ম্যাজিস্ট্রেট বা পুলিশ অফিসার দ্বারা তদন্তের নির্দেশ দিতে পারিবেন।",
-      "sourceLanguage": "bn",
-      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-75/section-2962.html",
-      "checkedOn": "2026-10-30",
+      "quote": "202.(1) Any Magistrate, on receipt of a complaint of an offence of he is authorized to take cognizance, or which has been transferred to him under section 192, may, if he thinks fit, for reasons to be recorded in writing, postpone the issue of process for compelling the attendance of the person complained against, and either inquire into the case himself or, if he is a Magistrate other than a Magistrate of the third class, direct an inquiry or investigation to be made by any Magistrate subordinate to him, or by a police-officer, or by such other person as he thinks fit, for the purpose of ascertaining the truth of falsehood of the complaint: Provided that, save where the complaint has been made by a Court, no such direction shall be made unless the [provisions of section 200 have been complied with] [: [* * *]] [Provided further that where it appears to the Magistrate that the offence complained of is triable exclusively by a Court of Session, the Magistrate may postpone the issue of process for compelling the attendance of the person complained against and may make or cause to be made an inquiry or investigation as mentioned in this sub-section for the purpose of ascertaining the truth or falsehood of the complaint.] (2) If any inquiry or investigation under this section is made by a person not being a Magistrate or a police-officer, such person shall exercise all the powers conferred by this Code on an officer in charge of a police-station, except that he shall not have power to arrest without warrant. (2A) Any Magistrate inquiring into a case under this section may, if he thinks, fit, take evidence of witnesses on oath [: Provided that if it appears to the Magistrate that the offence complained of is triable exclusively by the Court of Session, he shall call upon the complainant to produce all his witnesses and examine them on oath.] [(2B) Where the police submits the final report, the Magistrate shall be competent to accept such report and discharge the accused.]",
+      "sourceLanguage": "en",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-75/section-21043.html",
+      "checkedOn": "2026-12-05",
       "effectiveDate": "1898-07-01",
       "legalStatus": "active",
-      "reviewStatus": "auto_checked",
-      "contentHash": "9ea5843ef9a66d4aa30f4f973983d97c72ac7aee39a2824e8a3f5bfe8def8ddd",
+      "reviewStatus": "verified",
+      "contentHash": "7c9333fd008517b1d3407ee96fe1b1ab6c3f5fd4dabc6618a498faaa8c68831d",
       "explanation": {
         "bn": "ফৌজদারি কার্যবিধির ২০২ ধারা অনুযায়ী সিআর মামলায় আদালত অবিলম্বে সমন জারি না করে ঘটনার সত্যতা নিশ্চিত করতে পুলিশ বা কোনো কর্মকর্তার মাধ্যমে তদন্ত রিপোর্ট (Judicial Inquiry) তলব করতে পারেন।",
         "en": "Section 202 allows a Magistrate who doubts the veracity of a direct complaint to postpone issuing summons and direct an inquiry or investigation by a police officer or subordinate magistrate."
@@ -21004,14 +21004,14 @@
         "bn": "আদালতের কার্যক্রমের অপব্যবহার রোধে হাইকোর্ট বিভাগের সহজাত ক্ষমতা (ধারা ৫৬১এ)",
         "en": "Inherent Power of High Court Division to Prevent Abuse of Process (Section 561A)"
       },
-      "quote": "৫৬১এ। এই সংহিতার কোনো কিছুই হাইকোর্ট বিভাগের ন্যায়বিচারের উদ্দেশ্য পূরণার্থে অথবা কোনো আদালতের কার্যক্রমের অপব্যবহার প্রতিরোধকল্পে যেরূপ আদেশ দেওয়া প্রয়োজন মনে করেন সেইরূপ আদেশ দেওয়ার অন্তর্নিহিত ক্ষমতাকে সীমিত করিবে না।",
-      "sourceLanguage": "bn",
-      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-75/section-3323.html",
-      "checkedOn": "2026-10-30",
+      "quote": "[561A. Nothing in this Code shall be deemed to limit or affect the inherent power of the High Court Division to make such orders as may be necessary to give effect to any order under this Code, or to prevent abuse of the process of any Court or otherwise to secure the ends of justice.]",
+      "sourceLanguage": "en",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-75/section-22145.html",
+      "checkedOn": "2026-12-05",
       "effectiveDate": "1898-07-01",
       "legalStatus": "active",
-      "reviewStatus": "auto_checked",
-      "contentHash": "c323ed564d452bad05f7c18ff09a5ff9eba5714afaaeca7c933a195efb5e9b21",
+      "reviewStatus": "verified",
+      "contentHash": "e76294f1e16ab7ac6ad3888d78cfd9f98614fc11e1920e836e8952a037557954",
       "explanation": {
         "bn": "ফৌজদারি কার্যবিধির ৫৬১এ ধারা অনুযায়ী মিথ্যা, ভিত্তিহীন ও হয়রানিমূলক ফৌজদারি মামলা সরাসরি বাতিল (Quashment) করার অসাধারণ সহজাত ক্ষমতা হাইকোর্ট বিভাগের রয়েছে।",
         "en": "Under Section 561A of the CrPC 1898, the High Court Division possesses inherent jurisdiction to make such orders as may be necessary to prevent abuse of the process of any court or otherwise to secure the ends of justice (Quashment)."
@@ -28910,14 +28910,14 @@
         "en": "Prohibition of Poisonous Chemicals and Formalin in Food",
         "bn": "খাদ্যে বিষাক্ত রাসায়নিক ও ফরমালিন প্রয়োগের নিষেধাজ্ঞা"
       },
-      "quote": "কোন ব্যক্তি খাদ্যদ্রব্যে কোন বিষাক্ত বা মানবদেহের জন্য ক্ষতিকর রাসায়নিক পদার্থ, কীটনাশক বা কার্বাইড, ফরমালিন বা অন্য কোন ক্ষতিকর দ্রব্য মিশ্রিত করিতে পারিবেন না।",
+      "quote": "২৩। কোন ব্যক্তি বা তাহার পক্ষে নিয়োজিত অন্য কোন ব্যক্তি, প্রত্যক্ষ বা পরোক্ষভাবে, মানবস্বাস্থ্যের জন্য ক্ষতিকর অথবা বিষক্রিয়া সৃষ্টিকারী রাসায়নিক দ্রব্য বা উহার উপাদান বা বস্ত্ত (যেমন-ক্যালসিয়াম কার্বাইড, ফরমালিন, সোডিয়াম সাইক্লামেট), কীটনাশক বা বালাইনাশক (যেমন-ডি.ডি.টি., পি.সি.বি. তৈল, ইত্যাদি), খাদ্যের রঞ্জক বা সুগন্ধি, আকর্ষণ সৃষ্টি করুক বা না করুক, বা অন্য কোন বিষাক্ত সংযোজন দ্রব্য বা প্রক্রিয়া সহায়ক কোন খাদ্যদ্রব্য বা খাদ্যোপকরণে ব্যবহার বা অন্তর্ভুক্ত করিতে পারিবেন না অথবা উক্তরূপ দ্রব্য মিশ্রিত খাদ্যদ্রব্য বা খাদ্যোপকরণ মজুদ, বিপণন বা বিক্রয় করিতে পারিবেন না।",
       "sourceLanguage": "bn",
       "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1127/section-43050.html",
-      "checkedOn": "2026-10-30",
+      "checkedOn": "2026-12-05",
       "effectiveDate": "2013-10-10",
       "legalStatus": "active",
-      "reviewStatus": "auto_checked",
-      "contentHash": "470351a0a642807bb41456e29cc6fd233ab355330160d9ed6302bf7feca271eb",
+      "reviewStatus": "verified",
+      "contentHash": "c43bfe99146d70c056762373fade6fca35408ac259729e1b1111e755dbff7dd1",
       "explanation": {
         "en": "Mixing calcium carbide, formalin, heavy metals, or toxic chemicals in fruits, fish, milk, or any food item is strictly prohibited and carries severe criminal penalties.",
         "bn": "ফলমূল, মাছ, দুধ বা খাদ্যদ্রব্যে ফরমালিন, কার্বাইড বা ক্ষতিকর বিষাক্ত রাসায়নিক মেশানো কঠোরভাবে নিষিদ্ধ।"
@@ -44789,14 +44789,14 @@
         "bn": "থানায় সাধারণ ডায়েরি (জিডি) করার আইনি কার্যপদ্ধতি",
         "en": "Statutory General Diary (GD) procedure at police station"
       },
-      "quote": "থানার ভারপ্রাপ্ত কর্মকর্তা তাহার অধিক্ষেত্রাধীন সকল অভিযোগ, নিখোঁজ সংবাদ ও হুমকির তথ্য রেজিস্টারভুক্ত সাধারণ ডায়েরিতে সংরক্ষণ করিবেন।",
-      "sourceLanguage": "bn",
-      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-12/section-3392.html",
-      "checkedOn": "2026-10-30",
+      "quote": "44. It shall be the duty of every officer in charge of a police-station to keep a general diary in such form as shall from time to time, be prescribed by the Government and to record therein all complaints and charges preferred, the names of all persons arrested, the names of the complainants, the offences charged against them, the weapons or property that shall have been taken from their possession or otherwise, and the names of the witnesses who shall have been examined. The Magistrate of the district shall be at liberty to call for and inspect such diary.",
+      "sourceLanguage": "en",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-12/section-3849.html",
+      "checkedOn": "2026-12-05",
       "effectiveDate": "1861-01-01",
       "legalStatus": "active",
-      "reviewStatus": "auto_checked",
-      "contentHash": "3cd1f55dd4391a6adc744cf62516b5c81b6bf98cd35a35d96709cde3b6a4e06e",
+      "reviewStatus": "verified",
+      "contentHash": "c0ec7326b61f83c86de8f9d7b7602617b053fc33cbb67b575c1fe4fc7e1c9bfa",
       "explanation": {
         "bn": "থানায় বা অনলাইনে (gd.police.gov.bd) বিনামূল্যে জিডি করা নাগরিকের অধিকার। কোনো দলিল বা সনদ হারালে, নিখোঁজ হলে বা কোনো হুমকির আশঙ্কা দেখা দিলে নিরাপত্তার স্বার্থে জিডি করতে হয়।",
         "en": "Section 44 of Police Act and CrPC Section 155 establish the General Diary (GD). Any citizen can lodge a GD at the local police station or online (gd.police.gov.bd) free of charge to officially record threats, lost documents, missing persons, or family security concerns."
@@ -47763,14 +47763,14 @@
         "bn": "মাসিক ইজারা বা ভাড়ার ক্ষেত্রে ১৫ দিনের আইনি নোটিশের বাধ্যবাধকতা (ধারা ১০৬)",
         "en": "Fifteen Days Written Notice for Termination of Monthly Leases (Section 106)"
       },
-      "quote": "১০৬। চুক্তির অবর্তমানে, অন্য কোনো উদ্দেশ্যে বাড়ি বা স্থাবর সম্পত্তির মাসিক ইজারা অবসানের ক্ষেত্রে যে-কোনো পক্ষ অপর পক্ষকে অন্তত ১৫ (পনেরো) দিনের মেয়াদ প্রদান করিয়া লিখিত নোটিশ প্রদান করিবে।",
-      "sourceLanguage": "bn",
-      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-1602.html",
-      "checkedOn": "2026-10-30",
+      "quote": "106. In the absence of a contract or local law or usage to the contrary, a lease of immoveable property for agricultural or manufacturing purposes shall be deemed to be a lease from year to year, terminable, on the part of either lessor or lessee, by six months' notice expiring with the end of a year of the tenancy; and a lease of immoveable property for any other purpose shall be deemed to be a lease from month to month, terminable, on the part of either lessor or lessee, by fifteen days' notice expiring with the end of a month of the tenancy. Every notice under this section must be in writing signed by or on behalf of the person giving it, and either be sent by post to the party who is intended to be bound by it or be tendered or delivered personally to such party, or to one of his family or servants at his residence, or (if such tender or delivery is not practicable) affixed to a conspicuous part of the property.",
+      "sourceLanguage": "en",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-16321.html",
+      "checkedOn": "2026-12-05",
       "effectiveDate": "1882-07-01",
       "legalStatus": "active",
-      "reviewStatus": "auto_checked",
-      "contentHash": "cea56a163ab7845dffa03ac206f782ea3a76670b41fe1ee322f86bb196a9bcc4",
+      "reviewStatus": "verified",
+      "contentHash": "dced3dd5443599029f1ba453538995de803233263d21152bc9c0484150416358",
       "explanation": {
         "bn": "সম্পত্তি হস্তান্তর আইন ১৮৮২-এর ১০৬ ধারা অনুযায়ী বাড়িওয়ালা বা ভাড়াটিয়া উভয়কেই বাসা ছাড়ার বা ছাড়ানোর জন্য অন্তত ১৫ দিন পূর্বে লিখিত নোটিশ দিতে হবে। নোটিশ ছাড়া তাৎক্ষণিক উচ্ছেদ আইনত অচল।",
         "en": "Under Section 106 of the Transfer of Property Act 1882, in the absence of a contrary contract, monthly residential tenancy agreements require at least 15 days written notice expiring with the end of a tenancy month."
@@ -47813,14 +47813,14 @@
         "bn": "ইজারা গ্রহীতা ও দাতার মৌলিক অধিকার ও দায়িত্বাবলী (ধারা ১০৮)",
         "en": "Rights and Liabilities of Lessor and Lessee (Section 108)"
       },
-      "quote": "১০৮। ইজারা চুক্তির অবর্তমানে, ইজারা দাতা সম্পত্তি শান্তিময় ভোগদখল নিশ্চিত করিবেন এবং ইজারা গ্রহীতা সময়মতো নির্ধারিত ভাড়া পরিশোধ করিবেন ও সম্পত্তির যুক্তিসঙ্গত যত্ন লইবেন।",
-      "sourceLanguage": "bn",
-      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-1604.html",
-      "checkedOn": "2026-10-30",
+      "quote": "108. In the absence of a contract or local usage to the contrary, the lessor and the lessee of immoveable property, as against one another, respectively, possess the rights and are subject to the liabilities mentioned in the rules next following, or such of them are applicable to the property leased:- (A) Rights and Liabilities of the Lessor (a) The lessor is bound to disclose to the lessee any material defect in the property, with reference to its intended use, of which the former is and the latter is not aware, and which the latter could not with ordinary care discover: (b) the lessor is bound on the lessee's request to put him in possession of the property: (c) the lessor shall be deemed to contract with the lessee that, if the latter pays the rent reserved by the lease and performs the contracts binding on the lessee, he may hold the property during the time limited by the lease without interruption. The benefit of such contract shall be annexed to and go with the lessee's interest as such, and may be enforced by every person in whom that interest is for the whole or any part thereof from time to time vested. (B) Rights and Liabilities of the Lessee (d) If during the continuance of the lease any accession is made to the property, such accession (subject to the law relating to alluvion for the time being in force) shall be deemed to be comprised in the lease: (e) if by fire, tempest or flood, or violence of an army or of a mob or other irresistible force, any material part of the property be wholly destroyed or rendered substantially and permanently unfit for the purposes for which it was let, the lease shall, at the option of the lessee, be void: Provided that, if the injury be occasioned by the wrongful act or default of the lessee, he shall not be entitled to avail himself of the benefit of this provision: (f) if the lessor neglects to make, within a reasonable time after notice, any repairs which he is bound to make to the property, the lessee may make the same himself, and deduct the expense of such repairs with interest from the rent, or otherwise recover it from the lessor: (g) if the lessor neglects to make any payment which he is bound to make, and which, if not make by him, is recoverable from the lessee or against the property, the lessee may make such payment himself, and deduct it with interest from the rent, or otherwise recover it from the lessor: (h) the lessee may even after the determination of the lease remove, at any time whilst he is in possession of the property leased but not afterwards all things which he has attached to the earth: provided he leaves the property in the state in which he received it: (i) when a lease of uncertain duration determines by any means except the fault of the lessee, he or his legal representative is entitled to all the crops planted or sown by the lessee and growing upon the property when the lease determines, and to free ingress and egress to gather and carry them: (j) the lessee may transfer absolutely or by way of mortgage or sub-lease the whole or any part of his interest in the property, and any transferee of such interest or part may again transfer it. The lessee shall not, by reason only of such transfer, cease to be subject to any of the liabilities attaching to the lease: nothing in this clause shall be deemed to authorise a tenant having an un-transferable right of occupancy, the farmer of an estate in respect of which default has been made in paying revenue, or the lessee of an estate under the management of a Court of Wards, to assign his interest as such tenant, farmer or lessee: (k) the lessee is bound to disclose to the lessor any fact as to the nature or extent of the interest which the lessee is about to take, of which the lessee is, and the lessor is not, aware, and which materially increases the value of such interest: (l) the lessee is bound to pay or tender, at the proper time and place, the premium or rent to the lessor or his agent in this behalf: (m) the lessee is bound to keep, and on the termination of the lease to restore, the property in as good condition as it was in at the time when he was put in possession, subject only to the changes caused by reasonable wear and tear or irresistible force, and to allow the lessor and his agents, at all reasonable times during the term, to enter upon the property and inspect the condition thereof and give or leave notice of any defect in such condition, and, when such defect has been caused by any act or default on the part of the lessee, his servants or agents, he is bound to make it good within three months after such notice has been given or left: (n) if the lessee becomes aware of any proceeding to recover the property or any part thereof, or of any encroachment made upon, or any interference with, the lessor's rights concerning such property, he is bound to give, with reasonable diligence, notice thereof to the lessor: (o) the lessee may use the property and its products (if any) as a person of ordinary prudence would use them if they were his own; but he must not use, or permit another to use, the property for a purpose other than that for which it was leased, or fell or sell timber, pull down or damage buildings belonging to the lessor, or work mines or quarries not open when the lease was granted, or commit any other act which is destructive or permanently injurious thereto: (p) he must not, without the lessor's consent, erect on the property any permanent structure, except for agricultural purposes: (q) on the determination of the lease, the lessee is bound to put the lessor into possession of the property.",
+      "sourceLanguage": "en",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-16323.html",
+      "checkedOn": "2026-12-05",
       "effectiveDate": "1882-07-01",
       "legalStatus": "active",
-      "reviewStatus": "auto_checked",
-      "contentHash": "ff5d840351ab79280394d7ffc3dca0b4030faa2a29e05be36101d9ad0a512200",
+      "reviewStatus": "verified",
+      "contentHash": "7743d3064daf6959b5dad0d7fe02ef04c8640f60384967847cb0c890dbea4f03",
       "explanation": {
         "bn": "সম্পত্তি হস্তান্তর আইনের ১০৮ ধারা অনুযায়ী বাড়িওয়ালা ভাড়াটিয়াকে শান্তিময় বসবাসের পরিবেশ দিতে বাধ্য, এবং ভাড়াটিয়া সময়মতো ভাড়া পরিশোধ করতে ও বাসার কোনো কাঠামোগত ক্ষতি না করতে বাধ্য।",
         "en": "Section 108 of the Transfer of Property Act 1882 defines statutory covenants: the lessor guarantees quiet enjoyment and essential repairs, while the lessee is bound to pay agreed rent punctually and maintain property care."
@@ -47861,14 +47861,14 @@
         "en": "Gift of Property Defined",
         "bn": "সম্পত্তি দান বা হেবার সংজ্ঞায়ন"
       },
-      "quote": "“Gift” is the transfer of certain existing movable or immovable property made voluntarily and without consideration, by one person, called the donor, to another, called the donee, and accepted by or on behalf of the donee.",
+      "quote": "122. &ldquo;Gift&rdquo; is the transfer of certain existing moveable or immoveable property made voluntarily and without consideration, by one person, called the donor, to another, called the donee, and accepted by or on behalf of the donee [, and includes a gift under section 122A of this Act].",
       "sourceLanguage": "en",
-      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-4403.html",
-      "checkedOn": "2026-10-30",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-16343.html",
+      "checkedOn": "2026-12-05",
       "effectiveDate": "1882-07-01",
       "legalStatus": "active",
-      "reviewStatus": "auto_checked",
-      "contentHash": "39aada68f543e0631530ff692d56bbd835da97003949a474f8a849872525bd04",
+      "reviewStatus": "verified",
+      "contentHash": "41aab597c2624ebcb44fdf54cc02eb6f1547d820883a3f9acbff4b29304fbe89",
       "explanation": {
         "en": "A gift is a voluntary transfer of property made without monetary consideration from donor to recipient and accepted during the donor’s lifetime.",
         "bn": "কোনো আর্থিক বিনিময় ছাড়াই স্বেচ্ছায় সম্পত্তি হস্তান্তর ও গ্রহীতা কর্তৃক তা গ্রহণ করাকে দান বা হেবা বলে।"
@@ -48004,14 +48004,14 @@
         "bn": "জমি বিক্রয়ের পূর্বে সর্বশেষ রেকর্ড খতিয়ান যাচাই",
         "en": "Mandatory verification of latest recorded khatian before land sale"
       },
-      "quote": "কোন ব্যক্তি সর্বশেষ জরিপে তাহার বা তাহার পূর্বসূরির নামে খতিয়ান না থাকিলে কোনো স্থাবর সম্পত্তি বিক্রয় বা হস্তান্তর করিতে পারিবেন না।",
-      "sourceLanguage": "bn",
-      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-1555.html",
-      "checkedOn": "2026-10-30",
+      "quote": "53C. No immoveable property shall be sold by a person unless his name, if he is the owner of the property otherwise than by inheritance, or his name or the name of his predecessor, if he is the owner of the property by inheritance, appears in respect of the property in the latest khatian prepared under the State Acquisition and Tenancy Act, 1950, and any sale made otherwise shall be void.",
+      "sourceLanguage": "en",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-25437.html",
+      "checkedOn": "2026-12-05",
       "effectiveDate": "1882-01-01",
       "legalStatus": "active",
-      "reviewStatus": "auto_checked",
-      "contentHash": "c2153117a31a39a92a17e76aa350be267bacff6ba96d41ea0993e89e8aa37597",
+      "reviewStatus": "verified",
+      "contentHash": "7d6b9f510559cb27c93d74d6cf2e8700d2590279c10de02a49a9c3f213a1fe11",
       "explanation": {
         "bn": "সর্বশেষ সরকারি জরিপ খতিয়ানে (বিএস বা সিটি জরিপ) বিক্রেতার নাম না থাকলে বা উত্তরাধিকার সূত্রে মালিকানা প্রমাণ না থাকলে জমি রেজিস্ট্রি করা বেআইনি।",
         "en": "Section 53C prohibits any person from selling immovable property unless the property is recorded in their name (or their predecessor’s name) in the latest government land survey khatian."
@@ -51160,14 +51160,14 @@
         "bn": "ভূমি রেকর্ড ও জরিপের মাধ্যমে খতিয়ান সংশোধন ও রক্ষণাবেক্ষণ (ধারা ১৪৪)",
         "en": "Maintenance and Revision of Record of Rights through Survey (Section 144)"
       },
-      "quote": "১৪৪। সরকার সরকারি গেজেটে প্রজ্ঞাপন দ্বারা কোনো এলাকা বা জেলার খতিয়ান বা স্বত্বলিপি প্রস্তুত, সংশোধন ও হালনাগাদ করিবার জন্য ভূমি জরিপের আদেশ প্রদান করিতে পারিবেন।",
-      "sourceLanguage": "bn",
-      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-241/section-8715.html",
-      "checkedOn": "2026-10-30",
+      "quote": "144. (1) The Government may in any case if it thinks fit make an order directing that a record-of-rights in respect of any district, part of a district or local area be prepared or revised by a Revenue-officer in accordance with such rules as may be made by the Government in this behalf. (2) In particular, and without prejudice to the generality of the foregoing power, the Government may make such order in any of the following cases, namely:- (a) where not less than one-half of the total number of tenants applies for such an order; (b) where the preparation or revision of such a record is calculated to settle or avert a serious dispute existing or likely to arise amongst the tenants; and (c) where a settlement of rent is being or about to be made in respect of any district, part of a district or local area. (3) A notification in the official Gazette of an order under sub-section (1) shall be conclusive evidence that the order has been duly made. (4) When an order is made under sub-section (1), the Revenue-officer shall record in the record-of-rights to be prepared or revised in pursuance of such order such particulars as may be prescribed. [(4A) (i) Notwithstanding anything contained elsewhere in this Act, the Revenue-officer shall also assess or re-assess rent on land in the following cases, namely:- (a) where any land held by a raiyat or non-agricultural tenant has not been assessed to any rent under Chapter IV or section 98A, nor has any rent been settled in respect of such land under section 107; or (b) where any land assessed to rent as agricultural land under any of the provisions mentioned in clause (a), is subsequently used for a non-agricultural purpose or vice versa. In assessing or re-assessing any rent under this sub-section, the Revenue-officer shall have regard to the principles laid down in section 26. (ii) Where only a part of a holding is used for non-agricultural purpose, the Revenue-officer shall take action on the principles laid down in sub-section (3) of section 98A.] (5) When a record-of-rights has been prepared or revised so as to contain or include therein the particulars referred to in sub-section (4) [and the rents assessed or re-assessed under sub-section (4A)], the Revenue-officer shall publish a draft of the record-of-rights so prepared or revised in the prescribed manner and for the prescribed period and shall receive and consider any objections which may be made to any entry therein or to any omission therefrom during the period of such publication. (6) Any person aggrieved by an order passed by the Revenue-officer on any objection made under sub-section (5) may prefer an appeal to the prescribed Revenue Authority not below the rank of an Assistant Settlement Officer in such manner and within such period as may be prescribed. (7) When all such objections and appeals have been considered and disposed of according to such rules as the Government may make in this behalf, the Revenue-officer shall finally frame the record and shall cause such record to be finally published in the prescribed manner and the publication shall be conclusive evidence that the record has been duly prepared or revised under this section. (8) When a record-of-rights has been finally published under sub-section (7), the Revenue-officer shall, within such time as the [Director of Land Records and Surveys] may fix in this behalf, make a certificate stating the fact of such final publication and the date thereof and shall date and subscribe the same with his name and official title.",
+      "sourceLanguage": "en",
+      "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-241/section-7262.html",
+      "checkedOn": "2026-12-05",
       "effectiveDate": "1951-05-16",
       "legalStatus": "active",
-      "reviewStatus": "auto_checked",
-      "contentHash": "15bb588f2bde5a913d8540dc2a1216d34ff4bfff1b6552357f74db51a2c57137",
+      "reviewStatus": "verified",
+      "contentHash": "092d787aa2eef19dfe338272881616d2db23170569503fa3b3d5063516a67d6a",
       "explanation": {
         "bn": "রাষ্ট্রীয় অধিগ্রহণ আইনের ১৪৪ ধারা অনুযায়ী সরকার গেজেট বিজ্ঞপ্তির মাধ্যমে ডিজিটাল বা মৌজা জরিপের মাধ্যমে খতিয়ান হালনাগাদ ও স্বত্বলিপি প্রস্তুত করে। জরিপে ভুল থাকলে রাজস্ব আদালতে আপিল করা যায়।",
         "en": "Section 144 empowers the government to order land surveys to revise and maintain the official Record of Rights (Khatian). Cadastral survey errors are appealable before Revenue and Settlement Courts."

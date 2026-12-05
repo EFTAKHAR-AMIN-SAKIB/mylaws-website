@@ -1,0 +1,357 @@
+{
+  "checkedAt": "2026-12-05",
+  "rule": "Each sentence was read against the official section text stored in the corpus (bdlaws URL and retrieval date below); a sentence is kept only if its meaning and every number match.",
+  "otherPrefixFixes": {
+    "muslim-": "mmr-",
+    "city-": "cc-",
+    "deposit-": "dep-protect-",
+    "insurance-": "ins-",
+    "sc-harass-": "hc-harass-"
+  },
+  "results": [
+    {
+      "rule": "consumer-rule",
+      "fact": "Section 76(4): 25% of collected fines to the complainant",
+      "note": "Wording changed: dropped the unverifiable 100% figure from the negative instruction.",
+      "sources": [
+        {
+          "id": "consumer-76-reward",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-31445.html",
+          "retrievalDate": "2026-10-30",
+          "reviewStatus": "auto_checked"
+        }
+      ]
+    },
+    {
+      "rule": "drugs-migrants-artharin-village-admin-rule",
+      "fact": "Drugs and Cosmetics Act 2023 s.82 repeals the Drugs Act 1940 and Drugs (Control) Ordinance 1982",
+      "note": "Prefix drug- matched nothing; now drugs-2023-.",
+      "sources": [
+        {
+          "id": "drugs-2023-82",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1447/section-52539.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "drugs-migrants-artharin-village-admin-rule",
+      "fact": "s.70 bans hawking medicines on roads, footpaths, parks and public transport",
+      "note": "Prefix fix.",
+      "sources": [
+        {
+          "id": "drugs-2023-70",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1447/section-52527.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "drugs-migrants-artharin-village-admin-rule",
+      "fact": "Artha Rin Adalat Ain 2003 ss.47, 41, 34(2)",
+      "note": "Prefix artha- matched nothing; now artharin-. s.47 reworded: the cap is on the total claim, not interest.",
+      "sources": [
+        {
+          "id": "artharin-47",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-901/section-28598.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "artharin-41",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-901/section-28592.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "artharin-34",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-901/section-28585.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "drugs-migrants-artharin-village-admin-rule",
+      "fact": "Village Courts Act ss.7, 6A, 14, 8",
+      "note": "Prefix village- matched nothing; now gram-.",
+      "sources": [
+        {
+          "id": "gram-7",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-938/section-27439.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "gram-6a",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-938/section-43504.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "gram-14",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-938/section-27446.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "gram-8",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-938/section-27440.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "citizen-id-tax-corp-build-personal-disability-rule",
+      "fact": "Transfer of Property Act ss.122A-122B",
+      "note": "Prefix tpa- matched nothing; now property-122a/122b. Removed the unverifiable Sept 2026 date; named the family relations as the section does.",
+      "sources": [
+        {
+          "id": "property-122a",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-59557.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "property-122b",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-48/section-59558.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "citizen-id-tax-corp-build-personal-disability-rule",
+      "fact": "Arbitration Act 2001 ss.7, 42, 44",
+      "note": "Prefix arbitration- matched nothing; now arb-.",
+      "sources": [
+        {
+          "id": "arb-7",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-850/section-32656.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "arb-42",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-850/section-32749.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "arb-44",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-850/section-32765.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "citizen-id-tax-corp-build-personal-disability-rule",
+      "fact": "Companies Act 1994 ss.5, 392B, 81, 233",
+      "note": "Prefix companies- matched nothing; now comp-.",
+      "sources": [
+        {
+          "id": "comp-5",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-788/section-32025.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "comp-392b",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-788/section-50102.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "comp-81",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-788/section-32905.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "comp-233",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-788/section-33948.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "poura-pubserv-partner-nhrc-rule",
+      "fact": "Pourashava Act 2009 ss.53, 79, 104, 124",
+      "note": "Prefix pourashava- matched nothing; now pouro-. s.79 and s.124 reworded to the official text.",
+      "sources": [
+        {
+          "id": "pouro-53",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1024/section-39487.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "pouro-79",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1024/section-39459.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "pouro-104",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1024/section-39437.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "pouro-124",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1024/section-39416.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "poura-pubserv-partner-nhrc-rule",
+      "fact": "Public Service Act 2018 ss.25, 32, 39, 41, 43, 50",
+      "note": "Prefix public-service- matched nothing; now psa-.",
+      "sources": [
+        {
+          "id": "psa-25",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1271/section-48153.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "psa-32",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1271/section-48160.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "psa-39",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1271/section-48167.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "psa-41",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1271/section-48169.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "psa-43",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1271/section-48171.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "psa-50",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1271/section-48178.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "poura-pubserv-partner-nhrc-rule",
+      "fact": "Partnership Act 1932 ss.25, 69",
+      "note": "Prefix partnership- matched nothing; now partner-.",
+      "sources": [
+        {
+          "id": "partner-25",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-157/section-5539.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "partner-69",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-157/section-25278.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "proc-stamp-courtfees-easements-sat-rule",
+      "fact": "Legal Aid Services Act 2000 ss.21B, 21C",
+      "note": "Prefix legal-aid- matched nothing; now legalaid-. Removed the unverifiable amended-2026 date.",
+      "sources": [
+        {
+          "id": "legalaid-21b",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-834/section-54928.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "legalaid-21c",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-834/section-54930.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "proc-stamp-courtfees-easements-sat-rule",
+      "fact": "Court-Fees Act 1870 s.13 and CPC s.149",
+      "note": "Prefix court-fees- matched nothing; now courtfees- and cpc-149.",
+      "sources": [
+        {
+          "id": "courtfees-13",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-21/section-8583.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "cpc-149",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-86/section-15445.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    },
+    {
+      "rule": "tier12-landref-disapp-traffick-med-tobacco-wppf-hcg-rule",
+      "fact": "Land Reforms Act 2023 ss.4, 5, 6, 8, 12, 13",
+      "note": "Prefix land-ref- matched nothing; now landref-. Removed the unverified replaced-1984 claim; s.4 reworded to the official text.",
+      "sources": [
+        {
+          "id": "landref-4",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1455/section-52795.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "landref-5",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1455/section-52796.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "landref-6",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1455/section-52797.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "landref-8",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1455/section-52798.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "landref-12",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1455/section-52802.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        },
+        {
+          "id": "landref-13",
+          "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1455/section-52803.html",
+          "retrievalDate": "2026-12-03",
+          "reviewStatus": "verified"
+        }
+      ]
+    }
+  ]
+}

@@ -18,9 +18,15 @@ describe('scoped statutory rules are backed by the corpus', () => {
     });
   }
 
-  it('unbacked sentences stay out of the prompt and the grounding (inventory: add them from bdlaws, then this shrinks)', () => {
+  it('every rule prefix names provisions that exist (a wrong prefix silently drops the backing of a rule)', () => {
+    for (const rule of SCOPED_STATUTORY_RULES) {
+      for (const pre of rule.prefixes || []) expect(provisions.some((p) => p.id.startsWith(pre)), `${rule.id}: ${pre}`).toBe(true);
+    }
+  });
+
+  it('unbacked sentences stay out of the prompt and the grounding (all 14 earlier gaps now backed by official text)', () => {
     const dropped = SCOPED_STATUTORY_RULES.flatMap((r) => verifiedScopedRule(r).dropped);
-    expect(dropped.length).toBeLessThanOrEqual(14);
+    expect(dropped).toEqual([]);
     const all = SCOPED_STATUTORY_RULES.map((r) => buildScopedStatutoryGuidance(r.id, provisions.filter((p) => (r.prefixes || []).some((pre) => p.id.startsWith(pre))).slice(0, 1)).join('\n')).join('\n');
     for (const sentence of dropped) expect(all.includes(sentence)).toBe(false);
   });

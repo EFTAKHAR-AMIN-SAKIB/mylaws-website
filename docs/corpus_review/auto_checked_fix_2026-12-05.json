@@ -1,0 +1,681 @@
+{
+  "checkedAt": "2026-12-05",
+  "applied": true,
+  "rule": "whole section; page starts with the same section number; every number shown to the model is in the official text; then a manual check that the official heading matches the provision subject (6 of 17 failed it)",
+  "summary": {
+    "left_unchanged": 73,
+    "official_text_applied": 11
+  },
+  "results": [
+    {
+      "id": "bsti-24",
+      "sectionNumber": "Section 24",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1280/section-48445.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 30",
+      "officialHeading": "ক্ষমতা অর্পণ"
+    },
+    {
+      "id": "bsti-27",
+      "sectionNumber": "Section 27",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1280/section-48448.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 100000, 30",
+      "officialHeading": "ধারা ১৫, ১৮ বা ১৯ লঙ্ঘনের দণ্ড, ইত্যাদি"
+    },
+    {
+      "id": "bsti-28",
+      "sectionNumber": "Section 28",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1280/section-48449.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 50000, 44, 30",
+      "officialHeading": "ধারা ২০ লঙ্ঘনের দণ্ড"
+    },
+    {
+      "id": "child-marriage-2017-7",
+      "sectionNumber": "Section 7",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1200/section-45489.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 18, 21, 100000, 109",
+      "officialHeading": "রেজিস্ট্রার ও কর্মচারী"
+    },
+    {
+      "id": "constitution-102-1",
+      "sectionNumber": "Article 102(1)",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24659.html",
+      "outcome": "left_unchanged",
+      "reason": "sub-clause: the official page holds the whole section, not just this part"
+    },
+    {
+      "id": "constitution-102-2",
+      "sectionNumber": "Article 102(2)",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24659.html",
+      "outcome": "left_unchanged",
+      "reason": "sub-clause: the official page holds the whole section, not just this part"
+    },
+    {
+      "id": "constitution-11",
+      "sectionNumber": "Article 11",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24559.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "Democracy and human rights",
+      "officialTextSha256": "c306552c8d6618c88947c59a3e2fe2eb89903968ec4af9fa0ecb1c4c5bb9c29b",
+      "footnotes": 2
+    },
+    {
+      "id": "constitution-19",
+      "sectionNumber": "Article 19",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24567.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 9",
+      "officialHeading": "Equality of opportunity"
+    },
+    {
+      "id": "constitution-20",
+      "sectionNumber": "Article 20",
+      "url": "https://bdlaws.minlaw.gov.bd/act-367/section-24568.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 34",
+      "officialHeading": "Work as a right and duty"
+    },
+    {
+      "id": "consumer-38",
+      "sectionNumber": "Section 38",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39146.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 30",
+      "officialHeading": "মূল্যের তালিকা প্রদর্শন না করিবার দণ্ড"
+    },
+    {
+      "id": "consumer-39",
+      "sectionNumber": "Section 39",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39147.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 30",
+      "officialHeading": "সেবার মূল্যের তালিকা সংরক্ষণ ও প্রদর্শন না করিবার দণ্ড"
+    },
+    {
+      "id": "consumer-40",
+      "sectionNumber": "Section 40",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39148.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 30",
+      "officialHeading": "ধার্য্যকৃত মূল্যের অধিক মূল্যে পণ্য, ঔষধ বা সেবা বিক্রয় করিবার দণ্ড"
+    },
+    {
+      "id": "consumer-44",
+      "sectionNumber": "Section 44",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39152.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 100000, 30",
+      "officialHeading": "মিথ্যা বিজ্ঞাপন দ্বারা ক্রেতা সাধারণকে প্রতারিত করিবার দণ্ড৷"
+    },
+    {
+      "id": "consumer-45",
+      "sectionNumber": "Section 45",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39153.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 30",
+      "officialHeading": "প্রতিশ্রুত পণ্য বা সেবা যথাযথভাবে বিক্রয় বা সরবরাহ না করিবার দণ্ড"
+    },
+    {
+      "id": "consumer-52",
+      "sectionNumber": "Section 52",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39160.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 30",
+      "officialHeading": "সেবা গ্রহীতার জীবন বা নিরাপত্তা বিপন্নকারী কার্য করিবার দণ্ড"
+    },
+    {
+      "id": "consumer-53",
+      "sectionNumber": "Section 53",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39161.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 7, 30",
+      "officialHeading": "অবহেলা, ইত্যাদি দ্বারা সেবা গ্রহীতার অর্থ, স্বাস্থ্য, জীবনহানি, ইত্যাদি ঘটাইবার দণ্ড"
+    },
+    {
+      "id": "consumer-54",
+      "sectionNumber": "Section 54",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39162.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 30",
+      "officialHeading": "মিথ্যা বা হয়রানিমূলক মামলা দায়েরের দণ্ড"
+    },
+    {
+      "id": "consumer-55",
+      "sectionNumber": "Section 55",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39163.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 30",
+      "officialHeading": "অপরাধ পুনঃ সংঘটনের দণ্ড"
+    },
+    {
+      "id": "consumer-71",
+      "sectionNumber": "Section 71",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39182.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 30",
+      "officialHeading": "ফৌজদারী কার্যক্রমের সীমাবদ্ধতা"
+    },
+    {
+      "id": "consumer-76",
+      "sectionNumber": "Section 76(1)",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39187.html",
+      "outcome": "left_unchanged",
+      "reason": "sub-clause: the official page holds the whole section, not just this part"
+    },
+    {
+      "id": "consumer-76-reward",
+      "sectionNumber": "Section 76(4)",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1014/section-39187.html",
+      "outcome": "left_unchanged",
+      "reason": "sub-clause: the official page holds the whole section, not just this part"
+    },
+    {
+      "id": "crpc-155",
+      "sectionNumber": "Section 155",
+      "url": "https://bdlaws.minlaw.gov.bd/act-75/section-20846.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 154",
+      "officialHeading": "Information in non-cognizable cases"
+    },
+    {
+      "id": "crpc-200",
+      "sectionNumber": "Section 200",
+      "url": "https://bdlaws.minlaw.gov.bd/act-75/section-21041.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "Examination of complainant",
+      "officialTextSha256": "4763a989cfecf1686628bd66230c80f15ee79f17db55ca5c95d17b6b5a9fc151",
+      "footnotes": 7
+    },
+    {
+      "id": "crpc-202",
+      "sectionNumber": "Section 202",
+      "url": "https://bdlaws.minlaw.gov.bd/act-75/section-21043.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "Postponement for issue of process",
+      "officialTextSha256": "c3de1334857a3055b7c23b402e575ad0be631c237dee0a6f7143b3eefab89421",
+      "footnotes": 6
+    },
+    {
+      "id": "crpc-561a",
+      "sectionNumber": "Section 561A",
+      "url": "https://bdlaws.minlaw.gov.bd/act-75/section-22145.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "Saving of inherent power of High Court Division",
+      "officialTextSha256": "cd4ec4a7a86333e48c2e59c1e96423d0f1e52f009190b3325d2c57d53f378dc6",
+      "footnotes": 1
+    },
+    {
+      "id": "custodial-torture-13",
+      "sectionNumber": "Section 13",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43040.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 5, 20000, 24",
+      "officialHeading": "কর্তৃপক্ষের দায়িত্ব ও কার্যাবলী"
+    },
+    {
+      "id": "cyber-17",
+      "sectionNumber": "Section 17",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1449.html",
+      "outcome": "left_unchanged",
+      "reason": "no bdlaws section page for this provision"
+    },
+    {
+      "id": "cyber-18",
+      "sectionNumber": "Section 18",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1455/section-52808.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 3, 10, 1000000, 100000, 17",
+      "officialHeading": "ভূমি ব্যবস্থাপনার আধুনিকায়ন এবং তথ্য ভাণ্ডার সংরক্ষণ"
+    },
+    {
+      "id": "cyber-19",
+      "sectionNumber": "Section 19",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1449.html",
+      "outcome": "left_unchanged",
+      "reason": "no bdlaws section page for this provision"
+    },
+    {
+      "id": "cyber-20",
+      "sectionNumber": "Section 20",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1455/section-52810.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 3, 300000",
+      "officialHeading": "অপরাধের বিচার"
+    },
+    {
+      "id": "cyber-21",
+      "sectionNumber": "Section 21",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1455/section-52811.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 5",
+      "officialHeading": "বিধি প্রণয়নের ক্ষমতা"
+    },
+    {
+      "id": "cyber-22",
+      "sectionNumber": "Section 22",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1449.html",
+      "outcome": "left_unchanged",
+      "reason": "no bdlaws section page for this provision"
+    },
+    {
+      "id": "cyber-23",
+      "sectionNumber": "Section 23",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1449.html",
+      "outcome": "left_unchanged",
+      "reason": "no bdlaws section page for this provision"
+    },
+    {
+      "id": "cyber-24",
+      "sectionNumber": "Section 24",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1450/section-52622.html",
+      "outcome": "left_unchanged",
+      "officialHeading": "ইংরেজিতে অনূদিত পাঠ প্রকাশ",
+      "officialTextSha256": "91f549b29342d64b6d136f26e0b53c883c9e78881b32dba93b42e3a2b67b1957",
+      "footnotes": 0,
+      "reason": "manual heading check: page heading \"ইংরেজিতে অনূদিত পাঠ প্রকাশ\" (publication of an English translation) does not match the provision (identity fraud): wrong page for this provision"
+    },
+    {
+      "id": "cyber-25",
+      "sectionNumber": "Section 25",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1450/section-41884.html",
+      "outcome": "left_unchanged",
+      "reason": "could not read the section page: bdlaws returned its 404 page"
+    },
+    {
+      "id": "cyber-26",
+      "sectionNumber": "Section 26",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1450/section-41885.html",
+      "outcome": "left_unchanged",
+      "reason": "could not read the section page: bdlaws returned its 404 page"
+    },
+    {
+      "id": "cyber-27",
+      "sectionNumber": "Section 27",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1455/section-52427.html",
+      "outcome": "left_unchanged",
+      "reason": "could not read the section page: bdlaws returned its 404 page"
+    },
+    {
+      "id": "cyber-28",
+      "sectionNumber": "Section 28",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1455/section-52428.html",
+      "outcome": "left_unchanged",
+      "reason": "could not read the section page: bdlaws returned its 404 page"
+    },
+    {
+      "id": "cyber-30",
+      "sectionNumber": "Section 30",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1455/section-52430.html",
+      "outcome": "left_unchanged",
+      "reason": "could not read the section page: bdlaws returned its 404 page"
+    },
+    {
+      "id": "cyber-31",
+      "sectionNumber": "Section 31",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1455/section-52431.html",
+      "outcome": "left_unchanged",
+      "reason": "could not read the section page: bdlaws returned its 404 page"
+    },
+    {
+      "id": "cyber-32",
+      "sectionNumber": "Section 32",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1449.html",
+      "outcome": "left_unchanged",
+      "reason": "no bdlaws section page for this provision"
+    },
+    {
+      "id": "cyber-33",
+      "sectionNumber": "Section 33",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1455/section-52433.html",
+      "outcome": "left_unchanged",
+      "reason": "could not read the section page: bdlaws returned its 404 page"
+    },
+    {
+      "id": "cyber-crime-reporting",
+      "sectionNumber": "Standard Police Cyber Protocol",
+      "url": "https://police.gov.bd/en/cyber_crime",
+      "outcome": "left_unchanged",
+      "reason": "not a numbered section: \"Standard Police Cyber Protocol\""
+    },
+    {
+      "id": "cyber-pornography-8",
+      "sectionNumber": "Section 8",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1087/section-41763.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 7, 2025",
+      "officialHeading": "সহায়তার পরিধি"
+    },
+    {
+      "id": "dmma-2",
+      "sectionNumber": "Section 2",
+      "url": "https://bdlaws.minlaw.gov.bd/act-184/section-5118.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 9, 4",
+      "officialHeading": "Definitions"
+    },
+    {
+      "id": "family-court-10",
+      "sectionNumber": "Section 10",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1418.html",
+      "outcome": "left_unchanged",
+      "reason": "no bdlaws section page for this provision"
+    },
+    {
+      "id": "family-court-13",
+      "sectionNumber": "Section 13",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1418.html",
+      "outcome": "left_unchanged",
+      "reason": "no bdlaws section page for this provision"
+    },
+    {
+      "id": "food-safety-23",
+      "sectionNumber": "Section 23",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43050.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "বিষাক্ত দ্রব্যের ব্যবহার",
+      "officialTextSha256": "b6b21ef8be55d14e3c5418f834080e0beff28065990a57f889ad796b89c92de6",
+      "footnotes": 0
+    },
+    {
+      "id": "food-safety-24",
+      "sectionNumber": "Section 24",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43051.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 5, 10, 1000000",
+      "officialHeading": "তেজস্ক্রিয়, ভারী-ধাতু, ইত্যাদির মাত্রাতিরিক্ত ব্যবহার"
+    },
+    {
+      "id": "food-safety-29",
+      "sectionNumber": "Section 29",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43056.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 2, 4, 400000",
+      "officialHeading": "মেয়াদোত্তীর্ণ খাদ্যদ্রব্য বা খাদ্যোপকরণ"
+    },
+    {
+      "id": "food-safety-39",
+      "sectionNumber": "Section 39",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43066.html",
+      "outcome": "left_unchanged",
+      "officialHeading": "অনিবন্ধিত অবস্থায় খাদ্যদ্রব্য উৎপাদন, বিক্রয়, ইত্যাদি",
+      "officialTextSha256": "78ec327030a01aff1b1c18ac4c52409095c2dc0d24b420d3fac6a4bababef390",
+      "footnotes": 0,
+      "reason": "manual heading check: page heading (production or sale without registration) does not match the provision (food laboratories and test reports)"
+    },
+    {
+      "id": "food-safety-41",
+      "sectionNumber": "Section 41",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1127/section-43068.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 5, 1000000, 10",
+      "officialHeading": "বিজ্ঞাপনে অসত্য বা বিভ্রান্তিকর তথ্য"
+    },
+    {
+      "id": "guardians-12",
+      "sectionNumber": "Section 12",
+      "url": "https://bdlaws.minlaw.gov.bd/act-63/section-19342.html",
+      "outcome": "left_unchanged",
+      "officialHeading": "[Omitted]",
+      "officialTextSha256": "c0365afe8c2eb0d36128b20786271c276d51e615c4c7d1837015dfdf11a09216",
+      "footnotes": 0,
+      "reason": "manual heading check: the official page for this section number reads [Omitted]: needs a human check whether the provision is still law"
+    },
+    {
+      "id": "guardians-19",
+      "sectionNumber": "Section 19",
+      "url": "https://bdlaws.minlaw.gov.bd/act-63/section-2401.html",
+      "outcome": "left_unchanged",
+      "reason": "could not read the section page: bdlaws returned its 404 page"
+    },
+    {
+      "id": "guardians-25",
+      "sectionNumber": "Section 25",
+      "url": "https://bdlaws.minlaw.gov.bd/act-65/section-19536.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 9",
+      "officialHeading": "Delegation of powers under this Chapter to Inspectors"
+    },
+    {
+      "id": "guardians-41",
+      "sectionNumber": "Section 41",
+      "url": "https://bdlaws.minlaw.gov.bd/act-63/section-2423.html",
+      "outcome": "left_unchanged",
+      "reason": "could not read the section page: bdlaws returned its 404 page"
+    },
+    {
+      "id": "labour-148",
+      "sectionNumber": "Section 148",
+      "url": "https://bdlaws.minlaw.gov.bd/act-957/section-30625.html",
+      "outcome": "left_unchanged",
+      "officialHeading": "পদের শপথ",
+      "officialTextSha256": "661021da9b9a66e36fae80ed16d29987f78ffba5fcd9c8748f755dc7b0d45d4a",
+      "footnotes": 3,
+      "reason": "manual heading check: page heading \"পদের শপথ\" (oath of office) does not match the provision (minimum wage penalty)"
+    },
+    {
+      "id": "labour-150",
+      "sectionNumber": "Section 150",
+      "url": "https://bdlaws.minlaw.gov.bd/act-957/section-30627.html",
+      "outcome": "left_unchanged",
+      "officialHeading": "ক্রান্তিকালীন ও অস্থায়ী বিধানাবলী",
+      "officialTextSha256": "55281d13607afc86246f8d137bd3d4c01b0b04ba7187fe49b6267b7faa8b93f7",
+      "footnotes": 1,
+      "reason": "manual heading check: page heading (transitional provisions) does not match the provision (injury compensation)"
+    },
+    {
+      "id": "labour-151",
+      "sectionNumber": "Section 151",
+      "url": "https://bdlaws.minlaw.gov.bd/act-957/section-30628.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 200000, 250000, 2, 50, 50000",
+      "officialHeading": "রহিতকরণ"
+    },
+    {
+      "id": "labour-2-65",
+      "sectionNumber": "Section 2(65)",
+      "url": "https://bdlaws.minlaw.gov.bd/act-957/section-29338.html",
+      "outcome": "left_unchanged",
+      "reason": "sub-clause: the official page holds the whole section, not just this part"
+    },
+    {
+      "id": "labour-214",
+      "sectionNumber": "Section 214",
+      "url": "https://bdlaws.minlaw.gov.bd/act-957/section-29942.html",
+      "outcome": "left_unchanged",
+      "reason": "could not read the section page: bdlaws returned its 404 page"
+    },
+    {
+      "id": "labour-34",
+      "sectionNumber": "Section 34",
+      "url": "https://bdlaws.minlaw.gov.bd/act-957/section-30000.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 14, 18, 5",
+      "officialHeading": "জবরদস্তি-শ্রম নিষিদ্ধকরণ"
+    },
+    {
+      "id": "nari-shishu-11a",
+      "sectionNumber": "Section 11(Ka)",
+      "url": "https://bdlaws.minlaw.gov.bd/act-835/section-32526.html",
+      "outcome": "left_unchanged",
+      "reason": "sub-clause: the official page holds the whole section, not just this part"
+    },
+    {
+      "id": "nari-shishu-11b",
+      "sectionNumber": "Section 11(Kha)",
+      "url": "https://bdlaws.minlaw.gov.bd/act-835/section-32526.html",
+      "outcome": "left_unchanged",
+      "reason": "sub-clause: the official page holds the whole section, not just this part"
+    },
+    {
+      "id": "penal-342",
+      "sectionNumber": "Section 342",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3195.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 33",
+      "officialHeading": "Punishment for wrongful confinement"
+    },
+    {
+      "id": "penal-354",
+      "sectionNumber": "Section 354",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3207.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 10",
+      "officialHeading": "Assault or criminal force to woman with intent to outage her modesty"
+    },
+    {
+      "id": "penal-448",
+      "sectionNumber": "Section 448",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3427.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 450, 457",
+      "officialHeading": "Punishment for house-trespass"
+    },
+    {
+      "id": "penal-499",
+      "sectionNumber": "Section 499",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3540.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 10, 500",
+      "officialHeading": "Defamation"
+    },
+    {
+      "id": "penal-500",
+      "sectionNumber": "Section 500",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3551.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 200",
+      "officialHeading": "Punishment for defamation"
+    },
+    {
+      "id": "penal-506",
+      "sectionNumber": "Section 506",
+      "url": "https://bdlaws.minlaw.gov.bd/act-11/section-3568.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 7, 65",
+      "officialHeading": "Punishment for criminal intimidation"
+    },
+    {
+      "id": "police-44-gd",
+      "sectionNumber": "Section 44",
+      "url": "https://bdlaws.minlaw.gov.bd/act-12/section-3849.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "Police-officers to keep dairy",
+      "officialTextSha256": "d414f9409f20a1f250b6579dd1f6bffbe4104aeca3f147487b3e4272c5716b50",
+      "footnotes": 0
+    },
+    {
+      "id": "property-106",
+      "sectionNumber": "Section 106",
+      "url": "https://bdlaws.minlaw.gov.bd/act-48/section-16321.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "Duration of certain leases in absence of written contract or local usage",
+      "officialTextSha256": "1a237d90f9d0776665a0e10870b2502d3e74f89b3cd1105dba4078db33260fd4",
+      "footnotes": 0
+    },
+    {
+      "id": "property-108",
+      "sectionNumber": "Section 108",
+      "url": "https://bdlaws.minlaw.gov.bd/act-48/section-16323.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "Rights and liabilities of lessor and lessee",
+      "officialTextSha256": "18d7e186abd221b77a40f092158d957bd8951f2e7feaaf3379f7f9af1b339c59",
+      "footnotes": 0
+    },
+    {
+      "id": "property-122",
+      "sectionNumber": "Section 122",
+      "url": "https://bdlaws.minlaw.gov.bd/act-48/section-16343.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "“Gift” defined",
+      "officialTextSha256": "37fa4583bb6580ea96b9fefe4b45a96fc5c6f526e0d440f39019341ba2b537df",
+      "footnotes": 1
+    },
+    {
+      "id": "property-53c",
+      "sectionNumber": "Section 53C",
+      "url": "https://bdlaws.minlaw.gov.bd/act-48/section-25437.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "Immoveable Property without Khatian not to be sold",
+      "officialTextSha256": "f50bf2eb5024ba4b0b3cd4b53212e525f64fbc7170519d75fa7e5da3fc62239b",
+      "footnotes": 0
+    },
+    {
+      "id": "property-54",
+      "sectionNumber": "Section 54",
+      "url": "https://bdlaws.minlaw.gov.bd/act-48/section-16094.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 100",
+      "officialHeading": "“Sale” defined"
+    },
+    {
+      "id": "property-54a",
+      "sectionNumber": "Section 54A",
+      "url": "https://bdlaws.minlaw.gov.bd/act-48/section-16095.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 1",
+      "officialHeading": "Contract for sale to be registered, etc."
+    },
+    {
+      "id": "registration-17",
+      "sectionNumber": "Section 17",
+      "url": "https://bdlaws.minlaw.gov.bd/act-93/section-24008.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 30, 3",
+      "officialHeading": "Notice to telegraph authority"
+    },
+    {
+      "id": "registration-49",
+      "sectionNumber": "Section 49",
+      "url": "https://bdlaws.minlaw.gov.bd/act-93/section-25933.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 30, 3",
+      "officialHeading": "Penalties where works belong to Government"
+    },
+    {
+      "id": "rti-4",
+      "sectionNumber": "Section 4",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1011/section-39076.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 7, 20",
+      "officialHeading": "তথ্য অধিকার"
+    },
+    {
+      "id": "rti-8",
+      "sectionNumber": "Section 8",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1005/section-38664.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 20, 48",
+      "officialHeading": "অধিবাসী অর্থ"
+    },
+    {
+      "id": "rti-9",
+      "sectionNumber": "Section 9",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1011/section-39081.html",
+      "outcome": "left_unchanged",
+      "reason": "explanation or digest states numbers not in the official text: 48",
+      "officialHeading": "তথ্য প্রদান পদ্ধতি"
+    },
+    {
+      "id": "sat-143a",
+      "sectionNumber": "Section 143A",
+      "url": "https://bdlaws.minlaw.gov.bd/act-241/section-7249.html",
+      "outcome": "left_unchanged",
+      "officialHeading": "[Omitted.]",
+      "officialTextSha256": "539ccbe0b2da2d25e5e75a780b2da9bfb6a13705ba3f85a9dbad7fd84fa5fd02",
+      "footnotes": 0,
+      "reason": "manual heading check: the official page for this section number reads [Omitted.]: needs a human check whether the provision is still law"
+    },
+    {
+      "id": "sat-144",
+      "sectionNumber": "Section 144",
+      "url": "https://bdlaws.minlaw.gov.bd/act-241/section-7262.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "Revision of the record-of-rights",
+      "officialTextSha256": "cd9c6e18ac49303bc4c6040b02aa8af1f7d17a64fb7bd449be718daed399d10b",
+      "footnotes": 3
+    }
+  ]
+}

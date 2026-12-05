@@ -284,7 +284,7 @@ for (const p of provisions) {
 const sorted = [...provisions].sort((a, b) => a.id.localeCompare(b.id));
 const releaseHash = sha256(sorted.map(p => `${p.id}:${p.contentHash}`).join('||'));
 
-const CORPUS_VERSION = '2026.12.05-tier14-labour-official-text';
+const CORPUS_VERSION = '2026.12.05-tier14-official-text-pass2';
 const PUBLISHED_AT = new Date().toISOString();
 
 // 3. Update provisions.json

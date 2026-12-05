@@ -1,7 +1,7 @@
 {
-  "corpusVersion": "2026.12.05-tier14-labour-official-text",
-  "publishedAt": "2026-12-05T11:09:53.871Z",
-  "contentHash": "010dcc565639eb9bf11283ff45afb125b6ea7756ed9fce313b0f4186f0190695",
+  "corpusVersion": "2026.12.05-tier14-official-text-pass2",
+  "publishedAt": "2026-12-05T11:41:37.665Z",
+  "contentHash": "8f71baaecff2aadfded695d3fd4c04da84ce0c081151c8459cb81d1119a68573",
   "provisionCount": 1736,
   "actsCount": 115
 }
