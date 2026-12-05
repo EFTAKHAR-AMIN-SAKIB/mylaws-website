@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { checkRateLimitShared } from '@/lib/rateLimit';
 import { planRetrieval } from '@/lib/answerRetrieval';
 import { withEmergencyStep } from '@/lib/emergency';
 import { createLegalWorkflow } from '@/lib/workflow';
@@ -17,7 +18,6 @@ import {
 } from '@/lib/followup';
 import { rankLawyersForContext } from '@/data/lawyers';
 import {
-  checkRateLimit,
   isMetaConfigured,
   generateMetaVerifiedAnswer,
   generateMetaConversationalAnswer,
@@ -149,7 +149,7 @@ export async function POST(req: NextRequest) {
       req.headers.get('x-real-ip') ||
       '127.0.0.1';
     const isStagingAudit = isLocalTestRunner && authHeader.includes('test_staging_token');
-    if (!isLocalTestRunner && !isStagingAudit && !checkRateLimit(ip)) {
+    if (!isLocalTestRunner && !isStagingAudit && !(await checkRateLimitShared(ip))) {
       return NextResponse.json(
         { error: 'Too many requests. Please wait a minute before asking again.' },
         { status: 429, headers: { 'Cache-Control': 'no-store, max-age=0' } }

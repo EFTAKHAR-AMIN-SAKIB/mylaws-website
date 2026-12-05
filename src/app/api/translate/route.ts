@@ -11,7 +11,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { planRetrieval, type ChatTurn } from '@/lib/answerRetrieval';
 import { createLegalWorkflow } from '@/lib/workflow';
-import { checkRateLimit, generateMetaVerifiedAnswer, isMetaConfigured } from '@/lib/meta';
+import { generateMetaVerifiedAnswer, isMetaConfigured } from '@/lib/meta';
+import { checkRateLimitShared } from '@/lib/rateLimit';
 import { verifyFirebaseToken } from '@/lib/userDb';
 import {
   generateCapabilityResponse,
@@ -52,7 +53,7 @@ function sanitizeHistory(raw: unknown): ChatTurn[] {
 export async function POST(req: NextRequest) {
   const isTestRunner = process.env.NODE_ENV === 'test' || process.env.VITEST === 'true';
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || req.headers.get('x-real-ip') || '127.0.0.1';
-  if (!isTestRunner && !checkRateLimit(`translate:${ip}`, 10)) {
+  if (!isTestRunner && !(await checkRateLimitShared(`translate:${ip}`, 10))) {
     return json({ error: 'Too many requests. Please wait a minute.' }, 429);
   }
 
