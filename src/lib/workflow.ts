@@ -751,8 +751,8 @@ function createLegalWorkflowCore(
         {
           id: 'step-wage-preserve-2',
           text: isBn
-            ? 'আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কার্যদিবস; ১০০০-এর বেশি শ্রমিক থাকলে ১০ কার্যদিবস)।'
-            : 'Confirm whether the statutory payment deadline has lapsed (7 working days after the wage period ends; 10 working days where more than 1,000 workers are employed).',
+            ? 'আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কর্মদিবস; চাকরি শেষ হলে অবসানের তারিখ থেকে ৩০ কর্মদিবস)।'
+            : 'Confirm whether the statutory payment deadline has lapsed (7 working days after the wage period ends; 30 working days after the job ends).',
           sourceIds: ['labour-123'],
           condition: isBn ? 'ধারা ১২৩ এর সময়সীমা প্রযোজ্য' : 'Statutory time limits under Section 123 apply',
         },
@@ -1047,8 +1047,8 @@ function createLegalWorkflowCore(
       {
         id: 'step-wage-2',
         text: isBn
-          ? 'আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কার্যদিবস; ১০০০-এর বেশি শ্রমিক থাকলে ১০ কার্যদিবস)।'
-          : 'Confirm whether the statutory payment deadline has lapsed (7 working days after the wage period ends; 10 working days where more than 1,000 workers are employed).',
+          ? 'আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কর্মদিবস; চাকরি শেষ হলে অবসানের তারিখ থেকে ৩০ কর্মদিবস)।'
+          : 'Confirm whether the statutory payment deadline has lapsed (7 working days after the wage period ends; 30 working days after the job ends).',
         sourceIds: ['labour-123'],
         condition: isBn ? 'ধারা ১২৩ এর সময়সীমা প্রযোজ্য' : 'Statutory time limits under Section 123 apply',
       },
@@ -1074,8 +1074,8 @@ function createLegalWorkflowCore(
     const explanation: Claim[] = [
       {
         text: isBn
-          ? 'বাংলাদেশ শ্রম আইন, ২০০৬-এর ধারা ১২৩ অনুযায়ী মজুরিকাল শেষ হওয়ার পরবর্তী ৭ কার্যদিবসের মধ্যে মজুরি পরিশোধ বাধ্যতামূলক (১০০০-এর বেশি শ্রমিক থাকলে ১০ কার্যদিবস)।'
-          : 'Under Section 123 of the Bangladesh Labour Act 2006, wages must be paid within 7 working days after the wage period ends (10 working days where more than 1,000 workers are employed).',
+          ? 'বাংলাদেশ শ্রম আইন, ২০০৬-এর ধারা ১২৩ অনুযায়ী মজুরিকাল শেষ হওয়ার পরবর্তী ৭ কর্মদিবসের মধ্যে মজুরি পরিশোধ বাধ্যতামূলক; চাকরি শেষ হলে সকল প্রাপ্য মজুরি অবসানের তারিখ থেকে ৩০ কর্মদিবসের মধ্যে দিতে হবে।'
+          : 'Under Section 123 of the Bangladesh Labour Act 2006, wages must be paid within 7 working days after the wage period ends, and all wages due within 30 working days after the job ends.',
         sourceIds: ['labour-123'],
       },
       {

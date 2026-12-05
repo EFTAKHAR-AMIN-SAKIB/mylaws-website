@@ -12,8 +12,19 @@ describe('Claim-level grounding (numbers, sections, helplines)', () => {
 
   it('accepts an answer whose deadline and section come from the cited provision', () => {
     const src = [provisionGroundingText(byId('labour-123'))];
-    const answer = 'শ্রম আইনের ধারা 123 অনুযায়ী মজুরি মেয়াদ শেষ হওয়ার 7 কার্যদিবসের মধ্যে বেতন দিতে হয়; 1,000 জনের বেশি শ্রমিক থাকলে 10 কার্যদিবস। DIFE হেল্পলাইন 16104।';
+    const answer = 'শ্রম আইনের ধারা 123 অনুযায়ী মজুরি মেয়াদ শেষ হওয়ার 7 কর্মদিবসের মধ্যে বেতন দিতে হয়; চাকরি শেষ হলে 30 কর্মদিবসের মধ্যে সব মজুরি। DIFE হেল্পলাইন 16104।';
     expect(findUngroundedClaims(answer, src)).toEqual([]);
+  });
+
+  it('rejects the old paraphrase rule that s.123 does not contain (1,000 workers / 10 days)', () => {
+    const src = [provisionGroundingText(byId('labour-123'))];
+    const claims = findUngroundedClaims('1,000 জনের বেশি শ্রমিক থাকলে 10 কার্যদিবস।', src);
+    expect(claims.length).toBeGreaterThan(0);
+  });
+
+  it('a sub-section marker such as "(৩)" does not ground a quantity', () => {
+    const claims = findUngroundedClaims('Pay within 3 days.', ['(৩) সকল মজুরী কর্মদিবসে পরিশোধ করিতে হইবে।']);
+    expect(claims.map((c) => c.kind)).toContain('quantity');
   });
 
   it('rejects an invented deadline even when the citation itself is valid', () => {

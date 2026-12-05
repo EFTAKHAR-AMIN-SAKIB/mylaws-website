@@ -107,6 +107,31 @@
           "deadline": "30 working days"
         }
       }
+    },
+    {
+      "id": "labour-123",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29450.html",
+      "expectHeading": "মজুরী পরিশোধের সময়",
+      "reason": "Stored text was a paraphrase marked verified, and title, explanation and digest stated a rule that is not in the section: \"10 working days where more than 1,000 workers are employed\". Section 123 says 7 working days after the wage period, 30 working days after the job ends, and payment on a working day.",
+      "allowNumbers": [
+        2006,
+        16104
+      ],
+      "set": {
+        "title": {
+          "bn": "মজুরি পরিশোধের সময় (মজুরিকাল শেষে ৭ কর্মদিবস; চাকরি শেষে ৩০ কর্মদিবস)",
+          "en": "When wages must be paid (7 working days after the wage period; 30 working days after the job ends)"
+        },
+        "plainExplanation": {
+          "bn": "মজুরিকাল শেষ হওয়ার পরবর্তী সাত কর্মদিবসের মধ্যে শ্রমিকের মজুরি পরিশোধ করতে হবে। অবসর, ছাঁটাই, ডিসচার্জ, অপসারণ, শ্রমিকের নিজের চাকরি ছাড়া বা অন্য যে কোনো কারণে চাকরি শেষ হলে, চাকরি অবসানের তারিখ থেকে পরবর্তী ত্রিশ কর্মদিবসের মধ্যে সকল প্রাপ্য মজুরি দিতে হবে। সকল মজুরি কর্মদিবসে পরিশোধ করতে হবে।",
+          "en": "Wages for a wage period must be paid within seven working days after that period ends. When the job ends, whether by retirement, retrenchment, discharge, removal, the worker resigning or any other reason, all wages due must be paid within thirty working days from the date the job ended. All wages must be paid on a working day."
+        },
+        "modelDigest": {
+          "coreRuleBn": "মজুরিকাল শেষ হওয়ার পরবর্তী ৭ কর্মদিবসের মধ্যে মজুরি দিতে হবে; চাকরি যে কারণেই শেষ হোক, অবসানের তারিখ থেকে ৩০ কর্মদিবসের মধ্যে সকল প্রাপ্য মজুরি দিতে হবে; মজুরি কর্মদিবসে দিতে হবে।",
+          "coreRuleEn": "Wages must be paid within 7 working days after the wage period ends; when the job ends for any reason, all wages due must be paid within 30 working days of the end date; wages are paid on a working day.",
+          "appliesWhen": "বেসরকারি প্রতিষ্ঠানে মজুরিকাল শেষে ৭ কর্মদিবস, বা চাকরি শেষ হওয়ার পর ৩০ কর্মদিবস পার হয়ে গেলে।"
+        }
+      }
     }
   ],
   "applied": [
@@ -141,6 +166,14 @@
       "officialHeading": "শ্রমিকের চূড়ান্ত পাওনা পরিশোধের মেয়াদ",
       "officialTextSha256": "543a8d1e01bfc3e9963a2ffd703acf68467c0d7076914c58e0a60d1d016775f5",
       "reason": "Stored text was a paraphrase marked verified (same rule, different words). Replaced with the official wording."
+    },
+    {
+      "id": "labour-123",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29450.html",
+      "retrievedAt": "2026-12-05",
+      "officialHeading": "মজুরী পরিশোধের সময়",
+      "officialTextSha256": "720cc02e866e10606121c923ba15ee4d27be5ad4f45b3297510233371b415ac2",
+      "reason": "Stored text was a paraphrase marked verified, and title, explanation and digest stated a rule that is not in the section: \"10 working days where more than 1,000 workers are employed\". Section 123 says 7 working days after the wage period, 30 working days after the job ends, and payment on a working day."
     }
   ]
 }

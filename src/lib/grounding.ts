@@ -89,6 +89,9 @@ export function collectNumbers(text: string): Set<number> {
   while ((m = numWithMult.exec(t)) !== null) {
     const base = Number(m[1]);
     if (!Number.isFinite(base)) continue;
+    // "(৩)" / "(2)" alone in parentheses is a sub-section or list marker, not a quantity the source
+    // states: it must not let "pay within 3 days" pass as grounded.
+    if (t[m.index - 1] === '(' && t[m.index + m[1].length] === ')') continue;
     out.add(base);
     if (m[2]) {
       const mult = multiplierValue(m[2]);

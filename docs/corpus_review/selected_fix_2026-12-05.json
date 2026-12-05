@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-05",
+  "applied": true,
+  "rule": "whole section; page starts with the same section number; every number shown to the model is in the official text",
+  "summary": {
+    "official_text_applied": 2
+  },
+  "results": [
+    {
+      "id": "labour-121",
+      "sectionNumber": "Section 121",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-29448.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "মজুরী পরিশোধের দায়িত্ব",
+      "officialTextSha256": "751b90d8c2e8f08222db8d32f4fb80881e9694100ed2032dc556542f4d8dfa75",
+      "footnotes": 0
+    },
+    {
+      "id": "labour-124a",
+      "sectionNumber": "Section 124A",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/section-43728.html",
+      "outcome": "official_text_applied",
+      "officialHeading": "আপোষ মীমাংসার মাধ্যমে মজুরী সহ অন্যান্য পাওনাদি পরিশোধ",
+      "officialTextSha256": "6c11266d570969217b5bf0e13232ef9703886818d2e8d29d88cc5f7ef7418a5a",
+      "footnotes": 1
+    }
+  ]
+}
