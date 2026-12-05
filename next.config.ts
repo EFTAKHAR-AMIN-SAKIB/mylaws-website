@@ -3,9 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // The dense retrieval index is read with fs at runtime (src/lib/hybridRetrieval.ts): ship it with the
-  // API functions that retrieve. It is optional; without it retrieval falls back to BM25 + subword.
+  // Server code reads the corpus with fs at runtime (src/data/legal.generated.ts), and the dense retrieval
+  // index too (src/lib/hybridRetrieval.ts; optional, without it retrieval is BM25 + subword). Ship them
+  // with every server function.
   outputFileTracingIncludes: {
+    '/**': ['./src/data/corpus/provisions.json', './src/data/corpus/acts.json', './src/data/corpus/version.json'],
     '/api/answer': ['./src/data/corpus/semantic_index.json'],
     '/api/translate': ['./src/data/corpus/semantic_index.json'],
   },

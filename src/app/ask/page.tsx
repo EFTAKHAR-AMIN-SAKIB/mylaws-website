@@ -285,36 +285,26 @@ function AskContent() {
       ]);
       setStatus('finding_sources');
     } else if (searchParams.get('demo') === 'complete' && chatTurns.length === 0) {
-      const demoQuery =
-        lang === 'bn'
-          ? 'আমার মোবাইল চুরি হয়েছে, এখন আমার কী করা উচিত?'
-          : 'someone stolen my mobile, so what should i do now?';
-      // Dev-only preview: load the deterministic engine lazily so it never enters the production bundle.
-      void import('@/lib/workflow').then(({ createLegalWorkflow }) => {
-      const demoResult = createLegalWorkflow({
-        requestId: 'demo-complete',
-        originalMessage: demoQuery,
-        language: lang,
-        facts: [],
-      });
-      registerProvisions(demoResult.relevantProvisions);
-      setChatTurns([
-        {
-          id: 'turn-demo-user',
-          role: 'user',
-          content: demoQuery,
-          timestamp: new Date().toISOString(),
-        },
-        {
-          id: 'turn-demo-assistant',
-          role: 'assistant',
-          content: '',
-          timestamp: new Date().toISOString(),
-          result: demoResult,
-        },
-      ]);
-      setStatus('ready');
-      });
+      // Layout preview: the deterministic engine runs on the server (dev and preview deployments only), so
+      // the corpus never enters a browser chunk.
+      void fetch(`/api/dev/demo-answer?lang=${lang}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((demo: { query: string; result: any } | null) => {
+          if (!demo) return;
+          registerProvisions(demo.result.relevantProvisions);
+          setChatTurns([
+            { id: 'turn-demo-user', role: 'user', content: demo.query, timestamp: new Date().toISOString() },
+            {
+              id: 'turn-demo-assistant',
+              role: 'assistant',
+              content: '',
+              timestamp: new Date().toISOString(),
+              result: demo.result,
+            },
+          ]);
+          setStatus('ready');
+        })
+        .catch(() => {});
     }
   }, [searchParams, chatTurns.length, lang]);
 
