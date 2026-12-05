@@ -187,36 +187,34 @@ function AskContent() {
     }));
 
     try {
-      const payloads: Array<{ key: string; text: string }> = [];
-      if (result.plainLanguageExplanation?.meaning) {
-        payloads.push({ key: 'meaning', text: result.plainLanguageExplanation.meaning });
-      }
-      if (result.plainLanguageExplanation?.whatToDoNext) {
-        payloads.push({ key: 'whatToDoNext', text: result.plainLanguageExplanation.whatToDoNext });
-      }
-      if (result.problemSummary?.understanding) {
-        payloads.push({ key: 'understanding', text: result.problemSummary.understanding });
-      }
-      if (result.followUpResponse?.directAnswer) {
-        payloads.push({ key: 'directAnswer', text: result.followUpResponse.directAnswer });
-      }
-
-      const translatedResults = await Promise.all(
-        payloads.map(async (p) => {
-          const res = await fetch('/api/translate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text: p.text, targetLang }),
-          });
-          const data = await res.json();
-          return { key: p.key, text: data.translatedText || p.text };
-        })
-      );
-
-      const resultMap: Record<string, string> = {};
-      translatedResults.forEach((r) => {
-        resultMap[r.key] = r.text;
+      // Regenerate the answer in the other language from the same verified provisions (see
+      // src/app/api/translate/route.ts): no machine translation of legal text, no third party.
+      const idx = chatTurns.findIndex((t) => t.id === turnId);
+      const earlier = idx > 0 ? chatTurns.slice(0, idx) : [];
+      const question = [...earlier].reverse().find((t) => t.role === 'user')?.content || '';
+      const history = earlier
+        .slice(0, Math.max(0, earlier.length - 1))
+        .slice(-6)
+        .map((t) => ({ role: t.role, content: t.content.slice(0, 1000) }));
+      const sourceIds = [
+        ...new Set([
+          ...(result.explanation || []).flatMap((c) => c.sourceIds || []),
+          ...(result.relevantProvisions || []).map((p: { id?: string }) => p?.id).filter((id): id is string => Boolean(id)),
+        ]),
+      ].slice(0, 10);
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      const idToken = user ? await getIdToken().catch(() => null) : null;
+      if (idToken) headers.Authorization = `Bearer ${idToken}`;
+      const res = await fetch('/api/translate', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ question, targetLang, conversationHistory: history, sourceIds }),
       });
+      if (!res.ok || !question) throw new Error(`regenerate failed (${res.status})`);
+      const data = (await res.json()) as {
+        translated?: { understanding?: string; meaning?: string; whatToDoNext?: string; directAnswer?: string };
+      };
+      const tr = data.translated || {};
 
       setTranslatedTurns((prev) => ({
         ...prev,
@@ -224,10 +222,10 @@ function AskContent() {
           isTranslated: true,
           isLoading: false,
           targetLang,
-          translatedMeaning: resultMap.meaning,
-          translatedWhatToDoNext: resultMap.whatToDoNext,
-          translatedUnderstanding: resultMap.understanding,
-          translatedDirectAnswer: resultMap.directAnswer,
+          translatedMeaning: result.plainLanguageExplanation?.meaning ? tr.meaning : undefined,
+          translatedWhatToDoNext: result.plainLanguageExplanation?.whatToDoNext ? tr.whatToDoNext : undefined,
+          translatedUnderstanding: result.problemSummary?.understanding ? tr.understanding : undefined,
+          translatedDirectAnswer: result.followUpResponse?.directAnswer ? tr.directAnswer : undefined,
         },
       }));
     } catch (err) {
