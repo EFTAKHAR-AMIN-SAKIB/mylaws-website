@@ -52,6 +52,7 @@ class LocalSettingsRepository implements SettingsRepository {
         'cloudProcessingAllowed': s.cloudProcessingAllowed,
         'cloudHistorySync': s.cloudHistorySync,
         'hideContentInAppSwitcher': s.hideContentInAppSwitcher,
+        'banglaNumerals': s.banglaNumerals,
       };
 
   static T _enum<T extends Enum>(List<T> values, Object? name, T fallback) =>
@@ -70,6 +71,7 @@ class LocalSettingsRepository implements SettingsRepository {
       cloudProcessingAllowed: j['cloudProcessingAllowed'] as bool? ?? d.cloudProcessingAllowed,
       cloudHistorySync: j['cloudHistorySync'] as bool? ?? d.cloudHistorySync,
       hideContentInAppSwitcher: j['hideContentInAppSwitcher'] as bool? ?? d.hideContentInAppSwitcher,
+      banglaNumerals: j['banglaNumerals'] as bool? ?? d.banglaNumerals,
     );
   }
 }

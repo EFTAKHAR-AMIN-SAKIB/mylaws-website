@@ -1,10 +1,8 @@
-import 'dart:convert';
-import 'package:http/http.dart' as http;
 
 /// Legal Translation Service for MyLaws
 ///
-/// Provides instant, high-fidelity bidirectional translation
-/// between Bengali ("আপনি") and English without external API billing.
+/// Bidirectional translation of known legal phrases from an on-device dictionary
+/// between Bengali ("আপনি") and English. No network call (see translateAsync).
 class LegalTranslationService {
   // In-memory runtime translation cache for instantaneous (0ms) re-toggling
   static final Map<String, String> _cache = {};
@@ -787,12 +785,15 @@ class LegalTranslationService {
     }
   }
 
-  /// Free, high-fidelity asynchronous bidirectional translation
-  /// using Google Translate's free web endpoint (Zero API cost, CORS *)
+  /// Bidirectional translation from the app's own legal dictionary, on the device.
+  ///
+  /// Answer text is never sent to a translation service: it can echo the citizen's own facts, and a
+  /// machine-translated deadline or section number is not checked against the law. Text the
+  /// dictionary does not cover stays as written; the website regenerates answers in the other
+  /// language from verified provisions (/api/translate).
   static Future<String> translateAsync(
     String text, {
     required bool toBangla,
-    http.Client? client,
   }) async {
     final trimmed = cleanBrandName(text).trim();
     if (trimmed.isEmpty) return trimmed;
@@ -806,7 +807,7 @@ class LegalTranslationService {
       return _cache[cacheKey]!;
     }
 
-    // Check pre-cached fixtures and statutory maps before hitting network
+    // Exact matches from the dictionary first, then phrase-by-phrase replacement.
     if (toBangla) {
       if (_enToBn.containsKey(trimmed)) {
         _cache[cacheKey] = _enToBn[trimmed]!;
@@ -837,94 +838,6 @@ class LegalTranslationService {
       }
     }
 
-    try {
-      final httpClient = client ?? http.Client();
-
-      // 1. Direct block translation attempt
-      var translated = await _translateHttpChunk(
-        trimmed,
-        toBangla: toBangla,
-        client: httpClient,
-      );
-
-      // 2. Strict completeness validation:
-      // If translating to English, ensure NO residual Bengali segments remain.
-      // If translating to Bangla, ensure NO residual English sentences remain when source was Bengali.
-      final isPartiallyUntranslated = !toBangla
-          ? hasBengali(translated)
-          : (!hasBengali(translated) && hasBengali(trimmed));
-
-      if (isPartiallyUntranslated || translated.trim().isEmpty) {
-        // Fallback: Segment by sentence delimiters ('।' or '\n' or '?')
-        final sentences = trimmed
-            .split(RegExp(r'(?<=[।\n\?!])\s*'))
-            .where((s) => s.trim().isNotEmpty)
-            .toList();
-
-        if (sentences.length > 1) {
-          final translatedSentences = await Future.wait(
-            sentences.map((s) async {
-              final single = await _translateHttpChunk(
-                s,
-                toBangla: toBangla,
-                client: httpClient,
-              );
-              final singleFailed = !toBangla
-                  ? hasBengali(single)
-                  : (!hasBengali(single) && hasBengali(s));
-
-              if (single.isNotEmpty && !singleFailed) {
-                return single;
-              }
-              // If single-sentence API call failed or remained untranslated, use verified statutory dictionary
-              return translate(s, toBangla: toBangla);
-            }),
-          );
-
-          translated = translatedSentences.join(' ');
-        }
-      }
-
-      if (translated.trim().isNotEmpty) {
-        final cleanedResult = toBangla
-            ? cleanBrandName(translated)
-            : cleanBrandName(sanitizeNaturalEnglish(translated));
-        _cache[cacheKey] = cleanedResult;
-        return cleanedResult;
-      }
-    } catch (_) {
-      // Offline fallback
-    }
-
     return translate(trimmed, toBangla: toBangla);
-  }
-
-  /// Internal HTTP query helper for a single text segment
-  static Future<String> _translateHttpChunk(
-    String query, {
-    required bool toBangla,
-    required http.Client client,
-  }) async {
-    final targetLang = toBangla ? 'bn' : 'en';
-    final sourceLang = toBangla ? 'en' : 'bn';
-    final url = Uri.parse(
-      'https://translate.googleapis.com/translate_a/single?client=gtx&sl=$sourceLang&tl=$targetLang&dt=t&q=${Uri.encodeComponent(query.trim())}',
-    );
-
-    try {
-      final res = await client.get(url).timeout(const Duration(milliseconds: 1500));
-      if (res.statusCode == 200) {
-        final decoded = jsonDecode(utf8.decode(res.bodyBytes));
-        if (decoded is List && decoded.isNotEmpty && decoded[0] is List) {
-          return (decoded[0] as List)
-              .where((seg) => seg is List && seg.isNotEmpty && seg[0] is String)
-              .map((seg) => seg[0] as String)
-              .join();
-        }
-      }
-    } catch (_) {
-      // Ignored - fallback will handle
-    }
-    return '';
   }
 }

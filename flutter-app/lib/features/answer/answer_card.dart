@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/services/legal_translation_service.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/utils/digits.dart';
 import '../../core/widgets/source_chip.dart';
 import '../../domain/models/answer_response.dart';
 import '../../domain/models/checklist_step.dart';
@@ -27,6 +28,8 @@ class AnswerCard extends StatefulWidget {
   final ValueChanged<String>? onChecklistToggled;
   final VoidCallback? onPrepareDraft;
   final bool animate;
+  /// Show digits in Bangla text as ১২৩ (Settings); English text always keeps 123.
+  final bool banglaNumerals;
 
   const AnswerCard({
     super.key,
@@ -35,6 +38,7 @@ class AnswerCard extends StatefulWidget {
     this.onChecklistToggled,
     this.onPrepareDraft,
     this.animate = false,
+    this.banglaNumerals = false,
   });
 
   @override
@@ -296,7 +300,11 @@ class _AnswerCardState extends State<AnswerCard> {
   }
 
   String _cleanBrandName(String text) {
-    return LegalTranslationService.cleanBrandName(text);
+    return formatDigits(
+      LegalTranslationService.cleanBrandName(text),
+      isBanglaText: _isBangla,
+      banglaNumerals: widget.banglaNumerals,
+    );
   }
 
   String _getActiveMeaning() {

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/widgets/superseded_banner.dart';
 import '../../core/widgets/typewriter_text.dart';
 import '../answer/answer_card.dart';
 
-class AssistantMessage extends StatelessWidget {
+class AssistantMessage extends ConsumerWidget {
   final ChatMessage message;
   final bool isBangla;
   final ValueChanged<String>? onChecklistToggled;
@@ -19,8 +20,9 @@ class AssistantMessage extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final response = message.response;
+    final banglaNumerals = ref.watch(settingsProvider.select((s) => s.banglaNumerals));
 
     Widget content;
     if (response != null) {
@@ -30,6 +32,7 @@ class AssistantMessage extends StatelessWidget {
         onChecklistToggled: onChecklistToggled,
         onPrepareDraft: onPrepareDraft,
         animate: message.shouldAnimate,
+        banglaNumerals: banglaNumerals,
       );
     } else {
       content = Padding(

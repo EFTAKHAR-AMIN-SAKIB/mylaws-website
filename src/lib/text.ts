@@ -49,3 +49,12 @@ export function toEnglishNum(text: string | null | undefined): string {
   return text.replace(/[০-৯]/g, (c) => String(c.charCodeAt(0) - 0x09e6));
 }
 
+
+/**
+ * Digits for display: Bangla text keeps ASCII digits (123) by default, which read unambiguously on
+ * every phone font; a citizen can choose Bangla digits (১২৩) in the header. English text always uses 123.
+ */
+export function formatDigits(text: string | null | undefined, lang: 'bn' | 'en', numerals: 'latin' | 'bangla'): string {
+  const latin = toEnglishNum(text);
+  return lang === 'bn' && numerals === 'bangla' ? toBanglaNum(latin) : latin;
+}

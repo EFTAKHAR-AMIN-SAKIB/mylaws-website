@@ -21,7 +21,7 @@ import type {
   ChatHistoryMessage,
 } from '@/types/contracts';
 import type { SavedUserQuery } from '@/lib/userDb';
-import { detectInputLanguage, toEnglishNum } from '@/lib/text';
+import { detectInputLanguage } from '@/lib/text';
 import { detectDraftType, DRAFT_CATALOG } from '@/lib/drafts';
 import { registerProvisions } from '@/lib/provisionClientCache';
 import { FormattedMessageText } from '@/components/FormattedMessageText';
@@ -103,7 +103,7 @@ export interface ChatTurn {
 }
 
 function AskContent() {
-  const { lang, setLang, t } = useApp();
+  const { lang, setLang, t, num } = useApp();
   const { user, quota, setQuota, openAuthModal, getIdToken } = useAuth();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -1286,7 +1286,7 @@ function AskContent() {
                             {/* Direct Conversational Answer with Letter-by-Letter Typewriter Animation */}
                             <div className="space-y-2">
                               <TypewriterText
-                                text={toEnglishNum(
+                                text={num(
                                   translatedTurns[turn.id]?.isTranslated && translatedTurns[turn.id]?.translatedDirectAnswer
                                     ? translatedTurns[turn.id]!.translatedDirectAnswer!
                                     : turn.result.followUpResponse.directAnswer
@@ -1344,12 +1344,12 @@ function AskContent() {
                                           {hasColon ? (
                                             <>
                                               <strong className="font-bold text-accent-light dark:text-accent-dark font-anek mr-1.5">
-                                                {toEnglishNum(title)}
+                                                {num(title)}
                                               </strong>
-                                              <span className="text-primary-light">{toEnglishNum(desc)}</span>
+                                              <span className="text-primary-light">{num(desc)}</span>
                                             </>
                                           ) : (
-                                            <FormattedMessageText text={toEnglishNum(point)} density="compact" />
+                                            <FormattedMessageText text={num(point)} density="compact" />
                                           )}
                                         </div>
                                       </div>
@@ -1366,7 +1366,7 @@ function AskContent() {
                                 <div className="space-y-1">
                                   <span className="font-bold font-anek block">{t('পরবর্তী করণীয় পদক্ষেপ:', 'Recommended Next Step:')}</span>
                                   <p className="font-hind leading-relaxed">
-                                    {toEnglishNum(turn.result.followUpResponse.suggestedNextStep)}
+                                    {num(turn.result.followUpResponse.suggestedNextStep)}
                                   </p>
                                 </div>
                               </div>
@@ -1536,7 +1536,7 @@ function AskContent() {
                                 />
                               </span>
                               <span className="text-xs sm:text-sm font-bold text-primary-light font-anek">
-                                {toEnglishNum(turn.result.problemSummary?.identifiedIssue) || t('আইনি অধিকার পর্যালোচনা', 'Legal Applicability Review')}
+                                {num(turn.result.problemSummary?.identifiedIssue) || t('আইনি অধিকার পর্যালোচনা', 'Legal Applicability Review')}
                               </span>
                             </div>
 
@@ -1569,7 +1569,7 @@ function AskContent() {
                           {/* 1. Conversational Understanding & Empathy with Typewriter Streaming */}
                           <div className="space-y-2">
                             <TypewriterText
-                              text={toEnglishNum(
+                              text={num(
                                 (translatedTurns[turn.id]?.isTranslated && translatedTurns[turn.id]?.translatedUnderstanding
                                   ? translatedTurns[turn.id]!.translatedUnderstanding
                                   : turn.result.problemSummary?.understanding) ||
@@ -1674,7 +1674,7 @@ function AskContent() {
                               </div>
 
                               <TypewriterText
-                                text={toEnglishNum(
+                                text={num(
                                   translatedTurns[turn.id]?.isTranslated && translatedTurns[turn.id]?.translatedMeaning
                                     ? translatedTurns[turn.id]!.translatedMeaning!
                                     : turn.result.plainLanguageExplanation.meaning
@@ -1733,7 +1733,7 @@ function AskContent() {
                                   <div className="space-y-0.5">
                                     <span className="font-bold block">{t('জরুরি করণীয়:', 'What to do next:')}</span>
                                     <span className="font-hind leading-relaxed">
-                                      {toEnglishNum(
+                                      {num(
                                         translatedTurns[turn.id]?.isTranslated && translatedTurns[turn.id]?.translatedWhatToDoNext
                                           ? translatedTurns[turn.id]!.translatedWhatToDoNext!
                                           : turn.result.plainLanguageExplanation.whatToDoNext

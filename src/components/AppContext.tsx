@@ -2,6 +2,10 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { Lang } from '@/data/legal';
+import { formatDigits } from '@/lib/text';
+
+/** How digits are shown in Bangla text: 123 (default, unambiguous on every phone font) or ১২৩. */
+export type Numerals = 'latin' | 'bangla';
 
 interface AppContextType {
   lang: Lang;
@@ -9,6 +13,10 @@ interface AppContextType {
   theme: 'light';
   toggleTheme: () => void;
   t: (bn: string, en: string) => string;
+  numerals: Numerals;
+  setNumerals: (n: Numerals) => void;
+  /** Digits in answer text, following the numerals setting (only applies to Bangla). */
+  num: (text: string | null | undefined) => string;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -16,6 +24,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>('en');
   const [mounted, setMounted] = useState(false);
+  const [numerals, setNumeralsState] = useState<Numerals>('latin');
 
   useEffect(() => {
     // Exclusively light mode: remove any dark class and clear legacy theme preference
@@ -42,8 +51,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // In private browsing or restricted environments, keep in-memory defaults
     }
+    try {
+      if (localStorage.getItem('mylaws_numerals') === 'bangla') setNumeralsState('bangla');
+    } catch {}
     setMounted(true);
   }, []);
+
+  const setNumerals = (n: Numerals) => {
+    setNumeralsState(n);
+    try {
+      localStorage.setItem('mylaws_numerals', n);
+    } catch {}
+  };
+
+  const num = (text: string | null | undefined): string => formatDigits(text, lang, numerals);
 
   const setLang = (newLang: Lang) => {
     setLangState(newLang);
@@ -61,7 +82,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const t = (bnText: string, enText: string) => (lang === 'bn' ? bnText : enText);
 
   return (
-    <AppContext.Provider value={{ lang, setLang, theme: 'light', toggleTheme, t }}>
+    <AppContext.Provider value={{ lang, setLang, theme: 'light', toggleTheme, t, numerals, setNumerals, num }}>
       <div className={mounted ? '' : 'invisible'}>{children}</div>
     </AppContext.Provider>
   );

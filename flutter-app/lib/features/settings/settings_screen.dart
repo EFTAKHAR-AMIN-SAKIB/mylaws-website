@@ -245,6 +245,23 @@ class SettingsScreen extends ConsumerWidget {
                       value: 'en',
                       activeColor: ext.primary,
                     ),
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      key: const Key('setting_bangla_numerals'),
+                      title: Text(isBn ? 'সংখ্যা বাংলা অঙ্কে (১২৩)' : 'Bangla digits in Bangla answers (১২৩)'),
+                      subtitle: Text(
+                        isBn
+                            ? 'বন্ধ থাকলে ধারা ও সময়সীমা 123 আকারে দেখাবে'
+                            : 'When off, sections and deadlines show as 123',
+                      ),
+                      value: settings.banglaNumerals,
+                      activeThumbColor: ext.primary,
+                      onChanged: (val) {
+                        ref
+                            .read(settingsProvider.notifier)
+                            .update(settings.copyWith(banglaNumerals: val));
+                      },
+                    ),
                   ],
                 ),
               ),

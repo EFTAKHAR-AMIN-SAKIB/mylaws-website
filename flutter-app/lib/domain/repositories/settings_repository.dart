@@ -13,6 +13,8 @@ class UserSettings {
   final bool cloudProcessingAllowed;
   final bool cloudHistorySync;
   final bool hideContentInAppSwitcher;
+  /// Show digits in Bangla answers as ১২৩ instead of 123.
+  final bool banglaNumerals;
 
   const UserSettings({
     this.themeMode = AppThemeMode.light,
@@ -25,6 +27,7 @@ class UserSettings {
     this.cloudProcessingAllowed = true,
     this.cloudHistorySync = false,
     this.hideContentInAppSwitcher = false,
+    this.banglaNumerals = false,
   });
 
   UserSettings copyWith({
@@ -38,6 +41,7 @@ class UserSettings {
     bool? cloudProcessingAllowed,
     bool? cloudHistorySync,
     bool? hideContentInAppSwitcher,
+    bool? banglaNumerals,
   }) {
     return UserSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -52,6 +56,7 @@ class UserSettings {
       cloudHistorySync: cloudHistorySync ?? this.cloudHistorySync,
       hideContentInAppSwitcher:
           hideContentInAppSwitcher ?? this.hideContentInAppSwitcher,
+      banglaNumerals: banglaNumerals ?? this.banglaNumerals,
     );
   }
 }
