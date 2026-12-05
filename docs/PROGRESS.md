@@ -365,6 +365,7 @@ Rule (item 1c): `originalText` is replaced only with the exact body of the offic
   - `flutter analyze`: no issues.
   - `flutter test`: 173 passed.
 - **App:** online answers use the website corpus. The offline corpus inside the released APK (`release-2026-12-05`) is still pass 3 until a new APK is built and released.
+- **Shipped:** commit `e4819b0` pushed to `mylaws-a-to-z` and fast-forwarded to `main`. Git-triggered production `dpl_BZse63bBL8fsW3x8X2EuQEMV4pJS` READY; `node scripts/smoke_deployment.mjs https://mylaws-bd.vercel.app --production` **16/16** (`/api/sources` reports `2026.12.05-tier14-official-text-pass4`, APK still served from the GitHub Release with matching size and SHA-256).
 
 ## Open items / could not verify
 - **New APK builds:** upload them as an asset of a new release tag, then update `apkUrl`, `fileSizeBytes` and `sha256Checksum` in `src/data/manifest.ts` (and the Flutter fixture); keep the file in `release/` so the test can check it.
