@@ -18,3 +18,4 @@ flutter-app/
 docs/ux/
 tests/eval/reports/latest.json
 src/data/corpus/semantic_index.json.partial
+src/data/corpus/semantic_index.json
