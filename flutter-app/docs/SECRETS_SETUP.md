@@ -1,6 +1,6 @@
 # MyLaws — Secrets & Environment Configuration Guide
 
-**Updated:** 2 November 2026  
+**Updated:** 5 December 2026  
 **Security Policy:** Strict Zero-Secret Architecture per `AGENTS.md`  
 
 ---
@@ -37,18 +37,31 @@
 
 ### Flutter Client Configuration
 
-Build arguments passed during compile time (non-sensitive only):
+Compile-time values passed with `--dart-define`. None of them is a server secret, but none is
+written into the repository either: pass them from your shell environment or CI variables.
 
-```bash
-# Development flavor (pure synthetic fixtures)
+| Define | Needed for | Notes |
+| :--- | :--- | :--- |
+| `API_BASE_URL` | all flavors except dev | Default `https://mylaws-bd.vercel.app`. Use a Vercel **preview** URL for staging. |
+| `FIREBASE_WEB_API_KEY` | online sign-in | The Firebase project's Web API key (the same value as the website's `NEXT_PUBLIC_FIREBASE_API_KEY`). It identifies the project; it does not grant access by itself. Restrict it in Google Cloud Console (API restrictions: Identity Toolkit + Token Service). Without it the app runs offline-only and says so on the sign-in screen. |
+
+```powershell
+# Development flavor (synthetic fixtures only; never shipped)
 flutter run --flavor dev -t lib/main_dev.dart
 
-# Staging flavor (pointing to preview or staging URL)
-flutter run --flavor staging -t lib/main_staging.dart --dart-define=API_BASE_URL=https://staging.mylaws.bd
+# Staging flavor against a Vercel preview deployment
+flutter run --flavor staging -t lib/main_staging.dart --dart-define=API_BASE_URL=$env:MYLAWS_PREVIEW_URL --dart-define=FIREBASE_WEB_API_KEY=$env:NEXT_PUBLIC_FIREBASE_API_KEY
 
-# Release flavor (production shared backend)
-flutter build apk --flavor release --release --dart-define=API_BASE_URL=https://mylaws-bd.vercel.app
+# Production flavor (debug build for testing)
+flutter build apk --flavor prod --debug --dart-define=FIREBASE_WEB_API_KEY=$env:NEXT_PUBLIC_FIREBASE_API_KEY
 ```
+
+Release APKs are published only with the owner's approval (see `AGENTS.md`).
+
+The app's sign-in session (Firebase ID and refresh tokens) is stored in `flutter_secure_storage`
+(Android Keystore), never in SharedPreferences. Passwords are never stored on the phone.
+
+The old app-only Cloudflare Worker (`scripts/worker_api`) is deprecated; see its `DEPRECATED.md`.
 
 ---
 
