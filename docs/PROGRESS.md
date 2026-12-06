@@ -409,3 +409,10 @@ A read-only review found answers that could mislead; the critical items are fixe
 4. **Upstash / Vercel KV** for shared rate limiting.
 5. **D1 proxy** switch-over (plan in 2c).
 6. **Old D1 backups in public git history** (your own account and questions only): leave them, or rewrite history to remove `backups/` (force-push; breaks existing clones and the tag).
+
+## Session 3 — final mission (branch `mylaws-final`, from `main` @ `8bc7a22` + `6fe5034`)
+
+### 11. Phase A audit fixes (2026-12-06)
+
+- **Critical: open model uploader (fixed, verified live).** The `mylaws-model-uploader` Worker skipped its secret check when `UPLOAD_SECRET` was unset (it was: the only binding was the R2 bucket), so anyone could create, overwrite or abort multipart uploads in `mylaws-models`, a bucket also served publicly on `r2.dev`. Confirmed read-only: its protected `/status` answered without a secret. Replaced with a read-only Worker kept in the repo (`cloudflare/model-download/index.js`): GET/HEAD for allowlisted keys only, byte ranges for resuming, no write or listing path, no error text to clients. Backup of the old script and settings in `backups/` (not committed). Live after deploy: `/status` 404, `POST /multipart/create` 405, `PUT /multipart/part` 405, HEAD of an allowlisted file 200, `Range: bytes=0-99` 206 with 100 bytes, unknown key 404. Guard: `tests/model_download_worker.test.ts` (10 tests).
+- **Public r2.dev URL of `mylaws-models` switched off** (nothing in the repo used it): HEAD now 401. Downloads go only through the Worker.
