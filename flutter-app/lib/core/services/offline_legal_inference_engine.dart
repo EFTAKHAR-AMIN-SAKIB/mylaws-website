@@ -132,6 +132,8 @@ class OfflineLegalInferenceEngine {
           .map((t) => t['content'] ?? '')
           .where((t) => t.trim().isNotEmpty)
           .toList();
+      // The app's history already ends with this message; only earlier turns count as context.
+      if (userTurns.isNotEmpty && userTurns.last.trim() == userMessage) userTurns.removeLast();
       final hit = bank.lookup(userMessage, isBangla: isBangla, activeFlow: bank.flowFromHistory(userTurns));
       if (hit != null) return _fromBank(request, hit, isBangla, userTurns);
     }
@@ -1158,6 +1160,7 @@ class OfflineLegalInferenceEngine {
       status: 'completed',
       sourcePackVersion: _corpusVersion,
       allowedDraftOptions: hit.drafts,
+      guided: OfflineBank.instance?.guidedFor(hit, isBangla: isBangla),
       problemSummary: ProblemSummary(
         identifiedIssue: hit.title,
         understanding: '',

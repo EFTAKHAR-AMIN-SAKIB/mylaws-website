@@ -1639,7 +1639,8 @@
         "kagoj",
         "kagaj",
         "proman"
-      ]
+      ],
+      "weak": true
     },
     {
       "id": "duration",
@@ -1659,7 +1660,8 @@
         "somoy",
         "shima",
         "days"
-      ]
+      ],
+      "weak": true
     },
     {
       "id": "cost",
@@ -1679,7 +1681,8 @@
         "for free",
         "taka chara",
         "charge"
-      ]
+      ],
+      "weak": true
     }
   ]
 }

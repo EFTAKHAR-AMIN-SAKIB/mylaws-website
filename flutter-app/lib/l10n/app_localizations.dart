@@ -643,6 +643,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Emergency detected. Please contact national emergency services immediately.'**
   String get emergencyNotice;
+
+  /// Heading over the follow-up question chips under an offline answer
+  ///
+  /// In en, this message translates to:
+  /// **'You can also ask'**
+  String get guidedAlsoAsk;
+
+  /// Screen-reader hint for the clarifying answer chips
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an answer'**
+  String get guidedOptionsLabel;
 }
 
 class _AppLocalizationsDelegate

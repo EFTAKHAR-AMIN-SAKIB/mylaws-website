@@ -14,6 +14,9 @@ class ThreadView extends StatefulWidget {
   final ValueChanged<String>? onChecklistToggled;
   final VoidCallback? onPrepareDraft;
 
+  /// Sends a tapped guided-flow reply as the next question.
+  final ValueChanged<String>? onQuickReply;
+
   const ThreadView({
     super.key,
     required this.messages,
@@ -22,6 +25,7 @@ class ThreadView extends StatefulWidget {
     required this.onStop,
     this.onChecklistToggled,
     this.onPrepareDraft,
+    this.onQuickReply,
   });
 
   @override
@@ -116,6 +120,8 @@ class _ThreadViewState extends State<ThreadView> {
                     isBangla: widget.isBangla,
                     onChecklistToggled: widget.onChecklistToggled,
                     onPrepareDraft: widget.onPrepareDraft,
+                    // Guided replies only under the latest answer, and not while a turn is running.
+                    onQuickReply: index == widget.messages.length - 1 && !widget.isWorking ? widget.onQuickReply : null,
                   );
 
             return ThreadMessageEntrance(

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../../logging/app_logger.dart';
+import '../../../domain/models/guided_prompt.dart';
 import 'offline_bank_matcher.dart';
 
 /// One verified answer from the bank, in one language.
@@ -86,6 +87,8 @@ class OfflineBank {
   final Map<String, Map<String, BankAnswer>> _followUps; // "flow:type" -> lang -> answer
   final OfflineBankMatcher _matcher;
   final OfflineBankMatcher _followUpMatcher;
+  Map<String, dynamic> _flows = const {};
+  final Map<String, Map<String, String>> _followUpCanonical = {}; // type -> lang -> question
 
   OfflineBank._(
       this.corpusVersion, this.corpusHash, this._intents, this._followUps, this._matcher, this._followUpMatcher);
@@ -93,7 +96,8 @@ class OfflineBank {
   /// The loaded bank, or null when it is missing or built for another corpus version (settable in tests).
   static OfflineBank? instance;
 
-  factory OfflineBank.fromJson(Map<String, dynamic> bank, Map<String, dynamic> concepts) {
+  factory OfflineBank.fromJson(Map<String, dynamic> bank, Map<String, dynamic> concepts,
+      {Map<String, dynamic> flows = const {}}) {
     final intents = <String, _Intent>{};
     final phrases = <BankPhrase>[];
     for (final i in (bank['intents'] as List).cast<Map<String, dynamic>>()) {
@@ -111,10 +115,14 @@ class OfflineBank {
     }
     final fu = (bank['followUps'] as Map?)?.cast<String, dynamic>() ?? const {};
     final fuPhrases = <BankPhrase>[];
+    final fuCanonical = <String, Map<String, String>>{};
     for (final t in ((fu['types'] as List?) ?? const []).cast<Map<String, dynamic>>()) {
-      for (final p in (t['phrases'] as List).cast<String>()) {
+      final ps = (t['phrases'] as List).cast<String>();
+      for (final p in ps) {
         fuPhrases.add(BankPhrase(t['id'] as String, 'followup', p));
       }
+      // The builder writes the canonical Bangla and English questions first.
+      if (ps.length >= 2) fuCanonical[t['id'] as String] = {'bn': ps[0], 'en': ps[1]};
     }
     final fuAnswers = <String, Map<String, BankAnswer>>{};
     ((fu['answers'] as Map?) ?? const {}).forEach((key, byLang) {
@@ -122,7 +130,7 @@ class OfflineBank {
       (byLang as Map).forEach((lang, a) => m[lang as String] = BankAnswer.fromJson((a as Map).cast<String, dynamic>()));
       fuAnswers[key as String] = m;
     });
-    return OfflineBank._(
+    final b = OfflineBank._(
       bank['corpusVersion'] as String? ?? '',
       bank['corpusHash'] as String? ?? '',
       intents,
@@ -130,6 +138,9 @@ class OfflineBank {
       OfflineBankMatcher(concepts: concepts, phrases: phrases),
       OfflineBankMatcher(concepts: concepts, phrases: fuPhrases, requireProblemConcept: false),
     );
+    b._flows = flows;
+    b._followUpCanonical.addAll(fuCanonical);
+    return b;
   }
 
   /// Loads the bundled bank; keeps none if it is missing, unreadable or built for another corpus version.
@@ -138,7 +149,8 @@ class OfflineBank {
       final bank = jsonDecode(await rootBundle.loadString('assets/offline_bank/bank.json')) as Map<String, dynamic>;
       final concepts =
           jsonDecode(await rootBundle.loadString('assets/offline_bank/concepts.json')) as Map<String, dynamic>;
-      final b = OfflineBank.fromJson(bank, concepts);
+      final flows = jsonDecode(await rootBundle.loadString('assets/offline_bank/flows.json')) as Map<String, dynamic>;
+      final b = OfflineBank.fromJson(bank, concepts, flows: flows);
       if (expectedCorpusVersion.isEmpty || b.corpusVersion != expectedCorpusVersion) {
         AppLogger.w('Offline bank not used: built for corpus ${b.corpusVersion}, law pack is $expectedCorpusVersion');
         instance = null;
@@ -155,6 +167,49 @@ class OfflineBank {
   }
 
   int get intentCount => _intents.length;
+
+  /// The guided-flow prompt under [hit]'s answer: the flow's clarifying question (only on the flow's main
+  /// answer) and the follow-ups the bank can answer offline in this language (minus the one just answered).
+  GuidedPrompt? guidedFor(BankHit hit, {required bool isBangla}) {
+    final flow = hit.flow;
+    if (flow == null) return null;
+    final lang = isBangla ? 'bn' : 'en';
+    final def = ((_flows['flows'] as Map?)?[flow] as Map?)?.cast<String, dynamic>();
+    final options = <QuickReply>[];
+    String? question;
+    if (def != null && !hit.isFollowUp && _intents[hit.intentId]?.flow == flow) {
+      question = (def['ask'] as Map?)?[lang] as String?;
+      for (final o in ((def['options'] as List?) ?? const []).cast<Map<String, dynamic>>()) {
+        final label = (o['label'] as Map?)?[lang] as String?;
+        if (label == null) continue;
+        if (o['intent'] != null) {
+          // Only a reply the bank can answer offline in this language is offered.
+          final target = _intents[o['intent']];
+          final title = target?.answers[lang] == null ? null : target?.titles[lang];
+          if (title != null) options.add(QuickReply(label: label, send: title));
+        } else if (o['note'] != null) {
+          final note = (((_flows['notesText'] as Map?)?[o['note']]) as Map?)?[lang] as String?;
+          if (note != null) options.add(QuickReply(label: label, note: note));
+        } else if (o['emergency'] == true) {
+          options.add(QuickReply(label: label, emergency: true));
+        } else {
+          options.add(QuickReply(label: label)); // keep: the answer shown is the right one
+        }
+      }
+    }
+    final followUps = <QuickReply>[];
+    final labels = (_flows['followUpLabels'] as Map?) ?? const {};
+    for (final type in ((_flows['followUps'] as List?) ?? const []).cast<String>()) {
+      if (type == hit.followUpType) continue;
+      if (_followUps['$flow:$type']?[lang] == null) continue; // only what the bank can answer offline
+      final label = (labels[type] as Map?)?[lang] as String?;
+      final send = _followUpCanonical[type]?[lang];
+      if (label != null && send != null) followUps.add(QuickReply(label: label, send: send));
+    }
+    final g =
+        GuidedPrompt(flow: flow, question: options.isEmpty ? null : question, options: options, followUps: followUps);
+    return g.isEmpty ? null : g;
+  }
 
   /// The guided flow an earlier user turn started, most recent first (for follow-ups like "how long?").
   String? flowFromHistory(List<String> earlierUserTurns) {

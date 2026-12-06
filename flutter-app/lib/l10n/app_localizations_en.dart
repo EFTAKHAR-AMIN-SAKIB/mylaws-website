@@ -304,4 +304,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get emergencyNotice =>
       'Emergency detected. Please contact national emergency services immediately.';
+
+  @override
+  String get guidedAlsoAsk => 'You can also ask';
+
+  @override
+  String get guidedOptionsLabel => 'Tap an answer';
 }

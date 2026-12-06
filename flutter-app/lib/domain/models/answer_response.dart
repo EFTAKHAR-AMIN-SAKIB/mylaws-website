@@ -2,6 +2,7 @@ import 'fact.dart';
 import 'checklist_step.dart';
 import 'claim.dart';
 import 'clarification_question.dart';
+import 'guided_prompt.dart';
 import 'user_quota.dart';
 
 enum ProcessingEngine {
@@ -329,6 +330,9 @@ class AnswerResponse {
 
   final ServiceNotice? serviceNotice;
 
+  /// Offline guided flow: a clarifying question with tappable answers and follow-up chips (app only).
+  final GuidedPrompt? guided;
+
   const AnswerResponse({
     this.schemaVersion = 1,
     required this.answerId,
@@ -355,6 +359,7 @@ class AnswerResponse {
     this.groundingLevel,
     this.relevantSourceIds = const [],
     this.serviceNotice,
+    this.guided,
   });
 
   bool get isGeneralGuidance => groundingLevel == 'general_guidance';
@@ -385,6 +390,7 @@ class AnswerResponse {
         groundingLevel: groundingLevel,
         relevantSourceIds: relevantSourceIds,
         serviceNotice: notice,
+        guided: guided,
       );
 
   factory AnswerResponse.fromJson(Map<String, dynamic> json) {
@@ -455,6 +461,9 @@ class AnswerResponse {
           const [],
       serviceNotice: json['serviceNotice'] is Map<String, dynamic>
           ? ServiceNotice.fromJson(json['serviceNotice'] as Map<String, dynamic>)
+          : null,
+      guided: json['guided'] is Map<String, dynamic>
+          ? GuidedPrompt.fromJson(json['guided'] as Map<String, dynamic>)
           : null,
     );
   }
@@ -585,5 +594,6 @@ class AnswerResponse {
         if (groundingLevel != null) 'groundingLevel': groundingLevel,
         if (relevantSourceIds.isNotEmpty) 'relevantSourceIds': relevantSourceIds,
         if (serviceNotice != null) 'serviceNotice': serviceNotice!.toJson(),
+        if (guided != null) 'guided': guided!.toJson(),
       };
 }

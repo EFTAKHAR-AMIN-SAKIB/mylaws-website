@@ -124,6 +124,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       isWorking: convState.isWorking,
                       isBangla: isBn,
                       onStop: _stopGeneration,
+                      onQuickReply: (text) => ref.read(conversationProvider.notifier).sendNarrative(text, language: lang),
                       onChecklistToggled: (stepId) {
                         ref
                             .read(conversationProvider.notifier)

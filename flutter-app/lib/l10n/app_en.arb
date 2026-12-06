@@ -12,11 +12,14 @@
   "characterLimit": "{count} / {limit}",
   "@characterLimit": {
     "placeholders": {
-      "count": { "type": "int" },
-      "limit": { "type": "int" }
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
     }
   },
-
   "signIn": "Sign In",
   "signUp": "Create Account",
   "signOut": "Sign Out",
@@ -27,41 +30,42 @@
   "password": "Password",
   "forgotPassword": "Forgot password?",
   "account": "Account",
-
   "modeOnline": "Online Assistant",
   "modeOnlineGuided": "Online Guided",
   "modeOfflineInstalled": "Offline: Law Pack Installed",
   "modeOfflineUnavailable": "Offline: Install Law Pack",
   "modeSample": "Sample Mode (Dev)",
-
   "quotaRemaining": "{remaining} of {limit} questions left today",
   "@quotaRemaining": {
     "placeholders": {
-      "remaining": { "type": "int" },
-      "limit": { "type": "int" }
+      "remaining": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
     }
   },
   "quotaExhausted": "Today's online question limit is reached. Installed legal sources and drafts still work.",
   "quotaUnknown": "Quota: Unknown (Offline/Guest)",
-
   "sources": "Legal Sources",
   "sourcesCount": "{count} sources cited",
   "@sourcesCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "sourceVerified": "In Force",
   "sourceMachineChecked": "Machine-checked, not reviewed by a lawyer",
   "viewOriginalLaw": "View original statutory section",
   "openOfficialLink": "Open official BDLaws portal",
-
   "checklist": "Action Checklist",
   "requiredDocuments": "Required Documents",
   "helpfulEvidence": "Helpful Evidence",
   "undo": "Undo",
   "stepRecheck": "Needs recheck after update",
-
   "drafts": "Drafts",
   "prepareDraft": "Prepare Draft",
   "draftNotice": "This is a preparation draft. It has not been filed or submitted to any authority.",
@@ -72,7 +76,6 @@
   "savePdf": "Save PDF",
   "sharePdf": "Share PDF",
   "print": "Print",
-
   "downloads": "Downloads & Offline",
   "legalPack": "Statutory Law Pack",
   "legalPackDesc": "Official statutory provisions for offline search and citation verification.",
@@ -81,12 +84,13 @@
   "installedVersion": "Installed: {version}",
   "@installedVersion": {
     "placeholders": {
-      "version": { "type": "String" }
+      "version": {
+        "type": "String"
+      }
     }
   },
   "checkForUpdates": "Check for Updates",
   "removePack": "Remove Pack",
-
   "settings": "Settings",
   "appearance": "Appearance",
   "themeSystem": "System Default",
@@ -106,28 +110,34 @@
   "deleteAllLocal": "Delete all local data",
   "deleteCloudHistory": "Delete cloud history",
   "deleteAccount": "Delete account permanently",
-
   "about": "About & Disclaimer",
   "disclaimerText": "MyLaws provides legal information and document preparation assistance. It is NOT a lawyer, NOT a law firm, and NOT a government authority. It never files or submits anything on your behalf.",
   "licenses": "Open Source Licenses",
-
   "clarificationNeeded": "Clarification Needed",
   "clarificationWhy": "Why we ask: {reason}",
   "@clarificationWhy": {
     "placeholders": {
-      "reason": { "type": "String" }
+      "reason": {
+        "type": "String"
+      }
     }
   },
   "skip": "Skip",
   "dontKnow": "I don't know",
-
   "supersededNotice": "Updated after your correction.",
   "showPreviousGuidance": "Show previous guidance",
   "hidePreviousGuidance": "Hide previous guidance",
-
   "noConnection": "No internet connection. Your message is saved.",
   "serviceUnavailable": "Online help is currently unavailable. Please try again shortly.",
   "insufficientSources": "We could not find enough reliable legal sources for this situation, so we will not guess.",
   "unsupportedScope": "This inquiry falls outside the scope of Bangladesh statutory law.",
-  "emergencyNotice": "Emergency detected. Please contact national emergency services immediately."
+  "emergencyNotice": "Emergency detected. Please contact national emergency services immediately.",
+  "guidedAlsoAsk": "You can also ask",
+  "guidedOptionsLabel": "Tap an answer",
+  "@guidedAlsoAsk": {
+    "description": "Heading over the follow-up question chips under an offline answer"
+  },
+  "@guidedOptionsLabel": {
+    "description": "Screen-reader hint for the clarifying answer chips"
+  }
 }

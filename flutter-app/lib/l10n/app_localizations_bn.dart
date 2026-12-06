@@ -305,4 +305,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get emergencyNotice =>
       'জরুরি পরিস্থিতি শনাক্ত হয়েছে। অবিলম্বে জাতীয় জরুরি সেবা ৯৯৯ নম্বরে যোগাযোগ করুন।';
+
+  @override
+  String get guidedAlsoAsk => 'আরও জানতে চাইলে';
+
+  @override
+  String get guidedOptionsLabel => 'একটি উত্তর বেছে নিন';
 }

@@ -1,0 +1,103 @@
+{
+  "schema": "mylaws-offline-flows/1",
+  "notes": [
+    "Guided offline flows for the 10 most common problems (Phase D2 step 6). Each flow asks one friendly question with tappable answers, then offers the follow-up questions the bank can answer offline.",
+    "An option either sends the title question of another bank intent (intent), shows the verified emergency step (emergency), or shows a short note (note). No law, deadline, office or number is written here: answers always come from the bank or the rule-based guide.",
+    "followUps lists the follow-up types (tests/eval/offline_bank_questions.json) offered as chips; a chip sends the type's question in the user's language, answered from the bank inside the flow."
+  ],
+  "followUps": ["papers", "police_refuse", "how_long", "cost", "lawyer"],
+  "followUpLabels": {
+    "papers": { "bn": "কী কী কাগজ লাগবে?", "en": "What papers do I need?" },
+    "police_refuse": { "bn": "থানা অভিযোগ না নিলে?", "en": "What if the police refuse?" },
+    "how_long": { "bn": "কত সময় লাগবে?", "en": "How long will it take?" },
+    "cost": { "bn": "খরচ কত?", "en": "What will it cost?" },
+    "lawyer": { "bn": "উকিল লাগবে কি?", "en": "Do I need a lawyer?" }
+  },
+  "flows": {
+    "unpaid_wages": {
+      "ask": { "bn": "আপনি কোথায় কাজ করেন?", "en": "Where do you work?" },
+      "options": [
+        { "label": { "bn": "বেসরকারি কোম্পানি বা কারখানা", "en": "Private company or factory" }, "keep": true },
+        { "label": { "bn": "ইপিজেড", "en": "EPZ" }, "note": "other_employment" },
+        { "label": { "bn": "সরকারি চাকরি", "en": "Government job" }, "note": "other_employment" }
+      ]
+    },
+    "termination": {
+      "ask": { "bn": "আপনি কোথায় কাজ করতেন?", "en": "Where did you work?" },
+      "options": [
+        { "label": { "bn": "বেসরকারি কোম্পানি বা কারখানা", "en": "Private company or factory" }, "keep": true },
+        { "label": { "bn": "ইপিজেড", "en": "EPZ" }, "note": "other_employment" },
+        { "label": { "bn": "সরকারি চাকরি", "en": "Government job" }, "note": "other_employment" }
+      ]
+    },
+    "theft_loss_gd": {
+      "ask": { "bn": "জিনিসটি চুরি হয়েছে, না হারিয়েছে?", "en": "Was it stolen or lost?" },
+      "options": [
+        { "label": { "bn": "চুরি বা ছিনতাই হয়েছে", "en": "Stolen or snatched" }, "intent": "theft_gd" },
+        { "label": { "bn": "হারিয়ে গেছে", "en": "I lost it" }, "intent": "lost_phone_nid_gd" }
+      ]
+    },
+    "land_grabbing": {
+      "ask": { "bn": "এখন কি কেউ জোর করছে বা হুমকি দিচ্ছে?", "en": "Is someone using force or threats right now?" },
+      "options": [
+        { "label": { "bn": "হ্যাঁ, এখনই বিপদ", "en": "Yes, I am in danger now" }, "emergency": true },
+        { "label": { "bn": "না, কাগজপত্রের বিরোধ", "en": "No, it is a dispute over papers" }, "intent": "forged_deed" },
+        { "label": { "bn": "সীমানা নিয়ে বিরোধ", "en": "It is about the boundary" }, "intent": "boundary_dispute" }
+      ]
+    },
+    "dowry_violence": {
+      "ask": { "bn": "আপনি কি এই মুহূর্তে নিরাপদ?", "en": "Are you safe right now?" },
+      "options": [
+        { "label": { "bn": "না, এখন বিপদে আছি", "en": "No, I am in danger now" }, "emergency": true },
+        { "label": { "bn": "নিরাপদ, সুরক্ষা আদেশ চাই", "en": "I am safe; I want a protection order" }, "intent": "domestic_protection" },
+        { "label": { "bn": "নিরাপদ, খোরপোশ চাই", "en": "I am safe; I want maintenance" }, "intent": "maintenance_wife" }
+      ]
+    },
+    "maintenance_dower": {
+      "ask": { "bn": "আপনি কী চাইছেন?", "en": "What do you want to claim?" },
+      "options": [
+        { "label": { "bn": "ভরণপোষণ (খোরপোশ)", "en": "Maintenance" }, "intent": "maintenance_wife" },
+        { "label": { "bn": "দেনমোহর", "en": "Dower (mohr)" }, "intent": "dower_unpaid" },
+        { "label": { "bn": "সন্তানের হেফাজত", "en": "Custody of the children" }, "intent": "child_custody" }
+      ]
+    },
+    "cyber_blackmail": {
+      "ask": { "bn": "আপনার সাথে কী হয়েছে?", "en": "What is happening to you?" },
+      "options": [
+        { "label": { "bn": "ছবি বা ভিডিও দিয়ে ব্ল্যাকমেইল", "en": "Blackmail with photos or videos" }, "keep": true },
+        { "label": { "bn": "আইডি হ্যাক হয়েছে", "en": "My account was hacked" }, "intent": "facebook_hacked" },
+        { "label": { "bn": "আমার নামে ভুয়া আইডি", "en": "A fake profile in my name" }, "intent": "fake_profile" }
+      ]
+    },
+    "consumer_fraud": {
+      "ask": { "bn": "কী ধরনের সমস্যা?", "en": "What kind of problem?" },
+      "options": [
+        { "label": { "bn": "মেয়াদোত্তীর্ণ পণ্য", "en": "Expired product" }, "intent": "expired_product" },
+        { "label": { "bn": "অনলাইন অর্ডার আসেনি", "en": "Online order never came" }, "intent": "online_not_delivered" },
+        { "label": { "bn": "ভুল পণ্য পাঠিয়েছে", "en": "Wrong product sent" }, "intent": "wrong_product_online" },
+        { "label": { "bn": "বেশি দাম নিয়েছে", "en": "Charged above the price" }, "intent": "overcharge_mrp" }
+      ]
+    },
+    "cheque_bounce": {
+      "ask": { "bn": "টাকাটা কীভাবে দেওয়ার কথা ছিল?", "en": "How was the money to be paid?" },
+      "options": [
+        { "label": { "bn": "চেক দিয়েছিল, বাউন্স করেছে", "en": "By cheque, and it bounced" }, "keep": true },
+        { "label": { "bn": "চেক নেই, শুধু ধার নিয়েছিল", "en": "No cheque, just a loan" }, "intent": "loan_not_returned" }
+      ]
+    },
+    "arrest_bail": {
+      "ask": { "bn": "কোনটি আপনার অবস্থা?", "en": "Which is your situation?" },
+      "options": [
+        { "label": { "bn": "ওয়ারেন্ট ছাড়া ধরে নিয়েছে", "en": "Taken without a warrant" }, "intent": "arrest_no_warrant" },
+        { "label": { "bn": "জামিন চাই", "en": "We need bail" }, "intent": "bail" },
+        { "label": { "bn": "হেফাজতে নির্যাতন", "en": "Tortured in custody" }, "intent": "custodial_torture" }
+      ]
+    }
+  },
+  "notesText": {
+    "other_employment": {
+      "bn": "ওপরের উত্তরটি বেসরকারি প্রতিষ্ঠানের কর্মীদের জন্য। ইপিজেড বা সরকারি চাকরিতে নিয়ম আলাদা হতে পারে, তাই ইন্টারনেট পেলে আবার জিজ্ঞেস করুন, অথবা বিনামূল্যে আইনি সহায়তার জন্য ১৬৬৯৯ নম্বরে ফোন করুন।",
+      "en": "The answer above is for workers at private companies. Rules can be different for EPZ or government jobs, so ask again when you are online, or call the free legal aid line 16699."
+    }
+  }
+}
