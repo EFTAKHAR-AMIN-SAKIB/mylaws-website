@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:mylaws/data/fixtures/demo_fixture_adapter.dart';
@@ -13,7 +15,8 @@ void main() {
     late DemoFixtureAdapter adapter;
 
     setUp(() {
-      adapter = DemoFixtureAdapter();
+      // contract/fixtures/ is a dev-flavour asset (M13), so `flutter test` does not bundle it: read the same files from disk.
+      adapter = DemoFixtureAdapter(readFixture: (f) => File('contract/fixtures/$f').readAsString());
     });
 
     test(

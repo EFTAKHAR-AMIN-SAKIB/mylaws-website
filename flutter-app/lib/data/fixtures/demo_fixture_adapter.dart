@@ -45,7 +45,12 @@ class DemoFixtureAdapter
   final _settingsController = StreamController<UserSettings>.broadcast();
   final _authController = StreamController<AuthUser?>.broadcast();
 
-  DemoFixtureAdapter() {
+  /// Reads a fixture file by name. Defaults to the asset bundle, where contract/fixtures/ is bundled for
+  /// the dev flavour only (audit M13); tests pass a reader for the files on disk.
+  final Future<String> Function(String filename) _readFixture;
+
+  DemoFixtureAdapter({Future<String> Function(String filename)? readFixture})
+      : _readFixture = readFixture ?? ((f) => rootBundle.loadString('contract/fixtures/$f')) {
     _quotaController.add(const UserQuota(
       dailyLimit: 30,
       usedToday: 1,
@@ -65,7 +70,7 @@ class DemoFixtureAdapter
 
   Future<Map<String, dynamic>> _loadJsonFixture(String filename) async {
     try {
-      final str = await rootBundle.loadString('contract/fixtures/$filename');
+      final str = await _readFixture(filename);
       return jsonDecode(str) as Map<String, dynamic>;
     } catch (_) {
       // In tests or non-bundle environment, fallback to embedded minimal synthetic fixture
