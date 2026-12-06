@@ -1,7 +1,9 @@
 /**
  * Cloudflare D1 over the REST API. D1 holds accounts and history (users, user_queries; schema in db/schema.sql)
- * and a 4-row offices table nothing reads. The legal corpus and office list are bundled with the app. The old D1 corpus copy was dropped on 2026-12-06 (PROGRESS section 13).
+ * and a 4-row offices table nothing reads. The legal corpus and office list are bundled with the app.
+ * The old D1 corpus copy was dropped on 2026-12-06 (PROGRESS section 13).
  */
+import { logEvent, errorFields } from './log';
 export interface CloudflareD1Config {
   accountId: string;
   token: string;
@@ -56,13 +58,13 @@ export async function queryD1<T = any>(
           await new Promise((r) => setTimeout(r, 250));
           continue;
         }
-        console.warn(`Cloudflare D1 query responded with status ${res.status}`);
+        logEvent('warn', 'd1_error', { transport: 'rest', status: res.status });
         return null;
       }
 
       const data = await res.json();
       if (!data.success) {
-        console.warn('Cloudflare D1 query errors:', data.errors);
+        logEvent('warn', 'd1_error', { transport: 'rest', code: data.errors?.[0]?.code });
         return null;
       }
 
@@ -72,7 +74,7 @@ export async function queryD1<T = any>(
         await new Promise((r) => setTimeout(r, 250));
         continue;
       }
-      console.warn('Cloudflare D1 query failed; using local fallback:', err);
+      logEvent('warn', 'd1_error', { transport: 'rest', ...errorFields(err) });
       return null;
     }
   }

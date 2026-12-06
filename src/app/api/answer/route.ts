@@ -35,6 +35,7 @@ import { decideQuota, failsafeRefusalBody } from '@/lib/quotaGuard';
 import { boundFacts, boundHistory, safeRequestId } from '@/lib/requestBounds';
 import type { AnswerRequest, AnswerResult, FactValue } from '@/types/contracts';
 import { provisions as corpusProvisions, type Provision } from '@/data/legal';
+import { logEvent, errorFields } from '@/lib/log';
 
 let provisionIndex: Map<string, Provision> | null = null;
 function provisionById(id: string): Provision | undefined {
@@ -312,7 +313,7 @@ export async function POST(req: NextRequest) {
           };
           provenance = 'online_meta';
         } catch (metaErr) {
-          console.warn('Meta conversational answering failed; falling back to curated response:', metaErr);
+          logEvent('warn', 'conversational_fallback', { route: 'answer', ...errorFields(metaErr) });
         }
       }
 
@@ -529,7 +530,7 @@ export async function POST(req: NextRequest) {
         }
       } catch (metaErr) {
         // Fall back gracefully to deterministic verified guidance; do not fail or fabricate
-        console.warn('Meta API call failed or citation verification rejected; falling back to canonical workflow:', metaErr);
+        logEvent('warn', 'answer_fallback', { route: 'answer', ...errorFields(metaErr) });
         workflowResult.engineProvenance = 'online_guided_fallback';
       }
     }
@@ -572,7 +573,7 @@ export async function POST(req: NextRequest) {
         courtLevel: isHighCourt ? 'high_court' : undefined,
         limit: 2,
       });
-      console.log(`[API /answer] Primary lawyer match: domain=${domain}, district=${district}, matches=${matches.length}`);
+      logEvent('info', 'lawyer_match', { domain, matches: matches.length });
       if (matches.length > 0) {
         workflowResult.recommendedLawyers = matches;
       }
@@ -587,10 +588,10 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (err) {
-    console.error('Error in /api/answer:', err);
+    logEvent('error', 'route_error', { route: 'answer', ...errorFields(err) });
     if (reservation?.status === 'reserved') {
       const refunded = await refundQuota(reservedFor, reservation.day).catch(() => false);
-      console.warn(JSON.stringify({ event: 'quota_refund', route: 'answer', ok: refunded }));
+      logEvent('warn', 'quota_refund', { route: 'answer', ok: refunded });
     }
     return NextResponse.json(
       { error: 'Internal server error processing legal request.' },

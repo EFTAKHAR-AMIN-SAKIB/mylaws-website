@@ -1,5 +1,6 @@
 import { queryD1 } from './cloudflare';
 import { verifyFirebaseIdTokenLocally } from './firebaseToken';
+import { logEvent, errorFields } from './log';
 
 export interface VerifiedUser {
   uid: string;
@@ -60,7 +61,7 @@ export async function verifyFirebaseToken(idToken: string): Promise<VerifiedUser
   // Even if someone accidentally configures ALLOW_TEST_AUTH=true, production security cannot be bypassed.
   if (isProduction) {
     if (process.env.ALLOW_TEST_AUTH === 'true') {
-      console.error('[SECURITY ALERT] ALLOW_TEST_AUTH is set in a production environment! Test auth bypass is strictly blocked.');
+      logEvent('error', 'security_alert', { reason: 'ALLOW_TEST_AUTH_in_production' });
     }
     if (idToken.startsWith('test_')) {
       return null;
@@ -164,7 +165,7 @@ export async function verifyFirebaseToken(idToken: string): Promise<VerifiedUser
       provider: user.providerUserInfo?.[0]?.providerId || 'password',
     };
   } catch (err) {
-    console.error('Failed to verify Firebase ID token:', err);
+    logEvent('warn', 'token_verify_failed', errorFields(err));
     return null;
   }
 }

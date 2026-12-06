@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { checkRateLimit } from './meta';
+import { logEvent } from './log';
 
 /**
  * Rate limiting shared across serverless instances.
@@ -56,7 +57,7 @@ export async function checkRateLimitShared(
     if (!Number.isFinite(count)) throw new Error('store reply');
     return count <= limit;
   } catch {
-    console.warn(JSON.stringify({ event: 'rate_limit_store_unavailable' }));
+    logEvent('warn', 'rate_limit_store_unavailable');
     return checkRateLimit(key, limit, windowMs);
   }
 }

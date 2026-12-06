@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyFirebaseToken, deleteAllUserDataFromD1 } from '@/lib/userDb';
 import { isCloudflareConfigured } from '@/lib/cloudflare';
+import { logEvent, errorFields } from '@/lib/log';
 
 const NO_STORE = { 'Cache-Control': 'private, no-store, max-age=0' };
 
@@ -113,10 +114,10 @@ async function deleteFirebaseUser(
     if (code.startsWith('CREDENTIAL_TOO_OLD_LOGIN_AGAIN') || code.startsWith('TOKEN_EXPIRED')) {
       return 'requires_recent_login';
     }
-    console.error('[account delete] Firebase accounts:delete failed:', res.status, code.split(':')[0]);
+    logEvent('error', 'account_delete_firebase_failed', { status: res.status, code: code.split(':')[0] });
     return 'failed';
   } catch (err) {
-    console.error('[account delete] Firebase accounts:delete error:', (err as Error).name);
+    logEvent('error', 'account_delete_firebase_failed', errorFields(err));
     return 'failed';
   }
 }

@@ -1,6 +1,7 @@
 import { provisions as corpusProvisions, type Provision } from '../data/legal';
 import { toEnglishNum, DEFAULT_SUGGESTED_TOPICS } from './followup';
 import { findUngroundedClaims, provisionGroundingText } from './grounding';
+import { logEvent } from './log';
 
 export type LLMProviderId = 'meta' | 'gemini' | 'groq' | 'openrouter';
 
@@ -404,7 +405,7 @@ export function answerLanguageMismatch(text: string, language: 'en' | 'bn'): str
 
 /** One line per rejection: provider, model and category only, never the question or the answer. */
 function logRejection(provider: LLMProviderId, model: string, category: string, retrying: boolean): void {
-  console.warn(JSON.stringify({ event: 'answer_rejected', provider, model, category, retrying }));
+  logEvent('warn', 'answer_rejected', { provider, model, category, retrying });
 }
 
 async function callLLMWithFailover<T = string>(
@@ -475,24 +476,24 @@ async function callLLMWithFailover<T = string>(
         if (status !== undefined) {
           const isModelOnlyIssue = (status === 404 || status === 503) && mIdx + 1 < cfg.models.length;
           if (isModelOnlyIssue) {
-            console.warn(`${cfg.id} model ${model} returned ${status}; trying fallback model ${cfg.models[mIdx + 1]}.`);
+            logEvent('warn', 'llm_model_fallback', { provider: cfg.id, model, status, next: cfg.models[mIdx + 1] });
             continue;
           }
           const cooldown = computeCooldownMs(status, err?.errBody || msg, err?.retryAfter ?? null);
           tripCircuitBreaker(cfg.id, cooldown, `HTTP ${status}`, status);
-          console.warn(`Tripping circuit breaker for ${cfg.id} for ${Math.round(cooldown / 1000)}s (HTTP ${status}).`);
+          logEvent('warn', 'llm_circuit_open', { provider: cfg.id, model, status, cooldownS: Math.round(cooldown / 1000) });
           break;
         }
 
         // Transport/network/timeout/empty response (no HTTP status) vs JSON/validation error:
         if (err?.isTransportError) {
           tripCircuitBreaker(cfg.id, 60 * 1000, msg.slice(0, 120));
-          console.warn(`Tripping circuit breaker for ${cfg.id} for 60s due to transport error.`);
+          logEvent('warn', 'llm_circuit_open', { provider: cfg.id, model, reason: 'transport', cooldownS: 60 });
           break;
         }
 
         // Validation or malformed JSON failure: fail over to the next provider immediately.
-        console.warn(`Provider ${cfg.id}:${model} output failed validation; failing over: ${safeMsg}`);
+        logEvent('warn', 'llm_output_invalid', { provider: cfg.id, model, category: err instanceof AnswerRejectedError ? err.category : 'malformed' });
         break;
       }
     }

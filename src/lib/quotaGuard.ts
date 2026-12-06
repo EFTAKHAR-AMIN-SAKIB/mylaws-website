@@ -11,6 +11,7 @@
  */
 import { checkRateLimitShared } from './rateLimit';
 import type { QuotaReservation } from './userDb';
+import { logEvent } from './log';
 
 export const FAILSAFE_PER_HOUR = 10;
 const HOUR_MS = 60 * 60 * 1000;
@@ -30,7 +31,7 @@ export async function decideQuota(
 
   const limiter = deps.limiter ?? checkRateLimitShared;
   const ok = deps.skipLimiter ? true : await limiter(`quota-failsafe:${ip}`, FAILSAFE_PER_HOUR, HOUR_MS);
-  console.warn(JSON.stringify({ event: 'quota_check_failed', route, outcome: ok ? 'failsafe_allowed' : 'failsafe_limited' }));
+  logEvent('warn', 'quota_check_failed', { route, outcome: ok ? 'failsafe_allowed' : 'failsafe_limited' });
   return ok ? { allow: true, failSafe: true } : { allow: false, reason: 'failsafe_limited' };
 }
 

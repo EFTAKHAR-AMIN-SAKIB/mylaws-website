@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyFirebaseToken, upsertD1User, getUserQuotaStatus } from '@/lib/userDb';
+import { logEvent, errorFields } from '@/lib/log';
 
 export async function POST(req: NextRequest) {
   try {
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
       quota,
     });
   } catch (err) {
-    console.error('Error in /api/user/sync:', err);
+    logEvent('error', 'route_error', { route: 'user_sync', ...errorFields(err) });
     return NextResponse.json(
       { error: 'Internal server error syncing user state' },
       { status: 500 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { purgeExpiredHistory, HISTORY_RETENTION_DAYS } from '@/lib/userDb';
 import { hasBearerSecret } from '@/lib/secretCompare';
+import { logEvent } from '@/lib/log';
 
 /**
  * Daily retention purge (vercel.json crons; Vercel runs crons on production deployments only).
@@ -13,6 +14,6 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
   const ok = await purgeExpiredHistory();
-  console.log(JSON.stringify({ event: 'history_retention_purge', ok, retentionDays: HISTORY_RETENTION_DAYS }));
+  logEvent(ok ? 'info' : 'error', 'history_retention_purge', { ok, retentionDays: HISTORY_RETENTION_DAYS });
   return NextResponse.json({ ok, retentionDays: HISTORY_RETENTION_DAYS }, { status: ok ? 200 : 503 });
 }

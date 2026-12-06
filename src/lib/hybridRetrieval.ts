@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { provisions, type Provision } from '../data/legal';
 import { intentCategories, normalize, retrieve, searchVariant, tokens, type Match } from './retrieval';
+import { logEvent, errorFields } from './log';
 
 interface SemanticIndexEntry {
   id: string;
@@ -254,7 +255,7 @@ function loadSemanticStore(): LoadedSemanticStore | null {
     };
     return cachedStore;
   } catch (err) {
-    console.warn('Failed to load semantic vector index; continuing with BM25 + Subword RRF:', err);
+    logEvent('warn', 'semantic_index_unavailable', errorFields(err));
     cachedStore = null;
     return null;
   }

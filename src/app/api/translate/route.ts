@@ -28,6 +28,7 @@ import {
 } from '@/lib/followup';
 import { provisions, type Provision } from '@/data/legal';
 import type { AnswerRequest } from '@/types/contracts';
+import { logEvent, errorFields } from '@/lib/log';
 
 const NO_STORE = { 'Cache-Control': 'no-store, max-age=0' };
 const byId = new Map(provisions.map((p) => [p.id, p]));
@@ -77,7 +78,7 @@ export async function POST(req: NextRequest) {
   try {
     return await regenerate(req);
   } catch (err) {
-    console.error(JSON.stringify({ event: 'translate_error', error: err instanceof Error ? err.name : 'unknown' }));
+    logEvent('error', 'route_error', { route: 'translate', ...errorFields(err) });
     return json({ error: 'Internal server error regenerating the answer.' }, 500);
   }
 }
@@ -194,7 +195,7 @@ async function regenerate(req: NextRequest) {
     } catch {
       // The model failed or the source checker rejected it twice: fall back to the verified workflow,
       // which is free, so the question is given back.
-      console.warn(JSON.stringify({ event: 'regenerate_fallback', targetLang }));
+      logEvent('warn', 'answer_fallback', { route: 'translate', targetLang });
       if (reservation.status === 'reserved') await refundQuota(user.uid, reservation.day).catch(() => false);
     }
   }

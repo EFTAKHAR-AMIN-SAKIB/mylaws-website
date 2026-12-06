@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyFirebaseToken, getUserHistoryFromD1, deleteUserHistoryFromD1 } from '@/lib/userDb';
+import { logEvent, errorFields } from '@/lib/log';
 
 export async function GET(req: NextRequest) {
   try {
@@ -36,7 +37,7 @@ export async function GET(req: NextRequest) {
       }
     );
   } catch (err) {
-    console.error('Error in /api/user/history:', err);
+    logEvent('error', 'route_error', { route: 'user_history_get', ...errorFields(err) });
     return NextResponse.json(
       { error: 'Internal server error fetching user history' },
       { status: 500, headers: { 'Cache-Control': 'private, no-store, max-age=0' } }
@@ -71,7 +72,7 @@ export async function DELETE(req: NextRequest) {
     const deleted = await deleteUserHistoryFromD1(verifiedUser.uid, queryId);
     // Never report a deletion that did not happen (audit M6): the client keeps its copy and can retry.
     if (!deleted) {
-      console.warn(JSON.stringify({ event: 'history_delete_failed', scope: queryId ? 'one' : 'all' }));
+      logEvent('warn', 'history_delete_failed', { scope: queryId ? 'one' : 'all' });
       return NextResponse.json(
         {
           success: false,
@@ -96,7 +97,7 @@ export async function DELETE(req: NextRequest) {
       }
     );
   } catch (err) {
-    console.error('Error in DELETE /api/user/history:', err);
+    logEvent('error', 'route_error', { route: 'user_history_delete', ...errorFields(err) });
     return NextResponse.json(
       { error: 'Internal server error deleting user history' },
       { status: 500, headers: { 'Cache-Control': 'private, no-store, max-age=0' } }
