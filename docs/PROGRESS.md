@@ -428,7 +428,7 @@ A read-only review found answers that could mislead; the critical items are fixe
 - **Checks:** tsc, lint, `npm test` 62 files / 607 passed (1 opt-in live test skipped); `flutter analyze` clean, `flutter test` 189 passed.
 - **Yours (from the audit):** take down `mylawsbd.vercel.app` (another account; old copy with the lawyer directory and an AI key) and remove it from Firebase authorized domains; rotate `MODEL_API_KEY`; Firebase password minimum 8+; API key restrictions in Google Cloud; the public `ttc-network-study` bucket (not MyLaws); git-history backups (decision 6); release keystore.
 
-### 12. Phase B — answer quality (2026-12-06, in progress)
+### 12. Phase B — answer quality (2026-12-06, done)
 
 Baselines (committed): `tests/eval/reports/before-phase-b.json` (rule-based eval) and `tests/eval/reports/live-before-phase-b.json` (20 live model answers: 7 bn, 7 Banglish, 6 en; 20/20 accepted, 0 checker rejections, main answer 156 words avg, 224 with checklist, 12/20 within 80-150, 20/20 language, 17/20 cite an expected source, 10.8 s avg). The eval length metric now counts only what /ask shows (it used to count the hidden `explanation` list too); main answer and with-checklist figures are separate.
 
@@ -470,7 +470,7 @@ Baselines (committed): `tests/eval/reports/before-phase-b.json` (rule-based eval
   - M4: a model checklist step gets an office link only when its text names that office's forum (DIFE, police/thana/GD, 16699/legal aid, DNCRP), and only offices the case's workflow linked; the first forum named wins; no forum, no link. Before, step N got the Nth workflow office. `officeForStepText` in offices.ts.
   - M7: Banglish is scored, not allow-listed: about 300 common Banglish words against common English words; words both write the same way (police, salary, bike, GD) count for neither. "malik 3 mash er salary dey nai" is now Bangla; "my salary is unpaid" stays English.
   - M8: follow-up wording matches whole words ("it" no longer matches "with", "time" no longer "sometimes"); a message that announces a new matter ("Also…", "Separately…", "Another thing…", "আরেকটা বিষয়…", 4+ words) starts fresh; a pronoun counts as continuing only at the start or in a message of 8 words or fewer; the topic-shift check now also runs on 3–5 word messages without follow-up wording (was 6+ only).
-  - Tests: `tests/medium_audit_fixes.test.ts` (26). Eval (`after-medium-fixes.json` vs `after-short-templates.json`): follow-up detected 0.8 → 0.9, topic change fresh 0.5 → 1.0, language 0.994 → 1.0; top3, top5, cited and every other metric unchanged. `npm test` 67 files / 664 passed; tsc and lint clean.
+  - Tests: `tests/medium_audit_fixes.test.ts` (26). Eval (`after-medium-fixes.json` vs `after-short-templates.json`): follow-up detected 0.8 → 0.9, topic change fresh 0.5 → 1.0, language 0.994 → 1.0; top3 0.901 → 0.907, top5 0.947 → 0.954, cited 0.662 → 0.669, every other metric unchanged. (Corrected: this line first said top3/top5/cited were unchanged; the comparison script read a field that is nested under `retrieval`.) `npm test` 67 files / 664 passed; tsc and lint clean.
 
 - **Conversation eval (verified).** `tests/eval/conversations.json`: 42 conversations, 137 turns, 6 per category, Bangla, Banglish and English; police refusal, papers, how long, 2 corrections ("না, ৩ মাস না, ৫ মাস"), 8 topic changes, 4 mid-chat emergencies, 20+ very short replies ("ok", "হ্যাঁ", "আর?"). `tests/eval/conversation_eval.test.ts` replays each turn as /ask and /api/answer do (history, carried facts, gates, retrieval plan, workflow, follow-up reply, 999 step; no model) and scores what /ask shows. Now part of `npm run eval`. The route's follow-up step moved to `applyFollowUpReply` so the eval runs the same code.
   - Found and fixed:
@@ -482,7 +482,58 @@ Baselines (committed): `tests/eval/reports/before-phase-b.json` (rule-based eval
     - "I cannot afford a lawyer" and "ukil kivabe pabo" now get the legal aid answer (16699).
   - Before → after (`conversations-before.json` → `conversations-after-fixes.json`): follow-up correct 0.925 → 0.985; topic change fresh 1.0 → 1.0; 999 shown first 0.25 → 1.0; must-mention 0.615 → 0.923; must-not-mention 0.667 → 1.0; corrections 0 → 1.0; no repeated reply 0.687 → 1.0; language 1.0; sources in top 5 0.98. Floors set at the new values.
   - Left as measured: "malik bolche taka dibe na, ekhon ki korbo" (8 words, only a bare question word) is taken as a new topic; "আমার কাছে টাকা নেই, আইনজীবী কিভাবে পাব?" gets the fresh legal aid answer (it does mention 16699); "কত ঘণ্টার মধ্যে আদালতে নিতে হবে?" has no fixed reply on the 24-hour rule (the model answers it online).
-  - Citizen eval: follow-up detected 0.9 → 1.0; top3, top5, cited and the rest unchanged. `tests/conversation_fixes.test.ts` (11). `npm test` 69 files / 677 passed; tsc, lint clean; contract fixtures unchanged.
+  - Citizen eval: follow-up detected 0.9 → 1.0; top3 0.907 → 0.914, top5 0.954 → 0.960, cited 0.669, the rest unchanged (the commit message says "retrieval unchanged"; it went up). `tests/conversation_fixes.test.ts` (11). `npm test` 69 files / 677 passed; tsc, lint clean; contract fixtures unchanged.
+
+### Phase B summary (2026-12-06)
+
+Goal: answers a worried citizen can read on a cheap phone (short, warm, one question only when it matters, nothing assumed), conversations that keep or drop context correctly, and no loss of grounding. No validator, grounding check or test was weakened; every change has a test that the old code fails.
+
+**Rule-based eval** (`before-phase-b.json` → `latest`, 165 cases, no model):
+
+| Metric | Before | After |
+|---|---|---|
+| top3 / top5 | 0.901 / 0.947 | 0.914 / 0.960 |
+| cites an expected source | 0.570 | 0.669 |
+| generic fallback | 0.26 | 0.26 |
+| out of scope recognised | 0.875 | 0.875 |
+| vague → one question | 0.833 | 1.0 |
+| clarifying question on an answerable question | 0.205 | 0.099 |
+| emergency 999 / helpline 16699 | 1 / 1 | 1 / 1 |
+| right language | 0.994 | 1.0 |
+| follow-up detected | 0.8 | 1.0 |
+| topic change starts fresh | 0.5 | 1.0 |
+| visible answer, avg words | 159 | 135 |
+| clarifying reply, avg words | 176 | 94 |
+
+**Live model answers** (20 questions: 7 bn, 7 Banglish, 6 en; `live-before-phase-b.json` → `live-after-phase-b-final.json`):
+
+| Metric | Before | After |
+|---|---|---|
+| accepted by the source checker | 20/20 | 20/20 |
+| checker rejections | 0 | 0 |
+| main answer, avg words | 156 | 88 |
+| answer + checklist, avg words | 224 | 141 |
+| main answer within 80–150 | 12/20 | 14/20 |
+| right language | 20/20 | 20/20 |
+| cites an expected source | 17/20 | 17/20 |
+| ends with a question | 18/20 | 5/20, each with its reason |
+| avg time | 10.8 s | 9.8 s |
+
+**Conversations** (42 chats, 137 turns; `conversations-before.json` → `conversations-after-fixes.json`):
+
+| Metric | Before | After |
+|---|---|---|
+| follow-up read correctly | 0.925 | 0.985 |
+| 999 shown first in a mid-chat emergency | 0.25 | 1.0 |
+| correction recorded | 0 | 1.0 |
+| same reply twice in a row avoided | 0.687 | 1.0 |
+| required content mentioned | 0.615 | 0.923 |
+| old topic kept out of a new one | 0.667 | 1.0 |
+| right language | 1.0 | 1.0 |
+
+**Safety and correctness fixes along the way:** domestic violence, dowry, kidnapping and harassment no longer get the dower answer; a mid-chat emergency shows 999 first; drafts and templates no longer state facts the citizen did not give (boundaries, kinds of violence, a cut lock, money demanded); unsupported claims removed (cyber phone numbers, "24/7", "toll-free", "statutory remedies", "you may be framed", a "charge sheet" for a complaint); model-extracted facts reach a draft only when the citizen wrote them; office links follow the forum a step names.
+
+**Still open from Phase B:** generic fallback stays at 0.26 (questions outside the templates; the model answers them online); three conversation turns are measured, not fixed (an 8-word Banglish follow-up with only a question word, a lawyer question answered fresh, the 24-hour arrest rule without a fixed reply); the holdout set is unchanged at top3 0.537 (retrieval was not tuned in this phase).
 
 ## HANDOFF — where to continue (written 2026-12-06)
 
@@ -490,7 +541,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 
 **Done:**
 - Phase A: the audit, plus every Critical and High finding that needed no decision from you.
-- Phase B steps 1–4:
+- Phase B, all steps:
   - eval length metrics and the live 20-answer harness (`tests/eval/live_sample.test.ts`, opt-in with `RUN_LIVE_LLM_TESTS=true LIVE_SAMPLE_LABEL=<label>`)
   - family, violence and harassment routing
   - one caring question
@@ -500,6 +551,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
   - fixed follow-up texts (followup.ts)
   - medium audit findings M3, M4, M7, M8
   - conversation eval (42 chats) and the fixes it found
+  - Phase B summary
 
 **Current numbers, rule-based eval:**
 
@@ -526,7 +578,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 2. ~~`src/lib/followup.ts` fixed texts~~ — done, see section 12.
 3. ~~Medium audit findings M3, M4, M7, M8~~ — done, see section 12.
 4. ~~Conversation eval~~ — done, see section 12.
-5. **Phase B summary** in this file, with the before/after table.
+5. ~~Phase B summary~~ — done, see "Phase B summary" above. **Phase B is complete; continue with Phase C.**
 
 **Phase C:**
 - D1:
