@@ -463,6 +463,8 @@ Baselines (committed): `tests/eval/reports/before-phase-b.json` (rule-based eval
   - rights-03 "police amar baba ke dhore niye geche, kono karon bole nai": 146 → 70 words. Keeps CrPC 54A, Article 33 and s.61 (24 hours); drops the s.54 detail and the question about the time of arrest, which did not change the answer.
   - Noted: two EPZ questions reuse the prompt's example wording; it is accurate there.
 
+- **Fixed follow-up texts (followup.ts), verified by tests.** Shorter, plain wording; no reply both asks a question and repeats it as a next step. Corrected: the bike-documents reply called a police complaint "অভিযোগপত্র" (a charge sheet); the shop replies told the citizen to photograph "the cut lock" though nobody said a lock was cut (now "if anything was broken"); the police-refusal reply called going to the SP a "statutory remedy" and 16699 "toll-free" (no source says either); the bike simplification warned the citizen could be "framed" (ফেঁসে যেতে পারেন); "fitness certificate" and "parking token" were dropped from the bike list; the four general fallbacks ("I am here to assist…", "statutory remedies exist…", "I understand your inquiry…") are one short question each, with no separate next step; the correction reply has no extra "final draft review" step. Wording that existing tests pin (W/T message, BRTA lock, the refusal opening) is kept, byte for byte. New test `tests/followup_texts.test.ts` (11; the old texts fail all of them). Contract fixture `follow_up_bn.json` regenerated (only the wage fallback text changed). Checks: `npm test` 66 files / 638 passed, tsc and lint clean, `flutter test` 190 passed.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed; nothing from this branch is deployed yet. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
@@ -476,6 +478,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
   - drafts without assumed facts
   - shorter templates
   - model prompt (meta.ts), with the live after-sample
+  - fixed follow-up texts (followup.ts)
 
 **Current numbers, rule-based eval:**
 
@@ -499,7 +502,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 
 **Left in Phase B (do next, in this order):**
 1. ~~The meta.ts prompt~~ — done, see section 12.
-2. **`src/lib/followup.ts` fixed texts:** shorten them, no repeated summary, and assert nothing the citizen did not say.
+2. ~~`src/lib/followup.ts` fixed texts~~ — done, see section 12.
 3. **Medium audit findings:**
    - M3: whitelist `extractedFacts` field ids, and keep only values present in the citizen's own words.
    - M4: in `answer/route.ts`, match office ids to model steps by forum, not by position (or drop them).

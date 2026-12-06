@@ -751,18 +751,8 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
 
     return {
       directAnswer: isBn
-        ? `বুঝলাম। তথ্যটি সংশোধন করে নিলাম (এখন: ${updatedVal})। এরপর থেকে এই সংখ্যাটাই ধরব।`
-        : `Got it, I've updated that to ${updatedVal}. I'll use this figure from now on.`,
-      keyPoints: isBn
-        ? [
-            `থানা বা অফিসে কাগজ জমা দেওয়ার সময় এই সঠিক সংখ্যাটাই লিখবেন।`,
-          ]
-        : [
-            `Use this exact figure in anything you submit.`,
-          ],
-      suggestedNextStep: isBn
-        ? 'আপনার আর কোনো সংশোধনী বা প্রশ্ন থাকলে জানাতে পারেন, অথবা চূড়ান্ত খসড়ায় যেতে পারেন।'
-        : 'Feel free to specify any other corrections, or proceed to final draft review.',
+        ? `ঠিক আছে, সংশোধন করে নিলাম: ${updatedVal}। কাগজে এই সংখ্যাটাই লিখবেন।`
+        : `Got it, I've changed that to ${updatedVal}. Use this figure in anything you submit.`,
       updatedFact: { fieldId: 'corrected_fact', value: updatedVal },
     };
   }
@@ -779,28 +769,26 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     ) {
       return {
         directAnswer: isBn
-          ? 'বুঝলাম। আপনার বাইক চুরির ঘটনায় থানায় সাধারণ ডায়েরি (GD) বা অভিযোগপত্র দিতে যেসব কাগজপত্র ও তথ্য সবচেয়ে জরুরি:'
-          : 'Understood. To lodge a police General Diary (GD) or complaint for your stolen motorbike, here are the essential documents and details required:',
+          ? 'বাইক চুরির ঘটনায় থানায় জিডি বা অভিযোগ দিতে এগুলো সঙ্গে নিন:'
+          : 'For a GD or complaint about the stolen motorbike, take these:',
         keyPoints: isBn
           ? [
               'বাইকের বিআরটিএ রেজিস্ট্রেশন সনদ (Smart Card বা Blue Book)-এর ফটোকপি।',
-              'ইঞ্জিন নম্বর ও চেসিস নম্বরের স্পষ্ট রেকর্ড (ট্যাক্স টোকেন বা ক্রয়ের মেমোতেও থাকে)।',
-              'হালনাগাদ ট্যাক্স টোকেন এবং ফিটনেস সনদের কপি (যদি থাকে)।',
-              'বাইক কেনার ক্যাশ মেমো / ইনভয়েস বা শোরুমের ডেলিভারি চালান (মালিকানার প্রমাণ হিসেবে)।',
-              'ঘটনাস্থলের সিসিটিভি ফুটেজ বা পার্কিং টোকেন (যদি পাওয়া যায়)।',
-              'আপনার জাতীয় পরিচয়পত্র (NID) ও সচল যোগাযোগের মোবাইল নম্বর।',
+              'ইঞ্জিন নম্বর ও চেসিস নম্বর (ট্যাক্স টোকেন বা কেনার রসিদে থাকে)।',
+              'ট্যাক্স টোকেনের কপি, থাকলে।',
+              'কেনার রসিদ বা শোরুমের চালান, মালিকানার প্রমাণ হিসেবে।',
+              'আপনার জাতীয় পরিচয়পত্র (NID) ও মোবাইল নম্বর।',
             ]
           : [
-              'Photocopy of BRTA Registration Smart Card or Blue Book.',
-              'Engine number and chassis number (from tax token or purchase invoice).',
-              'Updated Tax Token and Fitness Certificate (if applicable).',
-              'Original purchase cash memo / invoice or showroom delivery challan.',
-              'CCTV footage of the parking spot or parking slip (if available).',
-              'Your National ID (NID) and active contact number.',
+              'A photocopy of the BRTA registration (Smart Card or Blue Book).',
+              'The engine and chassis numbers (on the tax token or purchase receipt).',
+              'A copy of the tax token, if you have one.',
+              'The purchase receipt or showroom challan, as proof you own it.',
+              'Your National ID (NID) and phone number.',
             ],
         suggestedNextStep: isBn
-          ? 'এই কাগজগুলোর এক সেট ফটোকপিসহ প্রস্তুত দরখাস্ত নিয়ে যে থানা এলাকা থেকে বাইকটি চুরি হয়েছে, সেই থানায় ওসির বরাবরে দ্রুত জমা দিন। মূল কাগজগুলো অবশ্যই নিজের কাছে নিরাপদে রাখবেন।'
-          : 'Take one set of photocopies and submit your formal GD application to the Officer-in-Charge (OC) of the local police station. Keep your original documents safely in your custody.',
+          ? 'যে এলাকা থেকে চুরি হয়েছে সেই থানায় ফটোকপি দিন; মূল কাগজ নিজের কাছে রাখুন।'
+          : 'Give photocopies at the police station for the area where it was stolen; keep the originals.',
         sourceIds: ['penal-379', 'police-44-gd'],
       };
     }
@@ -809,26 +797,24 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     if (shopTheft) {
       return {
         directAnswer: isBn
-          ? 'বুঝলাম। আপনার দোকান থেকে মালামাল চুরির ঘটনায় থানায় এজাহার (FIR) বা মামলা করার জন্য যেসব কাগজপত্র ও প্রমাণ সবচেয়ে জরুরি:'
-          : 'Understood. To lodge a formal FIR or police case for shop inventory theft, here are the essential documents and evidence required:',
+          ? 'দোকান থেকে মালামাল চুরির এজাহার (FIR) দিতে এগুলো সঙ্গে নিন:'
+          : 'For an FIR about the theft from your shop, take these:',
         keyPoints: isBn
           ? [
-              'দোকানের মালিকানা বা বৈধতার প্রমাণ: ট্রেড লাইসেন্স, ভাড়ার চুক্তিপত্র বা দোকান বরাদ্দের কাগজ।',
-              'চুরি যাওয়া মালামালের সুনির্দিষ্ট তালিকা: পণ্যের বিবরণ, ব্র্যান্ড, মডেল এবং ক্রয় রসিদ/চালানের ফটোকপি।',
-              'আনুমানিক মোট মূল্যের হিসাব: খোয়া যাওয়া মালের সর্বমোট আর্থিক মূল্যের সুস্পষ্ট উল্লেখ।',
-              'ডিজিটাল ও পারিপার্শ্বিক প্রমাণ: দোকানের সিসিটিভি ফুটেজ (পেনড্রাইভ বা মেমোরি কার্ডে), তালা কাটার ছবি এবং প্রত্যক্ষদর্শীদের নাম।',
-              'আপনার জাতীয় পরিচয়পত্র (NID): আবেদনকারীর নাম, ঠিকানা ও সচল মোবাইল নম্বর।',
+              'ট্রেড লাইসেন্স, ভাড়ার চুক্তি বা বরাদ্দের কাগজ।',
+              'চুরি যাওয়া মালের তালিকা, আনুমানিক দাম আর কেনার রসিদের কপি।',
+              'সিসিটিভি ফুটেজ থাকলে, আর কিছু ভাঙা হলে তার ছবি; কেউ দেখে থাকলে তাঁর নাম।',
+              'আপনার জাতীয় পরিচয়পত্র (NID) ও মোবাইল নম্বর।',
             ]
           : [
-              'Proof of Shop Ownership/Tenancy: Trade license, rental deed, or allotment letter.',
-              'Itemized Stolen Inventory List: Brand, model, and purchase cash vouchers/invoices.',
-              'Estimated Total Value: Specific monetary valuation of the missing goods.',
-              'Digital & Physical Evidence: CCTV footage (on pen drive), photos of damaged locks/doors, and witness details.',
-              'National ID (NID): Identification and contact phone number of the complainant.',
+              'Trade licence, rent agreement or allotment paper.',
+              'A list of what was taken, its rough value, and copies of purchase receipts.',
+              'CCTV footage if there is any, photos of anything broken, and the names of anyone who saw it.',
+              'Your National ID (NID) and phone number.',
             ],
         suggestedNextStep: isBn
-          ? 'এই প্রমাণগুলোর এক সেট প্রস্তুত করে স্থানীয় থানায় অফিসার ইনচার্জ (ওসি) বরাবরে এজাহার দাখিল করুন। মূল ক্যাশ মেমো নিজের কাছে সুরক্ষিত রাখুন।'
-          : 'Compile one set of verified photocopies and present the complaint to the Thana Officer-in-Charge.',
+          ? 'দোকান যে থানা এলাকায়, সেখানে ওসির কাছে এজাহার দিন; মূল রসিদ নিজের কাছে রাখুন।'
+          : "Give the FIR to the officer in charge at the police station for the shop's area; keep the original receipts.",
         sourceIds: ['penal-380', 'crpc-154'],
       };
     }
@@ -837,8 +823,8 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     if (issueType.includes('theft') && /mobile|phone|মোবাইল|ফোন/i.test(fullContextText)) {
       return {
         directAnswer: isBn
-          ? 'মোবাইল ফোন চুরির জিডি করার জন্য নিচের তথ্য ও কাগজপত্র জরুরি:'
-          : 'To file a GD for a stolen mobile phone, the following details are required:',
+          ? 'ফোন চুরির জিডিতে এগুলো লাগবে:'
+          : 'For a GD about the stolen phone, you need:',
         keyPoints: isBn
           ? [
               'মোবাইলের ১৫ ডিজিটের আইএমইআই (IMEI) নম্বর (বাক্সে বা ক্রয়ের রসিদে পাওয়া যায়)।',
@@ -863,8 +849,8 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     if (issueType.includes('wage') || /beton|salary|মজুরি|বেতন/i.test(fullContextText)) {
       return {
         directAnswer: isBn
-          ? 'বকেয়া বেতনের আইনি দাবির ক্ষেত্রে যেসব প্রমাণপত্র সবচেয়ে বেশি কার্যকরী:'
-          : 'Key documents and records required for your unpaid wage claim:',
+          ? 'বকেয়া বেতনের দাবিতে এগুলো সবচেয়ে কাজে লাগে:'
+          : 'For a wage claim, these help most:',
         keyPoints: isBn
           ? [
               'চাকরির নিয়োগপত্র (Appointment Letter) বা পরিচয়পত্র (ID Card)।',
@@ -897,20 +883,11 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     ) {
       return {
         directAnswer: isBn
-          ? 'একদম সহজ ভাষায় বলি: আপনার বাইক চুরি হলে সবচেয়ে বড় বিপদ হলো—চোরেরা বাইকটি দিয়ে কোনো অপরাধ করলে বা কারও কাছে বিক্রি করে দিলে আপনি ফেঁসে যেতে পারেন। তাই দ্রুত থানায় গিয়ে জিডি করতে হবে, যাতে পুলিশ হাইওয়ের চেকপোস্টে ওয়্যারলেস বার্তার (W/T message) মাধ্যমে বাইকটি আটকানোর চেষ্টা করে এবং বিআরটিএ ডেটাবেজে গাড়িটি লক করে রাখা যায়।'
-          : 'In simple words: When a motorbike is stolen, the biggest risk is that thieves might commit other crimes with it or illegally sell it, putting you at legal liability. Filing an immediate police GD enables officers to broadcast a wireless alert (W/T message) to highway checkpoints and freeze the vehicle record in the BRTA database.',
-        keyPoints: isBn
-          ? [
-              '১. থানায় রেকর্ড থাকলে পরে বাইক নিয়ে কোনো ঝামেলা হলে দেখাতে পারবেন যে আগেই জানিয়েছিলেন।',
-              '২. পুলিশ চেকপোস্টে বাইকের নম্বর পাঠিয়ে খোঁজ করতে পারে।',
-            ]
-          : [
-              '1. A police record lets you show you reported it early if the bike is misused later.',
-              '2. Police can send the number to checkposts to look for it.',
-            ],
+          ? 'সহজ করে বলি: বাইক চুরি হলে যত দ্রুত পারেন থানায় জিডি করুন। তাতে থানায় রেকর্ড থাকে যে আপনি আগেই জানিয়েছেন, পুলিশ চেকপোস্টে ওয়্যারলেস বার্তার (W/T message) মাধ্যমে খোঁজ করতে পারে, আর জিডির কপি দিয়ে বিআরটিএ ডেটাবেজে গাড়িটি লক করার অনুরোধ করা যায়।'
+          : 'Simply put: report the stolen motorbike at the police station as soon as you can. The GD is a record that you reported it early; the police can send a wireless alert (W/T message) to checkposts; and with a copy of the GD you can ask BRTA to lock the vehicle record.',
         suggestedNextStep: isBn
-          ? 'আপনি চাইলে আমি এখনই আপনার তথ্যের ভিত্তিতে একটি রেডি-টু-প্রিন্ট জিডি দরখাস্ত তৈরি করে দিতে পারি।'
-          : 'I can generate a ready-to-print GD petition right now with your vehicle details.',
+          ? 'চাইলে আমি জিডির একটা খসড়া বানিয়ে দিতে পারি; ফাঁকা ঘরগুলো আপনি পূরণ করবেন।'
+          : 'I can make a GD draft for you; you fill in the blanks.',
         sourceIds: ['penal-379', 'police-44-gd'],
       };
     }
@@ -922,12 +899,12 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
           : 'Simply put: theft from a place used to keep property, like a shop or warehouse, falls under section 380 of the Penal Code, with up to 7 years\' imprisonment and a fine. File an FIR with your trade licence and stock receipts so the police can start recovering the goods.',
         keyPoints: isBn
           ? [
-              'দোকানের তালা কাটার ছবি ও সিসিটিভি ফুটেজ সংরক্ষণ করুন।',
-              'খোয়া যাওয়া মালের আনুমানিক মূল্যসহ থানায় এজাহার দাখিল করুন।',
+              'সিসিটিভি ফুটেজ থাকলে রেখে দিন, আর কিছু ভাঙা হলে তার ছবি তুলুন।',
+              'চুরি যাওয়া মালের আনুমানিক দামসহ থানায় এজাহার দিন।',
             ]
           : [
-              'Preserve CCTV footage and photos of broken locks.',
-              'Lodge a formal FIR with itemized goods value.',
+              'Keep any CCTV footage, and photograph anything that was broken.',
+              'File the FIR with a rough value of what was taken.',
             ],
         sourceIds: ['penal-380', 'crpc-154'],
       };
@@ -963,20 +940,17 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     ) {
       return {
         directAnswer: isBn
-          ? 'আপনার প্রথম পদক্ষেপ হলো: যে এলাকা থেকে বাইকটি চুরি হয়েছে, সেই এলাকার সংশ্লিষ্ট থানায় সরাসরি ডিউটি অফিসারের কাছে যাওয়া।'
-          : 'Your immediate first destination: Visit the local Police Station (Thana) whose jurisdiction covers the place of theft.',
+          ? 'প্রথমে যান: যে এলাকা থেকে বাইকটি চুরি হয়েছে, সেই এলাকার সংশ্লিষ্ট থানায়, ডিউটি অফিসারের কাছে।'
+          : 'Go first to the police station for the area where it was stolen, and see the duty officer.',
         keyPoints: isBn
           ? [
-              '১. স্থানীয় থানা (Police Station): ডিউটি অফিসারের কাছে গিয়ে বাইক চুরির দরখাস্ত জমা দিয়ে জিডি নম্বর সংগ্রহ করবেন।',
-              '২. বিআরটিএ (BRTA): জিডির সত্যায়িত কপি নিয়ে স্থানীয় বিআরটিএ সার্কেল অফিসে জমা দিয়ে গাড়ির রেজিস্ট্রেশন লক করাবেন।',
+              '১. থানা: দরখাস্ত দিয়ে রিসিভড কপি আর জিডি নম্বর নিন।',
+              '২. বিআরটিএ (BRTA): জিডির কপি নিয়ে সার্কেল অফিসে গিয়ে রেজিস্ট্রেশন লক করার অনুরোধ করুন।',
             ]
           : [
-              '1. Local Thana: Submit the vehicle theft GD and obtain the official GD diary number.',
-              '2. BRTA Circle Office: Submit certified GD copy to block vehicle transfer in the database.',
+              '1. Police station: hand in the application; get the receiving copy and the GD number.',
+              '2. BRTA circle office: take a copy of the GD and ask them to lock the registration.',
             ],
-        suggestedNextStep: isBn
-          ? 'দরখাস্ত জমা দিয়ে থানার রিসিভড কপি ও জিডি নম্বর অবশ্যই সংগ্রহ করবেন।'
-          : 'Always collect the signed receiving copy and official GD number from the duty officer.',
         sourceIds: ['police-44-gd'],
       };
     }
@@ -984,16 +958,16 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     if (shopTheft) {
       return {
         directAnswer: isBn
-          ? 'দোকান চুরির ক্ষেত্রে সবার আগে দোকান যে থানা এলাকায় অবস্থিত, সেই থানার অফিসার ইনচার্জ (ওসি) বরাবরে সরাসরি এজাহার নিয়ে যেতে হবে।'
-          : 'For shop inventory theft, proceed immediately to the Officer-in-Charge (OC) of the local police station.',
+          ? 'প্রথমে যান: দোকান যে থানা এলাকায়, সেই থানার ওসির কাছে, এজাহার নিয়ে।'
+          : "Go first to the officer in charge at the police station for the shop's area, with your FIR.",
         keyPoints: isBn
           ? [
-              'দোকানের স্থান পরিবর্তন বা আলামত নষ্ট না করে পুলিশ আসার ব্যবস্থা করুন।',
-              'সিসিটিভি মেমোরি কার্ড বা ফুটেজ সাথে নিয়ে থানায় উপস্থিত হন।',
+              'পুলিশ দেখার আগে দোকানের কিছু সরাবেন না।',
+              'সিসিটিভি ফুটেজ থাকলে আর মালের তালিকা সঙ্গে নিন।',
             ]
           : [
-              'Avoid tampering with the crime scene.',
-              'Bring CCTV storage media and inventory list to the station.',
+              'Leave the shop as it is until the police have seen it.',
+              'Bring any CCTV footage and the list of what was taken.',
             ],
         sourceIds: ['penal-380', 'crpc-154'],
       };
@@ -1027,18 +1001,18 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
   if (isPoliceRefusalQuery) {
     return {
       directAnswer: isBn
-        ? 'যদি থানা পুলিশ আপনার অভিযোগ বা জিডি গ্রহণ করতে অপারগতা প্রকাশ করে, তবে বাংলাদেশের আইনে আপনার জন্য সুস্পষ্ট ৩টি উচ্চতর প্রতিকার রয়েছে:'
-        : 'If the police station refuses to record your complaint or GD, Bangladesh law provides 3 clear statutory remedies:',
+        ? 'থানা পুলিশ আপনার অভিযোগ বা জিডি গ্রহণ করতে অপারগতা দেখালেও আপনার আরও ৩টি প্রতিকার আছে:'
+        : 'If the police station will not record your complaint or GD, you still have 3 ways forward:',
       keyPoints: isBn
         ? [
-            '১. সার্কেল এএসপি বা পুলিশ সুপার (এসপি)-এর কাছে লিখিত প্রতিকার: থানার ঊর্ধ্বতন কর্মকর্তা (Circle ASP / SP)-এর দপ্তরে সরাসরি লিখিত অভিযোগ দাখিল করুন।',
-            '২. আদালতে সিআর মামলা (CR case): সরাসরি ম্যাজিস্ট্রেটের কাছে নালিশ করতে পারেন (ফৌজদারি কার্যবিধি ১৯০ ধারা)। ১৯০ ধারার ক্ষমতাপ্রাপ্ত ম্যাজিস্ট্রেট পুলিশকে তদন্তের আদেশ দিতে পারেন (১৫৬(৩) ধারা)।',
-            '৩. সরকারি আইনি সহায়তা (১৬৬৯৯): সরকারি খরচে আইনজীবী নিয়োগ করে আদালতে নালিশ দায়ের করতে ১৬৬৯৯ নম্বরে টোল-ফ্রি কল করুন।',
+            '১. সার্কেল এএসপি বা পুলিশ সুপারের (এসপি) দপ্তরে লিখিত অভিযোগ দিন।',
+            '২. আদালতে সিআর মামলা: সরাসরি ম্যাজিস্ট্রেটের কাছে নালিশ করুন (ফৌজদারি কার্যবিধি ১৯০ ধারা); ম্যাজিস্ট্রেট পুলিশকে তদন্তের আদেশ দিতে পারেন (১৫৬(৩) ধারা)।',
+            '৩. টাকা না থাকলে ১৬৬৯৯ নম্বরে ফোন করে সরকারি খরচে আইনজীবী চান।',
           ]
         : [
-            '1. Escalate to Senior Officers: Submit a written grievance to the Circle ASP or Superintendent of Police (SP).',
-            '2. File a complaint (CR case) in court: go directly to the Magistrate (CrPC section 190). A Magistrate empowered under section 190 can order the police to investigate (section 156(3)).',
-            '3. Free legal aid (16699): call 16699 toll-free to ask for a government lawyer to file it for you.',
+            '1. Give a written complaint to the Circle ASP or the Superintendent of Police (SP).',
+            '2. File a complaint (CR case) directly with a Magistrate (CrPC section 190); the Magistrate can order the police to investigate (section 156(3)).',
+            '3. If money is the problem, call 16699 and ask for a government lawyer.',
           ],
       suggestedNextStep: isBn
         ? 'থানার ডিউটি অফিসারের নাম, তারিখ আর কী বলেছেন তা লিখে রাখুন; আদালতে কাজে লাগবে।'
@@ -1107,27 +1081,25 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
   let directAnswer = '';
   if (hasVehicleContext) {
     directAnswer = isBn
-      ? `আপনার বাইক চুরির ঘটনার বিষয়ে আমি প্রস্তুত। আপনি কি প্রয়োজনীয় কাগজপত্র, থানার ওয়্যারলেস বার্তা, বিআরটিএ-তে লক করার প্রক্রিয়া বা জিডির খসড়া প্রস্তুত করতে চান? সুনির্দিষ্ট যেকোনো প্রশ্ন করতে পারেন।`
-      : `Regarding your reported motorbike theft, I am here to assist. Would you like details on required documents, police W/T checkpost alerts, BRTA database locking, or preparing the GD draft?`;
+      ? `বাইক চুরির বিষয়ে আর কী জানতে চান: কী কাগজ লাগবে, কোথায় যাবেন, নাকি জিডির খসড়া?`
+      : `What else would help with the stolen motorbike: the papers you need, where to go, or a GD draft?`;
   } else if (hasShopContext) {
     directAnswer = isBn
-      ? `আপনার দোকান থেকে মালামাল চুরির ঘটনার বিষয়ে আমি বিস্তারিত নির্দেশনা দিতে পারি। এজাহারের প্রয়োজনীয় কাগজপত্র, ট্রেড লাইসেন্স বা দণ্ডবিধি ৩৮০ ধারার পদক্ষেপ সম্পর্কে জানতে চাইলে সরাসরি বলুন।`
-      : `Regarding your shop theft incident, I can guide you on FIR filing, trade license and inventory valuation documents, or proceedings under Penal Code 380.`;
+      ? `দোকান থেকে চুরির বিষয়ে আর কী জানতে চান: এজাহারে কী কাগজ লাগবে, কোথায় যাবেন, নাকি দণ্ডবিধির ৩৮০ ধারায় শাস্তি?`
+      : `What else would help with the shop theft: the papers for the FIR, where to go, or the punishment under section 380 of the Penal Code?`;
   } else if (hasWageContext) {
     directAnswer = isBn
-      ? `আপনার বকেয়া বেতনের বিষয়ে শ্রম আইন ২০০৬-এর আলোকে প্রয়োজনীয় আইনি প্রতিকার রয়েছে। কলকারখানা অধিদপ্তর (DIFE)-এ অভিযোগ বা শ্রম আদালতে দাবির বিষয়ে নির্দিষ্ট তথ্য জানতে পারেন।`
-      : `Regarding your unpaid wages, statutory remedies exist under the Bangladesh Labour Act 2006. Feel free to ask about lodging a DIFE complaint or moving the Labour Court.`;
+      ? `বকেয়া বেতনের বিষয়ে আর কী জানতে চান: কী কাগজ লাগবে, DIFE-তে অভিযোগ, নাকি শ্রম আদালত?`
+      : `What else would help with the unpaid wages: the papers you need, a DIFE complaint, or the Labour Court?`;
   } else {
     directAnswer = isBn
-      ? `আপনার বিষয়টি আমি বুঝতে পারছি। আপনি কি কোনো নির্দিষ্ট আইনি ধারা, প্রয়োজনীয় প্রমাণপত্র, কোন অফিসে যেতে হবে বা দরখাস্তের খসড়া তৈরি করতে চান? বিষয়টি জানালে আপনাকে সরাসরি গাইড করতে পারব।`
-      : `I understand your inquiry. Please let me know if you would like guidance on specific legal sections, required documents, which authority to approach, or generating a draft petition.`;
+      ? `আর কী জানতে চান: কী কাগজ লাগবে, কোথায় যাবেন, নাকি একটা খসড়া? কী ঘটেছে আরেকটু বললে ঠিকভাবে বলতে পারব।`
+      : `What would help next: the papers you need, where to go, or a draft? Tell me a little more about what happened and I can be specific.`;
   }
 
+  // The reply already ends with the question; a separate "next step" would only repeat it.
   return {
     directAnswer,
-    suggestedNextStep: isBn
-      ? 'প্রয়োজনে আপনার পরিস্থিতি বিস্তারিত লিখতে পারেন বা যে কোনো স্পষ্টীকরণ প্রশ্ন করতে পারেন।'
-      : 'You can type your specific situation or ask any clarifying questions directly.',
     // The shop reply names Penal Code s.380; cite it so the reference is checkable.
     sourceIds: hasShopContext && !hasVehicleContext
       ? ['penal-380', ...candidateSources.slice(0, 1).map((s) => s.id).filter((id) => id !== 'penal-380')]
