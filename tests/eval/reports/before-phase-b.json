@@ -103,15 +103,21 @@
   "length": {
     "answers": {
       "n": 119,
-      "avg": 243,
-      "median": 238,
-      "p90": 293
+      "avg": 159,
+      "median": 170,
+      "p90": 202
+    },
+    "mainAnswer": {
+      "n": 119,
+      "avg": 75,
+      "median": 79,
+      "p90": 94
     },
     "clarifying": {
       "n": 36,
-      "avg": 199,
-      "median": 200,
-      "p90": 276
+      "avg": 176,
+      "median": 158,
+      "p90": 243
     }
   },
   "genericFallback": {
@@ -205,8 +211,8 @@
     },
     "language": {
       "n": 41,
-      "hit": 41,
-      "rate": 1
+      "hit": 40,
+      "rate": 0.976
     },
     "top5Misses": [
       "ho-work-04 -> constitution-29, labour-11, labour-115",
@@ -323,7 +329,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 165,
+      "words": 128,
+      "mainWords": 39,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -354,7 +361,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 170,
+      "words": 141,
+      "mainWords": 46,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -385,7 +393,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 170,
+      "words": 141,
+      "mainWords": 46,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -417,7 +426,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "termination",
-      "words": 390,
+      "words": 210,
+      "mainWords": 72,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -449,7 +459,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "termination",
-      "words": 314,
+      "words": 169,
+      "mainWords": 59,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -481,7 +492,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "termination",
-      "words": 314,
+      "words": 169,
+      "mainWords": 59,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -511,7 +523,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 319,
+      "words": 118,
+      "mainWords": 76,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -541,7 +554,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 284,
+      "words": 139,
+      "mainWords": 75,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -575,7 +589,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 239,
+      "words": 158,
+      "mainWords": 39,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -609,7 +624,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 241,
+      "words": 170,
+      "mainWords": 46,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -639,7 +655,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 293,
+      "words": 117,
+      "mainWords": 58,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -669,7 +686,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -699,7 +717,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -730,7 +749,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 165,
+      "words": 128,
+      "mainWords": 39,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -761,7 +781,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 170,
+      "words": 141,
+      "mainWords": 46,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -792,7 +813,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 165,
+      "words": 128,
+      "mainWords": 39,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -823,7 +845,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 170,
+      "words": 141,
+      "mainWords": 46,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -853,7 +876,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 249,
+      "words": 112,
+      "mainWords": 49,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -884,7 +908,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_fir_assault",
-      "words": 260,
+      "words": 236,
+      "mainWords": 111,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -914,7 +939,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 211,
+      "words": 111,
+      "mainWords": 51,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -943,7 +969,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_expired_medicine",
-      "words": 236,
+      "words": 173,
+      "mainWords": 83,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -974,7 +1001,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 231,
+      "words": 174,
+      "mainWords": 79,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1004,7 +1032,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 231,
+      "words": 121,
+      "mainWords": 58,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1035,7 +1064,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 218,
+      "words": 156,
+      "mainWords": 71,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1065,7 +1095,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 203,
+      "words": 120,
+      "mainWords": 59,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1098,7 +1129,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 206,
+      "words": 147,
+      "mainWords": 66,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1131,7 +1163,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 228,
+      "words": 168,
+      "mainWords": 74,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1161,7 +1194,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 220,
+      "words": 120,
+      "mainWords": 58,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1191,7 +1225,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 203,
+      "words": 120,
+      "mainWords": 57,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1222,7 +1257,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 231,
+      "words": 174,
+      "mainWords": 79,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1253,7 +1289,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 218,
+      "words": 156,
+      "mainWords": 71,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1283,7 +1320,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 159,
+      "words": 87,
+      "mainWords": 45,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1315,7 +1353,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 245,
+      "words": 181,
+      "mainWords": 81,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1346,7 +1385,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 218,
+      "words": 156,
+      "mainWords": 71,
       "top3": false,
       "top5": true,
       "citedHit": true
@@ -1377,7 +1417,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 218,
+      "words": 156,
+      "mainWords": 71,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1408,7 +1449,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 231,
+      "words": 174,
+      "mainWords": 79,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1439,7 +1481,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 218,
+      "words": 156,
+      "mainWords": 71,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -1469,7 +1512,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 216,
+      "words": 103,
+      "mainWords": 60,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1498,7 +1542,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_expired_medicine",
-      "words": 235,
+      "words": 175,
+      "mainWords": 78,
       "top3": false,
       "top5": false,
       "citedHit": true
@@ -1530,7 +1575,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 235,
+      "words": 155,
+      "mainWords": 71,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -1560,7 +1606,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1590,7 +1637,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1620,7 +1668,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1650,7 +1699,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -1680,7 +1730,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -1710,7 +1761,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -1740,7 +1792,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -1770,7 +1823,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1800,7 +1854,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -1830,7 +1885,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": false,
       "top5": true,
       "citedHit": false
@@ -1861,7 +1917,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -1891,7 +1948,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -1921,7 +1979,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -1951,7 +2010,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": false,
       "top5": true,
       "citedHit": false
@@ -1981,7 +2041,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -2011,7 +2072,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -2042,7 +2104,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unlawful_arrest_detention",
-      "words": 270,
+      "words": 178,
+      "mainWords": 93,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -2066,7 +2129,8 @@
       "topicShift": false,
       "generic": false,
       "languageOk": true,
-      "words": 14,
+      "words": 0,
+      "mainWords": 0,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -2096,7 +2160,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": false,
       "top5": false,
       "citedHit": false
@@ -2127,7 +2192,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 163,
+      "words": 84,
+      "mainWords": 41,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2157,7 +2223,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 151,
+      "words": 84,
+      "mainWords": 42,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2187,7 +2254,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 151,
+      "words": 84,
+      "mainWords": 42,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2217,7 +2285,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 163,
+      "words": 84,
+      "mainWords": 41,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2247,7 +2316,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 153,
+      "words": 84,
+      "mainWords": 42,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2277,7 +2347,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 163,
+      "words": 84,
+      "mainWords": 41,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2308,7 +2379,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "land_dispossession_recovery",
-      "words": 252,
+      "words": 188,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2339,7 +2411,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "land_dispossession_recovery",
-      "words": 234,
+      "words": 165,
+      "mainWords": 87,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2370,7 +2443,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "land_dispossession_recovery",
-      "words": 234,
+      "words": 165,
+      "mainWords": 87,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2401,7 +2475,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "land_dispossession_recovery",
-      "words": 252,
+      "words": 188,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2428,7 +2503,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "land_inheritance_mutation",
-      "words": 209,
+      "words": 170,
+      "mainWords": 89,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -2458,7 +2534,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -2488,7 +2565,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "land_crime_topsoil_cutting",
-      "words": 297,
+      "words": 185,
+      "mainWords": 100,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2518,7 +2596,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -2548,7 +2627,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -2580,7 +2660,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 235,
+      "words": 155,
+      "mainWords": 71,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -2610,7 +2691,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 202,
+      "words": 110,
+      "mainWords": 62,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2637,7 +2719,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "land_inheritance_mutation",
-      "words": 209,
+      "words": 170,
+      "mainWords": 89,
       "top3": false,
       "top5": true,
       "citedHit": false
@@ -2668,7 +2751,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_fir_assault",
-      "words": 260,
+      "words": 236,
+      "mainWords": 111,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2699,7 +2783,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_fir_assault",
-      "words": 245,
+      "words": 222,
+      "mainWords": 97,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2729,7 +2814,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 157,
+      "words": 82,
+      "mainWords": 42,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2759,7 +2845,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 189,
+      "words": 94,
+      "mainWords": 52,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2788,7 +2875,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_gd_threat",
-      "words": 234,
+      "words": 219,
+      "mainWords": 99,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2816,7 +2904,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_gd_theft",
-      "words": 286,
+      "words": 274,
+      "mainWords": 142,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2844,7 +2933,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_gd_theft",
-      "words": 265,
+      "words": 254,
+      "mainWords": 117,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2872,7 +2962,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_gd_property_theft",
-      "words": 241,
+      "words": 219,
+      "mainWords": 106,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2901,7 +2992,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_gd_vehicle_theft",
-      "words": 276,
+      "words": 243,
+      "mainWords": 113,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2930,7 +3022,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_gd_vehicle_theft",
-      "words": 266,
+      "words": 233,
+      "mainWords": 113,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -2961,7 +3054,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 165,
+      "words": 128,
+      "mainWords": 39,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -2992,7 +3086,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 170,
+      "words": 141,
+      "mainWords": 46,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3022,7 +3117,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 184,
+      "words": 94,
+      "mainWords": 52,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -3052,7 +3148,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": false,
       "top5": false,
       "citedHit": false
@@ -3082,7 +3179,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3112,7 +3210,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 197,
+      "words": 97,
+      "mainWords": 55,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -3142,7 +3241,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 211,
+      "words": 111,
+      "mainWords": 52,
       "top3": false,
       "top5": false,
       "citedHit": false
@@ -3172,7 +3272,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3202,7 +3303,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 185,
+      "words": 93,
+      "mainWords": 50,
       "top3": false,
       "top5": false,
       "citedHit": false
@@ -3232,7 +3334,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3262,7 +3365,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 252,
+      "words": 193,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3293,7 +3397,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "cyber_blackmail_intimate_media",
-      "words": 230,
+      "words": 167,
+      "mainWords": 78,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3324,7 +3429,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "cyber_blackmail_intimate_media",
-      "words": 238,
+      "words": 177,
+      "mainWords": 81,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3356,7 +3462,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 235,
+      "words": 155,
+      "mainWords": 71,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3386,7 +3493,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 332,
+      "words": 126,
+      "mainWords": 79,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -3416,7 +3524,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 236,
+      "words": 84,
+      "mainWords": 44,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -3446,7 +3555,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 232,
+      "words": 90,
+      "mainWords": 48,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -3477,7 +3587,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 231,
+      "words": 174,
+      "mainWords": 79,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3507,7 +3618,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": false,
       "top5": true,
       "citedHit": false
@@ -3538,7 +3650,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "cyber_blackmail_intimate_media",
-      "words": 230,
+      "words": 167,
+      "mainWords": 78,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3570,7 +3683,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_fraud",
-      "words": 258,
+      "words": 177,
+      "mainWords": 83,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3600,7 +3714,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 197,
+      "words": 97,
+      "mainWords": 55,
       "top3": false,
       "top5": true,
       "citedHit": false
@@ -3631,7 +3746,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unlawful_arrest_detention",
-      "words": 270,
+      "words": 178,
+      "mainWords": 93,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -3662,7 +3778,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unlawful_arrest_detention",
-      "words": 237,
+      "words": 164,
+      "mainWords": 77,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -3691,7 +3808,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_gd_threat",
-      "words": 234,
+      "words": 219,
+      "mainWords": 99,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3722,7 +3840,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unlawful_arrest_detention",
-      "words": 270,
+      "words": 178,
+      "mainWords": 93,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -3753,7 +3872,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "legal_aid_indigent_access",
-      "words": 312,
+      "words": 229,
+      "mainWords": 136,
       "top3": true,
       "top5": true,
       "citedHit": true,
@@ -3785,7 +3905,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "legal_aid_indigent_access",
-      "words": 328,
+      "words": 238,
+      "mainWords": 150,
       "top3": true,
       "top5": true,
       "citedHit": true,
@@ -3815,7 +3936,8 @@
       "generic": false,
       "languageOk": false,
       "issueType": "police_gd_threat",
-      "words": 234,
+      "words": 219,
+      "mainWords": 99,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3846,7 +3968,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "cyber_blackmail_intimate_media",
-      "words": 238,
+      "words": 177,
+      "mainWords": 81,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3875,7 +3998,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_gd_threat",
-      "words": 200,
+      "words": 186,
+      "mainWords": 89,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3903,7 +4027,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_gd_property_theft",
-      "words": 241,
+      "words": 219,
+      "mainWords": 106,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -3934,7 +4059,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unlawful_arrest_detention",
-      "words": 270,
+      "words": 178,
+      "mainWords": 93,
       "top3": false,
       "top5": true,
       "citedHit": false
@@ -3965,7 +4091,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unlawful_arrest_detention",
-      "words": 270,
+      "words": 178,
+      "mainWords": 93,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -3996,7 +4123,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unlawful_arrest_detention",
-      "words": 237,
+      "words": 164,
+      "mainWords": 77,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -4026,7 +4154,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 222,
+      "words": 113,
+      "mainWords": 49,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4056,7 +4185,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 213,
+      "words": 113,
+      "mainWords": 49,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4086,7 +4216,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 304,
+      "words": 109,
+      "mainWords": 61,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4115,7 +4246,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 204,
+      "words": 119,
+      "mainWords": 55,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4146,7 +4278,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unlawful_arrest_detention",
-      "words": 270,
+      "words": 178,
+      "mainWords": 93,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4177,7 +4310,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 165,
+      "words": 128,
+      "mainWords": 39,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4208,7 +4342,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 170,
+      "words": 141,
+      "mainWords": 46,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4238,7 +4373,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 285,
+      "words": 202,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4267,7 +4403,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_expired_medicine",
-      "words": 236,
+      "words": 173,
+      "mainWords": 83,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4298,7 +4435,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unlawful_arrest_detention",
-      "words": 270,
+      "words": 178,
+      "mainWords": 93,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4328,7 +4466,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 224,
+      "words": 115,
+      "mainWords": 68,
       "top3": false,
       "top5": false,
       "citedHit": false
@@ -4359,7 +4498,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "land_dispossession_recovery",
-      "words": 234,
+      "words": 165,
+      "mainWords": 87,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4389,7 +4529,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 203,
+      "words": 120,
+      "mainWords": 57,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4420,7 +4561,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_fir_assault",
-      "words": 260,
+      "words": 236,
+      "mainWords": 111,
       "top3": false,
       "top5": false,
       "citedHit": true
@@ -4450,7 +4592,8 @@
       "topicShift": true,
       "generic": true,
       "languageOk": true,
-      "words": 262,
+      "words": 117,
+      "mainWords": 58,
       "top3": false,
       "top5": false,
       "citedHit": false
@@ -4481,7 +4624,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 165,
+      "words": 128,
+      "mainWords": 39,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -4510,7 +4654,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "consumer_expired_medicine",
-      "words": 236,
+      "words": 173,
+      "mainWords": 83,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -4541,7 +4686,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "land_dispossession_recovery",
-      "words": 252,
+      "words": 188,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -4572,7 +4718,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unlawful_arrest_detention",
-      "words": 270,
+      "words": 178,
+      "mainWords": 93,
       "top3": true,
       "top5": true,
       "citedHit": true
@@ -4603,7 +4750,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "unpaid_wages",
-      "words": 170,
+      "words": 141,
+      "mainWords": 46,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -4632,7 +4780,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_gd_vehicle_theft",
-      "words": 276,
+      "words": 243,
+      "mainWords": 113,
       "top3": true,
       "top5": true,
       "citedHit": false
@@ -4669,7 +4818,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 163,
+      "words": 115,
+      "mainWords": 55,
       "statusOk": false
     },
     {
@@ -4724,7 +4874,8 @@
       "topicShift": false,
       "generic": false,
       "languageOk": true,
-      "words": 14,
+      "words": 0,
+      "mainWords": 0,
       "statusOk": true
     },
     {
@@ -4774,7 +4925,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 225,
+      "words": 125,
+      "mainWords": 55,
       "top3": true,
       "top5": true,
       "citedHit": true,
@@ -4805,7 +4957,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 193,
+      "words": 134,
+      "mainWords": 43,
       "top3": true,
       "top5": true,
       "citedHit": true,
@@ -4836,7 +4989,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 313,
+      "words": 230,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": false,
@@ -4867,7 +5021,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 193,
+      "words": 134,
+      "mainWords": 43,
       "top3": true,
       "top5": true,
       "citedHit": true,
@@ -4899,7 +5054,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "police_fir_assault",
-      "words": 288,
+      "words": 264,
+      "mainWords": 111,
       "top3": true,
       "top5": true,
       "citedHit": false,
@@ -4930,7 +5086,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 277,
+      "words": 218,
+      "mainWords": 86,
       "top3": true,
       "top5": true,
       "citedHit": false,
@@ -4961,7 +5118,8 @@
       "generic": false,
       "languageOk": true,
       "issueType": "family_dower_maintenance",
-      "words": 313,
+      "words": 230,
+      "mainWords": 94,
       "top3": true,
       "top5": true,
       "citedHit": false,
@@ -4992,7 +5150,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 217,
+      "words": 122,
+      "mainWords": 52,
       "top3": true,
       "top5": true,
       "citedHit": true,
@@ -5017,7 +5176,8 @@
       "topicShift": false,
       "generic": false,
       "languageOk": true,
-      "words": 86,
+      "words": 101,
+      "mainWords": 59,
       "statusOk": true
     },
     {
@@ -5039,7 +5199,8 @@
       "topicShift": false,
       "generic": false,
       "languageOk": true,
-      "words": 89,
+      "words": 107,
+      "mainWords": 67,
       "statusOk": true
     },
     {
@@ -5055,7 +5216,8 @@
       "topicShift": false,
       "generic": false,
       "languageOk": true,
-      "words": 89,
+      "words": 107,
+      "mainWords": 67,
       "statusOk": true
     },
     {
@@ -5077,7 +5239,8 @@
       "topicShift": false,
       "generic": false,
       "languageOk": true,
-      "words": 86,
+      "words": 101,
+      "mainWords": 59,
       "statusOk": true
     },
     {
@@ -5101,7 +5264,8 @@
       "topicShift": false,
       "generic": true,
       "languageOk": true,
-      "words": 256,
+      "words": 149,
+      "mainWords": 79,
       "statusOk": false
     },
     {
@@ -5123,7 +5287,8 @@
       "topicShift": false,
       "generic": false,
       "languageOk": true,
-      "words": 89,
+      "words": 107,
+      "mainWords": 67,
       "statusOk": true
     }
   ]

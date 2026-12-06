@@ -1,0 +1,559 @@
+{
+  "label": "before-phase-b",
+  "date": "2026-12-06T02:38:59.429Z",
+  "n": 20,
+  "accepted": 20,
+  "fallbackRate": 0,
+  "fallbackReasons": {},
+  "checkerRejectionsByReason": {},
+  "avgMainWords": 156,
+  "avgTotalWords": 224,
+  "mainWordsIn80to150": 12,
+  "languageOk": 20,
+  "sourceHit": 17,
+  "avgMs": 10800,
+  "rows": [
+    {
+      "id": "work-02",
+      "lang": "bn",
+      "category": "work",
+      "query": "মালিক তিন মাসের বেতন আটকে রেখেছে",
+      "ok": true,
+      "ms": 14167,
+      "mainWords": 145,
+      "totalWords": 203,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "labour-123",
+        "labour-124a",
+        "labour-132",
+        "labour-133"
+      ],
+      "understanding": "তিন মাস ধরে বেতন না পেয়ে আপনি নিশ্চয়ই খুব চাপে আছেন।",
+      "answer": "তিন মাস বেতন আটকে রাখা আইন মেনে হয়নি, আপনি পুরো বকেয়া আদায় করতে পারবেন। শ্রম আইন, 2006-এর ধারা 123 বলছে, মজুরিকাল শেষের পর 7 কর্মদিবসের মধ্যে বেতন দিতে হবে, আর চাকরি শেষ হলে শেষের দিন থেকে 30 কর্মদিবসের মধ্যে সব পাওনা দিতে হবে। মানে মালিক এই সময় পার করে দিলে তা বেআইনি বিলম্ব। প্রথমে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর, মানে DIFE-তে লিখিত আবেদন করুন। ধারা 124A অনুযায়ী তারা মালিককে ডেকে আপস-মীমাংসা বৈঠকের মাধ্যমে দ্রুত পাওনা আদায়ের চেষ্টা করবে। তাতে কাজ না হলে ধারা 132 অনুযায়ী বেতন পাওনা হওয়ার তারিখ থেকে 12 মাসের মধ্যে শ্রম আদালতে আবেদন করতে পারবেন, আদালত মূল বেতনের সঙ্গে 25% পর্যন্ত ক্ষতিপূরণ দিতে পারেন। এই মামলায় আগে থেকে কোনো কোর্ট ফি লাগে না। টাকার অভাবে আটকে গেলে সরকারি বিনামূল্যে আইনি সহায়তার জন্য 16699 নম্বরে ফোন করুন। আপনার কর্মস্থল কি EPZ-এর ভিতরে?",
+      "whatToDoNext": "DIFE-তে বকেয়া বেতনের জন্য লিখিত অভিযোগ জমা দিন।",
+      "checklist": [
+        "নিয়োগপত্র, হাজিরা, বেতন স্লিপ ও মালিককে দেওয়া দাবির কপি এক ফাইলে গুছিয়ে রাখুন",
+        "নিকটস্থ DIFE অফিসে যান বা 16104 নম্বরে ফোন করে বকেয়ার অভিযোগ জানান",
+        "DIFE-তে সমাধান না হলে শ্রম আদালতে 12 মাসের মধ্যে বকেয়া আদায়ের দরখাস্ত করুন",
+        "খরচের সমস্যা হলে বিনামূল্যে সরকারি আইনি সহায়তার জন্য 16699 নম্বরে ফোন করুন"
+      ]
+    },
+    {
+      "id": "cons-02",
+      "lang": "bn",
+      "category": "consumer",
+      "query": "দোকানদার মেয়াদোত্তীর্ণ খাবার বিক্রি করেছে",
+      "ok": true,
+      "ms": 11285,
+      "mainWords": 145,
+      "totalWords": 197,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "consumer-51",
+        "food-safety-29",
+        "consumer-60",
+        "consumer-76"
+      ],
+      "understanding": "দোকান থেকে মেয়াদ পার হয়ে যাওয়া খাবার কিনে আপনি নিশ্চয়ই খুব চিন্তায় পড়েছেন।",
+      "answer": "হ্যাঁ, এর বিরুদ্ধে আপনি ভোক্তা অধিদপ্তরে অভিযোগ করতে পারেন। ভোক্তা অধিকার সংরক্ষণ আইন, 2009-এর ধারা 51 বলছে, মেয়াদ উত্তীর্ণ পণ্য বা ঔষধ বিক্রি করা বা বিক্রির প্রস্তাব করাই অপরাধ, যার জন্য অনূর্ধ্ব 1 বছর কারাদণ্ড বা অনধিক 50000 টাকা জরিমানা বা উভয় দণ্ড হতে পারে। এছাড়া নিরাপদ খাদ্য আইন, 2013-এর ধারা 29 অনুযায়ী মেয়াদোত্তীর্ণ খাদ্য বিক্রি, মজুদ বা সরবরাহ করা নিষিদ্ধ। তবে মনে রাখবেন, ধারা 60 অনুযায়ী কেনার তারিখ থেকে 30 দিনের মধ্যে অভিযোগ করতে হবে, 30 দিন পার হলে অভিযোগ নেওয়া হয় না। ধারা 76 অনুযায়ী মহাপরিচালকের কাছে লিখিত অভিযোগ দিলে তদন্ত হবে, প্রমাণিত হলে জরিমানা করা যায় এবং আদায় হওয়া জরিমানার 25 শতাংশ অভিযোগকারী হিসাবে আপনি পাবেন। ক্যাশ মেমো ও প্যাকেটের গায়ের এক্সপায়ারি ডেটের ছবি যত্নে রাখুন, প্রয়োজনে বিনা খরচে 16699 নম্বরে আইনি সহায়তা পাবেন। আপনি পণ্যটি কবে কিনেছিলেন জানাবেন?",
+      "whatToDoNext": "ক্যাশ মেমো ও মেয়াদোত্তীর্ণ প্যাকেটসহ দ্রুত 16121 নম্বরে কল করে অভিযোগের নিয়ম জেনে নিন।",
+      "checklist": [
+        "ক্যাশ মেমো, প্যাকেট ও এক্সপায়ারি ডেটের পরিষ্কার ছবি সংরক্ষণ করুন",
+        "16121 নম্বরে কল করে ঘটনা জানিয়ে অভিযোগের পদ্ধতি জেনে নিন",
+        "কেনার 30 দিনের মধ্যে ভোক্তা অধিদপ্তরে লিখিত অভিযোগ জমা দিন",
+        "খাবার খেয়ে অসুস্থ হলে ডাক্তারের কাগজ সংরক্ষণ করুন"
+      ]
+    },
+    {
+      "id": "fam-02",
+      "lang": "bn",
+      "category": "family",
+      "query": "স্বামী খরচের টাকা দেয় না, ভরণপোষণ কিভাবে পাব",
+      "ok": true,
+      "ms": 8661,
+      "mainWords": 148,
+      "totalWords": 216,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "mflo-9",
+        "family-court-2023-5",
+        "family-court-2023-6"
+      ],
+      "understanding": "স্বামী খরচের টাকা না দেওয়ায় আপনি সংসার চালাতে কষ্টে পড়েছেন।",
+      "answer": "হ্যাঁ, আপনি ভরণপোষণ পাওয়ার অধিকার রাখেন এবং আইন দিয়ে তা আদায় করতে পারবেন। প্রথমে চেয়ারম্যানের কাছে বা সরাসরি পারিবারিক আদালতে আবেদন করুন। মুসলিম পারিবারিক আইন অধ্যাদেশ, 1961-এর ধারা 9 বলছে, স্ত্রী ও সন্তানের খাদ্য, পোশাক, বাসস্থান ও চিকিৎসা দেওয়া স্বামীর আইনি দায়িত্ব। স্বামী ঠিকমতো খরচ না দিলে স্ত্রী চেয়ারম্যানের কাছে আবেদন করতে পারেন, চেয়ারম্যান সালিশি পরিষদ গঠন করে কত টাকা করে ভরণপোষণ দিতে হবে তা সার্টিফিকেট আকারে ঠিক করে দেবেন। এছাড়া পারিবারিক আদালত আইন, 2023-এর ধারা 5 অনুযায়ী ভরণপোষণের মামলা শোনার একচ্ছত্র ক্ষমতা পারিবারিক আদালতের আছে। আপনি বকেয়া টাকাসহ প্রতি মাসের নিয়মিত খরচ চাইতে পারবেন, আদালত প্রয়োজনে স্বামীর বেতন বা সম্পত্তি থেকে টাকা আদায়ের আদেশ দিতে পারেন। একটি সুবিধা হলো, ধারা 6 অনুযায়ী আপনি যেখানে সাধারণত থাকেন সেখানকার পারিবারিক আদালতেই মামলা করতে পারবেন। টাকার অভাবে আইনজীবী রাখতে না পারলে সরকারি বিনামূল্যে আইনি সহায়তার জন্য 16699 নম্বরে কথা বলুন।",
+      "whatToDoNext": "কাবিননামার কপি ও খরচের হিসাব নিয়ে আপনার ইউনিয়ন চেয়ারম্যান বা আপনার এলাকার পারিবারিক আদালতে ভরণপোষণের আবেদন করুন।",
+      "checklist": [
+        "কাবিননামা, জাতীয় পরিচয়পত্র, সন্তান থাকলে জন্মসনদ এবং খরচ না দেওয়ার প্রমাণ জোগাড় করুন",
+        "ইউনিয়ন পরিষদ চেয়ারম্যান বা সিটি করপোরেশনের মেয়র বরাবর ভরণপোষণের জন্য লিখিত আবেদন দিন",
+        "সমাধান না হলে আপনি যেখানে থাকেন সেখানকার পারিবারিক আদালতে ভরণপোষণের মামলা দায়ের করুন",
+        "টাকা না থাকলে বিনামূল্যে আইনজীবী ও পরামর্শের জন্য 16699 নম্বরে কল করুন"
+      ]
+    },
+    {
+      "id": "land-02",
+      "lang": "bn",
+      "category": "land",
+      "query": "বাড়িওয়ালা হঠাৎ বাসা ছেড়ে দিতে বলছে",
+      "ok": true,
+      "ms": 12915,
+      "mainWords": 138,
+      "totalWords": 196,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": false,
+      "sourceIds": [],
+      "understanding": "হঠাৎ করে বাসা ছেড়ে দিতে বলায় আপনি দুশ্চিন্তায় পড়েছেন, এটা খুব স্বাভাবিক।",
+      "answer": "না, বাড়িওয়ালা মুখে বললেই আপনি এখনই বাসা ছেড়ে দিতে বাধ্য নন, জোর করে বের করে দেওয়া বা তালা লাগানো বেআইনি। আমার কাছে থাকা যাচাই-করা আইনের তালিকায় উচ্ছেদের নির্দিষ্ট ধারা নেই, তাই ধারা ধরে বলতে পারছি না, তবে সাধারণ নিয়মে যা করা হয় তা বলছি। সাধারণত লিখিত চুক্তি থাকলে সেখানে কত আগে নোটিস দিতে হবে লেখা থাকে, আর চুক্তি না থাকলেও যুক্তিসংগত সময় না দিয়ে হঠাৎ উচ্ছেদ করা যায় না। ভাড়া নিয়মিত দিতে থাকুন এবং সব প্রমাণ রাখুন। কেউ হুমকি দিলে, পানি বিদ্যুৎ বন্ধ করলে বা জিনিস বাইরে ফেলে দিলে থানায় সাহায্য চাইতে পারেন। বাড়িওয়ালা লিখিত কিছু দিলে কাগজটি যত্নে রেখে দিন এবং মুখের কথায় সই করবেন না। টাকা না থাকলে সরকারি বিনামূল্যে আইনি সহায়তার জন্য 16699 নম্বরে ফোন করতে পারেন। আপনার কি লিখিত ভাড়ার চুক্তি আছে?",
+      "whatToDoNext": "আতঙ্কে বাসা ছাড়বেন না, ভাড়ার প্রমাণ গুছিয়ে শান্তভাবে লিখিত নোটিস চান।",
+      "checklist": [
+        "ভাড়ার রসিদ, বিকাশ বা ব্যাংক মেসেজ, চুক্তির কপি এক ফাইলে গুছিয়ে রাখুন",
+        "বাড়িওয়ালাকে শান্তভাবে বলুন লিখিতভাবে জানাতে কবে ও কেন বাসা ছাড়তে হবে",
+        "জোর করলে, তালা লাগালে বা ভয় দেখালে নিকট থানায় গিয়ে সাহায্য চান",
+        "টাকার সমস্যা হলে বিনামূল্যে সরকারি আইনি সহায়তার জন্য 16699 নম্বরে ফোন করুন"
+      ]
+    },
+    {
+      "id": "crime-02",
+      "lang": "bn",
+      "category": "threat",
+      "query": "প্রতিবেশী আমাকে মেরেছে",
+      "ok": true,
+      "ms": 11152,
+      "mainWords": 155,
+      "totalWords": 236,
+      "checklistSteps": 5,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "penal-323",
+        "penal-320",
+        "penal-325",
+        "crpc-154"
+      ],
+      "understanding": "প্রতিবেশী আপনাকে মারধর করেছে, এটা শুনে খারাপ লাগলো — আপনি এখন আইনি ব্যবস্থা নিতে চান।",
+      "answer": "হ্যাঁ, আপনি থানায় অভিযোগ করে মামলা করতে পারেন, কারণ ইচ্ছা করে মারধর করা অপরাধ। দণ্ডবিধি, 1860-এর ধারা 323 বলছে, ইচ্ছাকৃতভাবে আঘাত করলে 1 বছর পর্যন্ত কারাদণ্ড বা 1,000 টাকা পর্যন্ত জরিমানা বা দুটোই হতে পারে। আঘাত যদি গুরুতর হয়, মানে দণ্ডবিধির ধারা 320 অনুযায়ী হাড় বা দাঁত ভাঙা, চোখ বা কানের ক্ষতি, মুখের স্থায়ী বিকৃতি বা 20 দিন পর্যন্ত তীব্র যন্ত্রণা হয়, তাহলে তা গুরুতর জখম। তখন ধারা 325 অনুযায়ী 7 বছর পর্যন্ত কারাদণ্ড ও জরিমানা হতে পারে। ফৌজদারি কার্যবিধির ধারা 154 বলছে, এমন আমলযোগ্য অপরাধের খবর পেলে থানার ওসি এজাহার, মানে FIR লিখতে বাধ্য। শুধু জিডি করলে মামলা হবে না। তাই দ্রুত সরকারি হাসপাতালে চিকিৎসা নিয়ে ইনজুরি সার্টিফিকেট নিন, এটাই প্রধান প্রমাণ। টাকা না থাকলে সরকারি বিনামূল্যে আইনি সাহায্যের জন্য 16699 নম্বরে ফোন করতে পারেন। আপনার কোথায় কেমন আঘাত লেগেছে, হাড় ভেঙেছে কি বা ধারালো অস্ত্র ব্যবহার হয়েছিল কি?",
+      "whatToDoNext": "দ্রুত সরকারি হাসপাতালে চিকিৎসা নিয়ে ইনজুরি সার্টিফিকেট সংগ্রহ করে থানায় FIR করুন।",
+      "checklist": [
+        "সরকারি হাসপাতালে যান, চিকিৎসা নিন ও ডাক্তারের ইনজুরি রিপোর্ট বা সার্টিফিকেট নিন",
+        "মারধরের ছবি, রক্তমাখা কাপড়, ঘটনার ভিডিও থাকলে সংরক্ষণ করুন এবং সাক্ষীদের নাম-ফোন রাখুন",
+        "থানায় গিয়ে কে, কখন, কোথায়, কী দিয়ে মেরেছে লিখে FIR দিন ও সিল-স্বাক্ষর করা কপি নিন",
+        "থানা মামলা না নিলে পুলিশ সুপারের কাছে লিখিত দিন বা জুডিশিয়াল ম্যাজিস্ট্রেট আদালতে সিআর মামলা করুন",
+        "টাকার সমস্যা হলে বিনামূল্যে সরকারি আইনি সাহায্যের জন্য 16699 নম্বরে ফোন করুন"
+      ]
+    },
+    {
+      "id": "dig-02",
+      "lang": "bn",
+      "category": "digital",
+      "query": "একজন আমার ছবি ছড়িয়ে দেওয়ার হুমকি দিচ্ছে",
+      "ok": true,
+      "ms": 12590,
+      "mainWords": 135,
+      "totalWords": 204,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "pornography-8-2",
+        "penal-506"
+      ],
+      "understanding": "আপনার ছবি ছড়িয়ে দেওয়ার হুমকি পেয়ে আপনি ভয় আর চাপের মধ্যে আছেন।",
+      "answer": "হ্যাঁ, এটা আইনে অপরাধ, আপনি এখনই থানায় অভিযোগ করতে পারেন। ভয় পেয়ে হুমকি দেওয়া ব্যক্তিকে টাকা দেবেন না বা তার কথা মতো আর কোনো ছবি পাঠাবেন না। পর্নোগ্রাফি নিয়ন্ত্রণ আইন, 2012-এর ধারা 8(2) বলছে, অন্তরঙ্গ বা পর্নোগ্রাফি ছবি বা ভিডিও দেখিয়ে বা ছড়িয়ে দেওয়ার ভয় দেখিয়ে টাকা, সুবিধা বা অনৈতিক দাবি করলে সর্বোচ্চ 5 বছর পর্যন্ত সশ্রম কারাদণ্ড এবং 5 লাখ টাকা পর্যন্ত জরিমানা হতে পারে। এই কথাটা পর্নোগ্রাফি বলতে এখানে অন্তরঙ্গ বা যৌন ধরনের ছবি বা ভিডিওকে বোঝানো হয়েছে। এছাড়া সাধারণ ভয় দেখানোর জন্য দণ্ডবিধি, 1860-এর ধারা 506 অনুযায়ী সর্বোচ্চ 2 বছর পর্যন্ত কারাদণ্ড হতে পারে। আদালতে যেতে হলে খরচ নিয়ে চিন্তা থাকলে সরকারি বিনামূল্যে আইনি সহায়তার হটলাইন 16699-এ ফোন করে সাহায্য নিতে পারেন। আপনার ছবিগুলো কি অন্তরঙ্গ বা ব্যক্তিগত ধরনের ছিল?",
+      "whatToDoNext": "হুমকির মেসেজ, নম্বর ও স্ক্রিনশট সংরক্ষণ করে দ্রুত নিকটস্থ থানায় লিখিত অভিযোগ দিন।",
+      "checklist": [
+        "হুমকির চ্যাট, ছবি, অডিও, ফোন নম্বর ও আইডি লিংকের স্ক্রিনশট তুলে রেখে দিন, কিছু ডিলিট করবেন না",
+        "থানায় গিয়ে ঘটনা লিখে এজাহার দিন এবং সাইবার পুলিশে অভিযোগ করতে চান বলে জানান",
+        "হুমকি দেওয়া ব্যক্তির সাথে কথা বন্ধ করুন এবং তাকে টাকা পাঠাবেন না",
+        "ভয় বেশি লাগলে বা নিরাপত্তা ঝুঁকি থাকলে জাতীয় জরুরি সেবা 999-এ কল করুন"
+      ]
+    },
+    {
+      "id": "rights-02",
+      "lang": "bn",
+      "category": "rights",
+      "query": "পুলিশ ওয়ারেন্ট ছাড়া আমার ভাইকে ধরে নিয়ে গেছে",
+      "ok": true,
+      "ms": 9697,
+      "mainWords": 142,
+      "totalWords": 205,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "crpc-54",
+        "crpc-54a",
+        "constitution-33",
+        "crpc-61",
+        "blast-guidelines-arrest-54",
+        "legalaid-16"
+      ],
+      "understanding": "ওয়ারেন্ট ছাড়া পুলিশ আপনার ভাইকে ধরে নিয়ে যাওয়ায় আপনি খুব দুশ্চিন্তায় আছেন।",
+      "answer": "হ্যাঁ, পুলিশ কিছু ক্ষেত্রে ওয়ারেন্ট ছাড়াই ধরতে পারে, কিন্তু ইচ্ছামতো ধরে রাখতে পারে না। ফৌজদারি কার্যবিধির ধারা 54 বলছে, 7 বছর পর্যন্ত সাজার আমলযোগ্য অপরাধে সন্দেহের পাশাপাশি লিখিত সুনির্দিষ্ট কারণ ও প্রয়োজন থাকলেই কেবল বিনা পরোয়ানায় গ্রেপ্তার করা যাবে। গ্রেপ্তারের মুহূর্তেই ধারা 54A অনুযায়ী তাকে কারণ জানানো বাধ্য। সংবিধানের 33 অনুচ্ছেদ ও ধারা 61 বলছে, যাতায়াতের সময় বাদে 24 ঘণ্টার মধ্যে তাকে অবশ্যই ম্যাজিস্ট্রেটের সামনে হাজির করতে হবে, এর বেশি থানায় রাখা বেআইনি। এছাড়া সুপ্রিম কোর্টের নির্দেশনা অনুযায়ী পুলিশকে পরিচয়পত্র ও নেইমপ্লেট দেখাতে হবে, গ্রেপ্তারি মেমো বানাতে হবে এবং 3 ঘণ্টার মধ্যে পরিবারকে ফোনে জানাতে হবে। কারণ না জানালে বা 24 ঘণ্টা পার হলে দ্রুত ম্যাজিস্ট্রেট আদালতে বা হাইকোর্টে প্রতিকার চাওয়া যায়, টাকা না থাকলে সরকারি হেল্পলাইন 16699 তে ফ্রি আইনজীবী পাবেন। আপনার ভাইকে কত ঘণ্টা আগে ধরে নেওয়া হয়েছে?",
+      "whatToDoNext": "এখনই ওই থানায় গিয়ে গ্রেপ্তারের কারণ, GD নম্বর ও গ্রেপ্তারি মেমোর কপি লিখিতভাবে চান।",
+      "checklist": [
+        "থানায় গিয়ে অফিসার-ইন-চার্জের কাছে ভাইয়ের নাম, সময়, স্থান বলে কেন ধরা হয়েছে জানতে চান",
+        "গ্রেপ্তারি মেমো, GD এন্ট্রি ও 24 ঘণ্টায় কোর্টে হাজির করবে কিনা লিখে নিন",
+        "24 ঘণ্টা পার হলে চিফ জুডিশিয়াল ম্যাজিস্ট্রেট আদালতে দ্রুত হাজিরার আবেদন করুন",
+        "টাকা না থাকলে বিনামূল্যে আইনজীবীর জন্য 16699 নম্বরে কল করুন"
+      ]
+    },
+    {
+      "id": "work-03",
+      "lang": "banglish",
+      "category": "work",
+      "query": "amar company 2 mash beton dey nai",
+      "ok": true,
+      "ms": 9118,
+      "mainWords": 142,
+      "totalWords": 213,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "labour-123",
+        "labour-124a",
+        "labour-132"
+      ],
+      "understanding": "আপনার কোম্পানি 2 মাস ধরে বেতন দিচ্ছে না, এটা নিয়ে আপনি চিন্তায় আছেন।",
+      "answer": "না, কোম্পানি এভাবে 2 মাস বেতন আটকে রাখতে পারে না, আপনার পুরো বকেয়া এখনই পাওয়া উচিত। শ্রম আইন, 2006-এর ধারা 123 বলছে, মজুরিকাল শেষ হওয়ার পরের 7 কর্মদিবসের মধ্যে বেতন দিতে হবে, আর চাকরি শেষ হলে 30 কর্মদিবসের মধ্যে সব পাওনা দিতে হবে। মজুরি মানে শুধু বেসিক নয়, নিয়মিত ভাতা, ওভারটাইমও এর মধ্যে পড়ে। বকেয়া আদায়ে প্রথমে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর, মানে DIFE, উভয় পক্ষকে ডেকে আপসের মাধ্যমে মীমাংসার চেষ্টা করে। তাতে কাজ না হলে ধারা 132 অনুযায়ী বেতন পাওয়ার তারিখ থেকে 12 মাসের মধ্যে শ্রম আদালতে আবেদন করা যায়, আদালত মূল বকেয়ার সঙ্গে 25% পর্যন্ত ক্ষতিপূরণও দিতে পারেন। টাকা না থাকলে সরকারি বিনা খরচের আইনি সহায়তার হেল্পলাইন 16699-তে ফোন করতে পারেন। এই নিয়ম EPZ কারখানা বা সরকারি চাকরির জন্য নয়। আপনি কি EPZ-এর ভেতরের কারখানায় কাজ করেন?",
+      "whatToDoNext": "আজই কোম্পানিকে লিখিতভাবে 7 দিনের মধ্যে বকেয়া দিতে বলুন এবং DIFE হেল্পলাইন 16104-তে ফোন করে অভিযোগ জানান।",
+      "checklist": [
+        "নিয়োগপত্র, হাজিরা/পাঞ্চ রেকর্ড, আগের বেতন স্লিপ ও ব্যাংক স্টেটমেন্টের কপি গুছিয়ে রাখুন",
+        "কোম্পানির HR বা মালিককে লিখিত আবেদন দিন ও রিসিভ কপি রাখুন",
+        "DIFE হেল্পলাইন 16104-তে ফোন করে বা নিকটস্থ DIFE অফিসে গিয়ে বকেয়ার অভিযোগ করুন",
+        "সমাধান না হলে 12 মাস পার হওয়ার আগেই শ্রম আদালতে আবেদন করুন, প্রয়োজনে 16699-তে ফ্রি আইনি সহায়তা নিন"
+      ]
+    },
+    {
+      "id": "cons-03",
+      "lang": "banglish",
+      "category": "consumer",
+      "query": "dokandar amake meyad sesh howa juice bikri koreche",
+      "ok": true,
+      "ms": 9966,
+      "mainWords": 119,
+      "totalWords": 177,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "consumer-51",
+        "food-safety-29"
+      ],
+      "understanding": "দোকানদার আপনাকে মেয়াদ শেষ হওয়া জুস বিক্রি করেছে শুনে বুঝছি বিষয়টা কত বিরক্তিকর।",
+      "answer": "হ্যাঁ, আপনাকে মেয়াদ শেষ হওয়া জুস বিক্রি করা আইনত অপরাধ, আপনি অভিযোগ করতে পারেন। ভোক্তা-অধিকার সংরক্ষণ আইন, 2009-এর ধারা 51 বলছে, কেউ মেয়াদ উত্তীর্ণ কোনো পণ্য বিক্রি করলে বা বিক্রির প্রস্তাব করলে অনূর্ধ্ব 1 বছর কারাদণ্ড বা অনধিক 50000 টাকা জরিমানা বা উভয় দণ্ড হতে পারে। এছাড়া নিরাপদ খাদ্য আইন, 2013-এর ধারা 29 বলছে, মেয়াদোত্তীর্ণ কোনো খাদ্য বা খাদ্য উপকরণ মজুদ, সরবরাহ বা বিক্রি করা নিষেধ, জুস খাদ্য হওয়ায় এটাও প্রযোজ্য। অভিযোগ করতে হয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর, মানে DNCRP, যা ভোক্তাদের অভিযোগ দেখে, তাদের হটলাইন 16121 নম্বরে, সাধারণত 30 দিনের মধ্যে। জুস খেয়ে অসুস্থ হলে ডাক্তার দেখান এবং রসিদ-বোতল যত্নে রাখুন। আপনি জুসটা কবে কিনেছিলেন?",
+      "whatToDoNext": "ক্যাশ মেমো ও বোতলের গায়ে এক্সপায়ারি ডেটের ছবি নিয়ে 16121 নম্বরে অভিযোগ করুন।",
+      "checklist": [
+        "জুসের বোতল, প্যাকেট ও ক্যাশ মেমো না ফেলে আলাদা করে রাখুন",
+        "বোতলের গায়ে লেখা এক্সপায়ারি ডেট ও দোকানের নামের পরিষ্কার ছবি তুলুন",
+        "16121 নম্বরে কল করে দোকানের নাম-ঠিকানা ও কেনার তারিখ জানিয়ে অভিযোগ করুন",
+        "খেয়ে শরীর খারাপ হলে দ্রুত ডাক্তার দেখান ও প্রেসক্রিপশন সংরক্ষণ করুন"
+      ]
+    },
+    {
+      "id": "fam-03",
+      "lang": "banglish",
+      "category": "family",
+      "query": "amar shami khoroch dey na, ki korbo",
+      "ok": true,
+      "ms": 12732,
+      "mainWords": 137,
+      "totalWords": 197,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "mflo-9",
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "family-court-2023-21"
+      ],
+      "understanding": "সংসার খরচ না পেয়ে আপনি একা কষ্টে চালাচ্ছেন, এটা সত্যিই কঠিন পরিস্থিতি।",
+      "answer": "আপনার স্বামী খরচ দিচ্ছেন না, এই কষ্টের সময়ে আইন আপনার পাশে আছে। উত্তর হলো, হ্যাঁ, আপনি বকেয়া ও নিয়মিত খরচ আদায় করতে পারবেন। মুসলিম পারিবারিক আইন অধ্যাদেশ, 1961-এর ধারা 9 বলছে, স্ত্রী ও সন্তানের খাদ্য, পোশাক, বাসস্থান ও চিকিৎসা দেওয়া স্বামীর আইনি দায়িত্ব। স্বামী না দিলে আপনি ইউনিয়ন চেয়ারম্যান বা মেয়রের কাছে সালিশি পরিষদ, মানে ছোট মীমাংসা কমিটি, গঠনের আবেদন করতে পারেন, তারা কত টাকা দিতে হবে তা ঠিক করে সার্টিফিকেট দেবে। এছাড়া পারিবারিক আদালত আইন, 2023-এর ধারা 5 অনুযায়ী আপনি পারিবারিক আদালতে ভরণপোষণের মামলা করতে পারেন, আপনি যেখানে থাকেন সেখানকার আদালতেও মামলা করা যায়। মামলা চলার সময় জরুরি খরচের জন্য অন্তর্বর্তী আদেশও চাওয়া যায়। টাকার অভাবে উকিল নিতে না পারলে সরকারি ফ্রি আইনি সহায়তা 16699 নম্বরে কল করুন। আপনি মুসলিম আইনে বিয়ে করেছেন কি?",
+      "whatToDoNext": "কাবিননামার কপি ও খরচ না দেওয়ার প্রমাণ নিয়ে আপনার ইউনিয়ন চেয়ারম্যান বা পারিবারিক আদালতে যান।",
+      "checklist": [
+        "কাবিননামা, ভোটার আইডি ও সন্তান থাকলে জন্মসনদের কপি গুছিয়ে রাখুন",
+        "চেয়ারম্যান বা মেয়রের অফিসে গিয়ে সালিশি পরিষদের জন্য লিখিত আবেদন করুন",
+        "সমাধান না হলে আপনি যেখানে থাকেন সেখানকার পারিবারিক আদালতে ভরণপোষণের মামলা করুন",
+        "টাকার সমস্যা হলে ফ্রি সরকারি আইনি সহায়তার জন্য 16699 নম্বরে কল করুন"
+      ]
+    },
+    {
+      "id": "land-03",
+      "lang": "banglish",
+      "category": "land",
+      "query": "bariwala hothat basha chere dite bolche",
+      "ok": true,
+      "ms": 13222,
+      "mainWords": 135,
+      "totalWords": 192,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": false,
+      "sourceIds": [],
+      "understanding": "হঠাৎ করে বাড়িওয়ালা বাসা ছেড়ে দিতে বলায় আপনি দুশ্চিন্তায় পড়েছেন।",
+      "answer": "না, বাড়িওয়ালা মুখে বললেই আজই বাসা ছেড়ে দিতে হবে না, আগে আপনার অধিকার জেনে রাখুন। আমার কাছে থাকা যাচাই-করা আইনের তালিকায় হঠাৎ উচ্ছেদ নিয়ে নির্দিষ্ট ধারা নেই, তবে সাধারণ নিয়মে যা করা হয় তা বলছি। সাধারণত ভাড়াটিয়াকে বাসা ছাড়তে হলে যুক্তিসংগত সময় দিয়ে লিখিতভাবে জানাতে হয়, আর জোর করে তালা লাগানো বা পানি বিদ্যুৎ বন্ধ করে চাপ দেওয়া ঠিক নয়। আপনি আতঙ্কিত হয়ে বাসা ছেড়ে দেবেন না। নিয়মিত ভাড়া দিতে থাকুন এবং চুক্তিপত্র, ভাড়ার রসিদ, মোবাইল বার্তার ছবি যত্ন করে রাখুন। বাড়িওয়ালার সঙ্গে শান্তভাবে কথা বলে লিখিত নোটিশ ও কিছুটা সময় চান। কথা না মিটলে বাড়িভাড়া নিয়ন্ত্রকের আদালত বা নিকটস্থ লিগ্যাল এইড অফিসে পরামর্শ নিন। খরচ নিয়ে ভয় থাকলে সরকারি বিনামূল্যে আইনি সহায়তা হেল্পলাইন 16699 নম্বরে কল করুন। আপনার কি কোনো লিখিত ভাড়া চুক্তি আছে?",
+      "whatToDoNext": "বাড়িওয়ালাকে শান্তভাবে লিখিত নোটিশ ও সময় দিতে বলুন এবং কথার প্রমাণ রেখে দিন।",
+      "checklist": [
+        "ভাড়া চুক্তি, রসিদ, বিকাশ বার্তা এক ফাইলে গুছিয়ে রাখুন",
+        "বাড়িওয়ালার সঙ্গে শান্তভাবে কথা বলে সময় চেয়ে লিখিতভাবে জানাতে বলুন",
+        "জোর করে বের করলে নিকটস্থ থানায় গিয়ে সাধারণ ডায়েরি করার কথা ভাবুন",
+        "সমাধান না হলে লিগ্যাল এইড অফিসে গিয়ে পরামর্শ নিন বা হেল্পলাইনে কল করুন"
+      ]
+    },
+    {
+      "id": "crime-03",
+      "lang": "banglish",
+      "category": "threat",
+      "query": "amake rastay dhore mere felse",
+      "ok": true,
+      "ms": 10151,
+      "mainWords": 156,
+      "totalWords": 218,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "penal-323",
+        "penal-324",
+        "penal-325",
+        "penal-326"
+      ],
+      "understanding": "রাস্তায় ধরে আপনাকে মারধর করা হয়েছে শুনে খুব খারাপ লাগলো, এটা নিয়ে আপনি এখনই মামলা করতে পারেন।",
+      "answer": "হ্যাঁ, আপনি এখনই থানায় গিয়ে এফআইআর, মানে থানায় লিখিত মামলা, করতে পারেন। শুধু জিডি, মানে সাধারণ ডায়েরি, করলে হবে না, কারণ মারধর ফৌজদারি অপরাধ। প্রথমে সরকারি হাসপাতালে চিকিৎসা নিন এবং জখমি সনদ, মানে ডাক্তারের আঘাতের রিপোর্ট, নিন, এটাই প্রধান প্রমাণ। দণ্ডবিধি, 1860-এর ধারা 323 বলছে, ইচ্ছা করে মারধর বা আঘাত করলে 1 বছর পর্যন্ত জেল বা 1,000 টাকা জরিমানা হতে পারে। যদি ছুরি বা লাঠির মতো বিপজ্জনক অস্ত্র দিয়ে মারে তাহলে ধারা 324-এ 3 বছর পর্যন্ত জেল হতে পারে। আর হাড় ভাঙা বা 20 দিনের বেশি ভোগায় এমন গুরুতর জখম হলে ধারা 325-এ 7 বছর পর্যন্ত জেল হতে পারে, অস্ত্র দিয়ে গুরুতর জখম হলে ধারা 326-এ যাবজ্জীবন বা 10 বছর পর্যন্ত জেল হতে পারে। টাকা না থাকলে সরকারি ফ্রি আইনি সাহায্যের জন্য 16699 নম্বরে ফোন করুন। আপনাকে কি খালি হাতে মেরেছে, নাকি কোনো অস্ত্র ছিল এবং হাড় ভেঙেছে কি?",
+      "whatToDoNext": "দেরি না করে আজই সরকারি হাসপাতালে চিকিৎসা নিয়ে জখমি সনদ সংগ্রহ করুন।",
+      "checklist": [
+        "সরকারি হাসপাতালে যান, চিকিৎসা নিন এবং ডাক্তারের জখমি সনদ ও প্রেসক্রিপশন সংগ্রহ করুন",
+        "ঘটনার স্থান, তারিখ-সময়, হামলাকারীদের নাম-পরিচয় লিখে থানায় এফআইআর দায়ের করুন",
+        "মারধরের ছবি, রক্তমাখা কাপড়, ঘটনার ভিডিও বা প্রত্যক্ষদর্শীর নাম-ফোন নম্বর সংরক্ষণ করুন",
+        "থানা মামলা না নিলে বা টাকার সমস্যা থাকলে ফ্রি আইনি সাহায্যের 16699 নম্বরে ফোন করুন"
+      ]
+    },
+    {
+      "id": "dig-03",
+      "lang": "banglish",
+      "category": "digital",
+      "query": "amar private chobi viral kore dibe bole blackmail korche",
+      "ok": true,
+      "ms": 10698,
+      "mainWords": 142,
+      "totalWords": 218,
+      "checklistSteps": 5,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "cyber-prot-25",
+        "pornography-8-2"
+      ],
+      "understanding": "আপনার প্রাইভেট ছবি ভাইরাল করে দেওয়ার ভয় দেখিয়ে ব্ল্যাকমেইল করা হচ্ছে, এটা নিয়ে আপনি খুব আতঙ্কে আছেন।",
+      "answer": "ভয় পেয়ে টাকা দেবেন না বা তাদের কথামতো আর কোনো ছবি পাঠাবেন না, এটা করা অপরাধ আর পুলিশে অভিযোগ করা যায়। সাইবার সুরক্ষা আইন, 2026-এর ধারা 25 বলছে, কেউ অনলাইনে আপনার ছবি বা ভিডিও প্রকাশ বা প্রচারের হুমকি দিয়ে ব্ল্যাকমেইল, যৌন হয়রানি বা সেক্সটর্শন করলে 2-5 বছর কারাদণ্ড ও 10-20 লাখ টাকা জরিমানা হতে পারে, যাকে আইনের ভাষায় ব্ল্যাকমেইলিং বলে। একই কাজের জন্য পর্নোগ্রাফি নিয়ন্ত্রণ আইন, 2012-এর ধারা 8(2) অনুযায়ী অন্তরঙ্গ ছবি দিয়ে ভয় দেখিয়ে টাকা বা সুবিধা দাবি করলে সর্বোচ্চ 5 বছর কারাদণ্ড ও জরিমানা হতে পারে। চ্যাট, হুমকির মেসেজ, নম্বর, ফেসবুক বা হোয়াটসঅ্যাপ প্রোফাইল লিংক কিছুই ডিলিট করবেন না, এগুলোই প্রমাণ। আপনি চাইলে বিনা খরচে সরকারি আইনি সহায়তার জন্য 16699 নম্বরে ফোন করতে পারেন। ভুক্তভোগী কি নারী বা 18 বছরের কম বয়সী কেউ?",
+      "whatToDoNext": "সব স্ক্রিনশট ও লিংক সংরক্ষণ করে দ্রুত নিকট থানায় বা Police Cyber Support for Women-এ অভিযোগ করুন।",
+      "checklist": [
+        "হুমকির চ্যাট, ছবি পাঠানোর প্রমাণ, নম্বর ও আইডি লিংকের স্ক্রিনশট ও ভিডিও রেকর্ড সংরক্ষণ করুন",
+        "ব্ল্যাকমেইলকারীকে টাকা দেবেন না, যোগাযোগ বন্ধ করে ব্লক করুন",
+        "বিপদ মনে হলে এখনই 999 বা নারী ও শিশু হেল্পলাইন 109-এ ফোন করুন",
+        "প্রমাণসহ থানায় এজাহার দিন বা সাইবার ট্রাইব্যুনালে অভিযোগ করুন",
+        "টাকার অভাবে উকিল নিতে না পারলে বিনামূল্যে আইনি সহায়তার জন্য 16699-এ ফোন করুন"
+      ]
+    },
+    {
+      "id": "rights-03",
+      "lang": "banglish",
+      "category": "rights",
+      "query": "police amar baba ke dhore niye geche, kono karon bole nai",
+      "ok": true,
+      "ms": 10024,
+      "mainWords": 146,
+      "totalWords": 220,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "crpc-54a",
+        "crpc-61",
+        "constitution-33",
+        "crpc-54"
+      ],
+      "understanding": "কোনো কারণ না জানিয়ে পুলিশ আপনার বাবাকে ধরে নিয়ে যাওয়ায় আপনি নিশ্চয়ই খুব ভয় আর দুশ্চিন্তায় আছেন।",
+      "answer": "না, এভাবে কারণ না বলে ধরে নেওয়া আইনত ঠিক নয়। পুলিশ কাউকে বিনা পরোয়ানায় ধরলে ধরার মুহূর্তেই তাকে সুনির্দিষ্ট কারণ জানাতে বাধ্য। ফৌজদারি কার্যবিধির ধারা 54A বলছে, গ্রেপ্তারের সাথে সাথে কারণ জানানো বাধ্যতামূলক। একই কথা সংবিধানের অনুচ্ছেদ 33-তেও আছে — যত দ্রুত সম্ভব কারণ জানাতে হবে এবং পছন্দের আইনজীবীর সাথে কথা বলার সুযোগ দিতে হবে। এছাড়া ফৌজদারি কার্যবিধির ধারা 61 বলছে, গ্রেপ্তারের 24 ঘণ্টার মধ্যে যাতায়াতের সময় বাদে ম্যাজিস্ট্রেটের সামনে হাজির করতে হবে, ম্যাজিস্ট্রেটের আদেশ ছাড়া এর বেশি থানায় রাখা বেআইনি। ধারা 54 অনুযায়ী 7 বছর পর্যন্ত সাজার অপরাধে শুধু সন্দেহ হলেই ধরা যায় না, আরও অপরাধ ঠেকানো বা তদন্তের মতো সুনির্দিষ্ট প্রয়োজন ও লিখিত কারণ লাগে। টাকা না থাকলে সরকারি ফ্রি আইনি সাহায্যের জন্য 16699 নম্বরে ফোন করতে পারেন। আপনার বাবাকে কখন, কত ঘণ্টা আগে ধরে নেওয়া হয়েছে?",
+      "whatToDoNext": "দেরি না করে এখনই সেই থানায় গিয়ে গ্রেপ্তারের কারণ, মামলা নম্বর ও গ্রেপ্তার মেমো লিখিতভাবে চান।",
+      "checklist": [
+        "থানায় গিয়ে ডিউটি অফিসারের কাছে বাবার নাম, কখন ধরা হয়েছে জানিয়ে গ্রেপ্তারের কারণ ও মামলা আছে কি না লিখে নিন",
+        "গ্রেপ্তার মেমো, জিডি নম্বর ও কোন অফিসার ধরেছেন তার নাম ও ব্যাজ নম্বর সংগ্রহ করুন",
+        "24 ঘণ্টার মধ্যে আদালতে হাজির না করলে চিফ জুডিসিয়াল ম্যাজিস্ট্রেট আদালতে আবেদন করুন",
+        "প্রয়োজনে ফ্রি সরকারি আইনি সাহায্যের জন্য 16699 নম্বরে ফোন করুন"
+      ]
+    },
+    {
+      "id": "work-01",
+      "lang": "en",
+      "category": "work",
+      "query": "My employer has not paid my salary for two months",
+      "ok": true,
+      "ms": 9204,
+      "mainWords": 180,
+      "totalWords": 254,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "labour-123",
+        "labour-132",
+        "labour-124a",
+        "labour-133"
+      ],
+      "understanding": "Going 2 months without your salary is stressful, and you need that money for daily life.",
+      "answer": "Yes, you can take action because this delay is against the law. Section 123 of the Labour Act 2006 says wages for a wage period must be paid within 7 working days after that period ends. A 2-month delay is well past that limit. You have two main paths. First, conciliation, which means a government labour officer calls you and your employer for talks to settle the dues quickly. Second, a claim before the Labour Court, which means a special court for workers that can order payment. Section 132 says you, or a labour inspector on your side, can apply to the Labour Court within 12 months from when the wages were due, and the court can order full dues plus up to 25% extra as compensation. You do not need to pay advance court fees to file this claim. If you cannot afford a lawyer, call the free government legal aid helpline 16699. Are you working inside an EPZ factory or outside it?",
+      "whatToDoNext": "Call the labour office helpline 16104 or visit your nearby DIFE office with proof of your job and unpaid months.",
+      "checklist": [
+        "Write down your joining date, monthly salary, and which 2 months are unpaid",
+        "Collect proof like appointment letter, pay slips, attendance or bank statements",
+        "Call DIFE helpline 16104 to ask for conciliation with your employer",
+        "If talks fail, file a claim in the Labour Court within 12 months with free legal aid at 16699"
+      ]
+    },
+    {
+      "id": "cons-01",
+      "lang": "en",
+      "category": "consumer",
+      "query": "The shop sold me expired medicine",
+      "ok": true,
+      "ms": 8617,
+      "mainWords": 184,
+      "totalWords": 272,
+      "checklistSteps": 5,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "consumer-51",
+        "drugs-2023-40",
+        "consumer-60",
+        "consumer-76"
+      ],
+      "understanding": "Getting expired medicine from a shop is scary, especially when your health is involved.",
+      "answer": "Yes, you can take action, and you should act fast. Do not use that medicine. Selling or even offering expired medicine for sale is punishable. Section 51 of the Consumers Right Protection Act 2009 says a seller can face up to 1 year in jail or a fine up to 50,000 Taka, or both. Section 40 of the Drugs and Cosmetics Act 2023 also bans sale or stocking of expired or banned medicines. You can file a written complaint to the Directorate of National Consumer Rights Protection, often through hotline 16121. You must file within 30 days from the date you bought it, or your complaint will not be accepted under Section 60. If your complaint is proved and the fine is collected, Section 76 says you get 25 percent of the collected fine at once. This is not an automatic refund of the price. If you already took the medicine and feel sick, see a doctor quickly and keep the prescription. For free legal help, you can call 16699.",
+      "whatToDoNext": "Keep the medicine pack, receipt and expiry photo safe and file your complaint within 30 days.",
+      "checklist": [
+        "Stop using the medicine and keep the full strip, box, receipt and shop name safe",
+        "Take clear photos showing the expiry date printed on the pack and the bill",
+        "File a written complaint to the consumer office through hotline 16121 within 30 days",
+        "Report the pharmacy to the drug authority DGDA if it stocks or sells expired drugs",
+        "See a doctor at once if you took it and keep all medical papers"
+      ]
+    },
+    {
+      "id": "fam-01",
+      "lang": "en",
+      "category": "family",
+      "query": "My husband left and isn't giving money for our child",
+      "ok": true,
+      "ms": 9982,
+      "mainWords": 191,
+      "totalWords": 269,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "family-court-2023-5",
+        "family-court-2023-6",
+        "family-court-2023-21",
+        "mflo-9"
+      ],
+      "understanding": "You are looking after your child alone after your husband left without sending money.",
+      "answer": "Yes, you can ask the court to order your husband to pay monthly support for you and your child. You do not have to wait until he agrees or comes back. Under Section 5 of the Family Courts Act 2023, the Family Court has the power to decide cases about maintenance of wife and children. Section 9 of the Muslim Family Laws Ordinance, 1961 says a husband must provide adequate food, clothing, shelter and medical care for his wife and minor children, and if he fails you can apply to the Chairman for an Arbitration Council or to the Family Court. Section 6 of the Family Courts Act 2023 says a wife filing for maintenance can file in the Family Court where she ordinarily lives. Section 21 of the same Act lets that court grant interim maintenance, meaning temporary support while the case is still running. If you cannot afford a lawyer, you can call the free government legal aid helpline 16699. Could you share which religion you follow, so I guide you to the right rule?",
+      "whatToDoNext": "File a maintenance case in the Family Court of the area where you now live.",
+      "checklist": [
+        "Visit the Family Court or legal aid office in your area and say you want to file a maintenance case",
+        "Take your marriage kabinnama, your child birth certificate, and any proof of expenses and husband address",
+        "Ask the court for interim maintenance for urgent monthly costs during the case",
+        "Call 16699 for free government legal aid if you cannot pay for a lawyer"
+      ]
+    },
+    {
+      "id": "land-04",
+      "lang": "en",
+      "category": "land",
+      "query": "My landlord increased the rent twice this year",
+      "ok": true,
+      "ms": 10912,
+      "mainWords": 176,
+      "totalWords": 244,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "rent-control-7",
+        "premises-rent-15"
+      ],
+      "understanding": "It is stressful when your landlord keeps raising the rent twice in the same year.",
+      "answer": "No, you do not have to simply accept repeated increases. The answer to your question is that any rent above the legal standard rent cannot be collected from you, even if your contract says something different. Section 7 of the Premises Rent Control Act, 1991 says this clearly. Standard rent means the fair yearly rent for the house, and Section 15 of the same Act says the Rent Controller can fix it on your application at 15% per year of the market value of the house. So the increase is only legal if it stays within that standard rent fixed under the Act. If no standard rent has been fixed yet, you can apply to the Rent Controller to have it fixed, which will stop arbitrary demands. Keep paying the old lawful rent with proof and do not sign a new high-rent agreement under pressure. Do you have a written rent agreement or signed rent receipts for what you have paid?",
+      "whatToDoNext": "Apply to the Rent Controller in your area to fix the standard rent for your rented premises.",
+      "checklist": [
+        "Collect your rent agreement, old receipts, and bank or mobile money payment proof",
+        "Ask the landlord in writing to stop the extra increase and give signed receipts",
+        "File an application to the Rent Controller to fix standard rent",
+        "Call the free government legal aid helpline 16699 if you need a lawyer"
+      ]
+    },
+    {
+      "id": "crime-01",
+      "lang": "en",
+      "category": "threat",
+      "query": "My neighbour hit me",
+      "ok": true,
+      "ms": 7267,
+      "mainWords": 225,
+      "totalWords": 291,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": true,
+      "sourceIds": [
+        "penal-323",
+        "penal-324",
+        "penal-320",
+        "penal-325",
+        "penal-326",
+        "crpc-154"
+      ],
+      "understanding": "Being hit by your neighbour is frightening and painful, and you want to know what you can do now.",
+      "answer": "Yes, you can take legal action. An intentional beating that causes pain is called hurt. Section 323 of the Penal Code 1860 says it can be punished with up to 1 year in jail or a fine up to 1000 taka, or both. If your neighbour used a knife, stick used as a dangerous weapon, fire, poison or corrosive substance, Section 324 says the punishment can go up to 3 years in jail or fine, or both. If your injury is serious, it may be grievous hurt. Section 320 lists only 8 kinds as grievous, like loss of sight or hearing, loss of a joint, permanent disfiguration of head or face, fracture or dislocation of bone or tooth, or severe pain or inability to do normal work for 20 days. For grievous hurt, Section 325 says up to 7 years in jail and fine. If grievous hurt is caused with a dangerous weapon, Section 326 says life in prison or up to 10 years plus fine. Section 154 of the Code of Criminal Procedure 1898 says police must record your FIR for these offences. If you cannot afford a lawyer, call free legal aid 16699. Did he use any weapon, and what injury did you get?",
+      "whatToDoNext": "Go to a government hospital first for treatment and keep the medical injury report safe.",
+      "checklist": [
+        "Get treatment at a government hospital and collect the medical injury certificate",
+        "Write down date, place, what happened, and names of any witnesses",
+        "Go to the thana and file a written FIR naming your neighbour and the injury",
+        "Keep a copy of your FIR, hospital papers, and photos of injuries safe"
+      ]
+    },
+    {
+      "id": "dig-01",
+      "lang": "en",
+      "category": "digital",
+      "query": "someone is threatening to post my photos online",
+      "ok": true,
+      "ms": 13640,
+      "mainWords": 184,
+      "totalWords": 258,
+      "checklistSteps": 4,
+      "languageOk": true,
+      "sourceHit": false,
+      "sourceIds": [],
+      "understanding": "You are being threatened that your photos will be posted online, and that pressure must feel frightening.",
+      "answer": "You are facing threats to share your private photos online, and that must feel scary and pressuring. Do not pay money or send more photos, and do not delete the threats. Those messages are your proof. Save screenshots with the name and number or profile link, and keep the original phone safe. I need to be honest: my checked list of verified laws here does not have the specific section for online photo threats, so I cannot name the exact charge for you, but in general this kind of threat and sharing without permission is treated as a serious crime in Bangladesh and police do take such complaints. Go soon to your nearest police station with a trusted person, show the proof, and ask for help to stop the person and remove the posts. If you feel unsafe or cannot afford a lawyer, you can call the free government legal aid helpline 16699 for support. Can you tell me if the threats involve private or edited photos?",
+      "whatToDoNext": "Save all threat messages safely and go with a trusted person to the nearest police station to ask for protection.",
+      "checklist": [
+        "Save screenshots of threats, photos, profile links and numbers without deleting anything",
+        "Stop talking to the person and do not send money or more photos",
+        "Visit the nearest police station with a trusted person and show your proof",
+        "Call the free government legal aid helpline 16699 if you need a lawyer or feel afraid"
+      ]
+    }
+  ]
+}

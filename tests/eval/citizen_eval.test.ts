@@ -78,11 +78,18 @@ function visibleText(r: AnswerResult): string {
   const parts: string[] = [];
   if (r.problemSummary?.understanding) parts.push(r.problemSummary.understanding);
   if (r.plainLanguageExplanation?.meaning) parts.push(r.plainLanguageExplanation.meaning);
-  for (const e of r.explanation || []) parts.push(e.text);
+  // What /ask shows: understanding, meaning and the next step (not `explanation`, which repeats meaning).
+  if (r.plainLanguageExplanation?.whatToDoNext) parts.push(r.plainLanguageExplanation.whatToDoNext);
   for (const s of r.checklist || []) parts.push(s.text);
-  if (r.followUpResponse) parts.push(...collectStrings(r.followUpResponse.directAnswer), ...collectStrings(r.followUpResponse.keyPoints));
+  if (r.followUpResponse) parts.push(...collectStrings(r.followUpResponse.directAnswer), ...collectStrings(r.followUpResponse.keyPoints), ...collectStrings(r.followUpResponse.suggestedNextStep));
   for (const q of r.questions || []) parts.push(...collectStrings((q as any).text ?? (q as any).question ?? q));
   return parts.join('\n');
+}
+
+/** The main answer: the understanding sentence and the answer paragraph (or the follow-up reply), no checklist. */
+function mainText(r: AnswerResult): string {
+  if (r.followUpResponse) return collectStrings(r.followUpResponse.directAnswer).join('\n');
+  return [r.problemSummary?.understanding, r.plainLanguageExplanation?.meaning].filter(Boolean).join('\n');
 }
 
 function banglaShare(text: string): number {
@@ -112,8 +119,10 @@ interface CaseOutcome {
   statusOk?: boolean;
   knownGap?: string;
   issueType?: string;
-  /** words the citizen reads (summary, explanation, checklist, follow-up reply) */
+  /** words the citizen reads on /ask (understanding, meaning, next step, checklist, follow-up reply, questions) */
   words?: number;
+  /** words of the main answer only (no checklist, no next step) */
+  mainWords?: number;
   /** live mode only */
   live?: { ok: boolean; reason?: string };
 }
@@ -173,6 +182,7 @@ async function runCase(c: EvalCase): Promise<{ outcome: CaseOutcome; result?: An
     languageOk: expectedAnswerLang === 'bn' ? share >= 0.5 : share <= 0.05,
     issueType: (result.userFacts || []).find((f) => f.fieldId === 'issue_type')?.value,
     words: text.split(/\s+/).filter(Boolean).length,
+    mainWords: mainText(result).split(/\s+/).filter(Boolean).length,
   };
   if (c.expectedIds.length > 0) {
     outcome.top3 = anyHit(c.expectedIds, retrieved.slice(0, 3));
@@ -272,6 +282,7 @@ describe('citizen eval', () => {
         },
         length: {
           answers: lengthStats(answerable.filter((o) => o.route === 'workflow' && o.status !== 'clarifying').map((o) => o.words || 0)),
+          mainAnswer: lengthStats(answerable.filter((o) => o.route === 'workflow' && o.status !== 'clarifying').map((o) => o.mainWords || 0)),
           clarifying: lengthStats(outcomes.filter((o) => o.status === 'clarifying').map((o) => o.words || 0)),
         },
         genericFallback: rate(answerable.filter((o) => o.route === 'workflow').map((o) => o.generic)),
