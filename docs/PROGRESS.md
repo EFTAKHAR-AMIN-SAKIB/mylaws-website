@@ -379,7 +379,7 @@ Rule (item 1c): `originalText` is replaced only with the exact body of the offic
   - Restored with `npm install` (lockfile unchanged). Stale local `next start` servers (ports 3100 to 3106) and a hung `vercel deploy` from earlier were stopped. That deploy had the Vercel token on its command line, so the token was visible in the local process list.
   - A later PROGRESS edit passed backticked text through the shell, which ran some of it as commands: `npm test`, a failed `npm ci`, failed `flutter` and `next` calls, and a partial `npm install`. It was stopped before any later command; no CLI deployment was created (all deployments listed are Git-triggered). `npm install` then completed (up to date), and tsc and `npm test` passed again.
 
-### 10. Answer-quality review and critical fixes (2026-12-06, on `mylaws-a-to-z`, not deployed)
+### 10. Answer-quality review and critical fixes (2026-12-06, shipped to production)
 
 A read-only review found answers that could mislead; the critical items are fixed in four commits.
 
@@ -388,7 +388,8 @@ A read-only review found answers that could mislead; the critical items are fixe
 - **Web templates (`add12a5`):** fixed follow-up replies checked against their cited sections. Fixed: assault s.323/324 "1 to 7 years" (s.323 up to 1 year or fine up to 1000 taka; s.324 up to 3 years); unpaid wages sent to DIFE "under s.132" (DIFE is s.124A; s.132 is the Labour Court claim); s.380 called "rigorous"; police refusal cited police-44-gd/constitution-31 for s.156(3)/190; "free", "legal immunity", "121" and "calculations adjusted" claims; penal-486 (not in the corpus) cited in workflow.ts. A model answer to a follow-up now replaces the template's key points, next step and sources too.
 - **Offline app (`b89e502`):** topic replies claimed Labour Act s.289 (not in the corpus) "1 year or BDT 10,000", s.132 "25% compensation" as a right, cheque "15 days" (s.138: 30), consumer "30 working days" (s.60: 30 days), an unverified cyber hotline, and cited 5 ids that do not exist. Each reply is now a casual opener and practical steps, with the law rendered from the corpus records it cites. When the corpus and a built-in catalog entry share an id, the corpus text now wins (it did not). The answer shows the real corpus version, and the offline note no longer says "local AI".
 - **Guards:** `tests/legal_help.test.ts`, `tests/chat_routing.test.ts`, `tests/followup_context.test.ts`, `tests/template_grounding.test.ts` (every web template branch, both languages, through `findUngroundedClaims`, plus a scan for unknown source ids), `tests/offline_templates_grounding.test.ts` (every offline topic branch; a mutated "15 days" fails it). grounding.ts, the meta.ts validators and existing thresholds are unchanged; two app test assertions were corrected (consumer-50 to consumer-45 for "torn clothes, no refund"; the version test now compares with `version.json`).
-- **Checks:** tsc, lint, `npm test` 58 files / 563 passed (eval included), `next build` green, `flutter analyze` clean, `flutter test` 173 passed. Not deployed; the offline fixes reach users only with a new APK.
+- **Checks:** tsc, lint, `npm test` 58 files / 563 passed (eval included), `next build` green, `flutter analyze` clean, `flutter test` 173 passed. The offline fixes reach users only with a new APK.
+- **Shipped (2026-12-06):** `main` fast-forwarded to `5120d31`; Git-triggered production `dpl_8XybtMU9vr6xu4R59BtMusaadL4z` READY; production smoke all passed. Live (anonymous `/api/translate`): the food-poisoning question now cites food-safety-35/37 instead of a recipe reply; `/lawyers` shows the legal help guide (16699) and no old phone numbers; the home page no longer names advocates. The theft follow-up "আর যদি থানায় না নেয়?" no longer cites arrest sections, but the anonymous fixed reply explains theft in general rather than the police-refusal remedy: the refusal template's Bangla pattern does not match "না নেয়". The signed-in model path (retrieval now ranks crpc-154 first) was not called live.
 
 ## Open items / could not verify
 - **New APK builds:** upload them as an asset of a new release tag, then update `apkUrl`, `fileSizeBytes` and `sha256Checksum` in `src/data/manifest.ts` (and the Flutter fixture); keep the file in `release/` so the test can check it.
@@ -396,7 +397,7 @@ A read-only review found answers that could mislead; the critical items are fixe
 - **Semantic index:** 1,052/1,736 (61%), off; resume on a day with Gemini quota.
 - **Not checked:** the app on a real phone against the live API; screen-reader and contrast checks; the live LLM eval (`EVAL_LIVE=true`).
 - **Answer quality, still open (section 10):** grounding checks numbers and citations, not meaning; the topic-shift guard only runs on messages of 6+ words; clarifying questions are formal templates; answers are long for a casual chat (120-220 words plus a checklist); D1 holds a stale, unused corpus copy (1,650 provisions) while answers are labelled "Cloudflare D1"; `user_queries` has no indexes and its schema is not in the repo; the quota fails open and rate limiting is per instance.
-- **Deploy and APK for section 10:** the web fixes need `main` to be updated (Git-triggered production); the offline app fixes need a new APK (1.1.2).
+- **APK for section 10:** the offline app fixes need a new APK (1.1.2). **Refusal follow-up:** match "থানায় না নেয়"-style wording in the police-refusal template (and the translate route).
 - **AGP 9** will soon be required (AGP is 8.11.1).
 
 ## Decisions waiting for you
