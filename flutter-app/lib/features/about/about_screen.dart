@@ -223,7 +223,7 @@ class AboutScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   _buildHelplineRow(
-                    number: '16430',
+                    number: '16699',
                     title: isBn
                         ? 'জাতীয় আইনগত সহায়তা সংস্থা (টোল-ফ্রি ২৪/৭)'
                         : 'National Legal Aid Services (Toll-Free 24/7)',

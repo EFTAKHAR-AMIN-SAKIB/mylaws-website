@@ -178,8 +178,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           const SizedBox(height: 2),
                           Text(
                             isBn
-                                ? 'বাংলাদেশ সময় প্রতিদিন রাত 12:00টায় আপনার কোটা নবায়ন হবে। জরুরি সহায়তায় 999 বা 16430 নম্বরে যোগাযোগ করুন।'
-                                : 'Your quota renews daily at 12:00 AM (BST). For emergency legal aid, call 999 or 16430.',
+                                ? 'বাংলাদেশ সময় প্রতিদিন রাত 12:00টায় আপনার কোটা নবায়ন হবে। জরুরি সহায়তায় 999 বা 16699 নম্বরে যোগাযোগ করুন।'
+                                : 'Your quota renews daily at 12:00 AM (BST). For emergency legal aid, call 999 or 16699.',
                             style: TextStyle(
                               fontSize: 11,
                               color: isDark

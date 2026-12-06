@@ -1236,7 +1236,8 @@ class _AnswerCardState extends State<AnswerCard> {
         fullTextContext.contains('টাকা দাবি') ||
         fullTextContext.contains('টাকা চাচ্ছে') ||
         fullTextContext.contains('সাইবার পুলিশ') ||
-        fullTextContext.contains('লিগ্যাল এইড ১৬৪৩০');
+        fullTextContext.contains('লিগ্যাল এইড ১৬৪৩০') ||
+        fullTextContext.contains('লিগ্যাল এইড ১৬৬৯৯');
 
     final hasIncongruentTelecomSources = allSourceIds.any((id) {
       final lower = id.toLowerCase();

@@ -5,7 +5,6 @@
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.27+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.6+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
-[![Tests](https://img.shields.io/badge/Tests-99%2F99%20Passing-success?logo=github-actions&logoColor=white)](test/)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Web-blue)]()
 
 ---
@@ -26,23 +25,23 @@ Navigating the legal system in Bangladesh can feel intimidating, expensive, and 
 ### 1. Plain, Dignified Language (Polite "আপনি")
 Legal issues are stressful. MyLaws speaks with empathy, patience, and cultural dignity. Whether you speak standard Bangla, English, or conversational phrasing, it understands your situation and gives clear, structured explanations without confusing legal jargon.
 
-### 2. Dual-Engine Architecture (Online Speed + 100% Offline Privacy)
-- **Online Mode:** Powered by a high-speed Cloudflare Edge API Worker, Cloudflare D1 serverless database, and Meta AI model reasoning for comprehensive legal grounding.
-- **Offline Mode:** Download the on-device AI model (quantized Llama 3.2 1B, ~808 MB) and access the full statutory corpus completely offline. Perfect for remote areas, low connectivity, or total privacy.
+### 2. Online and offline
+- **Online (signed in):** the same answer service as the website (`https://mylaws-bd.vercel.app/api/answer`), with its source checker.
+- **Offline (guest or no internet):** rule-based answers from the law pack bundled in the app (the same corpus as the website). There is no AI model on the phone yet.
 
 ### 3. Citations You Can Actually Verify
-We never hallucinate remedies or cite non-existent laws. Every explanation links directly to the specific Act and Section from the *Laws of Bangladesh* and the *Bangladesh Gazette*, complete with verbatim statutory excerpts and official government URLs.
+Every cited provision comes from the corpus, with its official text and a link to its page on bdlaws.minlaw.gov.bd, so you can check it yourself.
 
 ### 4. Interactive Citizen Checklists
 Understanding the law is only half the battle—knowing what to do next is what matters. MyLaws builds a personalized, sequential checklist for your exact scenario:
 - What evidence or receipts to preserve right now.
 - What written notice to send to the other party.
-- Which office or helpline (DIFE, DNCRP, Police Station, Legal Aid 16430) to contact.
+- Which office or helpline (DIFE, DNCRP, Police Station, Legal Aid 16699) to contact.
 
 ### 5. Instant Formal Document Drafting & A4 PDF Export
 Tired of paying for basic petition templates? MyLaws automatically formats and drafts ready-to-print legal documents according to standard Bangladeshi legal formats:
 - **Police GD (General Diary):** Section 44, Police Act 1861 & Section 155 CrPC (threats, lost items, security concerns)
-- **DIFE Labour Complaint:** Sections 132 & 289, Bangladesh Labour Act 2006 (unpaid wages, arbitrary termination)
+- **DIFE Labour Complaint:** Bangladesh Labour Act 2006, s.124A (complaint to the inspector) and s.132 (claim in the Labour Court) (unpaid wages, arbitrary termination)
 - **DNCRP Consumer Complaint:** Sections 44, 45 & 76, Consumer Rights Protection Act 2009 (defective goods, overpricing)
 - **Land Mutation & Land Dispute Complaints:** State Acquisition & Tenancy Act 1950 & Land Crime Prevention Act 2023
 - **Cheque Dishonour Legal Notice:** Section 138, Negotiable Instruments Act 1881
@@ -61,7 +60,7 @@ Tired of paying for basic petition templates? MyLaws automatically formats and d
 | **Cyber & Digital Safety** | Cyber Security Act, Pornography Control Act | Facebook/WhatsApp blackmail, leaked photos, account hacking, online abuse |
 | **Land & Property** | Land Crime Prevention Act 2023, SAT Act 1950 | Forged deeds, illegal land-grabbing, tenant harassment, boundary disputes |
 | **Family & Marriage** | Muslim Family Laws 1961, Family Courts Act 2023 | Unpaid dower (দেনমোহর), child maintenance, dowry demands, custody |
-| **Rights & Legal Aid** | Legal Aid Services Act 2000, CrPC ss. 54 & 61 | Illegal detention, right to free government lawyer (Helpline 16430) |
+| **Rights & Legal Aid** | Legal Aid Services Act 2000, CrPC ss. 54 & 61 | Illegal detention, right to free government lawyer (Helpline 16699) |
 
 ---
 
@@ -82,14 +81,14 @@ Tired of paying for basic petition templates? MyLaws automatically formats and d
 
 ### 1. Clone & Setup
 ```bash
-git clone https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-flutter.git
-cd mylaws-flutter
+git clone https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website.git
+cd mylaws-website/flutter-app
 flutter pub get
 ```
 
 ### 2. Run Test Suite & Static Analysis
 ```bash
-# Run all 99 automated tests
+# Run the test suite
 flutter test
 
 # Verify code analysis (0 errors, 0 warnings)
@@ -99,12 +98,12 @@ dart analyze test
 
 ### 3. Launching the App
 
-#### Web Browser (Live Cloudflare Edge + Meta AI backend)
+#### Web Browser (live website API)
 ```bash
 flutter run -d chrome -t lib/main_live.dart --web-port 8080
 ```
 
-#### Android (Production Mode)
+#### Android (prod flavor, live API)
 ```bash
 flutter run --flavor prod -t lib/main_live.dart
 ```
@@ -126,13 +125,14 @@ The compiled SPA is output to `build/web/`, ready to deploy to Cloudflare Pages,
 
 ### Build Android Release APK
 ```bash
-flutter build apk --flavor prod --release --android-skip-build-dependency-validation
+flutter build apk --flavor prod --release --dart-define=FIREBASE_WEB_API_KEY=<key>
 ```
 The output APK is generated at:
 `build/app/outputs/flutter-apk/app-prod-release.apk`
 - **Architecture:** Universal Android (ARM64, ARMv7, x86_64)
 - **Minimum OS:** Android 8.0 (API 26)
-- **Target OS:** Android 15 (API 35)
+- **Target OS:** API 36
+- **Signing:** release builds are currently signed with the debug key (preview only, not for the Play Store). See `docs/PLAY_STORE_RELEASE.md` once a release keystore exists.
 
 ---
 

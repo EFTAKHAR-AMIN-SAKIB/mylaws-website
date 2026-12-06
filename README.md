@@ -7,7 +7,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![Flutter](https://img.shields.io/badge/Flutter-3.27%2B-02569B?style=flat&logo=flutter)](./flutter-app/)
 [![Corpus](https://img.shields.io/badge/Corpus-1%2C736%20Provisions%20%7C%20115%20Acts-orange?style=flat)](https://bdlaws.minlaw.gov.bd)
-[![Production](https://img.shields.io/badge/Production-Live%20on%20Vercel-success?style=flat)](https://mylaws-ai.vercel.app)
+[![Production](https://img.shields.io/badge/Production-Live%20on%20Vercel-success?style=flat)](https://mylaws-bd.vercel.app)
 
 ---
 
@@ -35,10 +35,10 @@ In Bangladesh, ordinary citizens frequently face legal injustices—such as **un
 - How to draft formal complaint letters addressed to government authorities (DIFE, DNCRP, or Police Stations).
 
 ### Ground-Truth-First Architecture
-Standard LLMs hallucinate non-existent sections, fabricate deadlines, and invent rights. **MyLaws solves this by anchoring all answers directly to official Bangladesh gazetted laws**:
+Language models can invent sections, deadlines and rights. **MyLaws answers from a corpus of official Bangladesh law and checks what the model writes against it**:
 - **Source Grounding**: Citations link to official texts from the Ministry of Law, Justice and Parliamentary Affairs (`bdlaws.minlaw.gov.bd`).
-- **Citation Validator**: The AI adapter (`src/lib/meta.ts`) strictly validates citations; any response referencing fabricated or out-of-scope provisions is rejected and rerouted down the failover chain or to the verified canonical engine.
-- **Resilient Fallback**: If external AI APIs time out or fail, the built-in deterministic workflow guarantees an immediate, verified 4-step canonical answer with official hotlines.
+- **Source checker**: `src/lib/meta.ts` and `src/lib/grounding.ts` reject a model answer when it cites a provision that was not retrieved, or states a section, number, amount, deadline or phone number that is not in the provisions it cites (verified helplines such as 999 and 16699 excepted). A rejected answer is retried once, then the next provider or the rule-based engine answers. The check covers numbers and citations, not every wording claim.
+- **Fallback**: If the AI providers time out or fail, a rule-based workflow answers from the same corpus, with its sources and verified helplines.
 
 ---
 
@@ -76,9 +76,9 @@ The platform covers **1,736 verified statutory & precedent provisions across 115
   ▼
 [3. Grounded Synthesis Engine]
   ├── Branch A: Multi-LLM Failover (Meta muse-spark-1.3 → Gemini → Groq → OpenRouter)
-  │    └── Strict Citation Validator + Circuit Breaker (rejects hallucinations)
+  │    └── Source checker (sections, numbers, phone numbers) + circuit breaker
   └── Branch B: Deterministic Canonical Legal FSM
-       └── Zero-hallucination rule-based fallback
+       └── Rule-based fallback from the same corpus
   │
   ▼
 [4. 4-Part Response Synthesis]
@@ -98,9 +98,9 @@ The platform covers **1,736 verified statutory & precedent provisions across 115
 ## ⚙️ Dual-Engine Grounding (Multi-LLM Failover + Deterministic FSM)
 
 1. **Multi-Provider LLM Assistance & Failover**:
-   Queries route through a prioritized provider chain (`Meta AI muse-spark-1.3` → `Gemini` → `Groq` → `OpenRouter`) with automatic circuit breakers (`src/lib/meta.ts`). Every model response passes a **runtime citation validation pass**; any output citing unsupported sections or contradicting retrieved statutory context is rejected and handed over to the next provider or the deterministic engine.
+   Queries route through a prioritized provider chain (`Meta AI muse-spark-1.3` → `Gemini` → `Groq` → `OpenRouter`) with automatic circuit breakers (`src/lib/meta.ts`). Every model answer goes through the source checker; an answer that cites an unretrieved provision or states a number its cited sources do not contain is retried once, then handed to the next provider or the rule-based engine.
 2. **Deterministic Guided Fallback**:
-   If external models are unconfigured, rate-limited, or fail validation, the deterministic legal workflow (`src/lib/workflow.ts`) guarantees an immediate, verified 4-step canonical response.
+   If external models are unconfigured, rate-limited, or fail validation, the rule-based workflow (`src/lib/workflow.ts`) answers from the corpus, with the provisions it relies on.
 3. **Phonetic Banglish & Hybrid Retrieval**:
    The hybrid retrieval engine (`src/lib/hybridRetrieval.ts` + `src/lib/retrieval.ts`) combines BM25 lexical scoring with subword/digest cosine similarity via Reciprocal Rank Fusion (RRF), handling Bangla, English, and phonetic Banglish.
 
@@ -111,16 +111,16 @@ The platform covers **1,736 verified statutory & precedent provisions across 115
 - **Bilingual Legal Assistant (`/ask`)**: Multi-turn consultation in Bangla and English with courtroom Justice Gavel reasoning indicator (`JusticeGavelAvatar`), local + Cloudflare D1 conversation history, granular privacy deletion (`Select & Delete` and `Purge All`), and instant translation toggle.
 - **Interactive Sources Directory (`/sources`)**: Searchable repository of 1,736 provisions across 115 statutes with category filtering, verbatim Bangla text, and direct links to `bdlaws.minlaw.gov.bd`.
 - **Bangla Draft Generator (`/drafts`)**: 10 standardized formal complaint templates (Police GD, DIFE Labour, DNCRP Consumer, Family Court, Domestic Violence, Land Crime, SRA 9, Mutation, NI Act 138, Bail) with print-ready A4 PDF export.
-- **Verified Lawyers Directory (`/lawyers`)**: 64-district Bar Council & NLASO legal aid advocate directory with domain and court-level filtering.
-- **Android preview download (`/download`)**: Direct download of the v1.1.0 preview APK. It is signed with the Android debug key (no release keystore yet) and is not a Play Store release. Size and SHA-256 come from `src/data/manifest.ts` and are checked against the file by the tests.
+- **Legal help guide (`/lawyers`)**: the national legal aid helpline 16699, the legal aid office at every district judge court, how to check a private lawyer, and the Legal Aid Services Act sections behind them. MyLaws lists no individual lawyers (an earlier directory could not be verified and was removed).
+- **Android preview download (`/download`)**: Direct download of the current preview APK (see `src/data/manifest.ts` for the version). It is signed with the Android debug key (no release keystore yet) and is not a Play Store release. Size and SHA-256 come from `src/data/manifest.ts` and are checked against the file by the tests.
 
 ---
 
 ## 📱 Flutter Mobile Application & Preview APK
 
-The **MyLaws Flutter** client is integrated directly in [`flutter-app/`](./flutter-app/) The preview APK (v1.1.0, versionCode 2, debug-signed) is a [GitHub Release asset](https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-2026-12-05/MyLaws-1.1.0-preview-debug.apk) on tag `release-2026-12-05`; `/download` links to it through `src/data/manifest.ts`. APKs are not committed to git and are not part of the Vercel build. Keep the local build in `release/` (ignored) so `tests/audit_regression.test.ts` can check its size and SHA-256; `scripts/smoke_deployment.mjs` downloads the asset and checks both. A Play Store release needs a release keystore, which does not exist yet.
+The **MyLaws Flutter** client is integrated directly in [`flutter-app/`](./flutter-app/) The preview APK (debug-signed; version, size and SHA-256 in `src/data/manifest.ts`) is a GitHub Release asset of this repository; `/download` links to it through `src/data/manifest.ts`. APKs are not committed to git and are not part of the Vercel build. Keep the local build in `release/` (ignored) so `tests/audit_regression.test.ts` can check its size and SHA-256; `scripts/smoke_deployment.mjs` downloads the asset and checks both. A Play Store release needs a release keystore, which does not exist yet.
 
-- **Offline Corpus & Search**: Pre-indexed **1,736 provisions across 115 Bangladesh Acts** powered by SQLite (Drift) + FTS5, Bangla stemmer, IDF BM25F, trigram matching, and 1-hop graph expansion.
+- **Offline Corpus & Search**: Pre-indexed **1,736 provisions across 115 Bangladesh Acts** searched in memory on the phone (Bangla stemmer, BM25F, trigram matching, 1-hop graph expansion). Offline answers are rule-based, built from the bundled provisions; there is no AI model on the phone yet.
 - **Online and offline**: signed-in users get online answers from the same checked service as the website; without sign-in or internet the app answers from the law pack on the phone.
 - **Draft Studio & A4 PDF**: 10 standardized formal legal templates rendered to multi-page A4 PDF with embedded Bengali typography (`NotoSansBengali`, `AnekBangla`, `Hind`).
 - **Low-RAM Optimization**: Tuned for 1 GB / 2 GB entry-level Android smartphones (Android 8.0+ / API 26+).
@@ -131,7 +131,7 @@ The **MyLaws Flutter** client is integrated directly in [`flutter-app/`](./flutt
 
 ```
 ├── flutter-app/                    # Integrated Flutter 3.27+ Android & Web client
-│   ├── lib/                        # Riverpod state, Drift FTS5, offline AI, Draft Studio, PDF
+│   ├── lib/                        # Riverpod state, offline law pack and rule-based answers, Draft Studio, PDF
 │   ├── assets/corpus/              # 1,736 provisions & 115 acts synced with web corpus
 │   ├── test/                       # Flutter unit & widget tests
 │   └── pubspec.yaml
@@ -140,9 +140,9 @@ The **MyLaws Flutter** client is integrated directly in [`flutter-app/`](./flutt
 │   ├── app/
 │   │   ├── api/                    # /answer, /drafts/prepare, /manifest, /offices, /sources, /status, /translate, /user/*
 │   │   ├── ask/page.tsx            # Bilingual AI Assistant + Local/D1 History & Purge Controls
-│   │   ├── download/page.tsx       # Preview APK v1.1.0 download, honest labels & checksum
+│   │   ├── download/page.tsx       # Preview APK download (debug-signed), size and checksum from the manifest
 │   │   ├── drafts/page.tsx         # Bangla Draft Editor & A4 PDF preview
-│   │   ├── lawyers/page.tsx        # 64-district Advocates & Legal Aid Directory
+│   │   ├── lawyers/page.tsx        # Legal help guide (16699, district legal aid offices)
 │   │   ├── login/page.tsx          # Firebase authentication
 │   │   ├── privacy/page.tsx        # Privacy & data protection policy
 │   │   ├── sources/page.tsx        # Searchable statutory library directory
@@ -152,7 +152,7 @@ The **MyLaws Flutter** client is integrated directly in [`flutter-app/`](./flutt
 │   ├── data/                       # Canonical corpus JSON (1,736 provisions / 115 acts), manifest, offices, lawyers
 │   ├── lib/                        # cloudflare, hybridRetrieval, retrieval, meta, workflow, drafts, pdf, userDb
 │   └── types/contracts.ts          # Canonical TypeScript contracts
-└── tests/                          # 32 Vitest suites covering retrieval, benchmarks, failover, API & APK integrity
+└── tests/                          # Vitest suites (60+) covering retrieval, grounding, templates, eval, API & APK integrity
 ```
 
 ---
@@ -223,7 +223,7 @@ flutter build apk --flavor prod --release --android-skip-build-dependency-valida
 
 ## 🌐 Production Deployment & Rollback
 
-- **Live Production URL:** [`https://mylaws-ai.vercel.app`](https://mylaws-ai.vercel.app)
+- **Live Production URL:** [`https://mylaws-bd.vercel.app`](https://mylaws-bd.vercel.app)
 - **Deployment Platform:** Vercel (Edge Network + Serverless Functions)
 - **Database:** Cloudflare D1 Edge SQLite (`mylaws-db`)
 
