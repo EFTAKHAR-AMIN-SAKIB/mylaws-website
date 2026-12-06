@@ -209,7 +209,7 @@ export default function ApplicationPage() {
                 </h2>
                 <span
                   data-testid="apk-channel-badge"
-                  className="rounded-full bg-amber-500/15 border border-amber-600/35 px-2.5 py-0.5 text-[11px] font-bold font-mono text-amber-900 uppercase tracking-wide"
+                  className="rounded-full bg-amber-500/15 border border-amber-600/35 px-2.5 py-0.5 text-xs font-bold font-mono text-amber-900 uppercase tracking-wide"
                 >
                   {isDebugPreview
                     ? t(`প্রিভিউ v${bnDigits(apk.version)} · ডিবাগ-স্বাক্ষরিত`, `Preview v${apk.version} · debug-signed`)
@@ -243,7 +243,7 @@ export default function ApplicationPage() {
                 <Download className="h-4 sm:h-5 w-4 sm:w-5 text-accent-light group-hover:translate-y-0.5 transition-transform shrink-0" />
                 <span>{isDebugPreview ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'DOWNLOAD PREVIEW APK') : t('এপিকে ডাউনলোড করুন', 'DOWNLOAD APK')}</span>
                 {sizeLabel && (
-                  <span className="text-[11px] font-mono opacity-80 border-l border-white/20 pl-2 ml-1 shrink-0 hidden sm:inline">
+                  <span className="text-xs font-mono opacity-80 border-l border-white/20 pl-2 ml-1 shrink-0 hidden sm:inline">
                     {sizeLabel}
                   </span>
                 )}
@@ -259,7 +259,7 @@ export default function ApplicationPage() {
             </div>
 
             {/* Metadata Fine-Print */}
-            <p className="text-[11px] text-secondary-light/80 font-hind relative z-10">
+            <p className="text-xs text-secondary-light/80 font-hind relative z-10">
               {t('সরাসরি .apk · অ্যান্ড্রয়েড ৮.০+ · গুগল প্লে থেকে নয় · বিনামূল্যে', 'Direct .apk · Android 8.0+ · Not from Google Play · Free')}
             </p>
 
@@ -424,7 +424,7 @@ export default function ApplicationPage() {
                       {lang === 'bn' ? milestone.titleBn : milestone.titleEn}
                     </h3>
                     <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border shrink-0 ${badge.className}`}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border shrink-0 ${badge.className}`}
                     >
                       <BadgeIcon className="h-3 w-3" />
                       <span>{badge.label}</span>
@@ -473,7 +473,7 @@ export default function ApplicationPage() {
                     <div className="h-10 w-10 rounded-xl bg-accent-light/10 border border-accent-light/20 flex items-center justify-center text-accent-light">
                       <IconComp className="h-5 w-5" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent-light/10 text-accent-light border border-accent-light/20">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent-light/10 text-accent-light border border-accent-light/20">
                       {lang === 'bn' ? item.badgeBn : item.badgeEn}
                     </span>
                   </div>
@@ -657,7 +657,7 @@ export default function ApplicationPage() {
                       </Link>
                     </p>
                     {apk.sha256Checksum && (
-                      <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-surface-light border border-border-light/70 font-mono text-[10px] text-primary-light">
+                      <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-surface-light border border-border-light/70 font-mono text-xs text-primary-light">
                         <span className="break-all" data-testid="apk-sha256">
                           SHA-256: {apk.sha256Checksum}
                         </span>
@@ -665,7 +665,7 @@ export default function ApplicationPage() {
                           type="button"
                           onClick={handleCopyChecksum}
                           aria-label={t('চেকসাম কপি করুন', 'Copy checksum')}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-cardLight hover:bg-border-light/40 border border-border-light text-secondary-light hover:text-primary-light transition-colors text-[10px] shrink-0 font-hind font-semibold"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-cardLight hover:bg-border-light/40 border border-border-light text-secondary-light hover:text-primary-light transition-colors text-xs shrink-0 font-hind font-semibold"
                         >
                           {copiedChecksum ? (
                             <>
@@ -702,7 +702,7 @@ export default function ApplicationPage() {
                     <p className="font-bold text-primary-light text-sm">
                       MyLaws v{apk.version} ({t('বিল্ড', 'build')} {apk.versionCode})
                     </p>
-                    <p className="text-[11px] text-secondary-light">
+                    <p className="text-xs text-secondary-light">
                       {apk.releaseDate}
                       {sizeLabel ? ` · ${sizeLabel}` : ''} ·{' '}
                       {apk.signing === 'debug'

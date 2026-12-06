@@ -53,7 +53,7 @@ export default function LawyersPage() {
 
           <section className={card}>
             <h2 className={h2}>
-              <Phone className="h-5 w-5 text-[#9A6F32]" />
+              <Phone className="h-5 w-5 text-[#825A23]" />
               {t('১. আগে ১৬৬৯৯ নম্বরে ফোন করুন', '1. Call 16699 first')}
             </h2>
             <p className={body}>
@@ -64,7 +64,7 @@ export default function LawyersPage() {
             </p>
             <a
               href="tel:16699"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#9A6F32] text-white text-sm font-anek font-bold hover:bg-[#855D28] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#825A23] text-white text-sm font-anek font-bold hover:bg-[#6E4B1C] transition-colors"
             >
               <Phone className="h-4 w-4" />
               {t('১৬৬৯৯ নম্বরে কল করুন', 'Call 16699')}
@@ -73,7 +73,7 @@ export default function LawyersPage() {
 
           <section className={card}>
             <h2 className={h2}>
-              <Building className="h-5 w-5 text-[#9A6F32]" />
+              <Building className="h-5 w-5 text-[#825A23]" />
               {t('২. জেলা জজ আদালতের লিগ্যাল এইড অফিস', '2. The legal aid office at your district judge court')}
             </h2>
             <p className={body}>
@@ -92,7 +92,7 @@ export default function LawyersPage() {
 
           <section className={card}>
             <h2 className={h2}>
-              <ShieldCheck className="h-5 w-5 text-[#9A6F32]" />
+              <ShieldCheck className="h-5 w-5 text-[#825A23]" />
               {t('৩. নিজে আইনজীবী ঠিক করলে যাচাই করে নিন', '3. Hiring a private lawyer? Check first')}
             </h2>
             <ul className={`${body} list-disc pl-5 space-y-1.5`}>
@@ -119,7 +119,7 @@ export default function LawyersPage() {
 
           <section className={card}>
             <h2 className={h2}>
-              <BookOpen className="h-5 w-5 text-[#9A6F32]" />
+              <BookOpen className="h-5 w-5 text-[#825A23]" />
               {t('আইনে কী আছে', 'What the law says')}
             </h2>
             <p className={body}>
@@ -132,7 +132,7 @@ export default function LawyersPage() {
                     href={l.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-hind text-sm text-[#9A6F32] font-semibold hover:underline"
+                    className="inline-flex items-center gap-1.5 font-hind text-sm text-[#825A23] font-semibold hover:underline"
                   >
                     <Scale className="h-3.5 w-3.5" />
                     {t(l.bn, l.en)}
@@ -145,7 +145,7 @@ export default function LawyersPage() {
 
           <section className={card}>
             <h2 className={h2}>
-              <Handshake className="h-5 w-5 text-[#9A6F32]" />
+              <Handshake className="h-5 w-5 text-[#825A23]" />
               {t('আগে নিজের অবস্থাটা বুঝে নিন', 'Understand your situation first')}
             </h2>
             <p className={body}>
@@ -156,7 +156,7 @@ export default function LawyersPage() {
             </p>
             <Link
               href="/ask"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#9A6F32]/40 text-sm font-anek font-bold text-[#9A6F32] hover:bg-[#9A6F32] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#9A6F32]/40 text-sm font-anek font-bold text-[#825A23] hover:bg-[#825A23] hover:text-white transition-colors"
             >
               {t('প্রশ্ন করুন', 'Ask a question')}
               <ArrowRight className="h-4 w-4" />

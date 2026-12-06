@@ -76,7 +76,7 @@ export function ScrollController() {
         </div>
 
         {/* Tooltip on Desktop hover */}
-        <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded bg-primary-light px-2 py-1 text-[10px] font-medium text-surface-light opacity-0 shadow transition-opacity group-hover:opacity-100 whitespace-nowrap">
+        <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded bg-primary-light px-2 py-1 text-xs font-medium text-surface-light opacity-0 shadow transition-opacity group-hover:opacity-100 whitespace-nowrap">
           {t('শীর্ষে যান', 'Back to Top')}
         </span>
       </button>

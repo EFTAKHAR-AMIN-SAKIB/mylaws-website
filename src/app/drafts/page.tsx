@@ -283,7 +283,7 @@ export default function DraftsPage() {
 
             {/* Overall Progress Meter */}
             <div className="self-start sm:self-auto min-w-[200px]">
-              <div className="flex items-center justify-between text-[11px] font-hind mb-1">
+              <div className="flex items-center justify-between text-xs font-hind mb-1">
                 <span className="text-secondary-light font-medium">
                   {t('তথ্য পূরণের অগ্রগতি:', 'Progress:')}
                 </span>
@@ -312,7 +312,7 @@ export default function DraftsPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
+                      className={`text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
                         activeMetadata.category === 'court'
                           ? 'bg-purple-100 text-purple-900 border border-purple-200'
                           : activeMetadata.category === 'admin'
@@ -324,7 +324,7 @@ export default function DraftsPage() {
                     >
                       {t(activeMetadata.categoryLabelBn, activeMetadata.categoryLabelEn)}
                     </span>
-                    <span className="text-[11px] text-secondary-light font-hind hidden sm:inline-block">
+                    <span className="text-xs text-secondary-light font-hind hidden sm:inline-block">
                       • {t('নির্বাচিত ফরম্যাট', 'Active Format')}
                     </span>
                   </div>
@@ -372,7 +372,7 @@ export default function DraftsPage() {
                         key={cat.id}
                         type="button"
                         onClick={() => setSelectedCategory(cat.id)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                           selectedCategory === cat.id
                             ? 'bg-accent-light text-white shadow-2xs'
                             : 'bg-surface-cardLight border border-border-light/70 text-secondary-light hover:border-accent-light/40'
@@ -401,7 +401,7 @@ export default function DraftsPage() {
                         <div className="space-y-1">
                           <div className="flex items-center justify-between gap-1">
                             <span
-                              className={`text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
+                              className={`text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
                                 item.category === 'court'
                                   ? 'bg-purple-100 text-purple-900 border border-purple-200'
                                   : item.category === 'admin'
@@ -419,7 +419,7 @@ export default function DraftsPage() {
                             {t(item.titleBn, item.titleEn)}
                           </h4>
                         </div>
-                        <p className="font-hind text-[11px] text-secondary-light line-clamp-2 leading-relaxed">
+                        <p className="font-hind text-xs text-secondary-light line-clamp-2 leading-relaxed">
                           {t(item.shortDescBn, item.shortDescEn)}
                         </p>
                       </button>
@@ -444,7 +444,7 @@ export default function DraftsPage() {
           >
             <Edit3 className="h-3.5 w-3.5" />
             <span>{t('তথ্য পূরণ (Edit Form)', 'Edit Details')}</span>
-            <span className="text-[10px] opacity-80">({filledCount}/{requiredFields.length})</span>
+            <span className="text-xs opacity-80">({filledCount}/{requiredFields.length})</span>
           </button>
           <button
             type="button"
@@ -563,7 +563,7 @@ export default function DraftsPage() {
             <div className="no-print flex flex-wrap items-center justify-between p-3.5 rounded-2xl border border-border-light bg-surface-cardLight gap-2.5 shadow-xs">
               <div className="flex items-center gap-2">
                 <span
-                  className={`text-[11px] font-bold px-3 py-1 rounded-full font-cinzel ${
+                  className={`text-xs font-bold px-3 py-1 rounded-full font-cinzel ${
                     reviewed && isComplete
                       ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
                       : 'bg-amber-100 text-amber-900 border border-amber-300'
@@ -644,15 +644,15 @@ export default function DraftsPage() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-light/60 pb-2">
                 <span>
                   <strong className="text-primary-light font-medium">{t('আইনি ফরম্যাট:', 'Legal Format:')}</strong>{' '}
-                  <span className="font-anek text-[11px] font-semibold text-accent-light">
+                  <span className="font-anek text-xs font-semibold text-accent-light">
                     {t(activeMetadata.titleBn, activeMetadata.titleEn)}
                   </span>
                 </span>
-                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${isComplete ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                <span className={`text-xs font-semibold px-2 py-0.5 rounded ${isComplete ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
                   {isComplete ? t('দাখিলযোগ্য খসড়া প্রস্তুত', 'Ready for filing') : t('তথ্য অসম্পূর্ণ', 'Details pending')}
                 </span>
               </div>
-              <p className="text-[11px] leading-relaxed text-secondary-light/90 font-hind">
+              <p className="text-xs leading-relaxed text-secondary-light/90 font-hind">
                 <strong className="text-primary-light font-medium">{t('নির্দেশিকা:', 'Notice:')}</strong>{' '}
                 {t(
                   'এটি MyLaws দ্বারা প্রস্তুতকৃত একটি প্রমিত আইনি কাঠামো। সংশ্লিষ্ট আদালত, ভূমি অফিস বা থানায় দাখিলের পূর্বে নাম, ঠিকানা ও কোর্ট ফি নিজে অথবা বিজ্ঞ আইনজীবীর মাধ্যমে যাচাই করে নিন।',

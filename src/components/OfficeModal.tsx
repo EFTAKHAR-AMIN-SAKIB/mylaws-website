@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useApp } from './AppContext';
+import { useEscapeKey } from '@/lib/useEscapeKey';
 import { findOffice } from '@/data/offices';
 import { X, Building, Phone, MapPin, Globe, ExternalLink, ShieldCheck } from 'lucide-react';
 
@@ -12,6 +13,8 @@ interface OfficeModalProps {
 
 export function OfficeModal({ officeId, onClose }: OfficeModalProps) {
   const { lang, t } = useApp();
+
+  useEscapeKey(Boolean(officeId), onClose);
 
   if (!officeId) return null;
 
@@ -52,7 +55,7 @@ export function OfficeModal({ officeId, onClose }: OfficeModalProps) {
           {office ? (
             <>
               <div>
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-accent-light dark:text-accent-dark uppercase tracking-wider mb-1">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-accent-light dark:text-accent-dark uppercase tracking-wider mb-1">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   <span>{t('যাচাইকৃত সরকারি চ্যানেল', 'Authoritative Channel')}</span>
                 </div>
@@ -101,7 +104,7 @@ export function OfficeModal({ officeId, onClose }: OfficeModalProps) {
                   </div>
                 )}
 
-                <div className="text-secondary-light dark:text-secondary-dark text-[11px] leading-relaxed">
+                <div className="text-secondary-light dark:text-secondary-dark text-xs leading-relaxed">
                   {office.notes[lang]}
                 </div>
               </div>

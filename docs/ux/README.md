@@ -1,5 +1,7 @@
 # UX audit — 2026-12-05
 
+**Phase E (2026-12-06):** see [`phase-e/README.md`](phase-e/README.md) for the accessibility, performance and CSP pass, with before/after screenshots and Lighthouse scores.
+
 Screenshots: `<page>_<lang>_<width>.png` for `/`, `/ask`, `/ask?demo=complete` (answer card), `/sources`, `/download` and `/privacy`, at 360, 768 and 1440 px, in English and Bangla. Each shows the first screen.
 
 - Regenerate: `npx next start -p 3100`, then `node scripts/ux_screenshots.mjs http://localhost:3100 <preview-server>`. The answer card needs a server with `VERCEL_ENV=preview`, because `/api/dev/demo-answer` returns 404 in production.
@@ -19,5 +21,5 @@ Screenshots: `<page>_<lang>_<width>.png` for `/`, `/ask`, `/ask?demo=complete` (
 ## Not done
 
 - No audit with a screen reader.
-- No colour-contrast measurement. The muted text on `/sources` (`text-secondary-light`, 12 px) looks light and should be measured.
+- ~~No colour-contrast measurement~~: measured and fixed in Phase E, see `phase-e/README.md`.
 - `/sources` (Bangla) shows the page date with Bangla digits but counts with ASCII digits ("1736টি"). Page chrome does not follow the numerals setting yet; only answer text does.

@@ -443,10 +443,10 @@ export function CasePreview() {
       {/* Top Scenario Switcher Pills */}
       <div className="border-b border-border-light/80 pb-2.5 mb-2 px-1">
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-[11px] font-bold text-secondary-light uppercase font-cinzel tracking-wider">
+          <span className="text-xs font-bold text-secondary-light uppercase font-cinzel tracking-wider">
             {t('বাস্তব আইনি পরিস্থিতি বেছে নিন:', 'Select Real Legal Scenario:')}
           </span>
-          <span className="text-[10px] text-accent-light font-semibold font-hind">
+          <span className="text-xs text-accent-light font-semibold font-hind">
             {t('৪টি ভিন্ন ভিন্ন আইনের উদাহরণ', '4 Live Tested Scenarios')}
           </span>
         </div>
@@ -483,7 +483,7 @@ export function CasePreview() {
             {currentScenario.caseRef}
           </span>
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-accent-light font-bold bg-accent-light/10 px-2.5 py-0.5 rounded-full border border-accent-light/20">
+        <div className="flex items-center gap-1.5 text-xs text-accent-light font-bold bg-accent-light/10 px-2.5 py-0.5 rounded-full border border-accent-light/20">
           <ShieldCheck className="h-3 w-3 text-accent-light" />
           <span>{lang === 'bn' ? currentScenario.lawBadgeBn : currentScenario.lawBadgeEn}</span>
         </div>
@@ -514,7 +514,7 @@ export function CasePreview() {
                   : 'text-secondary-light hover:text-primary-light hover:bg-bg-light/40'
               }`}
             >
-              <span className={`flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold ${
+              <span className={`flex h-4 w-4 items-center justify-center rounded-full text-xs font-bold ${
                 isActive ? 'bg-accent-light text-white' : 'bg-border-light text-secondary-light'
               }`}>
                 {tab.stepNum}
@@ -532,17 +532,17 @@ export function CasePreview() {
           <div className="space-y-4 animate-in fade-in duration-150">
             <div className="flex items-center justify-between border-b border-border-light/60 pb-2">
               <div className="flex items-center gap-2 text-xs font-bold font-anek text-primary-light">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-light text-white text-[11px]">১</span>
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-light text-white text-xs">১</span>
                 <span>{t('ধাপ ১: সমস্যার গভীর অনুধাবন ও মূল বিষয় শনাক্তকরণ', 'Step 1: Understand Problem & Identify Issue')}</span>
               </div>
-              <span className="text-[11px] text-accent-light font-cinzel font-bold">
+              <span className="text-xs text-accent-light font-cinzel font-bold">
                 {t('AI বিশ্লেষণ', 'AI ANALYSIS')}
               </span>
             </div>
 
             {/* AI Understanding Narrative */}
             <div className="p-3.5 rounded-2xl bg-bg-light/70 border border-border-light space-y-1.5">
-              <span className="text-[11px] font-bold font-anek text-secondary-light uppercase tracking-wider block">
+              <span className="text-xs font-bold font-anek text-secondary-light uppercase tracking-wider block">
                 {t('AI যেভাবে ঘটনাটি বিশ্লেষণ করেছে:', 'How AI understands your story:')}
               </span>
               <p className="text-xs text-primary-light font-hind leading-relaxed">
@@ -557,7 +557,7 @@ export function CasePreview() {
                 <span className="font-bold font-anek text-accent-light block">
                   {t('শনাক্তকৃত মূল আইনি বিষয়:', 'Identified Legal Issue:')}
                 </span>
-                <span className="font-hind text-[11px] text-secondary-light">
+                <span className="font-hind text-xs text-secondary-light">
                   {lang === 'bn' ? currentScenario.step1.identifiedIssueBn : currentScenario.step1.identifiedIssueEn} · {lang === 'bn' ? currentScenario.step1.statuteBn : currentScenario.step1.statuteEn}
                 </span>
               </div>
@@ -569,7 +569,7 @@ export function CasePreview() {
                 <HelpCircle className="h-3.5 w-3.5 text-amber-700" />
                 <span>{t('প্রয়োজনীয় অতিরিক্ত তথ্যের অনুসন্ধান:', 'Additional Information Needed:')}</span>
               </div>
-              <p className="text-[11px] text-amber-800 font-hind leading-relaxed">
+              <p className="text-xs text-amber-800 font-hind leading-relaxed">
                 {lang === 'bn' ? currentScenario.step1.missingInfoBn : currentScenario.step1.missingInfoEn}
               </p>
             </div>
@@ -581,10 +581,10 @@ export function CasePreview() {
           <div className="space-y-4 animate-in fade-in duration-150">
             <div className="flex items-center justify-between border-b border-border-light/60 pb-2">
               <div className="flex items-center gap-2 text-xs font-bold font-anek text-primary-light">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-light text-white text-[11px]">২</span>
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-light text-white text-xs">২</span>
                 <span>{t('ধাপ ২: সহজ ভাষায় পরিস্থিতি ও অধিকারের ব্যাখ্যা', 'Step 2: Plain Language Explanation & Sources')}</span>
               </div>
-              <span className="text-[11px] text-accent-light font-cinzel font-bold">
+              <span className="text-xs text-accent-light font-cinzel font-bold">
                 {t('আইনি উৎস ও অধিকার', 'RIGHTS & SOURCES')}
               </span>
             </div>
@@ -609,7 +609,7 @@ export function CasePreview() {
                   href={currentScenario.step2.bdlawsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-cinzel text-accent-light hover:underline font-bold"
+                  className="inline-flex items-center gap-1 text-xs font-cinzel text-accent-light hover:underline font-bold"
                 >
                   <span>BDLAWS</span>
                   <ExternalLink className="h-3 w-3" />
@@ -625,7 +625,7 @@ export function CasePreview() {
               <span className="font-bold font-anek text-primary-light block">
                 {t('আপনার আইনি অধিকার ও বিকল্পসমূহ:', 'Your statutory rights and options:')}
               </span>
-              <ul className="space-y-1 text-[11px] text-secondary-light font-hind list-disc list-inside">
+              <ul className="space-y-1 text-xs text-secondary-light font-hind list-disc list-inside">
                 {(lang === 'bn' ? currentScenario.step2.rightsBn : currentScenario.step2.rightsEn).map((r, idx) => (
                   <li key={idx}>{r}</li>
                 ))}
@@ -639,10 +639,10 @@ export function CasePreview() {
           <div className="space-y-3.5 animate-in fade-in duration-150">
             <div className="flex items-center justify-between border-b border-border-light/60 pb-2">
               <div className="flex items-center gap-2 text-xs font-bold font-anek text-primary-light">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-light text-white text-[11px]">৩</span>
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-light text-white text-xs">৩</span>
                 <span>{t('ধাপ ৩: ধাপে ধাপে বাস্তবসম্মত অ্যাকশন চেকলিস্ট', 'Step 3: Ordered Action Checklist')}</span>
               </div>
-              <span className="text-[11px] text-accent-light font-cinzel font-bold">
+              <span className="text-xs text-accent-light font-cinzel font-bold">
                 {Object.keys(completedSteps).filter((k) => completedSteps[k] && k.startsWith(currentScenario.id)).length} / {currentScenario.step3.checklists.length} {t('সম্পন্ন', 'DONE')}
               </span>
             </div>
@@ -671,7 +671,7 @@ export function CasePreview() {
                       <p className={isChecked ? 'line-through opacity-75' : 'font-medium font-hind'}>
                         {lang === 'bn' ? item.titleBn : item.titleEn}
                       </p>
-                      <div className="flex items-center gap-2 text-[10px] text-secondary-light">
+                      <div className="flex items-center gap-2 text-xs text-secondary-light">
                         <span className="bg-surface-light px-1.5 py-0.5 rounded border border-border-light">
                           {lang === 'bn' ? item.metaBn : item.metaEn}
                         </span>
@@ -702,10 +702,10 @@ export function CasePreview() {
           <div className="space-y-3.5 animate-in fade-in duration-150">
             <div className="flex items-center justify-between border-b border-border-light/60 pb-2">
               <div className="flex items-center gap-2 text-xs font-bold font-anek text-primary-light">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-light text-white text-[11px]">৪</span>
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-light text-white text-xs">৪</span>
                 <span>{t('ধাপ ৪: আনুষ্ঠানিক খসড়া প্রস্তুতের প্রস্তাব', 'Step 4: Formal Draft Preparation Offer')}</span>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20 font-cinzel">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20 font-cinzel">
                 A4 PDF READY
               </span>
             </div>
@@ -716,20 +716,20 @@ export function CasePreview() {
             </div>
 
             {/* Snippet of document */}
-            <div className="p-3.5 rounded-xl bg-bg-light/90 border border-border-light text-[11px] font-mono space-y-1.5 leading-relaxed shadow-xs">
+            <div className="p-3.5 rounded-xl bg-bg-light/90 border border-border-light text-xs font-mono space-y-1.5 leading-relaxed shadow-xs">
               <p className="text-secondary-light">
                 {lang === 'bn' ? currentScenario.step4.toBn : currentScenario.step4.toEn}
               </p>
               <p className="font-semibold text-primary-light">
                 {lang === 'bn' ? currentScenario.step4.subjectBn : currentScenario.step4.subjectEn}
               </p>
-              <p className="text-secondary-light text-[10px]">
+              <p className="text-secondary-light text-xs">
                 {lang === 'bn' ? currentScenario.step4.previewTextBn : currentScenario.step4.previewTextEn}
               </p>
             </div>
 
             {/* Missing details note */}
-            <div className="p-2.5 rounded-xl bg-surface-light border border-border-light text-[11px] font-hind text-secondary-light">
+            <div className="p-2.5 rounded-xl bg-surface-light border border-border-light text-xs font-hind text-secondary-light">
               <span className="font-bold text-primary-light">
                 {t('খসড়া নিখুঁত করতে প্রয়োজনীয় তথ্য: ', 'Details needed to prepare draft: ')}
               </span>

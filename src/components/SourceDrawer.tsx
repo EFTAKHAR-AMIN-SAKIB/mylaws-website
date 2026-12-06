@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useApp } from './AppContext';
+import { useEscapeKey } from '@/lib/useEscapeKey';
 import type { Provision } from '@/data/legal';
 import { fetchProvision, getCachedProvision } from '@/lib/provisionClientCache';
 import { X, ExternalLink, ShieldCheck, AlertCircle, Calendar } from 'lucide-react';
@@ -44,6 +45,8 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
     };
   }, [sourceId]);
 
+  useEscapeKey(Boolean(sourceId), onClose);
+
   if (!sourceId) return null;
 
   return (
@@ -82,7 +85,7 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
             <>
               {/* Instrument & Section Title */}
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-accent-light dark:text-accent-dark">
+                <span className="text-xs font-semibold uppercase tracking-wider text-accent-light dark:text-accent-dark">
                   {provision.act[lang]}
                 </span>
                 <h4 className="text-lg font-bold font-display text-primary-light dark:text-primary-dark mt-0.5">
@@ -92,7 +95,7 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
 
               {/* Verbatim Excerpt */}
               <div className="p-4 rounded-xl bg-surface-cardLight border border-border-light/80 border-l-4 border-l-accent-light space-y-2 shadow-2xs">
-                <span className="text-[10px] sm:text-[11px] uppercase font-bold text-accent-light tracking-wider font-cinzel block">
+                <span className="text-xs sm:text-xs uppercase font-bold text-accent-light tracking-wider font-cinzel block">
                   {t('সরকারি গেজেট/পোর্টাল থেকে মূল উদ্ধৃতি (Verbatim Excerpt):', 'Verbatim Excerpt from Official Portal:')}
                 </span>
                 <p className="font-sans text-[13.5px] sm:text-sm font-normal not-italic leading-relaxed text-[#231F1C] tracking-normal select-text">

@@ -169,7 +169,7 @@ export function TypewriterText({
           <button
             onClick={handleSkip}
             type="button"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-anek font-semibold bg-accent-light/10 text-accent-light hover:bg-accent-light/20 transition-all border border-accent-light/30 shadow-2xs cursor-pointer select-none"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-anek font-semibold bg-accent-light/10 text-accent-light hover:bg-accent-light/20 transition-all border border-accent-light/30 shadow-2xs cursor-pointer select-none"
             title={isBn ? skipLabelBn : skipLabelEn}
           >
             <FastForward className="h-3 w-3" />

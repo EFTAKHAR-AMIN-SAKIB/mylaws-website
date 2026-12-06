@@ -4,7 +4,7 @@
  * Chrome. Writes docs/ux/<page>_<lang>_<width>.png (first screen only, 900 px tall at 1440, 800 px
  * otherwise). The site is light-only (AppContext removes dark mode), so there is no dark set.
  *
- * Run against a local server:  npx next start -p 3100   then   node scripts/ux_screenshots.mjs [baseUrl]
+ * Run against a local server:  npx next start -p 3100   then   [UX_OUT=dir] node scripts/ux_screenshots.mjs [baseUrl]
  * The answer-card preview (/ask?demo=complete) needs a non-production server (VERCEL_ENV=preview).
  */
 import { execFileSync } from 'node:child_process';
@@ -30,7 +30,8 @@ const pages = [
   ['privacy', '/privacy'],
 ];
 const widths = [360, 768, 1440];
-const outDir = path.resolve('docs/ux');
+// UX_OUT=docs/ux/phase-e/before (for example) keeps a before/after pair apart from the first audit.
+const outDir = path.resolve(process.env.UX_OUT || 'docs/ux');
 fs.mkdirSync(outDir, { recursive: true });
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mylaws-ux-'));
 

@@ -23,7 +23,7 @@ export function Footer() {
                 'MyLaws is a legal information and preparation assistance platform for ordinary people in Bangladesh. It is not a law firm, court, or governmental agency. Information provided is not formal legal advice or a guarantee of legal outcome.'
               )}
             </p>
-            <div className="inline-flex items-center gap-2 rounded-md bg-accent-light/5 px-3 py-1.5 text-[11px] text-accent-light border border-accent-light/15">
+            <div className="inline-flex items-center gap-2 rounded-md bg-accent-light/5 px-3 py-1.5 text-xs text-accent-light border border-accent-light/15">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span className="font-hind">
                 {t(
@@ -143,7 +143,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Banner */}
-        <div className="mt-8 pt-6 border-t border-border-light/50 dark:border-border-dark/50 flex flex-col sm:flex-row items-center justify-between text-[11px] text-secondary-light dark:text-secondary-dark gap-3">
+        <div className="mt-8 pt-6 border-t border-border-light/50 dark:border-border-dark/50 flex flex-col sm:flex-row items-center justify-between text-xs text-secondary-light dark:text-secondary-dark gap-3">
           <p>
             © {new Date().getFullYear()} MyLaws. {t('সকল অধিকার সংরক্ষিত।', 'All rights reserved.')}
           </p>

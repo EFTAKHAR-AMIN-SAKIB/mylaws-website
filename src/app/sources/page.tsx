@@ -218,23 +218,23 @@ export default function SourcesPage() {
               className="p-5 rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark hover:border-accent-light/50 dark:hover:border-accent-dark/50 transition-all cursor-pointer flex flex-col justify-between space-y-4 shadow-sm"
             >
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-[11px] text-accent-light dark:text-accent-dark font-medium">
+                <div className="flex items-center justify-between text-xs text-accent-light dark:text-accent-dark font-medium">
                   <span className="truncate max-w-[200px]">{p.act[lang]}</span>
                   <span className="font-mono bg-accent-light/10 dark:bg-accent-dark/15 px-1.5 py-0.5 rounded">
                     {p.section}
                   </span>
                 </div>
 
-                <h3 className="text-sm font-bold text-primary-light dark:text-primary-dark line-clamp-2">
+                <h2 className="text-sm font-bold text-primary-light dark:text-primary-dark line-clamp-2">
                   {p.title[lang]}
-                </h3>
+                </h2>
 
                 <p className="text-xs font-serif italic text-secondary-light dark:text-secondary-dark border-l-2 border-accent-light dark:border-accent-dark pl-2 line-clamp-3">
                   &ldquo;{p.quote}&rdquo;
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-border-light/40 dark:border-border-dark/40 flex items-center justify-between text-[11px] text-secondary-light dark:text-secondary-dark">
+              <div className="pt-2 border-t border-border-light/40 dark:border-border-dark/40 flex items-center justify-between text-xs text-secondary-light dark:text-secondary-dark">
                 <span>{t('পরিদর্শন: ', 'Checked: ')}{p.checkedOn}</span>
                 <span className="font-semibold text-accent-light dark:text-accent-dark hover:underline">
                   {t('বিস্তারিত দেখুন →', 'View Details →')}

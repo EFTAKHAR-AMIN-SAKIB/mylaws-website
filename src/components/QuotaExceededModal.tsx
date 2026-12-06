@@ -107,7 +107,7 @@ export function QuotaExceededModal({
             <span className="font-semibold text-primary-light">
               {t(`ব্যবহৃত প্রশ্ন: ${formattedLimit} / ${formattedLimit}টি`, `Inquiries Used: ${formattedLimit} / ${formattedLimit}`)}
             </span>
-            <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400">
+            <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
               {t('১০০% পূর্ণ', '100% Reached')}
             </span>
           </div>
@@ -117,7 +117,7 @@ export function QuotaExceededModal({
             <div className="h-full bg-amber-500 rounded-full w-full" />
           </div>
 
-          <div className="flex items-center gap-1.5 text-[11px] text-secondary-light font-hind pt-1">
+          <div className="flex items-center gap-1.5 text-xs text-secondary-light font-hind pt-1">
             <Calendar className="h-3.5 w-3.5 text-accent-light shrink-0" />
             <span>
               {t(
@@ -130,7 +130,7 @@ export function QuotaExceededModal({
 
         {/* Alternative Free Actions */}
         <div className="text-left space-y-2 pt-1">
-          <span className="text-[11px] font-cinzel font-bold text-secondary-light/80 tracking-wider uppercase block">
+          <span className="text-xs font-cinzel font-bold text-secondary-light/80 tracking-wider uppercase block">
             {t('অন্যান্য সুবিধা দেখুন:', 'Available in the meantime:')}
           </span>
 
@@ -144,7 +144,7 @@ export function QuotaExceededModal({
                 <FileText className="h-3.5 w-3.5" />
                 <span>{t('খসড়া স্টুডিও', 'Draft Studio')}</span>
               </div>
-              <span className="text-[10px] text-secondary-light line-clamp-1">
+              <span className="text-xs text-secondary-light line-clamp-1">
                 {t('আদালত ও জিডি আবেদন', 'Court & GD Petitions')}
               </span>
             </Link>
@@ -158,7 +158,7 @@ export function QuotaExceededModal({
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>{t('আইনি উৎস', 'Legal Sources')}</span>
               </div>
-              <span className="text-[10px] text-secondary-light line-clamp-1">
+              <span className="text-xs text-secondary-light line-clamp-1">
                 {t('মূল সরকারি গেজেট ও আইন', 'Official Gazettes & Acts')}
               </span>
             </Link>

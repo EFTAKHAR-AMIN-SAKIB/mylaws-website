@@ -75,32 +75,32 @@ export function MobileBottomNav() {
               href={item.href}
               className={`relative flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl transition-all duration-150 active:scale-95 ${
                 isActive
-                  ? 'text-[#9A6F32] font-semibold'
+                  ? 'text-[#825A23] font-semibold'
                   : 'text-[#5A534A] dark:text-[#A89F91] hover:text-[#231F1C] dark:hover:text-[#F1EDE1]'
               }`}
             >
               {/* Active Indicator Top Pill */}
               {isActive && (
-                <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 h-1 w-5 rounded-full bg-[#9A6F32] animate-in fade-in zoom-in duration-150" />
+                <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 h-1 w-5 rounded-full bg-[#825A23] animate-in fade-in zoom-in duration-150" />
               )}
 
               <div
                 className={`relative flex items-center justify-center p-1 rounded-xl transition-colors ${
                   isActive
-                    ? 'bg-[#9A6F32]/12 text-[#9A6F32]'
+                    ? 'bg-[#9A6F32]/12 text-[#825A23]'
                     : item.highlight
-                    ? 'text-[#9A6F32]'
+                    ? 'text-[#825A23]'
                     : ''
                 }`}
               >
-                <Icon className={`h-5 w-5 ${item.highlight && !isActive ? 'text-[#9A6F32]' : ''}`} />
+                <Icon className={`h-5 w-5 ${item.highlight && !isActive ? 'text-[#825A23]' : ''}`} />
                 {item.highlight && !isActive && (
-                  <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#9A6F32] animate-pulse" />
+                  <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#825A23] animate-pulse" />
                 )}
               </div>
 
               <span
-                className={`text-[10px] mt-0.5 leading-tight tracking-tight truncate max-w-full text-center ${
+                className={`text-xs mt-0.5 leading-tight tracking-tight truncate max-w-full text-center ${
                   lang === 'bn' ? 'font-hind font-semibold' : 'font-cinzel'
                 }`}
               >

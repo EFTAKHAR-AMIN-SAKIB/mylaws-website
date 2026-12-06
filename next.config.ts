@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
+import { CSP_REPORT_ONLY } from "./src/lib/csp";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Inline the (small, ~18 kB) global CSS into the HTML so it does not block first paint on slow phones.
+  experimental: { inlineCss: true },
   // Server code reads the corpus with fs at runtime (src/data/legal.generated.ts), and the dense retrieval
   // index too (src/lib/hybridRetrieval.ts; optional, without it retrieval is BM25 + subword). Ship them
   // with every server function.
@@ -38,6 +41,8 @@ const nextConfig: NextConfig = {
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        { key: "Content-Security-Policy-Report-Only", value: CSP_REPORT_ONLY },
+        { key: "Reporting-Endpoints", value: "csp=\"/api/csp-report\"" },
       ],
     },
     {

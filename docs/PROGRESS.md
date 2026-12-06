@@ -717,6 +717,50 @@ New mission: MyLaws answers offline with an on-device model, layered — the mod
   3. A native-speaker review of the Bangla.
   4. A run on a real arm64 Android 11+ phone.
 
+### 19. Phase E — UX, accessibility, performance, CSP (2026-12-06)
+
+The full report is in `docs/ux/phase-e/README.md`, with 36 before and 36 after screenshots.
+
+**Lighthouse mobile, local production build** (simulated throttling; after = median of 3 runs):
+
+| Page | Perf | A11y | Best practices | SEO | LCP |
+|---|---|---|---|---|---|
+| `/` | 65 → 70 | 90 → 100 | 100 | 100 | 7.1 → 4.9 s |
+| `/ask` | 74 → 89 | 94 → 100 | 96 → 100 | 100 | 5.0 → 3.6 s |
+| `/sources` | 70 → 76 | 89 → 100 | 100 | 100 | 6.1 → 4.8 s |
+
+- With applied throttling LCP is 1.7 / 1.2 / 1.3 s. The simulated LCP on localhost charges hydration JS to paint; Phase F re-measures on the preview.
+- **First-load JS:** `/ask` 208 kB (target ≤ 220). `/drafts` went from 337 to 181 kB.
+
+**Changes:**
+- **Fonts:** self-hosted with `next/font` instead of the Google Fonts `@import`.
+- **Language boot:** a `<head>` script replaces the site-wide `invisible` wrapper.
+- **/ask** is server-rendered (`SearchParamsBridge`). Its URL flows were checked in the browser.
+- **Downloads deferred:**
+  - Firebase loads the gapi sign-in script only when the Google popup opens. A real Google sign-in is not checked.
+  - The PDF libraries load only on export.
+  - 179 of the 180 scale frames load after the page has loaded, and not at all with Data Saver or reduced motion.
+- **CSS:** inlined (`experimental.inlineCss`).
+- **Contrast:** accent `#825A23` and darker hard-coded gold; faded text raised to /80.
+- **Zoom:** zoom allowed.
+- **Names and headings:** label-in-name fixed; heading order fixed on /sources.
+- **Text size:** 12 px minimum; 16 px inputs on phones.
+- **Keyboard:**
+  - visible focus on every input
+  - Escape closes the modals and drawers
+  - the sign-in modal is a labelled dialog
+- **Touch:** 48 px hit areas on touch screens (`.tap-target`).
+- **M9: CSP report-only** (`src/lib/csp.ts`, reports to `/api/csp-report`, which logs no query strings). No violations measured locally.
+  - `script-src` keeps `'unsafe-inline'`: Next.js inline scripts need a middleware nonce otherwise, and that makes static pages dynamic.
+
+**Not done:**
+- No screen-reader run (TalkBack/NVDA).
+- Modals do not trap focus.
+- No measurement on a real phone or the deployed site yet.
+- Dark mode is not applicable: the website is light-only.
+
+**Checks:** `npm test` 797 passed (4 skipped), `tsc` clean, lint clean, `next build` OK. New test `tests/csp_report.test.ts` (no query strings in CSP logs). Flutter code is unchanged, so the Flutter checks were not re-run.
+
 
 ## HANDOFF — where to continue (written 2026-12-06)
 
@@ -781,13 +825,10 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 - ~~D2/D3: offline bank (535 questions, 169/204 answers, 112 hand-checks, CSV pending human review), matcher holdouts, 10 guided flows, model adapts bank answers only, layered benchmark and shown-answer hand-check~~ — done, see section 18: **the model is not offered** (meaning errors in the shown sample). Corpus is now pass 5. **Phase D is complete; continue with Phase E.**
 
 **Phase E:**
-- Check 360/768/1440 px, light and dark, bn and en, AA contrast, screen-reader labels, 48 px targets, keyboard, Bangla fonts, all states.
-- Before/after screenshots in `docs/ux/`.
-- /ask ≤ 220 kB first-load JS.
-- Lighthouse mobile scores for /, /ask and /sources.
-- M9: CSP, report-only first.
+- ~~Sizes, languages, contrast, labels, 48 px targets, keyboard, Bangla fonts; before/after screenshots; /ask ≤ 220 kB; Lighthouse for /, /ask, /sources; M9 CSP report-only~~ — done, see section 19 and `docs/ux/phase-e/README.md`. Dark mode is not applicable (the website is light-only). **Phase E is complete; continue with Phase F.**
 
 **Phase F:**
+- Also: re-run Lighthouse against the preview deployment, and read the `csp_report_only` log events there before ever enforcing the CSP.
 - APK 1.2.0 (an honest debug preview unless a keystore exists) and `docs/PLAY_STORE_RELEASE.md`.
 - GitHub Release `release-1.2.0`; update `src/data/manifest.ts` and the Flutter fixture; keep the file in `release/`. M13, M14.
 - All checks with zero failures: npm test, tsc, lint, eval, `E:\flutter\bin\flutter.bat analyze lib test`, `flutter test`, `flutter build apk --flavor prod`.

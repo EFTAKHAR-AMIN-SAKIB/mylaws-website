@@ -119,7 +119,7 @@ export default function PrivacyPage() {
                 <span className="block font-semibold text-primary-light">
                   {t('আমার প্রশ্ন অ্যাকাউন্টের ইতিহাসে রাখুন', 'Keep my questions in my account history')}
                 </span>
-                <span className="block text-[11px]">
+                <span className="block text-xs">
                   {t(
                     'এই ব্রাউজারের জন্য প্রযোজ্য। মোবাইল অ্যাপে সেটিংস থেকে আলাদাভাবে বেছে নিন।',
                     'Applies to this browser. In the mobile app, choose it in Settings.'

@@ -118,23 +118,35 @@ export function TurntableScales({ containerRef }: TurntableScalesProps) {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Preload all 180 transparent WebP frames on mount
-    for (let i = 1; i <= TOTAL_FRAMES; i++) {
-      const img = new window.Image();
-      const numStr = String(i).padStart(3, '0');
-      img.src = `/frames/frame_${numStr}.webp`;
+    // The 180 frames weigh about 5.5 MB. Frame 1 loads now; the rest only after the page has
+    // finished loading, and never with Data Saver on or reduced motion (the still frame is shown).
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const stillOnly = prefersReducedMotion || connection?.saveData === true;
 
-      img.onload = () => {
-        // Draw frame_001.webp immediately as soon as it loads!
-        if (i === 1) {
-          renderFrames(0, 1, 0);
-          setIsLoading(false);
-        }
-      };
-
-      images.push(img);
-    }
+    const first = new window.Image();
+    first.onload = () => {
+      renderFrames(0, 1, 0);
+      setIsLoading(false);
+    };
+    first.src = '/frames/frame_001.webp';
+    images.push(first);
     imagesRef.current = images;
+
+    let restTimer: number | null = null;
+    const loadRest = () => {
+      for (let i = 2; i <= TOTAL_FRAMES; i++) {
+        const img = new window.Image();
+        img.src = `/frames/frame_${String(i).padStart(3, '0')}.webp`;
+        images.push(img);
+      }
+    };
+    const scheduleRest = () => {
+      restTimer = window.setTimeout(loadRest, 1500);
+    };
+    if (!stillOnly) {
+      if (document.readyState === 'complete') scheduleRest();
+      else window.addEventListener('load', scheduleRest, { once: true });
+    }
 
     // Scroll listener: smoothly scrubs turntable based on scroll offset
     const handleScroll = () => {
@@ -201,6 +213,8 @@ export function TurntableScales({ containerRef }: TurntableScalesProps) {
       }
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('load', scheduleRest);
+      if (restTimer !== null) window.clearTimeout(restTimer);
     };
   }, [renderFrames]);
 
@@ -265,7 +279,7 @@ export function TurntableScales({ containerRef }: TurntableScalesProps) {
 
         {/* Loading placeholder skeleton while initial frame loads */}
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center text-xs font-cinzel text-secondary-light/60">
+          <div className="absolute inset-0 flex items-center justify-center text-xs font-cinzel text-secondary-light/80">
             <RotateCw className="h-6 w-6 animate-spin mr-2 text-accent-light" />
             <span>Loading 3D Scales of Justice...</span>
           </div>

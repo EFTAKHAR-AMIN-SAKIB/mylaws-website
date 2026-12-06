@@ -1,5 +1,3 @@
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
 
 export interface PdfExportOptions {
   fileName?: string;
@@ -15,6 +13,12 @@ export async function exportElementToA4Pdf(
   element: HTMLElement,
   fileName = 'MyLaws_Bangla_Draft.pdf'
 ): Promise<void> {
+  // Loaded on demand: these libraries are about 530 kB and only this export needs them.
+  const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
+    import('jspdf'),
+    import('html2canvas'),
+  ]);
+
   // Wait for all web fonts to load so Bengali ligatures & glyphs render without broken conjuncts
   if (typeof document !== 'undefined' && document.fonts) {
     await document.fonts.ready;

@@ -353,7 +353,7 @@ export default function HomePage() {
                   >
                     <div className="absolute inset-0 pointer-events-none w-1/2 -skew-x-20 -translate-x-full bg-gradient-to-r from-transparent via-white/18 to-transparent animate-glass-sheen" />
 
-                    <div className="relative rounded-[15px] bg-[#141210]/95 backdrop-blur-xl border border-white/15 p-2 sm:p-2.5 text-white flex items-center gap-2.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22)]">
+                    <div className="relative rounded-[15px] bg-[#141210]/95 backdrop-blur-xl border border-white/15 focus-within:border-white/80 focus-within:ring-2 focus-within:ring-white/60 p-2 sm:p-2.5 text-white flex items-center gap-2.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.22)]">
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.08] border border-white/20 text-white shrink-0 ml-1">
                         <Scale className="h-5 w-5 text-white/90" />
                       </div>
@@ -363,7 +363,7 @@ export default function HomePage() {
                         value={desktopQueryInput}
                         onChange={(e) => setDesktopQueryInput(e.target.value)}
                         placeholder={t('আপনার আইনি সমস্যাটি এখানে লিখুন বা জিজ্ঞেস করুন...', 'Describe your legal question or situation here...')}
-                        className="flex-1 bg-transparent px-2 py-2 text-xs sm:text-sm text-white placeholder:text-white/45 focus:outline-none font-hind"
+                        className="flex-1 bg-transparent px-2 py-2 text-base sm:text-sm text-white placeholder:text-white/70 focus:outline-none font-hind"
                       />
 
                       <button
@@ -426,7 +426,6 @@ export default function HomePage() {
                     <a
                       href="#how-it-works"
                       className="group inline-flex items-center gap-2 text-xs text-secondary-light hover:text-accent-light transition-all py-1.5 px-3.5 rounded-full bg-surface-cardLight border border-border-light shadow-2xs"
-                      aria-label={t('স্ক্রল করে কার্যপদ্ধতি দেখুন', 'Scroll to view methodology')}
                     >
                       <ChevronDown className="h-3.5 w-3.5 text-accent-light animate-scroll-bounce" />
                       <span className={lang === 'bn' ? 'font-hind font-semibold text-xs' : 'font-cinzel text-xs tracking-wider'}>
@@ -443,7 +442,7 @@ export default function HomePage() {
                 <div className="sm:hidden space-y-4">
                   
                   {/* Category Pill Badge */}
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-light/10 border border-accent-light/30 text-accent-light text-[11px] font-hind font-semibold shadow-2xs">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-light/10 border border-accent-light/30 text-accent-light text-xs font-hind font-semibold shadow-2xs">
                     <Sparkles className="h-3 w-3 text-accent-light animate-sparkle-twinkle shrink-0" />
                     <span>{t('বাংলাদেশের এআই আইনি সহকারী', 'AI Legal Assistant • Bangladesh')}</span>
                   </div>
@@ -477,10 +476,10 @@ export default function HomePage() {
                       <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-light/10 text-accent-light mb-1">
                         <MessageSquare className="h-3.5 w-3.5" />
                       </div>
-                      <span className="text-[11px] font-bold font-anek text-primary-light leading-tight">
+                      <span className="text-xs font-bold font-anek text-primary-light leading-tight">
                         {t('১. সমস্যা বলুন', '1. Describe')}
                       </span>
-                      <span className="text-[9px] text-secondary-light font-hind mt-0.5 leading-none">
+                      <span className="text-xs text-secondary-light font-hind mt-0.5 leading-none">
                         {t('সহজ ভাষায় জানান', 'In plain words')}
                       </span>
                     </div>
@@ -489,10 +488,10 @@ export default function HomePage() {
                       <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-light/10 text-accent-light mb-1">
                         <Scale className="h-3.5 w-3.5" />
                       </div>
-                      <span className="text-[11px] font-bold font-anek text-primary-light leading-tight">
+                      <span className="text-xs font-bold font-anek text-primary-light leading-tight">
                         {t('২. আইন ও ধাপ', '2. Get Law')}
                       </span>
-                      <span className="text-[9px] text-secondary-light font-hind mt-0.5 leading-none">
+                      <span className="text-xs text-secondary-light font-hind mt-0.5 leading-none">
                         {t('গেজেট ও চেকলিস্ট', 'Statutes & steps')}
                       </span>
                     </div>
@@ -501,10 +500,10 @@ export default function HomePage() {
                       <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-light/10 text-accent-light mb-1">
                         <FileText className="h-3.5 w-3.5" />
                       </div>
-                      <span className="text-[11px] font-bold font-anek text-primary-light leading-tight">
+                      <span className="text-xs font-bold font-anek text-primary-light leading-tight">
                         {t('৩. রেডি ড্রাফট', '3. Ready Draft')}
                       </span>
-                      <span className="text-[9px] text-secondary-light font-hind mt-0.5 leading-none">
+                      <span className="text-xs text-secondary-light font-hind mt-0.5 leading-none">
                         {t('জিডি বা দরখাস্ত PDF', 'Printable PDF')}
                       </span>
                     </div>
@@ -531,13 +530,13 @@ export default function HomePage() {
 
                             {/* Human Touch Center Content */}
                             <div className="text-left min-w-0">
-                              <span className="block text-[10px] font-cinzel uppercase tracking-wider text-white/60 font-semibold truncate">
+                              <span className="block text-xs font-cinzel uppercase tracking-wider text-white/60 font-semibold truncate">
                                 {t('ব্যক্তিগত আইনি পরামর্শ', 'CONFIDENTIAL CONSULTATION')}
                               </span>
                               <span className="block text-sm sm:text-base font-bold font-anek text-white leading-snug truncate">
                                 {t('আপনার সমস্যাটি খুলে বলুন', 'Tell Us What Happened')}
                               </span>
-                              <span className="block text-[11px] font-hind text-white/50 leading-none mt-0.5 truncate">
+                              <span className="block text-xs font-hind text-white/50 leading-none mt-0.5 truncate">
                                 {t('গোপনীয় • নির্ভরযোগ্য আইনি সমাধান', 'Private • Clear statutory guidance')}
                               </span>
                             </div>
@@ -555,7 +554,7 @@ export default function HomePage() {
                   </div>
 
                   {/* Clean Minimalist Trust Guarantees */}
-                  <div className="flex items-center justify-between px-1 py-1 text-[11px] font-hind text-secondary-light border-t border-border-light/60">
+                  <div className="flex items-center justify-between px-1 py-1 text-xs font-hind text-secondary-light border-t border-border-light/60">
                     <div className="flex items-center gap-1">
                       <CheckCircle2 className="h-3.5 w-3.5 text-accent-light shrink-0" />
                       <span>{t('সরকারি গেজেট', 'Gazette Citations')}</span>
@@ -576,11 +575,10 @@ export default function HomePage() {
                   <div className="pt-0.5 flex items-center justify-center">
                     <a
                       href="#how-it-works"
-                      className="group inline-flex items-center gap-1.5 text-[11px] text-secondary-light hover:text-accent-light transition-all py-1 px-3.5 rounded-full bg-surface-cardLight border border-border-light shadow-2xs"
-                      aria-label={t('স্ক্রল করে কার্যপদ্ধতি দেখুন', 'Scroll to view methodology')}
+                      className="tap-target group inline-flex items-center gap-1.5 text-xs text-secondary-light hover:text-accent-light transition-all py-1 px-3.5 rounded-full bg-surface-cardLight border border-border-light shadow-2xs"
                     >
                       <ChevronDown className="h-3 w-3 text-accent-light animate-scroll-bounce" />
-                      <span className={lang === 'bn' ? 'font-hind font-semibold text-[11px]' : 'font-cinzel text-[11px] tracking-wider'}>
+                      <span className={lang === 'bn' ? 'font-hind font-semibold text-xs' : 'font-cinzel text-xs tracking-wider'}>
                         {t('৩টি মৌলিক স্তম্ভ দেখুন', 'SEE 3 PILLARS')}
                       </span>
                     </a>
@@ -653,11 +651,11 @@ export default function HomePage() {
                       <div className="flex items-center justify-between">
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light">
                           <ActiveIcon className="h-3.5 w-3.5 shrink-0" />
-                          <span className="font-cinzel text-[10px] tracking-wider uppercase font-bold">
+                          <span className="font-cinzel text-xs tracking-wider uppercase font-bold">
                             {activeItem.tag}
                           </span>
                         </div>
-                        <span className="font-cinzel font-bold text-accent-light/70 text-sm">{activeItem.num}</span>
+                        <span className="font-cinzel font-bold text-accent-light text-sm">{activeItem.num}</span>
                       </div>
 
                       <h3 className="font-anek text-base font-bold text-primary-light leading-snug">
@@ -672,7 +670,7 @@ export default function HomePage() {
                         {activeItem.metrics.map((m, mIdx) => (
                           <div key={mIdx} className="p-2 rounded-xl border border-border-light bg-surface-light">
                             <span className="font-bold text-accent-light font-cinzel text-xs block">{m.value}</span>
-                            <p className="text-[10px] text-secondary-light font-hind truncate">{m.label}</p>
+                            <p className="text-xs text-secondary-light font-hind truncate">{m.label}</p>
                           </div>
                         ))}
                       </div>
@@ -711,11 +709,11 @@ export default function HomePage() {
                         <div className="flex items-center justify-between gap-2">
                           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light">
                             <PillarIcon className="h-3.5 w-3.5 shrink-0" />
-                            <span className="font-cinzel text-[10px] tracking-wider uppercase font-bold truncate max-w-[160px]">
+                            <span className="font-cinzel text-xs tracking-wider uppercase font-bold truncate max-w-[160px]">
                               {pillar.tag}
                             </span>
                           </div>
-                          <span className="font-cinzel font-bold text-accent-light/70 text-base">{pillar.num}</span>
+                          <span className="font-cinzel font-bold text-accent-light text-base">{pillar.num}</span>
                         </div>
 
                         <h3 className="font-anek text-lg font-bold text-primary-light tracking-tight leading-snug">
@@ -730,7 +728,7 @@ export default function HomePage() {
                           {pillar.metrics.map((m, mIdx) => (
                             <div key={mIdx} className="p-2 rounded-xl border border-border-light bg-surface-light">
                               <span className="font-bold text-accent-light font-cinzel text-sm block">{m.value}</span>
-                              <p className="text-[10px] text-secondary-light font-hind">{m.label}</p>
+                              <p className="text-xs text-secondary-light font-hind">{m.label}</p>
                             </div>
                           ))}
                         </div>
@@ -799,7 +797,7 @@ export default function HomePage() {
                           <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-accent-light/10 text-accent-light group-hover:bg-accent-light group-hover:text-white transition-colors shrink-0">
                             <IconComponent className="h-4 w-4 sm:h-5 sm:w-5" />
                           </div>
-                          <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider px-1.5 sm:px-2 py-0.5 rounded bg-surface-light border border-border-light/70 text-secondary-light font-hind truncate max-w-[85px] sm:max-w-none">
+                          <span className="text-xs sm:text-xs uppercase font-bold tracking-wider px-1.5 sm:px-2 py-0.5 rounded bg-surface-light border border-border-light/70 text-secondary-light font-hind truncate max-w-[85px] sm:max-w-none">
                             {topic.law.split(',')[0]}
                           </span>
                         </div>
@@ -810,13 +808,13 @@ export default function HomePage() {
                         </h3>
 
                         {/* Simple plain-language 1-line citizen explanation */}
-                        <p className="text-[11px] sm:text-xs text-[#5A534A] leading-relaxed font-hind line-clamp-2">
+                        <p className="text-xs sm:text-xs text-[#5A534A] leading-relaxed font-hind line-clamp-2">
                           {topic.shortSummary}
                         </p>
                       </div>
 
                       {/* Footer Actions */}
-                      <div className="pt-2 sm:pt-3 mt-2 sm:mt-3 border-t border-border-light/60 flex items-center justify-between gap-1 text-[11px] sm:text-xs">
+                      <div className="pt-2 sm:pt-3 mt-2 sm:mt-3 border-t border-border-light/60 flex items-center justify-between gap-1 text-xs sm:text-xs">
                         <span className="font-semibold text-secondary-light group-hover:text-accent-light transition-colors font-hind flex items-center gap-1">
                           <Info className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-accent-light" />
                           <span className="hidden sm:inline">{t('আইনি ভিত্তি ও বিস্তারিত', 'Legal basis & details')}</span>
@@ -826,7 +824,7 @@ export default function HomePage() {
                         <Link
                           href={`/ask?prompt=${encodeURIComponent(topic.sampleQuery)}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="font-bold text-accent-light hover:underline font-hind shrink-0 flex items-center gap-0.5"
+                          className="tap-target font-bold text-accent-light hover:underline font-hind shrink-0 flex items-center gap-0.5"
                         >
                           <span>{t('প্রশ্ন', 'Ask')}</span>
                           <ArrowRight className="h-3 w-3" />
@@ -880,7 +878,7 @@ export default function HomePage() {
                     <h3 className="text-sm sm:text-base font-bold font-display text-primary-light">
                       {selectedTopic.title}
                     </h3>
-                    <p className="text-[11px] text-[#5A534A] font-hind">
+                    <p className="text-xs text-[#5A534A] font-hind">
                       {selectedTopic.law}
                     </p>
                   </div>
@@ -906,7 +904,7 @@ export default function HomePage() {
                   <div className="text-xs text-[#231F1C] font-semibold">
                     {selectedTopic.law}
                   </div>
-                  <div className="text-[11px] text-[#5A534A]">
+                  <div className="text-xs text-[#5A534A]">
                     {t('প্রধান প্রাসঙ্গিক ধারা: ', 'Key relevant sections: ')}
                     <span className="font-semibold text-primary-light">{selectedTopic.sections}</span>
                   </div>
@@ -929,7 +927,7 @@ export default function HomePage() {
 
                 {/* Sample Citizen Query Box */}
                 <div className="p-4 rounded-xl bg-accent-light/5 border border-accent-light/20 space-y-2.5">
-                  <div className="flex items-center gap-1.5 text-accent-light text-[11px] font-bold uppercase tracking-wider">
+                  <div className="flex items-center gap-1.5 text-accent-light text-xs font-bold uppercase tracking-wider">
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>{t('এই বিষয়ের নমুনা প্রশ্ন', 'Sample Citizen Query')}</span>
                   </div>
@@ -946,9 +944,9 @@ export default function HomePage() {
                   <Link
                     href={`/lawyers?topic=${selectedTopic.id}`}
                     onClick={() => setSelectedTopic(null)}
-                    className="inline-flex items-center justify-center gap-1.5 text-xs text-[#5A534A] hover:text-[#9A6F32] font-semibold w-full pt-1 transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 text-xs text-[#5A534A] hover:text-[#825A23] font-semibold w-full pt-1 transition-colors"
                   >
-                    <Scale className="h-3.5 w-3.5 text-[#9A6F32]" />
+                    <Scale className="h-3.5 w-3.5 text-[#825A23]" />
                     <span>{t('এই বিষয়ের জেলা আইনজীবী খুঁজুন →', 'Find District Lawyers in this Field →')}</span>
                   </Link>
                 </div>
@@ -964,7 +962,7 @@ export default function HomePage() {
                   <ChevronLeft className="h-4 w-4" />
                   <span>{t('পূর্ববর্তী বিষয়', 'Previous')}</span>
                 </button>
-                <div className="text-[11px] text-secondary-light/80">
+                <div className="text-xs text-secondary-light/80">
                   {currentTopicIndex + 1} / {supportedTopics.length}
                 </div>
                 <button
@@ -1123,7 +1121,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="pt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] sm:text-xs text-secondary-light/80 font-hind">
+            <div className="pt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-xs text-secondary-light/80 font-hind">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-accent-light" />
                 {t('অফিসিয়াল গেজেট রেফারেন্স', 'Official Gazette References')}

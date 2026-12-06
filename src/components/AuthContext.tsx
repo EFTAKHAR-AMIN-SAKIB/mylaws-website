@@ -5,6 +5,7 @@ import {
   User,
   onAuthStateChanged,
   signInWithPopup,
+  browserPopupRedirectResolver,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
@@ -115,7 +116,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signInWithGoogle = async () => {
     const auth = getFirebaseAuth();
-    const res = await signInWithPopup(auth, googleProvider);
+    const res = await signInWithPopup(auth, googleProvider, browserPopupRedirectResolver);
     if (res.user) {
       await syncUserToD1(res.user);
       closeAuthModal();

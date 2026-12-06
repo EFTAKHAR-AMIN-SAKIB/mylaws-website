@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap');
+/* Fonts are self-hosted with next/font (src/app/layout.tsx): no render-blocking stylesheet from Google. */
 
 @tailwind base;
 @tailwind components;
@@ -12,12 +12,22 @@
   --surface-card: #FFFFFF;
   --primary-text: #161412;
   --secondary-text: #4A453E;
-  --accent-color: #8F6428;
+  --accent-color: #825A23;
   --accent-gold: #B8860B;
   --accent-hover: #734F1D;
   --border-color: #E7E2D6;
   --grid-line: rgba(143, 100, 40, 0.05);
   --card-shadow: 0 4px 20px -2px rgba(25, 20, 15, 0.06), 0 1px 4px -1px rgba(25, 20, 15, 0.04);
+}
+
+/* A page that will switch to Bangla stays hidden until AppContext has switched it (see layout.tsx),
+   and is revealed after 3 s even if scripts never run. */
+html.lang-pending body {
+  visibility: hidden;
+  animation: lang-reveal 0s linear 3s forwards;
+}
+@keyframes lang-reveal {
+  to { visibility: visible; }
 }
 
 /* Enforce light parchment theme exclusively with refined Bengali typography & smooth scrolling */
@@ -28,7 +38,7 @@ html {
 html, body {
   background-color: #FBF9F5 !important;
   color: #161412 !important;
-  font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-hind), system-ui, -apple-system, sans-serif;
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: 'tnum' 1, 'lnum' 1;
   -webkit-font-smoothing: antialiased;
@@ -76,28 +86,28 @@ html, body {
 
 /* Display headings: bold, geometric, modern Bengali typeface matching reference */
 .font-display {
-  font-family: 'Anek Bangla', 'Playfair Display', 'Cinzel', serif;
+  font-family: var(--font-anek), var(--font-cinzel), serif;
 }
 
 .font-cinzel {
-  font-family: 'Cinzel', 'Anek Bangla', serif;
+  font-family: var(--font-cinzel), var(--font-anek), serif;
 }
 
 .font-anek {
-  font-family: 'Anek Bangla', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-anek), system-ui, -apple-system, sans-serif;
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: 'tnum' 1, 'lnum' 1;
 }
 
 .font-hind {
-  font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-hind), system-ui, -apple-system, sans-serif;
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: 'tnum' 1, 'lnum' 1;
 }
 
 /* Bengali Headline specific tuning to eliminate matra & descender collisions */
 .bangla-hero-title {
-  font-family: 'Anek Bangla', 'Playfair Display', sans-serif;
+  font-family: var(--font-anek), sans-serif;
   font-weight: 800;
   line-height: 1.28;
   letter-spacing: -0.01em;
@@ -111,7 +121,7 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 0.55rem 1.4rem;
-  font-family: 'Cinzel', 'Noto Sans Bengali', serif;
+  font-family: var(--font-cinzel), var(--font-hind), serif;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -749,3 +759,20 @@ html, body {
   }
 }
 
+
+/* Touch targets (Phase E): on touch screens a .tap-target control gets a 48 x 48 px hit area without
+   changing how it looks. Not for elements that clip overflow or already use ::after. */
+@media (pointer: coarse) {
+  .tap-target {
+    position: relative;
+  }
+  .tap-target::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 48px);
+    height: max(100%, 48px);
+    transform: translate(-50%, -50%);
+  }
+}

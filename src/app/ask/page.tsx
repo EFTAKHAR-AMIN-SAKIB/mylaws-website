@@ -103,10 +103,21 @@ export interface ChatTurn {
   error?: string;
 }
 
+// Reads the URL query inside its own Suspense boundary. Calling useSearchParams() in AskContent itself made
+// Next.js render the whole page on the client only (an empty div in the HTML until the JS ran).
+function SearchParamsBridge({ onChange }: { onChange: (params: URLSearchParams) => void }) {
+  const params = useSearchParams();
+  useEffect(() => {
+    onChange(new URLSearchParams(params.toString()));
+  }, [params, onChange]);
+  return null;
+}
+
 function AskContent() {
   const { lang, setLang, t, num, saveHistory } = useApp();
   const { user, quota, setQuota, openAuthModal, getIdToken } = useAuth();
-  const searchParams = useSearchParams();
+  // null until SearchParamsBridge has read the URL; the URL effects below wait for it.
+  const [searchParams, setSearchParams] = useState<URLSearchParams | null>(null);
   const router = useRouter();
 
   // Chat message stream
@@ -275,6 +286,7 @@ function AskContent() {
 
   // Visual preview mode for layout inspection (?demo=1)
   useEffect(() => {
+    if (!searchParams) return;
     if (searchParams.get('demo') === '1' && chatTurns.length === 0) {
       setChatTurns([
         {
@@ -886,6 +898,7 @@ function AskContent() {
 
   // Handle URL query parameters (?prompt=..., ?q=..., ?id=..., ?new=1, ?openHistory=1) and session restoration
   useEffect(() => {
+    if (!searchParams) return;
     const isNew = searchParams.get('new') === '1';
     const targetId = searchParams.get('id');
     const targetPrompt = searchParams.get('prompt') || searchParams.get('q');
@@ -956,6 +969,9 @@ function AskContent() {
 
   return (
     <div className="flex-1 flex flex-col bg-bg-light text-primary-light font-sans transition-colors duration-200">
+      <Suspense fallback={null}>
+        <SearchParamsBridge onChange={setSearchParams} />
+      </Suspense>
       <Header />
 
       <main className={`flex-1 w-full mx-auto px-3 sm:px-4 ${isChatMode ? 'max-w-3xl py-2 sm:py-4 pb-52 sm:pb-52' : 'max-w-4xl py-2 md:py-6 flex flex-col justify-between md:justify-center h-[calc(100dvh-12rem)] md:h-auto'}`}>
@@ -980,7 +996,7 @@ function AskContent() {
 
             {/* Asking Chat Box (Down on mobile like Claude, centered on desktop - unified in one div) */}
             <div className="w-full pb-2 lg:pb-0">
-              <div className="w-full rounded-2xl sm:rounded-3xl border border-border-light bg-surface-cardLight p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-all focus-within:border-accent-light/60 focus-within:ring-2 focus-within:ring-accent-light/10">
+              <div className="w-full rounded-2xl sm:rounded-3xl border border-border-light bg-surface-cardLight p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-all focus-within:border-accent-light focus-within:ring-2 focus-within:ring-accent-light/30">
                 <textarea
                   id="top-legal-input"
                   ref={topInputRef}
@@ -1000,7 +1016,7 @@ function AskContent() {
                     'আপনার আইনি পরিস্থিতি বা প্রশ্নটি লিখুন...',
                     'Describe your situation or legal question...'
                   )}
-                  className="w-full resize-none border-none bg-transparent p-1 text-base sm:text-base text-primary-light placeholder-secondary-light/60 focus:outline-none min-h-[56px] sm:min-h-[72px] leading-relaxed"
+                  className="w-full resize-none border-none bg-transparent p-1 text-base sm:text-base text-primary-light placeholder-secondary-light/80 focus:outline-none min-h-[56px] sm:min-h-[72px] leading-relaxed"
                 />
 
                 <div className="flex items-center justify-between pt-1">
@@ -1009,7 +1025,7 @@ function AskContent() {
                     <button
                       type="button"
                       onClick={handleClearCase}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 text-xs font-semibold font-cinzel rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all active:scale-95 cursor-pointer shadow-2xs group"
+                      className="tap-target inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 text-xs font-semibold font-cinzel rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all active:scale-95 cursor-pointer shadow-2xs group"
                       title={t('নতুন কথোপকথন শুরু করুন', 'Start New Conversation')}
                       aria-label={t('নতুন কথোপকথন', 'New Conversation')}
                     >
@@ -1017,7 +1033,7 @@ function AskContent() {
                       <span>{t('নতুন কথোপকথন', 'New Conversation')}</span>
                     </button>
 
-                    <span className="hidden md:inline text-[11px] text-zinc-500 font-hind">
+                    <span className="hidden md:inline text-xs text-zinc-500 font-hind">
                       {t('Enter চাপলে উত্তর আসবে', 'Press Enter to submit')}
                     </span>
                   </div>
@@ -1026,7 +1042,7 @@ function AskContent() {
                     type="button"
                     disabled={status === 'submitted' || status === 'finding_sources' || !input.trim()}
                     onClick={() => handleAsk()}
-                    className={`ml-auto h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+                    className={`tap-target ml-auto h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                       status === 'submitted' || status === 'finding_sources' || !input.trim()
                         ? 'bg-zinc-100 text-zinc-400 border border-zinc-200 cursor-not-allowed'
                         : 'bg-black text-white hover:bg-zinc-800 shadow-md hover:shadow-lg active:scale-95'
@@ -1065,7 +1081,7 @@ function AskContent() {
               </div>
 
               {/* Discreet disclaimer below dock on desktop */}
-              <p className="text-center text-[10px] text-secondary-light/60 font-hind mt-2 hidden md:block">
+              <p className="text-center text-xs text-secondary-light/80 font-hind mt-2 hidden md:block">
                 {t(
                   'MyLaws সরকারি গেজেট ও সংবিধিবদ্ধ আইন বিশ্লেষণ করে। আদালত বা আনুষ্ঠানিক ওকালতির জন্য মূল গেজেট যাচাই করুন।',
                   'MyLaws analyzes official statutory gazettes. Verify official legal gazettes for formal court proceedings.'
@@ -1099,7 +1115,7 @@ function AskContent() {
                 {turn.role === 'user' && (
                   <div className="flex items-start justify-end gap-3 max-w-2xl ml-auto animate-message-in">
                     <div className="space-y-1.5 text-right">
-                      <div className="flex items-center justify-end gap-2 text-[10px] text-secondary-light font-hind">
+                      <div className="flex items-center justify-end gap-2 text-xs text-secondary-light font-hind">
                         <span>{new Date(turn.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                         <span className="font-semibold text-primary-light">{user?.displayName || t('আপনি', 'You')}</span>
                       </div>
@@ -1136,7 +1152,7 @@ function AskContent() {
                           <span className="font-cinzel text-xs font-bold text-primary-light tracking-wide truncate">
                             {t('MyLaws আইনি সহকারী', 'MyLaws Legal Assistant')}
                           </span>
-                          <span className="text-[10px] text-secondary-light/70 font-hind whitespace-nowrap shrink-0">
+                          <span className="text-xs text-secondary-light/80 font-hind whitespace-nowrap shrink-0">
                             {new Date(turn.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
@@ -1173,17 +1189,17 @@ function AskContent() {
                                 {transState?.isLoading ? (
                                   <>
                                     <Loader2 className="h-3.5 w-3.5 animate-spin text-zinc-600" />
-                                    <span className="text-[11px] whitespace-nowrap">{t('অনুবাদ হচ্ছে...', 'Translating...')}</span>
+                                    <span className="text-xs whitespace-nowrap">{t('অনুবাদ হচ্ছে...', 'Translating...')}</span>
                                   </>
                                 ) : transState?.isTranslated ? (
                                   <>
                                     <Languages className="h-3.5 w-3.5" />
-                                    <span className="text-[11px] font-bold whitespace-nowrap">{t('মূল লেখা', 'Original')}</span>
+                                    <span className="text-xs font-bold whitespace-nowrap">{t('মূল লেখা', 'Original')}</span>
                                   </>
                                 ) : (
                                   <>
                                     <Languages className="h-3.5 w-3.5 stroke-[2.2] shrink-0" />
-                                    <span className="text-[11px] font-bold tracking-wide whitespace-nowrap">
+                                    <span className="text-xs font-bold tracking-wide whitespace-nowrap">
                                       {targetLabel}
                                       <span className="hidden sm:inline"> {t('অনুবাদ', 'Translation')}</span>
                                     </span>
@@ -1221,12 +1237,12 @@ function AskContent() {
                             {copiedTurnId === turn.id ? (
                               <>
                                 <Check className="h-3.5 w-3.5 text-emerald-600" />
-                                <span className="text-emerald-700 font-semibold text-[11px] whitespace-nowrap">{t('কপি হয়েছে', 'Copied')}</span>
+                                <span className="text-emerald-700 font-semibold text-xs whitespace-nowrap">{t('কপি হয়েছে', 'Copied')}</span>
                               </>
                             ) : (
                               <>
                                 <Copy className="h-3.5 w-3.5 text-zinc-600" />
-                                <span className="text-[11px] font-medium whitespace-nowrap">{t('কপি', 'Copy')}</span>
+                                <span className="text-xs font-medium whitespace-nowrap">{t('কপি', 'Copy')}</span>
                               </>
                             )}
                           </button>
@@ -1262,7 +1278,7 @@ function AskContent() {
                                     ? t('সাধারণ আলোচনা ও প্রশ্নোত্তর', 'General Conversation')
                                     : t('প্রাসঙ্গিক আইনি উত্তর ও বিশদ তথ্য', 'Contextual Legal Follow-Up')}
                                 </span>
-                                <span className="text-[11px] text-secondary-light font-hind">
+                                <span className="text-xs text-secondary-light font-hind">
                                   {turn.result.isGreeting
                                     ? t('আপনার আইনি সহকারী সেবায় প্রস্তুত', 'Your legal assistant is ready to help')
                                     : turn.result.isCapability
@@ -1278,7 +1294,7 @@ function AskContent() {
                             <div className="flex items-center gap-2">
                               {turn.result.groundingLevel === 'general_guidance' ? (
                                 <span
-                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200"
                                   title={t(
                                     'আমাদের যাচাই-করা আইনের তালিকায় এ বিষয়ের নির্দিষ্ট ধারা নেই। এটি সাধারণ তথ্য; সিদ্ধান্তের আগে 16699 নম্বরে বিনামূল্যে আইনি সহায়তা নিন।',
                                     'Our verified law list has no specific section for this. This is general information; call 16699 for free legal aid before acting.'
@@ -1288,12 +1304,12 @@ function AskContent() {
                                   <span>{t('সাধারণ তথ্য — নির্দিষ্ট ধারা পাওয়া যায়নি', 'General guidance — no specific law section found')}</span>
                                 </span>
                               ) : turn.result.engineProvenance === 'online_meta' ? (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-800 border border-blue-200">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
                                   <Cpu className="h-3 w-3" />
                                   <span>{t('এআই-সহায়িত, যাচাই-করা আইনের ধারা থেকে', 'AI-assisted, checked against verified law')}</span>
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
                                   <BookmarkCheck className="h-3 w-3" />
                                   <span>{t('যাচাইকৃত সংবিধিবদ্ধ উত্তর', 'Verified statutory guidance')}</span>
                                 </span>
@@ -1330,15 +1346,15 @@ function AskContent() {
                                         ? t('MyLaws কীভাবে সাহায্য করে (৪টি মূল স্তম্ভ দেখুন)', 'How MyLaws assists you (View 4 core pillars)')
                                         : t('প্রাসঙ্গিক ধাপ ও দিকনির্দেশনা দেখুন', 'View relevant steps & guidance')}
                                     </span>
-                                    <span className="text-[11px] font-normal text-secondary-light font-hind hidden sm:inline-block">
+                                    <span className="text-xs font-normal text-secondary-light font-hind hidden sm:inline-block">
                                       • {t('ক্লিক করে জানুন', 'Click to view')}
                                     </span>
                                   </div>
                                   <div className="flex items-center gap-1.5 text-accent-light shrink-0">
-                                    <span className="text-[11px] font-hind font-semibold group-open:hidden">
+                                    <span className="text-xs font-hind font-semibold group-open:hidden">
                                       {t('দেখুন', 'Expand')}
                                     </span>
-                                    <span className="text-[11px] font-hind font-semibold hidden group-open:inline">
+                                    <span className="text-xs font-hind font-semibold hidden group-open:inline">
                                       {t('সংক্ষেপ করুন', 'Collapse')}
                                     </span>
                                     <ChevronDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-180" />
@@ -1357,7 +1373,7 @@ function AskContent() {
                                         key={pIdx}
                                         className="flex items-start gap-3 p-3 rounded-xl bg-surface-cardLight border border-border-light/70 text-xs sm:text-sm font-hind text-primary-light leading-relaxed transition-all hover:border-accent-light/30 shadow-2xs"
                                       >
-                                        <div className="h-5 w-5 rounded-full bg-accent-light/15 text-accent-light flex items-center justify-center shrink-0 mt-0.5 font-bold font-anek text-[11px]">
+                                        <div className="h-5 w-5 rounded-full bg-accent-light/15 text-accent-light flex items-center justify-center shrink-0 mt-0.5 font-bold font-anek text-xs">
                                           {pIdx + 1}
                                         </div>
                                         <div className="flex-1 leading-relaxed">
@@ -1395,7 +1411,7 @@ function AskContent() {
                             {/* Interactive Suggested Legal Topics */}
                             {turn.result.followUpResponse.suggestedTopics && turn.result.followUpResponse.suggestedTopics.length > 0 && (
                               <div className="pt-3 border-t border-border-light/60 space-y-2.5">
-                                <span className="text-[11px] font-hind text-secondary-light font-semibold flex items-center gap-1.5">
+                                <span className="text-xs font-hind text-secondary-light font-semibold flex items-center gap-1.5">
                                   <Sparkles className="h-3 w-3 text-accent-light" />
                                   {t('যেসব আইনি বিষয়ে জানতে পারেন:', 'Suggested legal topics to explore:')}
                                 </span>
@@ -1423,7 +1439,7 @@ function AskContent() {
                             {/* Clickable Statutory Citations */}
                             {streamingTurnId !== turn.id && turn.result.followUpResponse.sourceIds && turn.result.followUpResponse.sourceIds.length > 0 && (
                               <div className="pt-2 flex flex-wrap items-center gap-2 border-t border-border-light/60">
-                                <span className="text-[11px] font-hind text-secondary-light flex items-center gap-1">
+                                <span className="text-xs font-hind text-secondary-light flex items-center gap-1">
                                   <BookOpen className="h-3 w-3" />
                                   {t('সংশ্লিষ্ট সংবিধিবদ্ধ বিধান:', 'Cited Statutory Provisions:')}
                                 </span>
@@ -1463,14 +1479,14 @@ function AskContent() {
                               <div className="pt-3 border-t border-border-light/70 space-y-3">
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center gap-2">
-                                    <Scale className="h-4 w-4 text-[#9A6F32]" />
+                                    <Scale className="h-4 w-4 text-[#825A23]" />
                                     <span className="font-anek font-bold text-xs sm:text-sm text-primary-light">
                                       {t('আপনার ঘটনার সাথে মেলে এমন আইনজীবী:', 'Advocates matched to your situation:')}
                                     </span>
                                   </div>
                                   <Link
                                     href={turn.result.followUpResponse.lawyerDomain ? `/lawyers?topic=${turn.result.followUpResponse.lawyerDomain}` : '/lawyers'}
-                                    className="text-xs text-[#9A6F32] font-bold hover:underline font-anek inline-flex items-center gap-1"
+                                    className="text-xs text-[#825A23] font-bold hover:underline font-anek inline-flex items-center gap-1"
                                   >
                                     <span>{t('সব দেখুন', 'View All')}</span>
                                     <ArrowRight className="h-3 w-3" />
@@ -1485,10 +1501,10 @@ function AskContent() {
                                     >
                                       <div className="space-y-1">
                                         <div className="flex items-center justify-between gap-1.5">
-                                          <span className="text-[10px] font-bold font-anek px-2 py-0.5 rounded-full bg-[#9A6F32]/15 text-[#9A6F32]">
+                                          <span className="text-xs font-bold font-anek px-2 py-0.5 rounded-full bg-[#9A6F32]/15 text-[#825A23]">
                                             {lawyer.district}
                                           </span>
-                                          <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-0.5">
+                                          <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-0.5">
                                             <CheckCircle2 className="h-3 w-3" />
                                             <span>{t('সনদ যাচাইকৃত', 'Verified')}</span>
                                           </span>
@@ -1497,10 +1513,10 @@ function AskContent() {
                                         <h5 className="font-anek font-bold text-xs sm:text-sm text-[#231F1C] dark:text-[#F1EDE1] leading-snug">
                                           {lang === 'bn' ? lawyer.nameBn : lawyer.nameEn}
                                         </h5>
-                                        <p className="text-[11px] text-[#5A534A] dark:text-[#B5ADA3] font-hind truncate">
+                                        <p className="text-xs text-[#5A534A] dark:text-[#B5ADA3] font-hind truncate">
                                           {lawyer.barCouncilId} • {lawyer.experienceYears}+ {t('বছর অভিজ্ঞতা', 'yrs exp')}
                                         </p>
-                                        <p className="text-[11px] text-[#5A534A] dark:text-[#B5ADA3] font-hind line-clamp-1">
+                                        <p className="text-xs text-[#5A534A] dark:text-[#B5ADA3] font-hind line-clamp-1">
                                           📍 {lang === 'bn' ? lawyer.chamberAddressBn : lawyer.chamberAddressEn}
                                         </p>
                                       </div>
@@ -1508,14 +1524,14 @@ function AskContent() {
                                       <div className="pt-2 border-t border-border-light/60 flex items-center gap-2">
                                         <a
                                           href={`tel:${lawyer.phone}`}
-                                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#9A6F32] text-white text-[11px] font-anek font-bold hover:bg-[#855D28] transition-colors shadow-2xs active-press"
+                                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#825A23] text-white text-xs font-anek font-bold hover:bg-[#6E4B1C] transition-colors shadow-2xs active-press"
                                         >
                                           <Phone className="h-3 w-3" />
                                           <span>{t('সরাসরি কল', 'Call')} ({lawyer.phone})</span>
                                         </a>
                                         <Link
                                           href={`/lawyers?district=${encodeURIComponent(lawyer.district)}`}
-                                          className="inline-flex items-center justify-center py-1.5 px-2.5 rounded-xl border border-border-light bg-surface-cardLight text-[11px] font-anek font-semibold text-secondary-light hover:text-[#9A6F32] transition-colors"
+                                          className="inline-flex items-center justify-center py-1.5 px-2.5 rounded-xl border border-border-light bg-surface-cardLight text-xs font-anek font-semibold text-secondary-light hover:text-[#825A23] transition-colors"
                                         >
                                           <span>{t('চেম্বার', 'Chamber')}</span>
                                         </Link>
@@ -1527,7 +1543,7 @@ function AskContent() {
                             ) : (
                               <div className="pt-2 border-t border-border-light/50 flex items-center justify-between gap-2 text-xs font-hind">
                                 <span className="text-secondary-light flex items-center gap-1.5">
-                                  <Scale className="h-3.5 w-3.5 text-[#9A6F32]" />
+                                  <Scale className="h-3.5 w-3.5 text-[#825A23]" />
                                   <span>{t('আইনজীবী দরকার? টাকা না থাকলে ১৬৬৯৯।', "Need a lawyer? Can't afford one? Call 16699.")}</span>
                                 </span>
                                 <Link
@@ -1563,7 +1579,7 @@ function AskContent() {
                             <div className="flex items-center gap-2">
                               {turn.result.groundingLevel === 'general_guidance' ? (
                                 <span
-                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200"
                                   title={t(
                                     'আমাদের যাচাই-করা আইনের তালিকায় এ বিষয়ের নির্দিষ্ট ধারা নেই। এটি সাধারণ তথ্য; সিদ্ধান্তের আগে 16699 নম্বরে বিনামূল্যে আইনি সহায়তা নিন।',
                                     'Our verified law list has no specific section for this. This is general information; call 16699 for free legal aid before acting.'
@@ -1573,12 +1589,12 @@ function AskContent() {
                                   <span>{t('সাধারণ তথ্য — নির্দিষ্ট ধারা পাওয়া যায়নি', 'General guidance — no specific law section found')}</span>
                                 </span>
                               ) : turn.result.engineProvenance === 'online_meta' ? (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-800 border border-blue-200">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
                                   <Cpu className="h-3 w-3" />
                                   <span>{t('এআই-সহায়িত, যাচাই-করা আইনের ধারা থেকে', 'AI-assisted, checked against verified law')}</span>
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
                                   <BookmarkCheck className="h-3 w-3" />
                                   <span>{t('যাচাইকৃত সংবিধিবদ্ধ নির্দেশিকা', 'Verified statutory guidance')}</span>
                                 </span>
@@ -1731,7 +1747,7 @@ function AskContent() {
 
                                 return (
                                   <div className="flex flex-wrap items-center gap-2 pt-1.5">
-                                    <span className="text-[11px] font-hind text-secondary-light flex items-center gap-1">
+                                    <span className="text-xs font-hind text-secondary-light flex items-center gap-1">
                                       <Shield className="h-3 w-3 text-accent-light" />
                                       {t('আইনি উৎস ও ধারা:', 'Statutory Sources:')}
                                     </span>
@@ -1820,7 +1836,7 @@ function AskContent() {
                                       {offer.description}
                                     </p>
                                     {offer.missingDetails && offer.missingDetails.length > 0 && (
-                                      <p className="text-[11px] text-secondary-light/90 font-hind pt-1">
+                                      <p className="text-xs text-secondary-light/90 font-hind pt-1">
                                         <span className="font-semibold">{t('প্রয়োজনীয় তথ্য: ', 'Details needed: ')}</span>
                                         {offer.missingDetails.join(' • ')}
                                       </p>
@@ -1845,14 +1861,14 @@ function AskContent() {
                             <div className="pt-3 border-t border-border-light/70 space-y-3">
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
-                                  <Scale className="h-4 w-4 text-[#9A6F32]" />
+                                  <Scale className="h-4 w-4 text-[#825A23]" />
                                   <span className="font-anek font-bold text-xs sm:text-sm text-primary-light">
                                     {t('আপনার ঘটনার সাথে মেলে এমন আইনজীবী:', 'Advocates matched to your situation:')}
                                   </span>
                                 </div>
                                 <Link
                                   href="/lawyers"
-                                  className="text-xs text-[#9A6F32] font-bold hover:underline font-anek inline-flex items-center gap-1"
+                                  className="text-xs text-[#825A23] font-bold hover:underline font-anek inline-flex items-center gap-1"
                                 >
                                   <span>{t('সব দেখুন', 'View All')}</span>
                                   <ArrowRight className="h-3 w-3" />
@@ -1867,10 +1883,10 @@ function AskContent() {
                                   >
                                     <div className="space-y-1">
                                       <div className="flex items-center justify-between gap-1.5">
-                                        <span className="text-[10px] font-bold font-anek px-2 py-0.5 rounded-full bg-[#9A6F32]/15 text-[#9A6F32]">
+                                        <span className="text-xs font-bold font-anek px-2 py-0.5 rounded-full bg-[#9A6F32]/15 text-[#825A23]">
                                           {lawyer.district}
                                         </span>
-                                        <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-0.5">
+                                        <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-0.5">
                                           <CheckCircle2 className="h-3 w-3" />
                                           <span>{t('সনদ যাচাইকৃত', 'Verified')}</span>
                                         </span>
@@ -1879,10 +1895,10 @@ function AskContent() {
                                       <h5 className="font-anek font-bold text-xs sm:text-sm text-[#231F1C] dark:text-[#F1EDE1] leading-snug">
                                         {lang === 'bn' ? lawyer.nameBn : lawyer.nameEn}
                                       </h5>
-                                      <p className="text-[11px] text-[#5A534A] dark:text-[#B5ADA3] font-hind truncate">
+                                      <p className="text-xs text-[#5A534A] dark:text-[#B5ADA3] font-hind truncate">
                                         {lawyer.barCouncilId} • {lawyer.experienceYears}+ {t('বছর অভিজ্ঞতা', 'yrs exp')}
                                       </p>
-                                      <p className="text-[11px] text-[#5A534A] dark:text-[#B5ADA3] font-hind line-clamp-1">
+                                      <p className="text-xs text-[#5A534A] dark:text-[#B5ADA3] font-hind line-clamp-1">
                                         📍 {lang === 'bn' ? lawyer.chamberAddressBn : lawyer.chamberAddressEn}
                                       </p>
                                     </div>
@@ -1890,14 +1906,14 @@ function AskContent() {
                                     <div className="pt-2 border-t border-border-light/60 flex items-center gap-2">
                                       <a
                                         href={`tel:${lawyer.phone}`}
-                                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#9A6F32] text-white text-[11px] font-anek font-bold hover:bg-[#855D28] transition-colors shadow-2xs active-press"
+                                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#825A23] text-white text-xs font-anek font-bold hover:bg-[#6E4B1C] transition-colors shadow-2xs active-press"
                                       >
                                         <Phone className="h-3 w-3" />
                                         <span>{t('সরাসরি কল', 'Call')} ({lawyer.phone})</span>
                                       </a>
                                       <Link
                                         href={`/lawyers?district=${encodeURIComponent(lawyer.district)}`}
-                                        className="inline-flex items-center justify-center py-1.5 px-2.5 rounded-xl border border-border-light bg-surface-cardLight text-[11px] font-anek font-semibold text-secondary-light hover:text-[#9A6F32] transition-colors"
+                                        className="inline-flex items-center justify-center py-1.5 px-2.5 rounded-xl border border-border-light bg-surface-cardLight text-xs font-anek font-semibold text-secondary-light hover:text-[#825A23] transition-colors"
                                       >
                                         <span>{t('চেম্বার', 'Chamber')}</span>
                                       </Link>
@@ -1909,7 +1925,7 @@ function AskContent() {
                           ) : (
                             <div className="pt-3 border-t border-border-light/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#9A6F32]/5 border border-[#9A6F32]/20">
                               <div className="flex items-start sm:items-center gap-2.5">
-                                <Scale className="h-4 w-4 text-[#9A6F32] shrink-0 mt-0.5 sm:mt-0" />
+                                <Scale className="h-4 w-4 text-[#825A23] shrink-0 mt-0.5 sm:mt-0" />
                                 <div className="text-xs font-hind">
                                   <span className="font-bold text-[#231F1C] dark:text-[#F1EDE1] block sm:inline mr-1.5 font-anek">
                                     {t('আইনজীবী দরকার?', 'Need a lawyer?')}
@@ -1922,7 +1938,7 @@ function AskContent() {
 
                               <Link
                                 href="/lawyers"
-                                className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#9A6F32]/30 bg-surface-cardLight text-xs font-anek font-bold text-[#9A6F32] hover:bg-[#9A6F32] hover:text-white transition-all shadow-2xs"
+                                className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#9A6F32]/30 bg-surface-cardLight text-xs font-anek font-bold text-[#825A23] hover:bg-[#825A23] hover:text-white transition-all shadow-2xs"
                               >
                                 <span>{t('আইনি সাহায্য', 'Legal help')}</span>
                                 <ArrowRight className="h-3 w-3" />
@@ -1956,7 +1972,7 @@ function AskContent() {
         <div className="fixed bottom-[calc(3.85rem+env(safe-area-inset-bottom,0px))] lg:bottom-0 left-0 right-0 z-30 pointer-events-none pb-1 md:pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 bg-gradient-to-t from-bg-light/95 via-bg-light/80 to-transparent">
           <div className="max-w-3xl mx-auto px-2.5 sm:px-4 w-full pointer-events-auto">
             {/* Docked Asking Card */}
-            <div className="rounded-2xl sm:rounded-3xl border border-zinc-200/90 bg-white/95 backdrop-blur-md shadow-xl transition-all focus-within:border-zinc-400 focus-within:ring-2 focus-within:ring-black/5 p-2 sm:p-2.5">
+            <div className="rounded-2xl sm:rounded-3xl border border-zinc-200/90 bg-white/95 backdrop-blur-md shadow-xl transition-all focus-within:border-accent-light focus-within:ring-2 focus-within:ring-accent-light/30 p-2 sm:p-2.5">
               <div className="flex items-end gap-1.5 sm:gap-2">
                 {/* Quick Action: Start New Case */}
                 <button
@@ -1989,7 +2005,7 @@ function AskContent() {
                       'অনুসরণমূলক প্রশ্ন বা তথ্য লিখুন...',
                       'Write a follow-up question or inquiry...'
                     )}
-                    className="w-full resize-none border-none bg-transparent px-2.5 py-1.5 text-base sm:text-sm text-primary-light placeholder:text-secondary-light/60 focus:outline-none min-h-[38px] max-h-[140px] leading-relaxed"
+                    className="w-full resize-none border-none bg-transparent px-2.5 py-1.5 text-base sm:text-sm text-primary-light placeholder:text-secondary-light/80 focus:outline-none min-h-[38px] max-h-[140px] leading-relaxed"
                   />
                 </div>
 
@@ -1998,7 +2014,7 @@ function AskContent() {
                   type="button"
                   disabled={status === 'submitted' || status === 'finding_sources' || !input.trim()}
                   onClick={() => handleAsk()}
-                  className={`h-9 w-9 sm:h-9.5 sm:w-9.5 rounded-full flex items-center justify-center transition-all shrink-0 ${
+                  className={`tap-target h-9 w-9 sm:h-9.5 sm:w-9.5 rounded-full flex items-center justify-center transition-all shrink-0 ${
                     status === 'submitted' || status === 'finding_sources' || !input.trim()
                       ? 'bg-zinc-100 text-zinc-400 border border-zinc-200 cursor-not-allowed'
                       : 'bg-black text-white hover:bg-zinc-800 shadow-md hover:shadow-lg active:scale-95 cursor-pointer'
@@ -2015,12 +2031,12 @@ function AskContent() {
               </div>
 
               {/* Sleek Context & Quota Row */}
-              <div className="flex items-center justify-between pt-1.5 mt-1 border-t border-zinc-200/60 px-1 text-[11px] text-zinc-500">
+              <div className="flex items-center justify-between pt-1.5 mt-1 border-t border-zinc-200/60 px-1 text-xs text-zinc-500">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={fetchHistory}
-                    className="inline-flex items-center gap-1 font-hind text-zinc-500 hover:text-black transition-colors cursor-pointer text-[11px] group"
+                    className="inline-flex items-center gap-1 font-hind text-zinc-500 hover:text-black transition-colors cursor-pointer text-xs group"
                   >
                     <History className="h-3 w-3 text-zinc-500 group-hover:text-black" />
                     <span>{t('ইতিহাস', 'History')}</span>
@@ -2033,7 +2049,7 @@ function AskContent() {
                         setQuotaModalOpen(true);
                       }
                     }}
-                    className={`font-hind text-[10px] sm:text-[11px] transition-colors ${
+                    className={`font-hind text-xs sm:text-xs transition-colors ${
                       remainingQuestions <= 0
                         ? 'text-amber-600 dark:text-amber-400 font-bold hover:underline cursor-pointer'
                         : 'text-secondary-light/80'
@@ -2045,7 +2061,7 @@ function AskContent() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="hidden md:inline text-[10px] text-secondary-light/60 font-hind">
+                  <span className="hidden md:inline text-xs text-secondary-light/80 font-hind">
                     {t('Shift+Enter নতুন লাইনের জন্য', 'Shift+Enter for newline')}
                   </span>
                 </div>
@@ -2053,7 +2069,7 @@ function AskContent() {
             </div>
 
             {/* Discreet Disclaimer below dock (Desktop only) */}
-            <p className="text-center text-[9px] sm:text-[10px] text-secondary-light/60 font-hind mt-1.5 hidden md:block">
+            <p className="text-center text-xs sm:text-xs text-secondary-light/80 font-hind mt-1.5 hidden md:block">
               {t(
                 'MyLaws সরকারি গেজেট ও সংবিধিবদ্ধ আইন বিশ্লেষণ করে। আদালত বা আনুষ্ঠানিক ওকালতির জন্য মূল গেজেট যাচাই করুন।',
                 'MyLaws analyzes official statutory gazettes. Verify official legal gazettes for formal court proceedings.'
@@ -2102,7 +2118,7 @@ function AskContent() {
                     <h3 className="font-cinzel text-xs font-bold tracking-wider text-primary-light">
                       {t('কথোপকথনের ইতিহাস', 'CONVERSATION HISTORY')}
                     </h3>
-                    <p className="text-[10px] text-secondary-light font-hind">
+                    <p className="text-xs text-secondary-light font-hind">
                       {t('স্থানীয় ও ক্লাউড সংরক্ষিত সংবেদনশীল তথ্য নিয়ন্ত্রণ', 'Manage locally & cloud saved inquiries')}
                     </p>
                   </div>
@@ -2125,7 +2141,7 @@ function AskContent() {
               {privacyMessage && (
                 <div className="mt-3 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs flex items-center gap-2 animate-in fade-in duration-200">
                   <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-                  <span className="font-medium font-hind text-[11px] leading-snug">{privacyMessage}</span>
+                  <span className="font-medium font-hind text-xs leading-snug">{privacyMessage}</span>
                 </div>
               )}
 
@@ -2145,7 +2161,7 @@ function AskContent() {
                 >
                   <Laptop className="h-3.5 w-3.5 text-zinc-700" />
                   <span>{t('এই ডিভাইসে সংরক্ষিত', 'Locally Saved')}</span>
-                  <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-zinc-100 text-zinc-800 font-bold">
+                  <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-zinc-100 text-zinc-800 font-bold">
                     {localConversations.length}
                   </span>
                 </button>
@@ -2168,7 +2184,7 @@ function AskContent() {
                   <Cloud className="h-3.5 w-3.5 text-zinc-700" />
                   <span>{t('ক্লাউড সিঙ্ক', 'Cloud Sync')}</span>
                   {historyItems.length > 0 && (
-                    <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-zinc-100 text-zinc-800 font-bold">
+                    <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-zinc-100 text-zinc-800 font-bold">
                       {historyItems.length}
                     </span>
                   )}
@@ -2265,7 +2281,7 @@ function AskContent() {
                       <p className="text-xs font-bold text-primary-light mb-1">
                         {t('কোনো সংরক্ষিত আলোচনা নেই', 'No Saved Conversations')}
                       </p>
-                      <p className="text-[11px] text-secondary-light max-w-xs leading-relaxed font-hind">
+                      <p className="text-xs text-secondary-light max-w-xs leading-relaxed font-hind">
                         {t(
                           'আপনার সকল আইনি অনুসন্ধান ও ফলো-আপ এই ব্রাউজারে সম্পূর্ণ ব্যক্তিগতভাবে সংরক্ষিত থাকে।',
                           'Your inquiries and follow-ups are automatically saved privately in this browser.'
@@ -2301,7 +2317,7 @@ function AskContent() {
                               : 'border-border-light bg-surface-cardLight hover:border-zinc-400 hover:shadow-2xs'
                           }`}
                         >
-                          <div className="flex items-center justify-between text-[11px]">
+                          <div className="flex items-center justify-between text-xs">
                             <div className="flex items-center gap-2">
                               {isSelectMode && (
                                 <div
@@ -2332,7 +2348,7 @@ function AskContent() {
                                   )}
                                 </span>
                                 <span>•</span>
-                                <span className="font-mono text-[10px]">
+                                <span className="font-mono text-xs">
                                   {conv.turns.length} {t('বার্তা', 'msgs')}
                                 </span>
                               </div>
@@ -2340,7 +2356,7 @@ function AskContent() {
 
                             <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
                               {isActive && !isSelectMode && (
-                                <span className="rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.2 text-[9px] font-bold">
+                                <span className="rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.2 text-xs font-bold">
                                   {t('বর্তমান', 'Current')}
                                 </span>
                               )}
@@ -2363,7 +2379,7 @@ function AskContent() {
                           </p>
 
                           {lastAssistantTurn && (
-                            <p className="text-[11px] text-secondary-light line-clamp-2 font-hind italic">
+                            <p className="text-xs text-secondary-light line-clamp-2 font-hind italic">
                               &ldquo;
                               {lastAssistantTurn.result?.problemSummary?.understanding ||
                                 lastAssistantTurn.result?.followUpResponse?.directAnswer ||
@@ -2415,7 +2431,7 @@ function AskContent() {
                             handleAsk(item.question);
                           }}
                         >
-                          <div className="flex items-center justify-between text-[10px] text-secondary-light">
+                          <div className="flex items-center justify-between text-xs text-secondary-light">
                             <div className="flex items-center gap-2">
                               {isSelectMode && (
                                 <div
@@ -2444,7 +2460,7 @@ function AskContent() {
                             </div>
 
                             <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                              <span className="uppercase text-[9px] px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-800 font-cinzel font-semibold">
+                              <span className="uppercase text-xs px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-800 font-cinzel font-semibold">
                                 {item.engineProvenance}
                               </span>
                               {!isSelectMode && (
@@ -2486,7 +2502,7 @@ function AskContent() {
                 <span>{t('নতুন আলোচনা শুরু করুন', 'Start New Conversation')}</span>
               </button>
 
-              <span className="text-[10px] text-secondary-light/80 font-mono">
+              <span className="text-xs text-secondary-light/80 font-mono">
                 {localConversations.length} {t('টি সংরক্ষিত', 'saved locally')}
               </span>
             </div>
@@ -2511,7 +2527,7 @@ function AskContent() {
                 <h4 className="font-bold text-sm text-primary-light">
                   {t('সকল সংবেদনশীল তথ্য মুছবেন?', 'Wipe All Sensitive Data?')}
                 </h4>
-                <p className="text-[10px] text-secondary-light font-hind">
+                <p className="text-xs text-secondary-light font-hind">
                   {t('ডিভাইস ও ক্লাউড উভয় স্থান থেকে স্থায়ীভাবে মুছে যাবে।', 'Permanently purges from both local device and cloud.')}
                 </p>
               </div>
@@ -2574,9 +2590,5 @@ function AskContent() {
 }
 
 export default function AskPage() {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-bg-light" />}>
-      <AskContent />
-    </Suspense>
-  );
+  return <AskContent />;
 }

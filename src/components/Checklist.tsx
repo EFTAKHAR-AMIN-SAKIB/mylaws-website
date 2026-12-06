@@ -97,7 +97,7 @@ export function Checklist({
                   </div>
 
                   {/* Conditions & Badges */}
-                  <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs">
                     {step.condition && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-surface-light border border-border-light text-secondary-light">
                         <HelpCircle className="h-3 w-3 text-secondary-light/80" />
@@ -134,7 +134,7 @@ export function Checklist({
 
                   {/* Evidence lists */}
                   {(step.requiredDocuments?.length || step.helpfulEvidence?.length) ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-[11px] text-secondary-light border-t border-border-light/60">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-xs text-secondary-light border-t border-border-light/60">
                       {step.requiredDocuments && step.requiredDocuments.length > 0 && (
                         <div>
                           <span className="font-semibold text-primary-light">
@@ -190,19 +190,19 @@ export function Checklist({
               <span className="font-semibold text-primary-light font-anek">
                 {t('আপনি এখন যে পদক্ষেপ নিবেন:', 'Immediate Steps You Should Take:')}
               </span>
-              <span className="text-[11px] font-normal text-secondary-light font-hind hidden sm:inline-block">
+              <span className="text-xs font-normal text-secondary-light font-hind hidden sm:inline-block">
                 • {steps.length} {t('টি পদক্ষেপ', 'actionable steps')}
               </span>
             </div>
 
             <div className="flex items-center gap-2 text-accent-light shrink-0">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-hind font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-hind font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
                 {completedCount} / {steps.length} {t('সম্পন্ন', 'completed')}
               </span>
-              <span className="text-[11px] font-hind font-semibold group-open:hidden hidden sm:inline">
+              <span className="text-xs font-hind font-semibold group-open:hidden hidden sm:inline">
                 {t('দেখুন', 'Expand')}
               </span>
-              <span className="text-[11px] font-hind font-semibold hidden group-open:inline">
+              <span className="text-xs font-hind font-semibold hidden group-open:inline">
                 {t('সংক্ষেপ করুন', 'Collapse')}
               </span>
               <ChevronDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-180" />
@@ -282,7 +282,7 @@ export function Checklist({
                   </label>
 
                   {/* Conditions & Badges */}
-                  <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
                     {step.condition && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-bg-light dark:bg-bg-dark border border-border-light dark:border-border-dark text-secondary-light dark:text-secondary-dark">
                         <HelpCircle className="h-3 w-3" />
@@ -316,7 +316,7 @@ export function Checklist({
 
                   {/* Evidence lists */}
                   {(step.requiredDocuments?.length || step.helpfulEvidence?.length) ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-[11px] text-secondary-light dark:text-secondary-dark border-t border-border-light/60 dark:border-border-dark/60">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-xs text-secondary-light dark:text-secondary-dark border-t border-border-light/60 dark:border-border-dark/60">
                       {step.requiredDocuments && step.requiredDocuments.length > 0 && (
                         <div>
                           <span className="font-semibold text-primary-light dark:text-primary-dark">

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Anek_Bangla, Cinzel, Hind_Siliguri, Inter } from 'next/font/google';
 import React, { Suspense } from 'react';
 import './globals.css';
 import { AppProvider } from '@/components/AppContext';
@@ -6,12 +7,19 @@ import { AuthProvider } from '@/components/AuthContext';
 import { AuthModal } from '@/components/AuthModal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NavigationProgressBar } from '@/components/NavigationProgressBar';
+import { LANG_BOOT_SCRIPT } from '@/lib/langBoot';
 
+// Self-hosted at build time (next/font): no request to Google from the browser, no render-blocking CSS.
+// Anek Bangla (headings, the LCP element) and Hind Siliguri (body) are preloaded; Cinzel and Inter are not.
+const anek = Anek_Bangla({ subsets: ['bengali', 'latin'], variable: '--font-anek', display: 'swap' });
+const hind = Hind_Siliguri({ subsets: ['bengali', 'latin'], weight: ['400', '500', '600', '700'], variable: '--font-hind', display: 'swap' });
+const cinzel = Cinzel({ subsets: ['latin'], variable: '--font-cinzel', display: 'swap', preload: false });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', preload: false });
+
+// No maximum-scale or user-scalable=no: people must be able to zoom (WCAG 1.4.4).
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: 'cover',
   themeColor: '#F1EDE1',
 };
@@ -47,7 +55,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${anek.variable} ${hind.variable} ${cinzel.variable} ${inter.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
+      </head>
       <body className="min-h-screen bg-bg-light text-primary-light transition-colors duration-200 relative selection:bg-accent-light/20 selection:text-primary-light">
         <AppProvider>
           <AuthProvider>

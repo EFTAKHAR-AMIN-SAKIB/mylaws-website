@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useApp } from './AppContext';
+import { useEscapeKey } from '@/lib/useEscapeKey';
 import { useAuth } from './AuthContext';
 import { BrandLogo } from './BrandLogo';
 import {
@@ -36,6 +37,12 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const closeMenus = React.useCallback(() => {
+    setMobileOpen(false);
+    setMobileProfileOpen(false);
+    setUserDropdownOpen(false);
+  }, []);
+  useEscapeKey(mobileOpen || mobileProfileOpen || userDropdownOpen, closeMenus);
   const [recentQueries, setRecentQueries] = useState<SavedUserQuery[]>([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [storedConversationCount, setStoredConversationCount] = useState(0);
@@ -145,7 +152,7 @@ export function Header() {
           {/* Mobile Slide-Over Drawer Trigger (Positioned on left like ChatGPT / Claude) */}
           <button
             onClick={() => setMobileOpen(true)}
-            className="lg:hidden p-2 -ml-1 rounded-xl text-primary-light hover:bg-border-light/40 active-press transition-all"
+            className="tap-target lg:hidden p-2 -ml-1 rounded-xl text-primary-light hover:bg-border-light/40 active-press transition-all"
             aria-label="Open Navigation Drawer"
           >
             <Menu className="h-6 w-6 text-primary-light" />
@@ -168,13 +175,13 @@ export function Header() {
                     : 'font-cinzel text-xs tracking-[0.18em] uppercase'
                 } ${
                   isActive
-                    ? 'text-[#9A6F32] font-bold'
+                    ? 'text-[#825A23] font-bold'
                     : 'text-[#6E665A] dark:text-[#A89F91] hover:text-[#231F1C] dark:hover:text-[#F1EDE1]'
                 }`}
               >
                 {link.label}
                 {isActive && (
-                  <span className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#9A6F32]" />
+                  <span className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#825A23]" />
                 )}
               </Link>
             );
@@ -193,7 +200,7 @@ export function Header() {
             <span className="relative z-10 flex items-center gap-1.5">
               <Smartphone className="h-3.5 w-3.5 text-zinc-800 group-hover:scale-110 transition-transform shrink-0" />
               <span className="text-zinc-900 font-bold">{t('GET APP', 'GET APP')}</span>
-              <span className="ml-1 rounded px-1.5 py-0.5 text-[9px] font-bold tracking-tight bg-black text-white shadow-2xs">
+              <span className="ml-1 rounded px-1.5 py-0.5 text-xs font-bold tracking-tight bg-black text-white shadow-2xs">
                 APK
               </span>
             </span>
@@ -204,7 +211,8 @@ export function Header() {
             onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-zinc-200/80 bg-white/70 hover:bg-white text-zinc-700 hover:border-zinc-400 hover:text-black transition-all shadow-2xs cursor-pointer"
             title={lang === 'bn' ? 'Switch to English' : 'বাংলা সংস্করণে যান'}
-            aria-label={lang === 'bn' ? 'Switch to English' : 'Switch to Bangla'}
+            // The accessible name starts with the visible word (WCAG 2.5.3, label in name).
+            aria-label={lang === 'bn' ? 'English: switch language' : 'বাংলা: ভাষা পরিবর্তন'}
           >
             <Globe className="h-3.5 w-3.5 text-zinc-700" />
             <span className={lang === 'bn' ? 'font-cinzel text-xs font-semibold tracking-wider' : 'font-hind font-semibold text-xs'}>
@@ -217,7 +225,7 @@ export function Header() {
           {lang === 'bn' && (
             <button
               onClick={() => setNumerals(numerals === 'bangla' ? 'latin' : 'bangla')}
-              className="min-h-[32px] min-w-[44px] px-2 py-1.5 text-xs font-hind font-semibold rounded-lg border border-zinc-200/80 bg-white/70 hover:bg-white text-zinc-700 hover:border-zinc-400 transition-all shadow-2xs cursor-pointer"
+              className="tap-target min-h-[32px] min-w-[44px] px-2 py-1.5 text-xs font-hind font-semibold rounded-lg border border-zinc-200/80 bg-white/70 hover:bg-white text-zinc-700 hover:border-zinc-400 transition-all shadow-2xs cursor-pointer"
               title={numerals === 'bangla' ? 'সংখ্যা ইংরেজি অঙ্কে দেখান (123)' : 'সংখ্যা বাংলা অঙ্কে দেখান (১২৩)'}
               aria-label={numerals === 'bangla' ? 'Show numbers as 123' : 'Show numbers as ১২৩'}
               aria-pressed={numerals === 'bangla'}
@@ -258,14 +266,14 @@ export function Header() {
                           className="h-5 w-5 rounded-full object-cover shrink-0"
                         />
                       ) : (
-                        <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0B57D0] text-[10px] font-bold text-white uppercase shrink-0">
+                        <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0B57D0] text-xs font-bold text-white uppercase shrink-0">
                           {userDisplayName.charAt(0)}
                         </div>
                       )}
                       <span className="font-bold text-xs uppercase tracking-wider font-cinzel text-primary-light max-w-[100px] truncate">
                         {userDisplayName}
                       </span>
-                      <span className="rounded-md bg-[#FDE68A]/70 dark:bg-amber-900/40 px-1.5 py-0.5 text-[10px] font-bold font-mono text-[#92400E] dark:text-amber-200">
+                      <span className="rounded-md bg-[#FDE68A]/70 dark:bg-amber-900/40 px-1.5 py-0.5 text-xs font-bold font-mono text-[#92400E] dark:text-amber-200">
                         {formattedRemaining}/{formattedDailyLimit}
                       </span>
                       <ChevronDown className="h-3 w-3 text-secondary-light" />
@@ -278,12 +286,12 @@ export function Header() {
                           <p className="text-xs font-bold text-primary-light truncate">
                             {userDisplayName}
                           </p>
-                          <p className="text-[11px] text-secondary-light truncate">
+                          <p className="text-xs text-secondary-light truncate">
                             {user.email}
                           </p>
                           {/* Daily Quota Indicator */}
                           <div className="mt-2.5 rounded-lg border border-amber-600/20 bg-amber-500/10 p-2 text-xs">
-                            <div className="flex items-center justify-between text-[11px] font-semibold text-amber-900 dark:text-amber-200">
+                            <div className="flex items-center justify-between text-xs font-semibold text-amber-900 dark:text-amber-200">
                               <span className="flex items-center gap-1">
                                 <Sparkles className="h-3 w-3 text-amber-600" />
                                 {t('দৈনিক এআই কোটা', 'Daily AI Quota')}
@@ -317,7 +325,7 @@ export function Header() {
                               <span className="font-medium">{t('কথোপকথনের ইতিহাস', 'Conversation History')}</span>
                             </div>
                             {storedConversationCount > 0 && (
-                              <span className="rounded-full bg-zinc-200/80 px-1.5 py-0.2 text-[10px] font-mono font-bold text-zinc-800">
+                              <span className="rounded-full bg-zinc-200/80 px-1.5 py-0.2 text-xs font-mono font-bold text-zinc-800">
                                 {storedConversationCount}
                               </span>
                             )}
@@ -370,11 +378,12 @@ export function Header() {
           {/* Mobile Language Switcher */}
           <button
             onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-            className={`flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-border-light bg-surface-light text-secondary-light hover:border-accent-light hover:text-primary-light active-press transition-all shadow-2xs ${
+            className={`tap-target flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-border-light bg-surface-light text-secondary-light hover:border-accent-light hover:text-primary-light active-press transition-all shadow-2xs ${
               lang === 'bn' ? 'font-cinzel font-semibold' : 'font-hind font-bold'
             }`}
             title={lang === 'bn' ? 'Switch to English' : 'বাংলা সংস্করণে পরিবর্তন করুন'}
-            aria-label={lang === 'bn' ? 'Switch to English' : 'Switch to Bangla'}
+            // The accessible name starts with the visible word (WCAG 2.5.3, label in name).
+            aria-label={lang === 'bn' ? 'English: switch language' : 'বাংলা: ভাষা পরিবর্তন'}
           >
             <Globe className="h-3 w-3 text-accent-light shrink-0" />
             <span>{lang === 'bn' ? 'English' : 'বাংলা'}</span>
@@ -407,7 +416,7 @@ export function Header() {
           ) : (
             <Link
               href="/login"
-              className="px-2.5 py-1 text-[11px] font-cinzel rounded-lg border border-amber-800/40 bg-amber-500/10 text-amber-900 font-bold active-press"
+              className="tap-target px-2.5 py-1 text-xs font-cinzel rounded-lg border border-amber-800/40 bg-amber-500/10 text-amber-900 font-bold active-press"
             >
               {t('লগইন', 'LOGIN')}
             </Link>
@@ -458,7 +467,7 @@ export function Header() {
 
               {/* Navigation Menu */}
               <div className="space-y-1">
-                <span className="text-[10px] font-cinzel font-bold tracking-widest text-secondary-light/70 uppercase px-2 block">
+                <span className="text-xs font-cinzel font-bold tracking-widest text-secondary-light/80 uppercase px-2 block">
                   {t('প্রধান পাতা সমূহ', 'NAVIGATION')}
                 </span>
                 {navLinks.map((link) => {
@@ -498,7 +507,7 @@ export function Header() {
                       {t('অফলাইন অ্যাপ', 'GET APP')}
                     </span>
                   </div>
-                  <span className="rounded px-1.5 py-0.5 text-[9px] font-bold tracking-tight bg-accent-light/15 text-accent-light border border-accent-light/30">
+                  <span className="rounded px-1.5 py-0.5 text-xs font-bold tracking-tight bg-accent-light/15 text-accent-light border border-accent-light/30">
                     v1.1 APK
                   </span>
                 </Link>
@@ -508,7 +517,7 @@ export function Header() {
               {user && (
                 <div className="space-y-2 pt-2 border-t border-border-light/70">
                   <div className="flex items-center justify-between px-2">
-                    <span className="text-[10px] font-cinzel font-bold tracking-widest text-secondary-light/70 uppercase">
+                    <span className="text-xs font-cinzel font-bold tracking-widest text-secondary-light/80 uppercase">
                       {t('সাম্প্রতিক প্রশ্ন', 'RECENT QUESTIONS')}
                     </span>
                     <button
@@ -521,7 +530,7 @@ export function Header() {
                           router.push('/ask?openHistory=1');
                         }
                       }}
-                      className="text-[10px] text-zinc-800 font-hind font-semibold hover:underline cursor-pointer"
+                      className="text-xs text-zinc-800 font-hind font-semibold hover:underline cursor-pointer"
                     >
                       {t('সব দেখুন', 'View All')}
                     </button>
@@ -533,7 +542,7 @@ export function Header() {
                         {t('লোড হচ্ছে...', 'Loading...')}
                       </div>
                     ) : recentQueries.length === 0 ? (
-                      <div className="p-2 text-[11px] text-secondary-light font-hind italic">
+                      <div className="p-2 text-xs text-secondary-light font-hind italic">
                         {t('কোনো পূর্ববর্তী প্রশ্ন নেই', 'No previous queries yet')}
                       </div>
                     ) : (
@@ -545,7 +554,7 @@ export function Header() {
                           className="flex items-start gap-2 p-2 rounded-lg text-xs text-primary-light hover:bg-bg-light transition-colors"
                         >
                           <Clock className="h-3.5 w-3.5 shrink-0 text-accent-light/80 mt-0.5" />
-                          <span className="line-clamp-1 font-hind text-[11px]">{item.question}</span>
+                          <span className="line-clamp-1 font-hind text-xs">{item.question}</span>
                         </Link>
                       ))
                     )}
@@ -556,12 +565,12 @@ export function Header() {
 
             {/* Drawer Footer */}
             <div className="p-4 border-t border-border-light/80 bg-bg-light/40 space-y-3">
-              <div className="flex items-center justify-between text-[11px] text-secondary-light">
+              <div className="flex items-center justify-between text-xs text-secondary-light">
                 <span className="flex items-center gap-1 font-hind">
                   <ShieldCheck className="h-3.5 w-3.5 text-accent-light" />
                   <span>{t('বাংলাদেশ কোড সমর্থিত', 'Bangladesh Code')}</span>
                 </span>
-                <span className="font-cinzel text-[10px]">v1.0.0</span>
+                <span className="font-cinzel text-xs">v1.0.0</span>
               </div>
             </div>
           </div>
@@ -626,7 +635,7 @@ export function Header() {
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-bold text-primary-light truncate">{userDisplayName}</p>
                     <p className="text-xs text-secondary-light truncate">{user.email}</p>
-                    <span className="inline-flex items-center gap-1 text-[10px] text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full border border-emerald-300 font-semibold mt-1">
+                    <span className="inline-flex items-center gap-1 text-xs text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full border border-emerald-300 font-semibold mt-1">
                       <ShieldCheck className="h-3 w-3 text-emerald-700" />
                       <span>{t('অনুমোদিত নাগরিক আইডি', 'Verified Citizen Account')}</span>
                     </span>
@@ -650,7 +659,7 @@ export function Header() {
                       style={{ width: `${Math.min(100, Math.max(0, (remainingQuota / dailyLimit) * 100))}%` }}
                     />
                   </div>
-                  <p className="text-[10px] text-secondary-light/80 mt-1.5 font-hind">
+                  <p className="text-xs text-secondary-light/80 mt-1.5 font-hind">
                     {t(
                       'প্রতিদিন রাত ১২:০০ টায় দৈনিক প্রশ্ন কোটা স্বয়ংক্রিয়ভাবে নবায়ন হয়।',
                       'Daily inquiry allowance refreshes automatically at midnight.'

@@ -106,7 +106,7 @@ export function LegalReasoningIndicator() {
               <span>{current.title}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold font-hind bg-accent-light/10 text-accent-light border border-accent-light/30">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold font-hind bg-accent-light/10 text-accent-light border border-accent-light/30">
               <span className="h-1.5 w-1.5 rounded-full bg-accent-light animate-ping" />
               {current.statute}
             </span>
@@ -134,7 +134,7 @@ export function LegalReasoningIndicator() {
                 />
               </div>
             ))}
-            <span className="text-[10px] font-mono text-secondary-light/70 ml-1">
+            <span className="text-xs font-mono text-secondary-light/80 ml-1">
               {activeStep + 1}/4
             </span>
           </div>

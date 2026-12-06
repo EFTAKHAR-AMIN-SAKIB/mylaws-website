@@ -76,6 +76,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   };
 
+  // Screen readers and fonts follow the page language; the inline script in layout.tsx sets it before
+  // first paint and hides the page only while a Bangla page would otherwise flash in English.
+  useEffect(() => {
+    if (!mounted) return;
+    document.documentElement.lang = lang;
+    document.documentElement.classList.remove('lang-pending');
+  }, [lang, mounted]);
+
   const num = (text: string | null | undefined): string => formatDigits(text, lang, numerals);
 
   const setLang = (newLang: Lang) => {
@@ -95,7 +103,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AppContext.Provider value={{ lang, setLang, theme: 'light', toggleTheme, t, numerals, setNumerals, saveHistory, setSaveHistory, num }}>
-      <div className={mounted ? '' : 'invisible'}>{children}</div>
+      {children}
     </AppContext.Provider>
   );
 }

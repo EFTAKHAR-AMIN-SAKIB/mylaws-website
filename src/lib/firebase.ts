@@ -1,5 +1,13 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, Auth } from 'firebase/auth';
+import {
+  Auth,
+  GoogleAuthProvider,
+  browserLocalPersistence,
+  browserSessionPersistence,
+  getAuth,
+  indexedDBLocalPersistence,
+  initializeAuth,
+} from 'firebase/auth';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -19,8 +27,23 @@ export function getFirebaseApp(): FirebaseApp {
   return initializeApp(firebaseConfig);
 }
 
+let authInstance: Auth | null = null;
+
+// initializeAuth without a popupRedirectResolver: getAuth() would load Google's gapi iframe
+// (about 190 kB) on every page at start-up. The resolver is passed to signInWithPopup instead,
+// so that script loads only when someone signs in with Google. Persistence matches getAuth().
 export function getFirebaseAuth(): Auth {
-  return getAuth(getFirebaseApp());
+  if (authInstance) return authInstance;
+  const app = getFirebaseApp();
+  try {
+    authInstance = initializeAuth(app, {
+      persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence],
+    });
+  } catch {
+    // Already initialised (for example after a hot reload): reuse it.
+    authInstance = getAuth(app);
+  }
+  return authInstance;
 }
 
 export const googleProvider = new GoogleAuthProvider();

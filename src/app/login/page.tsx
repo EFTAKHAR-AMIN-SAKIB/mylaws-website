@@ -255,7 +255,7 @@ function LoginContent() {
                     {/* Full Name field (in signup mode) */}
                     {mode === 'signup' && (
                       <div className="relative">
-                        <label className="block text-[11px] font-hind font-semibold text-secondary-light mb-1">
+                        <label className="block text-xs font-hind font-semibold text-secondary-light mb-1">
                           {t('আপনার নাম', 'Full Name')}
                         </label>
                         <div className="relative flex items-center">
@@ -265,7 +265,7 @@ function LoginContent() {
                             value={displayName}
                             onChange={(e) => setDisplayName(e.target.value)}
                             placeholder={t('যেমন: মোঃ করিম', 'e.g. John Doe')}
-                            className="w-full rounded-xl border border-border-light bg-white/70 px-4 py-2.5 pr-10 text-xs sm:text-sm text-primary-light placeholder-secondary-light/50 focus:border-accent-light focus:bg-white focus:outline-none transition-all"
+                            className="w-full rounded-xl border border-border-light bg-white/70 px-4 py-2.5 pr-10 text-base sm:text-sm text-primary-light placeholder-secondary-light/80 focus:border-accent-light focus:ring-2 focus:ring-accent-light/30 focus:bg-white focus:outline-none transition-all"
                           />
                           <UserIcon className="absolute right-3.5 h-4 w-4 text-secondary-light/60 pointer-events-none" />
                         </div>
@@ -274,7 +274,7 @@ function LoginContent() {
 
                     {/* Email Field */}
                     <div className="relative">
-                      <label className="block text-[11px] font-hind font-semibold text-secondary-light mb-1">
+                      <label className="block text-xs font-hind font-semibold text-secondary-light mb-1">
                         {t('ইমেইল', 'Email')}
                       </label>
                       <div className="relative flex items-center">
@@ -284,7 +284,7 @@ function LoginContent() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="name@example.com"
-                          className="w-full rounded-xl border border-border-light bg-white/70 px-4 py-2.5 pr-10 text-xs sm:text-sm text-primary-light placeholder-secondary-light/50 focus:border-accent-light focus:bg-white focus:outline-none transition-all"
+                          className="w-full rounded-xl border border-border-light bg-white/70 px-4 py-2.5 pr-10 text-base sm:text-sm text-primary-light placeholder-secondary-light/80 focus:border-accent-light focus:ring-2 focus:ring-accent-light/30 focus:bg-white focus:outline-none transition-all"
                         />
                         <Mail className="absolute right-3.5 h-4 w-4 text-secondary-light/60 pointer-events-none" />
                       </div>
@@ -294,7 +294,7 @@ function LoginContent() {
                     {mode !== 'forgot' && (
                       <div className="relative">
                         <div className="flex items-center justify-between mb-1">
-                          <label className="block text-[11px] font-hind font-semibold text-secondary-light">
+                          <label className="block text-xs font-hind font-semibold text-secondary-light">
                             {t('পাসওয়ার্ড', 'Password')}
                           </label>
                           {mode === 'login' && (
@@ -305,7 +305,7 @@ function LoginContent() {
                                 setErrorMsg(null);
                                 setSuccessMsg(null);
                               }}
-                              className="text-[11px] font-hind text-secondary-light hover:text-accent-light transition-colors"
+                              className="text-xs font-hind text-secondary-light hover:text-accent-light transition-colors"
                             >
                               {t('পাসওয়ার্ড ভুলে গেছেন?', 'Forgot Password?')}
                             </button>
@@ -319,7 +319,7 @@ function LoginContent() {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="••••••••"
-                            className="w-full rounded-xl border border-border-light bg-white/70 px-4 py-2.5 pr-16 text-xs sm:text-sm text-primary-light placeholder-secondary-light/50 focus:border-accent-light focus:bg-white focus:outline-none transition-all"
+                            className="w-full rounded-xl border border-border-light bg-white/70 px-4 py-2.5 pr-16 text-base sm:text-sm text-primary-light placeholder-secondary-light/80 focus:border-accent-light focus:ring-2 focus:ring-accent-light/30 focus:bg-white focus:outline-none transition-all"
                           />
                           <button
                             type="button"
@@ -329,12 +329,12 @@ function LoginContent() {
                             {showPassword ? (
                               <>
                                 <EyeOff className="h-3.5 w-3.5" />
-                                <span className="text-[11px]">{t('গোপন', 'Hide')}</span>
+                                <span className="text-xs">{t('গোপন', 'Hide')}</span>
                               </>
                             ) : (
                               <>
                                 <Eye className="h-3.5 w-3.5" />
-                                <span className="text-[11px]">{t('দেখান', 'Show')}</span>
+                                <span className="text-xs">{t('দেখান', 'Show')}</span>
                               </>
                             )}
                           </button>
