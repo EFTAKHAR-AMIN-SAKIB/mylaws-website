@@ -10,6 +10,26 @@ import { detectInputLanguage, toBanglaNum, toEnglishNum } from './text';
 
 export { detectInputLanguage, toBanglaNum, toEnglishNum };
 
+/**
+ * The police refusing to take a complaint. Phrased casually ("থানায় না নেয়", "won't take my case") it shares
+ * words with arrest and detention sections ("থানায় আটকে রাখা"), so retrieval is told what is meant, in the
+ * words the FIR provision's keywords use. Query wording only: no legal text is added.
+ */
+const POLICE_REFUSAL = new RegExp(
+  [
+    '(?:থানা|পুলিশ|ওসি|police|thana|\\boc\\b)[^.?!।]{0,40}(?:না\\s*নে|নেয়\\s*না|নিচ্ছে\\s*না|নেয়নি|নিল\\s*না|নিলো\\s*না|নেবে\\s*না|নিতে\\s*চায়\\s*না|অস্বীকার|refus|won\'?t\\s+(?:take|record|file|accept)|not\\s+(?:taking|accepting|recording)|na\\s*(?:ney|ney\\b|nicche|nilo|nibe))',
+    '(?:না\\s*নে|নেয়\\s*না|নিচ্ছে\\s*না|নেয়নি)[^.?!।]{0,30}(?:থানা|পুলিশ)',
+  ]
+    .map((p) => p.normalize('NFC'))
+    .join('|'),
+  'iu',
+);
+
+/** True when the text says the police will not take (or refused) a complaint, in Bangla, Banglish or English. */
+export function isPoliceRefusalText(text: string): boolean {
+  return POLICE_REFUSAL.test(text.normalize('NFC'));
+}
+
 export interface FollowUpContext {
   query: string;
   language: 'en' | 'bn';
@@ -956,7 +976,8 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
   // 5. POLICE REFUSAL TO RECORD COMPLAINT ("পুলিশ যদি মামলা না নেয়?")
   const isPoliceRefusalQuery =
     /\b(police\s+jodi|na\s+ney|refuse|mamla\s+na\s+nile|gd\s+na\s+nile)\b/i.test(q) ||
-    /পুলিশ\s*যদি|মামলা\s*না\s*নিলে|জিডি\s*না\s*নিলে|অভিযোগ\s*না\s*নিলে/u.test(q);
+    /পুলিশ\s*যদি|মামলা\s*না\s*নিলে|জিডি\s*না\s*নিলে|অভিযোগ\s*না\s*নিলে/u.test(q) ||
+    isPoliceRefusalText(q);
 
   if (isPoliceRefusalQuery) {
     return {

@@ -4,7 +4,7 @@
  * search context. No I/O beyond retrieveHybrid; no user text is logged.
  */
 import { retrieveHybrid } from './hybridRetrieval';
-import { isFollowUpQuery, isPrimaryLegalInquiry } from './followup';
+import { isFollowUpQuery, isPoliceRefusalText, isPrimaryLegalInquiry } from './followup';
 
 export type ChatTurn = { role: 'user' | 'assistant'; content: string };
 export type HybridMatches = Awaited<ReturnType<typeof retrieveHybrid>>;
@@ -31,19 +31,11 @@ const CONTINUATION = nfcRe([
   'এটা|ওটা|সেটা|এর জন্য|এতে|এক্ষেত্রে',
 ]);
 
-/**
- * The police refusing to take a complaint. Phrased casually ("থানায় না নেয়", "won't take my case") it shares
- * words with arrest and detention sections ("থানায় আটকে রাখা"), so retrieval is told what is meant, in the
- * words the FIR provision's keywords use. Query wording only: no legal text is added.
- */
-const POLICE_REFUSAL = nfcRe([
-  '(?:থানা|পুলিশ|ওসি|police|thana|\\boc\\b)[^.?!।]{0,40}(?:না\\s*নে|নেয়\\s*না|নিচ্ছে\\s*না|নেয়নি|নিল\\s*না|নিলো\\s*না|নেবে\\s*না|নিতে\\s*চায়\\s*না|অস্বীকার|refus|won\'?t\\s+(?:take|record|file|accept)|not\\s+(?:taking|accepting|recording)|na\\s*(?:ney|ney\\b|nicche|nilo|nibe))',
-  '(?:না\\s*নে|নেয়\\s*না|নিচ্ছে\\s*না|নেয়নি)[^.?!।]{0,30}(?:থানা|পুলিশ)',
-]);
+// Police-refusal wording ("থানায় না নেয়") is detected by isPoliceRefusalText in followup.ts.
 const POLICE_REFUSAL_EXPANSION = 'police refusal to record fir cr case remedy মামলা গ্রহণ';
 
 export function expandSearchQuery(text: string): string {
-  return POLICE_REFUSAL.test(text.normalize('NFC')) ? `${text} ${POLICE_REFUSAL_EXPANSION}` : text;
+  return isPoliceRefusalText(text) ? `${text} ${POLICE_REFUSAL_EXPANSION}` : text;
 }
 
 export async function planRetrieval(originalMessage: string, history: ChatTurn[]): Promise<RetrievalPlan> {

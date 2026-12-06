@@ -18,6 +18,7 @@ import { verifyFirebaseToken } from '@/lib/userDb';
 import {
   generateCapabilityResponse,
   generateGeneralConversationalResponse,
+  generateFollowUpResponse,
   generateGreetingResponse,
   isCapabilityQuery,
   isGeneralOrIrrelevantQuery,
@@ -120,12 +121,31 @@ export async function POST(req: NextRequest) {
     requestedMode: 'online',
   } as AnswerRequest;
   const workflow = createLegalWorkflow(request, 'online', candidates.slice(0, 3));
-  const deterministic: RegeneratedAnswer = {
-    understanding: workflow.problemSummary?.understanding,
-    meaning: workflow.plainLanguageExplanation?.meaning,
-    whatToDoNext: workflow.plainLanguageExplanation?.whatToDoNext,
-    directAnswer: workflow.plainLanguageExplanation?.meaning || workflow.problemSummary?.understanding,
-  };
+  // A follow-up ("and if the police won't take it?") is answered by the same follow-up reply as
+  // /api/answer, not by the workflow for the original topic (which would explain the theft again).
+  const followUp = plan.isFollowUp
+    ? generateFollowUpResponse({
+        query: question,
+        language: targetLang,
+        conversationHistory: history,
+        facts: workflow.userFacts || [],
+        issueType: workflow.userFacts?.find((f) => f.fieldId === 'issue_type')?.value || '',
+        candidateSources: candidates,
+      })
+    : null;
+  const deterministic: RegeneratedAnswer = followUp
+    ? {
+        understanding: workflow.problemSummary?.understanding,
+        meaning: followUp.directAnswer,
+        whatToDoNext: followUp.suggestedNextStep,
+        directAnswer: followUp.directAnswer,
+      }
+    : {
+        understanding: workflow.problemSummary?.understanding,
+        meaning: workflow.plainLanguageExplanation?.meaning,
+        whatToDoNext: workflow.plainLanguageExplanation?.whatToDoNext,
+        directAnswer: workflow.plainLanguageExplanation?.meaning || workflow.problemSummary?.understanding,
+      };
 
   // The model path costs money: only for a signed-in citizen, and only on provisions from the corpus.
   const token = (req.headers.get('authorization') || '').match(/^Bearer\s+(.+)$/i)?.[1];
@@ -159,7 +179,7 @@ export async function POST(req: NextRequest) {
   return json({
     targetLang,
     provenance: 'deterministic',
-    sourceIds: workflowSourceIds(workflow),
+    sourceIds: followUp ? (followUp.sourceIds || []).filter((id) => byId.has(id)) : workflowSourceIds(workflow),
     translated: withEmergency(deterministic, question, targetLang),
   });
 }
