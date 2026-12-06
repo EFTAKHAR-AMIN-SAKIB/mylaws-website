@@ -340,6 +340,11 @@ function familyViolenceWorkflow(
 const KIDNAP_RE = nfcRe(
   '\\b(?:kidnap\\w*|abduct\\w*|opohoron|opohron)\\b|অপহরণ|তুলে\\s*নিয়ে\\s*গেছে|উঠিয়ে\\s*নিয়ে\\s*গেছে|ধরে\\s*নিয়ে\\s*গেছে'
 );
+// "The police took him" is an arrest (CrPC ss.54, 61; Constitution art.33), not a kidnapping. Production live check of
+// 1.2.0 (2026-12-06): "পুলিশ ওয়ারেন্ট ছাড়া আমার ভাইকে ধরে নিয়ে গেছে" then "কত ঘণ্টার মধ্যে আদালতে নিতে হবে?" got the kidnapping answer.
+const POLICE_TOOK_RE = nfcRe(
+  '\\b(?:police|polis|RAB|DB)\\b[^.?!।]{0,60}?(?:took|picked|arrest\\w*|dhore|tule)|(?:পুলিশ|র‍্যাব|র্যাব|ডিবি)[^.?!।]{0,60}?(?:ধরে|তুলে|উঠিয়ে|গ্রেপ্তার|গ্রেফতার)|\\b(?:without\\s+(?:a\\s+)?warrant|arrested)\\b|ওয়ারেন্ট|পরোয়ানা|গ্রেফতার|গ্রেপ্তার'
+);
 const SEXUAL_HARASSMENT_RE = nfcRe(
   '\\bsexual(?:ly)?\\s+(?:harass\\w*|messages?|comments?|advances?)\\b|\\b(?:touch(?:es|ing|ed)?\\s+me|groped?|jouno\\s*hoyrani|jouno\\s*hoyranir)\\b|যৌন\\s*হয়রানি|গায়ে\\s*হাত\\s*দেয়|শ্লীলতাহানি'
 );
@@ -1027,7 +1032,8 @@ function createLegalWorkflowCore(
     return familyViolenceWorkflow(request, mode, isBn, accumulatedFacts, effectiveQuery);
   }
 
-  const harassment = !isLegalAid ? harassmentKind(effectiveQuery) : null;
+  const harassmentRaw = !isLegalAid ? harassmentKind(effectiveQuery) : null;
+  const harassment = harassmentRaw === 'abduction' && POLICE_TOOK_RE.test(effectiveQuery.normalize('NFC')) ? null : harassmentRaw;
   if (harassment) {
     return harassmentAbductionWorkflow(request, mode, isBn, accumulatedFacts, harassment);
   }

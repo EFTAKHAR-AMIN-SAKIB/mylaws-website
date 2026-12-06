@@ -1094,6 +1094,27 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     }
   }
 
+  // 6.5 ARREST: HOW LONG BEFORE THE COURT ("কত ঘণ্টার মধ্যে আদালতে নিতে হবে?")
+  // Production live check of 1.2.0 (2026-12-06): after "পুলিশ ওয়ারেন্ট ছাড়া আমার ভাইকে ধরে নিয়ে গেছে" this got a menu.
+  // Constitution art.33(2) and CrPC s.61: before the nearest magistrate within 24 hours, journey time excluded;
+  // longer only with a magistrate's order (CrPC s.167).
+  const isTimeQuery =
+    /\b(how\s+long|how\s+many\s+(?:hours|days)|within\s+how|koto\s*(?:ghonta|ghontar|din|shomoy|somoy)|kotokkhon)\b|কত\s*ঘণ্টা|কত\s*ঘন্টা|কত\s*সময়|কত\s*সময়|কতক্ষণ|কত\s*দিন/i.test(q);
+  const isArrestContext =
+    issueType.includes('arrest') || issueType.includes('detention') ||
+    /\b(arrest\w*|warrant|custody|detain\w*|police\s+(?:took|picked)|dhore\s*niye)\b|গ্রেপ্তার|গ্রেফতার|ওয়ারেন্ট|পরোয়ানা|আটক|পুলিশ[^.?!।]{0,40}ধরে/i.test(fullContextText.normalize('NFC'));
+  if (isTimeQuery && isArrestContext) {
+    return {
+      directAnswer: isBn
+        ? 'গ্রেপ্তারের পর ২৪ ঘণ্টার মধ্যে নিকটতম ম্যাজিস্ট্রেটের সামনে হাজির করতে হবে; গ্রেপ্তারের জায়গা থেকে আদালতে যাওয়ার সময়টুকু এই ২৪ ঘণ্টায় ধরা হয় না (সংবিধানের অনুচ্ছেদ ৩৩(২), ফৌজদারি কার্যবিধির ধারা ৬১)। ম্যাজিস্ট্রেটের আদেশ ছাড়া এর বেশি আটকে রাখা যায় না।'
+        : 'An arrested person must be produced before the nearest magistrate within 24 hours of the arrest, not counting the time needed to travel from the place of arrest to the court (Constitution article 33(2), CrPC section 61). They cannot be kept in custody longer than that without a magistrate\'s order.',
+      keyPoints: isBn
+        ? ['তদন্ত ২৪ ঘণ্টায় শেষ না হলে পুলিশকে ম্যাজিস্ট্রেটের কাছে আবেদন করে আদেশ নিতে হয় (ফৌজদারি কার্যবিধির ধারা ১৬৭)।']
+        : ['If the investigation cannot finish in 24 hours, the police must go to a magistrate for an order (CrPC section 167).'],
+      sourceIds: ['constitution-33', 'crpc-61', 'crpc-167'],
+    };
+  }
+
   // 7. GENERAL CONTEXT-AWARE FALLBACK
   const hasVehicleContext =
     vehicleTheft;
