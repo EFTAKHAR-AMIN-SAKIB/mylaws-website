@@ -179,19 +179,20 @@ void main() {
       OfflineBank.instance = bank;
     });
 
-    test('validated model text is shown, labelled as the on-device model, with the same sources', () async {
+    test('Phase D3: with no bank answer the model is not asked; the guide\'s fixed text is shown, cited', () async {
+      // Phase D let the model write the guide's explanation from provisions; D3 allows it only to adapt a
+      // verified bank answer (test/offline_bank_engine_test.dart), so even a well-grounded reply is not used.
       const good = 'বেতন না পাওয়ায় আপনি খুব চাপে আছেন, বুঝতে পারছি। শ্রম আইনের ধারা 123 বলছে, '
           'মজুরিকাল শেষ হওয়ার পরবর্তী সাত কর্মদিবসের মধ্যে মজুরি দিতে হবে।';
       final rt = FakeRuntime(() async => good);
       OfflineLegalInferenceEngine.localRuntime = rt;
       final r = await OfflineLegalInferenceEngine.generateOfflineAnswer(wage);
 
-      expect(rt.calls, 1);
-      expect(rt.lastUserPrompt, contains('[labour-123]'));
-      expect(r.engineProvenance, ProcessingEngine.offlineModel);
-      expect(r.plainLanguageExplanation?.meaning, startsWith(good));
+      expect(rt.calls, 0);
+      expect(r.engineProvenance, ProcessingEngine.offlineGuided);
+      expect(r.plainLanguageExplanation?.meaning, isNot(contains(good)));
       expect(r.explanation.any((s) => s.sourceIds.contains('labour-123')), true);
-      expect(r.limitations.single, contains('এআই মডেল'));
+      expect(r.limitations.single, contains('কোনো এআই নয়'));
     });
 
     test('model text with a number the sources do not hold is discarded', () async {

@@ -1020,23 +1020,9 @@ class OfflineLegalInferenceEngine {
       if (!whatToDoNext.startsWith(step)) whatToDoNext = '$step $whatToDoNext';
     }
 
-    // Optional on-device model: rephrase the explanation from the same bundled provisions. Only text that
-    // passes the validator is used; any failure keeps the deterministic explanation.
-    var provenance = ProcessingEngine.offlineGuided;
-    final rt = localRuntime;
-    if (rt != null && rt.isReady && sourceIds.isNotEmpty) {
-      final sources = sourceIds
-          .map(LegalProvisionsCatalog.getBundledById)
-          .whereType<SourceRecord>()
-          .map((r) => GroundingSource.fromRecord(r, isBangla: isBangla))
-          .where((g) => g.plainExplanation.isNotEmpty)
-          .toList();
-      final composed = await composerFor(rt).compose(question: userMessage, isBangla: isBangla, sources: sources);
-      if (composed != null) {
-        explanationMeaning = '$composed${_lawNotes(sourceIds, isBangla)}';
-        provenance = ProcessingEngine.offlineModel;
-      }
-    }
+    // Phase D3: the on-device model only adapts a verified bank answer (see _fromBank); it never writes the
+    // rule-based guide's text from provisions. With no bank match the guide's fixed text is shown as it is.
+    const provenance = ProcessingEngine.offlineGuided;
 
     final claims = sourceIds.map((id) {
       final record = LegalProvisionsCatalog.getById(id);
@@ -1109,6 +1095,7 @@ class OfflineLegalInferenceEngine {
     lastBankAdaptOutcome = 'no_model';
 
     final rt = localRuntime;
+    final watch = Stopwatch()..start();
     if (rt != null && rt.isReady) {
       final sources = a.sourceIds
           .map(LegalProvisionsCatalog.getBundledById)
@@ -1130,6 +1117,9 @@ class OfflineLegalInferenceEngine {
         lastBankAdaptOutcome = GroundedOfflineComposer.lastAdaptRejection;
       }
     }
+    // For docs/REAL_PHONE_TEST.md (adb logcat): ids, outcome and time only, never the citizen's words.
+    AppLogger.perf('offline_bank_answer intent=${hit.intentId} followUp=${hit.followUpType ?? '-'} '
+        'model=$lastBankAdaptOutcome ms=${watch.elapsedMilliseconds}');
 
     var checklist = <ChecklistStep>[
       for (var i = 0; i < a.checklist.length; i++)

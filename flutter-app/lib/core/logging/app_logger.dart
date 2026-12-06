@@ -23,6 +23,12 @@ class AppLogger {
   }
 
   static void i(String message, [String? tag]) => info(message, tag);
+
+  /// Timing lines for device tests: printed in debug and profile builds (never in release). Ids and numbers
+  /// only, never user text.
+  static void perf(String message) {
+    if (kDebugMode || kProfileMode) debugPrint('[perf] ${redact(message)}');
+  }
   static void d(String message, [String? tag]) => info(message, tag);
   static void w(String message, [String? tag]) => info(message, tag);
 
