@@ -28,11 +28,12 @@
   },
   "arrest_no_warrant:bn": {
    "decision": "fix",
-   "note": "Wrong party: told the family to give the brother the reasons for arrest (a police duty). Habeas corpus wrongly sent to a magistrate (it lies with the High Court Division). Both removed; Art. 33(1) and CrPC s.61 kept as the sources say.",
+   "note": "Wrong party: told the family to give the brother the reasons for arrest (a police duty). Habeas corpus wrongly sent to a magistrate (it lies with the High Court Division). Both removed; Art. 33(1) and CrPC s.61 kept as the sources say. D3 hand-check: understanding and checklist said 'আপনার ভাই', shown for any relative; now 'গ্রেপ্তার হওয়া ব্যক্তি'.",
    "fixed": {
+    "understanding": "পুলিশ ওয়ারেন্ট ছাড়া আপনার পরিবারের একজনকে ধরে নিয়ে গেছে, এটা খুবই দুশ্চিন্তার।",
     "answer": "সংবিধানের অনুচ্ছেদ 33(1) অনুযায়ী, যাকে গ্রেপ্তার করা হয়েছে তাকে যত দ্রুত সম্ভব গ্রেপ্তারের কারণ জানাতে হবে এবং তার পছন্দের আইনজীবীর সঙ্গে পরামর্শের সুযোগ দিতে হবে; এটি পুলিশের দায়িত্ব। ফৌজদারি কার্যবিধির ধারা 61 অনুযায়ী, গ্রেপ্তারের 24 ঘণ্টার মধ্যে (যাতায়াতের সময় বাদে) তাকে নিকটস্থ ম্যাজিস্ট্রেটের সামনে হাজির করতে হবে; ম্যাজিস্ট্রেটের আদেশ ছাড়া এর বেশি সময় আটকে রাখা যায় না।",
     "checklist": [
-     "থানায় গিয়ে আপনার ভাইকে কোন অভিযোগে গ্রেপ্তার করা হয়েছে তা লিখিতভাবে জানতে চান",
+     "থানায় গিয়ে গ্রেপ্তার হওয়া ব্যক্তিকে কোন অভিযোগে গ্রেপ্তার করা হয়েছে তা লিখিতভাবে জানতে চান",
      "তার জন্য একজন আইনজীবী ঠিক করুন; আইনজীবীর সঙ্গে দেখা করার সুযোগ তার অধিকার",
      "24 ঘণ্টার মধ্যে তাকে ম্যাজিস্ট্রেটের সামনে হাজির করা হয়েছে কি না খোঁজ রাখুন",
      "বিনামূল্যে আইনি সহায়তার জন্য 16699 নম্বরে কল করুন"
@@ -148,14 +149,17 @@
    "answerHash": "99f7b39b5740e4d0"
   },
   "cyber_blackmail:bn": {
-   "decision": "keep",
-   "note": "s.8(2): up to 5 years RI and Tk 2 lakh matches the official text. CORPUS FINDING: pornography-8-2's plain explanation says 'up to 5 lakh', which contradicts the official text (2 lakh); flagged for the corpus owner. Cyber Protection Act 2026 s.25 named as in the corpus.",
-   "answerHash": "7b955c6ac5b5457c"
+   "decision": "fix",
+   "note": "Regenerated on corpus pass 5 (pornography-8-2 fine corrected to 2 lakh). Cyber Protection Act s.25 (2 years or 10 lakh) and Pornography Control Act s.8(2) (5 years and 2 lakh) both as the sources say, on the blackmailer. The closing question to the user ('are the photos intimate?') removed: an offline answer cannot take the reply.",
+   "fixed": {
+    "answer": "টাকা দেবেন না, টাকা দিলে হুমকি সাধারণত বাড়ে। এভাবে ছবি ছড়ানোর ভয় দেখিয়ে টাকা চাওয়া অপরাধ। সাইবার সুরক্ষা আইন, 2026-এর ধারা 25 বলছে, ডিজিটাল মাধ্যমে এভাবে ব্ল্যাকমেইল বা হয়রানির হুমকি দিলে অনধিক 2 বছর কারাদণ্ড বা অনধিক 10 লাখ টাকা জরিমানা হতে পারে। ছবি অন্তরঙ্গ ধরনের হলে পর্নোগ্রাফি নিয়ন্ত্রণ আইনের ধারা 8(2)-এ সর্বোচ্চ 5 বছর কারাদণ্ড ও 2 লাখ টাকা জরিমানা হতে পারে।"
+   },
+   "answerHash": "fe2e05fc3a1a5660"
   },
   "cyber_blackmail:en": {
    "decision": "keep",
-   "note": "Don't pay, keep evidence, s.8(2) up to 5 years and fine, police/Cyber Police, 16699. Correct.",
-   "answerHash": "06379bd63dd050c7"
+   "note": "Regenerated on pass 5: s.8(2) up to 5 years and fine up to 2 lakh, on the blackmailer; do not pay; keep proof; 16699. Correct.",
+   "answerHash": "e10024177d6b867a"
   },
   "death_threat:bn": {
    "decision": "keep",
@@ -223,10 +227,11 @@
   },
   "expired_product:en": {
    "decision": "fix",
-   "note": "Answer correct, but the checklist talked about a pharmacy and an expired medicine strip while the question is about food. Checklist rewritten for food.",
+   "note": "Answer correct, but the checklist talked about a pharmacy and an expired medicine strip while the question is about food; first fix said 'food packet', which the D3 hand-check (cons-01) showed to an expired-medicine question. Understanding and checklist now name the product in general.",
    "fixed": {
+    "understanding": "You bought an expired product from a shop and want to know where you can file a complaint.",
     "checklist": [
-     "Keep the cash memo and the food packet showing the expiry date, and take clear photos of both",
+     "Keep the cash memo and the product or its packet showing the expiry date, and take clear photos of both",
      "Make sure you complain within 30 days, as Section 60 requires",
      "Lodge a written complaint with the Directorate of National Consumer Rights Protection (hotline 16121)",
      "If the fine is collected from the seller, you can receive 25% of it under Section 76(4)"
@@ -490,9 +495,12 @@
    "answerHash": "2611d435b3db68ca"
   },
   "theft_loss_gd:lawyer:bn": {
-   "decision": "keep",
-   "note": "Lawyer not required to file the FIR; free legal aid under s.16 and 16699. Correct.",
-   "answerHash": "7f81e9effc82176a"
+   "decision": "fix",
+   "note": "Said a lawyer is needed during trial 'for your own legal protection and bail hearing', which treats the theft victim as the accused. That sentence removed.",
+   "fixed": {
+    "answer": "থানায় জিডি বা এজাহার করার জন্য কোনো আইনজীবীর বাধ্যবাধকতা নেই, আপনি নিজেই থানায় গিয়ে মামলা বা সাধারণ ডায়েরি করতে পারেন। আপনার যদি আইনজীবী নিয়োগের আর্থিক সামর্থ্য না থাকে, তবে আইনগত সহায়তা প্রদান আইন, 2000-এর ধারা 16 অনুযায়ী আপনি জেলা লিগ্যাল এইড অফিস থেকে সম্পূর্ণ বিনামূল্যে সরকারি খরচে আইনজীবী পেতে পারেন। প্রয়োজনে সরকারি টোল-ফ্রি হেল্পলাইন 16699 নম্বরে ফোন করে বিস্তারিত জেনে নিতে পারেন।"
+   },
+   "answerHash": "5c11f690aec272a0"
   },
   "overtime_unpaid:bn": {
    "decision": "fix",
@@ -574,31 +582,14 @@
    "answerHash": "103bf3752150f6c2"
   },
   "theft_gd:bn": {
-   "decision": "fix",
-   "note": "Answer correct (FIR, Penal Code s.379 up to 3 years for the thief). The checklist was about someone being arrested: wrong problem. Rewritten for a stolen motorbike; arrest sources dropped.",
-   "fixed": {
-    "checklist": [
-     "বাইকের বিআরটিএ রেজিস্ট্রেশন, ইঞ্জিন ও চেসিস নম্বর এবং ট্যাক্স টোকেন সঙ্গে নিন",
-     "আশপাশে সিসিটিভি থাকলে ফুটেজ সংরক্ষণের অনুরোধ করুন",
-     "নিকটস্থ থানায় গিয়ে এজাহার (FIR) বা জিডি করুন এবং কপি নিজের কাছে রাখুন",
-     "বিনামূল্যে আইনি সহায়তার জন্য 16699 নম্বরে কল করুন"
-    ],
-    "dropSourceIds": [
-     "constitution-33",
-     "crpc-61",
-     "crpc-167",
-     "legalaid-9"
-    ]
-   },
-   "answerHash": "6ff825994d65fce7"
+   "decision": "keep",
+   "note": "Regenerated for the general question (D3 hand-check: a house burglary got the motorbike answer). s.379 up to 3 years, s.380 up to 7 years for theft in a shop or dwelling, on the thief; item-specific identifiers only as examples. Correct.",
+   "answerHash": "36635d8571fcd65b"
   },
   "theft_gd:en": {
-   "decision": "fix",
-   "note": "Rule-based text. The victim_penalty rule flagged 'taking your vehicle ... is a serious criminal offense', which reads as if the user did it. Reworded so the thief is the subject; law unchanged (s.379 up to 3 years, s.380 up to 7 years).",
-   "fixed": {
-    "answer": "Whoever stole your motorbike committed theft under Section 379 of the Penal Code, which carries up to 3 years imprisonment or a fine, and up to 7 years under Section 380 if it was stolen from a building or locked garage. Your first priority is lodging a GD or FIR at the local police station with your registration, engine and chassis numbers so the police can alert highway checkpoints and trace the vehicle."
-   },
-   "answerHash": "afee1cc090a79eb3"
+   "decision": "keep",
+   "note": "General theft: GD/FIR, s.379, s.380 (house or shop), Police Act s.44, CrPC s.98 search warrant. Correct.",
+   "answerHash": "bb99c60cadb9c11f"
   },
   "wrong_product_online:bn": {
    "decision": "fix",
@@ -607,6 +598,101 @@
     "answer": "ডিজিটাল কমার্স পরিচালনা নির্দেশিকা, 2021 অনুযায়ী, অনলাইনে অর্ডার করা পণ্য ভুল বা ভিন্ন মডেলের হলে ক্রেতা ফেরত দেওয়ার 7 দিনের মধ্যে বিক্রেতা তা বদলে দিতে বা পুরো টাকা রিফান্ড দিতে বাধ্য। এছাড়া ভোক্তা-অধিকার সংরক্ষণ আইন, 2009-এর ধারা 45 অনুযায়ী প্রতিশ্রুত পণ্য যথাযথভাবে সরবরাহ না করলে বিক্রেতার 1 বছর পর্যন্ত কারাদণ্ড বা 50,000 টাকা পর্যন্ত জরিমানা হতে পারে। মনে রাখবেন, ঘটনার 30 দিনের মধ্যে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে লিখিত অভিযোগ করতে হবে।"
    },
    "answerHash": "4aeae8afc9b341ed"
+  },
+  "theft_loss_gd:cost:bn": {
+   "decision": "keep",
+   "note": "No fee to file at the thana; legal aid s.16. Correct.",
+   "answerHash": "80b52f6d6f0b294d"
+  },
+  "theft_loss_gd:cost:en": {
+   "decision": "keep",
+   "note": "GD/FIR free; 16699. Correct.",
+   "answerHash": "350bb801c24ae513"
+  },
+  "theft_loss_gd:how_long:bn": {
+   "decision": "drop",
+   "note": "No source cited (answer says so).",
+   "answerHash": "bcf7528ca10da391"
+  },
+  "theft_loss_gd:how_long:en": {
+   "decision": "drop",
+   "note": "No source cited (answer says so).",
+   "answerHash": "fffe8b8e9858500c"
+  },
+  "theft_loss_gd:lawyer:en": {
+   "decision": "keep",
+   "note": "No lawyer needed for a GD/FIR (Police Act s.44); 16699. Correct.",
+   "answerHash": "23c4d01e19db4a20"
+  },
+  "theft_loss_gd:papers:bn": {
+   "decision": "keep",
+   "note": "Proof of ownership, IMEI or BRTA numbers as examples, CCTV; s.379/380. Correct.",
+   "answerHash": "54f83aa2deb21eb2"
+  },
+  "theft_loss_gd:papers:en": {
+   "decision": "keep",
+   "note": "Receipts, identifying numbers, NID. Correct.",
+   "answerHash": "3dac6ba41a1f5faa"
+  },
+  "theft_loss_gd:police_refuse:en": {
+   "decision": "keep",
+   "note": "CrPC s.154 duty on the OC; SP; C.R. case under s.200. Correct.",
+   "answerHash": "c8bc67d7a668d94c"
+  },
+  "inheritance_share:en": {
+   "decision": "drop",
+   "note": "No source cited, and legally wrong: says daughters get a share equal to sons; under Muslim law a daughter gets half a son's share. Online pipeline finding, recorded in PROGRESS.md.",
+   "answerHash": "ba2e6bc3ff91129f"
+  },
+  "minimum_wage:en": {
+   "decision": "keep",
+   "note": "BLA s.148 binding; RMG floor BDT 12,500 from the gazette source; s.289 up to 1 year or Tk 10,000 on the employer; s.132. Correct.",
+   "answerHash": "e4e5b98431cb1215"
+  },
+  "bribe_government_service:en": {
+   "decision": "keep",
+   "note": "ACC Act s.17 complaint, s.28B confidentiality, s.28C false complaint 2-5 years (a caution, correctly conditional on a false report). Correct.",
+   "answerHash": "228540fadcb1327f"
+  },
+  "arrest_no_warrant:en": {
+   "decision": "fix",
+   "note": "D3 hand-check (rights-01): the bank answer is shown for any relative, but its text and checklist said 'your brother' and 'him', so a parent asking about a son got 'Meet your brother'. Reworded to 'the arrested person'; the law is unchanged (CrPC s.54, s.61 24 hours, Art. 33 lawyer of choice). The last step no longer names a specific court application; it says to raise it with a lawyer before the magistrate.",
+   "fixed": {
+    "understanding": "It is frightening when police take someone in your family without a warrant.",
+    "answer": "Police can arrest without a warrant in some cases, but they must tell the arrested person why at once and bring that person before a magistrate within 24 hours, not counting travel time. Section 54 of the Code of Criminal Procedure 1898 allows this only for cognizable offences and, for offences up to 7 years, only when truly necessary with written reasons. The arrested person also has the right to a lawyer of their choice. If 24 hours pass with no court production or no reason given, the detention becomes unlawful.",
+    "checklist": [
+     "Go to the police station at once and ask for the reason for the arrest, the arrest memo and the custody record",
+     "Arrange a lawyer of the arrested person's choice and ask to let the lawyer meet them in custody",
+     "Check that they are produced before the nearest magistrate within 24 hours of the arrest",
+     "If they are held longer without a magistrate's order, have a lawyer raise it before the magistrate at once; free legal aid: 16699"
+    ]
+   },
+   "answerHash": "fa03089993512f58"
+  },
+  "land_grabbing:papers:en": {
+   "decision": "fix",
+   "note": "D3 hand-check (fu-land_grabbing-papers-en): English answer opened with a Bangla sentence and the checklist was all Bangla. Rewritten in English with the same content: s.8 restoration by the Executive Magistrate; khatian, deed or inheritance papers, land development tax receipts (the documents s.7(1) names as the basis of lawful possession).",
+   "fixed": {
+    "understanding": "You want to know which papers you need to get your land back from people who grabbed it.",
+    "answer": "Section 8 of the Land Crime Prevention and Redress Act, 2023 says that if someone is dispossessed of their land without the order of a proper court or authority, they can apply to the Executive Magistrate to restore possession. For this application, you need documents that prove your lawful possession or ownership, such as the latest updated khatian, legally executed deeds or inheritance papers, receipts of land development tax, and any evidence showing that you were physically dispossessed. If you cannot afford a private lawyer, you can call the free government legal aid helpline at 16699 for guidance.",
+    "checklist": [
+     "Collect a copy of the latest updated khatian (record of rights)",
+     "Collect copies of the deed or inheritance papers that prove ownership",
+     "Keep the latest land development tax receipts (dakhila) ready",
+     "Keep photos, witnesses' names and any other evidence that you were pushed off the land"
+    ]
+   },
+   "answerHash": "e9b9f699556f7121"
+  },
+  "cyber_blackmail:papers:en": {
+   "decision": "keep",
+   "note": "Regenerated on pass 5: ID plus proof of the threats; s.8 up to 5 years and fine up to 200000 (2 lakh). Correct.",
+   "answerHash": "c2b19b564b8593eb"
+  },
+  "cyber_blackmail:lawyer:en": {
+   "decision": "keep",
+   "note": "Regenerated on pass 5: no lawyer needed to report; s.8(2) 5 years and 2 lakh; 16699 legal aid. Correct.",
+   "answerHash": "4440633155ce2887"
   }
  }
 }

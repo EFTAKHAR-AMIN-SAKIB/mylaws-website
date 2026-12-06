@@ -297,7 +297,7 @@
     },
     {
       "id": "theft_gd", "category": "threats", "flow": "theft_loss_gd",
-      "canonical": { "bn": "আমার মোটরসাইকেল চুরি হয়েছে, থানায় কী করব?", "en": "My motorbike was stolen. What should I do at the police station?" },
+      "canonical": { "bn": "আমার জিনিস চুরি হয়েছে, থানায় কী করব?", "en": "Something of mine was stolen. What should I do at the police station?" },
       "questions": {
         "bn": ["বাইক চুরি হয়েছে", "ছিনতাইকারী আমার ব্যাগ নিয়ে গেছে", "বাসায় চুরি হয়েছে, মামলা করব কিভাবে", "চুরির জন্য জিডি না মামলা"],
         "banglish": ["amar bike churi hoise", "chintaikari amar bag niye gese", "basay churi hoise mamla kivabe", "churi hole GD na mamla"],

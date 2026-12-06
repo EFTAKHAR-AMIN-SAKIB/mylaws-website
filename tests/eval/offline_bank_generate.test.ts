@@ -20,6 +20,7 @@ import { NextRequest } from 'next/server';
 import { POST } from '@/app/api/answer/route';
 import { CORPUS_VERSION, CORPUS_HASH, provisions } from '@/data/legal';
 import { findMeaningProblems } from '@/lib/meaning';
+import { corpusCarryOverProblem } from './offline_bank_migrations';
 import { findUngroundedClaims, provisionGroundingText } from '@/lib/grounding';
 
 const RUN = process.env.RUN_LIVE_LLM_TESTS === 'true' && process.env.RUN_BANK_GENERATION === 'true';
@@ -159,7 +160,7 @@ describe.skipIf(!RUN)('offline bank generation (online pipeline)', () => {
         // way and may be rejected again, which is kept.
         const changed = prev && (prev.question !== base.question || JSON.stringify(prev.facts || []) !== JSON.stringify(base.facts || []));
         const redo = changed || (REDO_FALLBACK && prev && prev.engineProvenance !== 'online_meta');
-        if (prev && !redo && prev.httpStatus === 200 && prev.corpusVersion === CORPUS_VERSION && prev.answer) {
+        if (prev && !redo && prev.httpStatus === 200 && !corpusCarryOverProblem(prev.corpusVersion, CORPUS_VERSION, prev.sourceIds) && prev.answer) {
           done++;
           return;
         }

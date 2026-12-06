@@ -14,6 +14,7 @@ import '../logging/app_logger.dart';
 import 'emergency_detector.dart';
 import 'offline_bank/offline_bank.dart';
 import 'offline_llm/grounded_offline_composer.dart';
+import 'offline_llm/offline_meaning_validator.dart';
 
 /// Offline answer engine for MyLaws.
 /// Executes completely offline. A deterministic, keyword/category-driven composer over the verified
@@ -127,17 +128,26 @@ class OfflineLegalInferenceEngine {
     // corpus version. Inside a guided flow, follow-ups ("what papers?") get the flow's verified follow-up.
     // Reset per answer, so a guide answer never reports the previous bank answer's model outcome.
     lastBankAdaptOutcome = 'no_bank_match';
+    lastGuideOutcome = '';
+    final userTurns = request.conversationHistory
+        .where((t) => t['role'] == 'user')
+        .map((t) => t['content'] ?? '')
+        .where((t) => t.trim().isNotEmpty)
+        .toList();
+    // The app's history already ends with this message; only earlier turns count as context.
+    if (userTurns.isNotEmpty && userTurns.last.trim() == userMessage) userTurns.removeLast();
     final bank = OfflineBank.instance;
     if (bank != null) {
-      final userTurns = request.conversationHistory
-          .where((t) => t['role'] == 'user')
-          .map((t) => t['content'] ?? '')
-          .where((t) => t.trim().isNotEmpty)
-          .toList();
-      // The app's history already ends with this message; only earlier turns count as context.
-      if (userTurns.isNotEmpty && userTurns.last.trim() == userMessage) userTurns.removeLast();
       final hit = bank.lookup(userMessage, isBangla: isBangla, activeFlow: bank.flowFromHistory(userTurns));
-      if (hit != null) return _fromBank(request, hit, isBangla, userTurns);
+      if (hit != null) {
+        // A bank answer was checked against its own question. Check it again against this citizen's question
+        // (e.g. a husband asking about his wife's dower must not get the wife's answer); if it fails, the
+        // rule-based guide answers instead.
+        final problems = _bankMeaningProblems(hit, userMessage, isBangla, userTurns);
+        if (problems.isEmpty) return _fromBank(request, hit, isBangla, userTurns);
+        lastBankAdaptOutcome = 'bank_answer_${problems.first.kind.wire}';
+        AppLogger.perf('offline_bank_skipped intent=${hit.intentId} reason=${problems.first.kind.wire}');
+      }
     }
 
     // 1. Detect Category & Situational Intent
@@ -1015,6 +1025,35 @@ class OfflineLegalInferenceEngine {
       }
     }
 
+    // Last safety net (Phase D3 hand-check): the guide's fixed text gets the same meaning check as every other
+    // offline answer, against this question and the earlier turns. If it fails (the other party's answer, law
+    // about a different problem), the app says plainly that it has no reliable offline answer.
+    final guideProblems = OfflineMeaningValidator.check(
+      answer: [explanationMeaning, whatToDoNext, ...checklist.map((s) => s.text)].join('\n'),
+      question: userMessage,
+      isBangla: isBangla,
+      history: userTurns,
+      sources: [
+        for (final r in sourceIds.map(LegalProvisionsCatalog.getBundledById).whereType<SourceRecord>())
+          MeaningSource(r.id, r.groundingText),
+      ],
+    );
+    if (guideProblems.isNotEmpty) {
+      lastGuideOutcome = 'replaced_${guideProblems.first.kind.wire}';
+      AppLogger.perf('offline_guide_replaced reason=${guideProblems.first.kind.wire}');
+      category = 'rights';
+      sourceIds = [];
+      identifiedIssue = isBangla ? 'অফলাইনে যাচাই করা উত্তর নেই' : 'No reliable offline answer';
+      explanationMeaning = isBangla
+          ? 'দুঃখিত, এই প্রশ্নের নির্ভরযোগ্য উত্তর আপনার ফোনে রাখা আইন ভাণ্ডারে খুঁজে পাইনি। ভুল তথ্য দেওয়ার চেয়ে না বলাই নিরাপদ। ইন্টারনেট পেলে আবার জিজ্ঞেস করুন, অথবা সরকারি বিনামূল্যের আইনি সহায়তার হেল্পলাইন ১৬৬৯৯-এ কল করুন।'
+          : 'Sorry, I could not find a reliable answer to this in the law pack on your phone, and it is safer not to guess. Ask again when you are online, or call the free government legal aid helpline 16699.';
+      whatToDoNext = isBangla
+          ? 'ইন্টারনেট পেলে আবার জিজ্ঞেস করুন, অথবা ১৬৬৯৯-এ কল করুন।'
+          : 'Ask again when you are online, or call 16699.';
+      checklist = _legalAidSteps(isBangla);
+      allowedDraftOptions = [];
+    }
+
     // Immediate danger: 999 comes first, as on the website (src/lib/emergency.ts).
     checklist = EmergencyDetector.withEmergencyStep(checklist, userMessage, isBangla);
     if (EmergencyDetector.isImmediateDanger(userMessage)) {
@@ -1085,6 +1124,51 @@ class OfflineLegalInferenceEngine {
   /// Why the last offline answer used the bank answer instead of the model's (benchmark only; no user text).
   static String lastBankAdaptOutcome = '';
 
+  /// '' when the rule-based guide's text was shown; 'replaced_<kind>' when it failed the meaning check and the
+  /// honest "no reliable offline answer" text was shown instead (benchmark only; no user text).
+  static String lastGuideOutcome = '';
+
+  /// The general steps when there is no specific offline answer: write it down, call 16699, the legal aid office.
+  static List<ChecklistStep> _legalAidSteps(bool isBangla) => [
+        ChecklistStep(
+          id: 'step-1',
+          text: isBangla
+              ? 'ঘটনাক্রম এবং প্রাসঙ্গিক কাগজপত্র গুছিয়ে একটি সংক্ষিপ্ত বিবরণী তৈরি করুন'
+              : 'Organize relevant documents and write down a chronological timeline of events',
+          completed: false,
+        ),
+        ChecklistStep(
+          id: 'step-2',
+          text: isBangla
+              ? 'সরকারি টোল-ফ্রি জাতীয় আইনি সহায়তা হেল্পলাইন ১৬৬৯৯-এ ফোন করে প্রাথমিক পরামর্শ গ্রহণ করুন'
+              : 'Dial government toll-free legal aid hotline 16699 for immediate counseling',
+          completed: false,
+        ),
+        ChecklistStep(
+          id: 'step-3',
+          text: isBangla
+              ? 'প্রয়োজনে নিকটস্থ জেলা জজ আদালত ভবনে অবস্থিত জেলা লিগ্যাল এইড অফিসে যোগাযোগ করুন'
+              : 'Visit the District Legal Aid Office located in your District Court building if legal representation is needed',
+          completed: false,
+        ),
+      ];
+
+  /// Meaning problems of a bank answer (understanding, answer and checklist, as shown) read against the
+  /// citizen's own question and earlier turns, with the answer's own cited provisions as the sources.
+  static List<MeaningProblem> _bankMeaningProblems(
+      BankHit hit, String question, bool isBangla, List<String> earlierUserTurns) {
+    final a = hit.answer;
+    final records =
+        a.sourceIds.map(LegalProvisionsCatalog.getBundledById).whereType<SourceRecord>().toList();
+    return OfflineMeaningValidator.check(
+      answer: [a.understanding, a.answer, ...a.checklist].where((s) => s.trim().isNotEmpty).join('\n'),
+      question: question,
+      isBangla: isBangla,
+      history: earlierUserTurns,
+      sources: [for (final r in records) MeaningSource(r.id, r.groundingText)],
+    );
+  }
+
   /// A response from a verified bank answer. With a loaded on-device model the model may adapt it to the
   /// question (Phase D3); its text is shown only if every check passes, otherwise the bank answer is.
   static Future<AnswerResponse> _fromBank(
@@ -1098,7 +1182,14 @@ class OfflineLegalInferenceEngine {
 
     final rt = localRuntime;
     final watch = Stopwatch()..start();
-    if (rt != null && rt.isReady) {
+    if (hit.unansweredFollowUp != null) {
+      // No verified answer to this follow-up offline: say so, and repeat the problem's verified answer. The
+      // model is not asked, because the material does not answer the question.
+      lastBankAdaptOutcome = 'unanswered_follow_up';
+      meaning = isBangla
+          ? 'এই প্রশ্নের যাচাই করা উত্তর আপনার ফোনে নেই; ইন্টারনেট পেলে আবার জিজ্ঞেস করুন, অথবা ১৬৬৯৯-এ কল করুন। আপনার সমস্যার যাচাই করা উত্তরটি আবার দেওয়া হলো:\n\n$verified'
+          : 'There is no verified answer to this question on your phone; ask again when you are online, or call 16699. Here is the verified answer to your problem again:\n\n$verified';
+    } else if (rt != null && rt.isReady) {
       final sources = a.sourceIds
           .map(LegalProvisionsCatalog.getBundledById)
           .whereType<SourceRecord>()

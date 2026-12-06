@@ -4,7 +4,7 @@ import { canonicalProvisions, canonicalActs, CORPUS_VERSION } from '../src/data/
 
 describe('Tier-1 Corpus Structure & Collision-Free Retrieval', () => {
   it('enforces primaryCategory, applicableScope, and compact modelDigest across all provisions', () => {
-    expect(CORPUS_VERSION).toBe('2026.12.05-tier14-official-text-pass4');
+    expect(CORPUS_VERSION).toBe('2026.12.06-tier14-official-text-pass5');
     expect(canonicalActs.length).toBeGreaterThanOrEqual(115);
     expect(canonicalProvisions.length).toBeGreaterThanOrEqual(1736);
 

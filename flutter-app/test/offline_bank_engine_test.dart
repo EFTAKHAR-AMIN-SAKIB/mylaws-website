@@ -164,10 +164,47 @@ void main() {
       expect(r.userFacts.any((f) => f.fieldId == 'offline_bank_intent'), false);
     });
 
+    test('a matched bank answer written for the other party is not shown (D3 hand-check: husband asks about dower)',
+        () async {
+      // The dower answer is written for the wife ("your husband refused to pay"). A husband's question matches
+      // the same intent; the bank answer fails the meaning check against his question, so the guide answers.
+      final r = await OfflineLegalInferenceEngine.generateOfflineAnswer(
+          _req('My wife is claiming her dower, what do I have to pay?', lang: 'en'));
+      expect(r.engineProvenance, ProcessingEngine.offlineGuided);
+      expect(OfflineLegalInferenceEngine.lastBankAdaptOutcome, startsWith('bank_answer_'));
+      // The guide's own family text is also written for the wife, so the last safety net replaces it.
+      expect(OfflineLegalInferenceEngine.lastGuideOutcome, startsWith('replaced_'));
+      expect(r.plainLanguageExplanation!.meaning, contains('16699'));
+      expect(r.explanation, isEmpty);
+      // The wife's own question still gets the bank answer.
+      final w = await OfflineLegalInferenceEngine.generateOfflineAnswer(
+          _req('I have not received my dower (mohr). Where can I file a case?', lang: 'en'));
+      expect(w.engineProvenance, ProcessingEngine.offlineBank);
+    });
+
     test('immediate danger puts 999 first on a bank answer too', () async {
       final r =
           await OfflineLegalInferenceEngine.generateOfflineAnswer(_req('যৌতুকের জন্য স্বামী এখন আমাকে মারছে, বাঁচান'));
       expect(r.checklist.first.text, contains('৯৯৯'));
+    });
+
+    test('a follow-up the flow has no verified answer for gets the flow\'s answer and an honest note, never '
+        'another problem\'s answer (D3 hand-check: "What is the deadline?" got the Contract Act)', () async {
+      final answers = (bankJson['followUps'] as Map)['answers'] as Map;
+      final missing = answers.keys.cast<String>().firstWhere(
+          (k) => k.endsWith(':how_long') && answers[k]['en'] == null,
+          orElse: () => '');
+      if (missing.isEmpty) return markTestSkipped('every how_long follow-up has an English answer in this build');
+      final flow = missing.split(':').first;
+      final intent = (bankJson['intents'] as List).cast<Map<String, dynamic>>().firstWhere((i) => i['flow'] == flow);
+      final r = await OfflineLegalInferenceEngine.generateOfflineAnswer(_req('What is the deadline?', lang: 'en', history: [
+        {'role': 'user', 'content': (intent['titles'] as Map)['en'] as String},
+        {'role': 'assistant', 'content': '...'},
+      ]));
+      expect(r.engineProvenance, ProcessingEngine.offlineBank);
+      expect(_fact(r, 'offline_bank_intent'), intent['id']);
+      expect(r.plainLanguageExplanation!.meaning, startsWith('There is no verified answer to this question'));
+      expect(OfflineLegalInferenceEngine.lastBankAdaptOutcome, 'unanswered_follow_up');
     });
 
     test('a follow-up inside a guided flow gets that flow\'s verified follow-up', () async {

@@ -22,6 +22,8 @@ import crypto from 'node:crypto';
 import { CORPUS_VERSION, CORPUS_HASH, provisions } from '@/data/legal';
 import { findMeaningProblems, offTopicSourceIds } from '@/lib/meaning';
 import { findUngroundedClaims, provisionGroundingText } from '@/lib/grounding';
+import { corpusCarryOverProblem } from './offline_bank_migrations';
+import { answerLanguageMismatch } from '@/lib/meta';
 
 const RUN = process.env.RUN_BANK_BUILD === 'true';
 const ROOT = path.join(__dirname, '..', '..');
@@ -102,6 +104,17 @@ export function checkAnswer(a: Pick<BankAnswer, 'understanding' | 'answer' | 'ch
       sources: cited.map((p) => ({ id: p.id, text: provisionGroundingText(p) })),
     }).map((p) => `${p.kind}: ${p.detail}`),
   ];
+  // The language check also runs per part and per sentence: a mostly-English answer with a Bangla
+  // checklist, or one Bangla sentence inside an English answer, passes a check on the whole text.
+  const parts: Array<[string, string]> = [
+    ['understanding', a.understanding],
+    ...a.answer.split(/(?<=[.?!।])\s+/).map((t, i): [string, string] => [`answer sentence ${i + 1}`, t]),
+    ...a.checklist.map((c, i): [string, string] => [`checklist ${i + 1}`, c]),
+  ];
+  for (const [where, text] of parts) {
+    const m = answerLanguageMismatch(text || '', lang);
+    if (m) problems.push(`language (${where}): ${m}`);
+  }
   if (cited.length === 0) problems.push('no corpus source left');
   return problems;
 }
@@ -130,7 +143,9 @@ describe.skipIf(!RUN)('offline bank build', () => {
       // A review applies only to the exact generated text it judged; a regenerated answer is unreviewed again.
       const stale = !!reviews[key] && reviews[key].answerHash !== textHash(e);
       const review = stale ? undefined : reviews[key];
-      if (e.corpusVersion !== CORPUS_VERSION) reasons.push(`generated on corpus ${e.corpusVersion}`);
+      // An older corpus version is accepted only along a recorded migration that changed none of the cited provisions.
+      const carry = corpusCarryOverProblem(e.corpusVersion, CORPUS_VERSION, [...e.sourceIds, ...(review?.fixed?.addSourceIds || [])]);
+      if (carry) reasons.push(carry);
       if (e.httpStatus !== 200) reasons.push(`http ${e.httpStatus}`);
       // A hand-checked keep/fix admits an answer the pipeline marked e.g. 'unsupported'; it still has to pass every check below.
       if (e.status !== 'completed' && !(review && review.decision !== 'drop')) reasons.push(`status ${e.status}`);

@@ -53,9 +53,14 @@ class BankHit {
   /// Draft templates offered with this answer (dife, gd, dncrp, ...).
   final List<String> drafts;
 
+  /// Set when a follow-up inside a flow was recognised (e.g. 'cost') but the bank has no verified answer for it:
+  /// the flow's main answer is returned instead, and the app says that this follow-up has no offline answer.
+  final String? unansweredFollowUp;
+
   const BankHit({
     required this.title,
     this.drafts = const [],
+    this.unansweredFollowUp,
     required this.intentId,
     required this.category,
     required this.flow,
@@ -247,6 +252,22 @@ class OfflineBank {
             match: fm,
           );
         }
+        // A follow-up this flow has no verified answer for ("how much will it cost?") must not borrow another
+        // problem's answer through a loose intent match. The flow's own verified answer is returned, marked, so the
+        // app can say that this exact follow-up has no offline answer.
+        final main = flowIntent?.answers[lang];
+        if (flowIntent == null || main == null) return null;
+        return BankHit(
+          title: flowIntent.titles[lang] ?? '',
+          drafts: flowIntent.drafts,
+          intentId: flowIntent.id,
+          category: flowIntent.category,
+          flow: activeFlow,
+          followUpType: null,
+          unansweredFollowUp: fm.intentId,
+          answer: main,
+          match: fm,
+        );
       }
     }
     if (im == null || !im.accepted) return null;

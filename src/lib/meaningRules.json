@@ -1168,6 +1168,14 @@
       ],
       "ifQuestion": "\\bmy wife\\b|আমার স্ত্রী|আমার বউ|\\bamar (?:bou|stri)\\b",
       "message": "the person asking is the husband; the answer speaks to the wife"
+    },
+    {
+      "id": "spouse_swap_claim",
+      "all": [
+        "আপনার (?:আইনি )?অধিকার|আপনি[^।]{0,40}(?:দাবি|আদায়|মামলা)[^।]{0,20}(?:করতে পারেন|করতে পারবেন|করুন)|\\byou can (?:claim|recover|file (?:a )?(?:suit|case|claim))\\b|\\byour (?:legal )?rights\\b"
+      ],
+      "ifQuestion": "^(?=[\\s\\S]*(?:\\bmy wife\\b|\\bmy ex-?wife\\b|আমার স্ত্রী|আমার বউ|আমার বৌ|\\bamar (?:bou|stri)\\b))(?=[\\s\\S]*(?:দেনমোহর|মোহরানা|ভরণপোষণ|খোরপোশ|\\bdower\\b|\\bmohr\\b|\\bmahr\\b|\\bmaintenance\\b))",
+      "message": "the person asking is the husband, who owes the dower or maintenance; the answer tells him to claim it"
     }
   ],
   "quantityUnits": [

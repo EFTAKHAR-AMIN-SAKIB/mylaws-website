@@ -2822,6 +2822,21 @@
         2,
         3
       ]
+    },
+    {
+      "id": "pornography-8-2",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1091/section-41881.html",
+      "reason": "Explanation and digest said the fine under s.8(2) is up to 5 lakh Taka; the official s.8(2) says up to 2,00,000 (two lakh). The 5 lakh figure belongs to s.8(6) (child pornography), so the section-wide number check did not catch it. Found in the Phase D3 hand-check of shown offline answers. Explanation and digest rewritten to the three acts s.8(2) names.",
+      "set": {
+        "plainExplanation": {
+          "bn": "৮(২) উপধারা অনুযায়ী কেউ পর্নোগ্রাফির (যেমন অন্তরঙ্গ ছবি বা ভিডিও) মাধ্যমে কারো সামাজিক বা ব্যক্তিগত মর্যাদাহানি করলে, ভয় দেখিয়ে টাকা বা অন্য কোনো সুবিধা আদায় করলে, অথবা কারো জ্ঞাতে বা অজ্ঞাতে ধারণ করা এমন ছবি বা ভিডিও দিয়ে তাকে মানসিক নির্যাতন করলে সর্বোচ্চ ৫ বছর সশ্রম কারাদণ্ড এবং সর্বোচ্চ ২ লাখ টাকা অর্থদণ্ড হতে পারে।",
+          "en": "Under Section 8(2), using pornography (such as intimate photos or videos) to damage a person's social or personal dignity, to extort money or any other benefit through intimidation, or to mentally torture a person with material recorded with or without their knowledge carries up to 5 years rigorous imprisonment and a fine of up to 2 lakh Taka."
+        },
+        "modelDigest": {
+          "coreRuleBn": "৮(২) উপধারা অনুযায়ী কেউ পর্নোগ্রাফির (যেমন অন্তরঙ্গ ছবি বা ভিডিও) মাধ্যমে কারো সামাজিক বা ব্যক্তিগত মর্যাদাহানি করলে, ভয় দেখিয়ে টাকা বা অন্য কোনো সুবিধা আদায় করলে, অথবা কারো জ্ঞাতে বা অজ্ঞাতে ধারণ করা এমন ছবি বা ভিডিও দিয়ে তাকে মানসিক নির্যাতন করলে সর্বোচ্চ ৫ বছর সশ্রম কারাদণ্ড এবং সর্বোচ্চ ২ লাখ টাকা অর্থদণ্ড হতে পারে।",
+          "coreRuleEn": "Under Section 8(2), using pornography (such as intimate photos or videos) to damage a person's social or personal dignity, to extort money or any other benefit through intimidation, or to mentally torture a person with material recorded with or without their knowledge carries up to 5 years rigorous imprisonment and a fine of up to 2 lakh Taka."
+        }
+      }
     }
   ],
   "applied": [
@@ -3792,6 +3807,14 @@
       "officialHeading": "Maintenance",
       "officialTextSha256": "11511d60ee6a59b0b5f41996951c30e005fc845c5ee1e1fa6d98bbbc140905c4",
       "reason": "Stored URL (section-9725) returns the bdlaws 404 page and originalText was a Bangla paraphrase attributed to s.9(2). The recovery rule is s.9(3) of the official English text; stored as that clause. The caution's \"30 days\" is not in the section (revision is \"within the prescribed period\" under s.9(2)) and the explanation's mention of children and the Collector is not in it either; both corrected."
+    },
+    {
+      "id": "pornography-8-2",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1091/section-41881.html",
+      "retrievedAt": "2026-12-06",
+      "officialHeading": "দণ্ড",
+      "officialTextSha256": "6abaa32ed75f4f8fb8027c58d0b93860d976f7ea9cdc47b6002725dd598a0c84",
+      "reason": "Explanation and digest said the fine under s.8(2) is up to 5 lakh Taka; the official s.8(2) says up to 2,00,000 (two lakh). The 5 lakh figure belongs to s.8(6) (child pornography), so the section-wide number check did not catch it. Found in the Phase D3 hand-check of shown offline answers. Explanation and digest rewritten to the three acts s.8(2) names."
     }
   ]
 }

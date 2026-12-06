@@ -1,7 +1,7 @@
 {
  "schema": "mylaws-offline-bank-generated/1",
- "corpusVersion": "2026.12.05-tier14-official-text-pass4",
- "corpusHash": "9217d07fa28ad936117e5259c28cc457f029891d6fa5bcfa72244ab9bcc6e562",
+ "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+ "corpusHash": "089ba0b8c29bc2ad8fd29aba0aecfb3d83a436a9db45213904522eb6b9a8620e",
  "entries": {
   "wages_unpaid:bn": {
    "key": "wages_unpaid:bn",
@@ -524,32 +524,27 @@
     }
    ],
    "status": "completed",
-   "engineProvenance": "online_guided_fallback",
-   "understanding": "You asked about unpaid wages. Under the Bangladesh Labour Act 2006, wages must be paid within a set time; if they are not, you can take legal steps to recover what you are owed.",
-   "answer": "In plain language, an employer cannot withhold your salary indefinitely. Under Section 123 of the Bangladesh Labour Act, full wages must be paid within 7 working days following the end of the wage period.",
+   "engineProvenance": "online_meta",
+   "understanding": "Getting less pay than the minimum in your garment job must feel unfair and stressful.",
+   "answer": "No, this is not allowed. You must be paid at least the legal minimum. Section 148 of the Labour Act 2006 says the declared minimum wage is binding on every employer. For garment helpers the floor is BDT 12,500 per month from 1 December 2023. Paying less can bring up to 1 year jail or fine up to BDT 10,000, plus full back pay. You can claim arrears plus up to 25% extra within 12 months. Is your factory inside an EPZ? The complaint office is different then.",
    "checklist": [
-    "Gather and organize your employment records and wage arrears calculation (appointment letter, photo ID, salary slips, or bank records).",
-    "Confirm whether the statutory payment deadline has lapsed (7 working days after the wage period ends; 30 working days after the job ends).",
-    "Prepare and submit a written complaint or conciliation application to the regional DIFE inspectorate of the area.",
-    "If conciliation fails or for direct court assistance, call National Legal Aid (16699) for free panel attorney services at the Labour Court."
+    "Keep your pay slips, appointment letter and bank messages showing what you got",
+    "Call DIFE helpline 16104 or visit the local labour office with your papers",
+    "File a written claim in the Labour Court within 12 months for arrears plus extra",
+    "Call free legal aid 16699 if you cannot afford a lawyer"
    ],
    "sourceIds": [
-    "labour-123",
-    "labour-124a",
-    "labour-132",
-    "labour-5",
-    "constitution-27",
-    "constitution-31"
+    "labour-148",
+    "general-minimum-wage-enforcement",
+    "rmg-wage-2023-structure",
+    "labour-132"
    ],
    "checks": {
     "ungrounded": [],
-    "meaning": [
-     "off_topic_source: constitution-27 is about a different problem",
-     "off_topic_source: constitution-31 is about a different problem"
-    ]
+    "meaning": []
    },
    "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:34:09.858Z",
+   "generatedAt": "2026-12-06T13:08:07.175Z",
    "httpStatus": 200
   },
   "expired_product:bn": {
@@ -1676,25 +1671,22 @@
    "question": "How much share do daughters get in their father's property?",
    "facts": [],
    "status": "completed",
-   "engineProvenance": "online_guided_fallback",
-   "understanding": "You asked how to record and mutate inherited land in the names of the legal heirs.",
-   "answer": "In plain terms, to transfer your late father’s land to your name, follow 5 key steps: 1) Obtain the official Death Certificate and Warishan (Succession) Certificate from your Union Parishad or Municipality. 2) Agree on partition among all legal heirs. 3) Apply for online e-mutation at mutation.land.gov.bd or the Upazila AC Land office. 4) Attend the hearing and submit original documents. 5) Receive your updated Khatiyan and pay land taxes in your name.",
+   "engineProvenance": "online_meta",
+   "understanding": "You want to know how much of your father’s property a daughter can inherit.",
+   "answer": "Under Bangladesh law, daughters are entitled to an equal share with sons in their father’s intestate estate. The inheritance is divided among all legal heirs, and each daughter receives the same portion as each son. This applies unless the father left a valid will that specifies a different distribution. If there is a will that excludes a daughter, it can be challenged in court.",
    "checklist": [
-    "Obtain official Death Certificate from the local Union Parishad, Municipality, or City Corporation.",
-    "Collect Warishan (Succession) Certificate listing all legal heirs with NID verification.",
-    "Execute an amicable registered partition deed if multiple heirs exist.",
-    "Apply for online e-mutation at mutation.land.gov.bd or the Assistant Commissioner (Land) office.",
-    "Collect the updated mutated Khatiyan and pay Land Development Tax (Dakhila) under the new name."
+    "Gather any will, death certificate, and property documents",
+    "Visit the local Union Parishad or Upazila land office to confirm the legal heirs list",
+    "If a will exists that you think is unfair, file a petition in the nearest Civil Court (Assistant Judge)",
+    "Call the free legal aid helpline 16699 for advice on filing and costs"
    ],
-   "sourceIds": [
-    "sra-8"
-   ],
+   "sourceIds": [],
    "checks": {
     "ungrounded": [],
     "meaning": []
    },
    "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:40:43.916Z",
+   "generatedAt": "2026-12-06T13:08:24.797Z",
    "httpStatus": 200
   },
   "partition_suit:bn": {
@@ -1972,71 +1964,6 @@
    },
    "corpusVersion": "2026.12.05-tier14-official-text-pass4",
    "generatedAt": "2026-12-06T11:43:53.310Z",
-   "httpStatus": 200
-  },
-  "theft_gd:bn": {
-   "key": "theft_gd:bn",
-   "kind": "intent",
-   "intentId": "theft_gd",
-   "lang": "bn",
-   "question": "আমার মোটরসাইকেল চুরি হয়েছে, থানায় কী করব?",
-   "facts": [],
-   "status": "completed",
-   "engineProvenance": "online_meta",
-   "understanding": "আপনার মোটরসাইকেলটি চুরি হয়ে গেছে এবং আপনি এখন থানায় কী করা উচিত তা জানতে চান।",
-   "answer": "আপনার মোটরসাইকেল চুরির ঘটনায় দ্রুত নিকটস্থ থানায় গিয়ে এজাহার বা লিখিত অভিযোগ দায়ের করতে হবে। কারো সম্মতি ছাড়া কোনো অস্থাবর সম্পত্তি যেমন মোটরসাইকেল বা বাইক নিয়ে যাওয়া দণ্ডবিধির 379 ধারায় চুরির অপরাধ, যাতে 3 বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে। অভিযোগ করার সময় বাইকের বিআরটিএ রেজিস্ট্রেশন, ইঞ্জিন ও চেসিস নম্বর স্পষ্টভাবে উল্লেখ করবেন।",
-   "checklist": [
-    "কোন থানা বা তদন্তকারী সংস্থা গ্রেফতার করেছে, গ্রেফতারের সুনির্দিষ্ট সময় ও স্থান নথিবদ্ধ করুন।",
-    "থানা বা তদন্ত কর্মকর্তার নিকট গ্রেফতারকৃত ব্যক্তিকে ২৪ ঘণ্টার মধ্যে নিকটস্থ ম্যাজিস্ট্রেটের আদালতে হাজির করার বাধ্যবাধকতা স্মরণ করিয়ে দিন।",
-    "আদালতে সোপর্দ করার সাথে সাথে সংশ্লিষ্ট চিফ জুডিশিয়াল বা মেট্রোপলিটন ম্যাজিস্ট্রেট আদালতে আইনজীবীর মাধ্যমে জরুরি জামিনের আবেদন দাখিল করুন।",
-    "বিনা খরচে সরকারি প্যানেল আইনজীবী পেতে জাতীয় লিগ্যাল এইড হেল্পলাইনে (১৬৬৯৯) জরুরি যোগাযোগ করুন।"
-   ],
-   "sourceIds": [
-    "penal-379",
-    "constitution-33",
-    "crpc-61",
-    "crpc-167",
-    "legalaid-16",
-    "legalaid-9"
-   ],
-   "checks": {
-    "ungrounded": [],
-    "meaning": []
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:44:08.559Z",
-   "httpStatus": 200
-  },
-  "theft_gd:en": {
-   "key": "theft_gd:en",
-   "kind": "intent",
-   "intentId": "theft_gd",
-   "lang": "en",
-   "question": "My motorbike was stolen. What should I do at the police station?",
-   "facts": [],
-   "status": "completed",
-   "engineProvenance": "online_guided_fallback",
-   "understanding": "Having your motorbike stolen is upsetting; reporting it quickly improves the chance of finding it.",
-   "answer": "In plain terms, taking your vehicle without permission is a serious criminal offense under Section 379 of the Penal Code (punishable with up to 3 years imprisonment or fine), and under Section 380 (up to 7 years) if stolen from a building or locked garage. Your first priority is lodging a GD or FIR at the local police station with your registration, engine, and chassis numbers so police can alert highway checkpoints and trace the vehicle.",
-   "checklist": [
-    "Collect your BRTA Vehicle Registration Certificate (Smart Card / Blue Book), Engine Number, Chassis Number, and Tax Token.",
-    "Immediately secure and backup CCTV camera footage covering the parking area or street on a pen drive.",
-    "Lodge a formal General Diary (GD) or First Information Report (FIR) addressed to the local Thana Officer-in-Charge (OC).",
-    "Request Thana duty officers to broadcast an immediate highway checkpoint wireless alert (W/T), and submit the GD copy to BRTA to lock ownership transfer."
-   ],
-   "sourceIds": [
-    "penal-379",
-    "penal-380",
-    "police-44-gd"
-   ],
-   "checks": {
-    "ungrounded": [],
-    "meaning": [
-     "victim_penalty: taking your vehicle without permission is a serious criminal offense under Section 379 of the Penal Code (punishable with up to 3 years imprisonment or fine)"
-    ]
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:44:25.169Z",
    "httpStatus": 200
   },
   "lost_phone_nid_gd:bn": {
@@ -2463,24 +2390,25 @@
    "facts": [],
    "status": "completed",
    "engineProvenance": "online_meta",
-   "understanding": "কেউ আপনার ব্যক্তিগত ছবি ছড়িয়ে দেওয়ার হুমকি দিয়ে টাকা চাচ্ছে।",
-   "answer": "ব্ল্যাকমেইলকারীকে কোনো অবস্থাতেই টাকা দেবেন না, কারণ এতে দাবি আরও বেড়ে যেতে পারে। পর্নোগ্রাফি নিয়ন্ত্রণ আইন, 2012-এর ধারা 8(2) অনুযায়ী, অন্তরঙ্গ ছবি বা ভিডিও ছড়িয়ে দেওয়ার ভয় দেখিয়ে অর্থ দাবি করা একটি অপরাধ, যার জন্য সর্বোচ্চ 5 বছর পর্যন্ত সশ্রম কারাদণ্ড ও 2 লাখ টাকা পর্যন্ত অর্থদণ্ড হতে পারে। এছাড়া সাইবার সুরক্ষা আইন, 2026-এর ধারা 25 অনুযায়ী ডিজিটাল মাধ্যমে ব্ল্যাকমেইলিং বা হুমকি দেওয়ার জন্যও শাস্তির বিধান রয়েছে। প্রমাণ হিসেবে চ্যাট বা কলরেকর্ড সংরক্ষণ করুন।",
+   "understanding": "আপনাকে ব্যক্তিগত ছবি ছড়িয়ে দেওয়ার ভয় দেখিয়ে টাকা চাওয়া হচ্ছে।",
+   "answer": "টাকা দেবেন না, টাকা দিলে হুমকি সাধারণত বাড়ে। এভাবে ছবি ছড়ানোর ভয় দেখিয়ে টাকা চাওয়া অপরাধ। সাইবার সুরক্ষা আইন, 2026-এর ধারা 25 বলছে, ডিজিটাল মাধ্যমে এভাবে ব্ল্যাকমেইল বা হয়রানির হুমকি দিলে অনধিক 2 বছর কারাদণ্ড বা অনধিক 10 লাখ টাকা জরিমানা হতে পারে। ছবি অন্তরঙ্গ ধরনের হলে পর্নোগ্রাফি নিয়ন্ত্রণ আইনের ধারা 8(2)-এ সর্বোচ্চ 5 বছর কারাদণ্ড ও 2 লাখ টাকা জরিমানা হতে পারে। আপনার ছবিগুলো কি অন্তরঙ্গ বা আপত্তিকর ধরনের? এটা জানলে আইন ঠিক করে বলা সহজ হবে।",
    "checklist": [
-    "হুমকিদাতা ব্যক্তির চ্যাট হিস্ট্রি, মেসেজ, প্রোফাইল লিংক বা নম্বর ডিলিট না করে স্ক্রিনশট বা রেকর্ড করে রাখুন",
-    "জাতীয় জরুরি সেবা 999 নম্বরে কল করে তাৎক্ষণিক পুলিশি সহায়তা নিন",
-    "নিকটস্থ থানায় গিয়ে পর্নোগ্রাফি নিয়ন্ত্রণ আইন বা সাইবার সুরক্ষা আইনে একটি লিখিত এজাহার বা অভিযোগ দায়ের করুন",
-    "বিনামূল্যে আইনি সহায়তার জন্য সরকারি হটলাইন 16699 নম্বরে যোগাযোগ করুন"
+    "হুমকিদাতাকে টাকা পাঠাবেন না, কথা চালিয়ে যাবেন না",
+    "চ্যাট, নম্বর, প্রোফাইল লিংক ও টাকা চাওয়ার স্ক্রিনশট সংরক্ষণ করুন, কিছু মুছবেন না",
+    "প্রমাণ নিয়ে নিকটস্থ থানায় এজাহার, মানে লিখিত অভিযোগ দিন বা 999 এ কল করুন",
+    "নারী হলে Police Cyber Support for Women বা 109 হটলাইনে সাহায্য চান",
+    "উকিলের খরচ নিয়ে চিন্তা থাকলে সরকারি বিনামূল্যে আইনি সহায়তার 16699 নম্বরে কল করুন"
    ],
    "sourceIds": [
-    "pornography-8-2",
-    "cyber-prot-25"
+    "cyber-prot-25",
+    "pornography-8-2"
    ],
    "checks": {
     "ungrounded": [],
     "meaning": []
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:48:32.775Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:19:56.912Z",
    "httpStatus": 200
   },
   "cyber_blackmail:en": {
@@ -2492,24 +2420,24 @@
    "facts": [],
    "status": "completed",
    "engineProvenance": "online_meta",
-   "understanding": "Someone is threatening to post your private photos online unless you pay them money.",
-   "answer": "Do not pay any money or delete any messages, because these chats and profiles are your main proof. Section 8(2) of the Pornography Control Act, 2012 says that using intimate media to threaten, blackmail, or demand money is a serious crime punishable by up to 5 years in prison and a fine. You can report this directly to your local police station or contact the Cyber Police for help. If you need free legal support or advice, you can also call the government legal aid helpline at 16699.",
+   "understanding": "It is frightening to be pressured for money with your private photos.",
+   "answer": "Do not pay. This threat is a crime and you can get police help right away. Keep all messages as proof and stop further contact. Section 8(2) of the Pornography Control Act 2012 says using intimate photos or videos to damage dignity, demand money or benefits by fear, or cause mental torture can be punished with up to 5 years in prison and a fine up to 2 lakh taka. This applies even if the photos have not been posted yet. If you need free legal support, call 16699.",
    "checklist": [
-    "Take clear screenshots of the chat, profile links, and any messages containing the threats.",
-    "Block the person on social media and phone apps, but do not delete any chat history.",
-    "Go to your local police station or contact the Cyber Police Unit with your printed screenshots.",
-    "Call the free national legal aid helpline at 16699 if you need guidance on what to do next."
+    "Save screenshots of threats, numbers, profile links and payment demands without deleting anything",
+    "Stop talking to the person and do not send money or more photos",
+    "Go to your nearest thana or Cyber Police unit to file a complaint with your proof",
+    "Ask a trusted person to stay with you and call 16699 for free legal aid help"
    ],
    "sourceIds": [
-    "pornography-8",
-    "pornography-8-2"
+    "pornography-8-2",
+    "cyber-pornography-8"
    ],
    "checks": {
     "ungrounded": [],
     "meaning": []
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:48:47.645Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:26:14.647Z",
    "httpStatus": 200
   },
   "facebook_hacked:bn": {
@@ -3066,7 +2994,7 @@
     ]
    },
    "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:53:39.582Z",
+   "generatedAt": "2026-12-06T13:08:57.702Z",
    "httpStatus": 200
   },
   "custodial_torture:en": {
@@ -3141,26 +3069,26 @@
    "question": "A government office is demanding a bribe. Where can I complain?",
    "facts": [],
    "status": "completed",
-   "engineProvenance": "online_guided_fallback",
-   "understanding": "Here is the law closest to your question, in plain words; please check that it matches what happened.",
-   "answer": "Anti-Corruption Commission Act, 2004, Section 17: Empowers the Anti-Corruption Commission (ACC / দুদক) to conduct inquiries and investigations into scheduled corruption/bribery offences (on its own motion or on an aggrieved person’s application), file and prosecute cases, and carry out preventive anti-corruption measures.",
+   "engineProvenance": "online_meta",
+   "understanding": "Facing a bribe demand at a government office is stressful and unfair.",
+   "answer": "You can complain to the Anti-Corruption Commission, called ACC, on its hotline 106 or at its nearest district office. Section 17 of the Anti-Corruption Commission Act, 2004 says the ACC can start an inquiry on its own or on your written complaint, then investigate and file a case. Your name and address are kept secret and cannot be forced out in court. Do not make a false or baseless report, as it can lead to 2 to 5 years in jail and a fine. Do not pay the bribe if you can avoid it, and keep any proof safe.",
    "checklist": [
-    "Keep the papers, receipts, messages and dates about this in one place.",
-    "Contact National Legal Aid at 16699 to discover available governmental legal services in your area."
+    "Call ACC hotline 106 and describe who asked, what amount, and for which work",
+    "Write a short complaint with date, place, officer name and office, and keep a copy",
+    "Save any proof safely, like messages, receipts, recordings or witness names",
+    "Submit to nearest ACC district office if you want to complain in person"
    ],
    "sourceIds": [
     "acc-17",
-    "acc-28c",
-    "acc-28a",
-    "constitution-31",
-    "constitution-27"
+    "acc-28b",
+    "acc-28c"
    ],
    "checks": {
     "ungrounded": [],
     "meaning": []
    },
    "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:54:36.224Z",
+   "generatedAt": "2026-12-06T13:09:20.767Z",
    "httpStatus": 200
   },
   "unpaid_wages:papers:bn": {
@@ -3251,8 +3179,8 @@
      "off_topic_source: cyber-22 is about a different problem"
     ]
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:24:53.847Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:20:30.413Z",
    "httpStatus": 200
   },
   "unpaid_wages:how_long:bn": {
@@ -3664,6 +3592,7 @@
      "content": "কোনো আগাম নোটিশ ছাড়াই হঠাৎ চাকরি হারিয়ে আপনি দুশ্চিন্তায় আছেন। নোটিশ ছাড়া বাদ দিলেও আপনি খালি হাতে যাবেন না। শ্রম আইন, 2006-এর ধারা 26 বলছে, স্থায়ী শ্রমিক মাসিক বেতনের হলে 120 দিনের, অন্য শ্রমিক হলে 60 দিনের লিখিত নোটিশ পাবেন, আর নোটিশ না দিলে ওই মেয়াদের মজুরি পাবেন। প্রতি পূর্ণ বছরের জন্য 30 দিনের মজুরি বা প্রাপ্য হলে গ্র্যাচুইটি, যেটি বেশি, ক্ষতিপূরণ পাবেন। টাকা না দিলে বা উদ্দেশ্য নিয়ে বাদ দিলে ধারা 33 অনুযায়ী অভিযোগ করা যায়। আপনার কারখানা কি EPZ-এর ভেতরে? তাহলে অভিযোগের জায়গা আলাদা।"
     }
    ],
+   "facts": [],
    "status": "completed",
    "engineProvenance": "online_guided_fallback",
    "understanding": "আপনি ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি নিয়ে জানতে চেয়েছেন। সম্মতি ছাড়া এমন ছবি ছড়ানো বা ছড়ানোর ভয় দেখানো বাংলাদেশের আইনে দণ্ডনীয় অপরাধ।",
@@ -3688,8 +3617,8 @@
      "off_topic_source: cyber-22 is about a different problem"
     ]
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:57:27.559Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:20:46.601Z",
    "httpStatus": 200
   },
   "termination:how_long:bn": {
@@ -3996,391 +3925,6 @@
    "generatedAt": "2026-12-06T11:59:08.572Z",
    "httpStatus": 200
   },
-  "theft_loss_gd:papers:bn": {
-   "key": "theft_loss_gd:papers:bn",
-   "kind": "followup",
-   "flow": "theft_loss_gd",
-   "followUpType": "papers",
-   "lang": "bn",
-   "question": "এর জন্য কী কী কাগজপত্র লাগবে?",
-   "history": [
-    {
-     "role": "user",
-     "content": "আমার মোটরসাইকেল চুরি হয়েছে, থানায় কী করব?"
-    },
-    {
-     "role": "assistant",
-     "content": "আপনার মোটরসাইকেলটি চুরি হয়ে গেছে এবং আপনি এখন থানায় কী করা উচিত তা জানতে চান। আপনার মোটরসাইকেল চুরির ঘটনায় দ্রুত নিকটস্থ থানায় গিয়ে এজাহার বা লিখিত অভিযোগ দায়ের করতে হবে। কারো সম্মতি ছাড়া কোনো অস্থাবর সম্পত্তি যেমন মোটরসাইকেল বা বাইক নিয়ে যাওয়া দণ্ডবিধির 379 ধারায় চুরির অপরাধ, যাতে 3 বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে। অভিযোগ করার সময় বাইকের বিআরটিএ রেজিস্ট্রেশন, ইঞ্জিন ও চেসিস নম্বর স্পষ্টভাবে উল্লেখ করবেন।"
-    }
-   ],
-   "status": "completed",
-   "engineProvenance": "online_meta",
-   "understanding": "",
-   "answer": "থানায় এজাহার বা লিখিত অভিযোগ করার সময় বাইকের বিআরটিএ রেজিস্ট্রেশন সার্টিফিকেট, ইঞ্জিন ও চেসিস নম্বর স্পষ্টভাবে উল্লেখ করতে হবে এবং মালিকানার প্রমাণপত্র সঙ্গে রাখতে হবে। দণ্ডবিধির 379 ধারায় চুরির অপরাধে 3 বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে। অভিযোগের সময় বাইকের কাগজপত্রের পাশাপাশি ক্রয়ের রশিদ বা ক্যাশমেমো থাকলে তা অবশ্যই সংযুক্ত করবেন।",
-   "checklist": [
-    "বিআরটিএ রেজিস্ট্রেশন সার্টিফিকেট বা ব্লু বুক সংগ্রহ করুন",
-    "বাইক কেনার ক্যাশমেমো বা ইনভয়েস খুঁজে বের করুন",
-    "ইঞ্জিন ও চেসিস নম্বরের সঠিক বিবরণ নোট করুন"
-   ],
-   "sourceIds": [
-    "penal-379"
-   ],
-   "checks": {
-    "ungrounded": [],
-    "meaning": []
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:59:23.937Z",
-   "httpStatus": 200
-  },
-  "theft_loss_gd:police_refuse:bn": {
-   "key": "theft_loss_gd:police_refuse:bn",
-   "kind": "followup",
-   "flow": "theft_loss_gd",
-   "followUpType": "police_refuse",
-   "lang": "bn",
-   "question": "থানা যদি অভিযোগ নিতে না চায় তাহলে কী করব?",
-   "history": [
-    {
-     "role": "user",
-     "content": "আমার মোটরসাইকেল চুরি হয়েছে, থানায় কী করব?"
-    },
-    {
-     "role": "assistant",
-     "content": "আপনার মোটরসাইকেলটি চুরি হয়ে গেছে এবং আপনি এখন থানায় কী করা উচিত তা জানতে চান। আপনার মোটরসাইকেল চুরির ঘটনায় দ্রুত নিকটস্থ থানায় গিয়ে এজাহার বা লিখিত অভিযোগ দায়ের করতে হবে। কারো সম্মতি ছাড়া কোনো অস্থাবর সম্পত্তি যেমন মোটরসাইকেল বা বাইক নিয়ে যাওয়া দণ্ডবিধির 379 ধারায় চুরির অপরাধ, যাতে 3 বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে। অভিযোগ করার সময় বাইকের বিআরটিএ রেজিস্ট্রেশন, ইঞ্জিন ও চেসিস নম্বর স্পষ্টভাবে উল্লেখ করবেন।"
-    }
-   ],
-   "status": "completed",
-   "engineProvenance": "online_guided_fallback",
-   "understanding": "আপনি ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি নিয়ে জানতে চেয়েছেন। সম্মতি ছাড়া এমন ছবি ছড়ানো বা ছড়ানোর ভয় দেখানো বাংলাদেশের আইনে দণ্ডনীয় অপরাধ।",
-   "answer": "সহজ কথায়, কারও ব্যক্তিগত বা গোপন ছবি ছড়িয়ে দেওয়ার ভয় দেখিয়ে টাকা বা অন্য কোনো সুবিধা আদায় করতে চাওয়া পর্নোগ্রাফি নিয়ন্ত্রণ আইনের ৮ ধারা অনুযায়ী অজামিনযোগ্য অপরাধ, যার সাজা সর্বোচ্চ ৭ বছর সশ্রম কারাদণ্ড। টাকা দিলে ব্ল্যাকমেইল সাধারণত থামে না, তাই কিছু দেবেন না। স্ক্রিনশট ও প্রোফাইল লিঙ্ক রেখে থানায় যোগাযোগ করুন; এখনই বিপদ মনে হলে ৯৯৯-এ ফোন করুন।",
-   "checklist": [
-    "হুমকিদাতার মেসেজ, প্রোফাইল লিঙ্ক, পোস্ট, ফোন নম্বর ও আর্থিক দাবির সকল স্ক্রিনশট ও ডিজিটাল প্রমাণ অবিকৃত অবস্থায় সংরক্ষণ করুন।",
-    "নিকটস্থ থানায় পর্নোগ্রাফি নিয়ন্ত্রণ আইন ২০১২-এর ধারা ৮ এবং দণ্ডবিধির ৩৮৪ ধারায় তাৎক্ষণিক এজাহার (FIR) বা সাধারণ ডায়েরি (GD) দাখিল করুন।",
-    "ব্ল্যাকমেইলকারীকে কোনো টাকা দেবেন না, কোনো মেসেজ মুছবেন না, আর যে অ্যাপ বা সাইটে ছবি ছড়ানোর ভয় দেখাচ্ছে সেখানে অ্যাকাউন্টটি রিপোর্ট করুন।"
-   ],
-   "sourceIds": [
-    "cyber-pornography-8",
-    "pornography-8-2",
-    "cyber-22",
-    "penal-384",
-    "penal-419"
-   ],
-   "checks": {
-    "ungrounded": [],
-    "meaning": [
-     "off_topic_source: cyber-pornography-8 is about a different problem",
-     "off_topic_source: pornography-8-2 is about a different problem",
-     "off_topic_source: cyber-22 is about a different problem"
-    ]
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:59:59.648Z",
-   "httpStatus": 200
-  },
-  "theft_loss_gd:how_long:bn": {
-   "key": "theft_loss_gd:how_long:bn",
-   "kind": "followup",
-   "flow": "theft_loss_gd",
-   "followUpType": "how_long",
-   "lang": "bn",
-   "question": "এতে কত সময় লাগবে, কোনো সময়সীমা আছে কি?",
-   "history": [
-    {
-     "role": "user",
-     "content": "আমার মোটরসাইকেল চুরি হয়েছে, থানায় কী করব?"
-    },
-    {
-     "role": "assistant",
-     "content": "আপনার মোটরসাইকেলটি চুরি হয়ে গেছে এবং আপনি এখন থানায় কী করা উচিত তা জানতে চান। আপনার মোটরসাইকেল চুরির ঘটনায় দ্রুত নিকটস্থ থানায় গিয়ে এজাহার বা লিখিত অভিযোগ দায়ের করতে হবে। কারো সম্মতি ছাড়া কোনো অস্থাবর সম্পত্তি যেমন মোটরসাইকেল বা বাইক নিয়ে যাওয়া দণ্ডবিধির 379 ধারায় চুরির অপরাধ, যাতে 3 বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে। অভিযোগ করার সময় বাইকের বিআরটিএ রেজিস্ট্রেশন, ইঞ্জিন ও চেসিস নম্বর স্পষ্টভাবে উল্লেখ করবেন।"
-    }
-   ],
-   "status": "completed",
-   "engineProvenance": "online_meta",
-   "understanding": "",
-   "answer": "মোটরসাইকেল চুরির মতো অপরাধের ক্ষেত্রে আইনের দৃষ্টিতে নির্দিষ্ট কোনো বাঁধাধরা সময়সীমা না থাকলেও, যত দ্রুত সম্ভব থানায় অভিযোগ করা উচিত। কারণ দেরি করলে ঘটনার প্রমাণ বা আলামত নষ্ট হয়ে যেতে পারে এবং পুলিশের তদন্ত কাজ কঠিন হয়ে পড়ে। থানায় অভিযোগ বা সাধারণ ডায়েরি করার পর পুলিশি তদন্ত ও উদ্ধার কাজের সুনির্দিষ্ট কোনো নির্দিষ্ট দিন বা সময় আইন দ্বারা নির্ধারিত নেই, এটি মামলার জটিলতা ও পরিস্থিতির ওপর নির্ভর করে। কোনো আইনি সহায়তার প্রয়োজনে আপনি বিনামূল্যে সরকারি আইনগত সহায়তার জন্য 16699 নম্বরে কল করতে পারেন।",
-   "checklist": [
-    "যত দ্রুত সম্ভব নিকটস্থ থানায় গিয়ে মোটরসাইকেলের কাগজপত্রসহ লিখিত অভিযোগ বা এজাহার দায়ের করুন",
-    "বাইকের বিআরটিএ রেজিস্ট্রেশন সার্টিফিকেট, ইঞ্জিন ও চেসিস নম্বর এবং কেনার রশিদ বা ক্যাশমেমো প্রস্তুত রাখুন",
-    "ঘটনার আশপাশে সিসিটিভি ক্যামেরা থাকলে তার ফুটেজ সংগ্রহ করার চেষ্টা করুন"
-   ],
-   "sourceIds": [
-    "penal-379",
-    "police-44-gd"
-   ],
-   "checks": {
-    "ungrounded": [],
-    "meaning": []
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:00:30.345Z",
-   "httpStatus": 200
-  },
-  "theft_loss_gd:cost:bn": {
-   "key": "theft_loss_gd:cost:bn",
-   "kind": "followup",
-   "flow": "theft_loss_gd",
-   "followUpType": "cost",
-   "lang": "bn",
-   "question": "এতে কত খরচ হবে?",
-   "history": [
-    {
-     "role": "user",
-     "content": "আমার মোটরসাইকেল চুরি হয়েছে, থানায় কী করব?"
-    },
-    {
-     "role": "assistant",
-     "content": "আপনার মোটরসাইকেলটি চুরি হয়ে গেছে এবং আপনি এখন থানায় কী করা উচিত তা জানতে চান। আপনার মোটরসাইকেল চুরির ঘটনায় দ্রুত নিকটস্থ থানায় গিয়ে এজাহার বা লিখিত অভিযোগ দায়ের করতে হবে। কারো সম্মতি ছাড়া কোনো অস্থাবর সম্পত্তি যেমন মোটরসাইকেল বা বাইক নিয়ে যাওয়া দণ্ডবিধির 379 ধারায় চুরির অপরাধ, যাতে 3 বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে। অভিযোগ করার সময় বাইকের বিআরটিএ রেজিস্ট্রেশন, ইঞ্জিন ও চেসিস নম্বর স্পষ্টভাবে উল্লেখ করবেন।"
-    }
-   ],
-   "status": "completed",
-   "engineProvenance": "online_meta",
-   "understanding": "",
-   "answer": "থানায় মোটরসাইকেল চুরির এজাহার বা মামলা করতে সরকারিভাবে কোনো ফি বা টাকা লাগে না। এটি পুলিশের একটি আইনি দায়িত্ব। তবে মামলা যদি আদালতে সিআর (CR) মামলা হিসেবে করতে হয়, তবে সামান্য কিছু স্ট্যাম্প ডিউটি বা আইনজীবীর ফি লাগতে পারে। আপনার যদি আইনজীবী নিয়োগ করার সামর্থ্য না থাকে, তবে সরকারি খরচে আইনজীবী পেতে জাতীয় আইনগত সহায়তা প্রদান সংস্থার টোল-ফ্রি হেল্পলাইন 16699 নম্বরে কল করতে পারেন। আইনগত সহায়তা প্রদান আইন, 2000 অনুযায়ী অসচ্ছল ব্যক্তিরা বিনামূল্যে এই সেবা পাওয়ার অধিকার রাখেন। আপনার কাছে কি মোটরসাইকেলের সব কাগজপত্র প্রস্তুত আছে?",
-   "checklist": [
-    "নিকটস্থ থানায় গিয়ে বিনামূল্যে এজাহার বা অভিযোগ জমা দিন।",
-    "থানার ডিউটি অফিসারকে বাইকের চেসিস ও ইঞ্জিন নম্বর দিন।",
-    "টাকা দাবি করলে বিনয়ের সাথে তা মানা করুন বা উচ্চপদস্থ কর্মকর্তাকে জানান।"
-   ],
-   "sourceIds": [
-    "legalaid-16"
-   ],
-   "checks": {
-    "ungrounded": [],
-    "meaning": []
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:00:48.328Z",
-   "httpStatus": 200
-  },
-  "theft_loss_gd:lawyer:bn": {
-   "key": "theft_loss_gd:lawyer:bn",
-   "kind": "followup",
-   "flow": "theft_loss_gd",
-   "followUpType": "lawyer",
-   "lang": "bn",
-   "question": "এর জন্য কি উকিল লাগবে?",
-   "history": [
-    {
-     "role": "user",
-     "content": "আমার মোটরসাইকেল চুরি হয়েছে, থানায় কী করব?"
-    },
-    {
-     "role": "assistant",
-     "content": "পরোয়ানা ছাড়া গ্রেফতার আর থানায় আটকে রাখা নিয়ে আপনি চিন্তিত, বুঝতে পারছি। আইন এখানে স্পষ্ট: গ্রেফতার হওয়া মানুষকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে হাজির করতে হয়। সহজ কথায়, সংবিধানের ৩৩(২) অনুচ্ছেদ এবং ফৌজদারি কার্যবিধির ৬১ ধারা অনুযায়ী পরোয়ানা ছাড়া গ্রেফতারকৃত যে কোনো ব্যক্তিকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের আদালতে হাজির করা পুলিশের জন্য বাধ্যতামূলক। ম্যাজিস্ট্রেটের লিখিত অনুমতি ছাড়া কোনো নাগরিককে থানায় ২৪ ঘণ্টার বেশি আটকে রাখা বেআইনি। অবিলম্বে আদালতে আইনজীবী ও লিগ্যাল এইড (১৬৬৯৯) নিয়ে জামিনের পদক্ষেপ নিন।"
-    }
-   ],
-   "status": "completed",
-   "engineProvenance": "online_meta",
-   "understanding": "",
-   "answer": "চুরির ঘটনায় প্রথমে থানা-এ এফআইআর (ফার্স্ট ইনফরমেশন রিপোর্ট) দাখিল করা দরকার; উকিল বাধ্যতামূলক নয়, তবে যদি মামলার জটিলতা বাড়ে বা আইনগত পরামর্শ চান, বিনামূল্যে সরকারি আইনগত সহায়তা (ধারা 16, আইনগত সহায়তা প্রদান আইন, 2000) নিতে পারেন।",
-   "checklist": [
-    "থানায় গিয়ে চুরির এফআইআর (এজাহার) দাখিল করুন, গাড়ি নম্বর, রেজিস্ট্রেশন, ইঞ্জিন/চেসিস নম্বর ও চুরি সময়ের বিস্তারিত লিখে",
-    "চোরের বর্ণনা, সিসিটিভি ফুটেজ, এবং গাড়ির কাগজপত্র সঙ্গে নিয়ে যান",
-    "বিনামূল্যে সরকারি উকিলের জন্য টোল‑ফ্রি 16699 নম্বরে কল করুন অথবা নিকটস্থ লিগ্যাল এইড অফিসে আবেদন করুন"
-   ],
-   "sourceIds": [
-    "legalaid-16"
-   ],
-   "checks": {
-    "ungrounded": [],
-    "meaning": []
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T11:26:38.392Z",
-   "httpStatus": 200
-  },
-  "theft_loss_gd:papers:en": {
-   "key": "theft_loss_gd:papers:en",
-   "kind": "followup",
-   "flow": "theft_loss_gd",
-   "followUpType": "papers",
-   "lang": "en",
-   "question": "What papers or documents do I need for this?",
-   "history": [
-    {
-     "role": "user",
-     "content": "My motorbike was stolen. What should I do at the police station?"
-    },
-    {
-     "role": "assistant",
-     "content": "Having your motorbike stolen is upsetting; reporting it quickly improves the chance of finding it. In plain terms, taking your vehicle without permission is a serious criminal offense under Section 379 of the Penal Code (punishable with up to 3 years imprisonment or fine), and under Section 380 (up to 7 years) if stolen from a building or locked garage. Your first priority is lodging a GD or FIR at the local police station with your registration, engine, and chassis numbers so police can alert highway checkpoints and trace the vehicle."
-    }
-   ],
-   "status": "completed",
-   "engineProvenance": "online_meta",
-   "understanding": "",
-   "answer": "To file a formal report, you need documents that prove you own the vehicle and help the police identify its unique markers. Section 379 of the Penal Code (for general theft) and Section 380 (for theft from a building) require specific identification of the stolen property. You must provide your motorbike's registration certificate (Blue Book), the engine number, and the chassis number. If the theft happened from your home or a garage at night, having your purchase receipt and any CCTV footage ready is helpful under Section 457 of the Penal Code to show house-breaking. Was your bike taken from inside a locked building or from a public road?",
-   "checklist": [
-    "Find your motorbike's Registration Certificate (Blue Book) to provide the exact engine and chassis numbers.",
-    "Bring your National ID (NID) card and a copy of the motorbike's insurance paper if available.",
-    "Gather any purchase receipts or tax payment tokens to prove ownership clearly."
-   ],
-   "sourceIds": [
-    "penal-379",
-    "penal-380",
-    "penal-457"
-   ],
-   "checks": {
-    "ungrounded": [],
-    "meaning": []
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:01:05.804Z",
-   "httpStatus": 200
-  },
-  "theft_loss_gd:police_refuse:en": {
-   "key": "theft_loss_gd:police_refuse:en",
-   "kind": "followup",
-   "flow": "theft_loss_gd",
-   "followUpType": "police_refuse",
-   "lang": "en",
-   "question": "What if the police refuse to take my complaint?",
-   "history": [
-    {
-     "role": "user",
-     "content": "My motorbike was stolen. What should I do at the police station?"
-    },
-    {
-     "role": "assistant",
-     "content": "Having your motorbike stolen is upsetting; reporting it quickly improves the chance of finding it. In plain terms, taking your vehicle without permission is a serious criminal offense under Section 379 of the Penal Code (punishable with up to 3 years imprisonment or fine), and under Section 380 (up to 7 years) if stolen from a building or locked garage. Your first priority is lodging a GD or FIR at the local police station with your registration, engine, and chassis numbers so police can alert highway checkpoints and trace the vehicle."
-    }
-   ],
-   "status": "completed",
-   "engineProvenance": "online_meta",
-   "understanding": "",
-   "answer": "The law is clear that police must record your information for a serious crime like theft. Under Section 154 of the Code of Criminal Procedure 1898, the Officer-in-Charge (OC) is legally bound to record a First Information Report (FIR) for such offenses. If the local station refuses, you have two main legal paths: you can send a written application to the Superintendent of Police (SP) in your district, or you can go directly to a Magistrate's court to file a 'C.R. Case' under Section 200. The court can then order the police to take action.",
-   "checklist": [
-    "Ask the duty officer for the specific reason they are refusing to take your FIR.",
-    "Send a written complaint via registered post to the Superintendent of Police (SP) describing the theft.",
-    "Visit a lawyer to file a formal complaint (C.R. Case) at the Judicial Magistrate court."
-   ],
-   "sourceIds": [
-    "crpc-154"
-   ],
-   "checks": {
-    "ungrounded": [],
-    "meaning": []
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:01:22.571Z",
-   "httpStatus": 200
-  },
-  "theft_loss_gd:how_long:en": {
-   "key": "theft_loss_gd:how_long:en",
-   "kind": "followup",
-   "flow": "theft_loss_gd",
-   "followUpType": "how_long",
-   "lang": "en",
-   "question": "How long will this take, and is there a deadline?",
-   "history": [
-    {
-     "role": "user",
-     "content": "My motorbike was stolen. What should I do at the police station?"
-    },
-    {
-     "role": "assistant",
-     "content": "Having your motorbike stolen is upsetting; reporting it quickly improves the chance of finding it. In plain terms, taking your vehicle without permission is a serious criminal offense under Section 379 of the Penal Code (punishable with up to 3 years imprisonment or fine), and under Section 380 (up to 7 years) if stolen from a building or locked garage. Your first priority is lodging a GD or FIR at the local police station with your registration, engine, and chassis numbers so police can alert highway checkpoints and trace the vehicle."
-    }
-   ],
-   "status": "completed",
-   "engineProvenance": "online_meta",
-   "understanding": "",
-   "answer": "You should report today, there is no 30-day cutoff for theft like consumer cases, but delay makes recovery harder. Section 379 of the Penal Code 1860 says theft can be punished with up to 3 years imprisonment or fine. Police investigation normally takes time and you may need to follow up, and recovery depends on finding the bike. If it was taken from inside a building or garage, Section 380 allows up to 7 years. For free legal help call 16699, and for emergency call 999.",
-   "checklist": [
-    "Go to the local police station today with registration, engine and chassis numbers",
-    "Ask for a written GD or FIR copy and save the number and officer name",
-    "Share clear photos, papers and last location to help checkposts trace it"
-   ],
-   "sourceIds": [
-    "penal-379",
-    "penal-380",
-    "police-44-gd"
-   ],
-   "checks": {
-    "ungrounded": [
-     "quantity=30-day"
-    ],
-    "meaning": []
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:01:51.811Z",
-   "httpStatus": 200
-  },
-  "theft_loss_gd:cost:en": {
-   "key": "theft_loss_gd:cost:en",
-   "kind": "followup",
-   "flow": "theft_loss_gd",
-   "followUpType": "cost",
-   "lang": "en",
-   "question": "How much will this cost?",
-   "history": [
-    {
-     "role": "user",
-     "content": "My motorbike was stolen. What should I do at the police station?"
-    },
-    {
-     "role": "assistant",
-     "content": "Having your motorbike stolen is upsetting; reporting it quickly improves the chance of finding it. In plain terms, taking your vehicle without permission is a serious criminal offense under Section 379 of the Penal Code (punishable with up to 3 years imprisonment or fine), and under Section 380 (up to 7 years) if stolen from a building or locked garage. Your first priority is lodging a GD or FIR at the local police station with your registration, engine, and chassis numbers so police can alert highway checkpoints and trace the vehicle."
-    }
-   ],
-   "status": "completed",
-   "engineProvenance": "online_meta",
-   "understanding": "",
-   "answer": "Lodging a General Diary or First Information Report at the police station is completely free by law. Under Section 44 of the Police Act 1861, police officers must record complaints and missing property in the general diary without charging any fee. You do not need to pay any official money to file your report. If you cannot afford a lawyer later for court proceedings, you can call the free national legal aid helpline at 16699.",
-   "checklist": [
-    "Go to your local police station without paying any official fee",
-    "Write down your motorbike registration, engine, and chassis numbers",
-    "Call the free government legal aid helpline 16699 if you need legal help later"
-   ],
-   "sourceIds": [
-    "police-44-gd"
-   ],
-   "checks": {
-    "ungrounded": [],
-    "meaning": []
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:02:06.380Z",
-   "httpStatus": 200
-  },
-  "theft_loss_gd:lawyer:en": {
-   "key": "theft_loss_gd:lawyer:en",
-   "kind": "followup",
-   "flow": "theft_loss_gd",
-   "followUpType": "lawyer",
-   "lang": "en",
-   "question": "Do I need a lawyer for this?",
-   "history": [
-    {
-     "role": "user",
-     "content": "My motorbike was stolen. What should I do at the police station?"
-    },
-    {
-     "role": "assistant",
-     "content": "Having your motorbike stolen is upsetting; reporting it quickly improves the chance of finding it. In plain terms, taking your vehicle without permission is a serious criminal offense under Section 379 of the Penal Code (punishable with up to 3 years imprisonment or fine), and under Section 380 (up to 7 years) if stolen from a building or locked garage. Your first priority is lodging a GD or FIR at the local police station with your registration, engine, and chassis numbers so police can alert highway checkpoints and trace the vehicle."
-    }
-   ],
-   "status": "completed",
-   "engineProvenance": "online_meta",
-   "understanding": "",
-   "answer": "You do not need to hire a private lawyer just to report a stolen motorbike at the police station. The police are responsible for investigating criminal offenses like theft under Section 379 of the Penal Code, which deals with stealing movable property. You only need to file an FIR or a written complaint yourself. However, if the case goes to court later or if you need help following up, you can contact the free government legal aid helpline at 16699.",
-   "checklist": [
-    "Go to your local police station to file the FIR or written complaint.",
-    "Bring your motorbike registration papers, engine number, and chassis number.",
-    "Keep a copy of the stamped police receipt for your records."
-   ],
-   "sourceIds": [
-    "penal-379"
-   ],
-   "checks": {
-    "ungrounded": [],
-    "meaning": []
-   },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:02:21.639Z",
-   "httpStatus": 200
-  },
   "land_grabbing:papers:bn": {
    "key": "land_grabbing:papers:bn",
    "kind": "followup",
@@ -4436,6 +3980,7 @@
      "content": "আপনার জমি প্রভাবশালী ব্যক্তি কর্তৃক জোরপূর্বক দখল করে নেওয়ার চেষ্টা চলছে বা দখল করা হয়েছে। কারও বৈধ মালিকানার দলিল বা আদালতের পরোয়ানা ছাড়া জোরপূর্বক অন্যের জমি দখল করা বা বেদখল করার চেষ্টা করা একটি অপরাধ। ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, 2023-এর ধারা 7 অনুযায়ী, এর জন্য অনধিক 2 বছর কারাদণ্ড ও অর্থদণ্ড হতে পারে। এছাড়া বেআইনিভাবে দখলচ্যুত হলে আপনি এক্সিকিউটিভ ম্যাজিস্ট্রেটের নিকট আবেদন করতে পারেন। তবে মনে রাখবেন, জমি নিয়ে দীর্ঘমেয়াদী বা জটিল মালিকানা বিরোধ থাকলে দেওয়ানি আদালতের আশ্রয় নিতে হয়।"
     }
    ],
+   "facts": [],
    "status": "completed",
    "engineProvenance": "online_guided_fallback",
    "understanding": "আপনি ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি নিয়ে জানতে চেয়েছেন। সম্মতি ছাড়া এমন ছবি ছড়ানো বা ছড়ানোর ভয় দেখানো বাংলাদেশের আইনে দণ্ডনীয় অপরাধ।",
@@ -4460,8 +4005,8 @@
      "off_topic_source: cyber-22 is about a different problem"
     ]
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:03:13.487Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:21:57.992Z",
    "httpStatus": 200
   },
   "land_grabbing:how_long:bn": {
@@ -4820,6 +4365,7 @@
      "content": "আপনার স্বামী যৌতুকের জন্য আপনাকে মারধর করছেন, যা অত্যন্ত কষ্টদায়ক ও অন্যায়। যৌতুকের জন্য মারধরের শিকার হলে আপনি নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনালে মামলা করতে পারেন। নারী ও শিশু নির্যাতন দমন আইন, 2000-এর ধারা 11 বলছে, যৌতুকের জন্য কোনো নারীকে মারাত্মক জখম করা হলে অভিযুক্ত ব্যক্তি যাবজ্জীবন সশ্রম কারাদণ্ডে বা বার বছর পর্যন্ত কিন্তু অন্যূন পাঁচ বছর সশ্রম কারাদণ্ড এবং অতিরিক্ত অর্থদণ্ডে দণ্ডনীয় হবেন। জরুরি সহায়তার জন্য 999 নম্বরে ফোন করতে পারেন বা আইনি সহায়তার জন্য 16699 নম্বরে যোগাযোগ করতে পারেন।"
     }
    ],
+   "facts": [],
    "status": "completed",
    "engineProvenance": "online_guided_fallback",
    "understanding": "আপনি ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি নিয়ে জানতে চেয়েছেন। সম্মতি ছাড়া এমন ছবি ছড়ানো বা ছড়ানোর ভয় দেখানো বাংলাদেশের আইনে দণ্ডনীয় অপরাধ।",
@@ -4842,8 +4388,8 @@
      "off_topic_source: pornography-8-2 is about a different problem"
     ]
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:05:52.370Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:22:34.217Z",
    "httpStatus": 200
   },
   "dowry_violence:how_long:bn": {
@@ -5192,6 +4738,7 @@
      "content": "আপনার স্বামী খরচের টাকা দিচ্ছেন না এবং আপনার ভরণপোষণ নিয়ে সমস্যা হচ্ছে। স্বামী ভরণপোষণ না দিলে আপনি প্রথমে স্থানীয় ইউনিয়ন পরিষদ বা পৌরসভার চেয়ারম্যানের কাছে লিখিত আবেদন করতে পারেন। মুসলিম পারিবারিক আইন অধ্যাদেশ, 1961-এর ধারা 9 অনুযায়ী, চেয়ারম্যান সাহেব সালিশি পরিষদ গঠন করে বিষয়টি সমাধান ও ভরণপোষণ নির্ধারণ করতে পারেন। এছাড়া, পারিবারিক আদালত আইন, 2023-এর ধারা 5 ও 6 অনুযায়ী আপনি আপনার এলাকার পারিবারিক আদালতে বকেয়া ও নিয়মিত ভরণপোষণের জন্য মামলা করতে পারেন। আপনার নিজের বসবাস করার স্থানেও এই মামলা করার বিশেষ অধিকার রয়েছে। আইনজীবী বা সহায়তার জন্য সরকারি আইনি সহায়তা হেল্পলাইন 16699 নম্বরে যোগাযোগ করতে পারেন।"
     }
    ],
+   "facts": [],
    "status": "completed",
    "engineProvenance": "online_guided_fallback",
    "understanding": "আপনি ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি নিয়ে জানতে চেয়েছেন। সম্মতি ছাড়া এমন ছবি ছড়ানো বা ছড়ানোর ভয় দেখানো বাংলাদেশের আইনে দণ্ডনীয় অপরাধ।",
@@ -5216,8 +4763,8 @@
      "off_topic_source: cyber-22 is about a different problem"
     ]
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:08:47.931Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:23:15.381Z",
    "httpStatus": 200
   },
   "maintenance_dower:how_long:bn": {
@@ -5571,21 +5118,23 @@
      "content": "কেউ আপনার ব্যক্তিগত ছবি ছড়িয়ে দেওয়ার হুমকি দিয়ে টাকা চাচ্ছে। ব্ল্যাকমেইলকারীকে কোনো অবস্থাতেই টাকা দেবেন না, কারণ এতে দাবি আরও বেড়ে যেতে পারে। পর্নোগ্রাফি নিয়ন্ত্রণ আইন, 2012-এর ধারা 8(2) অনুযায়ী, অন্তরঙ্গ ছবি বা ভিডিও ছড়িয়ে দেওয়ার ভয় দেখিয়ে অর্থ দাবি করা একটি অপরাধ, যার জন্য সর্বোচ্চ 5 বছর পর্যন্ত সশ্রম কারাদণ্ড ও 2 লাখ টাকা পর্যন্ত অর্থদণ্ড হতে পারে। এছাড়া সাইবার সুরক্ষা আইন, 2026-এর ধারা 25 অনুযায়ী ডিজিটাল মাধ্যমে ব্ল্যাকমেইলিং বা হুমকি দেওয়ার জন্যও শাস্তির বিধান রয়েছে। প্রমাণ হিসেবে চ্যাট বা কলরেকর্ড সংরক্ষণ করুন।"
     }
    ],
+   "facts": [],
    "status": "completed",
-   "engineProvenance": "online_guided_fallback",
+   "engineProvenance": "online_meta",
    "understanding": "",
-   "answer": "আর কী জানতে চান: কী কাগজ লাগবে, কোথায় যাবেন, নাকি একটা খসড়া? কী ঘটেছে আরেকটু বললে ঠিকভাবে বলতে পারব।",
-   "checklist": [],
-   "sourceIds": [
-    "pornography-8",
-    "penal-384"
+   "answer": "থানা অভিযোগ না নিলেও আপনার মামলা করার পথ বন্ধ হয় না। আমার কাছে থাকা যাচাই-করা আইনের তালিকায় এই বিষয়ের নির্দিষ্ট ধারা নেই, তবে সাধারণ নিয়মে যা করা হয় তা বলছি, লিখিত অভিযোগের কপি নিয়ে ঊর্ধ্বতন পুলিশ কর্মকর্তার কাছে যেতে পারেন, আর সরাসরি আদালতে বিচারকের কাছে নালিশি অভিযোগও দেওয়া যায়। সব কাগজ ও প্রমাণের কপি নিজের কাছে রাখুন। ভয় পেলে পরিবারের কাউকে সঙ্গে নিন এবং বিনামূল্যে আইনি সহায়তার জন্য 16699 নম্বরে কল করুন।",
+   "checklist": [
+    "অভিযোগটি সাদা কাগজে দুই কপি লিখে থানায় জমা দিতে যান, এক কপিতে সিল ও স্বাক্ষর নিয়ে রাখুন",
+    "না নিলে পুলিশ সুপারের কার্যালয়ে লিখিত অভিযোগ নিয়ে দেখা করুন",
+    "নিকটস্থ আদালতে গিয়ে বিচারকের কাছে নালিশি দরখাস্ত দেওয়ার কথা ভাবুন"
    ],
+   "sourceIds": [],
    "checks": {
     "ungrounded": [],
     "meaning": []
    },
    "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:12:11.738Z",
+   "generatedAt": "2026-12-06T13:12:18.709Z",
    "httpStatus": 200
   },
   "cyber_blackmail:how_long:bn": {
@@ -5712,27 +5261,29 @@
     },
     {
      "role": "assistant",
-     "content": "Someone is threatening to post your private photos online unless you pay them money. Do not pay any money or delete any messages, because these chats and profiles are your main proof. Section 8(2) of the Pornography Control Act, 2012 says that using intimate media to threaten, blackmail, or demand money is a serious crime punishable by up to 5 years in prison and a fine. You can report this directly to your local police station or contact the Cyber Police for help. If you need free legal support or advice, you can also call the government legal aid helpline at 16699."
+     "content": "You asked about a threat to share private or intimate photos. Sharing such images without consent, or threatening to, is a punishable offence under Bangladesh law. In plain language, threatening to spread someone’s private or intimate images to get money or any other benefit is a non-bailable offence under Section 8 of the Pornography Control Act 2012, punishable with up to 7 years’ rigorous imprisonment. Paying rarely stops blackmail, so do not pay. Keep screenshots and profile links and go to your police station; if you feel in danger right now, call 999."
     }
    ],
+   "facts": [],
    "status": "completed",
    "engineProvenance": "online_meta",
    "understanding": "",
-   "answer": "You do not need many papers to file a complaint. Bring your national ID copy and a short written complaint with what happened, when, and who is threatening you. Take printed screenshots showing the threats, demand for money, profile name, profile link, phone number, and date and time, and keep the originals on your phone. Section 8 of the Pornography Control Act 2012 treats blackmail with intimate photos as a crime. If you paid any money, bring that payment proof too, like receipts or transfer history.",
+   "answer": "You need only your ID and your proof of the blackmail to file a complaint. Keep the threat messages, payment demands, photos or screenshots, profile links and phone numbers safe and do not delete anything. Section 8 of the Pornography Control Act 2012 says using intimate images to shame you or to take money by fear is a crime, with up to 5 years jail and fine up to 200000 taka. You do not need the original phone or a lawyer to start the case.",
    "checklist": [
-    "Write a short complaint with dates, what was demanded, and details of the person or account",
-    "Print screenshots of chats, threats, photos sent, profile page, link, and phone number with dates",
-    "Save original chats, photos, and links on your phone without deleting or editing anything"
+    "Save screenshots of threats, money demands, photos, profile links and numbers with dates",
+    "Write a short complaint letter with what happened, when, and who is threatening you",
+    "Take your NID or birth certificate copy plus printed screenshots to the thana"
    ],
    "sourceIds": [
-    "pornography-8-2"
+    "pornography-8-2",
+    "cyber-pornography-8"
    ],
    "checks": {
     "ungrounded": [],
     "meaning": []
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:13:34.322Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:23:40.315Z",
    "httpStatus": 200
   },
   "cyber_blackmail:police_refuse:en": {
@@ -5790,23 +5341,23 @@
      "content": "Someone is threatening to post your private photos online unless you pay them money. Do not pay any money or delete any messages, because these chats and profiles are your main proof. Section 8(2) of the Pornography Control Act, 2012 says that using intimate media to threaten, blackmail, or demand money is a serious crime punishable by up to 5 years in prison and a fine. You can report this directly to your local police station or contact the Cyber Police for help. If you need free legal support or advice, you can also call the government legal aid helpline at 16699."
     }
    ],
+   "facts": [],
    "status": "completed",
-   "engineProvenance": "online_guided_fallback",
+   "engineProvenance": "online_meta",
    "understanding": "",
-   "answer": "What would help next: the papers you need, where to go, or a draft? Tell me a little more about what happened and I can be specific.",
-   "checklist": [],
-   "sourceIds": [
-    "consumer-60",
-    "pornography-8"
+   "answer": "You should act right away, as quick reporting gives police the best chance to stop the photos from being posted. My checked list of verified laws has no set filing deadline or case length for this kind of blackmail, so here is general guidance only. After you report, police can start help quickly, while a full trial can take time and varies by case. Save all chats and profiles, do not pay, and call free legal aid on 16699 for support.",
+   "checklist": [
+    "Go to nearest police station and file a written complaint with your phone",
+    "Save screenshots, links and profiles without deleting any chats",
+    "Ask Cyber Police to help stop further posting or sharing"
    ],
+   "sourceIds": [],
    "checks": {
     "ungrounded": [],
-    "meaning": [
-     "off_topic_source: consumer-60 is about a different problem"
-    ]
+    "meaning": []
    },
    "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:14:08.281Z",
+   "generatedAt": "2026-12-06T13:12:48.509Z",
    "httpStatus": 200
   },
   "cyber_blackmail:cost:en": {
@@ -5823,27 +5374,26 @@
     },
     {
      "role": "assistant",
-     "content": "Someone is threatening to post your private photos online unless you pay them money. Do not pay any money or delete any messages, because these chats and profiles are your main proof. Section 8(2) of the Pornography Control Act, 2012 says that using intimate media to threaten, blackmail, or demand money is a serious crime punishable by up to 5 years in prison and a fine. You can report this directly to your local police station or contact the Cyber Police for help. If you need free legal support or advice, you can also call the government legal aid helpline at 16699."
+     "content": "You asked about a threat to share private or intimate photos. Sharing such images without consent, or threatening to, is a punishable offence under Bangladesh law. In plain language, threatening to spread someone’s private or intimate images to get money or any other benefit is a non-bailable offence under Section 8 of the Pornography Control Act 2012, punishable with up to 7 years’ rigorous imprisonment. Paying rarely stops blackmail, so do not pay. Keep screenshots and profile links and go to your police station; if you feel in danger right now, call 999."
     }
    ],
+   "facts": [],
    "status": "completed",
    "engineProvenance": "online_meta",
    "understanding": "",
-   "answer": "Filing a case at the police station or reporting a crime does not cost any official government filing fees. If you file a formal criminal case or complaint at court, there are nominal court process fees, but police help and filing a General Diary (জিডি, meaning a written record at the police station) are free of charge. Under Section 8(2) of the Pornography Control Act, 2012, blackmailing someone with intimate media is a crime punishable by up to 5 years in prison and a fine. If you cannot afford a private lawyer for court proceedings, you can contact the free government legal aid helpline at 16699 for support.",
+   "answer": "Filing a criminal case or a General Diary at the police station does not have any official government filing fee, so lodging a complaint with the police is free. If you need free legal support or guidance during this process, you can contact the government legal aid helpline at 16699. For court proceedings later, costs can vary depending on whether you hire a private lawyer.",
    "checklist": [
-    "Keep all threatening messages and profile links saved without deleting them",
-    "Go to your local police station to file a complaint or written application for free",
-    "Call the free national legal aid helpline at 16699 if you need free lawyer assistance"
+    "Call the free national legal aid helpline at 16699 to ask about free government lawyer assistance",
+    "Go to your local police station to file a complaint without paying any official fee",
+    "Bring printed screenshots of all the threatening messages and profile links"
    ],
-   "sourceIds": [
-    "pornography-8-2"
-   ],
+   "sourceIds": [],
    "checks": {
     "ungrounded": [],
     "meaning": []
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:14:26.039Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:23:54.443Z",
    "httpStatus": 200
   },
   "cyber_blackmail:lawyer:en": {
@@ -5860,17 +5410,18 @@
     },
     {
      "role": "assistant",
-     "content": "Someone is threatening to post your private photos online unless you pay them money. Do not pay any money or delete any messages, because these chats and profiles are your main proof. Section 8(2) of the Pornography Control Act, 2012 says that using intimate media to threaten, blackmail, or demand money is a serious crime punishable by up to 5 years in prison and a fine. You can report this directly to your local police station or contact the Cyber Police for help. If you need free legal support or advice, you can also call the government legal aid helpline at 16699."
+     "content": "You asked about a threat to share private or intimate photos. Sharing such images without consent, or threatening to, is a punishable offence under Bangladesh law. In plain language, threatening to spread someone’s private or intimate images to get money or any other benefit is a non-bailable offence under Section 8 of the Pornography Control Act 2012, punishable with up to 7 years’ rigorous imprisonment. Paying rarely stops blackmail, so do not pay. Keep screenshots and profile links and go to your police station; if you feel in danger right now, call 999."
     }
    ],
+   "facts": [],
    "status": "completed",
    "engineProvenance": "online_meta",
    "understanding": "",
-   "answer": "No, you do not need a lawyer to start this case. You can go to the thana yourself and file a complaint with your screenshots and links. Section 8(2) of the Pornography Control Act, 2012 treats this kind of threat to share intimate photos for money as a crime. A lawyer is only helpful later if the case goes to the Cyber Tribunal for trial. If you cannot afford one, call the free government legal aid helpline 16699 for help.",
+   "answer": "You do not strictly need a private lawyer to report this crime to the police, as the police can register a formal case, but having legal counsel can help guide you through court proceedings later. Section 8(2) of the Pornography Control Act 2012 makes blackmailing someone using intimate media punishable with up to 5 years of rigorous imprisonment and a fine up to 2 lakh Taka. If you cannot afford a private lawyer when your case goes to court, you can access free government legal aid by calling the national helpline 16699.",
    "checklist": [
-    "Go to your nearest thana with your phone and ID to file a complaint",
-    "Take printed screenshots of threats, profiles, links and payment demands",
-    "Ask the officer to forward the case to the Cyber Police if needed"
+    "Call the free government legal aid helpline at 16699 to ask about getting a court-appointed lawyer if needed",
+    "Go to your local police station to file a formal First Information Report regarding the blackmail",
+    "Bring printed screenshots of the threatening messages and the blackmailer's profile links as evidence"
    ],
    "sourceIds": [
     "pornography-8-2"
@@ -5879,8 +5430,8 @@
     "ungrounded": [],
     "meaning": []
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:14:59.658Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:24:08.999Z",
    "httpStatus": 200
   },
   "consumer_fraud:papers:bn": {
@@ -5939,6 +5490,7 @@
      "content": "দোকান থেকে মেয়াদ পেরিয়ে যাওয়া খাবার কিনে আপনি নিশ্চয়ই দুশ্চিন্তায় আছেন। আপনি জাতীয় ভোক্তা-অধিকার সংরক্ষণ অধিদপ্তরে অভিযোগ করবেন, হটলাইন 16121-তে ফোন করে বা লিখিতভাবে। ভোক্তা অধিকার সংরক্ষণ আইন, 2009-এর ধারা 51 বলছে মেয়াদোত্তীর্ণ পণ্য বিক্রি অপরাধ, যার জন্য অনূর্ধ্ব 1 বছর কারাদণ্ড বা অনধিক 50000 টাকা জরিমানা হতে পারে। নিরাপদ খাদ্য আইন, 2013-এর ধারা 29-ও মেয়াদোত্তীর্ণ খাদ্য বিক্রি নিষেধ করেছে। মনে রাখবেন কেনার তারিখ থেকে 30 দিনের মধ্যে অভিযোগ করতে হবে, নইলে তা নেওয়া হবে না। প্রমাণিত জরিমানা আদায় হলে তার 25 শতাংশ আপনি পেতে পারেন।"
     }
    ],
+   "facts": [],
    "status": "completed",
    "engineProvenance": "online_guided_fallback",
    "understanding": "আপনি ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি নিয়ে জানতে চেয়েছেন। সম্মতি ছাড়া এমন ছবি ছড়ানো বা ছড়ানোর ভয় দেখানো বাংলাদেশের আইনে দণ্ডনীয় অপরাধ।",
@@ -5963,8 +5515,8 @@
      "off_topic_source: cyber-22 is about a different problem"
     ]
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:15:45.008Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:24:26.012Z",
    "httpStatus": 200
   },
   "consumer_fraud:how_long:bn": {
@@ -6323,6 +5875,7 @@
      "content": "আপনার হাতে থাকা ব্যাংক থেকে ফেরত আসা চেকটি নিয়ে আপনি এখন কী করবেন তা জানতে চান। আপনার চেকটি ব্যাংকে জমা দেওয়ার তারিখ থেকে 6 মাসের মধ্যে বাউন্স বা ডিজঅনার হলে আইনি পদক্ষেপ নিতে পারেন। হস্তান্তরযোগ্য দলিল আইন, 1881-এর ধারা 138 অনুযায়ী চেক ডিজঅনার একটি অপরাধ, যার জন্য চেকদাতা ব্যক্তি 1 বছর পর্যন্ত জেল বা চেকের তিন গুণ পর্যন্ত জরিমানা অথবা উভয় দণ্ডে দণ্ডিত হতে পারেন। তবে মামলা করার আগে চেকদাতা বরাবর 30 দিনের সময় দিয়ে একটি লিখিত আইনি নোটিশ পাঠানো বাধ্যতামূলক।"
     }
    ],
+   "facts": [],
    "status": "completed",
    "engineProvenance": "online_guided_fallback",
    "understanding": "আপনি ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি নিয়ে জানতে চেয়েছেন। সম্মতি ছাড়া এমন ছবি ছড়ানো বা ছড়ানোর ভয় দেখানো বাংলাদেশের আইনে দণ্ডনীয় অপরাধ।",
@@ -6347,8 +5900,8 @@
      "off_topic_source: cyber-22 is about a different problem"
     ]
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:18:41.613Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:24:42.624Z",
    "httpStatus": 200
   },
   "cheque_bounce:how_long:bn": {
@@ -6706,6 +6259,7 @@
      "content": "পুলিশ ওয়ারেন্ট ছাড়া আপনার ভাইকে থানায় আটকে রেখেছে। প্রথমে আপনার ভাইকে তার গ্রেপ্তারির কারণ এবং আইনজীবীর সঙ্গে কথা বলার সুযোগ দিন। সংবিধানের ধারা 33(1)‑এ বলা আছে, গ্রেপ্তার করা ব্যক্তিকে দ্রুত গ্রেপ্তারির কারণ জানাতে হবে এবং আইনজীবী নেওয়ার সুযোগ দিতে হবে। একই সঙ্গে, ফৌজদারি কার্যবিধি ধারা 61 অনুযায়ী গ্রেপ্তারির 24 ঘণ্টার মধ্যে (যাতায়াতের সময় বাদে) তাকে নিকটস্থ ম্যাজিস্ট্রেটের সামনে হাজির করতে হবে; এর বেশি সময় ধরে আটক রাখা বেআইনি। যদি 24 ঘণ্টা অতিক্রান্ত হয়ে থাকে, আপনি চিফ জুডিশিয়াল/মেট্রোপলিটন ম্যাজিস্ট্রেটের কাছে লিখিত আবেদন (হ্যাবিয়াস কর্পাস রিকোয়েস্ট) দায়ের করতে পারেন।"
     }
    ],
+   "facts": [],
    "status": "completed",
    "engineProvenance": "online_guided_fallback",
    "understanding": "আপনি ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি নিয়ে জানতে চেয়েছেন। সম্মতি ছাড়া এমন ছবি ছড়ানো বা ছড়ানোর ভয় দেখানো বাংলাদেশের আইনে দণ্ডনীয় অপরাধ।",
@@ -6730,8 +6284,8 @@
      "off_topic_source: cyber-22 is about a different problem"
     ]
    },
-   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
-   "generatedAt": "2026-12-06T12:21:12.632Z",
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:25:26.006Z",
    "httpStatus": 200
   },
   "arrest_bail:how_long:bn": {
@@ -7034,6 +6588,452 @@
    },
    "corpusVersion": "2026.12.05-tier14-official-text-pass4",
    "generatedAt": "2026-12-06T12:23:46.860Z",
+   "httpStatus": 200
+  },
+  "theft_gd:bn": {
+   "key": "theft_gd:bn",
+   "kind": "intent",
+   "intentId": "theft_gd",
+   "lang": "bn",
+   "question": "আমার জিনিস চুরি হয়েছে, থানায় কী করব?",
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_meta",
+   "understanding": "আপনার জিনিসপত্র চুরি হয়ে গেছে এবং আপনি জানতে চাচ্ছেন থানায় গিয়ে কী করতে হবে।",
+   "answer": "আপনার জিনিসপত্র চুরি হলে যত দ্রুত সম্ভব থানায় গিয়ে লিখিত অভিযোগ বা এজাহার দায়ের করতে হবে। দণ্ডবিধি, 1860-এর ধারা 379 অনুযায়ী কারো সম্মতি ছাড়া কোনো অস্থাবর সম্পত্তি চুরি করা একটি অপরাধ, যাতে 3 বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে। যদি চুরি কোনো দোকান, গুদাম বা বসতবাড়িতে হয়ে থাকে, তবে তা দণ্ডবিধির 380 ধারায় 7 বছর পর্যন্ত কারাদণ্ড ও অর্থদণ্ডের অপরাধ হিসেবে গণ্য হয়। এই বিষয়ে আইনি সহায়তার প্রয়োজন হলে আপনি বিনামূল্যে আইনি সহায়তার জন্য জাতীয় হেল্পলাইন 16699 নম্বরে যোগাযোগ করতে পারেন।",
+   "checklist": [
+    "নিকটস্থ থানায় সরাসরি যান",
+    "চুরি যাওয়া জিনিসপত্রের বিবরণ, মেমো বা কেনার রশিদ এবং ছবি সঙ্গে রাখুন",
+    "ঘটনাস্থল ও চুরির সময়ের বিবরণ দিয়ে একটি লিখিত অভিযোগ তৈরি করুন",
+    "মোবাইল হলে আইএমইআই নম্বর এবং গাড়ি বা বাইক হলে রেজিস্ট্রেশন নম্বর ও চেসিস নম্বর অভিযোগে স্পষ্টভাবে উল্লেখ করুন",
+    "জরুরি প্রয়োজনে জাতীয় জরুরি সেবা 999 নম্বরে কল করুন"
+   ],
+   "sourceIds": [
+    "penal-379",
+    "penal-380",
+    "legalaid-16"
+   ],
+   "checks": {
+    "ungrounded": [],
+    "meaning": []
+   },
+   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+   "generatedAt": "2026-12-06T13:08:40.056Z",
+   "httpStatus": 200
+  },
+  "theft_gd:en": {
+   "key": "theft_gd:en",
+   "kind": "intent",
+   "intentId": "theft_gd",
+   "lang": "en",
+   "question": "Something of mine was stolen. What should I do at the police station?",
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_meta",
+   "understanding": "I am sorry to hear that something belonging to you was stolen.",
+   "answer": "You should go to your local police station and file a written record called a GD (General Diary) or an FIR (First Information Report). Section 379 of the Penal Code 1860 says that stealing someone's personal property can lead to 3 years in jail or a fine. If the theft happened inside your house or a shop, Section 380 says the punishment can be up to 7 years. The police must record your complaint under Section 44 of the Police Act 1861. If you know where the goods are hidden, a Magistrate can issue a search warrant to get them back. Was the item taken by force or at night?",
+   "checklist": [
+    "Go to the local police station (Thana) or call 999 to report the incident immediately.",
+    "Write a complaint letter mentioning what was stolen and when; include the serial number or IMEI if it is a phone.",
+    "Ask the duty officer for a copy of the GD or FIR and ensure it has an official entry number.",
+    "Call the government legal aid helpline at 16699 if the police refuse to take your case."
+   ],
+   "sourceIds": [
+    "penal-379",
+    "penal-380",
+    "police-44-gd",
+    "crpc-98"
+   ],
+   "checks": {
+    "ungrounded": [],
+    "meaning": []
+   },
+   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+   "generatedAt": "2026-12-06T13:04:30.218Z",
+   "httpStatus": 200
+  },
+  "theft_loss_gd:papers:bn": {
+   "key": "theft_loss_gd:papers:bn",
+   "kind": "followup",
+   "flow": "theft_loss_gd",
+   "followUpType": "papers",
+   "lang": "bn",
+   "question": "এর জন্য কী কী কাগজপত্র লাগবে?",
+   "history": [
+    {
+     "role": "user",
+     "content": "আমার জিনিস চুরি হয়েছে, থানায় কী করব?"
+    },
+    {
+     "role": "assistant",
+     "content": "পরোয়ানা ছাড়া গ্রেফতার আর থানায় আটকে রাখা নিয়ে আপনি চিন্তিত, বুঝতে পারছি। আইন এখানে স্পষ্ট: গ্রেফতার হওয়া মানুষকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে হাজির করতে হয়। সহজ কথায়, সংবিধানের ৩৩(২) অনুচ্ছেদ এবং ফৌজদারি কার্যবিধির ৬১ ধারা অনুযায়ী পরোয়ানা ছাড়া গ্রেফতারকৃত যে কোনো ব্যক্তিকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের আদালতে হাজির করা পুলিশের জন্য বাধ্যতামূলক। ম্যাজিস্ট্রেটের লিখিত অনুমতি ছাড়া কোনো নাগরিককে থানায় ২৪ ঘণ্টার বেশি আটকে রাখা বেআইনি। অবিলম্বে আদালতে আইনজীবী ও লিগ্যাল এইড (১৬৬৯৯) নিয়ে জামিনের পদক্ষেপ নিন।"
+    }
+   ],
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_meta",
+   "understanding": "",
+   "answer": "থানায় অভিযোগ বা এজাহার দায়ের করার জন্য মালিকানার প্রমাণপত্র, ক্রয়ের রশিদ বা ক্যাশমেমো, এবং চুরির স্থান ও আলামতের বিবরণ সাথে রাখতে হয়। দণ্ডবিধি, 1860-এর 379 ধারায় চুরির অভিযোগ জানাতে হয়। যদি জিনিসটি দোকান বা বসতবাড়িতে চুরি হয়, তবে দণ্ডবিধি, 1860-এর 380 ধারা প্রযোজ্য হতে পারে, যেখানে 7 বছর পর্যন্ত কারাদণ্ড হতে পারে। সিসিটিভি ফুটেজ বা ছবি থাকলে তা প্রিন্ট করে সাথে রাখা ভালো।",
+   "checklist": [
+    "চুরি যাওয়া জিনিসের আসল ক্যাশমেমো, ওয়ারেন্টি কার্ড বা ক্রয়ের রশিদ সংগ্রহ করুন",
+    "মোবাইল হলে আইএমইআই (IMEI) নম্বর এবং গাড়ি বা বাইক হলে বিআরটিএ (BRTA) রেজিস্ট্রেশন নম্বর ও কাগজ প্রস্তুত রাখুন",
+    "ঘটনা যদি দোকান বা বাড়িতে ঘটে থাকে, তবে সিসিটিভি ফুটেজ বা ছবি থাকলে তা পেনড্রাইভ বা প্রিন্ট আকারে নিন"
+   ],
+   "sourceIds": [
+    "penal-379",
+    "penal-380"
+   ],
+   "checks": {
+    "ungrounded": [],
+    "meaning": []
+   },
+   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+   "generatedAt": "2026-12-06T13:04:45.402Z",
+   "httpStatus": 200
+  },
+  "theft_loss_gd:police_refuse:bn": {
+   "key": "theft_loss_gd:police_refuse:bn",
+   "kind": "followup",
+   "flow": "theft_loss_gd",
+   "followUpType": "police_refuse",
+   "lang": "bn",
+   "question": "থানা যদি অভিযোগ নিতে না চায় তাহলে কী করব?",
+   "history": [
+    {
+     "role": "user",
+     "content": "আমার জিনিস চুরি হয়েছে, থানায় কী করব?"
+    },
+    {
+     "role": "assistant",
+     "content": "আপনার জিনিসপত্র চুরি হয়ে গেছে এবং আপনি জানতে চাচ্ছেন থানায় গিয়ে কী করতে হবে। আপনার জিনিসপত্র চুরি হলে যত দ্রুত সম্ভব থানায় গিয়ে লিখিত অভিযোগ বা এজাহার দায়ের করতে হবে। দণ্ডবিধি, 1860-এর ধারা 379 অনুযায়ী কারো সম্মতি ছাড়া কোনো অস্থাবর সম্পত্তি চুরি করা একটি অপরাধ, যাতে 3 বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে। যদি চুরি কোনো দোকান, গুদাম বা বসতবাড়িতে হয়ে থাকে, তবে তা দণ্ডবিধির 380 ধারায় 7 বছর পর্যন্ত কারাদণ্ড ও অর্থদণ্ডের অপরাধ হিসেবে গণ্য হয়। এই বিষয়ে আইনি সহায়তার প্রয়োজন হলে আপনি বিনামূল্যে আইনি সহায়তার জন্য জাতীয় হেল্পলাইন 16699 নম্বরে যোগাযোগ করতে পারেন।"
+    }
+   ],
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_guided_fallback",
+   "understanding": "আপনি ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি নিয়ে জানতে চেয়েছেন। সম্মতি ছাড়া এমন ছবি ছড়ানো বা ছড়ানোর ভয় দেখানো বাংলাদেশের আইনে দণ্ডনীয় অপরাধ।",
+   "answer": "সহজ কথায়, কারও ব্যক্তিগত বা গোপন ছবি ছড়িয়ে দেওয়ার ভয় দেখিয়ে টাকা বা অন্য কোনো সুবিধা আদায় করতে চাওয়া পর্নোগ্রাফি নিয়ন্ত্রণ আইনের ৮ ধারা অনুযায়ী অজামিনযোগ্য অপরাধ, যার সাজা সর্বোচ্চ ৭ বছর সশ্রম কারাদণ্ড। টাকা দিলে ব্ল্যাকমেইল সাধারণত থামে না, তাই কিছু দেবেন না। স্ক্রিনশট ও প্রোফাইল লিঙ্ক রেখে থানায় যোগাযোগ করুন; এখনই বিপদ মনে হলে ৯৯৯-এ ফোন করুন।",
+   "checklist": [
+    "হুমকিদাতার মেসেজ, প্রোফাইল লিঙ্ক, পোস্ট, ফোন নম্বর ও আর্থিক দাবির সকল স্ক্রিনশট ও ডিজিটাল প্রমাণ অবিকৃত অবস্থায় সংরক্ষণ করুন।",
+    "নিকটস্থ থানায় পর্নোগ্রাফি নিয়ন্ত্রণ আইন ২০১২-এর ধারা ৮ এবং দণ্ডবিধির ৩৮৪ ধারায় তাৎক্ষণিক এজাহার (FIR) বা সাধারণ ডায়েরি (GD) দাখিল করুন।",
+    "ব্ল্যাকমেইলকারীকে কোনো টাকা দেবেন না, কোনো মেসেজ মুছবেন না, আর যে অ্যাপ বা সাইটে ছবি ছড়ানোর ভয় দেখাচ্ছে সেখানে অ্যাকাউন্টটি রিপোর্ট করুন।"
+   ],
+   "sourceIds": [
+    "cyber-pornography-8",
+    "pornography-8-2",
+    "cyber-22",
+    "penal-384",
+    "penal-419"
+   ],
+   "checks": {
+    "ungrounded": [],
+    "meaning": [
+     "off_topic_source: cyber-pornography-8 is about a different problem",
+     "off_topic_source: pornography-8-2 is about a different problem",
+     "off_topic_source: cyber-22 is about a different problem"
+    ]
+   },
+   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+   "generatedAt": "2026-12-06T13:21:23.899Z",
+   "httpStatus": 200
+  },
+  "theft_loss_gd:how_long:bn": {
+   "key": "theft_loss_gd:how_long:bn",
+   "kind": "followup",
+   "flow": "theft_loss_gd",
+   "followUpType": "how_long",
+   "lang": "bn",
+   "question": "এতে কত সময় লাগবে, কোনো সময়সীমা আছে কি?",
+   "history": [
+    {
+     "role": "user",
+     "content": "আমার জিনিস চুরি হয়েছে, থানায় কী করব?"
+    },
+    {
+     "role": "assistant",
+     "content": "পরোয়ানা ছাড়া গ্রেফতার আর থানায় আটকে রাখা নিয়ে আপনি চিন্তিত, বুঝতে পারছি। আইন এখানে স্পষ্ট: গ্রেফতার হওয়া মানুষকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে হাজির করতে হয়। সহজ কথায়, সংবিধানের ৩৩(২) অনুচ্ছেদ এবং ফৌজদারি কার্যবিধির ৬১ ধারা অনুযায়ী পরোয়ানা ছাড়া গ্রেফতারকৃত যে কোনো ব্যক্তিকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের আদালতে হাজির করা পুলিশের জন্য বাধ্যতামূলক। ম্যাজিস্ট্রেটের লিখিত অনুমতি ছাড়া কোনো নাগরিককে থানায় ২৪ ঘণ্টার বেশি আটকে রাখা বেআইনি। অবিলম্বে আদালতে আইনজীবী ও লিগ্যাল এইড (১৬৬৯৯) নিয়ে জামিনের পদক্ষেপ নিন।"
+    }
+   ],
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_meta",
+   "understanding": "",
+   "answer": "চুরির ক্ষেত্রে দেরি করলে আলামত হারিয়ে যায়, তাই দ্রুত থানায় জানানোই আসল নিয়ম। আমার কাছে থাকা যাচাই-করা আইনের তালিকায় এই বিষয়ের নির্দিষ্ট ধারা নেই, তবে সাধারণ নিয়মে যা করা হয় তা বলছি। থানায় গিয়ে কী ঘটেছে আর কখন টের পেয়েছেন তা পরিষ্কার করে লিখুন। দেরি হয়ে থাকলে দেরির কারণ লিখে রাখুন। টাকা না থাকলে সরকারি বিনামূল্যে আইনি সহায়তার জন্য 16699 নম্বরে কল করতে পারেন।",
+   "checklist": [
+    "দেরি না করে নিকট থানায় গিয়ে ঘটনার লিখিত বিবরণ জমা দিন",
+    "চুরি যাওয়া জিনিসের তালিকা, ছবি ও কেনার রসিদ সঙ্গে নিন",
+    "থানা থেকে দেওয়া কাগজের কপি যত্ন করে সংরক্ষণ করুন"
+   ],
+   "sourceIds": [],
+   "checks": {
+    "ungrounded": [],
+    "meaning": []
+   },
+   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+   "generatedAt": "2026-12-06T13:05:30.623Z",
+   "httpStatus": 200
+  },
+  "theft_loss_gd:cost:bn": {
+   "key": "theft_loss_gd:cost:bn",
+   "kind": "followup",
+   "flow": "theft_loss_gd",
+   "followUpType": "cost",
+   "lang": "bn",
+   "question": "এতে কত খরচ হবে?",
+   "history": [
+    {
+     "role": "user",
+     "content": "আমার জিনিস চুরি হয়েছে, থানায় কী করব?"
+    },
+    {
+     "role": "assistant",
+     "content": "পরোয়ানা ছাড়া গ্রেফতার আর থানায় আটকে রাখা নিয়ে আপনি চিন্তিত, বুঝতে পারছি। আইন এখানে স্পষ্ট: গ্রেফতার হওয়া মানুষকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে হাজির করতে হয়। সহজ কথায়, সংবিধানের ৩৩(২) অনুচ্ছেদ এবং ফৌজদারি কার্যবিধির ৬১ ধারা অনুযায়ী পরোয়ানা ছাড়া গ্রেফতারকৃত যে কোনো ব্যক্তিকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের আদালতে হাজির করা পুলিশের জন্য বাধ্যতামূলক। ম্যাজিস্ট্রেটের লিখিত অনুমতি ছাড়া কোনো নাগরিককে থানায় ২৪ ঘণ্টার বেশি আটকে রাখা বেআইনি। অবিলম্বে আদালতে আইনজীবী ও লিগ্যাল এইড (১৬৬৯৯) নিয়ে জামিনের পদক্ষেপ নিন।"
+    }
+   ],
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_meta",
+   "understanding": "",
+   "answer": "থানায় চুরির অভিযোগ বা এজাহার দায়ের করতে কোনো সরকারি ফি লাগে না। তবে আদালতে মামলা করতে গেলে বা আইনজীবী নিয়োগ করতে হলে নিজের সামর্থ্য অনুযায়ী আইনি খরচ হতে পারে। আপনার যদি আইনজীবী রাখার আর্থিক সামর্থ্য না থাকে, তবে আইনগত সহায়তা প্রদান আইন, 2000-এর ধারা 16 অনুযায়ী আপনি জেলা লিগ্যাল এইড অফিস থেকে সম্পূর্ণ বিনামূল্যে সরকারি খরচে আইনজীবী ও আইনি সহায়তা পেতে পারেন। এ বিষয়ে বিস্তারিত জানতে এবং বিনামূল্যে আইনি পরামর্শের জন্য যেকোনো সময় সরকারি লিগ্যাল এইড হেল্পলাইন 16699 নম্বরে কল করতে পারেন।",
+   "checklist": [
+    "থানায় গিয়ে এজাহার বা লিখিত অভিযোগ জমা দিন, যার জন্য কোনো সরকারি ফি লাগে না",
+    "আইনজীবীর খরচ বহন করতে না পারলে জেলা লিগ্যাল এইড অফিসে বিনামূল্যে সহায়তার জন্য আবেদন করুন",
+    "যেকোনো আইনি পরামর্শের জন্য সরকারি হেল্পলাইন 16699 নম্বরে কল করুন"
+   ],
+   "sourceIds": [
+    "legalaid-16"
+   ],
+   "checks": {
+    "ungrounded": [],
+    "meaning": []
+   },
+   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+   "generatedAt": "2026-12-06T13:05:45.834Z",
+   "httpStatus": 200
+  },
+  "theft_loss_gd:lawyer:bn": {
+   "key": "theft_loss_gd:lawyer:bn",
+   "kind": "followup",
+   "flow": "theft_loss_gd",
+   "followUpType": "lawyer",
+   "lang": "bn",
+   "question": "এর জন্য কি উকিল লাগবে?",
+   "history": [
+    {
+     "role": "user",
+     "content": "আমার জিনিস চুরি হয়েছে, থানায় কী করব?"
+    },
+    {
+     "role": "assistant",
+     "content": "পরোয়ানা ছাড়া গ্রেফতার আর থানায় আটকে রাখা নিয়ে আপনি চিন্তিত, বুঝতে পারছি। আইন এখানে স্পষ্ট: গ্রেফতার হওয়া মানুষকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে হাজির করতে হয়। সহজ কথায়, সংবিধানের ৩৩(২) অনুচ্ছেদ এবং ফৌজদারি কার্যবিধির ৬১ ধারা অনুযায়ী পরোয়ানা ছাড়া গ্রেফতারকৃত যে কোনো ব্যক্তিকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের আদালতে হাজির করা পুলিশের জন্য বাধ্যতামূলক। ম্যাজিস্ট্রেটের লিখিত অনুমতি ছাড়া কোনো নাগরিককে থানায় ২৪ ঘণ্টার বেশি আটকে রাখা বেআইনি। অবিলম্বে আদালতে আইনজীবী ও লিগ্যাল এইড (১৬৬৯৯) নিয়ে জামিনের পদক্ষেপ নিন।"
+    }
+   ],
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_meta",
+   "understanding": "",
+   "answer": "থানায় জিডি বা এজাহার করার জন্য কোনো আইনজীবীর বাধ্যবাধকতা নেই, আপনি নিজেই থানায় গিয়ে মামলা বা সাধারণ ডায়েরি করতে পারেন। তবে আদালতে বিচার চলাকালীন নিজের আইনি সুরক্ষা ও জামিনের শুনানির জন্য আইনজীবী প্রয়োজন হয়। আপনার যদি আইনজীবী নিয়োগের আর্থিক সামর্থ্য না থাকে, তবে আইনগত সহায়তা প্রদান আইন, 2000-এর ধারা 16 অনুযায়ী আপনি জেলা লিগ্যাল এইড অফিস থেকে সম্পূর্ণ বিনামূল্যে সরকারি খরচে আইনজীবী পেতে পারেন। প্রয়োজনে সরকারি টোল-ফ্রি হেল্পলাইন 16699 নম্বরে ফোন করে বিস্তারিত জেনে নিতে পারেন।",
+   "checklist": [
+    "আইনি পরামর্শ বা সহায়তার জন্য জাতীয় লিগ্যাল এইড হেল্পলাইন 16699 নম্বরে কল করুন",
+    "নিজের এলাকায় অবস্থিত জেলা লিগ্যাল এইড অফিসে সরাসরি যোগাযোগ করুন"
+   ],
+   "sourceIds": [
+    "legalaid-16"
+   ],
+   "checks": {
+    "ungrounded": [],
+    "meaning": []
+   },
+   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+   "generatedAt": "2026-12-06T13:06:00.591Z",
+   "httpStatus": 200
+  },
+  "theft_loss_gd:papers:en": {
+   "key": "theft_loss_gd:papers:en",
+   "kind": "followup",
+   "flow": "theft_loss_gd",
+   "followUpType": "papers",
+   "lang": "en",
+   "question": "What papers or documents do I need for this?",
+   "history": [
+    {
+     "role": "user",
+     "content": "Something of mine was stolen. What should I do at the police station?"
+    },
+    {
+     "role": "assistant",
+     "content": "I am sorry to hear that something belonging to you was stolen. You should go to your local police station and file a written record called a GD (General Diary) or an FIR (First Information Report). Section 379 of the Penal Code 1860 says that stealing someone's personal property can lead to 3 years in jail or a fine. If the theft happened inside your house or a shop, Section 380 says the punishment can be up to 7 years. The police must record your complaint under Section 44 of the Police Act 1861. If you know where the goods are hidden, a Magistrate can issue a search warrant to get them back. Was the item taken by force or at night?"
+    }
+   ],
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_meta",
+   "understanding": "",
+   "answer": "To report a theft, you should bring purchase receipts, identification papers, and any identifying numbers like an IMEI for a phone or chassis and engine numbers for a vehicle. Having these papers helps the police write down accurate details in your complaint and speeds up tracking down your property. If you have photographs of the stolen items, bring those too.",
+   "checklist": [
+    "Collect purchase memos, cash receipts, or warranty cards of the stolen item",
+    "Write down specific numbers like the IMEI for mobile phones or registration, chassis, and engine numbers for vehicles",
+    "Bring your National Identity Card or any other valid personal identification document"
+   ],
+   "sourceIds": [
+    "penal-379",
+    "penal-380"
+   ],
+   "checks": {
+    "ungrounded": [],
+    "meaning": []
+   },
+   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+   "generatedAt": "2026-12-06T13:06:14.773Z",
+   "httpStatus": 200
+  },
+  "theft_loss_gd:police_refuse:en": {
+   "key": "theft_loss_gd:police_refuse:en",
+   "kind": "followup",
+   "flow": "theft_loss_gd",
+   "followUpType": "police_refuse",
+   "lang": "en",
+   "question": "What if the police refuse to take my complaint?",
+   "history": [
+    {
+     "role": "user",
+     "content": "Something of mine was stolen. What should I do at the police station?"
+    },
+    {
+     "role": "assistant",
+     "content": "I am sorry to hear that something belonging to you was stolen. You should go to your local police station and file a written record called a GD (General Diary) or an FIR (First Information Report). Section 379 of the Penal Code 1860 says that stealing someone's personal property can lead to 3 years in jail or a fine. If the theft happened inside your house or a shop, Section 380 says the punishment can be up to 7 years. The police must record your complaint under Section 44 of the Police Act 1861. If you know where the goods are hidden, a Magistrate can issue a search warrant to get them back. Was the item taken by force or at night?"
+    }
+   ],
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_meta",
+   "understanding": "",
+   "answer": "The law says that the police must record your complaint. Section 154 of the Code of Criminal Procedure 1898 makes it mandatory for the Officer-in-Charge (OC) to write down information about a crime like theft. If the local station refuses, you have a right to send your complaint in writing to the Superintendent of Police (SP) in your district. If that does not work, you can go directly to a Magistrate at the local court to file what is called a Complaint Register (C.R. Case) under Section 200 of the same law. Do you have a copy of the written complaint you tried to give them?",
+   "checklist": [
+    "Ask the Officer-in-Charge for the specific reason why they are refusing to take the FIR.",
+    "Send a written application describing the theft to the Superintendent of Police (SP) via registered post.",
+    "Visit a lawyer to file a C.R. Case directly in the Magistrate Court."
+   ],
+   "sourceIds": [
+    "crpc-154"
+   ],
+   "checks": {
+    "ungrounded": [],
+    "meaning": []
+   },
+   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+   "generatedAt": "2026-12-06T13:06:34.398Z",
+   "httpStatus": 200
+  },
+  "theft_loss_gd:how_long:en": {
+   "key": "theft_loss_gd:how_long:en",
+   "kind": "followup",
+   "flow": "theft_loss_gd",
+   "followUpType": "how_long",
+   "lang": "en",
+   "question": "How long will this take, and is there a deadline?",
+   "history": [
+    {
+     "role": "user",
+     "content": "Something of mine was stolen. What should I do at the police station?"
+    },
+    {
+     "role": "assistant",
+     "content": "I am sorry to hear that something belonging to you was stolen. You should go to your local police station and file a written record called a GD (General Diary) or an FIR (First Information Report). Section 379 of the Penal Code 1860 says that stealing someone's personal property can lead to 3 years in jail or a fine. If the theft happened inside your house or a shop, Section 380 says the punishment can be up to 7 years. The police must record your complaint under Section 44 of the Police Act 1861. If you know where the goods are hidden, a Magistrate can issue a search warrant to get them back. Was the item taken by force or at night?"
+    }
+   ],
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_meta",
+   "understanding": "",
+   "answer": "There is no fixed deadline in my checked list for reporting theft, and no fixed time for how long police recovery will take, so please act fast. The sooner you report, the easier it is for police to search, check nearby places, and keep a clear record. Delay can make proof and recovery harder, but you can still go to the station and explain the delay. Keep a copy of your written complaint and follow up politely.",
+   "checklist": [
+    "Go to the local police station soon and file a written complaint in person",
+    "Bring any proof of ownership such as bill, photo, or warranty paper",
+    "Write down date, time, place, and description of the stolen item"
+   ],
+   "sourceIds": [],
+   "checks": {
+    "ungrounded": [],
+    "meaning": []
+   },
+   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+   "generatedAt": "2026-12-06T13:07:00.348Z",
+   "httpStatus": 200
+  },
+  "theft_loss_gd:cost:en": {
+   "key": "theft_loss_gd:cost:en",
+   "kind": "followup",
+   "flow": "theft_loss_gd",
+   "followUpType": "cost",
+   "lang": "en",
+   "question": "How much will this cost?",
+   "history": [
+    {
+     "role": "user",
+     "content": "Something of mine was stolen. What should I do at the police station?"
+    },
+    {
+     "role": "assistant",
+     "content": "I am sorry to hear that something belonging to you was stolen. You should go to your local police station and file a written record called a GD (General Diary) or an FIR (First Information Report). Section 379 of the Penal Code 1860 says that stealing someone's personal property can lead to 3 years in jail or a fine. If the theft happened inside your house or a shop, Section 380 says the punishment can be up to 7 years. The police must record your complaint under Section 44 of the Police Act 1861. If you know where the goods are hidden, a Magistrate can issue a search warrant to get them back. Was the item taken by force or at night?"
+    }
+   ],
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_meta",
+   "understanding": "",
+   "answer": "Filing a General Diary (a written record at the police station) or a First Information Report at the police station is completely free by law. The police cannot charge any money to record your complaint. If you cannot afford a lawyer later or need free legal help, you can call the free government legal aid helpline at 16699.",
+   "checklist": [
+    "Go to your local police station to file the report for free.",
+    "Call the free government legal aid helpline 16699 if you need free legal support."
+   ],
+   "sourceIds": [
+    "police-44-gd"
+   ],
+   "checks": {
+    "ungrounded": [],
+    "meaning": []
+   },
+   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+   "generatedAt": "2026-12-06T13:07:14.509Z",
+   "httpStatus": 200
+  },
+  "theft_loss_gd:lawyer:en": {
+   "key": "theft_loss_gd:lawyer:en",
+   "kind": "followup",
+   "flow": "theft_loss_gd",
+   "followUpType": "lawyer",
+   "lang": "en",
+   "question": "Do I need a lawyer for this?",
+   "history": [
+    {
+     "role": "user",
+     "content": "Something of mine was stolen. What should I do at the police station?"
+    },
+    {
+     "role": "assistant",
+     "content": "I am sorry to hear that something belonging to you was stolen. You should go to your local police station and file a written record called a GD (General Diary) or an FIR (First Information Report). Section 379 of the Penal Code 1860 says that stealing someone's personal property can lead to 3 years in jail or a fine. If the theft happened inside your house or a shop, Section 380 says the punishment can be up to 7 years. The police must record your complaint under Section 44 of the Police Act 1861. If you know where the goods are hidden, a Magistrate can issue a search warrant to get them back. Was the item taken by force or at night?"
+    }
+   ],
+   "facts": [],
+   "status": "completed",
+   "engineProvenance": "online_meta",
+   "understanding": "",
+   "answer": "No, you do not need a lawyer to file a GD or an FIR at the police station. The police are legally required to record your complaint under Section 44 of the Police Act 1861 without any charge. However, if the police do not take action or if the case goes to court later, you may want legal help. If you cannot afford a lawyer, you can call the free government legal aid helpline at 16699. Do you need help finding your nearest police station?",
+   "checklist": [
+    "Go directly to your local police station to file your complaint.",
+    "Give the police a written description of your stolen items.",
+    "Ask for a copy of your General Diary or FIR receipt."
+   ],
+   "sourceIds": [
+    "police-44-gd"
+   ],
+   "checks": {
+    "ungrounded": [],
+    "meaning": []
+   },
+   "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+   "generatedAt": "2026-12-06T13:07:31.789Z",
    "httpStatus": 200
   }
  }

@@ -1,0 +1,11 @@
+{
+ "about": "Corpus versions an offline-bank answer may carry over from. An answer generated on an older version stays usable only if a chain of migrations leads from its version to the current one and none of the provisions it cites changed on the way; otherwise it is generated again. changedProvisionIds is every provision whose stored fields (anything but contentHash) differ between the two src/data/corpus/provisions.json files. Carrying over relaxes nothing: the build still runs every grounding and meaning check against the current corpus text.",
+ "migrations": [
+  {
+   "from": "2026.12.05-tier14-official-text-pass4",
+   "to": "2026.12.06-tier14-official-text-pass5",
+   "changedProvisionIds": ["pornography-8-2"],
+   "note": "pornography-8-2 explanation and digest: fine up to 2 lakh (official s.8(2)), not 5 lakh."
+  }
+ ]
+}

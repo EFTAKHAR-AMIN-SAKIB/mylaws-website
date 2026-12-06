@@ -1,11 +1,12 @@
 {
- "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+ "corpusVersion": "2026.12.06-tier14-official-text-pass5",
  "total": 204,
- "included": 175,
- "leftOut": 29,
- "handChecked": 90,
+ "included": 170,
+ "leftOut": 34,
+ "handChecked": 105,
  "intentsWithBothLanguages": 47,
  "intentsWithNoAnswer": [
+  "inheritance_share",
   "rent_eviction",
   "loan_not_returned"
  ],
@@ -107,10 +108,7 @@
    "key": "minimum_wage:en",
    "included": true,
    "reasons": [],
-   "removedSources": [
-    "constitution-27",
-    "constitution-31"
-   ]
+   "removedSources": []
   },
   {
    "key": "expired_product:bn",
@@ -354,8 +352,11 @@
   },
   {
    "key": "inheritance_share:en",
-   "included": true,
-   "reasons": [],
+   "included": false,
+   "reasons": [
+    "no corpus source left",
+    "hand-check drop: No source cited, and legally wrong: says daughters get a share equal to sons; under Muslim law a daughter gets half a son's share. Online pipeline finding, recorded in PROGRESS.md."
+   ],
    "removedSources": []
   },
   {
@@ -431,12 +432,7 @@
    "key": "theft_gd:bn",
    "included": true,
    "reasons": [],
-   "removedSources": [
-    "constitution-33",
-    "crpc-61",
-    "crpc-167",
-    "legalaid-9"
-   ]
+   "removedSources": []
   },
   {
    "key": "theft_gd:en",
@@ -861,15 +857,19 @@
   },
   {
    "key": "theft_loss_gd:how_long:bn",
-   "included": true,
-   "reasons": [],
+   "included": false,
+   "reasons": [
+    "no corpus source left",
+    "hand-check drop: No source cited (answer says so)."
+   ],
    "removedSources": []
   },
   {
    "key": "theft_loss_gd:how_long:en",
    "included": false,
    "reasons": [
-    "ungrounded quantity=30-day"
+    "no corpus source left",
+    "hand-check drop: No source cited (answer says so)."
    ],
    "removedSources": []
   },
@@ -1121,8 +1121,10 @@
   },
   {
    "key": "cyber_blackmail:police_refuse:bn",
-   "included": true,
-   "reasons": [],
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
    "removedSources": []
   },
   {
@@ -1139,11 +1141,11 @@
   },
   {
    "key": "cyber_blackmail:how_long:en",
-   "included": true,
-   "reasons": [],
-   "removedSources": [
-    "consumer-60"
-   ]
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
+   "removedSources": []
   },
   {
    "key": "cyber_blackmail:cost:bn",
@@ -1155,8 +1157,10 @@
   },
   {
    "key": "cyber_blackmail:cost:en",
-   "included": true,
-   "reasons": [],
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
    "removedSources": []
   },
   {

@@ -14,7 +14,8 @@
  *   - sets originalText, sourceUrl, retrievalDate (today), reviewStatus "verified";
  *   - records { id, url, retrievedAt, officialTextSha256, reason } in the fixes file's "applied" log.
  *
- * Run: node scripts/apply_official_text.mjs [--dry-run]   then node scripts/compile_release.mjs
+ * Run: node scripts/apply_official_text.mjs [--dry-run] [--only=id1,id2]   then node scripts/compile_release.mjs
+ * --only applies just those fixes, so a later fix does not re-date every earlier one.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,6 +27,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const provisionsPath = path.join(root, 'src/data/corpus/provisions.json');
 const fixesPath = path.join(root, 'docs/corpus_review/official_text_fixes.json');
 const dryRun = process.argv.includes('--dry-run');
+const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+const only = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',').filter(Boolean)) : null;
 const today = new Date().toISOString().slice(0, 10);
 
 const WORDS = {
@@ -92,6 +95,7 @@ const problems = [];
 const applied = [];
 
 for (const fix of fixes.fixes) {
+  if (only && !only.has(fix.id)) continue;
   const p = byId.get(fix.id);
   if (!p) {
     problems.push(`${fix.id}: not in the corpus`);
