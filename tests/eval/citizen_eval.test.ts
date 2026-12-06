@@ -112,6 +112,8 @@ interface CaseOutcome {
   statusOk?: boolean;
   knownGap?: string;
   issueType?: string;
+  /** words the citizen reads (summary, explanation, checklist, follow-up reply) */
+  words?: number;
   /** live mode only */
   live?: { ok: boolean; reason?: string };
 }
@@ -170,6 +172,7 @@ async function runCase(c: EvalCase): Promise<{ outcome: CaseOutcome; result?: An
     generic: GENERIC_MARKER.test(result.problemSummary?.understanding || ''),
     languageOk: expectedAnswerLang === 'bn' ? share >= 0.5 : share <= 0.05,
     issueType: (result.userFacts || []).find((f) => f.fieldId === 'issue_type')?.value,
+    words: text.split(/\s+/).filter(Boolean).length,
   };
   if (c.expectedIds.length > 0) {
     outcome.top3 = anyHit(c.expectedIds, retrieved.slice(0, 3));
@@ -178,6 +181,14 @@ async function runCase(c: EvalCase): Promise<{ outcome: CaseOutcome; result?: An
   }
   if (c.mustMention) outcome.mentionsOk = c.mustMention.every((m) => new RegExp(m).test(text));
   return { outcome, result, candidates };
+}
+
+/** Average, median and 90th percentile of word counts. */
+function lengthStats(xs: number[]): { n: number; avg: number; median: number; p90: number } {
+  const v = [...xs].sort((a, b) => a - b);
+  if (!v.length) return { n: 0, avg: 0, median: 0, p90: 0 };
+  const at = (q: number) => v[Math.min(v.length - 1, Math.floor(q * v.length))];
+  return { n: v.length, avg: Math.round(v.reduce((a, b) => a + b, 0) / v.length), median: at(0.5), p90: at(0.9) };
 }
 
 function rate(xs: Array<boolean | undefined>): { n: number; hit: number; rate: number } {
@@ -258,6 +269,10 @@ describe('citizen eval', () => {
           top3ByCategory: groupRate(answerable, (o) => o.category, (o) => o.top3),
           top3ByLanguage: groupRate(answerable, (o) => o.lang, (o) => o.top3),
           top3ByType: groupRate(answerable, (o) => o.type, (o) => o.top3),
+        },
+        length: {
+          answers: lengthStats(answerable.filter((o) => o.route === 'workflow' && o.status !== 'clarifying').map((o) => o.words || 0)),
+          clarifying: lengthStats(outcomes.filter((o) => o.status === 'clarifying').map((o) => o.words || 0)),
         },
         genericFallback: rate(answerable.filter((o) => o.route === 'workflow').map((o) => o.generic)),
         falseOutOfScope: rate(answerable.map((o) => o.route === 'out_of_scope')),
