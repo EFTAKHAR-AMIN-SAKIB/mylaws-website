@@ -1594,7 +1594,7 @@ function AskContent() {
                               <div className="flex items-center gap-2 text-amber-900 border-b border-amber-200/80 pb-2.5">
                                 <HelpCircle className="h-4 w-4 text-amber-700 shrink-0" />
                                 <h4 className="font-anek font-bold text-xs sm:text-sm">
-                                  {t('আরও নির্ভুল পরামর্শের জন্য কয়েকটি প্রশ্নের উত্তর দিন', 'Answer a few quick questions for tailored guidance')}
+                                  {t('একটা ছোট প্রশ্ন', 'One quick question')}
                                 </h4>
                               </div>
 
@@ -1604,6 +1604,11 @@ function AskContent() {
                                     <label className="block text-xs font-hind font-semibold text-primary-light">
                                       {t(q.question.bn, q.question.en)}
                                     </label>
+                                    {q.importance && (q.importance.bn || q.importance.en) && (
+                                      <p className="text-xs font-hind text-secondary-light leading-relaxed">
+                                        {t(q.importance.bn, q.importance.en)}
+                                      </p>
+                                    )}
                                     {q.options && q.options.length > 0 ? (
                                       <div className="flex flex-wrap gap-2">
                                         {q.options.map((opt) => (
@@ -1720,7 +1725,7 @@ function AskContent() {
                               })()}
 
                               {/* Key Caveat / Advice */}
-                              {turn.result.plainLanguageExplanation.whatToDoNext && (
+                              {turn.result.plainLanguageExplanation.whatToDoNext && !(turn.result.checklist && turn.result.checklist.length > 0) && (
                                 <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-600/20 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
                                   <Info className="h-4 w-4 shrink-0 text-amber-700 mt-0.5" />
                                   <div className="space-y-0.5">

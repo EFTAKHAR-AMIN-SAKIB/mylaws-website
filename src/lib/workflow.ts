@@ -142,6 +142,13 @@ export function isAmbiguousOrVagueQuery(text: string): boolean {
     'i want to make a complaint',
     'i want to file a case',
     'i have a legal problem',
+    'ekta problem',
+    'help korben',
+    'help koren',
+    'sahajjo chai',
+    'shahajjo chai',
+    'bichar chai',
+    'amake help',
     'অভিযোগ করতে চাই',
     'মামলা করতে চাই',
     'আমার একটা সমস্যা',
@@ -325,6 +332,10 @@ const WORKPLACE_RE = nfcRe(
 );
 const STREET_HARASSMENT_RE = nfcRe(
   '\\beve[\\s-]*teas\\w*|\\bharass\\w*\\b[^.?!]{0,40}\\b(?:way\\s+to|street|road|school|college|bus|market|outside)\\b|\\b(?:street|road)\\s+harass\\w*|উত্যক্ত|উত্ত্যক্ত|ইভ\\s*টিজিং|রাস্তায়[^।?!]{0,30}(?:হয়রানি|বিরক্ত|শিস)|\\b(?:utthokto|uttokto|eve\\s*teasing)\\b'
+);
+
+const UNPAID_SAID_RE = nfcRe(
+  '(?:বেতন|মজুরি|পাওনা|টাকা|salary|wages?|pay|beton|betan|mojuri)[^.?!।]{0,40}(?:দিচ্ছে\\s*না|দেয়\\s*না|দেয়নি|দেয়\\s*নাই|দেননি|পাইনি|পাচ্ছি\\s*না|পাই\\s*নাই|বকেয়া|আটকে|not\\s+(?:been\\s+)?paid|unpaid|withh[eo]ld\\w*|dey\\s*na|dicche\\s*na|dey\\s*nai|pai\\s*nai|painai|deynai)|unpaid\\s+(?:salary|wages?)|বকেয়া\\s*(?:বেতন|মজুরি)'
 );
 
 /** Which harassment or abduction answer applies, if any (the citizen's words only). */
@@ -655,10 +666,22 @@ export function createLegalWorkflow(
 ): AnswerResult {
   // Immediate danger comes before any legal explanation, whatever branch answers the question.
   return withEmergencyStep(
-    createLegalWorkflowCore(request, mode, candidateProvisions),
+    oneQuestionAtMost(createLegalWorkflowCore(request, mode, candidateProvisions)),
     request.originalMessage,
     request.language === 'bn' ? 'bn' : 'en'
   );
+}
+
+/** A clarifying reply asks one question (the first, most important one), never a form of several. */
+export function oneQuestionAtMost(result: AnswerResult): AnswerResult {
+  if (result.clarificationQuestions && result.clarificationQuestions.length > 1) {
+    result.clarificationQuestions = result.clarificationQuestions.slice(0, 1);
+  }
+  if (result.questions && result.questions.length > 1) result.questions = result.questions.slice(0, 1);
+  if (result.problemSummary?.additionalInfoNeeded && result.problemSummary.additionalInfoNeeded.length > 1) {
+    result.problemSummary.additionalInfoNeeded = result.problemSummary.additionalInfoNeeded.slice(0, 1);
+  }
+  return result;
 }
 
 function createLegalWorkflowCore(
@@ -779,30 +802,31 @@ function createLegalWorkflowCore(
 
   // 0.7 Vague / Ambiguous Legal Inquiries requiring factual clarification (only for initial turn without history)
   if (!hasHistory && isAmbiguousOrVagueQuery(originalMessage) && accumulatedFacts.length === 0) {
+    // One caring question with its reason; nothing is assumed about what happened.
+    const ask = isBn
+      ? 'কী হয়েছে, এক-দুই লাইনে বলবেন? যেমন বেতন, জমি, কেনাকাটা, অনলাইন হয়রানি, মারধর বা পরিবারের কোনো বিষয়।'
+      : 'Could you tell me in a line or two what happened? For example pay, land, something you bought, online harassment, violence, or a family matter.';
+    const why = isBn
+      ? 'এটা জানলে কোন আইন খাটে আর কোথায় যাবেন, ঠিক বলতে পারব।'
+      : 'Then I can tell you which law applies and exactly where to go.';
     return {
       schemaVersion: 1,
       answerId: request.requestId,
       mode,
       status: 'clarifying',
-      followUpQuestion: isBn
-        ? 'আপনার সাথে ঠিক কী ঘটেছে তা সংক্ষেপে জানান (যেমন: চাকরি বা বকেয়া বেতন, জমিজমা দখল, কেনাকাটায় ক্ষতি বা ভেজাল, সাইবার ব্ল্যাকমেইল, মারধর বা হুমকি, নাকি পারিবারিক বিরোধ)?'
-        : 'Please briefly describe what happened (for example: workplace wage issue, land dispute, consumer purchase fraud, cyber blackmail, physical threat/assault, or matrimonial/family matter)?',
-      questions: [
-        isBn
-          ? 'আপনার সাথে ঠিক কী ঘটেছে তা সংক্ষেপে জানান (যেমন: চাকরি বা বকেয়া বেতন, জমিজমা দখল, কেনাকাটায় ক্ষতি বা ভেজাল, সাইবার ব্ল্যাকমেইল, মারধর বা হুমকি, নাকি পারিবারিক বিরোধ)?'
-          : 'Please briefly describe what happened (for example: workplace wage issue, land dispute, consumer purchase fraud, cyber blackmail, physical threat/assault, or matrimonial/family matter)?',
-      ],
+      followUpQuestion: ask,
+      questions: [ask],
       clarificationQuestions: [
         {
           id: 'clarify-dispute-nature',
           fieldId: 'dispute_nature',
           question: {
-            bn: 'আপনার সাথে ঠিক কী ঘটেছে তা সংক্ষেপে জানান (যেমন: চাকরি বা বকেয়া বেতন, জমিজমা দখল, কেনাকাটায় ক্ষতি বা ভেজাল, সাইবার ব্ল্যাকমেইল, মারধর বা হুমকি, নাকি পারিবারিক বিরোধ)?',
-            en: 'Please briefly describe what happened (for example: workplace wage issue, land dispute, consumer purchase fraud, cyber blackmail, physical threat/assault, or matrimonial/family matter)?',
+            bn: 'কী হয়েছে, এক-দুই লাইনে বলবেন? যেমন বেতন, জমি, কেনাকাটা, অনলাইন হয়রানি, মারধর বা পরিবারের কোনো বিষয়।',
+            en: 'Could you tell me in a line or two what happened? For example pay, land, something you bought, online harassment, violence, or a family matter.',
           },
           importance: {
-            bn: 'সঠিক সরকারি কর্তৃপক্ষ ও সংবিধিবদ্ধ আইন নির্ধারণের জন্য বিরোধের প্রকৃতি জানা প্রয়োজন।',
-            en: 'The nature of the dispute is needed to determine the correct authority and statutory framework.',
+            bn: 'এটা জানলে কোন আইন খাটে আর কোথায় যাবেন, ঠিক বলতে পারব।',
+            en: 'Then I can tell you which law applies and exactly where to go.',
           },
         },
       ],
@@ -816,37 +840,15 @@ function createLegalWorkflowCore(
       ],
       checklist: [],
       explanation: [],
-      limitations: [
-        isBn
-          ? 'ঘটনার সুনির্দিষ্ট বিষয় ও বিবরণ ছাড়া নির্দিষ্ট আইন বা ধারা নির্ধারণ করা সম্ভব নয়।'
-          : 'Specific statutory provisions and remedies cannot be determined without concrete facts regarding the dispute.',
-      ],
+      limitations: [],
       sourcePackVersion: SOURCE_VERSION,
       allowedDraftOptions: [],
       problemSummary: {
-        identifiedIssue: isBn ? 'ঘটনার বিস্তারিত তথ্য প্রয়োজন' : 'Factual Details Needed',
+        identifiedIssue: isBn ? 'একটু জানতে চাই' : 'One quick question',
         understanding: isBn
-          ? 'আপনার আইনি সমস্যাটি বুঝতে পেরেছি। তবে সঠিক আইন ও প্রতিকার জানাতে ঘটনাটি কোন বিষয়ের সাথে সম্পর্কিত তা সংক্ষেপে জানা প্রয়োজন।'
-          : 'We understand you are seeking legal redress. However, to pinpoint the relevant statutory provisions and immediate next steps, we need to know the basic context of what happened.',
+          ? 'আপনি সাহায্য চাইছেন, আমি পাশে আছি।'
+          : 'You are looking for help, and I am here to help.',
       },
-      plainLanguageExplanation: {
-        heading: isBn ? 'ঘটনার বিবরণ প্রয়োজন' : 'Incident Details Required',
-        meaning: isBn
-          ? 'বাংলাদেশের আইন বিভিন্ন বিষয়ের জন্য ভিন্ন ভিন্ন কর্তৃপক্ষ বা আদালতে প্রতিকার দেয় (যেমন: ফৌজদারি অপরাধে থানা/ম্যাজিস্ট্রেট আদালত, জমিজমায় দেওয়ানি আদালত, ভোক্তা অধিকার অধিদপ্তরে অভিযোগ, অথবা শ্রম আদালত)। আপনার সমস্যাটি কোন বিষয়ের তা সংক্ষেপে জানালে সুনির্দিষ্ট নির্দেশনা দেওয়া সম্ভব হবে।'
-          : 'Bangladesh law provides remedies across distinct legal forums (police station and Magistrates for crimes, civil courts for property, consumer directorate for purchasing fraud, or labour courts for employment). Briefly sharing the context will allow us to guide you accurately.',
-        userRightsAndOptions: isBn
-          ? [
-              'আইনের সঠিক আশ্রয় লাভ করার সাংবিধানিক অধিকার (অনুচ্ছেদ ৩১)।',
-              'ঘটনার ধরন অনুযায়ী বিনামূল্যে সরকারি আইনি সহায়তা (১৬৬৯৯) বা সংশ্লিষ্ট দপ্তরে প্রতিকার চাওয়ার সুযোগ।'
-            ]
-          : [
-              'Constitutional entitlement to protection of law (Article 31).',
-              'Access to free government legal aid (16699) or relevant regulatory authorities once facts are specified.'
-            ],
-        whatToDoNext: isBn
-          ? 'অনুগ্রহ করে নিচে সংক্ষেপে লিখুন কী ঘটেছে (যেমন: কতদিন আগের ঘটনা এবং কার বিরুদ্ধে অভিযোগ)।'
-          : 'Please reply below with a short description of what happened (e.g. what occurred, approximate timeframe, and opposing party).'
-      }
     };
   }
 
@@ -1027,46 +1029,28 @@ function createLegalWorkflowCore(
     const hasWorkplace = Boolean(workplaceFact);
     const hasEmployment = Boolean(employmentFact);
 
-    // If material facts are missing, ask typed clarification questions
-    if (!hasWorkplace || !hasEmployment) {
+    // The one fact that changes the answer: a private, EPZ or government job (different laws and offices).
+    // Said in the citizen's own words: pay withheld (then the reply can say so), otherwise stay neutral.
+    const unpaidSaid = UNPAID_SAID_RE.test(effectiveQuery.normalize('NFC'));
+    if (!hasEmployment) {
       const clarificationQuestions: ClarificationQuestion[] = [];
       const questions: string[] = [];
 
-      if (!hasWorkplace) {
-        const qText = isBn
-          ? 'কর্মস্থলটি কোন জেলা ও উপজেলায় অবস্থিত ছিল? (সঠিক ঠিকানা না দিয়ে এলাকা জানালেই হবে)'
-          : 'Which district and upazila was the workplace located in? (Exact address is not necessary)';
-        questions.push(qText);
-        clarificationQuestions.push({
-          id: 'clarify-workplace',
-          fieldId: 'workplace',
-          question: {
-            bn: 'কর্মস্থলটি কোন জেলা ও উপজেলায় অবস্থিত ছিল?',
-            en: 'Which district and upazila was the workplace located in?',
-          },
-          importance: {
-            bn: 'সঠিক আঞ্চলিক শ্রম পরিদর্শক দপ্তর (DIFE) ও আঞ্চলিক এখতিয়ার নির্ধারণের জন্য কর্মস্থলের জেলা প্রয়োজন।',
-            en: 'Workplace district is necessary to determine regional DIFE inspectorate jurisdiction.',
-          },
-          answerType: 'text',
-        });
-      }
-
       if (!hasEmployment) {
         const qText = isBn
-          ? 'চাকরিটি কি বেসরকারি প্রতিষ্ঠান, ইপিজেড (EPZ), নাকি সরকারি প্রতিষ্ঠানে ছিল?'
-          : 'Was the employment in a private enterprise, an Export Processing Zone (EPZ), or government service?';
+          ? 'চাকরিটা কি বেসরকারি প্রতিষ্ঠানে, ইপিজেডে (EPZ), নাকি সরকারি অফিসে? এটা জানলে কোন আইন খাটে আর কোথায় অভিযোগ করবেন, ঠিক বলতে পারব।'
+          : 'Was the job at a private business, in an EPZ, or in government service? Knowing this tells me which law applies and where you can complain.';
         questions.push(qText);
         clarificationQuestions.push({
           id: 'clarify-employment',
           fieldId: 'employment',
           question: {
-            bn: 'চাকরিটি কি বেসরকারি প্রতিষ্ঠান, ইপিজেড (EPZ), নাকি সরকারি প্রতিষ্ঠানে ছিল?',
-            en: 'Was the employment in a private enterprise, an Export Processing Zone (EPZ), or government service?',
+            bn: 'চাকরিটা কি বেসরকারি প্রতিষ্ঠানে, ইপিজেডে (EPZ), নাকি সরকারি অফিসে?',
+            en: 'Was the job at a private business, in an EPZ, or in government service?',
           },
           importance: {
-            bn: 'বাংলাদেশ শ্রম আইন ২০০৬ বেসরকারি প্রতিষ্ঠানে প্রযোজ্য; ইপিজেড বা সরকারি চাকরিতে ভিন্ন আইন ও কর্তৃপক্ষ কার্যকর।',
-            en: 'Bangladesh Labour Act 2006 applies to private establishments; EPZ or government employment follows separate legal frameworks.',
+            bn: 'এটা জানলে কোন আইন খাটে আর কোথায় অভিযোগ করবেন, ঠিক বলতে পারব: বেসরকারি চাকরিতে শ্রম আইন, ইপিজেড আর সরকারি চাকরিতে আলাদা নিয়ম।',
+            en: 'This tells me which law applies and where you can complain: the Labour Act covers private jobs; EPZ and government jobs follow other rules.',
           },
           answerType: 'choice',
           options: [
@@ -1173,9 +1157,13 @@ function createLegalWorkflowCore(
         allowedDraftOptions: ['dife'],
         problemSummary: {
           identifiedIssue: isBn ? 'বকেয়া মজুরি ও শ্রম অধিকারের লঙ্ঘন' : 'Unpaid Wages & Statutory Labour Rights Violation',
-          understanding: isBn
-            ? 'আমরা আপনার অভিযোগটি বুঝতে পেরেছি। তবে সঠিক আইনের ধারা ও সংশ্লিষ্ট দপ্তর নির্ধারণে উপরের তথ্যগুলো প্রয়োজন।'
-            : 'We understand your inquiry. To determine the exact legal path and authority, the details above are required.',
+          understanding: unpaidSaid
+            ? (isBn
+                ? 'বেতন না পাওয়া খুবই কষ্টের; আইনে এর প্রতিকার আছে, শুধু একটা জিনিস জানা দরকার।'
+                : 'Not being paid is hard, and the law gives you a remedy; I just need to know one thing.')
+            : (isBn
+                ? 'কাজের অধিকার নিয়ে আপনার প্রশ্নের উত্তর আইনে আছে; শুধু একটা জিনিস জানা দরকার।'
+                : 'The law answers your question about your rights at work; I just need to know one thing.'),
           additionalInfoNeeded: questions,
         },
         plainLanguageExplanation: {
@@ -1195,8 +1183,8 @@ function createLegalWorkflowCore(
                 'Right to seek conciliation and recovery before the designated statutory body.',
               ],
           whatToDoNext: isBn
-            ? 'উপরে উল্লিখিত কর্মস্থলের তথ্যগুলো নির্বাচন করুন যাতে আমরা আপনার জন্য সুনির্দিষ্ট আইনি চেকলিস্ট তৈরি করতে পারি।'
-            : 'Please specify your establishment details above so we can generate your precise action checklist.',
+            ? 'নিচের প্রশ্নটির উত্তর দিন, তাহলে আপনার জন্য ঠিক ধাপগুলো বলে দেব।'
+            : 'Answer the question below and I will give you the exact steps.',
         },
         draftOffer: {
           prompt: isBn
@@ -1919,8 +1907,6 @@ function createLegalWorkflowCore(
       }
     }
 
-    const hasPlace = Boolean(placeFact);
-    const hasDate = Boolean(dateFact);
 
     const checklist: ChecklistStep[] = isAssault
       ? [
@@ -2243,45 +2229,7 @@ function createLegalWorkflowCore(
     const clarificationQuestions: ClarificationQuestion[] = [];
     const questions: string[] = [];
 
-    if (!hasPlace) {
-      const qText = isBn
-        ? 'ঘটনাটি কোন এলাকায় বা কোন থানার অধীন ঘটেছে? (জানা না থাকলে অজানা লিখুন)'
-        : 'Which area or police station jurisdiction did this occur in? (If unknown, type unknown)';
-      questions.push(qText);
-      clarificationQuestions.push({
-        id: 'clarify-gd-place',
-        fieldId: 'place',
-        question: {
-          bn: 'ঘটনাটি কোন এলাকায় বা কোন থানার অধীন ঘটেছে?',
-          en: 'Which area or police station jurisdiction did this occur in?',
-        },
-        importance: {
-          bn: 'জিডি কোন আঞ্চলিক থানায় নথিভুক্ত হবে তা নির্ধারণ করতে এখতিয়ার প্রয়োজন।',
-          en: 'Jurisdiction is necessary to determine the appropriate local police station for the GD.',
-        },
-        answerType: 'text',
-      });
-    }
-
-    if (!hasDate) {
-      const qText = isBn
-        ? 'ঘটনাটি কবে ও কোন সময় সংঘটিত হয়েছিল? (যেমন: আজ সকাল ৯:৪৫)'
-        : 'When did the incident occur? (e.g. today at 9:45 AM)';
-      questions.push(qText);
-      clarificationQuestions.push({
-        id: 'clarify-gd-date',
-        fieldId: 'incident_date',
-        question: {
-          bn: 'ঘটনাটি কবে ও কোন সময় সংঘটিত হয়েছিল?',
-          en: 'When did the incident occur?',
-        },
-        importance: {
-          bn: 'থানায় সাধারণ ডায়েরির বিবরণীতে ঘটনার সঠিক সময়কাল লিপিবদ্ধ করা আবশ্যক।',
-          en: 'Recording the incident timeframe is required in a police General Diary entry.',
-        },
-        answerType: 'text',
-      });
-    }
+    // The answer does not depend on the place or the time; the GD draft asks for them in its own form.
 
     return {
       schemaVersion: 1,

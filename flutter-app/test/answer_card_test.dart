@@ -173,7 +173,32 @@ void main() {
             findsOneWidget);
       }
 
-      // Citizen rights or action callout
+      // The "what to do next" callout repeats the first checklist step, so it is shown only when there is
+      // no checklist (Phase B: no repeated summaries).
+      expect(find.byIcon(Icons.arrow_circle_right_rounded),
+          sampleAnswer.checklist.isEmpty ? findsOneWidget : findsNothing);
+    });
+
+    testWidgets('Shows the next-step callout when the answer has no checklist',
+        (tester) async {
+      final json = jsonDecode(
+              File('contract/fixtures/answered.json').readAsStringSync())
+          as Map<String, dynamic>;
+      json['checklist'] = <dynamic>[];
+      final noChecklist = AnswerResponse.fromJson(json);
+      expect(noChecklist.plainLanguageExplanation?.whatToDoNext, isNotEmpty);
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: AnswerCard(response: noChecklist, isBangla: true),
+              ),
+            ),
+          ),
+        ),
+      );
       expect(find.byIcon(Icons.arrow_circle_right_rounded), findsOneWidget);
     });
 

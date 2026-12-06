@@ -1729,7 +1729,7 @@ class _AnswerCardState extends State<AnswerCard> {
                   ],
 
                   // Immediate Action Callout Banner
-                  if (displayWhatToDoNext.isNotEmpty) ...[
+                  if (displayWhatToDoNext.isNotEmpty && displayChecklist.isEmpty) ...[
                     const SizedBox(height: 12),
                     Container(
                       padding: const EdgeInsets.symmetric(

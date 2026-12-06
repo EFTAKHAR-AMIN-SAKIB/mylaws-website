@@ -78,8 +78,11 @@ function visibleText(r: AnswerResult): string {
   const parts: string[] = [];
   if (r.problemSummary?.understanding) parts.push(r.problemSummary.understanding);
   if (r.plainLanguageExplanation?.meaning) parts.push(r.plainLanguageExplanation.meaning);
-  // What /ask shows: understanding, meaning and the next step (not `explanation`, which repeats meaning).
-  if (r.plainLanguageExplanation?.whatToDoNext) parts.push(r.plainLanguageExplanation.whatToDoNext);
+  // What /ask and the app show: understanding, meaning, and the next step only when there is no checklist
+  // (it repeats the first step otherwise). `explanation` is not shown: it repeats the meaning.
+  if (r.plainLanguageExplanation?.whatToDoNext && !(r.checklist && r.checklist.length > 0)) {
+    parts.push(r.plainLanguageExplanation.whatToDoNext);
+  }
   for (const s of r.checklist || []) parts.push(s.text);
   if (r.followUpResponse) parts.push(...collectStrings(r.followUpResponse.directAnswer), ...collectStrings(r.followUpResponse.keyPoints), ...collectStrings(r.followUpResponse.suggestedNextStep));
   for (const q of r.questions || []) parts.push(...collectStrings((q as any).text ?? (q as any).question ?? q));

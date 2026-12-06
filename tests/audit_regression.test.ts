@@ -124,15 +124,14 @@ describe('Audit Regression & Acceptance Suite (Section 12 Verification)', () => 
     const res = createLegalWorkflow(req);
     expect(res.status).toBe('clarifying');
     expect(res.clarificationQuestions).toBeDefined();
-    expect(res.clarificationQuestions?.length).toBeGreaterThanOrEqual(1);
-
-    const workplaceQ = res.clarificationQuestions?.find((q) => q.fieldId === 'workplace');
-    expect(workplaceQ).toBeDefined();
-    expect(workplaceQ?.importance.bn).toBeDefined();
-
-    const empQ = res.clarificationQuestions?.find((q) => q.fieldId === 'employment');
-    expect(empQ).toBeDefined();
-    expect(empQ?.options).toBeDefined();
+    // Phase B: ONE question, the one that changes the answer (private / EPZ / government), with its reason.
+    expect(res.clarificationQuestions?.length).toBe(1);
+    const empQ = res.clarificationQuestions?.[0];
+    expect(empQ?.fieldId).toBe('employment');
+    expect(empQ?.importance.bn).toBeTruthy();
+    expect(empQ?.importance.en).toBeTruthy();
+    expect(empQ?.options?.map((o) => o.value)).toEqual(['private', 'epz', 'public']);
+    expect(res.questions.length).toBe(1);
   });
 
   // 9. DNCRP preparation endpoint works end-to-end

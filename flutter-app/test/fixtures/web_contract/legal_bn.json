@@ -76,7 +76,7 @@
     "limitations": [
       "ধারা ৬০ অনুযায়ী ঘটনার ৩০ দিন অতিক্রান্ত হলে ভোক্তা অধিদপ্তরে অভিযোগ দায়ের করা যায় না।"
     ],
-    "sourcePackVersion": "2026.12.05-tier14-digest-placeholders-removed",
+    "sourcePackVersion": "2026.12.05-tier14-official-text-pass4",
     "allowedDraftOptions": [
       "dncrp"
     ],
@@ -127,12 +127,12 @@
         },
         "quote": "কোন ব্যক্তি মেয়াদ উত্তীর্ণ কোন পণ্য বা ঔষধ বিক্রয় করিলে বা বিক্রয়ের প্রস্তাব করিলে তিনি অনূর্ধ্ব এক বৎসর কারাদণ্ড, বা অনধিক পঞ্চাশ হাজার টাকা অর্থদণ্ড, বা উভয় দণ্ডে দণ্ডিত হইবেন।",
         "sourceLanguage": "bn",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-32533.html",
-        "checkedOn": "2026-10-30",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39159.html",
+        "checkedOn": "2026-12-05",
         "effectiveDate": "2009-04-06",
         "legalStatus": "active",
-        "reviewStatus": "auto_checked",
-        "contentHash": "67f4a721d17b60c1ac30d9e8fb95ff969d1119679405f7b12b5ec6f452554970",
+        "reviewStatus": "verified",
+        "contentHash": "9983c01b11fb4b8825d3426c74d9ea9201368bd8f7a79e1ca8b1de6f946e851b",
         "explanation": {
           "bn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৫১ ধারা অনুযায়ী মেয়াদোত্তীর্ণ যেকোনো খাদ্যপণ্য, ওষুধ বা সামগ্রী বিক্রয় বা বিক্রয়ের প্রস্তাব করা একটি অপরাধ, যাতে অনূর্ধ্ব ১ বছর কারাদণ্ড বা অনধিক ৫০,০০০ টাকা অর্থদণ্ড অথবা উভয় দণ্ড হতে পারে।",
           "en": "Under Section 51 of the Consumer Rights Protection Act 2009, selling or offering for sale any expired commodity or medicine is a punishable offense carrying imprisonment for up to 1 year or a fine up to 50,000 Taka, or both."
@@ -159,8 +159,8 @@
           "consumer act section 51"
         ],
         "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-1014/section-32533.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-1014/section-32533.html; স্থিতি: active."
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-1014/section-39159.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-1014/section-39159.html; স্থিতি: active."
         }
       },
       {
@@ -297,10 +297,10 @@
         "quote": "কোন ব্যক্তি, কারণ উদ্ভব হইবার ৩০ (ত্রিশ) দিনের মধ্যে এই আইনের অধীন ভোক্তা-অধিকার বিরোধী কার্য সম্পর্কে মহাপরিচালক কিংবা অধিদপ্তরের ক্ষমতাপ্রাপ্ত কোন কর্মকর্তার নিকট অভিযোগ না করিলে উক্ত অভিযোগ গ্রহণযোগ্য হইবে না।",
         "sourceLanguage": "bn",
         "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39167.html",
-        "checkedOn": "2026-10-30",
+        "checkedOn": "2026-12-05",
         "effectiveDate": "2009-04-06",
         "legalStatus": "active",
-        "reviewStatus": "auto_checked",
+        "reviewStatus": "verified",
         "contentHash": "4050e18ff8d898007f0b330b468dfa1d506baa571883796f25b092dbe3e2dd99",
         "explanation": {
           "bn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৬০ ধারা অনুযায়ী প্রতারণা বা ঘটনার কারণ উদ্ভব হওয়ার তারিখ থেকে অবশ্যই ৩০ দিনের মধ্যে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে লিখিত অভিযোগ দায়ের করতে হবে। ৩০ দিন অতিক্রান্ত হলে কোনো অভিযোগ গ্রহণযোগ্য হবে না।",
@@ -354,28 +354,28 @@
           "bn": "অভিযোগ দায়েরের পদ্ধতি এবং আদায়কৃত জরিমানার ২৫% অভিযোগকারীর প্রাপ্তি",
           "en": "Administrative Complaint Procedure & Complainant’s 25% Fine Reward"
         },
-        "quote": "অভিযোগের ভিত্তিতে প্রশাসনিক তদন্তে কোনো অর্থদণ্ড আদায় করা হইলে, আদায়কৃত অর্থদণ্ডের ২৫ (পঁচিশ) শতাংশ অর্থ অভিযোগকারীকে প্রদান করিতে হইবে।",
+        "quote": "৭৬। (১) যে কোন ব্যক্তি, যিনি, সাধারণভাবে একজন ভোক্তা বা ভোক্তা হইতে পারেন, এই অধ্যাদেশের অধীন ভোক্তা-অধিকার বিরোধী কার্য সম্পর্কে মহাপরিচালক বা এতদুদ্দেশ্যে মহাপরিচালকের নিকট হইতে ক্ষমতাপ্রাপ্ত ব্যক্তিকে অবহিত করিয়া লিখিত অভিযোগ দায়ের করিতে পারিবেন। (২) কর্তৃপক্ষ, উপ-ধারা (১) এর অধীন লিখিত অভিযোগ প্রাপ্তির পর, অনতিবিলম্বে অভিযোগটি অনুসন্ধান বা তদন্ত করিবেন। (৩) তদন্ত অভিযোগটি সঠিক প্রমাণিত হইলে মহাপরিচালক বা তাহার নিকট হইতে ক্ষমতাপ্রাপ্ত কর্মকর্তা দোষী ব্যক্তিকে প্রশাসনিক ব্যবস্থায় জরিমানা আরোপ করিতে পারিবেন। (৪) উপ-ধারা (৩) এর অধীন আরোপিত জরিমানার অর্থ আদায় হইয়া থাকিলে উক্ত আদায়কৃত অর্থের ২৫ শতাংশ তাৎক্ষণিকভাবে উপ-ধারা (১) এ উল্লিখিত অভিযোগকারীকে প্রদান করিতে হইবে : তবে শর্ত থাকে যে, অভিযোগকারী অধিদপ্তরের কোন কর্মকর্তা বা কর্মচারী হইয়া থাকিলে, তিনি এই উপ-ধারায় উল্লিখিত আদায়কৃত অর্থের ২৫ শতাংশ প্রাপ্য হইবেন না। (৫) এই ধারার অধীন আদালতে বা বিশেষ ট্রাইব্যুনালে নিয়মিত ফৌজদারী মামলা দায়ের করা হইলে এবং নিয়মিত মামলায় অভিযুক্তকে দোষী সাব্যস্ত করিয়া জরিমানা করা হইলে এবং উক্ত জরিমানার অর্থ আদায় করা হইলে, উহার ২৫ শতাংশ অর্থ উপ-ধারা (১) এ উল্লিখিত অভিযোগকারীকে প্রদান করিতে হইবে তবে শর্ত থাকে যে, অভিযোগকারী অধিদপ্তরের কোন কর্মকর্তা বা কর্মচারী হইয়া থাকিলে, তিনি এই উপ-ধারায় উল্লিখিত আদায়কৃত অর্থের ২৫ শতাংশ প্রাপ্য হইবেন না। (৬) যে কোন ব্যক্তি এই ধারার উদ্দেশ্য পূরণকল্পে, কোন পণ্যের নকল বা ভেজালের বিষয়টি ব্যক্তিগত উদ্যোগে কোন সরকারী বা বেসরকারী সংস্থা বা গবেষণাগারে পরীক্ষা করাইয়া ফলাফলসহ অভিযোগ দায়ের করিতে পারিবেন।",
         "sourceLanguage": "bn",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-32558.html",
-        "checkedOn": "2026-10-30",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1014/section-39187.html",
+        "checkedOn": "2026-12-05",
         "effectiveDate": "2009-01-01",
         "legalStatus": "active",
-        "reviewStatus": "auto_checked",
-        "contentHash": "7f58d9c4cc60d1197f411e43155cd92d380d203894101e51814fb7292edeedeb",
+        "reviewStatus": "verified",
+        "contentHash": "be83a680a9d012cb665aa1f52b52e3d855fb273e1ac308c40e48e103f23e9877",
         "explanation": {
-          "bn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৭৬ ধারা অনুযায়ী যেকোনো ভোক্তা সরাসরি মহাপরিচালক বরাবরে লিখিত অভিযোগ দিতে পারেন। তদন্তে অভিযোগ প্রমাণিত হয়ে প্রশাসনিকভাবে জরিমানা আদায় হলে জরিমানার শতকরা ২৫ ভাগ অর্থ তাৎক্ষণিকভাবে অভিযোগকারীকে পুরস্কার হিসেবে প্রদান করা হয়।",
-          "en": "Under Section 76 of the Consumer Rights Protection Act 2009, any consumer may submit a written complaint to the Director General. Upon realization of administrative fines, 25% of the fine is paid directly to the complainant as a statutory incentive."
+          "bn": "যে কোনো ভোক্তা ভোক্তা-অধিকার বিরোধী কাজ সম্পর্কে মহাপরিচালক বা তার ক্ষমতাপ্রাপ্ত ব্যক্তির কাছে লিখিত অভিযোগ দিতে পারেন। কর্তৃপক্ষ অনতিবিলম্বে তদন্ত করবেন; অভিযোগ সঠিক প্রমাণিত হলে প্রশাসনিক ব্যবস্থায় জরিমানা আরোপ করা যায়। আরোপিত জরিমানা আদায় হলে আদায়কৃত অর্থের ২৫ শতাংশ তাৎক্ষণিকভাবে অভিযোগকারীকে দিতে হবে (অভিযোগকারী অধিদপ্তরের কর্মকর্তা বা কর্মচারী হলে পাবেন না)। নিয়মিত ফৌজদারি মামলায় জরিমানা আদায় হলেও ২৫ শতাংশ অভিযোগকারী পাবেন।",
+          "en": "Any consumer may lodge a written complaint about an anti-consumer-rights act with the Director General or a person empowered by them. The authority must investigate promptly; if the complaint is proved, an administrative fine may be imposed. Once that fine is realised, 25 percent of it must be paid at once to the complainant (not if the complainant is an officer or employee of the Directorate). The complainant also gets 25 percent of a fine realised in a regular criminal case."
         },
         "caution": {
-          "bn": "অভিযোগপত্রে জাতীয় পরিচয়পত্র নম্বর ও ব্যাংক একাউন্ট বা বিকাশ নম্বর সঠিকভাবে উল্লেখ করুন।",
-          "en": "Ensure your valid NID and bank or mobile financial service details are stated on your complaint form."
+          "bn": "নকল বা ভেজাল পণ্যের ক্ষেত্রে নিজ উদ্যোগে সরকারি বা বেসরকারি পরীক্ষাগারে পরীক্ষা করিয়ে ফলাফলসহ অভিযোগ দেওয়া যায়।",
+          "en": "For counterfeit or adulterated goods, you may have the product tested at a government or private laboratory and attach the result to the complaint."
         },
         "modelDigest": {
-          "coreRuleBn": "ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর ৭৬ ধারা অনুযায়ী যেকোনো ভোক্তা সরাসরি মহাপরিচালক বরাবরে লিখিত অভিযোগ দিতে পারেন। তদন্তে অভিযোগ প্রমাণিত হয়ে প্রশাসনিকভাবে জরিমানা আদায় হলে জরিমানার শতকরা ২৫ ভাগ অর্থ তাৎক্ষণিকভাবে অভিযোগকারীকে পুরস্কার হিসেবে প্রদান করা হয়।",
-          "coreRuleEn": "Under Section 76 of the Consumer Rights Protection Act 2009, any consumer may submit a written complaint to the Director General. Upon realization of administrative fines, 25% of the fine is paid directly to the complainant as a statutory incentive.",
+          "coreRuleBn": "ভোক্তা অধিকার আইনের ৭৬ ধারা: মহাপরিচালকের কাছে লিখিত অভিযোগ; তদন্তে প্রমাণিত হলে প্রশাসনিক জরিমানা; জরিমানা আদায় হলে তার ২৫ শতাংশ অভিযোগকারীর প্রাপ্য।",
+          "coreRuleEn": "Consumer Act s.76: written complaint to the Director General; administrative fine if proved; the complainant gets 25 percent of the fine once realised.",
           "appliesWhen": "ভোক্তা অধিদপ্তরে অভিযোগের পদ্ধতি ও আদায়কৃত জরিমানার ২৫% পুরস্কার পাওয়ার নিয়ম জানতে।",
           "forum": "DNCRP মহাপরিচালক / জেলা কার্যালয় (হটলাইন 16121)",
-          "doesNotApplyWhen": "সরাসরি ১০০% পণ্যের দাম ফেরত পাওয়া নয়; প্রশাসনিক জরিমানা আদায়ের পর কেবল সেই জরিমানার ২৫% পাওয়া যায়।"
+          "doesNotApplyWhen": "পণ্যের দাম ফেরতের বিধান এখানে নেই; অভিযোগকারী কেবল আদায়কৃত জরিমানার ২৫ শতাংশ পান।"
         },
         "keywords": [
           "25 percent reward",
@@ -390,8 +390,8 @@
           "পুরস্কার"
         ],
         "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-1014/section-32558.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-1014/section-32558.html; স্থিতি: active."
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-1014/section-39187.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-1014/section-39187.html; স্থিতি: active."
         }
       }
     ],

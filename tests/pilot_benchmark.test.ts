@@ -684,9 +684,9 @@ describe('MyLaws 70-Question Grounded Pilot Benchmark Across All 7 Categories', 
 
     const wf = createLegalWorkflow(wageQuery);
     expect(wf.status).toBe('clarifying');
-    expect(wf.questions.length).toBeGreaterThan(0);
-    expect(wf.clarificationQuestions?.some((cq) => cq.fieldId === 'workplace')).toBe(true);
-    expect(wf.clarificationQuestions?.some((cq) => cq.fieldId === 'employment')).toBe(true);
+    // One caring question (Phase B): the employment type decides the law and the office.
+    expect(wf.questions.length).toBe(1);
+    expect(wf.clarificationQuestions?.map((cq) => cq.fieldId)).toEqual(['employment']);
   });
 
   it('respects non-Bangladesh foreign jurisdiction gracefully without hallucination', () => {

@@ -85,8 +85,8 @@ class _ClarificationCardState extends State<ClarificationCard> {
               const SizedBox(width: 8),
               Text(
                 widget.isBangla
-                    ? 'সঠিক নির্দেশনার জন্য স্পষ্ট তথ্য প্রয়োজন'
-                    : 'Clarification Needed',
+                    ? 'একটা ছোট প্রশ্ন'
+                    : 'One quick question',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
