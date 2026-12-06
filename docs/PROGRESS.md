@@ -761,6 +761,73 @@ The full report is in `docs/ux/phase-e/README.md`, with 36 before and 36 after s
 
 **Checks:** `npm test` 797 passed (4 skipped), `tsc` clean, lint clean, `next build` OK. New test `tests/csp_report.test.ts` (no query strings in CSP logs). Flutter code is unchanged, so the Flutter checks were not re-run.
 
+### 20. Phase F — APK 1.2.0, release, preview live check, production (2026-12-06)
+
+**APK 1.2.0** (`02af858`):
+- `pubspec` `1.2.0+4`, built with `flutter build apk --flavor prod --release` (Firebase key from `.env`, not printed).
+- Debug-signed, because there is no keystore. Same certificate as 1.1.x (`d13ba9eb…`), so it installs as an update.
+- Bundles corpus pass 5 (`089ba0b8…`, the same as the web).
+- **102,093,828 bytes, SHA-256 `9cd112d7…b924f`.**
+- Size grew from 75.8 MB, mostly because of `libLiteRtLm.so` (20 MB, the on-device runtime; no model is offered).
+- **M13:**
+  - `contract/fixtures/` is a dev-flavour-only asset; the built APK contains none.
+  - `release_wiring_test.dart` follows conditional imports and checks the asset is dev-only.
+  - `DemoFixtureAdapter` takes an optional reader, so its test reads the fixtures from disk.
+- **M14:** the AAR metadata override was removed, and the release build passes with the checks on.
+- **Docs:** `docs/PLAY_STORE_RELEASE.md` records the current state, merged permissions (`background_downloader`/WorkManager come in through `flutter_edge_ai`), size, and the owner's steps.
+
+**Release:**
+- GitHub pre-release `release-1.2.0` on `02af858`, created with the GitHub API using the Git Credential Manager login (not printed).
+- Asset `MyLaws-1.2.0-preview-debug.apk`, downloaded anonymously: size and SHA-256 match.
+- `fb4fd1c`: the manifest, the Flutter fixture and the `/downloads/` 1.1.0, 1.1.1 and 1.2.0 redirects point to it. The header reads the version from the manifest.
+
+**Checks (final, on `0235782`):**
+- `npm test` 802 passed (4 skipped); tsc, lint, eval and build clean.
+- `flutter analyze` clean; `flutter test` 315 passed (4 skipped).
+- `flutter build apk --flavor prod --release` passed.
+
+**Preview:**
+- `fb4fd1c` (`dpl_35Ce3RJ…`): smoke 15/15.
+- CSP report-only header live. The only report seen is Vercel's preview toolbar framing `vercel.live` (previews only).
+
+**Live check on the preview** (signed-in account, through `/ask` in the browser pane):
+- **10 questions:** 10/10 answered by the AI (`online_meta`), 0 wrong language, 999 in the emergency answer, relevant sources cited, 7–19 s each.
+  - Q2–Q4 ran inside one conversation (my script's new-case click missed), so they were topic changes; each still got the right law for its new topic.
+  - Out-of-scope (cake): a short reply that steered back to law, but it included baking tips and showed the badge "AI-assisted, checked against verified law" (also on production before this release).
+- **Conversation 1** (bn, unpaid wages, correction):
+  - The correction was handled ("সংশোধন করে নিলাম: ৫ মাস").
+  - Every turn repeated the same EPZ/private/government clarifying question.
+  - "আগে কোথায় যাব?" got a menu, not an answer; "আর?" added nothing.
+  - These guided-fallback turns call no model but still take a daily question. Recorded, not changed.
+- **Conversation 2** (en, second marriage, then violence): all AI. The follow-up got a direct answer; the topic change went cleanly to the Domestic Violence Act s.11, with no dower carry-over.
+- **Conversation 3** (en, "someone is threatening to post my photos online"): **failed.**
+  - It retrieved the Gambling Act ("online"), and the guided fallback answered from it; the follow-ups stayed off-topic.
+  - This was a known eval miss (dig-01, fu-06), so production has it too.
+- **Fixed in `0235782`:**
+  - The intimate-images lexicon also matches a threat (threat word required in English) to post, share or leak someone's photos or videos, in en, bn and Banglish.
+  - Eval top-3 0.914 → 0.927, top-5 0.960 → 0.974, cited 0.669 → 0.682; holdout unchanged (0.537 / 0.561). Test: `tests/sextortion_routing.test.ts`.
+  - Out-of-scope, greeting and capability replies now show "General reply — not legal information".
+- **Re-check on `0235782`** (branch alias, new sign-in, 2 turns): turn 1 answered by the AI, citing Cyber Protection s.25 and Pornography s.8(2), with the right penalties. Turn 2 ("what evidence should I keep?") was a direct follow-up on the same topic.
+
+**Lighthouse, deployed:**
+- The preview cannot score SEO: Vercel sends `noindex` on previews (SEO 63). Best practices also lose points to the preview toolbar.
+- Production before this release (`dpl_7shxDmzt…`, mobile, one run each):
+
+| Page | Perf | A11y | BP | SEO | FCP | LCP |
+|---|---|---|---|---|---|---|
+| `/` | 55 | 90 | 100 | 100 | 5.4 s | 6.4 s |
+| `/ask` | 75 | 94 | 96 | 100 | 3.8 s | 4.4 s |
+| `/sources` | 70 | 89 | 100 | 100 | 3.8 s | 5.9 s |
+
+**Findings for later (not changed):**
+- The model's out-of-scope reply answers off-topic questions briefly (baking tips) before steering back.
+- Cyber Protection s.25 allows jail *or* fine *or both*; the AI wrote "jail and a fine". The same and/or class as land-crime-7.
+- A follow-up said "under the Evidence Act 1872, digital records are accepted" without citing an Evidence Act section.
+- The corpus explanation of `pornography-8` says "up to 7 years" for blackmail; 7 years is s.8(1), and s.8(2) blackmail is 5.
+- Repeated clarifying question and quota use on guided-fallback turns (conversation 1).
+
+**Production:** rollback point `dpl_7shxDmztzXyeFtNSAVi4mzGx4ihk` (main `8bc7a22`). Results are below once deployed.
+
 
 ## HANDOFF — where to continue (written 2026-12-06)
 
