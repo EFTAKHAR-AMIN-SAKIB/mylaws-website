@@ -556,6 +556,19 @@ Goal: answers a worried citizen can read on a cheap phone (short, warm, one ques
 - **Section 7 verified:** 0 test-shaped users (`test_uid_%`, `quota-test-user%`), 0 test queries, no id containing "test", no query without a user. Users 11; queries 163 = 162 after section 7 plus 1 new real query.
 - Still in D1 and read by no code: `offices` (4 rows; the app uses `src/data/offices.ts`). Not in this step's scope; left as is.
 
+### 14. Phase C — quota, request bounds and audit fixes (2026-12-06)
+
+- **M2 reserve first, refund on failure.** New `reserveQuota` / `refundQuota` / `recordQuery` in `src/lib/userDb.ts`. `/api/answer` takes the slot (one conditional `UPDATE … RETURNING`) right after the free greeting and capability replies and before retrieval or any model call; it records the question after the answer; an error after the reservation gives the slot back (logged `quota_refund`). Out of questions: 429 before any work (same body as before). Test: 20 parallel requests with 2 questions left → exactly 2 reserved, the count ends at the limit.
+- **Quota fail-safe** (`src/lib/quotaGuard.ts`). When D1 does not answer, the quota is "unavailable", not "allowed": the request is answered only under a per-IP limit of **10 an hour** (the shared limiter; per instance while Upstash is not configured), and a JSON line `{"event":"quota_check_failed","route":…,"outcome":…}` is logged, with no IP, user id or question. Over the limit: 429 `rate_limited` with bilingual text. No quota is shown while D1 is down (the clients already hide an unknown quota).
+- **M1 translate.** The model answer in `/api/translate` now takes a daily question (same reservation and fail-safe); if the model fails the question is given back; out of questions → the free deterministic answer, no model call.
+- **M5 bounds** (`src/lib/requestBounds.ts`): last 6 history turns × 1,000 chars, last 30 facts × 500 chars, fact status from the known list; a huge array is never walked in full. Malformed facts are still refused with 400.
+- **M6.** `DELETE /api/user/history` returns **503** `history_delete_unavailable` when D1 did not delete. The web /ask page now checks the response: it keeps the cloud list and says "deleted from this device, but the cloud history could not be deleted right now" instead of "permanently deleted from cloud". The app's client already throws on non-2xx.
+- **L1.** Cron secret compared in constant time (`src/lib/secretCompare.ts`, SHA-256 then `timingSafeEqual`).
+- **L2.** Public `/api/status` keeps only status, corpus/pack version, provision count and date. Mode, model, providers and circuit state need `Authorization: Bearer <STATUS_SECRET>` (falls back to `CRON_SECRET`, which Vercel already has). No client read those fields. `.env.example` lists both.
+- **L3.** `/api/translate` returns a JSON 500 on any unexpected error; `/api/answer` echoes a client `requestId` only if it matches `[A-Za-z0-9_-]{1,64}`, otherwise a new UUID.
+- Also: the per-IP minute limit now runs before any D1 call (L4 note), and greetings no longer get a 429 when the day's questions are used up (they cost nothing).
+- Tests: `tests/quota_reservation.test.ts` (16), `tests/phase_c_routes.test.ts` (11). Test changes, no assertion removed: the contract test's mock adds `reserveQuota`/`recordQuery`/`refundQuota` (its fixtures, including `error_429_quota`, match unchanged); the status tests pass a request, and the provider test now also checks that the public response hides providers. npm test **71 files, 704 passed**; tsc and lint clean.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed; nothing from this branch is deployed yet. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
@@ -603,16 +616,11 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 
 **Phase C:**
 - ~~D1: backup, drop the old corpus copy, user_queries indexes, verify section 7~~ — done, see section 13.
-- Quota fail-safe: if the quota check fails, keep answering under a 10/hour per-IP limit and log the failure.
-- Audit fixes:
-  - M1: translate quota.
-  - M2: reserve the quota first, refund on failure.
-  - M5: bound history and facts.
-  - M6: history delete returns 503 on failure.
-  - L1–L3.
+- ~~Quota fail-safe (10/hour per IP, logged)~~ — done, see section 14.
+- ~~Audit fixes M1, M2, M5, M6, L1–L3~~ — done, see section 14.
 - Upstash stays open (no env vars).
 - D1 Worker proxy only behind a flag, with measurements and REST as the fallback.
-- Structured logs (no user text, no secrets) and a protected section of /api/status. Confirm the logs are readable via Vercel.
+- Structured logs (no user text, no secrets). The protected section of /api/status is done (section 14, L2); still to do: one log format across routes, and confirm the logs are readable via Vercel.
 - Measure iad1 vs sin1.
 
 **Phase D:**

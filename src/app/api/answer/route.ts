@@ -25,10 +25,14 @@ import {
 import {
   verifyFirebaseToken,
   getUserQuotaStatus,
-  consumeQuotaAndRecordQuery,
-  isSyntheticTestUid,
+  reserveQuota,
+  refundQuota,
+  recordQuery,
   wantsHistorySaved,
+  type QuotaReservation,
 } from '@/lib/userDb';
+import { decideQuota, failsafeRefusalBody } from '@/lib/quotaGuard';
+import { boundFacts, boundHistory, safeRequestId } from '@/lib/requestBounds';
 import type { AnswerRequest, AnswerResult, FactValue } from '@/types/contracts';
 import { provisions as corpusProvisions, type Provision } from '@/data/legal';
 
@@ -68,6 +72,9 @@ function collectWorkflowCitedProvisions(result: AnswerResult, alreadyRetrieved: 
 }
 
 export async function POST(req: NextRequest) {
+  // A slot taken from the daily quota before the expensive work; given back if the request then fails.
+  let reservation: QuotaReservation | null = null;
+  let reservedFor = '';
   try {
     // 1. Enforce Authentication with Firebase ID Token
     const authHeader = req.headers.get('authorization') || '';
@@ -122,25 +129,8 @@ export async function POST(req: NextRequest) {
     }
 
     const isLocalTestRunner = (process.env.NODE_ENV === 'test' || process.env.VITEST === 'true') && !isProduction;
-    // Local dev and test runs (never production) map to synthetic accounts that must not touch live D1.
-    const isSyntheticTestAccount = isSyntheticTestUid(verifiedUser.uid);
-
-    // 2. Check User Daily Quota in Cloudflare D1 (30 queries/day for all users)
+    // Local dev and test runs (never production) use synthetic accounts that never touch live D1 (userDb.ts).
     const DAILY_LIMIT = parseInt(process.env.DAILY_QUERY_LIMIT || '30', 10);
-    const quotaCheck = isSyntheticTestAccount
-      ? { dailyLimit: DAILY_LIMIT, usedToday: 0, remaining: DAILY_LIMIT, canQuery: true }
-      : await getUserQuotaStatus(verifiedUser.uid, DAILY_LIMIT);
-    if (!quotaCheck.canQuery) {
-      return NextResponse.json(
-        {
-          error: 'quota_exceeded',
-          message: `আপনার আজকের দৈনিক কোটা (${DAILY_LIMIT}টি প্রশ্ন) পূর্ণ হয়েছে। দয়া করে আগামীকাল আবার চেষ্টা করুন।`,
-          messageEn: `Daily limit of ${DAILY_LIMIT} questions reached. Please try again tomorrow.`,
-          userQuota: quotaCheck,
-        },
-        { status: 429, headers: { 'Cache-Control': 'no-store, max-age=0' } }
-      );
-    }
 
     // 3. Fallback IP rate limiting (to avoid rapid accidental spam)
     // x-forwarded-for may be a list ("client, proxy1, proxy2"); the first entry is the client.
@@ -167,7 +157,7 @@ export async function POST(req: NextRequest) {
     }
 
     const {
-      requestId = crypto.randomUUID(),
+      requestId: rawRequestId,
       originalMessage,
       language = 'en',
       facts = [],
@@ -175,6 +165,7 @@ export async function POST(req: NextRequest) {
       location = null,
       date = null,
     } = body as Partial<AnswerRequest>;
+    const requestId = safeRequestId(rawRequestId);
 
     if (
       typeof originalMessage !== 'string' ||
@@ -202,36 +193,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const sanitizedFacts: FactValue[] = [];
-    if (Array.isArray(facts)) {
-      for (const f of facts) {
-        if (!f || typeof f.fieldId !== 'string' || typeof f.value !== 'string') {
-          return NextResponse.json(
-            { error: 'Invalid fact item: each entry must have fieldId and value strings.' },
-            { status: 400, headers: { 'Cache-Control': 'no-store, max-age=0' } }
-          );
-        }
-        sanitizedFacts.push({
-          fieldId: f.fieldId.trim(),
-          value: f.value.trim(),
-          status: f.status || 'user_reported',
-          provenance: f.provenance || 'user_input',
-        });
-      }
+    // At most 30 facts of 500 characters and the last 6 turns of 1,000 (M5).
+    const boundedFacts = boundFacts(facts);
+    if (!boundedFacts.ok) {
+      return NextResponse.json(
+        { error: 'Invalid fact item: each entry must have fieldId and value strings.' },
+        { status: 400, headers: { 'Cache-Control': 'no-store, max-age=0' } }
+      );
     }
-
-    // Sanitize conversationHistory if provided
-    const sanitizedHistory: Array<{ role: 'user' | 'assistant'; content: string }> = [];
-    if (Array.isArray(conversationHistory)) {
-      for (const m of conversationHistory) {
-        if (m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string') {
-          sanitizedHistory.push({
-            role: m.role,
-            content: m.content.slice(0, 1000),
-          });
-        }
-      }
-    }
+    const sanitizedFacts: FactValue[] = boundedFacts.facts;
+    const sanitizedHistory = boundHistory(conversationHistory);
 
     // Auto-detect language if English or Banglish
     const detectedLang = detectInputLanguage(originalMessage.trim(), language);
@@ -263,7 +234,7 @@ export async function POST(req: NextRequest) {
       };
 
       // A greeting is not a legal question: it must not spend one of the citizen's daily questions.
-      answerResult.userQuota = quotaCheck;
+      answerResult.userQuota = await getUserQuotaStatus(verifiedUser.uid, DAILY_LIMIT);
       return NextResponse.json(answerResult, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
     }
 
@@ -293,9 +264,31 @@ export async function POST(req: NextRequest) {
       };
 
       // "What can you do?" is not a legal question: no quota is spent.
-      answerResult.userQuota = quotaCheck;
+      answerResult.userQuota = await getUserQuotaStatus(verifiedUser.uid, DAILY_LIMIT);
       return NextResponse.json(answerResult, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
     }
+
+    // 2. Take one of today's questions before any model call (M2: reserve first, refund on failure).
+    // If D1 does not answer, keep answering under the per-IP fail-safe limit (src/lib/quotaGuard.ts).
+    reservation = await reserveQuota(verifiedUser.uid, DAILY_LIMIT);
+    reservedFor = verifiedUser.uid;
+    const decision = await decideQuota(reservation, ip, 'answer', { skipLimiter: isLocalTestRunner });
+    if (!decision.allow) {
+      const userQuota = reservation.status === 'exceeded' ? reservation.quota : undefined;
+      reservation = null;
+      return NextResponse.json(
+        decision.reason === 'quota_exceeded'
+          ? {
+              error: 'quota_exceeded',
+              message: `আপনার আজকের দৈনিক কোটা (${DAILY_LIMIT}টি প্রশ্ন) পূর্ণ হয়েছে। দয়া করে আগামীকাল আবার চেষ্টা করুন।`,
+              messageEn: `Daily limit of ${DAILY_LIMIT} questions reached. Please try again tomorrow.`,
+              userQuota,
+            }
+          : failsafeRefusalBody(),
+        { status: 429, headers: { 'Cache-Control': 'no-store, max-age=0' } }
+      );
+    }
+    const reservedQuota = reservation.status === 'reserved' ? reservation.quota : undefined;
 
     // Check General / Casual Out-of-Scope Intent
     if (isGeneralOrIrrelevantQuery(originalMessage)) {
@@ -345,20 +338,18 @@ export async function POST(req: NextRequest) {
         },
       };
 
-      // The synthetic local test account must never write to the live database.
-      const recordRes = isSyntheticTestAccount
-        ? { allowed: true, quota: quotaCheck }
-        : await consumeQuotaAndRecordQuery({
-            userId: verifiedUser.uid,
-            question: originalMessage,
-            language: effectiveLanguage,
-            engineProvenance: provenance,
-            status: 'completed',
-            responseSnippet: generalRes.directAnswer,
-            dailyLimit: DAILY_LIMIT,
-            saveHistory: wantsHistorySaved(req.headers),
-          });
-      answerResult.userQuota = recordRes.quota;
+      // The slot was taken above; store the question (synthetic test accounts never write to D1).
+      await recordQuery({
+        userId: verifiedUser.uid,
+        question: originalMessage,
+        language: effectiveLanguage,
+        engineProvenance: provenance,
+        status: 'completed',
+        responseSnippet: generalRes.directAnswer,
+        saveHistory: wantsHistorySaved(req.headers),
+      });
+      reservation = null;
+      answerResult.userQuota = reservedQuota;
       return NextResponse.json(answerResult, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
     }
 
@@ -546,23 +537,20 @@ export async function POST(req: NextRequest) {
     // A model-written checklist replaces the workflow's: keep "call 999" first for immediate danger.
     withEmergencyStep(workflowResult, request.originalMessage, effectiveLanguage);
 
-    // 4. Atomically consume quota and record user query in Cloudflare D1
-    const recordResult = isSyntheticTestAccount
-      ? { allowed: true, quota: quotaCheck }
-      : await consumeQuotaAndRecordQuery({
-          userId: verifiedUser.uid,
-          question: request.originalMessage,
-          language: effectiveLanguage,
-          engineProvenance: workflowResult.engineProvenance,
-          status: workflowResult.status,
-          responseSnippet:
-            workflowResult.followUpResponse?.directAnswer ||
-            workflowResult.plainLanguageExplanation?.meaning ||
-            workflowResult.explanation?.[0]?.text ||
-            '',
-          dailyLimit: DAILY_LIMIT,
-          saveHistory: wantsHistorySaved(req.headers),
-        });
+    // 4. The slot was taken in step 2; store the question in the history.
+    await recordQuery({
+      userId: verifiedUser.uid,
+      question: request.originalMessage,
+      language: effectiveLanguage,
+      engineProvenance: workflowResult.engineProvenance,
+      status: workflowResult.status,
+      responseSnippet:
+        workflowResult.followUpResponse?.directAnswer ||
+        workflowResult.plainLanguageExplanation?.meaning ||
+        workflowResult.explanation?.[0]?.text ||
+        '',
+      saveHistory: wantsHistorySaved(req.headers),
+    });
 
     // 3.5 Ensure contextual lawyer recommendations are preserved and attached
     if (workflowResult.followUpResponse?.recommendedLawyers) {
@@ -590,7 +578,8 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    workflowResult.userQuota = recordResult.quota;
+    workflowResult.userQuota = reservedQuota;
+    reservation = null;
 
     return NextResponse.json(workflowResult, {
       headers: {
@@ -599,6 +588,10 @@ export async function POST(req: NextRequest) {
     });
   } catch (err) {
     console.error('Error in /api/answer:', err);
+    if (reservation?.status === 'reserved') {
+      const refunded = await refundQuota(reservedFor, reservation.day).catch(() => false);
+      console.warn(JSON.stringify({ event: 'quota_refund', route: 'answer', ok: refunded }));
+    }
     return NextResponse.json(
       { error: 'Internal server error processing legal request.' },
       { status: 500, headers: { 'Cache-Control': 'no-store, max-age=0' } }

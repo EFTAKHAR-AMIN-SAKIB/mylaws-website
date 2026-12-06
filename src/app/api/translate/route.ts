@@ -5,8 +5,9 @@
  * Why not machine translation: the old route sent the answer (which can echo the citizen's own facts)
  * to a third-party translation service, and a translated "7 days" or "Section 123" was never checked.
  * Here the answer is rebuilt from corpus provisions: by the model under the same source checker as
- * /api/answer when the citizen is signed in, otherwise by the deterministic bilingual workflow. No
- * third party, no daily question spent, nothing logged but the outcome.
+ * /api/answer when the citizen is signed in and has a question left today (the model answer takes one,
+ * given back if the model fails), otherwise by the free deterministic bilingual workflow. No third
+ * party, nothing logged but the outcome.
  */
 import { NextRequest, NextResponse } from 'next/server';
 import { planRetrieval, type ChatTurn } from '@/lib/answerRetrieval';
@@ -14,7 +15,8 @@ import { createLegalWorkflow } from '@/lib/workflow';
 import { emergencyStep, isImmediateDanger } from '@/lib/emergency';
 import { generateMetaVerifiedAnswer, isMetaConfigured } from '@/lib/meta';
 import { checkRateLimitShared } from '@/lib/rateLimit';
-import { verifyFirebaseToken } from '@/lib/userDb';
+import { verifyFirebaseToken, reserveQuota, refundQuota, DEFAULT_DAILY_LIMIT as DAILY_LIMIT, type QuotaReservation } from '@/lib/userDb';
+import { decideQuota } from '@/lib/quotaGuard';
 import {
   generateCapabilityResponse,
   generateGeneralConversationalResponse,
@@ -70,7 +72,17 @@ function withEmergency(answer: RegeneratedAnswer, question: string, lang: 'en' |
   return { ...answer, whatToDoNext: answer.whatToDoNext ? `${step} ${answer.whatToDoNext}` : step };
 }
 
+/** Any unexpected failure (retrieval, workflow) is a JSON 500, never the framework default (audit L3). */
 export async function POST(req: NextRequest) {
+  try {
+    return await regenerate(req);
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'translate_error', error: err instanceof Error ? err.name : 'unknown' }));
+    return json({ error: 'Internal server error regenerating the answer.' }, 500);
+  }
+}
+
+async function regenerate(req: NextRequest) {
   const isTestRunner = process.env.NODE_ENV === 'test' || process.env.VITEST === 'true';
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || req.headers.get('x-real-ip') || '127.0.0.1';
   if (!isTestRunner && !(await checkRateLimitShared(`translate:${ip}`, 10))) {
@@ -147,10 +159,18 @@ export async function POST(req: NextRequest) {
         directAnswer: workflow.plainLanguageExplanation?.meaning || workflow.problemSummary?.understanding,
       };
 
-  // The model path costs money: only for a signed-in citizen, and only on provisions from the corpus.
+  // The model path costs money: only for a signed-in citizen with a question left today (audit M1: it
+  // takes one of the daily questions, given back if the model fails), and only on corpus provisions.
+  // Out of questions, or D1 down and over the fail-safe limit: the free deterministic answer below.
   const token = (req.headers.get('authorization') || '').match(/^Bearer\s+(.+)$/i)?.[1];
   const user = token && isMetaConfigured() ? await verifyFirebaseToken(token) : null;
+  let reservation: QuotaReservation | null = null;
   if (user && workflow.status !== 'clarifying') {
+    reservation = await reserveQuota(user.uid, DAILY_LIMIT);
+    const decision = await decideQuota(reservation, ip, 'translate', { skipLimiter: isTestRunner });
+    if (!decision.allow) reservation = null;
+  }
+  if (user && reservation) {
     const fromAnswer = sourceIds.map((id) => byId.get(id)).filter((p): p is Provision => Boolean(p));
     const context = [...new Map([...fromAnswer, ...candidates].map((p) => [p.id, p])).values()].slice(0, 7);
     try {
@@ -158,6 +178,7 @@ export async function POST(req: NextRequest) {
       return json({
         targetLang,
         provenance: 'online_meta',
+        ...(reservation.status === 'reserved' ? { userQuota: reservation.quota } : {}),
         sourceIds: res.sourceIds,
         translated: withEmergency(
           {
@@ -171,8 +192,10 @@ export async function POST(req: NextRequest) {
         ),
       });
     } catch {
-      // The model failed or the source checker rejected it twice: fall back to the verified workflow.
+      // The model failed or the source checker rejected it twice: fall back to the verified workflow,
+      // which is free, so the question is given back.
       console.warn(JSON.stringify({ event: 'regenerate_fallback', targetLang }));
+      if (reservation.status === 'reserved') await refundQuota(user.uid, reservation.day).catch(() => false);
     }
   }
 

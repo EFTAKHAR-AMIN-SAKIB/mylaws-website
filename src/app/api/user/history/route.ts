@@ -69,6 +69,19 @@ export async function DELETE(req: NextRequest) {
     const queryId = searchParams.get('id') || undefined;
 
     const deleted = await deleteUserHistoryFromD1(verifiedUser.uid, queryId);
+    // Never report a deletion that did not happen (audit M6): the client keeps its copy and can retry.
+    if (!deleted) {
+      console.warn(JSON.stringify({ event: 'history_delete_failed', scope: queryId ? 'one' : 'all' }));
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'history_delete_unavailable',
+          message: 'এখন ইতিহাস মুছে ফেলা যায়নি। একটু পরে আবার চেষ্টা করুন।',
+          messageEn: 'Your history could not be deleted right now. Please try again shortly.',
+        },
+        { status: 503, headers: { 'Cache-Control': 'private, no-store, max-age=0' } }
+      );
+    }
 
     return NextResponse.json(
       {

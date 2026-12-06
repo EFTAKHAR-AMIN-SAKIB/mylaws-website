@@ -34,6 +34,14 @@ vi.mock('@/lib/userDb', async (importOriginal) => {
       allowed: true,
       quota: { dailyLimit: p.dailyLimit ?? 30, usedToday: 4, remaining: (p.dailyLimit ?? 30) - 4, canQuery: true },
     })),
+    // The route now reserves the slot before the model call and records the question after it (M2).
+    reserveQuota: vi.fn(async (_uid: string, limit = 30) =>
+      quotaState.exhausted
+        ? { status: 'exceeded', quota: { dailyLimit: limit, usedToday: limit, remaining: 0, canQuery: false } }
+        : { status: 'reserved', day: '2026-12-06', quota: { dailyLimit: limit, usedToday: 4, remaining: limit - 4, canQuery: true } }
+    ),
+    recordQuery: vi.fn(async () => true),
+    refundQuota: vi.fn(async () => true),
   };
 });
 

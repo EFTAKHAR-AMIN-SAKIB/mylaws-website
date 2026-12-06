@@ -430,20 +430,29 @@ function AskContent() {
     }
 
     // 2. If user is signed in, also delete from Cloudflare D1
+    let cloudFailed = false;
     if (user) {
       try {
         const token = await getIdToken();
         if (token) {
-          await fetch(`/api/user/history?id=${encodeURIComponent(id)}`, {
+          const res = await fetch(`/api/user/history?id=${encodeURIComponent(id)}`, {
             method: 'DELETE',
             headers: { Authorization: `Bearer ${token}` },
           });
-          setHistoryItems((prev) => prev.filter((item) => item.id !== id));
+          if (res.ok) setHistoryItems((prev) => prev.filter((item) => item.id !== id));
+          else cloudFailed = true;
         }
       } catch (err) {
+        cloudFailed = true;
         console.warn('Failed to delete from D1:', err);
       }
     }
+    if (cloudFailed) {
+      setPrivacyMessage(t('এই ডিভাইস থেকে মুছে ফেলা হয়েছে, কিন্তু ক্লাউড ইতিহাস এখন মোছা যায়নি। একটু পরে আবার চেষ্টা করুন।', 'Deleted from this device, but the cloud history could not be deleted right now. Please try again shortly.'));
+      setTimeout(() => setPrivacyMessage(null), 6000);
+      return;
+    }
+
 
     setPrivacyMessage(t('আলোচনাটি স্থানীয় ও ক্লাউড থেকে স্থায়ীভাবে মুছে ফেলা হয়েছে।', 'Conversation permanently deleted from local device and cloud.'));
     setTimeout(() => setPrivacyMessage(null), 3000);
@@ -465,19 +474,24 @@ function AskContent() {
     setLocalConversations(updatedLocal);
 
     // 2. If user is signed in, delete from Cloudflare D1
+    let cloudFailed = false;
     if (user) {
       try {
         const token = await getIdToken();
         if (token) {
+          const deleted: string[] = [];
           for (const id of selectedIds) {
-            await fetch(`/api/user/history?id=${encodeURIComponent(id)}`, {
+            const res = await fetch(`/api/user/history?id=${encodeURIComponent(id)}`, {
               method: 'DELETE',
               headers: { Authorization: `Bearer ${token}` },
-            }).catch(() => {});
+            }).catch(() => null);
+            if (res?.ok) deleted.push(id);
+            else cloudFailed = true;
           }
-          setHistoryItems((prev) => prev.filter((item) => !selectedIds.includes(item.id)));
+          setHistoryItems((prev) => prev.filter((item) => !deleted.includes(item.id)));
         }
       } catch (err) {
+        cloudFailed = true;
         console.warn('Failed to delete batch from D1:', err);
       }
     }
@@ -485,6 +499,11 @@ function AskContent() {
     setIsDeleting(false);
     setSelectedIds([]);
     setIsSelectMode(false);
+    if (cloudFailed) {
+      setPrivacyMessage(t('এই ডিভাইস থেকে মুছে ফেলা হয়েছে, কিন্তু ক্লাউড ইতিহাস এখন মোছা যায়নি। একটু পরে আবার চেষ্টা করুন।', 'Deleted from this device, but the cloud history could not be deleted right now. Please try again shortly.'));
+      setTimeout(() => setPrivacyMessage(null), 6000);
+      return;
+    }
     setPrivacyMessage(t('নির্বাচিত সংবেদনশীল আলোচনা স্থায়ীভাবে মুছে ফেলা হয়েছে।', 'Selected sensitive discussions permanently deleted from local and cloud.'));
     setTimeout(() => setPrivacyMessage(null), 3500);
   };
@@ -502,17 +521,20 @@ function AskContent() {
     setStatus('ready');
 
     // 2. If user is signed in, purge entire Cloudflare D1 user history
+    let cloudFailed = false;
     if (user) {
       try {
         const token = await getIdToken();
         if (token) {
-          await fetch('/api/user/history', {
+          const res = await fetch('/api/user/history', {
             method: 'DELETE',
             headers: { Authorization: `Bearer ${token}` },
           });
-          setHistoryItems([]);
+          if (res.ok) setHistoryItems([]);
+          else cloudFailed = true;
         }
       } catch (err) {
+        cloudFailed = true;
         console.warn('Failed to purge D1 history:', err);
       }
     }
@@ -521,6 +543,11 @@ function AskContent() {
     setShowConfirmWipe(false);
     setSelectedIds([]);
     setIsSelectMode(false);
+    if (cloudFailed) {
+      setPrivacyMessage(t('এই ডিভাইস থেকে মুছে ফেলা হয়েছে, কিন্তু ক্লাউড ইতিহাস এখন মোছা যায়নি। একটু পরে আবার চেষ্টা করুন।', 'Deleted from this device, but the cloud history could not be deleted right now. Please try again shortly.'));
+      setTimeout(() => setPrivacyMessage(null), 6000);
+      return;
+    }
     setPrivacyMessage(t('সকল সংবেদনশীল ইতিহাস ডিভাইস ও ক্লাউড থেকে সম্পূর্ণ মুছে ফেলা হয়েছে।', 'All sensitive history completely wiped from this device and cloud.'));
     setTimeout(() => setPrivacyMessage(null), 4000);
   };

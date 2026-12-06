@@ -8,7 +8,7 @@ import { NextRequest } from 'next/server';
 
 describe('Server & API Security Integrity', () => {
   it('reports operational status and honest corpus metadata from /api/status', async () => {
-    const res = await getStatus();
+    const res = await getStatus(new Request('http://localhost/api/status'));
     expect(res.status).toBe(200);
     const data = await res.json();
     expect(data.status).toBe('operational');

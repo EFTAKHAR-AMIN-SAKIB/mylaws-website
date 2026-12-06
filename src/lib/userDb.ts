@@ -270,48 +270,78 @@ const CONSUME_SQL = `
      AND (lastQueryDate IS NULL OR lastQueryDate <> ? OR dailyQueryCount < ?)
   RETURNING dailyQueryCount`;
 
+export type QuotaReservation =
+  | { status: 'reserved'; quota: UserQuotaStatus; day: string }
+  | { status: 'exceeded'; quota: UserQuotaStatus }
+  /** D1 could not be reached or did not answer: the caller decides (see src/lib/quotaGuard.ts). */
+  | { status: 'unavailable' };
+
+function quotaFrom(usedToday: number, limit: number): UserQuotaStatus {
+  const remaining = Math.max(0, limit - usedToday);
+  return { dailyLimit: limit, usedToday, remaining, canQuery: remaining > 0 };
+}
+
 /**
- * Atomically consumes one query (single conditional UPDATE ... RETURNING, so two parallel requests
- * can never both take the last slot) and logs the query. 2 D1 round-trips instead of up to 6.
+ * Takes one of today's questions before any expensive work (M2). A single conditional
+ * UPDATE ... RETURNING, so parallel requests can never take more slots than the limit. A request that
+ * then fails gives the slot back with refundQuota. Never fails open by itself: when D1 does not answer
+ * it says 'unavailable'.
  */
-export async function consumeQuotaAndRecordQuery(params: {
+export async function reserveQuota(userId: string, dailyLimit = DEFAULT_DAILY_LIMIT): Promise<QuotaReservation> {
+  const limit = dailyLimit;
+  const day = bangladeshDateString();
+  if (isSyntheticTestUid(userId)) return { status: 'reserved', day, quota: quotaFrom(0, limit) };
+  const p = [day, day, new Date().toISOString(), userId, day, limit];
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const rows = await queryD1<{ dailyQueryCount: number }>(CONSUME_SQL, p);
+    if (rows === null) return { status: 'unavailable' };
+    if (rows.length > 0) return { status: 'reserved', day, quota: quotaFrom(Number(rows[0].dailyQueryCount || 0), limit) };
+
+    // No row updated: either today's limit is reached or the user has no row yet.
+    const existing = await queryD1<{ dailyQueryCount: number; lastQueryDate: string | null }>(
+      'SELECT dailyQueryCount, lastQueryDate FROM users WHERE id = ? LIMIT 1',
+      [userId]
+    );
+    if (existing === null) return { status: 'unavailable' };
+    if (existing.length > 0) {
+      const used = existing[0].lastQueryDate === day ? Number(existing[0].dailyQueryCount || 0) : 0;
+      const quota = quotaFrom(used, limit);
+      if (!quota.canQuery || attempt > 0) return { status: 'exceeded', quota: quotaFrom(Math.max(used, limit), limit) };
+      continue; // the day rolled over between the two statements: try once more
+    }
+    if (!(await upsertD1User({ id: userId }))) return { status: 'unavailable' };
+  }
+  return { status: 'exceeded', quota: quotaFrom(limit, limit) };
+}
+
+/** Gives back a slot taken by reserveQuota on the same Bangladesh day. False if D1 did not answer. */
+export async function refundQuota(userId: string, day: string): Promise<boolean> {
+  if (isSyntheticTestUid(userId)) return true;
+  const res = await queryD1(
+    `UPDATE users
+        SET dailyQueryCount = dailyQueryCount - 1,
+            totalQueries = CASE WHEN totalQueries > 0 THEN totalQueries - 1 ELSE 0 END,
+            updatedAt = ?
+      WHERE id = ? AND lastQueryDate = ? AND dailyQueryCount > 0`,
+    [new Date().toISOString(), userId, day]
+  );
+  return res !== null;
+}
+
+/** Stores the question and a short answer snippet in the history, unless the citizen turned history off. */
+export async function recordQuery(params: {
   userId: string;
   question: string;
   language: string;
   engineProvenance?: string;
   status?: string;
   responseSnippet?: string;
-  dailyLimit?: number;
-  /** false: count the query for the daily limit but do not store the question or answer. */
+  /** false: the query was counted for the daily limit but the question and answer are not stored. */
   saveHistory?: boolean;
-}): Promise<{
-  allowed: boolean;
-  quota: UserQuotaStatus;
-}> {
-  const limit = params.dailyLimit || DEFAULT_DAILY_LIMIT;
-  if (isSyntheticTestUid(params.userId)) return { allowed: true, quota: { dailyLimit: limit, usedToday: 0, remaining: limit, canQuery: true } };
-  const now = new Date().toISOString();
-  const todayStr = bangladeshDateString();
-  const consumeParams = [todayStr, todayStr, now, params.userId, todayStr, limit];
-
-  let rows = await queryD1<{ dailyQueryCount: number }>(CONSUME_SQL, consumeParams);
-
-  if (rows === null) {
-    // D1 unavailable: fail open, do not block the citizen.
-    return { allowed: true, quota: { dailyLimit: limit, usedToday: 0, remaining: limit, canQuery: true } };
-  }
-
-  if (rows.length === 0) {
-    // Either the user row does not exist yet, or today's limit is reached.
-    const current = await getUserQuotaStatus(params.userId, limit);
-    if (!current.canQuery) return { allowed: false, quota: current };
-    rows = (await queryD1<{ dailyQueryCount: number }>(CONSUME_SQL, consumeParams)) || [];
-    if (rows.length === 0) return { allowed: false, quota: await getUserQuotaStatus(params.userId, limit) };
-  }
-
-  const usedToday = Number(rows[0].dailyQueryCount || 0);
-
-  if (params.saveHistory !== false) await queryD1(
+}): Promise<boolean> {
+  if (params.saveHistory === false || isSyntheticTestUid(params.userId)) return true;
+  const res = await queryD1(
     `INSERT INTO user_queries (
        id, userId, question, language, engineProvenance, status, responseSnippet, createdAt
      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -323,15 +353,35 @@ export async function consumeQuotaAndRecordQuery(params: {
       params.engineProvenance || 'online_workflow',
       params.status || 'ready',
       (params.responseSnippet || '').slice(0, 1000),
-      now,
+      new Date().toISOString(),
     ]
   );
+  return res !== null;
+}
 
-  const remaining = Math.max(0, limit - usedToday);
-  return {
-    allowed: true,
-    quota: { dailyLimit: limit, usedToday, remaining, canQuery: remaining > 0 },
-  };
+/**
+ * Reserve and record in one call (kept for scripts and older callers; /api/answer reserves before the
+ * model and records after it). Fails open when D1 is unavailable, like the old behaviour.
+ */
+export async function consumeQuotaAndRecordQuery(params: {
+  userId: string;
+  question: string;
+  language: string;
+  engineProvenance?: string;
+  status?: string;
+  responseSnippet?: string;
+  dailyLimit?: number;
+  saveHistory?: boolean;
+}): Promise<{
+  allowed: boolean;
+  quota: UserQuotaStatus;
+}> {
+  const limit = params.dailyLimit || DEFAULT_DAILY_LIMIT;
+  const r = await reserveQuota(params.userId, limit);
+  if (r.status === 'unavailable') return { allowed: true, quota: quotaFrom(0, limit) };
+  if (r.status === 'exceeded') return { allowed: false, quota: r.quota };
+  await recordQuery(params);
+  return { allowed: true, quota: r.quota };
 }
 
 /**

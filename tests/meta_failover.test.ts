@@ -202,7 +202,18 @@ describe('Multi-Provider LLM Failover, Circuit Breaker & Prompt Trimming', () =>
   });
 
   it('exposes multi-provider status without leaking API keys in /api/status', async () => {
-    const res = await getStatus();
+    // Provider details are only for a caller with the status secret (audit L2); the public part hides them.
+    process.env.STATUS_SECRET = 'status-test-secret';
+    const pub = await (await getStatus(new Request('http://localhost/api/status'))).json();
+    expect(pub.status).toBe('operational');
+    expect(pub.providers).toBeUndefined();
+    expect(pub.model).toBeUndefined();
+    expect(pub.activeProvider).toBeUndefined();
+    const wrong = await (await getStatus(new Request('http://localhost/api/status', { headers: { authorization: 'Bearer nope' } }))).json();
+    expect(wrong.providers).toBeUndefined();
+
+    const res = await getStatus(new Request('http://localhost/api/status', { headers: { authorization: 'Bearer status-test-secret' } }));
+    delete process.env.STATUS_SECRET;
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.keyConfigured).toBe(true);
