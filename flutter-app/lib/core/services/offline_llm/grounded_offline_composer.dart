@@ -13,6 +13,7 @@
 library;
 
 import '../../../domain/models/source_record.dart';
+import 'offline_meaning_validator.dart';
 
 /// Minimal contract for an on-device text generator (llama.cpp, LiteRT-LM, MediaPipe, Gemini Nano …).
 abstract class LocalLlmRuntime {
@@ -196,14 +197,21 @@ class GroundedOfflineComposer {
     required String question,
     required bool isBangla,
     required List<GroundingSource> sources,
+    List<String> history = const [],
   }) async {
     final rt = runtime;
     if (rt == null || !rt.isReady || sources.isEmpty) return null;
+    // Relevance gate: a source about a different problem never reaches the model (Phase D: the acid law
+    // for expired medicine, the easement law for an assault).
+    final offTopic = OfflineMeaningValidator.offTopicSourceIds(
+        question, sources.map((s) => s.id).toList(), history).toSet();
+    final usable = sources.where((s) => !offTopic.contains(s.id)).toList();
+    if (usable.isEmpty) return null;
     try {
       final raw = await rt
           .generate(
             systemPrompt: OfflinePromptBuilder.systemPrompt(isBangla: isBangla),
-            userPrompt: OfflinePromptBuilder.userPrompt(question: question, sources: sources),
+            userPrompt: OfflinePromptBuilder.userPrompt(question: question, sources: usable),
           )
           .timeout(timeout);
       final text = raw.trim();
@@ -213,9 +221,17 @@ class GroundedOfflineComposer {
       if (isBangla != hasBangla) return null;
       final problems = OfflineGroundingValidator.ungroundedClaims(
         text,
-        sources.map((s) => s.groundingText).toList(),
+        usable.map((s) => s.groundingText).toList(),
       );
-      return problems.isEmpty ? text : null;
+      if (problems.isNotEmpty) return null;
+      final meaning = OfflineMeaningValidator.check(
+        answer: text,
+        question: question,
+        isBangla: isBangla,
+        history: history,
+        sources: usable.map((s) => MeaningSource(s.id, s.groundingText)).toList(),
+      );
+      return meaning.isEmpty ? text : null;
     } catch (_) {
       return null;
     }
