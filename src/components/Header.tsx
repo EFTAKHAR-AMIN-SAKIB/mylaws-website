@@ -30,6 +30,11 @@ import {
 
 import type { SavedUserQuery } from '@/lib/userDb';
 import { getStoredConversations } from '@/lib/conversations';
+import { androidReleaseManifest } from '@/data/manifest';
+import { toBanglaNum } from '@/lib/text';
+
+// Shown on the app download links; read from the manifest so it never goes stale.
+const appVersion = androidReleaseManifest.version;
 
 export function Header() {
   const { lang, setLang, t, numerals, setNumerals } = useApp();
@@ -194,7 +199,7 @@ export function Header() {
           <Link
             href="/download"
             className="glassy-action-btn glassy-delay group hidden xl:flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg font-cinzel font-bold tracking-wider uppercase transition-all cursor-pointer shadow-sm hover:scale-[1.02] active:scale-95"
-            title={t('অ্যান্ড্রয়েড অ্যাপ (v১.১ প্রিভিউ এপিকে, ডিবাগ-স্বাক্ষরিত)', 'Download Android App (v1.1 preview APK, debug-signed)')}
+            title={t(`অ্যান্ড্রয়েড অ্যাপ (v${toBanglaNum(appVersion)} প্রিভিউ এপিকে, ডিবাগ-স্বাক্ষরিত)`, `Download Android App (v${appVersion} preview APK, debug-signed)`)}
           >
             <span className="glassy-shimmer-beam" aria-hidden="true" />
             <span className="relative z-10 flex items-center gap-1.5">
@@ -508,7 +513,7 @@ export function Header() {
                     </span>
                   </div>
                   <span className="rounded px-1.5 py-0.5 text-xs font-bold tracking-tight bg-accent-light/15 text-accent-light border border-accent-light/30">
-                    v1.1 APK
+                    v{appVersion} APK
                   </span>
                 </Link>
               </div>
