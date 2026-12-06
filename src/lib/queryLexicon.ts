@@ -252,7 +252,9 @@ const RULES: LexiconRule[] = [
   },
   {
     concept: 'intimate images',
-    pattern: /\b(intimate|private|nude|naked)\s+(?:photos?|pictures?|videos?|chobi)\b|\bchobi\s*viral\b|\bviral\s*kore\b|নগ্ন|অন্তরঙ্গ|ছবি\s*ছড়িয়ে|ছবি\s*ছড়িয়ে|ভিডিও\s*ছড়িয়ে|ভিডিও\s*ছড়িয়ে/i,
+    // Also a threat to post, share or leak someone's photos or videos (sextortion), even without "intimate":
+    // "threatening to post my photos online" used to retrieve the gambling act ("online"), live check 2026-12-06.
+    pattern: /\b(intimate|private|nude|naked)\s+(?:photos?|pictures?|videos?|chobi)\b|\b(?:threat\w*|blackmail\w*|will|going\s+to|gonna)\b[^.?!]{0,40}?\b(?:post|share|leak|upload|publish|spread|release|send)\w*\s+(?:my|our|her|his|their)\s+(?:\w+\s+)?(?:photos?|pictures?|pics?|videos?|images?)\b|\bchobi\s*viral\b|\bviral\s*kore\b|\b(?:chobi|chhobi|video)\s*(?:post|leak|fash|fas|chere|chaira|chhere)\w*|নগ্ন|অন্তরঙ্গ|ছবি\s*ছড়িয়ে|ছবি\s*ছড়িয়ে|ভিডিও\s*ছড়িয়ে|ভিডিও\s*ছড়িয়ে|(?:ছবি|ভিডিও)\s*(?:পোস্ট|ফাঁস|ছেড়ে|ভাইরাল|অনলাইনে)/i,
     terms: 'pornography control act 2012 8 intimate image blackmail cyber protection',
   },
 

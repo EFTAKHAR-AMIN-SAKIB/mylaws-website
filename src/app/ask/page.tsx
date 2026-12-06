@@ -1303,6 +1303,12 @@ function AskContent() {
                                   <AlertTriangle className="h-3 w-3" />
                                   <span>{t('সাধারণ তথ্য — নির্দিষ্ট ধারা পাওয়া যায়নি', 'General guidance — no specific law section found')}</span>
                                 </span>
+                              ) : turn.result.isOutOfScope || turn.result.isGreeting || turn.result.isCapability ? (
+                                // No law is involved in these replies, so they must not claim a check against verified law.
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-700 border border-zinc-200">
+                                  <Cpu className="h-3 w-3" />
+                                  <span>{t('সাধারণ উত্তর — আইনি তথ্য নয়', 'General reply — not legal information')}</span>
+                                </span>
                               ) : turn.result.engineProvenance === 'online_meta' ? (
                                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
                                   <Cpu className="h-3 w-3" />
@@ -1587,6 +1593,12 @@ function AskContent() {
                                 >
                                   <AlertTriangle className="h-3 w-3" />
                                   <span>{t('সাধারণ তথ্য — নির্দিষ্ট ধারা পাওয়া যায়নি', 'General guidance — no specific law section found')}</span>
+                                </span>
+                              ) : turn.result.isOutOfScope || turn.result.isGreeting || turn.result.isCapability ? (
+                                // No law is involved in these replies, so they must not claim a check against verified law.
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-700 border border-zinc-200">
+                                  <Cpu className="h-3 w-3" />
+                                  <span>{t('সাধারণ উত্তর — আইনি তথ্য নয়', 'General reply — not legal information')}</span>
                                 </span>
                               ) : turn.result.engineProvenance === 'online_meta' ? (
                                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
