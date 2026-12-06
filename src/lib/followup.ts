@@ -458,32 +458,41 @@ export function isFollowUpQuery(query: string, historyLength: number): boolean {
     return false;
   }
 
-  const normalized = query.trim().toLowerCase();
-
-  // Explicit follow-up markers (Bangla, Banglish, English)
-  const followUpSignals = [
-    'bujhlam na', 'bujhini', 'sohoj kore', 'shohaj kore', 'simple', 'simplify', 'সহজ করে', 'বুঝলাম না', 'বুঝিনি',
-    'kagoj', 'kagojpotro', 'proman', 'paper', 'papers', 'document', 'documents', 'evidence', 'proof', 'কী কাগজ', 'কাগজপত্র', 'প্রমাণ',
-    'age kothay', 'kothay jabo', 'where to go', 'where should', 'first step', 'কার কাছে', 'কোথায় যাব', 'আগে কোথায়',
-    'dhara', 'section', 'kothay lekha', 'which law', 'কোন ধারা', 'কোথায় লেখা', 'আইন কোথায়',
-    'na,', 'na beton', 'not 20', 'noy', 'না,', 'টাকা নয়', 'নয়,',
-    'police jodi', 'na ney', 'refuse', 'মামলা না নিলে', 'জিডি না নিলে', 'পুলিশ যদি',
-    'shasti', 'jail', 'punishment', 'penalty', 'fine', 'শাস্তি', 'জেল', 'জরিমানা',
-    'koto din', 'how long', 'somoy', 'time', 'কত দিন', 'কত সময়',
-    'khoshra', 'draft', 'petition', 'দরখাস্ত', 'খসড়া',
-    'eitar', 'eita', 'oita', 'this', 'that', 'those', 'it', 'them',
-  ];
-
-  if (followUpSignals.some((sig) => normalized.includes(sig))) {
-    return true;
-  }
-
-  const wordCount = query.trim().split(/\s+/).length;
-  if (wordCount <= 16) {
-    return true;
-  }
-
+  // Anything else in an ongoing chat is treated as a follow-up here; planRetrieval's topic-shift guard
+  // then decides, from what the message retrieves on its own, whether it is really a new problem.
   return true;
+}
+
+// Explicit follow-up wording (Bangla, Banglish, English). Latin words match as whole words only:
+// "it" must not match "with", "time" must not match "sometimes".
+const FOLLOW_UP_LATIN = new RegExp(
+  '\\b(?:' +
+    [
+      'bujhlam na', 'bujhini', 'sohoj kore', 'shohaj kore', 'simple', 'simplify',
+      'kagoj', 'kagojpotro', 'proman', 'papers?', 'documents?', 'evidence', 'proof',
+      'age kothay', 'kothay jabo', 'where to go', 'where (?:do|should|can) i', 'first step',
+      'dhara', 'sections?', 'kothay lekha', 'which law',
+      'police jodi', 'na ney', 'refuse[ds]?',
+      'shasti', 'jail', 'punishment', 'penalty', 'fine',
+      'koto din', 'how long', 'how much time', 'somoy',
+      'khoshra', 'draft', 'petition',
+      'eitar', 'eita', 'oita',
+      'where', 'how do i', 'how can i', 'what (?:do|should|can) i do', 'kothay', 'kothai', 'kivabe', 'kibhabe', 'ki korbo', 'ki korte pari',
+    ].join('|') +
+    ')\\b',
+  'i'
+);
+const FOLLOW_UP_BANGLA = [
+  'সহজ করে', 'বুঝলাম না', 'বুঝিনি', 'কী কাগজ', 'কাগজপত্র', 'প্রমাণ', 'কার কাছে', 'কোথায় যাব', 'আগে কোথায়',
+  'কোন ধারা', 'কোথায় লেখা', 'আইন কোথায়', 'মামলা না নিলে', 'জিডি না নিলে', 'পুলিশ যদি', 'শাস্তি', 'জেল',
+  'জরিমানা', 'কত দিন', 'কত সময়', 'দরখাস্ত', 'খসড়া', 'কোন আদালতে',
+  'কোথায়', 'কীভাবে', 'কিভাবে', 'কী করব', 'কি করব', 'কী করতে পারি', 'কি করতে পারি',
+].map((s) => s.normalize('NFC'));
+
+/** True when the message uses wording that only makes sense about an earlier turn (papers, where to go, how long…). */
+export function hasFollowUpSignal(query: string): boolean {
+  const t = query.trim().normalize('NFC');
+  return FOLLOW_UP_LATIN.test(t) || FOLLOW_UP_BANGLA.some((s) => t.includes(s));
 }
 
 /**

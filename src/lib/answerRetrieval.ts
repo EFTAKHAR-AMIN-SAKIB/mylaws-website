@@ -4,7 +4,7 @@
  * search context. No I/O beyond retrieveHybrid; no user text is logged.
  */
 import { retrieveHybrid } from './hybridRetrieval';
-import { isFollowUpQuery, isPoliceRefusalText, isPrimaryLegalInquiry } from './followup';
+import { hasFollowUpSignal, isFollowUpQuery, isPoliceRefusalText, isPrimaryLegalInquiry } from './followup';
 
 export type ChatTurn = { role: 'user' | 'assistant'; content: string };
 export type HybridMatches = Awaited<ReturnType<typeof retrieveHybrid>>;
@@ -24,12 +24,35 @@ const nfcRe = (parts: string[], flags = 'iu') => new RegExp(parts.map((p) => p.n
  * A message that leans on the previous turn ("and if the police won't take it?", "what about that?").
  * Such a message is a follow-up however few words it has, so the topic-shift guard leaves it alone.
  */
-const CONTINUATION = nfcRe([
-  '^(?:and|but|so|then|what\\s+if|if|also|ok|okay|ar|aar|tahole|tahle|jodi|kintu)\\b',
-  '^(?:আর|যদি|তাহলে|কিন্তু|তো|এখন|ওটা|এটা|সেটা)',
+const LEADING_CONTINUATION = nfcRe([
+  '^(?:and|but|so|then|what\\s+if|if|ok|okay|ar|aar|tahole|tahle|jodi|kintu)\\b',
+  '^(?:it|he|she|they|him|her|this|that|uni|se|o)\\b',
+  '^(?:আর|যদি|তাহলে|কিন্তু|তো|এখন|ওটা|এটা|সেটা|উনি|সে|ও)',
+]);
+/** A pronoun pointing back ("what about that?"). Only decisive in a short message: a long one names its own subject. */
+const POINTING_BACK = nfcRe([
   '\\b(?:this|that|it|them|eta|eita|oita|seta)\\b',
   'এটা|ওটা|সেটা|এর জন্য|এতে|এক্ষেত্রে',
 ]);
+const POINTING_BACK_MAX_WORDS = 8;
+
+/** The citizen says a new matter is starting ("Also, …", "Another thing, …", "আরেকটা বিষয়, …"). */
+const NEW_TOPIC = nfcRe([
+  '^(?:also|separately|another\\s+thing|one\\s+more\\s+thing|on\\s+another\\s+matter|apart\\s+from\\s+(?:this|that)|besides|aro\\s+ekta|arekta|onno\\s+ekta)\\b',
+  '^(?:আরেকটা|আরও\\s*একটা|আরেক\\s*টা|আলাদা\\s*(?:একটা|বিষয়)|অন্য\\s*একটা|এছাড়া|এ\\s*ছাড়া)',
+]);
+const NEW_TOPIC_MIN_WORDS = 4;
+
+export function isContinuation(message: string): boolean {
+  const m = message.trim().normalize('NFC');
+  if (LEADING_CONTINUATION.test(m)) return true;
+  return m.split(/\s+/).length <= POINTING_BACK_MAX_WORDS && POINTING_BACK.test(m);
+}
+
+export function startsNewTopic(message: string): boolean {
+  const m = message.trim().normalize('NFC');
+  return m.split(/\s+/).length >= NEW_TOPIC_MIN_WORDS && NEW_TOPIC.test(m);
+}
 
 // Police-refusal wording ("থানায় না নেয়") is detected by isPoliceRefusalText in followup.ts.
 const POLICE_REFUSAL_EXPANSION = 'police refusal to record fir cr case remedy মামলা গ্রহণ';
@@ -54,12 +77,21 @@ export async function planRetrieval(originalMessage: string, history: ChatTurn[]
       .map((m) => m.content)
       .slice(-2)
       .join(' ');
-    // Topic-shift guard: a long, self-contained message in an ongoing chat ("my landlord is evicting me"
+    // Topic-shift guard: a self-contained message in an ongoing chat ("my landlord is evicting me"
     // after a salary question) is a new problem. If the message alone retrieves a different legal area
     // than the earlier turns, treat it as a fresh inquiry instead of mixing both topics into retrieval.
-    // A message that explicitly continues the last turn ("and if…", "what about that…") is never a new topic.
+    // A message that explicitly continues the last turn ("and if…", "what about that?") is never a new
+    // topic; one that says so ("Also, …", "আরেকটা বিষয়, …") always is. Short messages (3-5 words) are
+    // checked only when they carry no follow-up wording ("what papers?", "কোথায় যাব?").
     const wordCount = message.split(/\s+/).length;
-    if (prevQueries && wordCount >= 6 && !CONTINUATION.test(message.normalize('NFC'))) {
+    if (prevQueries && startsNewTopic(message)) {
+      isFollowUp = false;
+      topicShift = true;
+    } else if (
+      prevQueries &&
+      !isContinuation(message) &&
+      (wordCount >= 6 || (wordCount >= 3 && !hasFollowUpSignal(message)))
+    ) {
       const [standalone, previous] = await Promise.all([
         retrieveHybrid(expandSearchQuery(message), 5),
         retrieveHybrid(prevQueries, 3),

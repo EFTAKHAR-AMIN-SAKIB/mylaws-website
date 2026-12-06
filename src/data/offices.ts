@@ -88,3 +88,27 @@ export const verifiedOffices: OfficeDetail[] = [
 export function findOffice(id: string): OfficeDetail | undefined {
   return verifiedOffices.find((o) => o.id === id);
 }
+
+/** Words that name each office's forum in a checklist step (NFC). */
+const OFFICE_FORUM_WORDS: Record<string, RegExp> = {
+  [nationalLegalAid.id]: /16699|১৬৬৯৯|legal aid|আইনি সহায়তা|আইনগত সহায়তা|লিগ্যাল এইড/iu,
+  [difeOffice.id]: /\bDIFE\b|কলকারখানা|পরিদর্শন অধিদপ্তর|labou?r inspector|শ্রম পরিদর্শক/iu,
+  [policeGdOffice.id]: /থানা|পুলিশ|জিডি|এজাহার|\bpolice\b|\bGD\b|\bFIR\b|\bOC\b/iu,
+  [dncrpOffice.id]: /\bDNCRP\b|ভোক্তা|consumer protection|consumer rights/iu,
+};
+
+/**
+ * The office a checklist step is about, judged from the forum its text names, among `allowedIds`
+ * (the offices the case's own workflow linked). When a step names more than one, the first named wins.
+ * Returns undefined when the step names none: a step is never linked to an office it does not mention.
+ */
+export function officeForStepText(text: string, allowedIds: Iterable<string>): string | undefined {
+  const t = text.normalize('NFC');
+  let best: { id: string; at: number } | undefined;
+  for (const id of allowedIds) {
+    const re = OFFICE_FORUM_WORDS[id];
+    const m = re ? re.exec(t) : null;
+    if (m && (!best || m.index < best.at)) best = { id, at: m.index };
+  }
+  return best?.id;
+}

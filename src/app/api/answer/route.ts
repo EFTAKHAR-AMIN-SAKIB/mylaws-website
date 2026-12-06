@@ -17,6 +17,7 @@ import {
   inferDistrictFromContext,
 } from '@/lib/followup';
 import { rankLawyersForContext } from '@/data/lawyers';
+import { officeForStepText } from '@/data/offices';
 import {
   isMetaConfigured,
   generateMetaVerifiedAnswer,
@@ -480,14 +481,22 @@ export async function POST(req: NextRequest) {
           const hasOfficeLinkedWorkflow = workflowResult.checklist.some((s) => Boolean(s.officeId));
           if (metaRes.checklist && metaRes.checklist.length > 0) {
             if (!hasOfficeLinkedWorkflow || metaRes.checklist.length >= workflowResult.checklist.length) {
-              const existingOfficeSteps = workflowResult.checklist.filter((s) => Boolean(s.officeId));
-              const mapped = metaRes.checklist.map((step, idx) => ({
-                id: `meta-step-${idx + 1}`,
-                text: step.text,
-                condition: step.condition,
-                sourceIds: step.sourceIds || [],
-                ...(existingOfficeSteps[idx]?.officeId ? { officeId: existingOfficeSteps[idx].officeId } : {}),
-              }));
+              // Link a model step to an office only when the step names that office's forum, and only
+              // offices this case's workflow already linked (never by position: step 2 of the model's
+              // list is not step 2 of the workflow's).
+              const caseOfficeIds = new Set(
+                workflowResult.checklist.map((s) => s.officeId).filter((id): id is string => Boolean(id))
+              );
+              const mapped = metaRes.checklist.map((step, idx) => {
+                const officeId = officeForStepText(step.text, caseOfficeIds);
+                return {
+                  id: `meta-step-${idx + 1}`,
+                  text: step.text,
+                  condition: step.condition,
+                  sourceIds: step.sourceIds || [],
+                  ...(officeId ? { officeId } : {}),
+                };
+              });
               workflowResult.checklist = mapped;
             }
           }

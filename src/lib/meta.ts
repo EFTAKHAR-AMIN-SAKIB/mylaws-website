@@ -744,6 +744,47 @@ export function cleanDigestForModel(
   return out;
 }
 
+/**
+ * Draft fields a model may fill from the conversation. Personal details (name, phone, address) and the
+ * editor's own fields (chronology, recipient, dates of the application) are never taken from the model.
+ */
+export const EXTRACTABLE_FACT_FIELDS: ReadonlySet<string> = new Set([
+  'place', 'date', 'respondent', 'role', 'period', 'amount', 'khatianDag', 'chequeDetails',
+]);
+
+function factMatchText(text: string): string {
+  return toEnglishNum(text.normalize('NFC'))
+    .toLowerCase()
+    .replace(/[\s,।.;:!?'"“”‘’()\-–—]+/gu, ' ')
+    .trim();
+}
+
+/**
+ * Keeps only facts with a known draft field id whose value the citizen actually wrote (after normalising
+ * Bangla forms, digits, case, spaces and punctuation). A model-"extracted" value the citizen never said
+ * would otherwise pre-fill a draft they sign.
+ */
+export function filterExtractedFacts(
+  raw: unknown,
+  citizenTexts: string[]
+): Array<{ fieldId: string; value: string }> {
+  if (!Array.isArray(raw)) return [];
+  const haystack = ` ${factMatchText(citizenTexts.join(' \n '))} `;
+  const out: Array<{ fieldId: string; value: string }> = [];
+  const seen = new Set<string>();
+  for (const f of raw) {
+    if (!f || typeof f.fieldId !== 'string' || typeof f.value !== 'string') continue;
+    const fieldId = f.fieldId.trim();
+    const value = f.value.trim().slice(0, 200);
+    if (!EXTRACTABLE_FACT_FIELDS.has(fieldId) || seen.has(fieldId)) continue;
+    const needle = factMatchText(value);
+    if (needle.length < 2 || !haystack.includes(` ${needle} `)) continue;
+    seen.add(fieldId);
+    out.push({ fieldId, value });
+  }
+  return out;
+}
+
 export async function generateMetaVerifiedAnswer(
   question: string,
   candidateSources: Provision[],
@@ -811,8 +852,9 @@ OUTPUT: Return ONLY one valid JSON object, no markdown, no code fences:
     { "text": "A concrete step starting with a verb: where to go / what to bring / what to say", "condition": "2-4 word label" }
   ],
   "sourceIds": ["exact-id-from-allowedSources"],
-  "extractedFacts": [{ "fieldId": "workplace", "value": "Gazipur" }]
+  "extractedFacts": [{ "fieldId": "place", "value": "Gazipur" }]
 }
+"extractedFacts" copies only words the user wrote, exactly, for these fields: place, date, respondent, role, period, amount, khatianDag, chequeDetails. Leave it empty if they did not say one.
 Give 3-5 checklist steps, in the order the person should do them. The first step is the next action, so leave "whatToDoNext" empty; only when you give no checklist, put the single next action there.`;
 
   const inputPayload = JSON.stringify({
@@ -902,14 +944,11 @@ Give 3-5 checklist steps, in the order the person should do them. The first step
         ? parsed.whatToDoNext.trim().slice(0, 500)
         : undefined;
 
-      const extractedFacts: Array<{ fieldId: string; value: string }> = [];
-      if (Array.isArray(parsed.extractedFacts)) {
-        for (const f of parsed.extractedFacts) {
-          if (f && typeof f.fieldId === 'string' && typeof f.value === 'string' && f.value.trim().length > 0) {
-            extractedFacts.push({ fieldId: f.fieldId.trim(), value: f.value.trim() });
-          }
-        }
-      }
+      const citizenTexts = [
+        question,
+        ...(conversationHistory || []).filter((m) => m.role === 'user').map((m) => m.content),
+      ];
+      const extractedFacts = filterExtractedFacts(parsed.extractedFacts, citizenTexts);
 
       return {
         issueTitle:

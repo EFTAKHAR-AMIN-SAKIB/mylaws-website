@@ -16,20 +16,62 @@ export function detectInputLanguage(text: string, fallbackLang: 'en' | 'bn' = 'e
     return 'bn';
   }
 
-  // 2. Strong Banglish tokens -> 'bn'
-  const banglishSignals = /\b(ami|amr|amar|amake|apni|apnr|apnar|tumi|tomar|kori|cori|churi|curi|hoise|hoyeche|korbo|koreche|korte|bujhlam|bujhini|kintu|lagbe|jabo|thana|mamla|beton|dokan|bari|basha|shami|shontan|taka|hajar|koto|somoy|din|kagoj|proman|shasti)\b/i;
-  if (banglishSignals.test(trimmed)) {
-    return 'bn';
+  // 2. Latin script: count Banglish words against English words. Words both languages write the same
+  //    way in Latin letters (police, salary, bike, court, GD…) count for neither, so
+  //    "malik 3 mash er salary dey nai" is Banglish, while "my salary is unpaid" is English.
+  const tokens = trimmed.toLowerCase().match(/[a-z']+/g) || [];
+  let bn = 0;
+  let en = 0;
+  for (const tok of tokens) {
+    if (BANGLISH_WORDS.has(tok)) bn++;
+    else if (ENGLISH_WORDS.has(tok)) en++;
   }
-
-  // 3. Clear English words -> 'en'
-  const englishSignals = /\b(what|how|why|who|when|where|which|can|could|will|would|should|you|your|me|my|i|we|us|provide|offer|help|service|services|hello|hi|hey|good|morning|evening|stolen|loss|theft|salary|wages|employer|court|police|rights|law|laws|constitution|legal|action|notice|contract|money|pay|paid|unpaid|penalty|jail)\b/i;
-  if (englishSignals.test(trimmed)) {
-    return 'en';
-  }
-
+  if (bn > 0 && bn >= en) return 'bn';
+  if (en > 0) return 'en';
   return fallbackLang;
 }
+
+/** Common Banglish words (Bangla written in Latin letters), including grammar words and spelling variants. */
+const BANGLISH_WORDS: ReadonlySet<string> = new Set(
+  (
+    'ami amr amar amake amra amader apni apnr apnar apnake tumi tomar tomake se tar take uni unar tini tader ora oder ' +
+    'ki keno kno kothay kothai kivabe kibhabe kemne kemon koto kobe kokhon kar kake kon konta ' +
+    'na nai nei naki hya ha hae ji jee accha acha thik ache achhe chilo chhilo thakbe thake hobe hoy hoye hoyeche hoise hocche hoccha holo ' +
+    'kori korbo korechi koreche korse korsi korte kore korlo korche korchhe kortese korben koren korun ' +
+    'dey dei dise dilo dicche dichhe deyni deynai dey nai dite diben din debe nibo nise nilo nicche niye niyeche ' +
+    'bole bolse bolche bolchhe bollo bolte bolben bujhlam bujhini bujhi bujhte jani jante janben janai ' +
+    'jabo jai jay jete gese geche gelo gechhe ashe asche aschhe ashlo eshe ' +
+    ' marse marche marlo maira dhore dhorse dhoreche dhorlo niye nie ' +
+    'er ke te theke jonno jnno sathe shathe moddhe pore por kache diye dhore hote porjonto ' +
+    'ekhon ekhn ajke aj kal kalke gotokal gotokaal raat sokal bikel ' +
+    'kintu tobe tahole tahle jodi jdi abar ar o ba athoba karon jeno ' +
+    'onek khub boro choto kichu kono sob shob ekta ekti duita dui pach ' +
+    'mash maas mas bochor bochhor din shopta saptah ghonta ' +
+    'malik maalik bhai vai apa apu bon ma baba abba amma bou jamai shoshur sasur shami swami stri chele meye shontan pola maiya ' +
+    'bari basha basa jomi jomin jaiga jayga dokan gari taka poisha hajar lakh beton mojuri chakri kaj ' +
+    'thana mamla mamala kagoj kagojpotro proman shasti saja bichar adalot ukil durniti churi chori cori curi chintai ' +
+    'lagbe lage lagse lagche dorkar proyojon parbo pari parben paren chai chacchi chaichi ' +
+    ' korben bolen bolun janaben'
+  )
+    .split(/\s+/)
+    .filter((w) => /^[a-z]+$/.test(w))
+);
+
+/** Common English words that are not also everyday Banglish. */
+const ENGLISH_WORDS: ReadonlySet<string> = new Set(
+  (
+    'the a an is are was were be been am do does did have has had not no yes and or but if then than so because ' +
+    'what how why who whom when where which can could will would should shall may might must ' +
+    'i me my mine you your yours he him his she her it its we us our they them their this that these those ' +
+    'of in on at to for from with without by about into over under after before during until ' +
+    'provide offer service services hello hi hey good morning evening thanks thank ' +
+    'stolen steal stole loss lost theft thief wages employer employee boss landlord tenant neighbour neighbor husband wife ' +
+    'rights law laws constitution legal action notice contract money pay paid unpaid penalty jail ' +
+    'want need get got give gave take took tell told know say said go went come came file report refuse refused ' +
+    'months month years year days day weeks week hit beat threat threatened harass harassed divorce land house rent deposit ' +
+    'please help'
+  ).split(/\s+/)
+);
 
 /**
  * Converts English numeral digits to Bengali numerals (e.g. 30 -> ৩০)

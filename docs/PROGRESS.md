@@ -465,6 +465,13 @@ Baselines (committed): `tests/eval/reports/before-phase-b.json` (rule-based eval
 
 - **Fixed follow-up texts (followup.ts), verified by tests.** Shorter, plain wording; no reply both asks a question and repeats it as a next step. Corrected: the bike-documents reply called a police complaint "অভিযোগপত্র" (a charge sheet); the shop replies told the citizen to photograph "the cut lock" though nobody said a lock was cut (now "if anything was broken"); the police-refusal reply called going to the SP a "statutory remedy" and 16699 "toll-free" (no source says either); the bike simplification warned the citizen could be "framed" (ফেঁসে যেতে পারেন); "fitness certificate" and "parking token" were dropped from the bike list; the four general fallbacks ("I am here to assist…", "statutory remedies exist…", "I understand your inquiry…") are one short question each, with no separate next step; the correction reply has no extra "final draft review" step. Wording that existing tests pin (W/T message, BRTA lock, the refusal opening) is kept, byte for byte. New test `tests/followup_texts.test.ts` (11; the old texts fail all of them). Contract fixture `follow_up_bn.json` regenerated (only the wage fallback text changed). Checks: `npm test` 66 files / 638 passed, tsc and lint clean, `flutter test` 190 passed.
 
+- **Medium audit findings M3, M4, M7, M8 (verified by tests and eval).**
+  - M3: model-"extracted" facts are kept only for draft fields (place, date, respondent, role, period, amount, khatianDag, chequeDetails; never name, phone, address or the editor's own fields) and only when the value appears as whole words in the citizen's own messages (NFC, Bangla digits, case and punctuation normalised). The prompt names the fields and says to copy the user's words. `filterExtractedFacts` in meta.ts.
+  - M4: a model checklist step gets an office link only when its text names that office's forum (DIFE, police/thana/GD, 16699/legal aid, DNCRP), and only offices the case's workflow linked; the first forum named wins; no forum, no link. Before, step N got the Nth workflow office. `officeForStepText` in offices.ts.
+  - M7: Banglish is scored, not allow-listed: about 300 common Banglish words against common English words; words both write the same way (police, salary, bike, GD) count for neither. "malik 3 mash er salary dey nai" is now Bangla; "my salary is unpaid" stays English.
+  - M8: follow-up wording matches whole words ("it" no longer matches "with", "time" no longer "sometimes"); a message that announces a new matter ("Also…", "Separately…", "Another thing…", "আরেকটা বিষয়…", 4+ words) starts fresh; a pronoun counts as continuing only at the start or in a message of 8 words or fewer; the topic-shift check now also runs on 3–5 word messages without follow-up wording (was 6+ only).
+  - Tests: `tests/medium_audit_fixes.test.ts` (26). Eval (`after-medium-fixes.json` vs `after-short-templates.json`): follow-up detected 0.8 → 0.9, topic change fresh 0.5 → 1.0, language 0.994 → 1.0; top3, top5, cited and every other metric unchanged. `npm test` 67 files / 664 passed; tsc and lint clean.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed; nothing from this branch is deployed yet. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
@@ -479,6 +486,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
   - shorter templates
   - model prompt (meta.ts), with the live after-sample
   - fixed follow-up texts (followup.ts)
+  - medium audit findings M3, M4, M7, M8
 
 **Current numbers, rule-based eval:**
 
@@ -492,9 +500,9 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 | vague → question | 0.833 | 1.0 |
 | clarifying on answerable | 0.205 | 0.099 |
 | emergency 999 | 1 | 1 |
-| language | 0.994 | 0.994 |
-| follow-up detected | 0.8 | 0.8 |
-| topic change fresh | 0.5 | 0.5 |
+| language | 0.994 | 1.0 |
+| follow-up detected | 0.8 | 0.9 |
+| topic change fresh | 0.5 | 1.0 |
 | visible answer (words) | 159 | 135 |
 | clarifying reply (words) | 176 | 94 |
 
@@ -503,11 +511,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 **Left in Phase B (do next, in this order):**
 1. ~~The meta.ts prompt~~ — done, see section 12.
 2. ~~`src/lib/followup.ts` fixed texts~~ — done, see section 12.
-3. **Medium audit findings:**
-   - M3: whitelist `extractedFacts` field ids, and keep only values present in the citizen's own words.
-   - M4: in `answer/route.ts`, match office ids to model steps by forum, not by position (or drop them).
-   - M7: Banglish detection in `src/lib/text.ts` ("malik 3 mash er salary dey nai" is read as English).
-   - M8: `isFollowUpQuery` in `followup.ts` treats almost every message as a follow-up, and the topic-shift guard needs 6+ words.
+3. ~~Medium audit findings M3, M4, M7, M8~~ — done, see section 12.
 4. **`tests/eval/conversations.json`:**
    - 40+ conversations of 3–4 turns, covering all 7 categories.
    - Include: police refusal, papers needed, how long it takes; corrections ("না, ৩ মাস না, ৫ মাস"); topic changes; very short replies ("হ্যাঁ", "ok", "আর?"); an emergency mid-chat with 999 first.
