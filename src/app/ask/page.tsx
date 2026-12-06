@@ -325,12 +325,16 @@ function AskContent() {
     chatEndRef.current?.scrollIntoView({ behavior: scrollBehavior() });
   };
 
-  // Dynamic time-of-day greeting (Claude Style)
+  // Dynamic time-of-day greeting (Claude Style). The page is prerendered at build time (in UTC on Vercel), so the
+  // hour is read only after mount: the server and the first client render both say "Welcome", and the visitor's own
+  // time-of-day greeting follows. Reading the clock during render caused React error #418 (hydration text mismatch).
+  const [hour, setHour] = useState<number | null>(null);
+  useEffect(() => { setHour(new Date().getHours()); }, []);
   const getGreeting = () => {
-    const hour = new Date().getHours();
     const rawName = user?.displayName || '';
     const firstName = rawName.split(' ')[0] || (user?.email ? user.email.split('@')[0] : '');
 
+    if (hour === null) return lang === 'bn' ? `স্বাগতম${firstName ? ', ' + firstName : ''}` : `Welcome${firstName ? ', ' + firstName : ''}`;
     if (lang === 'bn') {
       if (hour >= 5 && hour < 12) return `শুভ সকাল${firstName ? ', ' + firstName : ''}`;
       if (hour >= 12 && hour < 17) return `শুভ দুপুর${firstName ? ', ' + firstName : ''}`;
