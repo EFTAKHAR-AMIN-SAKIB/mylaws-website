@@ -1,0 +1,612 @@
+{
+ "schema": "mylaws-offline-bank-review/1",
+ "reviewer": "Developer hand-check in a Claude Code session. Not a lawyer and not a native-speaker review: docs/offline_bank_review.csv carries every answer as \"pending human review\".",
+ "criteria": [
+  "right problem and right law for the question",
+  "each penalty belongs to the wrongdoer, never the person asking",
+  "duties and rights go to the correct party",
+  "the person asking is not cast as the offender",
+  "each number has the right unit and refers to the right thing",
+  "cited sources are about the same problem",
+  "no repetition or looping; requested language; readable"
+ ],
+ "reviews": {
+  "adulterated_food:bn": {
+   "decision": "keep",
+   "note": "s.60 30-day limit, s.76(1) complaint to DG, 25% of fine to complainant: all match the sources.",
+   "answerHash": "30fb5372ee8d8c08"
+  },
+  "adulterated_food:en": {
+   "decision": "fix",
+   "note": "Correct (s.41 up to 3 years/fine; DNCRP hotline 16121), but the 30-day limit comes from s.60, which was not cited: consumer-60 added.",
+   "fixed": {
+    "addSourceIds": [
+     "consumer-60"
+    ]
+   },
+   "answerHash": "728a1958d97de2d9"
+  },
+  "arrest_no_warrant:bn": {
+   "decision": "fix",
+   "note": "Wrong party: told the family to give the brother the reasons for arrest (a police duty). Habeas corpus wrongly sent to a magistrate (it lies with the High Court Division). Both removed; Art. 33(1) and CrPC s.61 kept as the sources say.",
+   "fixed": {
+    "answer": "সংবিধানের অনুচ্ছেদ 33(1) অনুযায়ী, যাকে গ্রেপ্তার করা হয়েছে তাকে যত দ্রুত সম্ভব গ্রেপ্তারের কারণ জানাতে হবে এবং তার পছন্দের আইনজীবীর সঙ্গে পরামর্শের সুযোগ দিতে হবে; এটি পুলিশের দায়িত্ব। ফৌজদারি কার্যবিধির ধারা 61 অনুযায়ী, গ্রেপ্তারের 24 ঘণ্টার মধ্যে (যাতায়াতের সময় বাদে) তাকে নিকটস্থ ম্যাজিস্ট্রেটের সামনে হাজির করতে হবে; ম্যাজিস্ট্রেটের আদেশ ছাড়া এর বেশি সময় আটকে রাখা যায় না।",
+    "checklist": [
+     "থানায় গিয়ে আপনার ভাইকে কোন অভিযোগে গ্রেপ্তার করা হয়েছে তা লিখিতভাবে জানতে চান",
+     "তার জন্য একজন আইনজীবী ঠিক করুন; আইনজীবীর সঙ্গে দেখা করার সুযোগ তার অধিকার",
+     "24 ঘণ্টার মধ্যে তাকে ম্যাজিস্ট্রেটের সামনে হাজির করা হয়েছে কি না খোঁজ রাখুন",
+     "বিনামূল্যে আইনি সহায়তার জন্য 16699 নম্বরে কল করুন"
+    ]
+   },
+   "answerHash": "45a23efd9eccd3e7"
+  },
+  "assault_beaten:bn": {
+   "decision": "fix",
+   "note": "Law correct (s.323 up to 1 year or Tk 1,000; s.324/325; CR case if the thana refuses). Spelling: কারাদণ্ত/অর্থদণ্ত corrected to কারাদণ্ড/অর্থদণ্ড.",
+   "fixed": {
+    "answer": "প্রতিবেশী মারধর করলে আপনি থানায় গিয়ে মামলা বা এফআইআর (FIR, মানে প্রথম তথ্য বিবরণী) করতে পারেন। ইচ্ছাকৃতভাবে আঘাত বা মারধর করার অপরাধে দণ্ডবিধি, 1860-এর ধারা 323 অনুযায়ী 1 বছর পর্যন্ত কারাদণ্ড বা 1,000 টাকা অর্থদণ্ড হতে পারে। এছাড়া আঘাত গুরুতর হলে বা অস্ত্র ব্যবহৃত হলে ধারা 325 বা 324 অনুযায়ী আরও কঠোর শাস্তির বিধান রয়েছে। তবে মনে রাখবেন, থানা মামলা নিতে না চাইলে আপনি সরাসরি জুডিশিয়াল ম্যাজিস্ট্রেট আদালতে নালিশি মামলা করতে পারবেন। ফ্রি আইনি সহায়তার জন্য সবসময় সরকারি হেল্পলাইন 16699-এ কল করতে পারেন।"
+   },
+   "answerHash": "fefa6a2219c7f944"
+  },
+  "assault_beaten:en": {
+   "decision": "keep",
+   "note": "s.323 hurt, grievous hurt, FIR under CrPC s.154, petition to the magistrate if police refuse: correct.",
+   "answerHash": "01fa04c1eb48cbb5"
+  },
+  "bkash_fraud:bn": {
+   "decision": "keep",
+   "note": "Penal Code s.420 cheating; secure account, keep evidence, thana complaint, 16699. Correct.",
+   "answerHash": "ced5befdbfa30384"
+  },
+  "bkash_fraud:en": {
+   "decision": "keep",
+   "note": "s.420 up to 7 years and fine: correct. Practical advice about quick reporting is hedged ('sometimes').",
+   "answerHash": "acbb5f945161f3c8"
+  },
+  "boundary_dispute:bn": {
+   "decision": "keep",
+   "note": "SRA s.52 injunction, CrPC s.145 for breach of peace, magistrate decides possession not title: correct. Ends with a question the offline flow cannot use; harmless.",
+   "answerHash": "b29f875e4b8da268"
+  },
+  "boundary_dispute:en": {
+   "decision": "keep",
+   "note": "Land Crime Prevention and Redress Act 2023 s.10 boundary damage, up to 2 years/fine; executive magistrate. Matches the source.",
+   "answerHash": "7449cb6fb08d9c63"
+  },
+  "cheque_bounce:bn": {
+   "decision": "fix",
+   "note": "Number referent wrong: said 6 months from the deposit date; the cheque must be presented within 6 months of its date. Penalty (1 year / 3x amount), 30-day notice and 1-month filing are right.",
+   "fixed": {
+    "answer": "চেকে লেখা তারিখ থেকে 6 মাসের মধ্যে ব্যাংকে জমা দেওয়া চেক ডিজঅনার হলে আপনি আইনি পদক্ষেপ নিতে পারেন। হস্তান্তরযোগ্য দলিল আইন, 1881-এর ধারা 138 অনুযায়ী চেক ডিজঅনার একটি অপরাধ, যার জন্য চেকদাতা ব্যক্তি 1 বছর পর্যন্ত জেল বা চেকের তিন গুণ পর্যন্ত জরিমানা অথবা উভয় দণ্ডে দণ্ডিত হতে পারেন। তবে মামলা করার আগে চেকদাতা বরাবর 30 দিনের সময় দিয়ে একটি লিখিত আইনি নোটিশ পাঠানো বাধ্যতামূলক।"
+   },
+   "answerHash": "03e54903cccc3b6d"
+  },
+  "cheque_bounce:en": {
+   "decision": "keep",
+   "note": "s.138 offence by the issuer, fine up to 3x, present within 6 months of the cheque date, notice within 30 days of the memo, file within 1 month: matches ni-138/141.",
+   "answerHash": "3a0c3968c2f5ac0a"
+  },
+  "child_custody:bn": {
+   "decision": "fix",
+   "note": "Answer matches guardians-17 (welfare of the minor; mother usually keeps custody if fit; no forcible removal without a court order). Checklist was about dower/maintenance (wrong problem); replaced with custody steps. Unused maintenance/jurisdiction sources dropped.",
+   "fixed": {
+    "checklist": [
+     "সন্তানের জন্মনিবন্ধন, নিকাহনামা ও তালাকের কাগজ সংগ্রহ করে রাখুন",
+     "সন্তান এখন কার কাছে আছে এবং কে তার দেখাশোনা করছে তা লিখে রাখুন",
+     "হেফাজত নিয়ে বিরোধ হলে পারিবারিক আদালতে আবেদন করুন",
+     "বিনামূল্যে আইনি সহায়তার জন্য 16699 নম্বরে কল করুন"
+    ],
+    "dropSourceIds": [
+     "mflo-9",
+     "family-court-2023-5",
+     "family-court-2023-6"
+    ]
+   },
+   "answerHash": "2fcd167c83fae5b8"
+  },
+  "child_custody:en": {
+   "decision": "keep",
+   "note": "Welfare of the minor (GWA s.17/25), no forcible removal without a Family Court order, 16699. Matches the sources.",
+   "answerHash": "5f14b91f5e96ca92"
+  },
+  "child_marriage:bn": {
+   "decision": "fix",
+   "note": "Penalty (adult: up to 2 years or Tk 1 lakh) is on the adult who marries, as s.7 says. The '18 years' age is not in the cited source; reworded to rely on the girl being 14 and added s.4 (UNO, magistrate, OC can stop it on any report).",
+   "fixed": {
+    "answer": "14 বছরের মেয়ের বিয়ে বাল্যবিবাহ, যা আইনে অপরাধ। বাল্যবিবাহ নিরোধ আইন, 2017-এর ধারা 4 অনুযায়ী, কেউ লিখিত বা মৌখিকভাবে খবর দিলেই উপজেলা নির্বাহী কর্মকর্তা (ইউএনও), নির্বাহী ম্যাজিস্ট্রেট বা থানার ভারপ্রাপ্ত কর্মকর্তা বিয়েটি বন্ধ করতে পারেন। ধারা 7 অনুযায়ী, প্রাপ্তবয়স্ক কেউ বাল্যবিবাহ করলে তার 2 বছর পর্যন্ত কারাদণ্ড বা 1 লক্ষ টাকা পর্যন্ত অর্থদণ্ড হতে পারে। অবিলম্বে বিয়ে থামাতে 999 নম্বরে ফোন করে পুলিশ বা স্থানীয় প্রশাসনকে জানান।",
+    "addSourceIds": [
+     "child-marriage-4"
+    ]
+   },
+   "answerHash": "2bc5683f33d1417e"
+  },
+  "child_marriage:en": {
+   "decision": "keep",
+   "note": "s.4 (UNO, magistrate, OC stop the marriage on any report) and s.7 punishment for the adult: matches the sources.",
+   "answerHash": "bd2a5ef8f5ef30fc"
+  },
+  "consumer_reward:bn": {
+   "decision": "fix",
+   "note": "Correct (s.76: 25% of the realized fine to the complainant, not if the complainant is a Directorate officer; 30 days from s.60). Sources 40/44/45 are unused and dropped.",
+   "fixed": {
+    "dropSourceIds": [
+     "consumer-45",
+     "consumer-40",
+     "consumer-44"
+    ]
+   },
+   "answerHash": "6736724776e8f7f2"
+  },
+  "consumer_reward:en": {
+   "decision": "keep",
+   "note": "s.76(4) 25% of the realized fine, Food Safety Act s.62 equivalent, officer exception: matches the sources.",
+   "answerHash": "fda7ad863d266c41"
+  },
+  "custodial_torture:en": {
+   "decision": "keep",
+   "note": "s.4 statement and medical exam on a complaint to the court, s.15 minimum 5 years RI or fine plus compensation (penalty on the torturer). Bail step applies while the brother is detained. Matches the sources.",
+   "answerHash": "99f7b39b5740e4d0"
+  },
+  "cyber_blackmail:bn": {
+   "decision": "keep",
+   "note": "s.8(2): up to 5 years RI and Tk 2 lakh matches the official text. CORPUS FINDING: pornography-8-2's plain explanation says 'up to 5 lakh', which contradicts the official text (2 lakh); flagged for the corpus owner. Cyber Protection Act 2026 s.25 named as in the corpus.",
+   "answerHash": "7b955c6ac5b5457c"
+  },
+  "cyber_blackmail:en": {
+   "decision": "keep",
+   "note": "Don't pay, keep evidence, s.8(2) up to 5 years and fine, police/Cyber Police, 16699. Correct.",
+   "answerHash": "06379bd63dd050c7"
+  },
+  "death_threat:bn": {
+   "decision": "keep",
+   "note": "999 first; s.506 up to 2 years, up to 7 for a death threat; penalty on the person threatening. Correct.",
+   "answerHash": "e7176ba0011b28a8"
+  },
+  "death_threat:en": {
+   "decision": "keep",
+   "note": "999 first; s.506 death threat up to 7 years; GD/complaint; keep evidence. Correct.",
+   "answerHash": "290c322edd9fa08a"
+  },
+  "domestic_protection:bn": {
+   "decision": "fix",
+   "note": "The second sentence was garbled (implied other courts are barred) and the checklist invented an application fee. Rewritten from s.11 and its caution (breach is an offence under s.30); ending question removed.",
+   "fixed": {
+    "answer": "পারিবারিক সহিংসতা (প্রতিরোধ ও সুরক্ষা) আইন, 2010-এর ধারা 11 অনুযায়ী আপনি নিজে, অথবা আপনার পক্ষে প্রয়োগকারী কর্মকর্তা, সেবা প্রদানকারী বা অন্য কেউ জুডিশিয়াল ম্যাজিস্ট্রেটের কাছে সুরক্ষা আদেশের জন্য আবেদন করতে পারেন। এই আদেশে নির্যাতনকারীকে আর নির্যাতন না করতে এবং আপনার সঙ্গে যোগাযোগ না করতে বলা হয়। আদালতের সুরক্ষা আদেশ অমান্য করা অপরাধ, এবং এর জন্য নির্যাতনকারীর জেল হতে পারে।",
+    "checklist": [
+     "এখনই বিপদে থাকলে 999 বা 109 নম্বরে কল করুন",
+     "নির্যাতনের তারিখ, স্থান ও কী ঘটেছে লিখে রাখুন; ছবি, মেসেজ বা চিকিৎসার কাগজ থাকলে রাখুন",
+     "জুডিশিয়াল ম্যাজিস্ট্রেট আদালতে সুরক্ষা আদেশের জন্য আবেদন করুন",
+     "আইনজীবী ও বিনামূল্যে সহায়তার জন্য 16699 নম্বরে কল করুন"
+    ]
+   },
+   "answerHash": "b02511e718cb5a49"
+  },
+  "domestic_protection:en": {
+   "decision": "keep",
+   "note": "s.11 application to the Judicial Magistrate; breach punishable (from the s.11 caution, s.30). Correct.",
+   "answerHash": "b4b1a43ec824dc2c"
+  },
+  "dower_unpaid:bn": {
+   "decision": "keep",
+   "note": "Family Courts Act 2023 s.5 (dower) and s.6 (wife's residence forum); 3-year limit is in the mflo-10 caution. Correct.",
+   "answerHash": "e51a40686c842d65"
+  },
+  "dower_unpaid:en": {
+   "decision": "keep",
+   "note": "FCA 2023 s.5 and s.6 (wife's residence), MFLO s.10 prompt dower on demand. Duties on the husband. Correct.",
+   "answerHash": "096057747eacf803"
+  },
+  "dowry_violence:bn": {
+   "decision": "keep",
+   "note": "Nari-o-Shishu s.11(kha) for grievous hurt for dowry: life or 5-12 years RI plus fine, on the accused. Stated as conditional on grievous hurt. Correct.",
+   "answerHash": "234b2333307c0986"
+  },
+  "dowry_violence:en": {
+   "decision": "keep",
+   "note": "Protection order under DV Act s.11, police complaint optional, 16699. No penalty misassigned. Correct.",
+   "answerHash": "dfad617359f3777a"
+  },
+  "eve_teasing:bn": {
+   "decision": "keep",
+   "note": "Penal Code s.509 up to 1 year or fine; DMP Ord. s.76 up to 1 year or Tk 2,000 (Dhaka). Penalty on the harassers. Correct.",
+   "answerHash": "ac5a9624851811b1"
+  },
+  "eve_teasing:en": {
+   "decision": "keep",
+   "note": "Same law as bn; 999/109; GD. Correct.",
+   "answerHash": "3c848b9c2bd1e63c"
+  },
+  "expired_product:bn": {
+   "decision": "keep",
+   "note": "CRPA s.51 up to 1 year or Tk 50,000, Food Safety Act s.29, 30-day limit (s.60), 25% reward (s.76). Correct.",
+   "answerHash": "ebbb95eeabf3a55c"
+  },
+  "expired_product:en": {
+   "decision": "fix",
+   "note": "Answer correct, but the checklist talked about a pharmacy and an expired medicine strip while the question is about food. Checklist rewritten for food.",
+   "fixed": {
+    "checklist": [
+     "Keep the cash memo and the food packet showing the expiry date, and take clear photos of both",
+     "Make sure you complain within 30 days, as Section 60 requires",
+     "Lodge a written complaint with the Directorate of National Consumer Rights Protection (hotline 16121)",
+     "If the fine is collected from the seller, you can receive 25% of it under Section 76(4)"
+    ]
+   },
+   "answerHash": "61d38ce54e129149"
+  },
+  "facebook_hacked:bn": {
+   "decision": "keep",
+   "note": "Cyber Protection Act 2026 s.18: account recovery first, GD, up to 5 years / Tk 50 lakh for hacking with data theft or damage (on the hacker). Matches the source.",
+   "answerHash": "152823df0f52835a"
+  },
+  "facebook_hacked:en": {
+   "decision": "keep",
+   "note": "Same as bn, plus up to 1 year for simple illegal access. Matches cyber-prot-18.",
+   "answerHash": "bbc226f3d926ece3"
+  },
+  "fake_profile:bn": {
+   "decision": "keep",
+   "note": "Penal Code s.419 cheating by personation; Cyber Protection Act s.22; report to Facebook and GD. Offence on the impersonator. Correct (GD explained twice; minor).",
+   "answerHash": "9730563595e24130"
+  },
+  "fake_profile:en": {
+   "decision": "keep",
+   "note": "s.22 cyber fraud up to 5 years and fine; report, GD, 16699. Correct.",
+   "answerHash": "0d60d7cb6a4e3e2b"
+  },
+  "final_dues_after_resign:bn": {
+   "decision": "keep",
+   "note": "BLA s.30 dues within 30 working days, s.123, DIFE 16104, s.132 Labour Court within 12 months. Duty on the employer. Constitution 27/31 are removed by the relevance gate.",
+   "answerHash": "88aa0e7ea9158ab8"
+  },
+  "final_dues_after_resign:en": {
+   "decision": "keep",
+   "note": "s.30 30 working days, s.124A conciliation, s.132 12 months. Correct.",
+   "answerHash": "92fc49a90b11211c"
+  },
+  "forged_deed:bn": {
+   "decision": "keep",
+   "note": "Land Crime Act s.4/5 up to 7 years, non-bailable (s.19 caution), SRA s.39 cancellation within 3 years of knowledge (Art. 91 caution). Correct.",
+   "answerHash": "d6bbdc8d970de28d"
+  },
+  "forged_deed:en": {
+   "decision": "fix",
+   "note": "The claim that it 'cannot be tried in a mobile court' is not in the source; the caution says it is cognizable, non-bailable and triable by a Judicial or Metropolitan Magistrate. Reworded to that.",
+   "fixed": {
+    "answer": "You can take legal action against the person who used a fake deed to sell your land by filing a criminal case or a police complaint. Section 4 of the Land Crime Prevention and Redress Act, 2023 penalizes land fraud like executing deeds without title or creating false documents with rigorous imprisonment up to 7 years and a fine. This offence is cognizable and non-bailable, and it is tried by a Judicial or Metropolitan Magistrate. If you need a lawyer or cannot afford one, you can call the free government legal aid helpline at 16699."
+   },
+   "answerHash": "25b061f941c94731"
+  },
+  "harassing_calls:bn": {
+   "decision": "keep",
+   "note": "Telecom Act s.70 nuisance calls: fine up to Tk 1 lakh, up to 6 months in default; GD; BTRC 100. Matches the source.",
+   "answerHash": "cc5b9a02a5784161"
+  },
+  "harassing_calls:en": {
+   "decision": "keep",
+   "note": "s.70, s.69, s.66, Penal Code s.507 anonymous intimidation; GD; BTRC. Correct.",
+   "answerHash": "76ec70c96ea3ad01"
+  },
+  "inheritance_share:bn": {
+   "decision": "drop",
+   "note": "No verified source; the answer itself says the corpus lacks the section. Not a bank answer.",
+   "answerHash": "571956d25aaf5c96"
+  },
+  "job_fraud:bn": {
+   "decision": "keep",
+   "note": "Overseas Employment Act s.31 up to 5 years and at least Tk 1 lakh, Penal Code s.420, s.43 recovery; thana and BMET. Correct; the pipeline marked status 'unsupported' but the content is grounded, so the hand-check admits it.",
+   "answerHash": "af624e710bbeefdd"
+  },
+  "job_fraud:en": {
+   "decision": "fix",
+   "note": "Answer correct (s.420 up to 7 years, s.406). Checklist was copied from a consumer case (DNCRP, 30 days, 25% reward): wrong problem. Rewritten; consumer sources dropped.",
+   "fixed": {
+    "checklist": [
+     "Keep every receipt, bank or bKash record, passport copy, photo and call record of the broker",
+     "File a written complaint or FIR at your local police station with the broker's name and the amount paid",
+     "If the police do not take it, file a complaint case before the Magistrate's court",
+     "Call the free government legal aid helpline at 16699 if you cannot afford a lawyer"
+    ],
+    "dropSourceIds": [
+     "consumer-45",
+     "consumer-60",
+     "consumer-40",
+     "consumer-44",
+     "consumer-76"
+    ]
+   },
+   "answerHash": "5bd27af8dbf9a3ce"
+  },
+  "land_grabbing:bn": {
+   "decision": "keep",
+   "note": "Land Crime Act s.7 illegal possession up to 2 years and fine (on the grabber), s.8 executive magistrate restores possession. Correct.",
+   "answerHash": "882faa655a72a4ab"
+  },
+  "land_grabbing:en": {
+   "decision": "keep",
+   "note": "s.8 restoration by the Executive Magistrate after inquiry. Correct.",
+   "answerHash": "ffc7e6957521a955"
+  },
+  "legal_aid:bn": {
+   "decision": "fix",
+   "note": "Unsupported details removed: 'not for commercial cases', proof by income-tax return or home-ownership certificate, and an appeal within 60 days. Kept what s.16 says.",
+   "fixed": {
+    "answer": "হ্যাঁ, পেতে পারেন। আইনগত সহায়তা প্রদান আইন, 2000-এর ধারা 16 অনুযায়ী আর্থিকভাবে অসচ্ছল নাগরিকরা জেলা লিগ্যাল এইড অফিসে আবেদন করে সরকারি খরচে আইনজীবী ও আইনি পরামর্শ পেতে পারেন। টোল-ফ্রি হেল্পলাইন 16699-এ কল করে আপনার জেলার লিগ্যাল এইড অফিসের ঠিকানা ও আবেদনের নিয়ম জেনে নিন।",
+    "checklist": [
+     "হেল্পলাইন 16699-এ কল করে নিকটস্থ জেলা লিগ্যাল এইড অফিসের ঠিকানা জেনে নিন",
+     "জেলা জজ আদালত ভবনে লিগ্যাল এইড অফিসে গিয়ে আবেদন করুন",
+     "আপনার মামলার কাগজপত্র ও জাতীয় পরিচয়পত্র সঙ্গে নিন",
+     "আয়ের অবস্থা জানাতে ইউনিয়ন পরিষদ বা ওয়ার্ড কাউন্সিলরের সনদ লাগতে পারে, অফিসে জিজ্ঞেস করুন"
+    ]
+   },
+   "answerHash": "120dc579607c1817"
+  },
+  "legal_aid:en": {
+   "decision": "keep",
+   "note": "s.16 free lawyer for those who cannot afford one; district office; 16699. Correct.",
+   "answerHash": "d10c11b0be1f8f02"
+  },
+  "loan_not_returned:bn": {
+   "decision": "drop",
+   "note": "No verified source (answer says so). Not a bank answer.",
+   "answerHash": "d7d119a1dd77a442"
+  },
+  "loan_not_returned:en": {
+   "decision": "drop",
+   "note": "No verified source (answer says so). Not a bank answer.",
+   "answerHash": "1ec8c622497d38fb"
+  },
+  "lost_phone_nid_gd:bn": {
+   "decision": "fix",
+   "note": "Checklist step 3 had the parties reversed (told the citizen to give the duty officer a copy); the citizen collects the stamped copy. Fixed.",
+   "fixed": {
+    "checklist": [
+     "থানায় গিয়ে জিডি ফরমে ফোনের IMEI, ক্রয় রসিদ ও পরিচয়পত্র দিয়ে আবেদন করুন",
+     "ফরমে আপনার নাম, ঠিকানা, ফোনের মডেল ও হারানোর তারিখ লিখে স্বাক্ষর করুন",
+     "ডিউটি অফিসারের কাছ থেকে জিডি নম্বরসহ সিলযুক্ত কপি নিন এবং নিজের কাছে রাখুন",
+     "চাইলে একই তথ্য দিয়ে অনলাইনেও জিডি করতে পারেন"
+    ]
+   },
+   "answerHash": "7e406767d80aca48"
+  },
+  "lost_phone_nid_gd:en": {
+   "decision": "keep",
+   "note": "Police Act s.44 GD, CrPC s.155, Penal Code s.379 theft up to 3 years (for the thief, conditional on theft). Correct.",
+   "answerHash": "d91b30e59d45f11a"
+  },
+  "maintenance_wife:bn": {
+   "decision": "keep",
+   "note": "MFLO s.9 chairman/arbitration council, FCA 2023 s.5/6 Family Court and wife's forum. Duty on the husband. Correct.",
+   "answerHash": "ec0d17c56a59596b"
+  },
+  "maintenance_wife:en": {
+   "decision": "keep",
+   "note": "FCA 2023 s.5/6, arbitration council (MFLO s.9). Duty on the husband. Correct.",
+   "answerHash": "1e85b76a23fc1ac9"
+  },
+  "maternity_leave:bn": {
+   "decision": "keep",
+   "note": "BLA s.46: 6 months' service, 60 + 60 = 120 days paid; not with 2 or more living children. Duty on the employer. Correct.",
+   "answerHash": "5db78c2d09f94004"
+  },
+  "maternity_leave:en": {
+   "decision": "keep",
+   "note": "Same as bn. Correct.",
+   "answerHash": "b462e129eaf76e94"
+  },
+  "minimum_wage:bn": {
+   "decision": "keep",
+   "note": "BLA s.148 binding minimum wage; s.289 up to 1 year or Tk 10,000 for the employer; DIFE 16104. Correct.",
+   "answerHash": "de1f9e1be147317c"
+  },
+  "mutation:bn": {
+   "decision": "keep",
+   "note": "SAT Act s.143/143A/143B: mutation at AC Land, partition deed for heirs, e-namjari. Correct.",
+   "answerHash": "3626c48204f708de"
+  },
+  "mutation:en": {
+   "decision": "keep",
+   "note": "s.143, s.143B, fee Tk 1,170 as stated in the cited source. Correct.",
+   "answerHash": "4969218872d0e194"
+  },
+  "online_not_delivered:bn": {
+   "decision": "fix",
+   "note": "Content correct, but the guideline clause numbers (3.1.4/3.1.5) tripped the section check, and the closing question cannot be answered offline. Clause numbers removed, question removed.",
+   "fixed": {
+    "answer": "ডিজিটাল কমার্স পরিচালনা নির্দেশিকা, 2021 অনুযায়ী, অগ্রিম টাকা নেওয়ার পর একই শহরে 5 দিনের মধ্যে এবং অন্য শহরে 10 দিনের মধ্যে পণ্য পৌঁছে দিতে হয়; না দিলে বিক্রেতাকে 10 দিনের মধ্যে পুরো টাকা ফেরত দিতে হয়। ভোক্তা-অধিকার সংরক্ষণ আইন, 2009-এর ধারা 45 অনুযায়ী টাকা নিয়ে প্রতিশ্রুত পণ্য সরবরাহ না করলে বিক্রেতার 1 বছর পর্যন্ত কারাদণ্ড বা 50,000 টাকা পর্যন্ত জরিমানা হতে পারে। ভোক্তা অধিকার অধিদপ্তরে অভিযোগ করতে হয় ঘটনার 30 দিনের মধ্যে।"
+   },
+   "answerHash": "9c9cc7e294065119"
+  },
+  "online_not_delivered:en": {
+   "decision": "fix",
+   "note": "Correct, but the 30-day complaint limit (s.60) was not cited: consumer-60 added.",
+   "fixed": {
+    "addSourceIds": [
+     "consumer-60"
+    ]
+   },
+   "answerHash": "cee6288d4937433b"
+  },
+  "overcharge_mrp:bn": {
+   "decision": "fix",
+   "note": "Correct (s.40 up to 1 year or Tk 50,000 on the seller), but the 30-day limit in the checklist needs s.60: consumer-60 added.",
+   "fixed": {
+    "addSourceIds": [
+     "consumer-60"
+    ]
+   },
+   "answerHash": "021a52185f7c491c"
+  },
+  "overcharge_mrp:en": {
+   "decision": "keep",
+   "note": "s.40, 30 days (s.60), 25% of the realized fine (s.76). Correct.",
+   "answerHash": "2d405a511e525d54"
+  },
+  "cheque_bounce:how_long:en": {
+   "decision": "keep",
+   "note": "Notice within 30 days of the memo, 30 days to pay, complaint within 1 month after (ni-138/141). Correct.",
+   "answerHash": "95d8e1c3a3adefe1"
+  },
+  "cheque_bounce:lawyer:bn": {
+   "decision": "keep",
+   "note": "No lawyer required by law; payee/holder files the complaint (s.141); 16699. Correct.",
+   "answerHash": "9462e01b9d59a082"
+  },
+  "consumer_fraud:cost:en": {
+   "decision": "drop",
+   "note": "No source cited, so the 'no fee' statement cannot be grounded offline.",
+   "answerHash": "bef5368cd1033876"
+  },
+  "land_grabbing:cost:en": {
+   "decision": "keep",
+   "note": "SRA s.9 half ad valorem court fee and 6-month limit are in the sra-9 caution; magistrate route under Land Crime Act s.8. Correct.",
+   "answerHash": "f311c5a49729bfb6"
+  },
+  "land_grabbing:lawyer:en": {
+   "decision": "keep",
+   "note": "No lawyer required for the s.8 application; s.9 suit within 6 months (sra-9 caution). Correct.",
+   "answerHash": "224c41428e8ea3aa"
+  },
+  "termination:lawyer:bn": {
+   "decision": "keep",
+   "note": "BLA s.33: registered-post complaint to the employer, then Labour Court, no court fee. Correct.",
+   "answerHash": "efe6a9622785794e"
+  },
+  "termination:papers:bn": {
+   "decision": "fix",
+   "note": "'Last 3 months' of pay slips is not in any source (number check). Reworded to keep pay slips without a period.",
+   "fixed": {
+    "checklist": [
+     "নিয়োগপত্র, কারখানার আইডি কার্ড ও যোগদানের তারিখের প্রমাণ এক ফাইলে জমা করুন",
+     "বেতন স্লিপ, হাজিরা বা ব্যাংক স্টেটমেন্টের কপি রাখুন",
+     "বাদ দেওয়ার চিঠি, নোটিশ, হোয়াটসঅ্যাপ বার্তা বা গেটে ঢুকতে না দেওয়ার প্রমাণ সংরক্ষণ করুন"
+    ]
+   },
+   "answerHash": "bee9c31d16327dcf"
+  },
+  "termination:papers:en": {
+   "decision": "keep",
+   "note": "s.33 registered post within 30 days; s.26 notice or notice-pay plus compensation. Duties on the employer. Correct.",
+   "answerHash": "2611d435b3db68ca"
+  },
+  "theft_loss_gd:lawyer:bn": {
+   "decision": "keep",
+   "note": "Lawyer not required to file the FIR; free legal aid under s.16 and 16699. Correct.",
+   "answerHash": "7f81e9effc82176a"
+  },
+  "overtime_unpaid:bn": {
+   "decision": "fix",
+   "note": "Attributed the overtime rate to 'Labour Rules 2015 rule 100 and 102 and the Labour Act's rule', a muddle; the double rate is BLA s.108. Rewritten with s.108 (added) and the closing EPZ question removed.",
+   "fixed": {
+    "answer": "আইন অনুযায়ী নির্ধারিত সময়ের বেশি কাজের জন্য মালিককে ওভারটাইম ভাতা দিতে হবে। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 108 অনুযায়ী, কোনো শ্রমিক দিনে বা সপ্তাহে নির্ধারিত সময়ের বেশি কাজ করলে মূল মজুরি ও মহার্ঘ ভাতার সাধারণ হারের দ্বিগুণ হারে ভাতা পাবেন। ধারা 100 অনুযায়ী সাধারণত দিনে 8 ঘণ্টা কাজের সময়। তবে ঠিকা-হারে (পিস রেট) মজুরি পেলে এই নিয়ম প্রযোজ্য নয়।",
+    "addSourceIds": [
+     "labour-108"
+    ]
+   },
+   "answerHash": "beddb8ef296a08f5"
+  },
+  "overtime_unpaid:en": {
+   "decision": "keep",
+   "note": "BLA s.108 twice the ordinary rate, not for piece-rate; DIFE, s.124A, s.132. Duty on the employer. Correct.",
+   "answerHash": "87c9401f01b747bc"
+  },
+  "parents_maintenance:bn": {
+   "decision": "drop",
+   "note": "No grounded answer (says the corpus lacks the law, though the Parents Care Act is in it) and the checklist is about a wife's dower and maintenance: wrong problem.",
+   "answerHash": "524652619016e206"
+  },
+  "parents_maintenance:en": {
+   "decision": "fix",
+   "note": "Content grounded in the Parents Care Act 2013 (s.2, 3, 5, 8); pipeline status 'unsupported'. One error: '3 months imprisonment' is only in default of the fine (s.5). Corrected.",
+   "fixed": {
+    "answer": "You can ask for help first, and you can file a complaint if talking fails. Section 3 of the Parents Care Act, 2013 says every adult child must ensure maintenance of parents, which means food, clothing, shelter, medical care and regular care and visits, and cannot force you to live in an old-age home. If he still refuses, Section 5 makes it an offence for him, with a fine up to 1,00,000 BDT, and up to 3 months imprisonment if the fine is not paid. The court can first send the matter for local settlement. If you cannot afford a lawyer, call free legal aid 16699."
+   },
+   "answerHash": "837ca3976a0a07c7"
+  },
+  "partition_suit:bn": {
+   "decision": "drop",
+   "note": "No source cited.",
+   "answerHash": "cfbf7733a390ae99"
+  },
+  "partition_suit:en": {
+   "decision": "keep",
+   "note": "Partition Act 1893 (s.1 caution: partition suits in civil courts) and s.3 co-owner may buy at valuation. Correct.",
+   "answerHash": "9c8b5420069f5598"
+  },
+  "police_refuse_case:bn": {
+   "decision": "keep",
+   "note": "CrPC s.154 duty on the OC, SP, CR case before the magistrate, GD for non-cognizable. Correct; closing question is harmless.",
+   "answerHash": "2d3c6a497c91246c"
+  },
+  "police_refuse_case:en": {
+   "decision": "keep",
+   "note": "s.154 duty on the OC; SP; complaint case under s.190. Correct.",
+   "answerHash": "7a93938a940b0c26"
+  },
+  "rent_advance_receipt:bn": {
+   "decision": "keep",
+   "note": "Premises Rent Control Act s.10: no advance above one month without the Controller's approval. Duty on the landlord. Correct.",
+   "answerHash": "05ec71d9c48cc5dd"
+  },
+  "rent_advance_receipt:en": {
+   "decision": "keep",
+   "note": "Same law. Correct.",
+   "answerHash": "bffa554aec8bd853"
+  },
+  "rent_eviction:bn": {
+   "decision": "drop",
+   "note": "No source cited (answer says so).",
+   "answerHash": "7d0b629eddef0865"
+  },
+  "rent_eviction:en": {
+   "decision": "drop",
+   "note": "No source cited (answer says so).",
+   "answerHash": "aad65d8e3dbcb5d1"
+  },
+  "rti_request:bn": {
+   "decision": "keep",
+   "note": "RTI Act s.4 right, s.8 application contents (name, address, description, mode), plain paper allowed. Correct.",
+   "answerHash": "cddb413c53d63c13"
+  },
+  "rti_request:en": {
+   "decision": "keep",
+   "note": "s.4 right to information; written application to the designated officer. Exemptions mentioned generally. Correct.",
+   "answerHash": "103bf3752150f6c2"
+  },
+  "theft_gd:bn": {
+   "decision": "fix",
+   "note": "Answer correct (FIR, Penal Code s.379 up to 3 years for the thief). The checklist was about someone being arrested: wrong problem. Rewritten for a stolen motorbike; arrest sources dropped.",
+   "fixed": {
+    "checklist": [
+     "বাইকের বিআরটিএ রেজিস্ট্রেশন, ইঞ্জিন ও চেসিস নম্বর এবং ট্যাক্স টোকেন সঙ্গে নিন",
+     "আশপাশে সিসিটিভি থাকলে ফুটেজ সংরক্ষণের অনুরোধ করুন",
+     "নিকটস্থ থানায় গিয়ে এজাহার (FIR) বা জিডি করুন এবং কপি নিজের কাছে রাখুন",
+     "বিনামূল্যে আইনি সহায়তার জন্য 16699 নম্বরে কল করুন"
+    ],
+    "dropSourceIds": [
+     "constitution-33",
+     "crpc-61",
+     "crpc-167",
+     "legalaid-9"
+    ]
+   },
+   "answerHash": "6ff825994d65fce7"
+  },
+  "theft_gd:en": {
+   "decision": "fix",
+   "note": "Rule-based text. The victim_penalty rule flagged 'taking your vehicle ... is a serious criminal offense', which reads as if the user did it. Reworded so the thief is the subject; law unchanged (s.379 up to 3 years, s.380 up to 7 years).",
+   "fixed": {
+    "answer": "Whoever stole your motorbike committed theft under Section 379 of the Penal Code, which carries up to 3 years imprisonment or a fine, and up to 7 years under Section 380 if it was stolen from a building or locked garage. Your first priority is lodging a GD or FIR at the local police station with your registration, engine and chassis numbers so the police can alert highway checkpoints and trace the vehicle."
+   },
+   "answerHash": "afee1cc090a79eb3"
+  },
+  "wrong_product_online:bn": {
+   "decision": "fix",
+   "note": "Content correct; the guideline clause number 3.5.1 tripped the section check. Clause number removed; 'রিফাত' typo corrected to 'রিফান্ড'.",
+   "fixed": {
+    "answer": "ডিজিটাল কমার্স পরিচালনা নির্দেশিকা, 2021 অনুযায়ী, অনলাইনে অর্ডার করা পণ্য ভুল বা ভিন্ন মডেলের হলে ক্রেতা ফেরত দেওয়ার 7 দিনের মধ্যে বিক্রেতা তা বদলে দিতে বা পুরো টাকা রিফান্ড দিতে বাধ্য। এছাড়া ভোক্তা-অধিকার সংরক্ষণ আইন, 2009-এর ধারা 45 অনুযায়ী প্রতিশ্রুত পণ্য যথাযথভাবে সরবরাহ না করলে বিক্রেতার 1 বছর পর্যন্ত কারাদণ্ড বা 50,000 টাকা পর্যন্ত জরিমানা হতে পারে। মনে রাখবেন, ঘটনার 30 দিনের মধ্যে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে লিখিত অভিযোগ করতে হবে।"
+   },
+   "answerHash": "4aeae8afc9b341ed"
+  }
+ }
+}

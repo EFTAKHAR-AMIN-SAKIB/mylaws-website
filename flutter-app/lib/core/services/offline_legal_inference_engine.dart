@@ -125,6 +125,8 @@ class OfflineLegalInferenceEngine {
 
     // 0. The verified offline bank first (Phase D2): a matched answer written and checked online, at this
     // corpus version. Inside a guided flow, follow-ups ("what papers?") get the flow's verified follow-up.
+    // Reset per answer, so a guide answer never reports the previous bank answer's model outcome.
+    lastBankAdaptOutcome = 'no_bank_match';
     final bank = OfflineBank.instance;
     if (bank != null) {
       final userTurns = request.conversationHistory

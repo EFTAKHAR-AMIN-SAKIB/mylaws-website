@@ -38,7 +38,7 @@ void main() {
   for (final file in ['offline_bank_holdout.json', 'offline_bank_holdout2.json']) {
     final holdout = cases(file);
     test('$file: top-1 >= 85%, no wrong-category match above the threshold', () {
-      var withIntent = 0, top1 = 0, wrongCatAbove = 0, nullAbove = 0;
+      var withIntent = 0, top1 = 0, answered = 0, wrongCatAbove = 0, nullAbove = 0;
       final misses = <String>[];
       final byLang = <String, List<int>>{};
       for (final c in holdout) {
@@ -57,6 +57,8 @@ void main() {
         if (m != null && m.intentId == want) {
           top1++;
           s[0]++;
+          // What the app actually shows: the right intent AND accepted (above the threshold, shared problem concept).
+          if (m.accepted) answered++;
         } else {
           misses.add('MISS [$want] "${c['query']}" -> $m');
         }
@@ -69,7 +71,8 @@ void main() {
       // ignore: avoid_print
       print('offline bank matcher $file: top-1 $top1/$withIntent = ${(rate * 100).toStringAsFixed(1)}% '
           '${byLang.map((k, v) => MapEntry(k, '${v[0]}/${v[1]}'))}; wrong category above threshold $wrongCatAbove; '
-          'no-answer questions above threshold $nullAbove\n${misses.join('\n')}');
+          'no-answer questions above threshold $nullAbove; '
+          'answered with the right bank answer (accepted) $answered/$withIntent\n${misses.join('\n')}');
       expect(rate, greaterThanOrEqualTo(0.85));
       expect(wrongCatAbove, 0);
       expect(nullAbove, 0);

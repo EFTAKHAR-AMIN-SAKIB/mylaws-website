@@ -1,0 +1,1381 @@
+{
+ "corpusVersion": "2026.12.05-tier14-official-text-pass4",
+ "total": 204,
+ "included": 175,
+ "leftOut": 29,
+ "handChecked": 90,
+ "intentsWithBothLanguages": 47,
+ "intentsWithNoAnswer": [
+  "rent_eviction",
+  "loan_not_returned"
+ ],
+ "report": [
+  {
+   "key": "wages_unpaid:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "wages_unpaid:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "termination_no_notice:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "termination_no_notice:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "final_dues_after_resign:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": [
+    "constitution-27",
+    "constitution-31"
+   ]
+  },
+  {
+   "key": "final_dues_after_resign:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "overtime_unpaid:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "overtime_unpaid:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "maternity_leave:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "maternity_leave:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "workplace_injury:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "workplace_injury:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "workplace_harassment:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "workplace_harassment:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "minimum_wage:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "minimum_wage:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": [
+    "constitution-27",
+    "constitution-31"
+   ]
+  },
+  {
+   "key": "expired_product:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "expired_product:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "overcharge_mrp:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "overcharge_mrp:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "short_weight:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "short_weight:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "online_not_delivered:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "online_not_delivered:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "wrong_product_online:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "wrong_product_online:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "adulterated_food:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "adulterated_food:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "consumer_reward:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": [
+    "consumer-45",
+    "consumer-40",
+    "consumer-44"
+   ]
+  },
+  {
+   "key": "consumer_reward:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "dowry_violence:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "dowry_violence:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "domestic_protection:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "domestic_protection:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "maintenance_wife:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "maintenance_wife:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "dower_unpaid:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "dower_unpaid:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "second_marriage:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "second_marriage:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "talaq_process:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "talaq_process:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "child_custody:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": [
+    "family-court-2023-5",
+    "mflo-9",
+    "family-court-2023-6"
+   ]
+  },
+  {
+   "key": "child_custody:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "child_marriage:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "child_marriage:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "parents_maintenance:bn",
+   "included": false,
+   "reasons": [
+    "ungrounded section=6",
+    "hand-check drop: No grounded answer (says the corpus lacks the law, though the Parents Care Act is in it) and the checklist is about a wife's dower and maintenance: wrong problem."
+   ],
+   "removedSources": [
+    "family-court-2023-5",
+    "mflo-9",
+    "family-court-2023-6"
+   ]
+  },
+  {
+   "key": "parents_maintenance:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "land_grabbing:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "land_grabbing:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "mutation:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "mutation:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "inheritance_share:bn",
+   "included": false,
+   "reasons": [
+    "no corpus source left",
+    "hand-check drop: No verified source; the answer itself says the corpus lacks the section. Not a bank answer."
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "inheritance_share:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "partition_suit:bn",
+   "included": false,
+   "reasons": [
+    "no corpus source left",
+    "hand-check drop: No source cited."
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "partition_suit:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "rent_eviction:bn",
+   "included": false,
+   "reasons": [
+    "no corpus source left",
+    "hand-check drop: No source cited (answer says so)."
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "rent_eviction:en",
+   "included": false,
+   "reasons": [
+    "no corpus source left",
+    "hand-check drop: No source cited (answer says so)."
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "rent_advance_receipt:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "rent_advance_receipt:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "boundary_dispute:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "boundary_dispute:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "forged_deed:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "forged_deed:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "theft_gd:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": [
+    "constitution-33",
+    "crpc-61",
+    "crpc-167",
+    "legalaid-9"
+   ]
+  },
+  {
+   "key": "theft_gd:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "lost_phone_nid_gd:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "lost_phone_nid_gd:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "assault_beaten:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "assault_beaten:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "death_threat:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "death_threat:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "eve_teasing:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "eve_teasing:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cheque_bounce:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cheque_bounce:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "loan_not_returned:bn",
+   "included": false,
+   "reasons": [
+    "ungrounded quantity=16699 নম্বরে।\nটাকা",
+    "no corpus source left",
+    "hand-check drop: No verified source (answer says so). Not a bank answer."
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "loan_not_returned:en",
+   "included": false,
+   "reasons": [
+    "no corpus source left",
+    "hand-check drop: No verified source (answer says so). Not a bank answer."
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "job_fraud:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "job_fraud:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": [
+    "consumer-45",
+    "consumer-60",
+    "consumer-40",
+    "consumer-44",
+    "consumer-76"
+   ]
+  },
+  {
+   "key": "cyber_blackmail:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cyber_blackmail:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "facebook_hacked:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "facebook_hacked:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "fake_profile:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "fake_profile:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "bkash_fraud:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "bkash_fraud:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "harassing_calls:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "harassing_calls:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "arrest_no_warrant:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "arrest_no_warrant:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "bail:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "bail:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "police_refuse_case:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "police_refuse_case:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "legal_aid:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "legal_aid:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "rti_request:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "rti_request:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "custodial_torture:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": [
+    "constitution-31"
+   ]
+  },
+  {
+   "key": "custodial_torture:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "bribe_government_service:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "bribe_government_service:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "unpaid_wages:papers:bn",
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "unpaid_wages:papers:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "unpaid_wages:police_refuse:bn",
+   "included": false,
+   "reasons": [
+    "ungrounded section=8",
+    "ungrounded quantity=7 বছর"
+   ],
+   "removedSources": [
+    "cyber-pornography-8",
+    "pornography-8-2",
+    "cyber-22"
+   ]
+  },
+  {
+   "key": "unpaid_wages:police_refuse:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "unpaid_wages:how_long:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "unpaid_wages:how_long:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "unpaid_wages:cost:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "unpaid_wages:cost:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "unpaid_wages:lawyer:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "unpaid_wages:lawyer:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "termination:papers:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "termination:papers:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "termination:police_refuse:bn",
+   "included": false,
+   "reasons": [
+    "ungrounded section=8",
+    "ungrounded quantity=7 বছর"
+   ],
+   "removedSources": [
+    "cyber-pornography-8",
+    "pornography-8-2",
+    "cyber-22"
+   ]
+  },
+  {
+   "key": "termination:police_refuse:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "termination:how_long:bn",
+   "included": false,
+   "reasons": [
+    "ungrounded quantity=12 মাস"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "termination:how_long:en",
+   "included": false,
+   "reasons": [
+    "ungrounded section=132",
+    "ungrounded quantity=12-month"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "termination:cost:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "termination:cost:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "termination:lawyer:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "termination:lawyer:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "theft_loss_gd:papers:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "theft_loss_gd:papers:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "theft_loss_gd:police_refuse:bn",
+   "included": false,
+   "reasons": [
+    "ungrounded section=8",
+    "ungrounded quantity=7 বছর"
+   ],
+   "removedSources": [
+    "cyber-pornography-8",
+    "pornography-8-2",
+    "cyber-22"
+   ]
+  },
+  {
+   "key": "theft_loss_gd:police_refuse:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "theft_loss_gd:how_long:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "theft_loss_gd:how_long:en",
+   "included": false,
+   "reasons": [
+    "ungrounded quantity=30-day"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "theft_loss_gd:cost:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "theft_loss_gd:cost:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "theft_loss_gd:lawyer:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "theft_loss_gd:lawyer:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "land_grabbing:papers:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "land_grabbing:papers:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "land_grabbing:police_refuse:bn",
+   "included": false,
+   "reasons": [
+    "ungrounded section=8",
+    "ungrounded quantity=7 বছর"
+   ],
+   "removedSources": [
+    "cyber-pornography-8",
+    "pornography-8-2",
+    "cyber-22"
+   ]
+  },
+  {
+   "key": "land_grabbing:police_refuse:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "land_grabbing:how_long:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "land_grabbing:how_long:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "land_grabbing:cost:bn",
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "land_grabbing:cost:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "land_grabbing:lawyer:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "land_grabbing:lawyer:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "dowry_violence:papers:bn",
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "dowry_violence:papers:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "dowry_violence:police_refuse:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": [
+    "pornography-8-2"
+   ]
+  },
+  {
+   "key": "dowry_violence:police_refuse:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "dowry_violence:how_long:bn",
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "dowry_violence:how_long:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "dowry_violence:cost:bn",
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "dowry_violence:cost:en",
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "dowry_violence:lawyer:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "dowry_violence:lawyer:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "maintenance_dower:papers:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "maintenance_dower:papers:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "maintenance_dower:police_refuse:bn",
+   "included": false,
+   "reasons": [
+    "ungrounded section=8",
+    "ungrounded quantity=7 বছর"
+   ],
+   "removedSources": [
+    "cyber-pornography-8",
+    "pornography-8-2",
+    "cyber-22"
+   ]
+  },
+  {
+   "key": "maintenance_dower:police_refuse:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "maintenance_dower:how_long:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "maintenance_dower:how_long:en",
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "maintenance_dower:cost:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "maintenance_dower:cost:en",
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "maintenance_dower:lawyer:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "maintenance_dower:lawyer:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cyber_blackmail:papers:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cyber_blackmail:papers:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cyber_blackmail:police_refuse:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cyber_blackmail:police_refuse:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cyber_blackmail:how_long:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cyber_blackmail:how_long:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": [
+    "consumer-60"
+   ]
+  },
+  {
+   "key": "cyber_blackmail:cost:bn",
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "cyber_blackmail:cost:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cyber_blackmail:lawyer:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cyber_blackmail:lawyer:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "consumer_fraud:papers:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "consumer_fraud:papers:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "consumer_fraud:police_refuse:bn",
+   "included": false,
+   "reasons": [
+    "ungrounded section=8",
+    "ungrounded quantity=7 বছর"
+   ],
+   "removedSources": [
+    "cyber-pornography-8",
+    "pornography-8-2",
+    "cyber-22"
+   ]
+  },
+  {
+   "key": "consumer_fraud:police_refuse:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "consumer_fraud:how_long:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "consumer_fraud:how_long:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "consumer_fraud:cost:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "consumer_fraud:cost:en",
+   "included": false,
+   "reasons": [
+    "no corpus source left",
+    "hand-check drop: No source cited, so the 'no fee' statement cannot be grounded offline."
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "consumer_fraud:lawyer:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "consumer_fraud:lawyer:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cheque_bounce:papers:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cheque_bounce:papers:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cheque_bounce:police_refuse:bn",
+   "included": false,
+   "reasons": [
+    "ungrounded section=8",
+    "ungrounded quantity=7 বছর"
+   ],
+   "removedSources": [
+    "cyber-pornography-8",
+    "pornography-8-2",
+    "cyber-22"
+   ]
+  },
+  {
+   "key": "cheque_bounce:police_refuse:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cheque_bounce:how_long:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cheque_bounce:how_long:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cheque_bounce:cost:bn",
+   "included": false,
+   "reasons": [
+    "no corpus source left"
+   ],
+   "removedSources": []
+  },
+  {
+   "key": "cheque_bounce:cost:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cheque_bounce:lawyer:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "cheque_bounce:lawyer:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "arrest_bail:papers:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "arrest_bail:papers:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "arrest_bail:police_refuse:bn",
+   "included": false,
+   "reasons": [
+    "ungrounded section=8",
+    "ungrounded quantity=7 বছর"
+   ],
+   "removedSources": [
+    "cyber-pornography-8",
+    "pornography-8-2",
+    "cyber-22"
+   ]
+  },
+  {
+   "key": "arrest_bail:police_refuse:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "arrest_bail:how_long:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "arrest_bail:how_long:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "arrest_bail:cost:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "arrest_bail:cost:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "arrest_bail:lawyer:bn",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  },
+  {
+   "key": "arrest_bail:lawyer:en",
+   "included": true,
+   "reasons": [],
+   "removedSources": []
+  }
+ ]
+}

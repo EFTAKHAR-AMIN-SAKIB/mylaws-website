@@ -202,7 +202,9 @@ describe.skipIf(!RUN)('offline bank generation (online pipeline)', () => {
           ];
           for (const t of bank.followUps.types) {
             const key = `${flow}:${t.id}:${lang}`;
-            await run(key, { key, kind: 'followup', flow, followUpType: t.id, lang, question: t.canonical[lang], history });
+            // The flow's main answer was generated with these facts (e.g. private employment), so its follow-ups carry them too.
+            const facts = (FACT_VARIANTS[flowIntent.id] || [{ suffix: '', facts: [] }])[0].facts;
+            await run(key, { key, kind: 'followup', flow, followUpType: t.id, lang, question: t.canonical[lang], history, facts });
           }
         }
       }

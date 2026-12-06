@@ -455,6 +455,27 @@
       "weak": true
     },
     {
+      "id": "overcharge",
+      "bn": [
+        "বেশি দাম",
+        "বেশি দামে",
+        "দামের চেয়ে বেশি",
+        "মূল্যের চেয়ে বেশি",
+        "গায়ের দাম",
+        "গায়ের মূল্য",
+        "বেশি রাখ"
+      ],
+      "latin": [
+        "overcharg",
+        "more than the printed",
+        "more than mrp",
+        "above mrp",
+        "beshi dam",
+        "beshi rakhse",
+        "beshi nicche"
+      ]
+    },
+    {
       "id": "price",
       "bn": [
         "দাম",
@@ -529,6 +550,21 @@
         "replace",
         "vul",
         "size"
+      ]
+    },
+    {
+      "id": "not_delivered",
+      "bn": [],
+      "latin": [
+        "never delivered",
+        "not delivered",
+        "never arrived",
+        "never came",
+        "product pai nai",
+        "product pai ni",
+        "not received the product",
+        "never got the product",
+        "did not get the product"
       ]
     },
     {
@@ -608,7 +644,10 @@
         "জরিমানার",
         "ভাগ",
         "শতাংশ",
-        "লাভ"
+        "লাভ",
+        "টাকা পাব",
+        "টাকা পাবো",
+        "পুরস্কার"
       ],
       "latin": [
         "reward",
@@ -947,7 +986,11 @@
         "died",
         "dead",
         "waris",
-        "uttoradhikar"
+        "uttoradhikar",
+        "father's property",
+        "fathers property",
+        "baper shompotti",
+        "baba r shompotti"
       ]
     },
     {
@@ -1400,6 +1443,25 @@
       ]
     },
     {
+      "id": "abusive_calls",
+      "bn": [
+        "গালিগালাজ",
+        "গালাগালি",
+        "বারবার ফোন",
+        "বার বার ফোন",
+        "বিরক্ত করে"
+      ],
+      "latin": [
+        "abusing me",
+        "abusive call",
+        "keeps calling",
+        "keep calling",
+        "galagali",
+        "gali dey",
+        "disturb kore"
+      ]
+    },
+    {
       "id": "calls",
       "bn": [
         "কল",
@@ -1537,8 +1599,7 @@
         "afford",
         "poor",
         "government lawyer"
-      ],
-      "weak": true
+      ]
     },
     {
       "id": "lawyer",

@@ -10,7 +10,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mylaws/core/data/legal_provisions_catalog.dart';
-import 'package:mylaws/core/services/offline_bank/offline_bank.dart';
 import 'package:mylaws/core/services/offline_legal_inference_engine.dart';
 import 'package:mylaws/domain/models/answer_request.dart';
 import 'package:mylaws/domain/models/answer_response.dart';

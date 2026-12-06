@@ -122,6 +122,19 @@ void main() {
     expect(failures, isEmpty, reason: failures.join('\n'));
   });
 
+  test('every bank answer is reachable: its own question is matched and accepted in its language', () {
+    final bank = OfflineBank.instance!;
+    final unreachable = <String>[];
+    for (final i in (bankJson['intents'] as List).cast<Map<String, dynamic>>()) {
+      for (final lang in (i['answers'] as Map).keys.cast<String>()) {
+        final q = (i['titles'] as Map)[lang] as String;
+        final hit = bank.lookup(q, isBangla: lang == 'bn');
+        if (hit?.intentId != i['id']) unreachable.add('${i['id']}:$lang -> ${hit?.intentId}');
+      }
+    }
+    expect(unreachable, isEmpty, reason: unreachable.join('\n'));
+  });
+
   group('bank answers', () {
     test('unpaid wages (Bangla): the verified answer, cited, with the DIFE draft, labelled as a checked answer',
         () async {

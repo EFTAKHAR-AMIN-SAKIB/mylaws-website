@@ -18,6 +18,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { CORPUS_VERSION, CORPUS_HASH, provisions } from '@/data/legal';
 import { findMeaningProblems, offTopicSourceIds } from '@/lib/meaning';
 import { findUngroundedClaims, provisionGroundingText } from '@/lib/grounding';
@@ -57,8 +58,13 @@ interface Gen {
 interface Review {
   decision: 'keep' | 'fix' | 'drop';
   note: string;
-  fixed?: { understanding?: string; answer?: string; checklist?: string[]; dropSourceIds?: string[] };
+  fixed?: { understanding?: string; answer?: string; checklist?: string[]; dropSourceIds?: string[]; addSourceIds?: string[] };
+  /** First 16 hex of sha256(understanding, answer, checklist joined by newlines) of the generated text that was judged. */
+  answerHash?: string;
 }
+
+const textHash = (e: { understanding: string; answer: string; checklist: string[] }) =>
+  crypto.createHash('sha256').update([e.understanding, e.answer, ...e.checklist].join('\n')).digest('hex').slice(0, 16);
 export interface BankAnswer {
   understanding: string;
   answer: string;
@@ -121,10 +127,13 @@ describe.skipIf(!RUN)('offline bank build', () => {
         return null;
       }
       const reasons: string[] = [];
-      const review = reviews[key];
+      // A review applies only to the exact generated text it judged; a regenerated answer is unreviewed again.
+      const stale = !!reviews[key] && reviews[key].answerHash !== textHash(e);
+      const review = stale ? undefined : reviews[key];
       if (e.corpusVersion !== CORPUS_VERSION) reasons.push(`generated on corpus ${e.corpusVersion}`);
       if (e.httpStatus !== 200) reasons.push(`http ${e.httpStatus}`);
-      if (e.status !== 'completed') reasons.push(`status ${e.status}`);
+      // A hand-checked keep/fix admits an answer the pipeline marked e.g. 'unsupported'; it still has to pass every check below.
+      if (e.status !== 'completed' && !(review && review.decision !== 'drop')) reasons.push(`status ${e.status}`);
       if (!e.answer.trim()) reasons.push('empty answer');
       const history = e.history || [];
       const userTurns = history.filter((t) => t.role === 'user').map((t) => t.content);
@@ -132,6 +141,14 @@ describe.skipIf(!RUN)('offline bank build', () => {
       const off = new Set([...offTopicSourceIds(e.question, ids, userTurns), ...(review?.fixed?.dropSourceIds || [])]);
       const removed = [...e.sourceIds.filter((id) => !byId.has(id)), ...ids.filter((id) => off.has(id))];
       ids = ids.filter((id) => !off.has(id));
+      // Sources a reviewer added because the text relies on them; they must exist and pass the same relevance gate.
+      for (const id of review?.fixed?.addSourceIds || []) {
+        if (!byId.has(id)) reasons.push(`hand-check added unknown source ${id}`);
+        else if (!ids.includes(id)) ids.push(id);
+      }
+      for (const id of offTopicSourceIds(e.question, ids, userTurns)) {
+        if (review?.fixed?.addSourceIds?.includes(id)) reasons.push(`hand-check added off-topic source ${id}`);
+      }
       const a: BankAnswer = {
         understanding: review?.fixed?.understanding ?? e.understanding,
         answer: review?.fixed?.answer ?? e.answer,
@@ -159,7 +176,7 @@ describe.skipIf(!RUN)('offline bank build', () => {
         a.sourceIds.join(' '),
         removed.join(' '),
         problems.join(' | ') || 'pass',
-        review ? review.decision : 'not hand-checked',
+        review ? review.decision : stale ? 'not hand-checked (review was for an older answer)' : 'not hand-checked',
         review?.note || '',
         included ? 'in bank' : 'left out',
         'pending human review',
