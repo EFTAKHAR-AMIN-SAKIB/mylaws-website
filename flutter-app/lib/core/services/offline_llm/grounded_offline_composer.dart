@@ -12,6 +12,8 @@
 ///   * on any failure, timeout or validation miss, the caller keeps the deterministic answer.
 library;
 
+import '../../../domain/models/source_record.dart';
+
 /// Minimal contract for an on-device text generator (llama.cpp, LiteRT-LM, MediaPipe, Gemini Nano …).
 abstract class LocalLlmRuntime {
   bool get isReady;
@@ -39,6 +41,21 @@ class GroundingSource {
     required this.plainExplanation,
     this.caution,
   });
+
+  /// Built from a bundled corpus record, in the answer's language. Only the record's checked fields are
+  /// used, so everything the model may repeat is in the pack.
+  factory GroundingSource.fromRecord(SourceRecord r, {required bool isBangla}) {
+    final explanation =
+        isBangla ? (r.plainExplanation ?? '') : (r.plainExplanationEn ?? r.plainExplanation ?? '');
+    final caution = isBangla ? r.cautionBn : (r.cautionEn ?? r.cautionBn);
+    return GroundingSource(
+      id: r.id,
+      actAndSection: '${r.getActName(isBangla)} — ${r.getSection(isBangla)}',
+      title: r.getTitle(isBangla),
+      plainExplanation: explanation.trim(),
+      caution: (caution ?? '').trim().isEmpty ? null : caution!.trim(),
+    );
+  }
 
   String get groundingText => '$actAndSection\n$title\n$plainExplanation\n${caution ?? ''}';
 }

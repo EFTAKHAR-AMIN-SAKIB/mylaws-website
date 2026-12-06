@@ -21,8 +21,8 @@ dependencies:
   intl: ^0.20.2
 
   # Storage & Database (SQLite + FTS5)
+  # drift: types for the tested legacy-migration service (not opened by the app); M12 kept it for those tests.
   drift: ^2.18.0
-  sqlite3_flutter_libs: ^0.5.24
   path_provider: ^2.1.3
   path: ^1.9.0
   shared_preferences: ^2.2.3
@@ -33,13 +33,16 @@ dependencies:
 
   # Platform & Helpers
   url_launcher: ^6.3.0
-  share_plus: ^10.0.0
-  crypto: ^3.0.3
+  crypto: ^3.0.3 # SHA-256 of downloaded model files (Phase D)
   http: ^1.2.1
   # Authentication & Google Sign-In
   google_sign_in: ^6.2.1
   google_fonts: ^9.0.0
   flutter_secure_storage: ^10.3.4
+  # On-device model runtime (Phase D). MIT, pub.dev 160/160, replaces the discontinued flutter_gemma.
+  # LiteRT-LM: Android 11+ arm64 only; the app (minSdk 26) loads it only after OnDeviceModelGate.
+  flutter_edge_ai: ^2.8.0
+  flutter_edge_ai_litertlm: ^1.23.0
 
 dev_dependencies:
   flutter_test:

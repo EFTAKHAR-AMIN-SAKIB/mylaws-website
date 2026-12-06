@@ -2022,7 +2022,12 @@ class LegalProvisionsCatalog {
   }
 
   /// Retrieves a provision by its exact ID or an intelligent normalized ID match.
-  static SourceRecord? getById(String id) {
+  static SourceRecord? getById(String id) =>
+      getBundledById(id) ?? _generateFallback(id);
+
+  /// A record that is really in the bundled pack (aliases resolved), or null. Unlike [getById] it never
+  /// makes up a fallback record, so it is the only lookup allowed to feed an on-device model.
+  static SourceRecord? getBundledById(String id) {
     final cleanId = id.trim().toLowerCase();
     if (_entries.containsKey(cleanId)) {
       return _entries[cleanId];
@@ -2049,8 +2054,7 @@ class LegalProvisionsCatalog {
       }
     }
 
-    // Dynamic fallback generation based on domain
-    return _generateFallback(id);
+    return null;
   }
 
   static bool get isCorpusLoaded => _initialized;

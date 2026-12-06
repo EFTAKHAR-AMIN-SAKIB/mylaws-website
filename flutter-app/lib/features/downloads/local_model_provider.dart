@@ -1,86 +1,103 @@
 import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/config/app_config.dart';
+import '../../core/config/on_device_models.dart';
 import '../../core/logging/app_logger.dart';
+import '../../core/services/device_capability.dart';
 import '../../core/services/model_file_storage/model_file_storage.dart';
 import '../../core/services/offline_legal_inference_engine.dart';
+import '../../core/services/offline_llm/edge_ai_runtime.dart';
+import '../../core/services/offline_llm/grounded_offline_composer.dart';
 import '../../domain/models/pack_state.dart';
 
+/// Why a download did not start or did not finish. The UI turns these into words.
+enum ModelDownloadIssue {
+  none,
+  needsWifi,
+  deviceUnsupported,
+  notEnoughStorage,
+  network,
+  checksumMismatch,
+  runtimeFailed,
+}
+
+/// On-device model download (Phase D). The file is pinned to a Hugging Face commit and its SHA-256
+/// (lib/core/config/on_device_models.dart); it is only used after the hash matches on the phone.
+/// Downloads resume with HTTP Range, wait for Wi-Fi (an unmetered network) unless the citizen allows
+/// mobile data, and are refused on phones the runtime cannot serve (OnDeviceModelGate).
 class LocalAiModelState {
-  final String modelId;
-  final String modelName;
-  final String versionTag;
+  final OnDeviceModelSpec spec;
   final int totalBytes;
   final int downloadedBytes;
   final int diskSizeBytes;
   final double progress;
   final InstallStatus status;
-  final String downloadUrl;
-  final String expectedSha256;
   final double speedBytesPerSec;
-  final String? errorMessage;
+  final ModelDownloadIssue issue;
+  final List<ModelGateReason> gateReasons;
+  final bool allowMobileData;
   final bool isAutoConfigured;
-  final String ramRequirement;
-  final bool isRecommended;
+  final bool runtimeLoaded;
   final String? localPath;
 
+  /// Bytes freed by deleting files from earlier app versions at start-up.
+  final int legacyBytesFreed;
+
   const LocalAiModelState({
-    this.modelId = AppConfig.localModelLightId,
-    this.modelName = AppConfig.localModelLightName,
-    this.versionTag = 'v2.5-gguf-q4',
-    this.totalBytes = AppConfig.localModelLightSizeBytes,
+    this.spec = OnDeviceModels.gemma4E2b,
+    this.totalBytes = 0,
     this.downloadedBytes = 0,
     this.diskSizeBytes = 0,
     this.progress = 0.0,
     this.status = InstallStatus.notInstalled,
-    this.downloadUrl = AppConfig.localModelLightR2Url,
-    this.expectedSha256 = AppConfig.localModelLightSha256,
     this.speedBytesPerSec = 0.0,
-    this.errorMessage,
+    this.issue = ModelDownloadIssue.none,
+    this.gateReasons = const [],
+    this.allowMobileData = false,
     this.isAutoConfigured = false,
-    this.ramRequirement = AppConfig.localModelLightRamRequirement,
-    this.isRecommended = true,
+    this.runtimeLoaded = false,
     this.localPath,
+    this.legacyBytesFreed = 0,
   });
 
+  String get modelId => spec.fileName;
+  String get modelName => spec.displayName;
+  String get downloadUrl => spec.url;
+  String get expectedSha256 => spec.sha256;
+
   LocalAiModelState copyWith({
-    String? modelId,
-    String? modelName,
-    String? versionTag,
     int? totalBytes,
     int? downloadedBytes,
     int? diskSizeBytes,
     double? progress,
     InstallStatus? status,
-    String? downloadUrl,
-    String? expectedSha256,
     double? speedBytesPerSec,
-    String? errorMessage,
+    ModelDownloadIssue? issue,
+    List<ModelGateReason>? gateReasons,
+    bool? allowMobileData,
     bool? isAutoConfigured,
-    String? ramRequirement,
-    bool? isRecommended,
+    bool? runtimeLoaded,
     String? localPath,
+    int? legacyBytesFreed,
   }) {
     return LocalAiModelState(
-      modelId: modelId ?? this.modelId,
-      modelName: modelName ?? this.modelName,
-      versionTag: versionTag ?? this.versionTag,
+      spec: spec,
       totalBytes: totalBytes ?? this.totalBytes,
       downloadedBytes: downloadedBytes ?? this.downloadedBytes,
       diskSizeBytes: diskSizeBytes ?? this.diskSizeBytes,
       progress: progress ?? this.progress,
       status: status ?? this.status,
-      downloadUrl: downloadUrl ?? this.downloadUrl,
-      expectedSha256: expectedSha256 ?? this.expectedSha256,
       speedBytesPerSec: speedBytesPerSec ?? this.speedBytesPerSec,
-      errorMessage: errorMessage,
+      issue: issue ?? this.issue,
+      gateReasons: gateReasons ?? this.gateReasons,
+      allowMobileData: allowMobileData ?? this.allowMobileData,
       isAutoConfigured: isAutoConfigured ?? this.isAutoConfigured,
-      ramRequirement: ramRequirement ?? this.ramRequirement,
-      isRecommended: isRecommended ?? this.isRecommended,
+      runtimeLoaded: runtimeLoaded ?? this.runtimeLoaded,
       localPath: localPath ?? this.localPath,
+      legacyBytesFreed: legacyBytesFreed ?? this.legacyBytesFreed,
     );
   }
 
@@ -99,10 +116,7 @@ class LocalAiModelState {
     final pct = (progress * 100).toInt().clamp(0, 100);
 
     if (isBn) {
-      final bnDownloaded = _toBanglaDigits(downloadedMb);
-      final bnTotal = _toBanglaDigits(totalMb);
-      final bnPct = _toBanglaDigits(pct.toString());
-      return '$bnDownloaded MB / $bnTotal MB ($bnPct%)';
+      return '${_toBanglaDigits(downloadedMb)} MB / ${_toBanglaDigits(totalMb)} MB (${_toBanglaDigits(pct.toString())}%)';
     }
     return '$downloadedMb MB / $totalMb MB ($pct%)';
   }
@@ -114,467 +128,342 @@ class LocalAiModelState {
           ? 'ডাউনলোড স্থগিত / বিরতি (পুনরায় চালু করতে চাপুন)'
           : 'Download paused (tap Resume to continue)';
     }
-    if (errorMessage != null && errorMessage!.isNotEmpty) {
-      return errorMessage!;
-    }
-
     final speedMb = (speedBytesPerSec / (1024 * 1024)).toStringAsFixed(1);
     final sec = remainingSeconds;
     final mins = sec ~/ 60;
     final remSec = sec % 60;
 
     if (isBn) {
-      final bnSpeed = _toBanglaDigits(speedMb);
-      String timePart;
-      if (mins > 0) {
-        timePart =
-            '${_toBanglaDigits(mins.toString())} মিনিট ${_toBanglaDigits(remSec.toString())} সেকেন্ড';
-      } else {
-        timePart = '${_toBanglaDigits(remSec.toString())} সেকেন্ড';
-      }
-      return 'গতি: $bnSpeed MB/s • বাকি প্রায় $timePart';
+      final timePart = mins > 0
+          ? '${_toBanglaDigits(mins.toString())} মিনিট ${_toBanglaDigits(remSec.toString())} সেকেন্ড'
+          : '${_toBanglaDigits(remSec.toString())} সেকেন্ড';
+      return 'গতি: ${_toBanglaDigits(speedMb)} MB/s • বাকি প্রায় $timePart';
     }
-
-    String timePart;
-    if (mins > 0) {
-      timePart = '${mins}m ${remSec}s';
-    } else {
-      timePart = '${remSec}s';
-    }
+    final timePart = mins > 0 ? '${mins}m ${remSec}s' : '${remSec}s';
     return 'Speed: $speedMb MB/s • ~$timePart remaining';
   }
 
   static String _toBanglaDigits(String input) {
-    const en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
     const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-    var result = input;
-    for (int i = 0; i < 10; i++) {
-      result = result.replaceAll(en[i], bn[i]);
-    }
-    return result;
+    return input.replaceAllMapped(RegExp('[0-9]'), (m) => bn[int.parse(m[0]!)]);
   }
 }
 
-class LocalAiModelNotifier extends StateNotifier<LocalAiModelState> {
-  static const String _prefModelInstalledPrefix = 'key_local_ai_model_installed_';
-  static const String _prefModelInstalledLegacyKey = 'key_local_ai_model_installed';
-  static const String _prefSelectedTierKey = 'key_local_ai_selected_tier';
+typedef CapabilityReader = Future<DeviceCapability> Function();
+typedef RuntimeLoader = Future<LocalLlmRuntime> Function(OnDeviceModelSpec spec, String path);
 
-  http.Client? _httpClient;
+class LocalAiModelNotifier extends StateNotifier<LocalAiModelState> {
+  /// Set once the file's SHA-256 matched; keyed by the hash, so a new pinned file needs a new check.
+  static const String _prefVerifiedPrefix = 'key_on_device_model_verified_';
+  static const String _prefAllowMobileData = 'key_on_device_model_allow_mobile_data';
+  static const String prefInstalledKey = 'key_local_ai_model_installed';
+
   final http.Client? _customHttpClient;
+  final CapabilityReader _readCapability;
+  final RuntimeLoader? _loadRuntime;
+  http.Client? _httpClient;
   StreamSubscription<List<int>>? _streamSub;
   ModelFileSink? _fileSink;
   DateTime? _lastSpeedCalcTime;
   int _bytesSinceLastSpeedCalc = 0;
+  LocalLlmRuntime? _runtime;
 
-  LocalAiModelNotifier({http.Client? httpClient})
-      : _customHttpClient = httpClient,
-        super(const LocalAiModelState()) {
-    _loadPersistedState();
+  /// Completes when start-up (restore, legacy clean-up) has finished; for tests.
+  late final Future<void> ready;
+
+  LocalAiModelNotifier({
+    http.Client? httpClient,
+    OnDeviceModelSpec? spec,
+    CapabilityReader? readCapability,
+    RuntimeLoader? loadRuntime,
+  })  : _customHttpClient = httpClient,
+        _readCapability = readCapability ?? DeviceCapability.read,
+        _loadRuntime = loadRuntime,
+        super(LocalAiModelState(
+          spec: spec ?? OnDeviceModels.offered ?? OnDeviceModels.gemma4E2b,
+          totalBytes: (spec ?? OnDeviceModels.offered ?? OnDeviceModels.gemma4E2b).sizeBytes,
+        )) {
+    ready = _loadPersistedState();
   }
+
+  String get _verifiedKey => '$_prefVerifiedPrefix${state.spec.sha256}';
 
   Future<void> _loadPersistedState() async {
     try {
+      final legacy = await ModelFileStorage.instance.deleteLegacyFiles();
+      if (legacy > 0) AppLogger.i('Deleted an old unused model file ($legacy bytes).');
+
       final prefs = await SharedPreferences.getInstance();
-      final selectedTier =
-          prefs.getString(_prefSelectedTierKey) ?? AppConfig.localModelLightId;
+      final cap = await _readCapability();
+      final size = await ModelFileStorage.instance.getLocalFileSizeBytes(state.modelId);
+      final path = await ModelFileStorage.instance.getModelFilePath(state.modelId);
+      final verified = prefs.getBool(_verifiedKey) ?? false;
+      final complete = size == state.spec.sizeBytes;
 
-      if (selectedTier == AppConfig.localModelProId) {
-        _setProModelState();
-      } else {
-        _setLightModelState();
-      }
-
-      final isMarkedInstalled =
-          (prefs.getBool('$_prefModelInstalledPrefix${state.modelId}') ?? false) ||
-          (prefs.getBool(_prefModelInstalledLegacyKey) ?? false);
-      final fileSizeBytes =
-          await ModelFileStorage.instance.getLocalFileSizeBytes(state.modelId);
-      final filePath =
-          await ModelFileStorage.instance.getModelFilePath(state.modelId);
-
-      // Verify physical file existence and minimum valid size threshold (95% of total)
-      final bool fileTrulyExists = fileSizeBytes > 0 &&
-          fileSizeBytes >= (state.totalBytes * 0.95).toInt();
-
-      if (fileTrulyExists && isMarkedInstalled) {
-        state = state.copyWith(
-          status: InstallStatus.ready,
-          progress: 1.0,
-          downloadedBytes: state.totalBytes,
-          diskSizeBytes: fileSizeBytes,
-          isAutoConfigured: true,
-          localPath: filePath,
-        );
-        await OfflineLegalInferenceEngine.setModelInstalled(true);
-        AppLogger.i(
-            'Verified & restored Local AI Model (${state.modelName}) from ROM storage ($fileSizeBytes bytes).');
-      } else {
-        // If SharedPreferences had a phantom/false positive flag, clean it up
-        if (isMarkedInstalled && !fileTrulyExists) {
-          AppLogger.w(
-              'Clearing stale model installation flag: physical file missing or incomplete ($fileSizeBytes bytes).');
-          await prefs.remove('$_prefModelInstalledPrefix${state.modelId}');
-        }
-
-        final double currentProgress = fileSizeBytes > 0 && state.totalBytes > 0
-            ? (fileSizeBytes / state.totalBytes).clamp(0.0, 1.0)
-            : 0.0;
-
-        state = state.copyWith(
-          status: fileSizeBytes > 0
-              ? InstallStatus.paused
-              : InstallStatus.notInstalled,
-          progress: currentProgress,
-          downloadedBytes: fileSizeBytes,
-          diskSizeBytes: fileSizeBytes,
-          isAutoConfigured: false,
-          localPath: filePath,
-        );
-        await OfflineLegalInferenceEngine.setModelInstalled(false);
-      }
-    } catch (e) {
-      AppLogger.w('Failed to load Local AI Model persisted state: $e');
-    }
-  }
-
-  void _setLightModelState() {
-    state = state.copyWith(
-      modelId: AppConfig.localModelLightId,
-      modelName: AppConfig.localModelLightName,
-      versionTag: 'v2.5-gguf-q4',
-      totalBytes: AppConfig.localModelLightSizeBytes,
-      downloadUrl: AppConfig.localModelLightR2Url,
-      expectedSha256: AppConfig.localModelLightSha256,
-      ramRequirement: AppConfig.localModelLightRamRequirement,
-      isRecommended: true,
-      errorMessage: null,
-    );
-  }
-
-  void _setProModelState() {
-    state = state.copyWith(
-      modelId: AppConfig.localModelProId,
-      modelName: AppConfig.localModelProName,
-      versionTag: 'v1.0-gguf-q4',
-      totalBytes: AppConfig.localModelProSizeBytes,
-      downloadUrl: AppConfig.localModelProR2Url,
-      expectedSha256: AppConfig.localModelProSha256,
-      ramRequirement: AppConfig.localModelProRamRequirement,
-      isRecommended: false,
-      errorMessage: null,
-    );
-  }
-
-  /// Switches active model tier (Lightweight Qwen 2.5 vs Pro LLaMA 3.2)
-  Future<void> selectModelTier({required bool isPro}) async {
-    if (state.status == InstallStatus.downloading) return;
-
-    if (isPro) {
-      _setProModelState();
-    } else {
-      _setLightModelState();
-    }
-
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_prefSelectedTierKey, state.modelId);
-
-      final fileSizeBytes =
-          await ModelFileStorage.instance.getLocalFileSizeBytes(state.modelId);
-      final bool fileTrulyExists = fileSizeBytes > 0 &&
-          fileSizeBytes >= (state.totalBytes * 0.95).toInt();
-      final isMarked =
-          prefs.getBool('$_prefModelInstalledPrefix${state.modelId}') ?? false;
-
-      if (fileTrulyExists && isMarked) {
-        state = state.copyWith(
-          status: InstallStatus.ready,
-          progress: 1.0,
-          downloadedBytes: state.totalBytes,
-          diskSizeBytes: fileSizeBytes,
-          isAutoConfigured: true,
-        );
-        await OfflineLegalInferenceEngine.setModelInstalled(true);
-      } else {
-        final progress = fileSizeBytes > 0 && state.totalBytes > 0
-            ? (fileSizeBytes / state.totalBytes).clamp(0.0, 1.0)
-            : 0.0;
-        state = state.copyWith(
-          status: fileSizeBytes > 0
-              ? InstallStatus.paused
-              : InstallStatus.notInstalled,
-          progress: progress,
-          downloadedBytes: fileSizeBytes,
-          diskSizeBytes: fileSizeBytes,
-          isAutoConfigured: false,
-        );
-        await OfflineLegalInferenceEngine.setModelInstalled(false);
-      }
-    } catch (e) {
-      AppLogger.w('Failed to switch model tier: $e');
-    }
-  }
-
-  /// Starts or resumes streaming download from Cloudflare R2 and saves to ROM disk
-  Future<void> startDownload() async {
-    if (state.status == InstallStatus.downloading ||
-        state.status == InstallStatus.ready) {
-      return;
-    }
-
-    // Inspect existing bytes on disk
-    int existingBytes =
-        await ModelFileStorage.instance.getLocalFileSizeBytes(state.modelId);
-    if (existingBytes >= state.totalBytes) {
       state = state.copyWith(
-        status: InstallStatus.ready,
-        progress: 1.0,
-        downloadedBytes: state.totalBytes,
-        diskSizeBytes: existingBytes,
-        isAutoConfigured: true,
+        allowMobileData: prefs.getBool(_prefAllowMobileData) ?? false,
+        gateReasons: OnDeviceModelGate.check(state.spec, cap),
+        legacyBytesFreed: legacy,
+        localPath: path,
       );
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool('$_prefModelInstalledPrefix${state.modelId}', true);
-      await OfflineLegalInferenceEngine.setModelInstalled(true);
+
+      if (complete && verified) {
+        state = state.copyWith(
+          status: InstallStatus.ready,
+          progress: 1.0,
+          downloadedBytes: size,
+          diskSizeBytes: size,
+          isAutoConfigured: true,
+        );
+        await OfflineLegalInferenceEngine.setModelInstalled(true);
+        await _activateRuntime(cap);
+      } else {
+        if (verified) await prefs.remove(_verifiedKey);
+        state = state.copyWith(
+          status: size > 0 ? InstallStatus.paused : InstallStatus.notInstalled,
+          progress: size > 0 ? (size / state.spec.sizeBytes).clamp(0.0, 1.0) : 0.0,
+          downloadedBytes: size,
+          diskSizeBytes: size,
+          isAutoConfigured: false,
+        );
+        await OfflineLegalInferenceEngine.setModelInstalled(false);
+      }
+    } catch (e) {
+      AppLogger.w('Failed to load on-device model state: ${e.runtimeType}');
+    }
+  }
+
+  /// Loads the runtime and hands it to the offline engine, only on a phone the gate allows.
+  Future<void> _activateRuntime(DeviceCapability cap) async {
+    final loader = _loadRuntime;
+    final path = state.localPath;
+    if (loader == null || path == null) return;
+    if (OnDeviceModelGate.check(state.spec, cap).isNotEmpty) return;
+    try {
+      _runtime = await loader(state.spec, path);
+      OfflineLegalInferenceEngine.localRuntime = _runtime;
+      state = state.copyWith(runtimeLoaded: true, issue: ModelDownloadIssue.none);
+    } catch (e) {
+      AppLogger.w('On-device model failed to load: ${e.runtimeType}');
+      OfflineLegalInferenceEngine.localRuntime = null;
+      state = state.copyWith(runtimeLoaded: false, issue: ModelDownloadIssue.runtimeFailed);
+    }
+  }
+
+  Future<void> setAllowMobileData(bool allow) async {
+    state = state.copyWith(allowMobileData: allow);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_prefAllowMobileData, allow);
+  }
+
+  /// Starts or resumes the download.
+  Future<void> startDownload() async {
+    if (state.status == InstallStatus.downloading || state.status == InstallStatus.ready) return;
+
+    final cap = await _readCapability();
+    final reasons = OnDeviceModelGate.check(state.spec, cap, forDownload: true);
+    if (reasons.isNotEmpty) {
+      state = state.copyWith(
+        gateReasons: reasons,
+        issue: reasons.length == 1 && reasons.first == ModelGateReason.notEnoughStorage
+            ? ModelDownloadIssue.notEnoughStorage
+            : ModelDownloadIssue.deviceUnsupported,
+      );
+      return;
+    }
+    if (!cap.unmeteredNetwork && !state.allowMobileData) {
+      state = state.copyWith(issue: ModelDownloadIssue.needsWifi);
       return;
     }
 
-    state = state.copyWith(
-      status: InstallStatus.downloading,
-      errorMessage: null,
-    );
+    final existingBytes = await ModelFileStorage.instance.getLocalFileSizeBytes(state.modelId);
+    if (existingBytes >= state.spec.sizeBytes) {
+      await _verifyAndActivate(cap);
+      return;
+    }
 
+    state = state.copyWith(status: InstallStatus.downloading, issue: ModelDownloadIssue.none);
     _httpClient?.close();
     _httpClient = _customHttpClient ?? http.Client();
 
     try {
-      final request = http.Request('GET', Uri.parse(state.downloadUrl));
-      final bool isResuming = existingBytes > 0;
-      if (isResuming) {
-        request.headers['Range'] = 'bytes=$existingBytes-';
-      }
-
+      final request = http.Request('GET', Uri.parse(state.spec.url));
+      if (existingBytes > 0) request.headers['Range'] = 'bytes=$existingBytes-';
       final response = await _httpClient!.send(request);
-
       if (response.statusCode != 200 && response.statusCode != 206) {
-        if (response.statusCode == 404) {
-          state = state.copyWith(
-            status: InstallStatus.notInstalled,
-            errorMessage:
-                'মডেল ফাইলটি ক্লাউডফেয়ারে আপলোড প্রক্রিয়াধীন। বিকল্প হিসেবে প্রো মডেল (Llama 3.2) ডাউনলোড করতে পারেন।',
-          );
-          AppLogger.w('Model URL returned 404 Not Found: ${state.downloadUrl}');
-          return;
-        }
-        throw Exception('Server responded with HTTP ${response.statusCode}');
+        throw http.ClientException('HTTP ${response.statusCode}');
       }
 
-      // If server responded with 200 instead of 206, server does not support Range; restart from 0
-      final bool serverSupportsRange = response.statusCode == 206;
-      final int startBytes = serverSupportsRange ? existingBytes : 0;
+      // 200 instead of 206: the server ignored Range, so start again from 0.
+      final resumed = response.statusCode == 206;
+      final startBytes = resumed ? existingBytes : 0;
+      final total = state.spec.sizeBytes;
 
-      int totalContentLength = state.totalBytes;
-      if (response.contentLength != null && response.contentLength! > 0) {
-        totalContentLength = startBytes + response.contentLength!;
-      }
-
-      // Open writable file sink on ROM disk
-      _fileSink = await ModelFileStorage.instance.openWriteStream(
-        state.modelId,
-        append: serverSupportsRange && startBytes > 0,
-      );
-
-      state = state.copyWith(
-        totalBytes: totalContentLength,
-        downloadedBytes: startBytes,
-        diskSizeBytes: startBytes,
-      );
+      _fileSink =
+          await ModelFileStorage.instance.openWriteStream(state.modelId, append: resumed && startBytes > 0);
+      state = state.copyWith(totalBytes: total, downloadedBytes: startBytes, diskSizeBytes: startBytes);
 
       _lastSpeedCalcTime = DateTime.now();
       _bytesSinceLastSpeedCalc = 0;
-      int accumulatedBytes = startBytes;
+      var received = startBytes;
 
       _streamSub = response.stream.listen(
         (chunk) {
           _fileSink?.add(chunk);
-          accumulatedBytes += chunk.length;
+          received += chunk.length;
           _bytesSinceLastSpeedCalc += chunk.length;
-
           final now = DateTime.now();
           final elapsed = now.difference(_lastSpeedCalcTime!).inMilliseconds;
-
-          double currentSpeed = state.speedBytesPerSec;
+          var speed = state.speedBytesPerSec;
           if (elapsed >= 500) {
-            currentSpeed = (_bytesSinceLastSpeedCalc / (elapsed / 1000.0));
+            speed = _bytesSinceLastSpeedCalc / (elapsed / 1000.0);
             _bytesSinceLastSpeedCalc = 0;
             _lastSpeedCalcTime = now;
           }
-
-          final pct = (accumulatedBytes / totalContentLength).clamp(0.0, 1.0);
-
           state = state.copyWith(
-            downloadedBytes: accumulatedBytes,
-            diskSizeBytes: accumulatedBytes,
-            progress: pct,
-            speedBytesPerSec: currentSpeed,
+            downloadedBytes: received,
+            diskSizeBytes: received,
+            progress: (received / total).clamp(0.0, 1.0),
+            speedBytesPerSec: speed,
           );
         },
         onDone: () async {
-          await _fileSink?.flush();
-          await _fileSink?.close();
-          _fileSink = null;
-
-          final finalDiskSize = await ModelFileStorage.instance
-              .getLocalFileSizeBytes(state.modelId);
-          final filePath =
-              await ModelFileStorage.instance.getModelFilePath(state.modelId);
-
-          // Verify that full content was genuinely received (at least 95% threshold)
-          final bool isComplete = finalDiskSize >= (totalContentLength * 0.95).toInt();
-
-          if (isComplete) {
-            state = state.copyWith(
-              status: InstallStatus.ready,
-              progress: 1.0,
-              downloadedBytes: totalContentLength,
-              diskSizeBytes: finalDiskSize,
-              isAutoConfigured: true,
-              speedBytesPerSec: 0.0,
-              localPath: filePath,
-              errorMessage: null,
-            );
-
-            try {
-              final prefs = await SharedPreferences.getInstance();
-              await prefs.setBool(
-                  '$_prefModelInstalledPrefix${state.modelId}', true);
-              await prefs.setBool(_prefModelInstalledLegacyKey, true);
-              await OfflineLegalInferenceEngine.setModelInstalled(true);
-              AppLogger.i(
-                  '[Auto-Setup] Local AI Model (${state.modelName}) successfully saved to ROM ($finalDiskSize bytes) and active.');
-            } catch (e) {
-              AppLogger.w('Auto-setup persistence warning: $e');
-            }
+          await _closeSink();
+          final size = await ModelFileStorage.instance.getLocalFileSizeBytes(state.modelId);
+          if (size >= total) {
+            await _verifyAndActivate(cap);
           } else {
-            // Early disconnection before full transfer
-            AppLogger.w(
-                'Download stream ended early ($finalDiskSize / $totalContentLength bytes). Pausing download.');
             state = state.copyWith(
               status: InstallStatus.paused,
-              downloadedBytes: finalDiskSize,
-              diskSizeBytes: finalDiskSize,
+              downloadedBytes: size,
+              diskSizeBytes: size,
               speedBytesPerSec: 0.0,
-              errorMessage:
-                  'ইন্টারনেট সংযোগ বিচ্ছিন্ন হয়েছিল। সংরক্ষিত: ${(finalDiskSize / (1024 * 1024)).toStringAsFixed(1)} MB। পুনরায় শুরু করতে চাপুন।',
+              issue: ModelDownloadIssue.network,
             );
           }
         },
-        onError: (err) async {
-          await _fileSink?.flush();
-          await _fileSink?.close();
-          _fileSink = null;
-
-          final finalDiskSize = await ModelFileStorage.instance
-              .getLocalFileSizeBytes(state.modelId);
-          AppLogger.e('Model download stream error: $err');
+        onError: (Object err) async {
+          await _closeSink();
+          final size = await ModelFileStorage.instance.getLocalFileSizeBytes(state.modelId);
+          AppLogger.w('Model download stream error: ${err.runtimeType}');
           state = state.copyWith(
             status: InstallStatus.paused,
-            downloadedBytes: finalDiskSize,
-            diskSizeBytes: finalDiskSize,
+            downloadedBytes: size,
+            diskSizeBytes: size,
             speedBytesPerSec: 0.0,
-            errorMessage: 'নেটওয়ার্ক সংযোগ বিঘ্নিত হয়েছে। পুনরায় চেষ্টা করুন।',
+            issue: ModelDownloadIssue.network,
           );
         },
         cancelOnError: true,
       );
     } catch (e) {
-      await _fileSink?.flush();
-      await _fileSink?.close();
-      _fileSink = null;
-
-      final finalDiskSize = await ModelFileStorage.instance
-          .getLocalFileSizeBytes(state.modelId);
-      AppLogger.e('Failed to initiate model download: $e');
+      await _closeSink();
+      final size = await ModelFileStorage.instance.getLocalFileSizeBytes(state.modelId);
+      AppLogger.w('Model download did not start: ${e.runtimeType}');
       state = state.copyWith(
-        status: finalDiskSize > 0
-            ? InstallStatus.paused
-            : InstallStatus.notInstalled,
-        downloadedBytes: finalDiskSize,
-        diskSizeBytes: finalDiskSize,
-        errorMessage: 'ডাউনলোড শুরু করা যায়নি: $e',
+        status: size > 0 ? InstallStatus.paused : InstallStatus.notInstalled,
+        downloadedBytes: size,
+        diskSizeBytes: size,
+        issue: ModelDownloadIssue.network,
       );
     }
   }
 
-  /// Pauses an active download, keeping current downloaded bytes on disk intact
-  Future<void> pauseDownload() async {
-    _streamSub?.cancel();
-    _streamSub = null;
-    _httpClient?.close();
-    _httpClient = null;
+  /// Checks the SHA-256 of the complete file. A mismatch deletes it; a match marks it ready and loads it.
+  Future<void> _verifyAndActivate(DeviceCapability cap) async {
+    final size = await ModelFileStorage.instance.getLocalFileSizeBytes(state.modelId);
+    final hash = await ModelFileStorage.instance.sha256Of(state.modelId);
+    final prefs = await SharedPreferences.getInstance();
+    if (size != state.spec.sizeBytes || hash.toLowerCase() != state.spec.sha256) {
+      AppLogger.w('Model file failed its SHA-256 check; deleted.');
+      await ModelFileStorage.instance.deleteModelFile(state.modelId);
+      await prefs.remove(_verifiedKey);
+      state = state.copyWith(
+        status: InstallStatus.corrupt,
+        progress: 0.0,
+        downloadedBytes: 0,
+        diskSizeBytes: 0,
+        speedBytesPerSec: 0.0,
+        issue: ModelDownloadIssue.checksumMismatch,
+      );
+      return;
+    }
+    await prefs.setBool(_verifiedKey, true);
+    await prefs.setBool(prefInstalledKey, true);
+    await OfflineLegalInferenceEngine.setModelInstalled(true);
+    state = state.copyWith(
+      status: InstallStatus.ready,
+      progress: 1.0,
+      downloadedBytes: size,
+      diskSizeBytes: size,
+      speedBytesPerSec: 0.0,
+      isAutoConfigured: true,
+      issue: ModelDownloadIssue.none,
+    );
+    await _activateRuntime(cap);
+  }
+
+  Future<void> _closeSink() async {
     await _fileSink?.flush();
     await _fileSink?.close();
     _fileSink = null;
-
-    final diskSize =
-        await ModelFileStorage.instance.getLocalFileSizeBytes(state.modelId);
-    state = state.copyWith(
-      status: InstallStatus.paused,
-      speedBytesPerSec: 0.0,
-      diskSizeBytes: diskSize,
-      downloadedBytes: diskSize,
-    );
   }
 
-  /// Resumes a paused download
+  Future<void> _stopTransfer() async {
+    await _streamSub?.cancel();
+    _streamSub = null;
+    _httpClient?.close();
+    _httpClient = null;
+    await _closeSink();
+  }
+
+  /// Pauses an active download, keeping the bytes on disk.
+  Future<void> pauseDownload() async {
+    await _stopTransfer();
+    final size = await ModelFileStorage.instance.getLocalFileSizeBytes(state.modelId);
+    state = state.copyWith(
+        status: InstallStatus.paused, speedBytesPerSec: 0.0, diskSizeBytes: size, downloadedBytes: size);
+  }
+
   Future<void> resumeDownload() async {
     if (state.status != InstallStatus.paused) return;
     await startDownload();
   }
 
-  /// Cancels and completely aborts the download, cleaning up disk file
+  /// Stops the download and deletes the partial file.
   Future<void> cancelDownload() async {
-    _streamSub?.cancel();
-    _streamSub = null;
-    _httpClient?.close();
-    _httpClient = null;
-    await _fileSink?.flush();
-    await _fileSink?.close();
-    _fileSink = null;
-
+    await _stopTransfer();
     await ModelFileStorage.instance.deleteModelFile(state.modelId);
-
     state = state.copyWith(
       status: InstallStatus.notInstalled,
       progress: 0.0,
       downloadedBytes: 0,
       diskSizeBytes: 0,
       speedBytesPerSec: 0.0,
-      errorMessage: null,
+      issue: ModelDownloadIssue.none,
     );
   }
 
-  /// Removes the model from local ROM disk to reclaim phone storage
+  /// Settings → delete: unloads the model, deletes the file and frees the space.
   Future<void> removeModel() async {
+    OfflineLegalInferenceEngine.localRuntime = null;
+    final rt = _runtime;
+    _runtime = null;
+    if (rt is EdgeAiLocalLlmRuntime) {
+      try {
+        await rt.close();
+      } catch (_) {}
+    }
+    if (_loadRuntime != null) await EdgeAiLocalLlmRuntime.uninstall(state.spec);
     await cancelDownload();
-    state = state.copyWith(
-      status: InstallStatus.notInstalled,
-      progress: 0.0,
-      downloadedBytes: 0,
-      diskSizeBytes: 0,
-      isAutoConfigured: false,
-    );
-
+    state = state.copyWith(isAutoConfigured: false, runtimeLoaded: false);
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.remove('$_prefModelInstalledPrefix${state.modelId}');
-      await prefs.setBool(_prefModelInstalledLegacyKey, false);
+      await prefs.remove(_verifiedKey);
+      await prefs.setBool(prefInstalledKey, false);
       await OfflineLegalInferenceEngine.setModelInstalled(false);
-      AppLogger.i(
-          'Local AI Model (${state.modelName}) removed from ROM and storage reclaimed.');
     } catch (e) {
-      AppLogger.w('Failed to clear model state from storage: $e');
+      AppLogger.w('Failed to clear model state: ${e.runtimeType}');
     }
   }
 
@@ -587,7 +476,6 @@ class LocalAiModelNotifier extends StateNotifier<LocalAiModelState> {
   }
 }
 
-final localAiModelProvider =
-    StateNotifierProvider<LocalAiModelNotifier, LocalAiModelState>((ref) {
-  return LocalAiModelNotifier();
+final localAiModelProvider = StateNotifierProvider<LocalAiModelNotifier, LocalAiModelState>((ref) {
+  return LocalAiModelNotifier(loadRuntime: EdgeAiLocalLlmRuntime.load);
 });

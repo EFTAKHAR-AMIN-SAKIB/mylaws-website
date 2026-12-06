@@ -6,6 +6,8 @@ import '../../core/theme/theme_extension.dart';
 import '../../core/widgets/app_bar_shell.dart';
 import '../../data/local/bundled_pack_repository.dart';
 import '../../domain/models/pack_state.dart';
+import '../../core/config/on_device_models.dart';
+import '../../core/services/device_capability.dart';
 import 'local_model_provider.dart';
 
 /// Counts and version of the law pack that ships inside the app (null when the pack repository
@@ -145,7 +147,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
               onInstall: null,
             ),
             const SizedBox(height: 16),
-            _ComingSoonModelCard(isBn: isBn),
+            if (OnDeviceModels.offered != null) _OnDeviceModelCard(isBn: isBn) else _ComingSoonModelCard(isBn: isBn),
             const SizedBox(height: 20),
             OutlinedButton.icon(
               icon: _isCheckingUpdate
@@ -377,6 +379,154 @@ class _ComingSoonModelCard extends ConsumerWidget {
                 onPressed: () => ref.read(localAiModelProvider.notifier).removeModel(),
               ),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The on-device model card, shown only when a model passed the benchmark (OnDeviceModels.offered).
+/// Name and size come from the pinned spec; every state the download can be in is spelled out.
+class _OnDeviceModelCard extends ConsumerWidget {
+  final bool isBn;
+  const _OnDeviceModelCard({required this.isBn});
+
+  String _gateText(ModelGateReason r) => switch (r) {
+        ModelGateReason.notAndroid => isBn ? 'শুধু অ্যান্ড্রয়েড ফোনে চলে।' : 'Runs on Android phones only.',
+        ModelGateReason.androidTooOld => isBn ? 'অ্যান্ড্রয়েড ১১ বা নতুন সংস্করণ দরকার।' : 'Needs Android 11 or newer.',
+        ModelGateReason.notArm64 => isBn
+            ? 'এই ফোনের প্রসেসরে মডেলটি চলে না (arm64 দরকার)।'
+            : 'This phone\'s processor is not supported (needs arm64).',
+        ModelGateReason.notEnoughRam =>
+          isBn ? 'এই ফোনে যথেষ্ট র‍্যাম নেই।' : 'This phone does not have enough memory (RAM).',
+        ModelGateReason.notEnoughStorage =>
+          isBn ? 'ফোনে যথেষ্ট খালি জায়গা নেই।' : 'Not enough free storage on this phone.',
+      };
+
+  String? _issueText(ModelDownloadIssue i) => switch (i) {
+        ModelDownloadIssue.none => null,
+        ModelDownloadIssue.needsWifi => isBn
+            ? 'ওয়াই-ফাই পেলে ডাউনলোড শুরু হবে। মোবাইল ডেটায় নামাতে নিচের সুইচ চালু করুন।'
+            : 'The download waits for Wi-Fi. To use mobile data, turn on the switch below.',
+        ModelDownloadIssue.deviceUnsupported =>
+          isBn ? 'এই ফোনে মডেলটি চালানো যাবে না।' : 'This model cannot run on this phone.',
+        ModelDownloadIssue.notEnoughStorage =>
+          isBn ? 'ফোনে যথেষ্ট খালি জায়গা নেই।' : 'Not enough free storage on this phone.',
+        ModelDownloadIssue.network => isBn
+            ? 'সংযোগ বিচ্ছিন্ন হয়েছে। যতটুকু নামানো হয়েছে তা রাখা আছে; আবার চালু করুন।'
+            : 'The connection dropped. What was downloaded is kept; tap Resume.',
+        ModelDownloadIssue.checksumMismatch => isBn
+            ? 'নামানো ফাইলটি যাচাইয়ে মেলেনি, তাই মুছে ফেলা হয়েছে। আবার চেষ্টা করুন।'
+            : 'The downloaded file failed its integrity check and was deleted. Please try again.',
+        ModelDownloadIssue.runtimeFailed => isBn
+            ? 'মডেলটি এই ফোনে চালু করা যায়নি। অফলাইন উত্তর আগের মতো আইন ভাণ্ডার থেকেই আসবে।'
+            : 'The model could not start on this phone. Offline answers still come from the law pack.',
+      };
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final ext = context.appTheme;
+    final m = ref.watch(localAiModelProvider);
+    final n = ref.read(localAiModelProvider.notifier);
+    final unsupported = m.gateReasons.where((r) => r != ModelGateReason.notEnoughStorage).toList();
+    final issue = _issueText(m.issue);
+    final downloading = m.status == InstallStatus.downloading;
+    final paused = m.status == InstallStatus.paused;
+    final ready = m.status == InstallStatus.ready;
+
+    return Card(
+      key: const Key('local_model_card'),
+      elevation: 0,
+      color: ext.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: ext.outlineVariant),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              isBn ? 'ফোনে চলা এআই সহকারী (${m.modelName})' : 'On-phone AI assistant (${m.modelName})',
+              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: ext.onSurface),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              isBn
+                  ? 'ইন্টারনেট ছাড়া উত্তরের ব্যাখ্যা সহজ ভাষায় লিখে দেয়, শুধু আপনার ফোনে রাখা আইন ভাণ্ডারের ধারা থেকে। প্রতিটি সংখ্যা ভাণ্ডারের সাথে মেলানো হয়; না মিললে আগের নিয়মভিত্তিক উত্তর দেখানো হয়। আকার ${_formatMb(m.spec.sizeBytes, true)}।'
+                  : 'Writes the offline explanation in plain words, only from the provisions in the law pack on your phone. Every number is checked against the pack; if a check fails, the rule-based answer is shown instead. Size ${_formatMb(m.spec.sizeBytes, false)}.',
+              style: theme.textTheme.bodySmall?.copyWith(color: ext.onSurfaceVariant, height: 1.4),
+            ),
+            if (unsupported.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              for (final r in unsupported)
+                Text(_gateText(r), style: theme.textTheme.bodySmall?.copyWith(color: ext.critical)),
+            ],
+            if (issue != null) ...[
+              const SizedBox(height: 10),
+              Text(issue,
+                  key: const Key('local_model_issue'),
+                  style: theme.textTheme.bodySmall?.copyWith(color: ext.critical)),
+            ],
+            if (downloading || paused) ...[
+              const SizedBox(height: 12),
+              LinearProgressIndicator(
+                value: m.progress > 0 ? m.progress : null,
+                backgroundColor: ext.surfaceContainer,
+                valueColor: AlwaysStoppedAnimation(ext.primary),
+              ),
+              const SizedBox(height: 6),
+              Text('${m.getProgressSummary(isBn: isBn)} • ${m.getRemainingText(isBn: isBn)}',
+                  style: theme.textTheme.labelSmall?.copyWith(color: ext.onSurfaceVariant)),
+            ],
+            if (!ready && unsupported.isEmpty)
+              SwitchListTile(
+                key: const Key('local_model_mobile_data'),
+                contentPadding: EdgeInsets.zero,
+                value: m.allowMobileData,
+                onChanged: (v) => n.setAllowMobileData(v),
+                title: Text(isBn ? 'মোবাইল ডেটাতেও ডাউনলোড করুন' : 'Also download on mobile data',
+                    style: theme.textTheme.bodySmall),
+              ),
+            if (ready)
+              Text(
+                m.runtimeLoaded
+                    ? (isBn ? 'চালু আছে।' : 'Active.')
+                    : (isBn ? 'নামানো ও যাচাই করা হয়েছে।' : 'Downloaded and verified.'),
+                style: theme.textTheme.bodySmall?.copyWith(color: ext.verified),
+              ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 10,
+              runSpacing: 6,
+              children: [
+                if (!ready && !downloading && !paused && unsupported.isEmpty)
+                  FilledButton.icon(
+                    key: const Key('local_model_download'),
+                    icon: const Icon(Icons.download, size: 18),
+                    label: Text(isBn ? 'ডাউনলোড করুন' : 'Download'),
+                    onPressed: () => n.startDownload(),
+                  ),
+                if (downloading)
+                  OutlinedButton(onPressed: () => n.pauseDownload(), child: Text(isBn ? 'বিরতি' : 'Pause')),
+                if (paused)
+                  FilledButton(
+                      onPressed: () => n.resumeDownload(), child: Text(isBn ? 'আবার চালু করুন' : 'Resume')),
+                if (downloading || paused)
+                  TextButton(onPressed: () => n.cancelDownload(), child: Text(isBn ? 'বাতিল' : 'Cancel')),
+                if (ready)
+                  TextButton.icon(
+                    key: const Key('local_model_delete'),
+                    icon: Icon(Icons.delete_outline, size: 18, color: ext.critical),
+                    label: Text(isBn ? 'মুছে জায়গা খালি করুন' : 'Delete and free space',
+                        style: TextStyle(color: ext.critical)),
+                    onPressed: () => n.removeModel(),
+                  ),
+              ],
+            ),
           ],
         ),
       ),

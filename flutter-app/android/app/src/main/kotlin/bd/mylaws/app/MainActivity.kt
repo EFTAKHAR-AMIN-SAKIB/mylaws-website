@@ -1,6 +1,41 @@
 package bd.mylaws.app
 
+import android.app.ActivityManager
+import android.content.Context
+import android.net.ConnectivityManager
+import android.os.Build
+import android.os.StatFs
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
 
-class MainActivity: FlutterActivity() {
+class MainActivity : FlutterActivity() {
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        // Read-only device facts for the on-device model gate (lib/core/services/device_capability.dart).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "bd.mylaws.app/device")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "capabilities") {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+                try {
+                    val am = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+                    val mem = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
+                    val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+                    val stat = StatFs(filesDir.absolutePath)
+                    result.success(
+                        mapOf(
+                            "sdkInt" to Build.VERSION.SDK_INT,
+                            "abis" to Build.SUPPORTED_ABIS.toList(),
+                            "totalRamBytes" to mem.totalMem,
+                            "freeStorageBytes" to stat.availableBytes,
+                            "unmetered" to (cm.activeNetwork != null && !cm.isActiveNetworkMetered),
+                        )
+                    )
+                } catch (e: Exception) {
+                    result.error("unavailable", e.javaClass.simpleName, null)
+                }
+            }
+    }
 }

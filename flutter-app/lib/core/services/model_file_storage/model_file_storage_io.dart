@@ -1,4 +1,7 @@
 import 'dart:io';
+import 'dart:isolate';
+
+import 'package:crypto/crypto.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 import 'model_file_storage.dart';
@@ -27,7 +30,8 @@ class ModelFileStorageIo implements ModelFileStorage {
     if (!await modelsDir.exists()) {
       await modelsDir.create(recursive: true);
     }
-    return p.join(modelsDir.path, '$modelId.gguf');
+    // Model ids are file names (OnDeviceModelSpec.fileName), e.g. gemma-4-E2B-it.litertlm.
+    return p.join(modelsDir.path, modelId);
   }
 
   @override
@@ -61,8 +65,7 @@ class ModelFileStorageIo implements ModelFileStorage {
   }
 
   @override
-  Future<ModelFileSink> openWriteStream(String modelId,
-      {required bool append}) async {
+  Future<ModelFileSink> openWriteStream(String modelId, {required bool append}) async {
     final filePath = await getModelFilePath(modelId);
     if (filePath == null) {
       throw UnsupportedError('File storage not available on this platform');
@@ -82,5 +85,29 @@ class ModelFileStorageIo implements ModelFileStorage {
         await file.delete();
       }
     } catch (_) {}
+  }
+
+  @override
+  Future<String> sha256Of(String modelId) async {
+    final filePath = await getModelFilePath(modelId);
+    if (filePath == null) return '';
+    return Isolate.run(() async => (await sha256.bind(File(filePath).openRead()).first).toString());
+  }
+
+  @override
+  Future<int> deleteLegacyFiles() async {
+    var freed = 0;
+    try {
+      final docsDir = await getApplicationDocumentsDirectory();
+      final modelsDir = Directory(p.join(docsDir.path, 'mylaws_models'));
+      if (!await modelsDir.exists()) return 0;
+      await for (final e in modelsDir.list()) {
+        if (e is File && e.path.toLowerCase().endsWith('.gguf')) {
+          freed += await e.length();
+          await e.delete();
+        }
+      }
+    } catch (_) {}
+    return freed;
   }
 }

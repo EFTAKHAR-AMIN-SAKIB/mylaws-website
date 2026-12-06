@@ -8,21 +8,32 @@ import '../../domain/models/answer_response.dart';
 import '../../domain/models/checklist_step.dart';
 import '../../domain/models/claim.dart';
 import '../../domain/models/fact.dart';
+import '../../domain/models/source_record.dart';
 import '../data/legal_provisions_catalog.dart';
 import '../logging/app_logger.dart';
 import 'emergency_detector.dart';
+import 'offline_llm/grounded_offline_composer.dart';
 
 /// Offline answer engine for MyLaws.
-/// Executes completely offline. It is a deterministic, keyword/category-driven composer over the
-/// verified statutory catalog bundled with the app. It does NOT run an LLM: the optional GGUF model
-/// download is not loaded by any runtime in this build. See
-/// docs/MYLAWS_ARCHITECTURE_AUDIT_2026-12.md (offline section) for the runtime plan.
+/// Executes completely offline. A deterministic, keyword/category-driven composer over the verified
+/// statutory catalog bundled with the app picks the topic, the provisions and the checklist. When an
+/// on-device model is loaded ([localRuntime], Phase D) it may rewrite the explanation in warmer words
+/// through [GroundedOfflineComposer]; its text is used only if it passes the grounding validator and
+/// the language check, otherwise the deterministic text stays.
 class OfflineLegalInferenceEngine {
   static const String _prefModelInstalledKey = 'key_local_ai_model_installed';
   static bool _isModelInstalled = false;
 
   /// Check whether the local model is installed and ready for on-device inference
   static bool get isModelInstalled => _isModelInstalled;
+
+  /// The loaded on-device model, or null (set by the downloads provider once the model is verified and
+  /// loaded on a supported phone).
+  static LocalLlmRuntime? localRuntime;
+
+  /// Composer used with [localRuntime]; replaceable in tests.
+  static GroundedOfflineComposer Function(LocalLlmRuntime rt) composerFor =
+      (rt) => GroundedOfflineComposer(runtime: rt);
 
   /// Initialize engine state from local persistence and statutory catalog
   static Future<void> initialize() async {
@@ -106,8 +117,9 @@ class OfflineLegalInferenceEngine {
     final isBangla = request.language != 'en';
     if (_corpusVersion.isEmpty) await _loadCorpusVersion();
 
+    // Never log the citizen's words (AGENTS.md); length and language only.
     AppLogger.i(
-        'OfflineLegalInferenceEngine generating on-device answer for: "$userMessage" [isBangla: $isBangla]');
+        'OfflineLegalInferenceEngine answering offline (${userMessage.length} chars, isBangla: $isBangla)');
 
     // 1. Detect Category & Situational Intent
     String category = 'general';
@@ -991,6 +1003,24 @@ class OfflineLegalInferenceEngine {
       if (!whatToDoNext.startsWith(step)) whatToDoNext = '$step $whatToDoNext';
     }
 
+    // Optional on-device model: rephrase the explanation from the same bundled provisions. Only text that
+    // passes the validator is used; any failure keeps the deterministic explanation.
+    var provenance = ProcessingEngine.offlineGuided;
+    final rt = localRuntime;
+    if (rt != null && rt.isReady && sourceIds.isNotEmpty) {
+      final sources = sourceIds
+          .map(LegalProvisionsCatalog.getBundledById)
+          .whereType<SourceRecord>()
+          .map((r) => GroundingSource.fromRecord(r, isBangla: isBangla))
+          .where((g) => g.plainExplanation.isNotEmpty)
+          .toList();
+      final composed = await composerFor(rt).compose(question: userMessage, isBangla: isBangla, sources: sources);
+      if (composed != null) {
+        explanationMeaning = '$composed${_lawNotes(sourceIds, isBangla)}';
+        provenance = ProcessingEngine.offlineModel;
+      }
+    }
+
     final claims = sourceIds.map((id) {
       final record = LegalProvisionsCatalog.getById(id);
       final text = record != null
@@ -1007,10 +1037,8 @@ class OfflineLegalInferenceEngine {
       caseId: request.caseId ?? 'case_offline',
       turnId: request.turnId ?? 'turn_offline',
       revision: 1,
-      // Honest provenance: this engine is a deterministic, rule-based composer over the verified
-      // statutory pack. The downloaded GGUF file is NOT executed (no on-device LLM runtime is linked
-      // into the app yet), so answers must never be labelled as produced by a local LLM.
-      engineProvenance: ProcessingEngine.offlineGuided,
+      // Honest provenance: offlineModel only when the on-device model's validated text is shown.
+      engineProvenance: provenance,
       outcome: Outcome.answered,
       status: 'completed',
       sourcePackVersion: _corpusVersion,
@@ -1037,7 +1065,12 @@ class OfflineLegalInferenceEngine {
         ),
       ],
       limitations: [
-        isBangla
+        if (provenance == ProcessingEngine.offlineModel)
+          isBangla
+              ? 'এই ব্যাখ্যাটি ইন্টারনেট ছাড়া, আপনার ফোনের এআই মডেল আপনার ফোনে রাখা আইন ভাণ্ডারের ধারাগুলো থেকে সহজ ভাষায় লিখেছে; এর প্রতিটি সংখ্যা ভাণ্ডারের সাথে মিলিয়ে দেখা হয়েছে। নিচের আইনের কথাগুলো ভাণ্ডারের সরকারি পাঠ থেকে নেওয়া।'
+              : 'This explanation was written offline by the AI model on your phone from the bundled law pack; every number in it was checked against the pack. The legal points below come from the pack\'s official text.'
+        else
+          isBangla
             ? 'এই উত্তরটি ইন্টারনেট ছাড়া, আপনার ফোনে রাখা আইন ভাণ্ডার থেকে নিয়মভিত্তিকভাবে তৈরি (কোনো এআই নয়)। আইনের কথাগুলো ভাণ্ডারের সরকারি পাঠ থেকে নেওয়া।'
             : 'Made offline on your phone from the bundled law pack, by fixed rules (no AI). The legal points come from the pack\'s official text.',
       ],

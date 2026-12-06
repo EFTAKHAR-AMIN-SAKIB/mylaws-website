@@ -4,11 +4,11 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:mylaws/core/config/app_config.dart';
 import 'package:mylaws/core/data/legal_provisions_catalog.dart';
 import 'package:mylaws/core/services/model_file_storage/model_file_storage.dart';
 import 'package:mylaws/core/services/model_file_storage/model_file_storage_stub.dart';
 import 'package:mylaws/core/services/offline_legal_inference_engine.dart';
+import 'package:mylaws/core/services/offline_llm/grounded_offline_composer.dart';
 import 'package:mylaws/data/remote/online_answer_repository.dart';
 import 'package:mylaws/data/remote/online_api_client.dart';
 import 'package:mylaws/domain/models/answer_request.dart';
@@ -16,12 +16,36 @@ import 'package:mylaws/domain/models/answer_response.dart';
 import 'package:mylaws/domain/models/pack_state.dart';
 import 'package:mylaws/features/downloads/local_model_provider.dart';
 
+import 'local_model_provider_test.dart' show testSpec, phone;
+
 class FailingOnlineApiClient extends OnlineApiClient {
   FailingOnlineApiClient() : super(baseUrl: 'http://mock.offline');
 
   @override
   Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body, {Duration? timeout}) async {
     throw Exception('SocketException: Connection refused (No Internet / Network Offline)');
+  }
+}
+
+class FakeRuntime implements LocalLlmRuntime {
+  final Future<String> Function() reply;
+  int calls = 0;
+  String? lastUserPrompt;
+  FakeRuntime(this.reply);
+
+  @override
+  bool get isReady => true;
+
+  @override
+  Future<String> generate({
+    required String systemPrompt,
+    required String userPrompt,
+    int maxTokens = 380,
+    double temperature = 0.2,
+  }) {
+    calls++;
+    lastUserPrompt = userPrompt;
+    return reply();
   }
 }
 
@@ -35,69 +59,92 @@ void main() {
     await OfflineLegalInferenceEngine.initialize();
   });
 
+  final verifiedKey = 'key_on_device_model_verified_${testSpec.sha256}';
+
   group('Offline AI Model Auto-Setup & Lifecycle Tests', () {
+    LocalAiModelNotifier make({http.Client? client, Future<LocalLlmRuntime> Function()? load}) =>
+        LocalAiModelNotifier(
+          httpClient: client,
+          spec: testSpec,
+          readCapability: () async => phone(),
+          loadRuntime: load == null ? null : (_, __) => load(),
+        );
+
     test('Initial state is notInstalled and SharedPreferences is respected', () async {
       SharedPreferences.setMockInitialValues({});
       (ModelFileStorage.instance as ModelFileStorageStub).setMockInstalled(false);
-      final notifier = LocalAiModelNotifier();
+      final notifier = make();
+      await notifier.ready;
       expect(notifier.state.status, InstallStatus.notInstalled);
       expect(notifier.state.isAutoConfigured, false);
-      expect(notifier.state.totalBytes, AppConfig.localModelLightSizeBytes);
+      expect(notifier.state.totalBytes, testSpec.sizeBytes);
     });
 
-    test('Completed download auto-configures local model and activates offline engine', () async {
+    test('Completed, verified download auto-configures, loads the runtime and activates the engine', () async {
       SharedPreferences.setMockInitialValues({});
+      ModelFileStorage.instance = ModelFileStorageStub()..mockSha256 = testSpec.sha256;
       final mockClient = MockClient.streaming((request, bodyStream) async {
-        final stream = Stream<List<int>>.value(
-            List.filled(AppConfig.localModelLightSizeBytes, 0));
-        return http.StreamedResponse(
-          stream,
-          200,
-          contentLength: AppConfig.localModelLightSizeBytes,
-        );
+        final stream = Stream<List<int>>.value(List.filled(testSpec.sizeBytes, 0));
+        return http.StreamedResponse(stream, 200, contentLength: testSpec.sizeBytes);
       });
-      final notifier = LocalAiModelNotifier(httpClient: mockClient);
+      final rt = FakeRuntime(() async => '');
+      final notifier = make(client: mockClient, load: () async => rt);
+      await notifier.ready;
 
-      await notifier.startDownload();
-
-      // Fast-forward or wait until completion
       final completer = Completer<void>();
       notifier.addListener((state) {
-        if (state.status == InstallStatus.ready && !completer.isCompleted) {
-          completer.complete();
-        }
+        if (state.runtimeLoaded && !completer.isCompleted) completer.complete();
       });
-
+      await notifier.startDownload();
       await completer.future.timeout(const Duration(seconds: 15));
-      await Future.delayed(const Duration(milliseconds: 50));
 
       expect(notifier.state.status, InstallStatus.ready);
       expect(notifier.state.progress, 1.0);
       expect(notifier.state.isAutoConfigured, true);
       expect(OfflineLegalInferenceEngine.isModelInstalled, true);
+      expect(OfflineLegalInferenceEngine.localRuntime, same(rt));
 
       // Check SharedPreferences persistence
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool('key_local_ai_model_installed'), true);
+      await notifier.removeModel();
     });
 
-    test('Restores ready state on subsequent initialization when already downloaded', () async {
-      SharedPreferences.setMockInitialValues({'key_local_ai_model_installed': true});
-      (ModelFileStorage.instance as ModelFileStorageStub).setMockInstalled(true);
-      final notifier = LocalAiModelNotifier();
-      await Future.delayed(const Duration(milliseconds: 50));
-
+    test('Restores ready state on start only when the file was verified before', () async {
+      SharedPreferences.setMockInitialValues({verifiedKey: true});
+      ModelFileStorage.instance = ModelFileStorageStub()..setMockInstalled(true, sizeBytes: testSpec.sizeBytes);
+      final notifier = make();
+      await notifier.ready;
       expect(notifier.state.status, InstallStatus.ready);
       expect(notifier.state.progress, 1.0);
       expect(notifier.state.isAutoConfigured, true);
       expect(OfflineLegalInferenceEngine.isModelInstalled, true);
+
+      // The same file, never verified (an old flag only): not ready, not used.
+      SharedPreferences.setMockInitialValues({'key_local_ai_model_installed': true});
+      final unverified = make();
+      await unverified.ready;
+      expect(unverified.state.status, isNot(InstallStatus.ready));
+      expect(OfflineLegalInferenceEngine.isModelInstalled, false);
     });
 
-    test('Remove model clears persistent flag and deactivates model', () async {
-      SharedPreferences.setMockInitialValues({'key_local_ai_model_installed': true});
-      (ModelFileStorage.instance as ModelFileStorageStub).setMockInstalled(true);
-      final notifier = LocalAiModelNotifier();
-      await Future.delayed(const Duration(milliseconds: 50));
+    test('A runtime that fails to load leaves the deterministic engine in charge', () async {
+      SharedPreferences.setMockInitialValues({verifiedKey: true});
+      ModelFileStorage.instance = ModelFileStorageStub()..setMockInstalled(true, sizeBytes: testSpec.sizeBytes);
+      final notifier = make(load: () async => throw StateError('native library'));
+      await notifier.ready;
+      expect(notifier.state.status, InstallStatus.ready);
+      expect(notifier.state.runtimeLoaded, false);
+      expect(notifier.state.issue, ModelDownloadIssue.runtimeFailed);
+      expect(OfflineLegalInferenceEngine.localRuntime, isNull);
+    });
+
+    test('Remove model clears persistent flag, unloads the runtime and deactivates model', () async {
+      SharedPreferences.setMockInitialValues({verifiedKey: true});
+      ModelFileStorage.instance = ModelFileStorageStub()..setMockInstalled(true, sizeBytes: testSpec.sizeBytes);
+      final notifier = make(load: () async => FakeRuntime(() async => ''));
+      await notifier.ready;
+      expect(OfflineLegalInferenceEngine.localRuntime, isNotNull);
 
       await notifier.removeModel();
 
@@ -105,9 +152,55 @@ void main() {
       expect(notifier.state.progress, 0.0);
       expect(notifier.state.isAutoConfigured, false);
       expect(OfflineLegalInferenceEngine.isModelInstalled, false);
+      expect(OfflineLegalInferenceEngine.localRuntime, isNull);
 
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool('key_local_ai_model_installed'), false);
+    });
+  });
+
+  group('On-device model in the offline engine (Phase D)', () {
+    const wage = AnswerRequest(
+      requestId: 'req_test_llm_wage',
+      originalMessage: 'মালিক গত ৩ মাস ধরে আমার বেতন দিচ্ছে না, আমি কী করব?',
+      language: 'bn',
+      requestedMode: 'offline',
+    );
+    tearDown(() => OfflineLegalInferenceEngine.localRuntime = null);
+
+    test('validated model text is shown, labelled as the on-device model, with the same sources', () async {
+      const good = 'বেতন না পাওয়ায় আপনি খুব চাপে আছেন, বুঝতে পারছি। শ্রম আইনের ধারা 123 বলছে, '
+          'মজুরিকাল শেষ হওয়ার পরবর্তী সাত কর্মদিবসের মধ্যে মজুরি দিতে হবে।';
+      final rt = FakeRuntime(() async => good);
+      OfflineLegalInferenceEngine.localRuntime = rt;
+      final r = await OfflineLegalInferenceEngine.generateOfflineAnswer(wage);
+
+      expect(rt.calls, 1);
+      expect(rt.lastUserPrompt, contains('[labour-123]'));
+      expect(r.engineProvenance, ProcessingEngine.offlineModel);
+      expect(r.plainLanguageExplanation?.meaning, startsWith(good));
+      expect(r.explanation.any((s) => s.sourceIds.contains('labour-123')), true);
+      expect(r.limitations.single, contains('এআই মডেল'));
+    });
+
+    test('model text with a number the sources do not hold is discarded', () async {
+      OfflineLegalInferenceEngine.localRuntime = FakeRuntime(() async =>
+          'বেতন না পাওয়ায় আপনি খুব চাপে আছেন। আইন অনুযায়ী 45 দিনের মধ্যে বেতন না দিলে 50000 টাকা জরিমানা হয়।');
+      final r = await OfflineLegalInferenceEngine.generateOfflineAnswer(wage);
+      expect(r.engineProvenance, ProcessingEngine.offlineGuided);
+      expect(r.plainLanguageExplanation?.meaning, isNot(contains('50000')));
+      expect(r.limitations.single, contains('কোনো এআই নয়'));
+    });
+
+    test('an English reply to a Bangla question, or a runtime error, keeps the deterministic text', () async {
+      for (final reply in <Future<String> Function()>[
+        () async => 'Your employer must pay wages within seven working days under section 123 of the Labour Act.',
+        () async => throw StateError('decode failed'),
+      ]) {
+        OfflineLegalInferenceEngine.localRuntime = FakeRuntime(reply);
+        final r = await OfflineLegalInferenceEngine.generateOfflineAnswer(wage);
+        expect(r.engineProvenance, ProcessingEngine.offlineGuided);
+      }
     });
   });
 
@@ -126,7 +219,7 @@ void main() {
       );
 
       expect(response.outcome, Outcome.answered);
-      // No on-device LLM runtime is linked, so offline answers are always the verified guided pack.
+      // No on-device model is loaded in this test, so the answer is the verified guided pack.
       expect(response.engineProvenance, ProcessingEngine.offlineGuided);
       expect(response.problemSummary?.identifiedIssue, contains('বকেয়া মজুরি'));
       expect(response.explanation.any((s) => s.sourceIds.contains('labour-123')), true);
@@ -148,7 +241,7 @@ void main() {
       );
 
       expect(response.outcome, Outcome.answered);
-      // No on-device LLM runtime is linked, so offline answers are always the verified guided pack.
+      // No on-device model is loaded in this test, so the answer is the verified guided pack.
       expect(response.engineProvenance, ProcessingEngine.offlineGuided);
       expect(response.problemSummary?.identifiedIssue, contains('হারানো'));
       expect(response.explanation.any((s) => s.sourceIds.contains('penal-379')), true);
@@ -169,7 +262,7 @@ void main() {
       );
 
       expect(response.outcome, Outcome.answered);
-      // No on-device LLM runtime is linked, so offline answers are always the verified guided pack.
+      // No on-device model is loaded in this test, so the answer is the verified guided pack.
       expect(response.engineProvenance, ProcessingEngine.offlineGuided);
       expect(response.problemSummary?.identifiedIssue, contains('ভোক্তা'));
       // Torn clothes and no refund is a failure to deliver the promised product (CRPA s.45), not counterfeiting (s.50).
