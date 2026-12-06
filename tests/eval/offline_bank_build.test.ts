@@ -89,6 +89,39 @@ const DRAFTS: Record<string, string[]> = {
   ...Object.fromEntries(['maintenance_wife', 'dower_unpaid', 'child_custody'].map((i) => [i, ['family_court']])),
 };
 
+/**
+ * The online answer may end with one question back to the citizen. Offline nobody can take the reply,
+ * so closing questions are removed. Where the question was whether the workplace is in an EPZ (the
+ * labour answers are for workplaces outside EPZs), it becomes a plain statement instead.
+ */
+export function offlineAnswerText(answer: string, lang: Lang): string {
+  const sentences = answer.trim().split(/(?<=[.?!।])\s+/);
+  const drop = new Set<number>();
+  let epz = false;
+  sentences.forEach((s, i) => {
+    if (!/[?？]$/.test(s.trim())) return;
+    drop.add(i);
+    const isEpz = /EPZ|ইপিজেড|রপ্তানি প্রক্রিয়াকরণ অঞ্চল/i.test(s);
+    if (isEpz) epz = true;
+    // The sentence after it that only makes sense as the question's follow-on ("then the office is
+    // different", "knowing this tells…") goes with it.
+    const next = sentences[i + 1] || '';
+    if ((isEpz && /আলাদা|different/i.test(next)) || /^(?:তাহলে|এটা জানলে|এটি জানলে|That decides|It decides)/i.test(next)) drop.add(i + 1);
+  });
+  const kept = sentences.filter((_, i) => !drop.has(i));
+  if (!kept.length) return answer;
+  sentences.length = 0;
+  sentences.push(...kept);
+  if (epz) {
+    sentences.push(
+      lang === 'bn'
+        ? 'কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।'
+        : 'If your workplace is inside an EPZ, different rules and a different complaint office apply.',
+    );
+  }
+  return sentences.join(' ');
+}
+
 export function checkAnswer(a: Pick<BankAnswer, 'understanding' | 'answer' | 'checklist' | 'sourceIds'>, question: string, lang: Lang, history: Turn[] = []) {
   const cited = a.sourceIds.map((id) => byId.get(id)).filter(Boolean) as typeof provisions;
   const visible = [a.understanding, a.answer, ...a.checklist].filter(Boolean).join('\n');
@@ -166,7 +199,7 @@ describe.skipIf(!RUN)('offline bank build', () => {
       }
       const a: BankAnswer = {
         understanding: review?.fixed?.understanding ?? e.understanding,
-        answer: review?.fixed?.answer ?? e.answer,
+        answer: offlineAnswerText(review?.fixed?.answer ?? e.answer, e.lang),
         checklist: review?.fixed?.checklist ?? e.checklist,
         sourceIds: ids,
         origin: e.engineProvenance,

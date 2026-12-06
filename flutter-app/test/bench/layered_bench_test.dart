@@ -172,8 +172,10 @@ void main() {
         _ => 'Offline guide',
       };
       // The bank must route each case the same way as at export time; otherwise the export is stale.
-      final toGuide = outcome == 'no_bank_match' || outcome.startsWith('bank_answer_');
-      expect(toGuide, c['modelAsked'] != true,
+      // No model call: no bank match, a bank answer that failed the meaning re-check (both go to the guide),
+      // or a flow follow-up the bank holds no answer for (honest note plus the flow's main answer).
+      final noModel = outcome == 'no_bank_match' || outcome == 'unanswered_follow_up' || outcome.startsWith('bank_answer_');
+      expect(noModel, c['modelAsked'] != true,
           reason: '${c['id']}: bank routing changed since export; export again');
       if (c['modelAsked'] == true) {
         asked++;

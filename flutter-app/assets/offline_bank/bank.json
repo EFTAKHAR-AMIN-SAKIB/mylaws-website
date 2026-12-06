@@ -36,10 +36,10 @@
    ],
    "answers": {
     "bn": {
-     "understanding": "তিন মাস ধরে বেতন না পেয়ে আপনি খুব চাপে আছেন।",
-     "answer": "আপনি বকেয়া বেতন আদায় করতে পারবেন, প্রথমে লিখিত দাবি দিয়ে DIFE-তে অভিযোগ করুন। শ্রম আইন, 2006-এর ধারা 123 বলছে মজুরিকাল শেষের পর 7 কর্মদিবসের মধ্যে বেতন দিতে হবে। দাবি না মিটলে ধারা 124A অনুযায়ী পরিদর্শক মধ্যস্থতা করবেন, আর ধারা 132 অনুযায়ী 12 মাসের মধ্যে শ্রম আদালতে মামলা করে 25% পর্যন্ত ক্ষতিপূরণ চাওয়া যায়। এটি EPZ-বাইরের বেসরকারি চাকরির নিয়ম। আপনার কারখানা কি EPZ-এর ভেতরে? তাহলে অভিযোগের জায়গা আলাদা।",
+     "understanding": "বেতন না পেয়ে আপনি খুব চাপে আছেন।",
+     "answer": "আপনি বকেয়া বেতন আদায় করতে পারবেন, প্রথমে লিখিত দাবি দিয়ে DIFE-তে অভিযোগ করুন। শ্রম আইন, 2006-এর ধারা 123 বলছে মজুরিকাল শেষের পর 7 কর্মদিবসের মধ্যে বেতন দিতে হবে। দাবি না মিটলে ধারা 124A অনুযায়ী পরিদর্শক মধ্যস্থতা করবেন, আর ধারা 132 অনুযায়ী 12 মাসের মধ্যে শ্রম আদালতে মামলা করে 25% পর্যন্ত ক্ষতিপূরণ চাওয়া যায়। এটি EPZ-বাইরের বেসরকারি চাকরির নিয়ম। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
      "checklist": [
-      "মালিককে লিখিতভাবে 3 মাসের বকেয়ার হিসাব দিয়ে 7 দিনের মধ্যে পরিশোধ চান ও রিসিভ কপি রাখুন",
+      "মালিককে লিখিতভাবে বকেয়া বেতনের হিসাব দিয়ে 7 দিনের মধ্যে পরিশোধ চান ও রিসিভ কপি রাখুন",
       "নিয়োগপত্র, হাজিরা, বেতন স্লিপ ও মালিকের সাথে কথার প্রমাণ গুছিয়ে ফটোকপি রাখুন",
       "কাগজ নিয়ে DIFE-তে অভিযোগ করুন বা হেল্পলাইন 16104-এ ফোন করে মধ্যস্থতা চান",
       "মীমাংসা না হলে 12 মাস শেষের আগে শ্রম আদালতে বকেয়া ও ক্ষতিপূরণের আবেদন করুন",
@@ -51,11 +51,11 @@
       "labour-132"
      ],
      "origin": "online_meta",
-     "handChecked": false,
+     "handChecked": true,
      "humanReview": "pending human review"
     },
     "en": {
-     "understanding": "Your employer has not paid your salary for three months.",
+     "understanding": "Your employer has not paid your salary.",
      "answer": "You can recover your unpaid salary by filing a claim or seeking conciliation. Section 123 of the Bangladesh Labour Act, 2006 says that wages must be paid within 7 working days after the wage period ends. If your employer fails to pay, you can apply to the Labour Court within 12 months under Section 132 to claim your unpaid dues plus up to 25 percent compensation without paying advance court-fees under Section 133. You can also contact the Department of Inspection for Factories and Establishments (DIFE) for free conciliation support. If you cannot afford a lawyer, you can call the free government legal aid helpline at 16699.",
      "checklist": [
       "Gather your appointment letter, identity card, pay slips, and any records showing the months you worked without pay.",
@@ -70,7 +70,7 @@
       "labour-124a"
      ],
      "origin": "online_meta",
-     "handChecked": false,
+     "handChecked": true,
      "humanReview": "pending human review"
     }
    }
@@ -104,7 +104,7 @@
    "answers": {
     "bn": {
      "understanding": "কোনো আগাম নোটিশ ছাড়াই হঠাৎ চাকরি হারিয়ে আপনি দুশ্চিন্তায় আছেন।",
-     "answer": "নোটিশ ছাড়া বাদ দিলেও আপনি খালি হাতে যাবেন না। শ্রম আইন, 2006-এর ধারা 26 বলছে, স্থায়ী শ্রমিক মাসিক বেতনের হলে 120 দিনের, অন্য শ্রমিক হলে 60 দিনের লিখিত নোটিশ পাবেন, আর নোটিশ না দিলে ওই মেয়াদের মজুরি পাবেন। প্রতি পূর্ণ বছরের জন্য 30 দিনের মজুরি বা প্রাপ্য হলে গ্র্যাচুইটি, যেটি বেশি, ক্ষতিপূরণ পাবেন। টাকা না দিলে বা উদ্দেশ্য নিয়ে বাদ দিলে ধারা 33 অনুযায়ী অভিযোগ করা যায়। আপনার কারখানা কি EPZ-এর ভেতরে? তাহলে অভিযোগের জায়গা আলাদা।",
+     "answer": "নোটিশ ছাড়া বাদ দিলেও আপনি খালি হাতে যাবেন না। শ্রম আইন, 2006-এর ধারা 26 বলছে, স্থায়ী শ্রমিক মাসিক বেতনের হলে 120 দিনের, অন্য শ্রমিক হলে 60 দিনের লিখিত নোটিশ পাবেন, আর নোটিশ না দিলে ওই মেয়াদের মজুরি পাবেন। প্রতি পূর্ণ বছরের জন্য 30 দিনের মজুরি বা প্রাপ্য হলে গ্র্যাচুইটি, যেটি বেশি, ক্ষতিপূরণ পাবেন। টাকা না দিলে বা উদ্দেশ্য নিয়ে বাদ দিলে ধারা 33 অনুযায়ী অভিযোগ করা যায়। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
      "checklist": [
       "চাকরি শেষের চিঠি বা বার্তা, নিয়োগপত্র, পরিচয়পত্র এবং বেতনের প্রমাণ সংরক্ষণ করুন।",
       "আপনার পাওনা হিসাব করুন: নোটিশ বা নোটিশ মেয়াদের মজুরি, স্থায়ী শ্রমিক হলে প্রতি সম্পূর্ণ বছরের জন্য ৩০ দিনের মজুরি, এবং বকেয়া মজুরি ও অন্যান্য পাওনা, যা ৩০ কর্মদিবসের মধ্যে প্রাপ্য।",
@@ -124,7 +124,7 @@
     },
     "en": {
      "understanding": "Losing your job suddenly with no warning is frightening and unfair.",
-     "answer": "You still have rights even without notice. Your employer must give written notice or pay wages for that notice period, plus extra compensation if you are permanent. Section 26 of the Labour Act 2006 says a permanent monthly-paid worker gets 120 days notice or pay, others get 60, 30 or 14 days by type, and a permanent worker also gets 30 days wages for each full year of service or gratuity, whichever is more. You can complain if this pay was denied or firing was for union work or bad motive. Are you permanent and was your workplace outside an EPZ? That decides where to complain.",
+     "answer": "You still have rights even without notice. Your employer must give written notice or pay wages for that notice period, plus extra compensation if you are permanent. Section 26 of the Labour Act 2006 says a permanent monthly-paid worker gets 120 days notice or pay, others get 60, 30 or 14 days by type, and a permanent worker also gets 30 days wages for each full year of service or gratuity, whichever is more. You can complain if this pay was denied or firing was for union work or bad motive. If your workplace is inside an EPZ, different rules and a different complaint office apply.",
      "checklist": [
       "Keep the termination letter or message, your appointment letter, ID card and proof of wages.",
       "Work out what you are owed: notice or wages for the notice period, 30 days' wages per completed year if you were a permanent worker, and any unpaid wages and other dues, which are payable within 30 working days.",
@@ -139,7 +139,7 @@
       "labour-30"
      ],
      "origin": "online_meta",
-     "handChecked": false,
+     "handChecked": true,
      "humanReview": "pending human review"
     }
    }
@@ -170,7 +170,7 @@
    "answers": {
     "bn": {
      "understanding": "আপনি চাকরি ছেড়ে দিয়েছেন কিন্তু আপনার পাওনা টাকাগুলো এখনও হাতে পাননি।",
-     "answer": "চাকরি ছেড়ে দেওয়ার পর নিয়ম অনুযায়ী 30 কর্মদিবসের মধ্যে সব পাওনা বুঝিয়ে দিতে হয়। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 123 অনুযায়ী, যে কারণেই চাকরি শেষ হোক না কেন, অবসানের তারিখ থেকে পরবর্তী 30 কর্মদিবসের মধ্যে আপনার সব পাওনা পরিশোধ করতে হবে। যদি মালিকপক্ষ টাকা না দেয়, তবে আপনি কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর হেল্পলাইন 16104 নম্বরে যোগাযোগ করতে পারেন কিংবা ধারা 132 অনুযায়ী 12 মাসের মধ্যে শ্রম আদালতে আবেদন করতে পারেন। আপনার প্রতিষ্ঠানটি কি কোনো রপ্তানি প্রক্রিয়াকরণ অঞ্চল বা EPZ-এর ভেতরে অবস্থিত?",
+     "answer": "চাকরি ছেড়ে দেওয়ার পর নিয়ম অনুযায়ী 30 কর্মদিবসের মধ্যে সব পাওনা বুঝিয়ে দিতে হয়। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 123 অনুযায়ী, যে কারণেই চাকরি শেষ হোক না কেন, অবসানের তারিখ থেকে পরবর্তী 30 কর্মদিবসের মধ্যে আপনার সব পাওনা পরিশোধ করতে হবে। যদি মালিকপক্ষ টাকা না দেয়, তবে আপনি কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর হেল্পলাইন 16104 নম্বরে যোগাযোগ করতে পারেন কিংবা ধারা 132 অনুযায়ী 12 মাসের মধ্যে শ্রম আদালতে আবেদন করতে পারেন। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
      "checklist": [
       "নিয়োগ সংক্রান্ত নথিপত্র এবং বকেয়া মাসের হিসাব আলাদা করুন (নিয়োগপত্র, আইডি কার্ড, পে-স্লিপ, ব্যাংকিং তথ্য ইত্যাদি)।",
       "আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কর্মদিবস; চাকরি শেষ হলে অবসানের তারিখ থেকে ৩০ কর্মদিবস)।",
@@ -301,7 +301,7 @@
    "answers": {
     "bn": {
      "understanding": "গর্ভবতী অবস্থায় ছুটি না পেয়ে আপনি দুশ্চিন্তায় আছেন।",
-     "answer": "আপনি ছুটি পাবেন, মালিক ছুটি দিতে বাধ্য। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 46 বলছে — মালিকের অধীনে অন্তত 6 মাস কাজ করলে নারী শ্রমিক প্রসবের সম্ভাব্য তারিখের আগে 60 দিন ও পরে 60 দিন, মোট 120 দিন পূর্ণ মজুরিসহ প্রসূতি ছুটি পাবেন। তবে প্রসবের সময় 2 বা বেশি জীবিত সন্তান থাকলে এই ভাতা পাবেন না, যদিও অন্য সাধারণ ছুটি পেতে পারেন। আপনার কারখানা কি EPZ-এর ভেতরে? তাহলে নিয়ম আলাদা।",
+     "answer": "আপনি ছুটি পাবেন, মালিক ছুটি দিতে বাধ্য। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 46 বলছে — মালিকের অধীনে অন্তত 6 মাস কাজ করলে নারী শ্রমিক প্রসবের সম্ভাব্য তারিখের আগে 60 দিন ও পরে 60 দিন, মোট 120 দিন পূর্ণ মজুরিসহ প্রসূতি ছুটি পাবেন। তবে প্রসবের সময় 2 বা বেশি জীবিত সন্তান থাকলে এই ভাতা পাবেন না, যদিও অন্য সাধারণ ছুটি পেতে পারেন। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
      "checklist": [
       "মালিক বরাবর লিখিতভাবে প্রসূতি ছুটির আবেদন দিন ও এক কপি নিজের কাছে রাখুন",
       "ডাক্তারের প্রেসক্রিপশন ও সম্ভাব্য প্রসবের তারিখের কাগজের ফটোকপি সংরক্ষণ করুন",
@@ -317,7 +317,7 @@
     },
     "en": {
      "understanding": "It is stressful when your employer refuses leave while you are expecting a baby.",
-     "answer": "Yes, you can claim paid maternity leave and your employer must give it. Section 46 of the Labour Act 2006 says a woman worker with at least 6 months service gets 120 days paid benefit, 60 days before the expected delivery date and 60 days after delivery. This paid benefit does not apply if you already have 2 or more living children, but you can still take any other leave you have. Is your factory inside an EPZ? That matters because the complaint office is different.",
+     "answer": "Yes, you can claim paid maternity leave and your employer must give it. Section 46 of the Labour Act 2006 says a woman worker with at least 6 months service gets 120 days paid benefit, 60 days before the expected delivery date and 60 days after delivery. This paid benefit does not apply if you already have 2 or more living children, but you can still take any other leave you have. If your workplace is inside an EPZ, different rules and a different complaint office apply.",
      "checklist": [
       "Give your employer a written notice with your doctor certificate showing the expected delivery date, and keep a signed copy",
       "Keep your appointment letter, pay slips and 6 months work proof ready to show your service length",
@@ -359,7 +359,7 @@
    "answers": {
     "bn": {
      "understanding": "আপনি কারখানায় কাজ করতে গিয়ে আহত হয়েছেন।",
-     "answer": "চাকরি চলাকালে কারখানার ভেতরে দুর্ঘটনায় জখম হলে আপনি ক্ষতিপূরণ পাওয়ার অধিকারী। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 150 অনুযায়ী, তিন দিনের বেশি সময় কর্মক্ষমতা হারালে মালিক ক্ষতিপূরণ দিতে বাধ্য। তবে দুর্ঘটনা যদি ইচ্ছাকৃত মদ্যপান, নিরাপত্তা বিধি বা সুরক্ষা সরঞ্জাম অমান্য করার কারণে ঘটে, তবে মালিক ক্ষতিপূরণ দিতে বাধ্য নন। আইনি সহায়তার জন্য কল করুন 16104 নম্বরে। আপনার কারখানা কি ইপিজেড (EPZ)-এর ভেতরে অবস্থিত?",
+     "answer": "চাকরি চলাকালে কারখানার ভেতরে দুর্ঘটনায় জখম হলে আপনি ক্ষতিপূরণ পাওয়ার অধিকারী। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 150 অনুযায়ী, তিন দিনের বেশি সময় কর্মক্ষমতা হারালে মালিক ক্ষতিপূরণ দিতে বাধ্য। তবে দুর্ঘটনা যদি ইচ্ছাকৃত মদ্যপান, নিরাপত্তা বিধি বা সুরক্ষা সরঞ্জাম অমান্য করার কারণে ঘটে, তবে মালিক ক্ষতিপূরণ দিতে বাধ্য নন। আইনি সহায়তার জন্য কল করুন 16104 নম্বরে। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
      "checklist": [
       "দুর্ঘটনার পর দ্রুত চিকিৎসকের কাছে গিয়ে চিকিৎসা নিন এবং ব্যবস্থাপত্র ও ছাড়পত্র সংরক্ষণ করুন",
       "কারখানা কর্তৃপক্ষকে লিখিতভাবে দুর্ঘটনার বিষয়টি জানান",
@@ -478,7 +478,7 @@
    "answers": {
     "bn": {
      "understanding": "আপনার কারখানায় আপনাকে নির্ধারিত ন্যূনতম মজুরির চেয়ে কম বেতন দেওয়া হচ্ছে।",
-     "answer": "গার্মেন্টসে সরকার ঘোষিত গেজেটের চেয়ে কম বেতন দেওয়া সম্পূর্ণ বেআইনি। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 148 অনুযায়ী প্রকাশিত নিম্নতম মজুরির হার সকল মালিকের জন্য অবশ্য পালনীয় এবং কোনো শ্রমিক এর চেয়ে কম মজুরি পেতে পারেন না। এছাড়া ধারা 289 অনুযায়ী কম মজুরি দিলে 1 বছর পর্যন্ত জেল বা 10,000 টাকা জরিমানা কিংবা উভয় দণ্ড হতে পারে। আপনি কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর হেল্পলাইন 16104 নম্বরে কল করে বা লিখিত অভিযোগ দিয়ে সাহায্য চাইতে পারেন। প্রয়োজনে শ্রম আদালতে মামলাও করতে পারেন। আপনার কারখানাটি কি ইপিজেড (EPZ)-এর ভেতরে অবস্থিত?",
+     "answer": "গার্মেন্টসে সরকার ঘোষিত গেজেটের চেয়ে কম বেতন দেওয়া সম্পূর্ণ বেআইনি। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 148 অনুযায়ী প্রকাশিত নিম্নতম মজুরির হার সকল মালিকের জন্য অবশ্য পালনীয় এবং কোনো শ্রমিক এর চেয়ে কম মজুরি পেতে পারেন না। এছাড়া ধারা 289 অনুযায়ী কম মজুরি দিলে 1 বছর পর্যন্ত জেল বা 10,000 টাকা জরিমানা কিংবা উভয় দণ্ড হতে পারে। আপনি কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর হেল্পলাইন 16104 নম্বরে কল করে বা লিখিত অভিযোগ দিয়ে সাহায্য চাইতে পারেন। প্রয়োজনে শ্রম আদালতে মামলাও করতে পারেন। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
      "checklist": [
       "আপনার বর্তমান বেতন স্লিপ, আইডি কার্ড এবং হাজিরা কার্ড সংগ্রহ করুন",
       "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর 16104 নম্বরে ফোন করে অভিযোগ জানান",
@@ -497,7 +497,7 @@
     },
     "en": {
      "understanding": "Getting less pay than the minimum in your garment job must feel unfair and stressful.",
-     "answer": "No, this is not allowed. You must be paid at least the legal minimum. Section 148 of the Labour Act 2006 says the declared minimum wage is binding on every employer. For garment helpers the floor is BDT 12,500 per month from 1 December 2023. Paying less can bring up to 1 year jail or fine up to BDT 10,000, plus full back pay. You can claim arrears plus up to 25% extra within 12 months. Is your factory inside an EPZ? The complaint office is different then.",
+     "answer": "No, this is not allowed. You must be paid at least the legal minimum. Section 148 of the Labour Act 2006 says the declared minimum wage is binding on every employer. For garment helpers the floor is BDT 12,500 per month from 1 December 2023. Paying less can bring up to 1 year jail or fine up to BDT 10,000, plus full back pay. You can claim arrears plus up to 25% extra within 12 months. If your workplace is inside an EPZ, different rules and a different complaint office apply.",
      "checklist": [
       "Keep your pay slips, appointment letter and bank messages showing what you got",
       "Call DIFE helpline 16104 or visit the local labour office with your papers",
@@ -544,13 +544,13 @@
    ],
    "answers": {
     "bn": {
-     "understanding": "দোকান থেকে মেয়াদ পেরিয়ে যাওয়া খাবার কিনে আপনি নিশ্চয়ই দুশ্চিন্তায় আছেন।",
+     "understanding": "দোকান থেকে মেয়াদ পেরিয়ে যাওয়া পণ্য কিনে আপনি নিশ্চয়ই দুশ্চিন্তায় আছেন।",
      "answer": "আপনি জাতীয় ভোক্তা-অধিকার সংরক্ষণ অধিদপ্তরে অভিযোগ করবেন, হটলাইন 16121-তে ফোন করে বা লিখিতভাবে। ভোক্তা অধিকার সংরক্ষণ আইন, 2009-এর ধারা 51 বলছে মেয়াদোত্তীর্ণ পণ্য বিক্রি অপরাধ, যার জন্য অনূর্ধ্ব 1 বছর কারাদণ্ড বা অনধিক 50000 টাকা জরিমানা হতে পারে। নিরাপদ খাদ্য আইন, 2013-এর ধারা 29-ও মেয়াদোত্তীর্ণ খাদ্য বিক্রি নিষেধ করেছে। মনে রাখবেন কেনার তারিখ থেকে 30 দিনের মধ্যে অভিযোগ করতে হবে, নইলে তা নেওয়া হবে না। প্রমাণিত জরিমানা আদায় হলে তার 25 শতাংশ আপনি পেতে পারেন।",
      "checklist": [
       "ক্যাশ মেমো, প্যাকেট ও মেয়াদের তারিখের পরিষ্কার ছবি তুলে রেখে দিন",
       "16121 নম্বরে ফোন করে বা নিকটস্থ ভোক্তা অধিদপ্তর কার্যালয়ে লিখিত অভিযোগ দিন",
       "কেনার তারিখ থেকে 30 দিন পার হওয়ার আগেই অভিযোগ জমা দিন",
-      "খাবার খেয়ে অসুস্থ হলে ডাক্তারের কাগজ সংরক্ষণ করে অধিদপ্তরকে জানান"
+      "খাবার বা ওষুধ খেয়ে অসুস্থ হলে ডাক্তারের কাগজ সংরক্ষণ করে অধিদপ্তরকে জানান"
      ],
      "sourceIds": [
       "consumer-51",
@@ -991,7 +991,7 @@
     },
     "en": {
      "understanding": "You are facing physical abuse from your husband over dowry demands.",
-     "answer": "You can seek a court protection order to stop your husband from committing further violence or contacting you. Section 11 of the Domestic Violence (Prevention and Protection) Act, 2010 says that victims can apply to the Judicial Magistrate for an immediate protection order. If you need free legal help or advice, you can call the government legal aid helpline at 16699. Are you currently in a safe place away from immediate physical danger?",
+     "answer": "You can seek a court protection order to stop your husband from committing further violence or contacting you. Section 11 of the Domestic Violence (Prevention and Protection) Act, 2010 says that victims can apply to the Judicial Magistrate for an immediate protection order. If you need free legal help or advice, you can call the government legal aid helpline at 16699.",
      "checklist": [
       "If you are hurt, get treated at a government hospital and keep the medical papers, photos of injuries and any threatening messages somewhere safe.",
       "Apply to the Judicial or Metropolitan Magistrate’s court for a protection order (Domestic Violence Act, Section 11).",
@@ -1219,7 +1219,7 @@
    "answers": {
     "bn": {
      "understanding": "আপনার অনুমতি ছাড়া স্বামীর দ্বিতীয় বিয়ে করাটা আপনার জন্য খুব কষ্টের ও অপমানের।",
-     "answer": "হ্যাঁ, আপনার অনুমতি ছাড়া দ্বিতীয় বিয়ে করা আইন ভঙ্গ। মুসলিম পারিবারিক আইন অধ্যাদেশ, 1961-এর ধারা 6 বলছে, বর্তমান স্ত্রী থাকতে সালিশি কাউন্সিল, মানে ইউনিয়ন পরিষদ বা সিটি করপোরেশনের লিখিত অনুমতি ছাড়া দ্বিতীয় বিয়ে করা দণ্ডনীয় অপরাধ, আর তখন আপনার পুরো দেনমোহর সাথে সাথে দিতে হয়। আপনি ম্যাজিস্ট্রেট আদালতে মামলা, পারিবারিক আদালতে দেনমোহর-ভরণপোষণ বা তালাক চাইতে পারেন। টাকার সমস্যা হলে 16699 নম্বরে ফ্রি আইনি সহায়তা পাবেন। আপনার বিয়ে কি মুসলিম আইনে হয়েছিল? এটা জানলে সঠিক পথ বলা সহজ হবে।",
+     "answer": "হ্যাঁ, সালিশি কাউন্সিলের অনুমতি ছাড়া দ্বিতীয় বিয়ে আইন ভঙ্গ। মুসলিম পারিবারিক আইন অধ্যাদেশ, 1961-এর ধারা 6 বলছে, বর্তমান স্ত্রী থাকতে সালিশি কাউন্সিল, মানে ইউনিয়ন পরিষদ বা সিটি করপোরেশনের লিখিত অনুমতি ছাড়া দ্বিতীয় বিয়ে করা দণ্ডনীয় অপরাধ, আর তখন স্বামীকে আপনার পুরো দেনমোহর সাথে সাথে পরিশোধ করতে হয়। আপনি ম্যাজিস্ট্রেট আদালতে মামলা, পারিবারিক আদালতে দেনমোহর-ভরণপোষণ বা তালাক চাইতে পারেন। টাকার সমস্যা হলে 16699 নম্বরে ফ্রি আইনি সহায়তা পাবেন।",
      "checklist": [
       "কাবিননামা, জাতীয় পরিচয়পত্র ও স্বামীর দ্বিতীয় বিয়ের প্রমাণ জোগাড় করে রাখুন",
       "ইউনিয়ন পরিষদ বা সিটি করপোরেশন অফিসে গিয়ে সালিশি কাউন্সিলের অনুমতি ছিল কি না যাচাই করুন",
@@ -1234,15 +1234,15 @@
       "mflo-9"
      ],
      "origin": "online_meta",
-     "handChecked": false,
+     "handChecked": true,
      "humanReview": "pending human review"
     },
     "en": {
      "understanding": "You are dealing with your husband marrying again without your permission.",
-     "answer": "Under Section 6 of the Muslim Family Laws Ordinance, 1961, a Muslim husband cannot contract a second marriage during an existing marriage without prior written permission from the Arbitration Council. Doing so makes him liable to immediate dower payment and imprisonment. If you need help with this process or cannot afford a lawyer, you can call the free government legal aid helpline at 16699. Does your husband live in the same area as you?",
+     "answer": "Under Section 6 of the Muslim Family Laws Ordinance, 1961, a Muslim husband cannot contract a second marriage during an existing marriage without prior written permission from the Arbitration Council. Doing so makes him liable to immediate dower payment and imprisonment. If you need help with this process or cannot afford a lawyer, you can call the free government legal aid helpline at 16699.",
      "checklist": [
       "Collect your marriage document, known as the kabinnama, and any evidence of the second marriage.",
-      "File a written application to the local Union Parishad or City Corporation chairman to form an Arbitration Council.",
+      "Check at the Union Parishad or City Corporation office whether the Arbitration Council gave permission for the second marriage.",
       "Consider filing a criminal case before the Magistrate Court if the legal conditions are met.",
       "Call the free government legal aid helpline at 16699 for guidance if you need free legal support."
      ],
@@ -1251,7 +1251,7 @@
       "mflo-2"
      ],
      "origin": "online_meta",
-     "handChecked": false,
+     "handChecked": true,
      "humanReview": "pending human review"
     }
    }
@@ -1280,7 +1280,7 @@
    "answers": {
     "bn": {
      "understanding": "আপনার স্বামী মুখে তিন তালাক বলার পর এর আইনগত বৈধতা নিয়ে আপনি চিন্তিত আছেন।",
-     "answer": "মুসলিম পারিবারিক আইন অধ্যাদেশ, 1961-এর ধারা 7 অনুযায়ী, শুধু মুখে তালাক বললেই তালাক আইনগতভাবে কার্যকর হয় না। তালাক কার্যকর করতে হলে স্বামীকে স্থানীয় ইউনিয়ন পরিষদ চেয়ারম্যান, পৌরসভার মেয়র বা সিটি কর্পোরেশনের কাউন্সিলরের কাছে লিখিতভাবে নোটিশ পাঠাতে হবে এবং তার একটি কপি স্ত্রীকে ডাকযোগে দিতে হবে। নোটিশ দেওয়ার দিন থেকে 90 দিন পূর্ণ হওয়ার পর তালাক কার্যকর হয়। তবে স্বামীর মুখে এই কথা বলার পর আইনগত কোনো পদক্ষেপ বা সালিশের বিষয়ে আপনার কোনো নির্দিষ্ট প্রশ্ন আছে কি?",
+     "answer": "মুসলিম পারিবারিক আইন অধ্যাদেশ, 1961-এর ধারা 7 অনুযায়ী, শুধু মুখে তালাক বললেই তালাক আইনগতভাবে কার্যকর হয় না। তালাক কার্যকর করতে হলে স্বামীকে স্থানীয় ইউনিয়ন পরিষদ চেয়ারম্যান, পৌরসভার মেয়র বা সিটি কর্পোরেশনের কাউন্সিলরের কাছে লিখিতভাবে নোটিশ পাঠাতে হবে এবং তার একটি কপি স্ত্রীকে ডাকযোগে দিতে হবে। নোটিশ দেওয়ার দিন থেকে 90 দিন পূর্ণ হওয়ার পর তালাক কার্যকর হয়।",
      "checklist": [
       "স্থানীয় ইউনিয়ন পরিষদ, পৌরসভা কার্যালয় বা সিটি কর্পোরেশনের সাথে যোগাযোগ করে খোঁজ নিন আপনার স্বামীর পক্ষ থেকে কোনো লিখিত তালাক নোটিশ পাঠানো হয়েছে কি না।",
       "নিকাহ রেজিস্টার বা কাজীর সাথে কথা বলে আপনার কাবিননামা ও তালাক নিবন্ধনের বর্তমান অবস্থা যাচাই করুন।",
@@ -1296,7 +1296,7 @@
     },
     "en": {
      "understanding": "Your husband said talaq three times verbally.",
-     "answer": "A verbal divorce by saying talaq three times does not instantly end a marriage under the law. Section 7 of the Muslim Family Laws Ordinance 1961 says that a man who wishes to divorce must give written notice to the local Union Parishad or City Corporation Chairman and send a copy to his wife. The divorce only becomes effective 90 days after that written notice is delivered. Therefore, a purely verbal statement without written notice and the waiting period has no immediate legal effect. Is this happening while you are living together at home?",
+     "answer": "A verbal divorce by saying talaq three times does not instantly end a marriage under the law. Section 7 of the Muslim Family Laws Ordinance 1961 says that a man who wishes to divorce must give written notice to the local Union Parishad or City Corporation Chairman and send a copy to his wife. The divorce only becomes effective 90 days after that written notice is delivered. Therefore, a purely verbal statement without written notice and the waiting period has no immediate legal effect.",
      "checklist": [
       "Gather your Nikahnama (marriage contract), national ID, and itemized calculation of unpaid dower and maintenance.",
       "Lodge an application before the local Union Parishad or Municipal Chairman under Section 9 MFLO for an expedited maintenance certificate.",
@@ -1586,7 +1586,7 @@
     },
     "en": {
      "understanding": "You want to get your late father's land records updated into your name.",
-     "answer": "To get land mutated into your name after your father's passing, you need to apply for mutation at the Assistant Commissioner (Land) office. Section 143 of the State Acquisition and Tenancy Act, 1950 says that every inheritor of land must apply for mutation, also known as namjari, to create a new recorded khatian in their name. You can complete this process online through the official land portal, and the standard government fee for this is 1,170 taka. If there are multiple heirs, a registered heirs' partition deed is helpful under Section 143B to divide the property amicably before updating the records. Are all the legal heirs in agreement about how the land is being divided?",
+     "answer": "To get land mutated into your name after your father's passing, you need to apply for mutation at the Assistant Commissioner (Land) office. Section 143 of the State Acquisition and Tenancy Act, 1950 says that every inheritor of land must apply for mutation, also known as namjari, to create a new recorded khatian in their name. You can complete this process online through the official land portal, and the standard government fee for this is 1,170 taka. If there are multiple heirs, a registered heirs' partition deed is helpful under Section 143B to divide the property amicably before updating the records.",
      "checklist": [
       "Collect your father's death certificate, original land deeds, and the latest khatian",
       "Obtain a legal heir certificate from your local Union Parishad or City Corporation office",
@@ -1779,7 +1779,7 @@
    "answers": {
     "bn": {
      "understanding": "আপনার প্রতিবেশী আপনার জমির সীমানায় দেয়াল তুলেছে।",
-     "answer": "প্রতিবেশী যদি আপনার জমিতে দেয়াল তুলে থাকে বা জবরদখল করে, তবে আপনি দেওয়ানি আদালতে সুনির্দিষ্ট প্রতিকার আইন, 1877-এর ধারা 52 অনুযায়ী স্থায়ী বা অস্থায়ী নিষেধাজ্ঞার মামলা করতে পারেন। এছাড়া শান্তিভঙ্গের আশঙ্কা থাকলে ফৌজদারি কার্যবিধি, 1898-এর ধারা 145 অনুযায়ী নির্বাহী ম্যাজিস্ট্রেটের কাছে আবেদন করতে পারেন। তবে মনে রাখবেন, ম্যাজিস্ট্রেট কেবল দখল নির্ধারণ করেন; জমির মূল মালিকানা দেওয়ানি আদালতে নির্ধারিত হয়। আপনার পক্ষে আইনি পদক্ষেপ নিতে খরচ বা সহায়তার জন্য বিনামূল্যে আইনি সহায়তার হেল্পলাইন 16699-এ কল করতে পারেন। আপনার জমিটি কি পৌরসভা না ইউনিয়ন পরিষদের আওতাধীন?",
+     "answer": "প্রতিবেশী যদি আপনার জমিতে দেয়াল তুলে থাকে বা জবরদখল করে, তবে আপনি দেওয়ানি আদালতে সুনির্দিষ্ট প্রতিকার আইন, 1877-এর ধারা 52 অনুযায়ী স্থায়ী বা অস্থায়ী নিষেধাজ্ঞার মামলা করতে পারেন। এছাড়া শান্তিভঙ্গের আশঙ্কা থাকলে ফৌজদারি কার্যবিধি, 1898-এর ধারা 145 অনুযায়ী নির্বাহী ম্যাজিস্ট্রেটের কাছে আবেদন করতে পারেন। তবে মনে রাখবেন, ম্যাজিস্ট্রেট কেবল দখল নির্ধারণ করেন; জমির মূল মালিকানা দেওয়ানি আদালতে নির্ধারিত হয়। আপনার পক্ষে আইনি পদক্ষেপ নিতে খরচ বা সহায়তার জন্য বিনামূল্যে আইনি সহায়তার হেল্পলাইন 16699-এ কল করতে পারেন।",
      "checklist": [
       "জমির মূল দলিল, খতিয়ান এবং নকশা সংগ্রহ করুন",
       "শান্তিভঙ্গের আশঙ্কা থাকলে থানায় একটি সাধারণ ডায়েরি (জিডি, মানে থানায় লিখিত সাধারণ ডায়েরি) করুন",
@@ -1920,7 +1920,7 @@
     },
     "en": {
      "understanding": "I am sorry to hear that something belonging to you was stolen.",
-     "answer": "You should go to your local police station and file a written record called a GD (General Diary) or an FIR (First Information Report). Section 379 of the Penal Code 1860 says that stealing someone's personal property can lead to 3 years in jail or a fine. If the theft happened inside your house or a shop, Section 380 says the punishment can be up to 7 years. The police must record your complaint under Section 44 of the Police Act 1861. If you know where the goods are hidden, a Magistrate can issue a search warrant to get them back. Was the item taken by force or at night?",
+     "answer": "You should go to your local police station and file a written record called a GD (General Diary) or an FIR (First Information Report). Section 379 of the Penal Code 1860 says that stealing someone's personal property can lead to 3 years in jail or a fine. If the theft happened inside your house or a shop, Section 380 says the punishment can be up to 7 years. The police must record your complaint under Section 44 of the Police Act 1861. If you know where the goods are hidden, a Magistrate can issue a search warrant to get them back.",
      "checklist": [
       "Go to the local police station (Thana) or call 999 to report the incident immediately.",
       "Write a complaint letter mentioning what was stolen and when; include the serial number or IMEI if it is a phone.",
@@ -1967,13 +1967,13 @@
    ],
    "answers": {
     "bn": {
-     "understanding": "আপনি আপনার মোবাইল ফোন হারিয়ে গেছেন এবং সাধারণ ডায়েরি (জিডি) করতে চান।",
-     "answer": "প্রথমে নিকটস্থ থানায় যান এবং জিডি ফরম পূরণ করুন; মোবাইলের IMEI নম্বর, ক্রয় রসিদ ও আপনার পরিচয়পত্র সঙ্গে রাখুন। পুলিশ আইন, ধারা 44‑এ বলা আছে যে থানা বা অনলাইন সাইটে বিনামূল্যে জিডি করা নাগরিকের অধিকার, এবং ফৌজদারি কার্যবিধি, ধারা 155‑এ উল্লেখ আছে যে অধর্তব্য অপরাধে (যেমন হারিয়ে যাওয়া জিনিস) জিডি নথিভুক্ত হয় এবং তদন্তের জন্য ম্যাজিস্ট্রেটের আদেশ প্রয়োজন। যদি পরে ফোনের ব্যবহার সন্দেহজনক হয়, তবে এফআইআর (যদি চুরি সন্দেহ হয়) দাখিল করা যেতে পারে।",
+     "understanding": "আপনার মোবাইল ফোন বা জাতীয় পরিচয়পত্র হারিয়ে গেছে, তাই আপনি সাধারণ ডায়েরি (জিডি) করতে চান।",
+     "answer": "প্রথমে নিকটস্থ থানায় যান এবং জিডি ফরম পূরণ করুন; কী হারিয়েছে তার বিবরণ দিন: ফোন হলে IMEI নম্বর ও ক্রয় রসিদ, জাতীয় পরিচয়পত্র হলে তার নম্বর বা ফটোকপি থাকলে সেটি। পুলিশ আইন, ধারা 44‑এ বলা আছে যে থানা বা অনলাইন সাইটে বিনামূল্যে জিডি করা নাগরিকের অধিকার। ফৌজদারি কার্যবিধি, ধারা 155 অনুযায়ী অ-আমলযোগ্য বিষয়ের তথ্য থানায় নথিভুক্ত হয় এবং তদন্তের জন্য ম্যাজিস্ট্রেটের আদেশ লাগে। চুরি হয়েছে বলে সন্দেহ হলে এফআইআর করা যেতে পারে।",
      "checklist": [
-      "থানায় গিয়ে জিডি ফরমে ফোনের IMEI, ক্রয় রসিদ ও পরিচয়পত্র দিয়ে আবেদন করুন",
-      "ফরমে আপনার নাম, ঠিকানা, ফোনের মডেল ও হারানোর তারিখ লিখে স্বাক্ষর করুন",
-      "ডিউটি অফিসারের কাছ থেকে জিডি নম্বরসহ সিলযুক্ত কপি নিন এবং নিজের কাছে রাখুন",
-      "চাইলে একই তথ্য দিয়ে অনলাইনেও জিডি করতে পারেন"
+      "থানায় গিয়ে জিডি ফরম পূরণ করুন, অথবা অনলাইনে জিডি করুন",
+      "ফরমে আপনার নাম, ঠিকানা, কী হারিয়েছে এবং কবে কোথায় হারিয়েছে লিখে স্বাক্ষর করুন",
+      "ফোন হলে IMEI নম্বর ও ক্রয় রসিদ, জাতীয় পরিচয়পত্র হলে তার নম্বর বা ফটোকপি (থাকলে) সঙ্গে নিন",
+      "ডিউটি অফিসারের কাছ থেকে জিডি নম্বরসহ সিলযুক্ত কপি নিন এবং নিজের কাছে রাখুন"
      ],
      "sourceIds": [
       "police-44-gd",
@@ -1984,13 +1984,13 @@
      "humanReview": "pending human review"
     },
     "en": {
-     "understanding": "Losing your mobile phone is stressful, especially with your SIM and personal data on it.",
-     "answer": "You can file a GD for free at your local police station or online to officially record the loss, and you should do it quickly. Section 44 of the Police Act 1861 says any citizen can lodge a GD to record lost items, threats, or missing documents. If the phone was stolen without your consent, Section 379 of the Penal Code 1860 says theft can be punished with up to 3 years imprisonment or fine. If it was snatched by force or threat, ask for an FIR instead of only a GD. Need help with court steps? Call free legal aid at 16699.",
+     "understanding": "Losing your phone or ID card is stressful.",
+     "answer": "You can file a GD for free at your local police station or online to officially record the loss, and you should do it quickly. Section 44 of the Police Act 1861 says any citizen can lodge a GD to record lost items, threats, or missing documents. If the phone was stolen without your consent, Section 379 of the Penal Code 1860 says theft can be punished with up to 3 years imprisonment or fine. If it was snatched by force or threat, ask for an FIR instead of only a GD. Call free legal aid at 16699.",
      "checklist": [
-      "Go to the police station covering the area where you lost the phone, or visit the online GD portal",
-      "Write your name, phone brand and model, IMEI number, SIM number, and where and when you lost it",
+      "Go to the police station covering the area where you lost it, or visit the online GD portal",
+      "Write your name and what you lost (for a phone: brand, model, IMEI and SIM number; for an NID card: its number if you have it), and where and when you lost it",
       "Collect the stamped duplicate copy with your official GD entry number from the Duty Officer",
-      "Tell police if it was stolen and ask to file an FIR, and block your SIM and handset"
+      "If it was stolen, tell the police and ask to file an FIR; for a phone, also block your SIM and handset"
      ],
      "sourceIds": [
       "police-44-gd",
@@ -2046,7 +2046,7 @@
     },
     "en": {
      "understanding": "You were physically beaten by your neighbour and want to know how to file a case.",
-     "answer": "You can file a formal police complaint, known as an First Information Report (FIR), at your local police station. Section 323 of the Penal Code 1860 says that voluntarily causing physical hurt is punishable with up to 1 year imprisonment or a fine. If the injuries are severe, such as a broken bone, it falls under grievous hurt. If the police refuse to record your FIR, you can file a direct petition before the Judicial Magistrate. Was any weapon used in the attack?",
+     "answer": "You can file a formal police complaint, known as an First Information Report (FIR), at your local police station. Section 323 of the Penal Code 1860 says that voluntarily causing physical hurt is punishable with up to 1 year imprisonment or a fine. If the injuries are severe, such as a broken bone, it falls under grievous hurt. If the police refuse to record your FIR, you can file a direct petition before the Judicial Magistrate.",
      "checklist": [
       "Visit a government hospital immediately to get medical treatment and collect an injury report certificate.",
       "Go to the local police station and submit a written complaint to record an FIR under Section 154 of the Code of Criminal Procedure 1898.",
@@ -2289,11 +2289,11 @@
    "answers": {
     "bn": {
      "understanding": "বিদেশে পাঠানোর কথা বলে টাকা নিয়ে দালাল উধাও হয়ে যাওয়ায় আপনি বিপদে পড়েছেন।",
-     "answer": "হ্যাঁ, এটা প্রতারণা ও আইনে শাস্তিযোগ্য অপরাধ। বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন, 2013-এর ধারা 31 বলছে, বিদেশে চাকরির মিথ্যা আশ্বাসে টাকা নিলে অনধিক 5 বছর কারাদণ্ড এবং অন্যূন 1 লক্ষ টাকা জরিমানা হবে। দণ্ডবিধির ধারা 420-তেও 7 বছর পর্যন্ত শাস্তি আছে। আবার ধারা 43 অনুযায়ী সরকার তদন্ত করে আপনার টাকা উদ্ধার করে ফেরত দিতে পারে। তাই দেরি না করে থানায় ও BMET-তে অভিযোগ করুন।",
+     "answer": "হ্যাঁ, এটা প্রতারণা ও আইনে শাস্তিযোগ্য অপরাধ। দণ্ডবিধির ধারা 420 অনুযায়ী প্রতারণা করে টাকা নিলে 7 বছর পর্যন্ত কারাদণ্ড হতে পারে। বিদেশে চাকরির মিথ্যা আশ্বাসে টাকা নিলে বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন, 2013-এর ধারা 31 অনুযায়ী অনধিক 5 বছর কারাদণ্ড এবং অন্যূন 1 লক্ষ টাকা জরিমানাও হবে, আর ধারা 43 অনুযায়ী সরকার তদন্ত করে টাকা উদ্ধার করে ফেরত দিতে পারে। দেরি না করে থানায় অভিযোগ করুন; বিদেশে পাঠানোর কথা বলে টাকা নিলে BMET-তেও অভিযোগ করুন।",
      "checklist": [
-      "নিকট থানায় গিয়ে দালালের নাম, টাকার পরিমাণ ও প্রতারণার ঘটনা লিখে এফআইআর করুন",
-      "BMET বা জেলা কর্মসংস্থান অফিসে (DEMO) লিখিত অভিযোগ দিয়ে টাকা ফেরত চান",
-      "টাকা দেওয়ার রসিদ, ব্যাংক বা বিকাশ প্রমাণ, পাসপোর্ট কপি, ছবি ও কল রেকর্ড গুছিয়ে রাখুন",
+      "নিকট থানায় গিয়ে যে টাকা নিয়েছে তার নাম, টাকার পরিমাণ ও প্রতারণার ঘটনা লিখে এফআইআর করুন",
+      "বিদেশে পাঠানোর কথা বলে টাকা নিলে BMET বা জেলা কর্মসংস্থান অফিসে (DEMO) লিখিত অভিযোগ দিয়ে টাকা ফেরত চান",
+      "টাকা দেওয়ার রসিদ, ব্যাংক বা বিকাশ প্রমাণ, ছবি ও কল রেকর্ড গুছিয়ে রাখুন",
       "টাকার চাপ বা উকিলের খরচ নিয়ে চিন্তা থাকলে সরকারি ফ্রি আইনি সহায়তা 16699 নম্বরে কল করুন"
      ],
      "sourceIds": [
@@ -2549,7 +2549,7 @@
     },
     "en": {
      "understanding": "You lost money after being cheated through a bKash transaction.",
-     "answer": "You should report the fraudulent bKash transaction immediately to bKash customer care and file a written complaint at your local police station. Section 420 of the Penal Code 1860 punishes fraud and dishonestly inducing someone to deliver property with up to 7 years imprisonment and a fine. Speed is important because mobile financial service providers can sometimes freeze the disputed funds if notified quickly. Have you contacted bKash customer care yet to report the transaction ID?",
+     "answer": "You should report the fraudulent bKash transaction immediately to bKash customer care and file a written complaint at your local police station. Section 420 of the Penal Code 1860 punishes fraud and dishonestly inducing someone to deliver property with up to 7 years imprisonment and a fine. Speed is important because mobile financial service providers can sometimes freeze the disputed funds if notified quickly.",
      "checklist": [
       "Call bKash customer care or use their app support to report the fraudulent transaction and note down the transaction ID.",
       "Take clear screenshots of the bKash message, transaction details, and any chat history with the scammer.",
@@ -2607,7 +2607,7 @@
     },
     "en": {
      "understanding": "An unknown number keeps calling and abusing you.",
-     "answer": "You can take immediate legal action against someone making abusive or persistent nuisance calls. Section 70 of the Bangladesh Telecommunication Regulation Act, 2001 (Consolidated with 2026 Amendment) says that repeatedly making or attempting telecom calls without reasonable cause to annoy or cause harm carries up to 1 lakh BDT fine. If the calls include direct threats or abusive language, Section 69 and Section 66 of the same Act also apply, and Section 507 of the Penal Code penalizes anonymous criminal intimidation. Make sure to keep your call logs and records safe before taking the next steps. Are you able to see any part of the phone number or is it completely hidden?",
+     "answer": "You can take immediate legal action against someone making abusive or persistent nuisance calls. Section 70 of the Bangladesh Telecommunication Regulation Act, 2001 (Consolidated with 2026 Amendment) says that repeatedly making or attempting telecom calls without reasonable cause to annoy or cause harm carries up to 1 lakh BDT fine. If the calls include direct threats or abusive language, Section 69 and Section 66 of the same Act also apply, and Section 507 of the Penal Code penalizes anonymous criminal intimidation. Make sure to keep your call logs and records safe before taking the next steps.",
      "checklist": [
       "Take screenshots of the call logs, incoming call history, and note down the exact dates and times of the calls",
       "Go to your local police station and file a GD, a written record at the police station, detailing the abusive calls and saving a copy with the GD number",
@@ -2777,7 +2777,7 @@
    "answers": {
     "bn": {
      "understanding": "থানায় গিয়েও আপনার অভিযোগ না নেওয়ায় আপনি বিপদে পড়েছেন।",
-     "answer": "থানা আপনার মামলা নিতে অস্বীকার করতে পারে না, লিখিত অভিযোগ নিয়ে আবার যান ও রিসিভ কপি চান। ফৌজদারি কার্যবিধি, 1898-এর ধারা 154 বলছে, আমলযোগ্য অপরাধের খবর পেলে ওসি এফআইআর, মানে প্রথম তথ্য বিবরণী লিখতে বাধ্য। তবুও না নিলে পুলিশ সুপারের কাছে লিখিত দরখাস্ত দিন, আর সরাসরি জুডিশিয়াল ম্যাজিস্ট্রেট আদালতে সিআর মামলা করতে পারবেন। তবে সাধারণ হুমকি বা গালির মতো অধর্তব্য বিষয়ে এফআইআর নয়, জিডি হয়। আপনার সাথে ঠিক কী ঘটেছিল — মারামারি, চুরি, না শুধু হুমকি? এটা জানলে FIR হবে না GD হবে বলা যাবে।",
+     "answer": "থানা আপনার মামলা নিতে অস্বীকার করতে পারে না, লিখিত অভিযোগ নিয়ে আবার যান ও রিসিভ কপি চান। ফৌজদারি কার্যবিধি, 1898-এর ধারা 154 বলছে, আমলযোগ্য অপরাধের খবর পেলে ওসি এফআইআর, মানে প্রথম তথ্য বিবরণী লিখতে বাধ্য। তবুও না নিলে পুলিশ সুপারের কাছে লিখিত দরখাস্ত দিন, আর সরাসরি জুডিশিয়াল ম্যাজিস্ট্রেট আদালতে সিআর মামলা করতে পারবেন। তবে সাধারণ হুমকি বা গালির মতো অধর্তব্য বিষয়ে এফআইআর নয়, জিডি হয়।",
      "checklist": [
       "ঘটনার তারিখ, সময়, জায়গা ও জড়িতদের নাম লিখে 2 কপি দরখাস্ত নিয়ে থানায় গিয়ে ওসির কাছে জমা দিন",
       "থানা রিসিভ না দিলে পুলিশ সুপার বরাবর ডাকযোগে বা সরাসরি লিখিত অভিযোগ পাঠান",
@@ -2968,7 +2968,7 @@
     },
     "en": {
      "understanding": "You are worried because your brother was tortured in police custody.",
-     "answer": "When someone faces torture in custody, Section 4 of the Torture and Custodial Death (Prevention) Act, 2013 says that if a person complains before a court about being tortured, the judge must immediately record their statement and order an urgent medical examination by a registered physician. Section 15 of the same Act states that custodial torture carries a minimum of 5 years of rigorous imprisonment or a fine, plus compensation for the victim. For free government legal assistance, you can call the national legal aid helpline at 16699. Does your brother need to be taken to a hospital right now for his injuries?",
+     "answer": "When someone faces torture in custody, Section 4 of the Torture and Custodial Death (Prevention) Act, 2013 says that if a person complains before a court about being tortured, the judge must immediately record their statement and order an urgent medical examination by a registered physician. Section 15 of the same Act states that custodial torture carries a minimum of 5 years of rigorous imprisonment or a fine, plus compensation for the victim. For free government legal assistance, you can call the national legal aid helpline at 16699.",
      "checklist": [
       "Record the arresting police station, arresting officer identity, and exact date/time of apprehension.",
       "Demand that the arresting agency comply with the mandatory 24-hour statutory limit to present the detainee before a Magistrate.",
@@ -3288,7 +3288,7 @@
    "termination:papers": {
     "bn": {
      "understanding": "",
-     "answer": "অভিযোগের জন্য মূলত চাকরি আর বাদ দেওয়ার প্রমাণ লাগবে। শ্রম আইন, 2006-এর ধারা 33 বলছে, কারণ জানার 30 দিনের মধ্যে মালিকের কাছে রেজিস্ট্রি ডাকে লিখিত অভিযোগ পাঠাতে হবে, তাই ডাকের রসিদ রাখা জরুরি। মালিক 30 দিনে সিদ্ধান্ত না দিলে শ্রম আদালতে যাওয়া যায়, কোর্ট-ফি লাগে না। টাকা না থাকলে সরকারি আইনি সহায়তা 16699-তে ফোন করুন। আপনার কারখানা কি EPZ-এর ভেতরে? তাহলে কাগজ জমার জায়গা আলাদা।",
+     "answer": "অভিযোগের জন্য মূলত চাকরি আর বাদ দেওয়ার প্রমাণ লাগবে। শ্রম আইন, 2006-এর ধারা 33 বলছে, কারণ জানার 30 দিনের মধ্যে মালিকের কাছে রেজিস্ট্রি ডাকে লিখিত অভিযোগ পাঠাতে হবে, তাই ডাকের রসিদ রাখা জরুরি। মালিক 30 দিনে সিদ্ধান্ত না দিলে শ্রম আদালতে যাওয়া যায়, কোর্ট-ফি লাগে না। টাকা না থাকলে সরকারি আইনি সহায়তা 16699-তে ফোন করুন। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
      "checklist": [
       "নিয়োগপত্র, কারখানার আইডি কার্ড ও যোগদানের তারিখের প্রমাণ এক ফাইলে জমা করুন",
       "বেতন স্লিপ, হাজিরা বা ব্যাংক স্টেটমেন্টের কপি রাখুন",
@@ -3439,7 +3439,7 @@
    "theft_loss_gd:police_refuse": {
     "en": {
      "understanding": "",
-     "answer": "The law says that the police must record your complaint. Section 154 of the Code of Criminal Procedure 1898 makes it mandatory for the Officer-in-Charge (OC) to write down information about a crime like theft. If the local station refuses, you have a right to send your complaint in writing to the Superintendent of Police (SP) in your district. If that does not work, you can go directly to a Magistrate at the local court to file what is called a Complaint Register (C.R. Case) under Section 200 of the same law. Do you have a copy of the written complaint you tried to give them?",
+     "answer": "The law says that the police must record your complaint. Section 154 of the Code of Criminal Procedure 1898 makes it mandatory for the Officer-in-Charge (OC) to write down information about a crime like theft. If the local station refuses, you have a right to send your complaint in writing to the Superintendent of Police (SP) in your district. If that does not work, you can go directly to a Magistrate at the local court to file what is called a Complaint Register (C.R. Case) under Section 200 of the same law.",
      "checklist": [
       "Ask the Officer-in-Charge for the specific reason why they are refusing to take the FIR.",
       "Send a written application describing the theft to the Superintendent of Police (SP) via registered post.",
@@ -3501,7 +3501,7 @@
     },
     "en": {
      "understanding": "",
-     "answer": "No, you do not need a lawyer to file a GD or an FIR at the police station. The police are legally required to record your complaint under Section 44 of the Police Act 1861 without any charge. However, if the police do not take action or if the case goes to court later, you may want legal help. If you cannot afford a lawyer, you can call the free government legal aid helpline at 16699. Do you need help finding your nearest police station?",
+     "answer": "No, you do not need a lawyer to file a GD or an FIR at the police station. The police are legally required to record your complaint under Section 44 of the Police Act 1861 without any charge. However, if the police do not take action or if the case goes to court later, you may want legal help. If you cannot afford a lawyer, you can call the free government legal aid helpline at 16699.",
      "checklist": [
       "Go directly to your local police station to file your complaint.",
       "Give the police a written description of your stolen items.",
@@ -3518,7 +3518,7 @@
    "land_grabbing:papers": {
     "bn": {
      "understanding": "",
-     "answer": "জমি দখলের বিরুদ্ধে অভিযোগ করতে মূলত আপনার মালিকানা ও দখলের প্রমাণপত্র প্রয়োজন। ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, 2023-এর ধারা 2 এবং এর সতর্কবার্তা অনুযায়ী, আবেদনের সাথে জমির মূল দলিল, সর্বশেষ রেকর্ড বা খতিয়ান (যেমন আরএস বা বিএস), নামজারি বা মিউটেশন পর্চা এবং হালনাগাদ ভূমি উন্নয়ন কর বা খাজনা পরিশোধের দাখিলা জমা দিতে হয়। আপনি যদি উত্তরাধিকারসূত্রে মালিক হন, তবে ওয়ারিশন সনদও সাথে রাখবেন। এসব কাগজ আপনার দাবির সপক্ষে শক্তিশালী প্রমাণ হিসেবে কাজ করবে। আপনার কাছে কি জমির সর্বশেষ খতিয়ান বা পর্চাটি আছে?",
+     "answer": "জমি দখলের বিরুদ্ধে অভিযোগ করতে মূলত আপনার মালিকানা ও দখলের প্রমাণপত্র প্রয়োজন। ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, 2023-এর ধারা 2 এবং এর সতর্কবার্তা অনুযায়ী, আবেদনের সাথে জমির মূল দলিল, সর্বশেষ রেকর্ড বা খতিয়ান (যেমন আরএস বা বিএস), নামজারি বা মিউটেশন পর্চা এবং হালনাগাদ ভূমি উন্নয়ন কর বা খাজনা পরিশোধের দাখিলা জমা দিতে হয়। আপনি যদি উত্তরাধিকারসূত্রে মালিক হন, তবে ওয়ারিশন সনদও সাথে রাখবেন। এসব কাগজ আপনার দাবির সপক্ষে শক্তিশালী প্রমাণ হিসেবে কাজ করবে।",
      "checklist": [
       "জমির মূল দলিল এবং বায়া দলিলের (আগের মালিকদের দলিল) ফটোকপি সংগ্রহ করুন।",
       "সর্বশেষ জরিপের খতিয়ান (পর্চা) এবং নামজারি বা মিউটেশনের কাগজ গুছিয়ে রাখুন।",
@@ -3571,7 +3571,7 @@
    "land_grabbing:how_long": {
     "bn": {
      "understanding": "",
-     "answer": "হ্যাঁ, সময়সীমা আছে, তাই দেরি করবেন না। এক্সিকিউটিভ ম্যাজিস্ট্রেটের কাছে আবেদন পেলে 3 মাসের মধ্যে নিষ্পত্তি করে দখল ফিরিয়ে দেওয়ার নিয়ম, ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, 2023-এর ধারা 8 বলছে। আর মালিকানা প্রমাণ ছাড়া শুধু আগের দখল দেখিয়ে মামলা করতে হলে বেদখলের 6 মাসের মধ্যে করতে হয়। স্বত্ব প্রমাণ করে মামলায় সময় থাকে 12 বছর পর্যন্ত। আপনাকে কবে দখলচ্যুত করা হয়েছে? 6 মাস পার হয়েছে কিনা বোঝা দরকার।",
+     "answer": "হ্যাঁ, সময়সীমা আছে, তাই দেরি করবেন না। এক্সিকিউটিভ ম্যাজিস্ট্রেটের কাছে আবেদন পেলে 3 মাসের মধ্যে নিষ্পত্তি করে দখল ফিরিয়ে দেওয়ার নিয়ম, ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, 2023-এর ধারা 8 বলছে। আর মালিকানা প্রমাণ ছাড়া শুধু আগের দখল দেখিয়ে মামলা করতে হলে বেদখলের 6 মাসের মধ্যে করতে হয়। স্বত্ব প্রমাণ করে মামলায় সময় থাকে 12 বছর পর্যন্ত। 6 মাস পার হয়েছে কিনা বোঝা দরকার।",
      "checklist": [
       "বেদখলের তারিখ, সময় ও প্রত্যক্ষদর্শীর নাম লিখে রাখুন",
       "দলিল, খতিয়ান, খাজনার রসিদের কপি নিয়ে এক্সিকিউটিভ ম্যাজিস্ট্রেটের কাছে দখল ফেরতের আবেদন করুন",
@@ -3588,7 +3588,7 @@
     },
     "en": {
      "understanding": "",
-     "answer": "Act quickly. For the magistrate route, Section 8 of the Land Crime Prevention and Redress Act, 2023 says the Executive Magistrate, meaning the local admin officer with judicial power, must finish your case within 3 months after hearing both sides and visiting the land. If you choose the civil court shortcut that needs no proof of ownership, you must file within 6 months of losing possession, while a full ownership case allows 12 years. Delay can close the faster options. If cost is a worry, call free legal aid at 16699. When did you lose possession? It decides which option is still open.",
+     "answer": "Act quickly. For the magistrate route, Section 8 of the Land Crime Prevention and Redress Act, 2023 says the Executive Magistrate, meaning the local admin officer with judicial power, must finish your case within 3 months after hearing both sides and visiting the land. If you choose the civil court shortcut that needs no proof of ownership, you must file within 6 months of losing possession, while a full ownership case allows 12 years. Delay can close the faster options. If cost is a worry, call free legal aid at 16699.",
      "checklist": [
       "Write the date you lost possession and keep any proof of your earlier possession",
       "File a written application to the Executive Magistrate asking for restoration of possession",
@@ -3660,7 +3660,7 @@
    "dowry_violence:papers": {
     "en": {
      "understanding": "",
-     "answer": "To apply for a court protection order, you should collect any available medical papers from hospital visits, photographs of injuries, text messages or call records of threats, and your national identity card. Section 11 of the Domestic Violence (Prevention and Protection) Act, 2010 says that victims can apply to the Judicial Magistrate for an immediate protection order. Having these documents helps the court understand the situation quickly. If you need a free lawyer or further advice, you can call the government legal aid helpline at 16699. Do you currently have any medical papers or injury photographs ready?",
+     "answer": "To apply for a court protection order, you should collect any available medical papers from hospital visits, photographs of injuries, text messages or call records of threats, and your national identity card. Section 11 of the Domestic Violence (Prevention and Protection) Act, 2010 says that victims can apply to the Judicial Magistrate for an immediate protection order. Having these documents helps the court understand the situation quickly. If you need a free lawyer or further advice, you can call the government legal aid helpline at 16699.",
      "checklist": [
       "Collect any medical prescriptions, hospital admission slips, or injury photographs",
       "Save screenshots of threatening text messages, call logs, or voice recordings if available",
@@ -3695,7 +3695,7 @@
     },
     "en": {
      "understanding": "",
-     "answer": "If the police station refuses to record your case, you can send a written complaint by post to the Superintendent of Police or file a direct complaint case before the Judicial Magistrate. Section 154 of the Code of Criminal Procedure 1898 requires the police to record information for a cognizable offence, and Section 25A of the Prevention of Women and Children Repression Act 2000 states that police cannot refuse a woman's complaint by claiming it happened outside their station area. If you need free legal help, call the national legal aid helpline at 16699. Are you able to submit your written complaint directly to the court magistrate?",
+     "answer": "If the police station refuses to record your case, you can send a written complaint by post to the Superintendent of Police or file a direct complaint case before the Judicial Magistrate. Section 154 of the Code of Criminal Procedure 1898 requires the police to record information for a cognizable offence, and Section 25A of the Prevention of Women and Children Repression Act 2000 states that police cannot refuse a woman's complaint by claiming it happened outside their station area. If you need free legal help, call the national legal aid helpline at 16699.",
      "checklist": [
       "Write down a detailed description of what happened, including dates, times, and names of witnesses.",
       "Go to the police station in person and request the Officer-in-Charge to record your FIR or complaint.",
@@ -3730,7 +3730,7 @@
    "dowry_violence:lawyer": {
     "bn": {
      "understanding": "",
-     "answer": "আদালতে মামলা করার জন্য বা আইনি প্রক্রিয়া সঠিকভাবে পরিচালনা করার জন্য উকিল বা আইনজীবী রাখা খুবই দরকারি, তবে আপনি চাইলে নিজেই ট্রাইব্যুনাল বা ম্যাজিস্ট্রেটের কাছে আবেদন করতে পারেন। আইনি সহায়তার জন্য আপনি বিনা খরচে সরকারি আইনগত সহায়তা পেতে পারেন, যার জন্য 16699 নম্বরে যোগাযোগ করতে পারেন। জরুরি সহায়তার জন্য 999 নম্বরে ফোন করতে পারেন। আপনার কি কোনো আইনজীবী বা আইনি সহায়তার মাধ্যমে মামলা করার সামর্থ্য আছে?",
+     "answer": "আদালতে মামলা করার জন্য বা আইনি প্রক্রিয়া সঠিকভাবে পরিচালনা করার জন্য উকিল বা আইনজীবী রাখা খুবই দরকারি, তবে আপনি চাইলে নিজেই ট্রাইব্যুনাল বা ম্যাজিস্ট্রেটের কাছে আবেদন করতে পারেন। আইনি সহায়তার জন্য আপনি বিনা খরচে সরকারি আইনগত সহায়তা পেতে পারেন, যার জন্য 16699 নম্বরে যোগাযোগ করতে পারেন। জরুরি সহায়তার জন্য 999 নম্বরে ফোন করতে পারেন।",
      "checklist": [
       "জরুরি প্রয়োজনে বা বিপদে পড়লে 999 নম্বরে কল করুন",
       "বিনামূল্যে আইনি পরামর্শ ও সহায়তার জন্য 16699 নম্বরে ফোন করুন",
@@ -3796,7 +3796,7 @@
    "maintenance_dower:police_refuse": {
     "en": {
      "understanding": "",
-     "answer": "If the police refuse to record your complaint or FIR (First Information Report, a written record of a serious crime made at the police station), you can take several steps. Section 154 of the Code of Criminal Procedure says that the police station must record an FIR when told about a serious crime. If they refuse, you can send a written complaint by post to the Superintendent of Police, or file a direct case before the Judicial Magistrate. If you cannot afford a lawyer, call the free government legal aid helpline at 16699. Does your complaint involve a cyber-related offense, or is it a general criminal matter?",
+     "answer": "If the police refuse to record your complaint or FIR (First Information Report, a written record of a serious crime made at the police station), you can take several steps. Section 154 of the Code of Criminal Procedure says that the police station must record an FIR when told about a serious crime. If they refuse, you can send a written complaint by post to the Superintendent of Police, or file a direct case before the Judicial Magistrate. If you cannot afford a lawyer, call the free government legal aid helpline at 16699.",
      "checklist": [
       "Write down all details of the incident, including dates, times, and names of witnesses.",
       "Go to the police station again and calmly ask the officer in charge to record your complaint as an FIR under Section 154 of the Code of Criminal Procedure.",
@@ -3926,23 +3926,6 @@
      "sourceIds": [
       "crpc-154",
       "cyber-prot-40"
-     ],
-     "origin": "online_meta",
-     "handChecked": false,
-     "humanReview": "pending human review"
-    }
-   },
-   "cyber_blackmail:how_long": {
-    "bn": {
-     "understanding": "",
-     "answer": "এই ধরনের সাইবার অপরাধের মামলা করার জন্য সুনির্দিষ্ট কোনো কড়াকড়ি বা স্বল্পসময়ের সময়সীমা আইনে বাধা নেই, তবে যত দ্রুত সম্ভব থানায় গিয়ে লিখিত অভিযোগ বা এজাহার দায়ের করা উচিত। পর্নোগ্রাফি নিয়ন্ত্রণ আইন, 2012-এর ধারা 8 অনুযায়ী অপরাধের প্রমাণ সংগ্রহের পর যত দ্রুত পদক্ষেপ নেওয়া যায়, ততই অপরাধীকে ধরা সহজ হয় এবং প্রমাণ নষ্ট হওয়ার ঝুঁকি কমে। বিচার প্রক্রিয়া কতদিন চলবে তা অপরাধের গুরুত্ব ও আদালতের ওপর নির্ভর করে।",
-     "checklist": [
-      "হুমকিদাতা ও চ্যাটের সমস্ত স্ক্রিনশট এবং অডিও-ভিডিও রেকর্ড নিরাপদ রাখুন",
-      "স্থানীয় থানায় গিয়ে দ্রুত একটি লিখিত অভিযোগ বা এজাহার দায়ের করুন",
-      "প্রয়োজনে সাইবার ক্রাইম উইং বা পুলিশের সহায়তা নিন"
-     ],
-     "sourceIds": [
-      "pornography-8"
      ],
      "origin": "online_meta",
      "handChecked": false,
@@ -4243,7 +4226,7 @@
     },
     "en": {
      "understanding": "",
-     "answer": "You need a lawyer to file a cheque dishonour case because the legal process requires drafting a formal written complaint and presenting evidence in court under Section 141 of the Negotiable Instruments Act 1881. If you cannot afford a private lawyer, you can contact the free government legal aid helpline at 16699 for assistance. Would you like to know how much time you have to file the case?",
+     "answer": "You need a lawyer to file a cheque dishonour case because the legal process requires drafting a formal written complaint and presenting evidence in court under Section 141 of the Negotiable Instruments Act 1881. If you cannot afford a private lawyer, you can contact the free government legal aid helpline at 16699 for assistance.",
      "checklist": [
       "Consult a lawyer who handles criminal or banking cases in court",
       "Call the free government legal aid helpline at 16699 if you need free assistance",
@@ -4260,11 +4243,11 @@
    "arrest_bail:papers": {
     "bn": {
      "understanding": "",
-     "answer": "আপনার ভাইয়ের মুক্তির জন্য কোনো নির্দিষ্ট ফরমের কাগজের চেয়ে আইনজীবীর মাধ্যমে আদালতে দেওয়া লিখিত আবেদন বা হ্যাবিয়াস কর্পাস আবেদন বেশি জরুরি। সংবিধানের ধারা 33 অনুযায়ী গ্রেপ্তারকৃত ব্যক্তিকে গ্রেপ্তারের কারণ জানানো এবং আইনজীবী বা আত্মীয়ের সঙ্গে যোগাযোগের সুযোগ দেওয়া বাধ্যতামূলক। ফৌজদারি কার্যবিধি ধারা 61 অনুযায়ী 24 ঘণ্টার বেশি থানায় আটকে রাখা সম্পূর্ণ বেআইনি। আপনার ভাইয়ের পক্ষে আদালতে জরুরি শুনানির জন্য তার জাতীয় পরিচয়পত্র বা জন্মনিবন্ধনের কপি, পরিবারের সদস্যদের পরিচয়পত্র, এবং তার নামে কোনো মিথ্যা বা পূর্বের মামলা থাকলে তার বিবরণ সংগ্রহ করে আইনজীবীকে দিতে হবে। আপনার কোনো আইনজীবী নিয়োগে আর্থিক সামর্থ্য না থাকলে জাতীয় আইনগত সহায়তা হেল্পলাইন 16699 নম্বরে যোগাযোগ করে বিনামূল্যে সরকারি আইনি সহায়তা নিতে পারেন।",
+     "answer": "গ্রেপ্তার হওয়া ব্যক্তির জন্য কোনো নির্দিষ্ট ফরমের চেয়ে আইনজীবীর মাধ্যমে আদালতে দেওয়া লিখিত আবেদন বেশি জরুরি। সংবিধানের অনুচ্ছেদ 33 অনুযায়ী গ্রেপ্তারকৃত ব্যক্তিকে গ্রেপ্তারের কারণ জানাতে হবে এবং তার পছন্দের আইনজীবীর সঙ্গে পরামর্শের সুযোগ দিতে হবে। ফৌজদারি কার্যবিধির ধারা 61 অনুযায়ী ম্যাজিস্ট্রেটের আদেশ ছাড়া 24 ঘণ্টার বেশি আটকে রাখা যায় না। আইনজীবীর জন্য তার জাতীয় পরিচয়পত্র বা জন্মনিবন্ধনের কপি, আপনার নিজের পরিচয়পত্র, এবং তার নামে আগের কোনো মামলা থাকলে তার বিবরণ গুছিয়ে রাখুন। আইনজীবী নিয়োগের সামর্থ্য না থাকলে 16699 নম্বরে যোগাযোগ করে বিনামূল্যে সরকারি আইনি সহায়তা নিতে পারেন।",
      "checklist": [
-      "ভাইয়ের জাতীয় পরিচয়পত্র বা জন্মনিবন্ধন সনদের কপি সংগ্রহ করুন",
-      "পরিবারের সদস্য হিসেবে আপনার নিজের জাতীয় পরিচয়পত্র সাথে রাখুন",
-      "থানায় বা আদালতে দেওয়ার জন্য আইনজীবীর সাথে কথা বলে দরখাস্ত বা ওকালতনামা প্রস্তুত করুন"
+      "গ্রেপ্তার হওয়া ব্যক্তির জাতীয় পরিচয়পত্র বা জন্মনিবন্ধন সনদের কপি সংগ্রহ করুন",
+      "আপনার নিজের জাতীয় পরিচয়পত্র সাথে রাখুন",
+      "আইনজীবীর সাথে কথা বলে দরখাস্ত ও ওকালতনামা প্রস্তুত করুন"
      ],
      "sourceIds": [
       "constitution-33",
@@ -4272,7 +4255,7 @@
       "legalaid-16"
      ],
      "origin": "online_meta",
-     "handChecked": false,
+     "handChecked": true,
      "humanReview": "pending human review"
     },
     "en": {
@@ -4362,7 +4345,7 @@
     },
     "en": {
      "understanding": "",
-     "answer": "Government legal aid is entirely free for citizens who cannot afford a private lawyer. Under Section 16 of the Legal Aid Services Act 2000, eligible citizens can receive free legal counsel, lawyer fees, and court costs through the National Legal Aid Services. You can call the toll-free national legal aid helpline 16699, which operates 24/7. This service covers your district legal aid office, where you can apply for a panel attorney without paying any fees. Is your family member currently held at a police station or already sent to court?",
+     "answer": "Government legal aid is entirely free for citizens who cannot afford a private lawyer. Under Section 16 of the Legal Aid Services Act 2000, eligible citizens can receive free legal counsel, lawyer fees, and court costs through the National Legal Aid Services. You can call the toll-free national legal aid helpline 16699, which operates 24/7. This service covers your district legal aid office, where you can apply for a panel attorney without paying any fees.",
      "checklist": [
       "Call the free national legal aid helpline at 16699",
       "Visit your local District Legal Aid Office located at the District Judge Court premises",
@@ -4395,7 +4378,7 @@
     },
     "en": {
      "understanding": "",
-     "answer": "Yes, having a lawyer is very important because Article 33 of the Constitution of the People's Republic of Bangladesh gives every arrested person the right to consult and be defended by a lawyer of their choice. A lawyer will help present your brother's case properly before the Magistrate, ensure his rights are protected, and apply for bail if the detention is unlawful. If you cannot afford a private lawyer, Section 16 of the Legal Aid Services Act 2000 lets you get free government legal aid and panel attorney services by calling the toll-free national legal aid helpline 16699. Would you like to know how to contact the nearest District Legal Aid Office?",
+     "answer": "Yes, having a lawyer is very important because Article 33 of the Constitution of the People's Republic of Bangladesh gives every arrested person the right to consult and be defended by a lawyer of their choice. A lawyer will help present your brother's case properly before the Magistrate, ensure his rights are protected, and apply for bail if the detention is unlawful. If you cannot afford a private lawyer, Section 16 of the Legal Aid Services Act 2000 lets you get free government legal aid and panel attorney services by calling the toll-free national legal aid helpline 16699.",
      "checklist": [
       "Call the toll-free national legal aid helpline 16699 for free government legal assistance and advice.",
       "Arrange for a private lawyer or a free government panel lawyer to represent your brother.",

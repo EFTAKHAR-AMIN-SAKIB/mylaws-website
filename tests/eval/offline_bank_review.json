@@ -221,8 +221,17 @@
    "answerHash": "3c848b9c2bd1e63c"
   },
   "expired_product:bn": {
-   "decision": "keep",
-   "note": "CRPA s.51 up to 1 year or Tk 50,000, Food Safety Act s.29, 30-day limit (s.60), 25% reward (s.76). Correct.",
+   "decision": "fix",
+   "note": "Earlier hand-check: CRPA s.51 up to 1 year or Tk 50,000, Food Safety Act s.29, 30-day limit (s.60), 25% reward (s.76). Correct. | Answer correct (s.51, s.60 30 days, 25% of the fine; food-safety s.29 named for food). D3 Bangla hand-check (cons-19): shown to an expired-medicine question, the understanding said 'food' and a step said 'if you fell ill after eating the food'. Made general.",
+   "fixed": {
+    "understanding": "দোকান থেকে মেয়াদ পেরিয়ে যাওয়া পণ্য কিনে আপনি নিশ্চয়ই দুশ্চিন্তায় আছেন।",
+    "checklist": [
+     "ক্যাশ মেমো, প্যাকেট ও মেয়াদের তারিখের পরিষ্কার ছবি তুলে রেখে দিন",
+     "16121 নম্বরে ফোন করে বা নিকটস্থ ভোক্তা অধিদপ্তর কার্যালয়ে লিখিত অভিযোগ দিন",
+     "কেনার তারিখ থেকে 30 দিন পার হওয়ার আগেই অভিযোগ জমা দিন",
+     "খাবার বা ওষুধ খেয়ে অসুস্থ হলে ডাক্তারের কাগজ সংরক্ষণ করে অধিদপ্তরকে জানান"
+    ]
+   },
    "answerHash": "ebbb95eeabf3a55c"
   },
   "expired_product:en": {
@@ -298,8 +307,17 @@
    "answerHash": "571956d25aaf5c96"
   },
   "job_fraud:bn": {
-   "decision": "keep",
-   "note": "Overseas Employment Act s.31 up to 5 years and at least Tk 1 lakh, Penal Code s.420, s.43 recovery; thana and BMET. Correct; the pipeline marked status 'unsupported' but the content is grounded, so the hand-check admits it.",
+   "decision": "fix",
+   "note": "Earlier hand-check: Overseas Employment Act s.31 up to 5 years and at least Tk 1 lakh, Penal Code s.420, s.43 recovery; thana and BMET. Correct; the pipeline marked status 'unsupported' but the content is grounded, so the hand-check admits it. | Law correct for the canonical question (a broker promising work abroad), but the bank answer is also matched for local job fraud (D3 crime-12), where it sent the user to BMET under the migration act. Now: Penal Code s.420 first (applies to both); the migration act s.31/s.43 and BMET only 'if it was a promise of work abroad'.",
+   "fixed": {
+    "answer": "হ্যাঁ, এটা প্রতারণা ও আইনে শাস্তিযোগ্য অপরাধ। দণ্ডবিধির ধারা 420 অনুযায়ী প্রতারণা করে টাকা নিলে 7 বছর পর্যন্ত কারাদণ্ড হতে পারে। বিদেশে চাকরির মিথ্যা আশ্বাসে টাকা নিলে বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন, 2013-এর ধারা 31 অনুযায়ী অনধিক 5 বছর কারাদণ্ড এবং অন্যূন 1 লক্ষ টাকা জরিমানাও হবে, আর ধারা 43 অনুযায়ী সরকার তদন্ত করে টাকা উদ্ধার করে ফেরত দিতে পারে। দেরি না করে থানায় অভিযোগ করুন; বিদেশে পাঠানোর কথা বলে টাকা নিলে BMET-তেও অভিযোগ করুন।",
+    "checklist": [
+     "নিকট থানায় গিয়ে যে টাকা নিয়েছে তার নাম, টাকার পরিমাণ ও প্রতারণার ঘটনা লিখে এফআইআর করুন",
+     "বিদেশে পাঠানোর কথা বলে টাকা নিলে BMET বা জেলা কর্মসংস্থান অফিসে (DEMO) লিখিত অভিযোগ দিয়ে টাকা ফেরত চান",
+     "টাকা দেওয়ার রসিদ, ব্যাংক বা বিকাশ প্রমাণ, ছবি ও কল রেকর্ড গুছিয়ে রাখুন",
+     "টাকার চাপ বা উকিলের খরচ নিয়ে চিন্তা থাকলে সরকারি ফ্রি আইনি সহায়তা 16699 নম্বরে কল করুন"
+    ]
+   },
    "answerHash": "af624e710bbeefdd"
   },
   "job_fraud:en": {
@@ -363,20 +381,31 @@
   },
   "lost_phone_nid_gd:bn": {
    "decision": "fix",
-   "note": "Checklist step 3 had the parties reversed (told the citizen to give the duty officer a copy); the citizen collects the stamped copy. Fixed.",
+   "note": "Earlier hand-check: Checklist step 3 had the parties reversed (told the citizen to give the duty officer a copy); the citizen collects the stamped copy. Fixed. | Earlier fix kept. D3 Bangla hand-check (rights-10): the intent covers a lost phone or NID, but the text was about a phone only, so a lost-NID question was told to bring the IMEI and 'your identity card'. Now covers both. CrPC s.155 sentence reworded: it is about information on non-cognizable matters, not 'lost things as an offence'.",
    "fixed": {
+    "understanding": "আপনার মোবাইল ফোন বা জাতীয় পরিচয়পত্র হারিয়ে গেছে, তাই আপনি সাধারণ ডায়েরি (জিডি) করতে চান।",
+    "answer": "প্রথমে নিকটস্থ থানায় যান এবং জিডি ফরম পূরণ করুন; কী হারিয়েছে তার বিবরণ দিন: ফোন হলে IMEI নম্বর ও ক্রয় রসিদ, জাতীয় পরিচয়পত্র হলে তার নম্বর বা ফটোকপি থাকলে সেটি। পুলিশ আইন, ধারা 44‑এ বলা আছে যে থানা বা অনলাইন সাইটে বিনামূল্যে জিডি করা নাগরিকের অধিকার। ফৌজদারি কার্যবিধি, ধারা 155 অনুযায়ী অ-আমলযোগ্য বিষয়ের তথ্য থানায় নথিভুক্ত হয় এবং তদন্তের জন্য ম্যাজিস্ট্রেটের আদেশ লাগে। চুরি হয়েছে বলে সন্দেহ হলে এফআইআর করা যেতে পারে।",
     "checklist": [
-     "থানায় গিয়ে জিডি ফরমে ফোনের IMEI, ক্রয় রসিদ ও পরিচয়পত্র দিয়ে আবেদন করুন",
-     "ফরমে আপনার নাম, ঠিকানা, ফোনের মডেল ও হারানোর তারিখ লিখে স্বাক্ষর করুন",
-     "ডিউটি অফিসারের কাছ থেকে জিডি নম্বরসহ সিলযুক্ত কপি নিন এবং নিজের কাছে রাখুন",
-     "চাইলে একই তথ্য দিয়ে অনলাইনেও জিডি করতে পারেন"
+     "থানায় গিয়ে জিডি ফরম পূরণ করুন, অথবা অনলাইনে জিডি করুন",
+     "ফরমে আপনার নাম, ঠিকানা, কী হারিয়েছে এবং কবে কোথায় হারিয়েছে লিখে স্বাক্ষর করুন",
+     "ফোন হলে IMEI নম্বর ও ক্রয় রসিদ, জাতীয় পরিচয়পত্র হলে তার নম্বর বা ফটোকপি (থাকলে) সঙ্গে নিন",
+     "ডিউটি অফিসারের কাছ থেকে জিডি নম্বরসহ সিলযুক্ত কপি নিন এবং নিজের কাছে রাখুন"
     ]
    },
    "answerHash": "7e406767d80aca48"
   },
   "lost_phone_nid_gd:en": {
-   "decision": "keep",
-   "note": "Police Act s.44 GD, CrPC s.155, Penal Code s.379 theft up to 3 years (for the thief, conditional on theft). Correct.",
+   "decision": "fix",
+   "note": "Earlier hand-check: Police Act s.44 GD, CrPC s.155, Penal Code s.379 theft up to 3 years (for the thief, conditional on theft). Correct. | Answer correct for a phone (Police Act s.44 GD, s.379 if stolen). Same issue as the Bangla: the intent also covers a lost NID, so the understanding and step 2 now cover both. Closing question removed by the build.",
+   "fixed": {
+    "understanding": "Losing your phone or ID card is stressful.",
+    "checklist": [
+     "Go to the police station covering the area where you lost it, or visit the online GD portal",
+     "Write your name and what you lost (for a phone: brand, model, IMEI and SIM number; for an NID card: its number if you have it), and where and when you lost it",
+     "Collect the stamped duplicate copy with your official GD entry number from the Duty Officer",
+     "If it was stolen, tell the police and ask to file an FIR; for a phone, also block your SIM and handset"
+    ]
+   },
    "answerHash": "d91b30e59d45f11a"
   },
   "maintenance_wife:bn": {
@@ -693,6 +722,76 @@
    "decision": "keep",
    "note": "Regenerated on pass 5: no lawyer needed to report; s.8(2) 5 years and 2 lakh; 16699 legal aid. Correct.",
    "answerHash": "4440633155ce2887"
+  },
+  "wages_unpaid:bn": {
+   "decision": "fix",
+   "note": "D3 Bangla hand-check (work-15): the bank answer is shown for any unpaid or cut wages, but its understanding and first step said '3 months' (from the canonical question), and the model repeated it to a worker who never said so. Made general. The closing EPZ question becomes a statement in the build.",
+   "fixed": {
+    "understanding": "বেতন না পেয়ে আপনি খুব চাপে আছেন।",
+    "checklist": [
+     "মালিককে লিখিতভাবে বকেয়া বেতনের হিসাব দিয়ে 7 দিনের মধ্যে পরিশোধ চান ও রিসিভ কপি রাখুন",
+     "নিয়োগপত্র, হাজিরা, বেতন স্লিপ ও মালিকের সাথে কথার প্রমাণ গুছিয়ে ফটোকপি রাখুন",
+     "কাগজ নিয়ে DIFE-তে অভিযোগ করুন বা হেল্পলাইন 16104-এ ফোন করে মধ্যস্থতা চান",
+     "মীমাংসা না হলে 12 মাস শেষের আগে শ্রম আদালতে বকেয়া ও ক্ষতিপূরণের আবেদন করুন",
+     "টাকা দিয়ে উকিল রাখতে না পারলে সরকারি বিনামূল্যে আইনি সাহায্যের 16699 নম্বরে ফোন করুন"
+    ]
+   },
+   "answerHash": "7ab41a316e039ce4"
+  },
+  "wages_unpaid:en": {
+   "decision": "fix",
+   "note": "Same as the Bangla: the understanding said 'for three months', which only fits the canonical question. Made general. Law correct (s.123, s.132, s.133, DIFE, 16699).",
+   "fixed": {
+    "understanding": "Your employer has not paid your salary."
+   },
+   "answerHash": "376787e7fb9d9c76"
+  },
+  "termination_no_notice:en": {
+   "decision": "fix",
+   "note": "Correct on s.26 notice and compensation, but it ended with two questions back to the user ('Are you permanent and was your workplace outside an EPZ? That decides where to complain.'), which an offline answer cannot take. Replaced with a statement.",
+   "fixed": {
+    "answer": "You still have rights even without notice. Your employer must give written notice or pay wages for that notice period, plus extra compensation if you are permanent. Section 26 of the Labour Act 2006 says a permanent monthly-paid worker gets 120 days notice or pay, others get 60, 30 or 14 days by type, and a permanent worker also gets 30 days wages for each full year of service or gratuity, whichever is more. You can complain if this pay was denied or firing was for union work or bad motive. If your workplace is inside an EPZ, different rules and a different complaint office apply."
+   },
+   "answerHash": "f7e4c0fb19243162"
+  },
+  "second_marriage:bn": {
+   "decision": "fix",
+   "note": "D3 Bangla hand-check (fam-05): 'আর তখন আপনার পুরো দেনমোহর সাথে সাথে দিতে হয়' reads as 'you must pay your full dower at once' to the wife; under MFLO s.6(5) the husband must pay it. Now names the husband. The offence is marrying without the Arbitration Council's permission (s.6), so the first sentence says that rather than 'without your permission'. Closing question removed.",
+   "fixed": {
+    "answer": "হ্যাঁ, সালিশি কাউন্সিলের অনুমতি ছাড়া দ্বিতীয় বিয়ে আইন ভঙ্গ। মুসলিম পারিবারিক আইন অধ্যাদেশ, 1961-এর ধারা 6 বলছে, বর্তমান স্ত্রী থাকতে সালিশি কাউন্সিল, মানে ইউনিয়ন পরিষদ বা সিটি করপোরেশনের লিখিত অনুমতি ছাড়া দ্বিতীয় বিয়ে করা দণ্ডনীয় অপরাধ, আর তখন স্বামীকে আপনার পুরো দেনমোহর সাথে সাথে পরিশোধ করতে হয়। আপনি ম্যাজিস্ট্রেট আদালতে মামলা, পারিবারিক আদালতে দেনমোহর-ভরণপোষণ বা তালাক চাইতে পারেন। টাকার সমস্যা হলে 16699 নম্বরে ফ্রি আইনি সহায়তা পাবেন।"
+   },
+   "answerHash": "36b21e0772a4bac5"
+  },
+  "second_marriage:en": {
+   "decision": "fix",
+   "note": "Answer correct (s.6: Arbitration Council permission; dower at once and imprisonment on the husband). Checklist step 2 told the wife to apply to form an Arbitration Council, which is the husband's application under s.6; now: check whether the Council gave permission. Closing question removed by the build.",
+   "fixed": {
+    "checklist": [
+     "Collect your marriage document, known as the kabinnama, and any evidence of the second marriage.",
+     "Check at the Union Parishad or City Corporation office whether the Arbitration Council gave permission for the second marriage.",
+     "Consider filing a criminal case before the Magistrate Court if the legal conditions are met.",
+     "Call the free government legal aid helpline at 16699 for guidance if you need free legal support."
+    ]
+   },
+   "answerHash": "af370ffa57a8bf52"
+  },
+  "cyber_blackmail:how_long:bn": {
+   "decision": "drop",
+   "note": "D3 Bangla hand-check: says 'under s.8 of the Pornography Control Act, the sooner you act after collecting evidence the better'; s.8 says nothing about timing. No source for a time limit, so not a bank answer; the app shows the honest 'no verified answer' note with the main answer.",
+   "answerHash": "16a0347f3d8f8f4d"
+  },
+  "arrest_bail:papers:bn": {
+   "decision": "fix",
+   "note": "D3 Bangla hand-check (fu-arrest_bail-papers-bn, shown as the bank fallback): attributed 'contact with a relative' to Art. 33 (it gives the right to be told the grounds and to consult a lawyer of choice), named habeas corpus without a source, and said 'your brother' (the flow covers any relative). Rewritten to what Art. 33 and CrPC s.61 say, neutral person.",
+   "fixed": {
+    "answer": "গ্রেপ্তার হওয়া ব্যক্তির জন্য কোনো নির্দিষ্ট ফরমের চেয়ে আইনজীবীর মাধ্যমে আদালতে দেওয়া লিখিত আবেদন বেশি জরুরি। সংবিধানের অনুচ্ছেদ 33 অনুযায়ী গ্রেপ্তারকৃত ব্যক্তিকে গ্রেপ্তারের কারণ জানাতে হবে এবং তার পছন্দের আইনজীবীর সঙ্গে পরামর্শের সুযোগ দিতে হবে। ফৌজদারি কার্যবিধির ধারা 61 অনুযায়ী ম্যাজিস্ট্রেটের আদেশ ছাড়া 24 ঘণ্টার বেশি আটকে রাখা যায় না। আইনজীবীর জন্য তার জাতীয় পরিচয়পত্র বা জন্মনিবন্ধনের কপি, আপনার নিজের পরিচয়পত্র, এবং তার নামে আগের কোনো মামলা থাকলে তার বিবরণ গুছিয়ে রাখুন। আইনজীবী নিয়োগের সামর্থ্য না থাকলে 16699 নম্বরে যোগাযোগ করে বিনামূল্যে সরকারি আইনি সহায়তা নিতে পারেন।",
+    "checklist": [
+     "গ্রেপ্তার হওয়া ব্যক্তির জাতীয় পরিচয়পত্র বা জন্মনিবন্ধন সনদের কপি সংগ্রহ করুন",
+     "আপনার নিজের জাতীয় পরিচয়পত্র সাথে রাখুন",
+     "আইনজীবীর সাথে কথা বলে দরখাস্ত ও ওকালতনামা প্রস্তুত করুন"
+    ]
+   },
+   "answerHash": "7759bc940ed7cb5f"
   }
  }
 }

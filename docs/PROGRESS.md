@@ -630,6 +630,93 @@ New mission: MyLaws answers offline with an on-device model, layered — the mod
 - Tests: `npm test` 790 passed (+6 online wiring tests: a "you may be fined" answer is rejected and retried, the judge's verdict rejects, an unreachable judge keeps the rules' verdict). `flutter test` 261 passed, 2 skipped; `flutter analyze` clean; `tsc` clean.
 - Limits: the rules catch the patterns seen so far, not every possible error; the Bangla reading of which answers are wrong is mine, not a native speaker's or a lawyer's.
 
+### 18. Phase D2/D3 — offline answer bank, guided flows, layered model (2026-12-06)
+
+**Result: the bank and guided flows ship offline; the on-device model is still not offered.** Gemma 4 E2B adapting verified bank answers passed every automatic check 78 times out of 81, but the hand-check of the final shown answers found meaning errors in both languages, and the bar is zero. `OnDeviceModels.gemma4E2b.offered` stays `false`.
+
+- **Questions** (`tests/eval/offline_bank_questions.json`, `8f7f141`):
+  - 52 problem intents in 7 categories, 10 of them guided flows.
+  - 535 phrasings: 182 Bangla, 182 Banglish, 171 English.
+  - 5 follow-up types: papers, police refuse, how long, cost, lawyer.
+  - Held-out sets, never indexed: `offline_bank_holdout.json` (109 rewordings plus 10 that must not match) and `offline_bank_holdout2.json` (55, written after tuning).
+- **Bank generation:** the website's online pipeline answered all 204 bank questions in both languages, with the meaning judge on (`offline_bank_generate.test.ts`).
+  - 194 answers are model-written (`online_meta`); 10 are the rule-based fallback.
+  - The build (`offline_bank_build.test.ts`) re-runs grounding and every meaning check against the cited sources and drops off-topic sources.
+  - It now also checks the language of every part and every sentence, and removes closing questions to the user (see the next bullet).
+- **The online answer's closing question:** 36 bank answers ended with a question to the user (the Phase B "one caring question"), such as "Is your factory inside an EPZ?". Offline nobody can take the reply, so the build removes these questions. A question about EPZ becomes a statement that EPZ workplaces have different rules and a different complaint office.
+- **Hand-check** (`tests/eval/offline_bank_review.json`): 112 developer reviews, each tied to a hash of the exact text judged, so a regenerated answer counts as unreviewed again.
+  - Decisions: 67 keep, 33 fix, 12 drop.
+  - Fixes include:
+    - a police duty given to the family
+    - habeas corpus sent to a magistrate
+    - "the bail hearing" said to a theft victim
+    - checklists copied from another problem
+    - Bangla checklists in English answers
+    - a relative's or a problem's specifics (brother, 3 months, food) left in answers that are shown for any relative or product
+  - Every answer is in `docs/offline_bank_review.csv`, marked "pending human review". This is not a lawyer's or a native speaker's review.
+- **Bank:** 169 of 204 answers, with 47 intents covered in both languages. Of the 169, 100 are hand-checked.
+  - Three intents have no answer in either language: inheritance share, rent eviction and loan not returned. The online answers cited no source, and the English inheritance answer was legally wrong (see below).
+  - A flow follow-up with no bank answer gets an honest note ("no verified answer on your phone") followed by the flow's main answer. It never borrows another problem's answer.
+- **Matcher** (`OfflineBankMatcher`), accepted top-1 (what the app shows) and rank-1:
+  - Holdout 1 (used for tuning): accepted 104/109, rank-1 109/109.
+  - Holdout 2: accepted 53/55, rank-1 55/55.
+  - Both sets: 0 wrong-category matches and 0 no-answer questions above the threshold.
+  - Test: every bank answer is reached by its own question.
+- **Guided flows** (`74851c5`): one clarifying question per flow, with tappable answers and follow-up chips. Tests walk every option of all 10 flows in Bangla and English.
+- **Engine safety nets** (`78e5894`):
+  - The bank answer is re-checked for meaning against the user's actual question. Example: a husband asking what dower he owes no longer gets the wife's "you can claim it" answer. New rule `spouse_swap_claim`, with 4 new cases in the error set, which now has 57 cases.
+  - The rule-based guide's text is meaning-checked too; if it fails, it is replaced with "no reliable offline answer", the legal-aid steps and 16699.
+- **D3 layered benchmark** (`flutter-app/test/bench/layered_bench_test.dart`): the 60 Phase D questions plus 40 flow follow-ups. The real engine exports the model prompts and replays Gemma's outputs.
+  - Gemma 4 E2B ran outside the app (LiteRT-LM Python, PC CPU, about 15 s per answer). These are PC numbers, not phone numbers.
+  - Of 100 cases, 81 reached the model.
+  - Pass-through: 78/81 (96.3%).
+  - Fallback to the bank answer: 3 (one wrong party, two new laws).
+  - Shown answers:
+
+    | Language | Model | Bank | Guide |
+    |---|---|---|---|
+    | Bangla | 43 | 13 | 4 |
+    | English | 35 | 3 | 2 |
+
+- **Hand-check of the final shown answers** (all 40 English, all 60 Bangla; my reading, not a native speaker's):
+  - **Found and fixed in the bank or engine:**
+    - a husband given the wife's dower answer
+    - a house burglary given the motorbike-theft answer
+    - "fine up to 5 lakh" (a corpus error, see pass 5 below)
+    - "your brother" said to a parent
+    - a food checklist for medicine
+    - a lost-NID question told to bring the phone's IMEI
+    - local job fraud sent to BMET under the migration act
+    - "you must pay your full dower" said to a wife
+    - "s.8 says act quickly" (s.8 says nothing about timing)
+    - Art. 33 credited with a relative's right to contact
+  - **Model errors that remain the reason not to ship:**
+    - work-15: the EPZ caveat dropped, so an EPZ worker got the ordinary labour law, and "3 months" was added.
+    - cons-19: "you bought the wrong medicine".
+    - work-10: "বকেয়া পাওনা বুঝিয়ে দিন", which can read as telling the worker to pay.
+    - rights-01: the s.54 "only when truly necessary" condition blurred.
+- **Not measured:**
+  - Gemma 3n E2B (LiteRT-LM) is gated on Hugging Face and needs your account and licence acceptance.
+  - Gemini Nano needs an AICore phone.
+  - No arm64 phone was connected, so nothing here is device speed or memory. The steps for a phone run are in `docs/REAL_PHONE_TEST.md`.
+- **Corpus pass 5** (`2026.12.06-tier14-official-text-pass5`, release hash `089ba0b8…`): the pornography-8-2 explanation and digest said the s.8(2) fine is up to 5 lakh; the official text says 2 lakh.
+  - The section-wide number check in `apply_official_text.mjs` missed it because 5 lakh is in s.8(6). That script now has `--only` so one fix does not re-date the others.
+  - Web, packs and app assets are on one version (`verify_corpus_consistency`: 0 mismatches).
+  - Bank answers carry over from pass 4 only if they cite no changed provision (`tests/eval/offline_bank_corpus_migrations.json`). The 14 that cited it were regenerated.
+- **Findings for later:**
+  - **Online pipeline:** the English inheritance answer (`online_meta`, "completed", no source) said daughters get a share equal to sons. Under Muslim law a daughter gets half a son's share.
+  - **Corpus:** land-crime-7 explains the penalty as "up to 2 years or fine"; the official s.7(3) says imprisonment *and* fine. The number check cannot catch "or" versus "and". Left for a separate audit; not changed here.
+- **Checks:**
+  - `npm test`: 794 passed.
+  - `tsc` clean.
+  - `flutter test`: 313 passed, 4 skipped.
+  - `flutter analyze`: clean.
+- **To offer a model later:**
+  1. Stop the model dropping caveats (EPZ) or adding question-specific facts.
+  2. Hand-check again until zero meaning errors.
+  3. A native-speaker review of the Bangla.
+  4. A run on a real arm64 Android 11+ phone.
+
 
 ## HANDOFF — where to continue (written 2026-12-06)
 
@@ -689,7 +776,9 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 - ~~Runtime (flutter_edge_ai + LiteRT-LM), LocalLlmRuntime wired into GroundedOfflineComposer, deterministic fallback~~ — done, see section 16.
 - ~~Benchmark~~ — done, see section 16: **no model passed, none is offered.** Gemini Nano not testable here. Next steps to offer one are listed there.
 - ~~Downloads: HF commit-pinned, SHA-256 on the phone, RAM/storage gate, Wi-Fi default, resumable, delete~~ — done, see section 16.
-- ~~H12, honest labels, emulator run (emulator ≠ phone), M12~~ — done, see section 16. Not done: a run on a real arm64 phone (none available). **Phase D is complete; continue with Phase E.**
+- ~~H12, honest labels, emulator run (emulator ≠ phone), M12~~ — done, see section 16. Not done: a run on a real arm64 phone (none available).
+- ~~D2: meaning checks (web and app)~~ — done, see section 17.
+- ~~D2/D3: offline bank (535 questions, 169/204 answers, 112 hand-checks, CSV pending human review), matcher holdouts, 10 guided flows, model adapts bank answers only, layered benchmark and shown-answer hand-check~~ — done, see section 18: **the model is not offered** (meaning errors in the shown sample). Corpus is now pass 5. **Phase D is complete; continue with Phase E.**
 
 **Phase E:**
 - Check 360/768/1440 px, light and dark, bn and en, AA contrast, screen-reader labels, 48 px targets, keyboard, Bangla fonts, all states.
@@ -722,6 +811,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 - Decide on the git-history backups (decision 6).
 - Create the release keystore.
 - Rotate the GitHub token and the test account password.
+- Optional, for a later model run: accept the Gemma 3n licence on Hugging Face, and lend an arm64 Android 11+ phone for `docs/REAL_PHONE_TEST.md`.
 
 **Tooling notes:**
 - Bash heredocs here strip backslashes and break on quotes. Write scripts with the Write tool, or use the Edit tool.

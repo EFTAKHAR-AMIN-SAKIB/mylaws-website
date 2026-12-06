@@ -52,6 +52,9 @@ class OnDeviceModels {
     sha256: '181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c',
     sizeBytes: 2588147712,
     minRamBytes: 6 * _gb,
+    // Phase D3 (PROGRESS.md section 18): adapting verified bank answers, 78/81 outputs passed every
+    // check, but the hand-check of the final shown answers still found meaning errors in both
+    // languages, and the rule is zero. Not offered.
     offered: false,
   );
 

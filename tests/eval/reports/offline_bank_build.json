@@ -1,9 +1,9 @@
 {
  "corpusVersion": "2026.12.06-tier14-official-text-pass5",
  "total": 204,
- "included": 170,
- "leftOut": 34,
- "handChecked": 105,
+ "included": 169,
+ "leftOut": 35,
+ "handChecked": 112,
  "intentsWithBothLanguages": 47,
  "intentsWithNoAnswer": [
   "inheritance_share",
@@ -1135,8 +1135,10 @@
   },
   {
    "key": "cyber_blackmail:how_long:bn",
-   "included": true,
-   "reasons": [],
+   "included": false,
+   "reasons": [
+    "hand-check drop: D3 Bangla hand-check: says 'under s.8 of the Pornography Control Act, the sooner you act after collecting evidence the better'; s.8 says nothing about timing. No source for a time limit, so not a bank answer; the app shows the honest 'no verified answer' note with the main answer."
+   ],
    "removedSources": []
   },
   {
