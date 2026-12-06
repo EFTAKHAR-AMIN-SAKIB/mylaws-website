@@ -22,7 +22,6 @@ import {
   generateMetaVerifiedAnswer,
   generateMetaConversationalAnswer,
 } from '@/lib/meta';
-import { isCloudflareConfigured } from '@/lib/cloudflare';
 import {
   verifyFirebaseToken,
   getUserQuotaStatus,
@@ -252,7 +251,7 @@ export async function POST(req: NextRequest) {
         checklist: [],
         explanation: [],
         limitations: [],
-        sourcePackVersion: isCloudflareConfigured() ? `${CORPUS_VERSION} · Cloudflare D1` : CORPUS_VERSION,
+        sourcePackVersion: CORPUS_VERSION,
         allowedDraftOptions: [],
         isFollowUp: true,
         isGreeting: true,
@@ -282,7 +281,7 @@ export async function POST(req: NextRequest) {
         checklist: [],
         explanation: [],
         limitations: [],
-        sourcePackVersion: isCloudflareConfigured() ? `${CORPUS_VERSION} · Cloudflare D1` : CORPUS_VERSION,
+        sourcePackVersion: CORPUS_VERSION,
         allowedDraftOptions: [],
         isFollowUp: true,
         isCapability: true,
@@ -335,7 +334,7 @@ export async function POST(req: NextRequest) {
         checklist: [],
         explanation: [],
         limitations: [],
-        sourcePackVersion: isCloudflareConfigured() ? `${CORPUS_VERSION} · Cloudflare D1` : CORPUS_VERSION,
+        sourcePackVersion: CORPUS_VERSION,
         allowedDraftOptions: [],
         isFollowUp: true,
         isOutOfScope: true,
@@ -395,10 +394,6 @@ export async function POST(req: NextRequest) {
     // must see them in its context, otherwise it can never cite the procedure the citizen needs.
     const workflowCitedProvisions = collectWorkflowCitedProvisions(workflowResult, candidateProvisions);
     workflowResult.relevantProvisions = mergeProvisions(candidateProvisions.slice(0, 3), workflowCitedProvisions).slice(0, 5);
-
-    if (isCloudflareConfigured()) {
-      workflowResult.sourcePackVersion = `${workflowResult.sourcePackVersion} · Cloudflare D1`;
-    }
 
     // 2.5 Handle Follow-up Response Generation
     if (isFollowUp) {
