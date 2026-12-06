@@ -72,6 +72,8 @@ describe('/api/translate: a refusal follow-up is not answered as theft', () => {
     expect(body.sourceIds).toEqual(expect.arrayContaining(['crpc-154', 'crpc-190', 'crpc-156']));
     expect(body.sourceIds).not.toContain('penal-379');
     expect(body.translated.directAnswer).toContain('প্রতিকার');
+    // Everything returned must rest on the sources returned (the theft summary cites s.379, which this reply does not).
+    expect(body.translated.understanding).toBeUndefined();
     expect(ungrounded([body.translated.directAnswer, body.translated.whatToDoNext].join('\n'), body.sourceIds)).toEqual([]);
   }, 30000);
 

@@ -135,7 +135,7 @@ export async function POST(req: NextRequest) {
     : null;
   const deterministic: RegeneratedAnswer = followUp
     ? {
-        understanding: workflow.problemSummary?.understanding,
+        // No workflow summary: it restates the original topic, whose sources this reply does not cite.
         meaning: followUp.directAnswer,
         whatToDoNext: followUp.suggestedNextStep,
         directAnswer: followUp.directAnswer,
