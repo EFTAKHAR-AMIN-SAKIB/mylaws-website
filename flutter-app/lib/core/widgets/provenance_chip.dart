@@ -121,8 +121,12 @@ class ProvenanceChip extends StatelessWidget {
             : 'This answer was produced by server-side deterministic legal workflow and verified statutory mapping.';
       case ProcessingEngine.offlineModel:
         return isBangla
-            ? 'এই উত্তরটি আপনার ফোনের নিজস্ব মেমোরিতে থাকা এআই মডেল দিয়ে সম্পূর্ণ অফলাইনে তৈরি করা হয়েছে।'
-            : 'This answer was generated entirely offline using the compact on-device model.';
+            ? 'এই উত্তরটি ইন্টারনেট ছাড়া আপনার ফোনের এআই মডেল লিখেছে, একটি যাচাই করা উত্তর ও ফোনে রাখা আইনের ধারা থেকে। দেখানোর আগে প্রতিটি সংখ্যা, ধারা ও অর্থ যাচাই করা হয়েছে; যাচাইয়ে না টিকলে যাচাই করা উত্তরটিই দেখানো হতো।'
+            : 'Written offline by the AI model on your phone from a verified answer and the law sections stored on your phone. Every number, section and meaning was checked before showing it; had any check failed, the verified answer would have been shown instead.';
+      case ProcessingEngine.offlineBank:
+        return isBangla
+            ? 'এই উত্তরটি আগে থেকে যাচাই করে ফোনে রাখা: অনলাইন সহকারী লিখেছে, আইনের ধারার সাথে মিলিয়ে দেখা হয়েছে, এখন ইন্টারনেট ছাড়াই দেখানো হচ্ছে। আইনজীবীর পর্যালোচনা এখনো বাকি।'
+            : 'A verified answer stored on your phone: written by the online assistant, checked against the law sections, shown now without internet. A lawyer\'s review is still pending.';
       case ProcessingEngine.offlineGuided:
         return isBangla
             ? 'এই উত্তরটি কোনো ইন্টারনেট সংযোগ ছাড়াই ফোনে ইনস্টল করা আইনের ভাণ্ডার থেকে মিলিয়ে দেখানো হয়েছে।'

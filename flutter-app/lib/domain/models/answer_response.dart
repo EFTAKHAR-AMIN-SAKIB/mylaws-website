@@ -7,7 +7,13 @@ import 'user_quota.dart';
 enum ProcessingEngine {
   onlineMeta,
   onlineGuidedFallback,
+  /// On-device model text that passed the grounding, meaning and language checks.
   offlineModel,
+
+  /// A verified answer from the bundled offline bank (written online, checked, stored with the app).
+  offlineBank,
+
+  /// The rule-based offline guide (no bank answer matched, no model text passed).
   offlineGuided,
   demoFixture;
 
@@ -19,6 +25,8 @@ enum ProcessingEngine {
         return ProcessingEngine.onlineGuidedFallback;
       case 'offline_model':
         return ProcessingEngine.offlineModel;
+      case 'offline_bank':
+        return ProcessingEngine.offlineBank;
       case 'offline_guided':
         return ProcessingEngine.offlineGuided;
       case 'demo_fixture':
@@ -37,6 +45,8 @@ enum ProcessingEngine {
         return 'online_guided_fallback';
       case ProcessingEngine.offlineModel:
         return 'offline_model';
+      case ProcessingEngine.offlineBank:
+        return 'offline_bank';
       case ProcessingEngine.offlineGuided:
         return 'offline_guided';
       case ProcessingEngine.demoFixture:
@@ -51,9 +61,11 @@ enum ProcessingEngine {
       case ProcessingEngine.onlineGuidedFallback:
         return 'অনলাইন নির্দেশিকা';
       case ProcessingEngine.offlineModel:
-        return 'অফলাইন মডেল';
+        return 'ফোনের এআই · যাচাই করা';
+      case ProcessingEngine.offlineBank:
+        return 'অফলাইন যাচাই করা উত্তর';
       case ProcessingEngine.offlineGuided:
-        return 'অফলাইন আইন ভাণ্ডার';
+        return 'অফলাইন নির্দেশিকা';
       case ProcessingEngine.demoFixture:
         return 'নমুনা মোড (Dev)';
     }
@@ -66,9 +78,11 @@ enum ProcessingEngine {
       case ProcessingEngine.onlineGuidedFallback:
         return 'Online Guided';
       case ProcessingEngine.offlineModel:
-        return 'Offline Model';
+        return 'On-device AI · checked';
+      case ProcessingEngine.offlineBank:
+        return 'Offline checked answer';
       case ProcessingEngine.offlineGuided:
-        return 'Offline Law Pack';
+        return 'Offline guide';
       case ProcessingEngine.demoFixture:
         return 'Sample Mode (Dev)';
     }

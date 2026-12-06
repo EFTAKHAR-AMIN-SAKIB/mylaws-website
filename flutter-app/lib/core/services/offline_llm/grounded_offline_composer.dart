@@ -81,6 +81,38 @@ class OfflinePromptBuilder {
         '7. At most 120 words. No headings, no lists, no legal jargon.';
   }
 
+  /// Phase D3: the model ADAPTS a verified bank answer to the person's actual question; it does not write
+  /// law. Kept short for 2B-class models.
+  static String adaptSystemPrompt({required bool isBangla}) {
+    final lang = isBangla ? 'সহজ চলিত বাংলায়, "আপনি" সম্বোধনে' : 'simple, warm English';
+    return 'You are MyLaws, a kind legal-information helper for people in Bangladesh.\n'
+        'You get a VERIFIED ANSWER, the LAW it rests on, and the person\'s QUESTION. Write $lang, in short sentences.\n'
+        'RULES:\n'
+        '1. Answer the QUESTION using ONLY the VERIFIED ANSWER and the LAW. You may reorder, shorten and make it personal.\n'
+        '2. Never add a law, section, number, deadline, fine, office, person or step that is not in VERIFIED ANSWER or LAW.\n'
+        '3. Write every number with ASCII digits, exactly as written there.\n'
+        '4. The person asking is the one who was harmed. A punishment is for the one who broke the law, never for the person asking.\n'
+        '5. Start with one short sentence showing you understood. Do not copy the question.\n'
+        '6. If someone is in danger, tell them to call 999 first.\n'
+        '7. At most 130 words. No headings, no lists.';
+  }
+
+  static String adaptUserPrompt({
+    required String question,
+    required String verifiedAnswer,
+    required List<GroundingSource> sources,
+    List<String> earlierQuestions = const [],
+  }) {
+    final b = StringBuffer('VERIFIED ANSWER:\n$verifiedAnswer\n\nLAW:\n');
+    for (final s in sources.take(3)) {
+      b.writeln('- ${s.actAndSection}: ${s.title}. ${s.plainExplanation}');
+    }
+    if (earlierQuestions.isNotEmpty) b.writeln('\nEARLIER: ${earlierQuestions.join(' / ')}');
+    b.writeln('\nQUESTION: $question');
+    b.writeln('\nANSWER:');
+    return b.toString();
+  }
+
   static String userPrompt({
     required String question,
     required List<GroundingSource> sources,
@@ -235,5 +267,97 @@ class GroundedOfflineComposer {
     } catch (_) {
       return null;
     }
+  }
+
+  /// Why the last [adapt] call returned null (for the benchmark; never contains the citizen's words).
+  static String lastAdaptRejection = '';
+
+  /// Phase D3: rewrites [verifiedAnswer] (a bank answer) for [question]. Returns the adapted text only if it
+  /// passes the grounding check (every number in the verified answer, the law or the citizen's own words),
+  /// names no act the material does not name, passes every meaning check and is in the right script, all
+  /// within [timeout]; otherwise null, and the caller shows the verified answer.
+  Future<String?> adapt({
+    required String question,
+    required bool isBangla,
+    required String verifiedAnswer,
+    required List<GroundingSource> sources,
+    List<String> history = const [],
+  }) async {
+    lastAdaptRejection = '';
+    final rt = runtime;
+    if (rt == null || !rt.isReady) {
+      lastAdaptRejection = 'no_runtime';
+      return null;
+    }
+    try {
+      final raw = await rt
+          .generate(
+            systemPrompt: OfflinePromptBuilder.adaptSystemPrompt(isBangla: isBangla),
+            userPrompt: OfflinePromptBuilder.adaptUserPrompt(
+              question: question,
+              verifiedAnswer: verifiedAnswer,
+              sources: sources,
+              earlierQuestions: history,
+            ),
+            maxTokens: 420,
+          )
+          .timeout(timeout);
+      final text = raw.trim();
+      if (text.length < 40) {
+        lastAdaptRejection = 'too_short';
+        return null;
+      }
+      final hasBangla = RegExp(r'[ঀ-৿]').hasMatch(text);
+      final latinLetters = RegExp(r'[A-Za-z]').allMatches(text).length;
+      final banglaLetters = RegExp(r'[ঀ-৿]').allMatches(text).length;
+      if (isBangla ? (!hasBangla || latinLetters > banglaLetters) : hasBangla) {
+        lastAdaptRejection = 'wrong_language';
+        return null;
+      }
+      final material = [verifiedAnswer, ...sources.map((s) => s.groundingText), question, ...history];
+      if (OfflineGroundingValidator.ungroundedClaims(text, material).isNotEmpty) {
+        lastAdaptRejection = 'ungrounded_number';
+        return null;
+      }
+      if (newActNames(text, material.join('\n')).isNotEmpty) {
+        lastAdaptRejection = 'new_law';
+        return null;
+      }
+      final meaning = OfflineMeaningValidator.check(
+        answer: text,
+        question: question,
+        isBangla: isBangla,
+        history: history,
+        sources: sources.map((s) => MeaningSource(s.id, s.groundingText)).toList(),
+      );
+      if (meaning.isNotEmpty) {
+        lastAdaptRejection = 'meaning_${meaning.first.kind.wire}';
+        return null;
+      }
+      return text;
+    } catch (e) {
+      lastAdaptRejection = e.runtimeType.toString().contains('Timeout') ? 'timeout' : 'runtime_error';
+      return null;
+    }
+  }
+
+  /// Act names in [text] ("Labour Act", "শ্রম আইন") that [material] does not contain: the model may not
+  /// bring in a law the verified answer and its sources do not name.
+  static List<String> newActNames(String text, String material) {
+    final out = <String>[];
+    final m = material.toLowerCase();
+    for (final x in RegExp(r"((?:[A-Z][A-Za-z'()-]*\s+){1,5})(Act|Ordinance|Code)\b").allMatches(text)) {
+      final words = x.group(1)!.trim().split(RegExp(r'\s+'));
+      final name = '${words.last} ${x.group(2)}'.toLowerCase();
+      if (!m.contains(name)) out.add(x.group(0)!.trim());
+    }
+    for (final x in RegExp(r'([ঀ-৿]+)\s+(আইন|অধ্যাদেশ|বিধিমালা)').allMatches(text)) {
+      final word = x.group(1)!;
+      const generic = {'এই', 'এ', 'ওই', 'সেই', 'কোন', 'কোনো', 'প্রচলিত', 'দেশের', 'বাংলাদেশের', 'সংশ্লিষ্ট', 'উক্ত'};
+      if (generic.contains(word)) continue;
+      final stem = word.length > 3 ? word.substring(0, word.length - 1) : word;
+      if (!material.contains(stem)) out.add(x.group(0)!);
+    }
+    return out;
   }
 }

@@ -360,7 +360,7 @@
     },
     {
       "id": "job_fraud", "category": "threats",
-      "canonical": { "bn": "চাকরি দেওয়ার কথা বলে টাকা নিয়ে প্রতারণা করেছে", "en": "A man took money promising me a job and disappeared" },
+      "canonical": { "bn": "এক দালাল বিদেশে পাঠানোর কথা বলে টাকা নিয়ে উধাও হয়ে গেছে, এটা কি প্রতারণা? কী করব?", "en": "A broker took my money promising to send me abroad and then vanished. Is this cheating, and what can I do?" },
       "questions": {
         "bn": ["চাকরি দেওয়ার নামে টাকা নিয়ে উধাও", "বিদেশে পাঠানোর কথা বলে টাকা নিয়েছে", "দালাল ভিসার নামে প্রতারণা করেছে"],
         "banglish": ["chakri debe bole taka niye palaise", "bideshe pathanor kotha bole taka nise", "dalal visa r name protarona korse"],

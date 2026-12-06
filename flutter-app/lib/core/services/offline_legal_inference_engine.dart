@@ -12,6 +12,7 @@ import '../../domain/models/source_record.dart';
 import '../data/legal_provisions_catalog.dart';
 import '../logging/app_logger.dart';
 import 'emergency_detector.dart';
+import 'offline_bank/offline_bank.dart';
 import 'offline_llm/grounded_offline_composer.dart';
 
 /// Offline answer engine for MyLaws.
@@ -40,6 +41,7 @@ class OfflineLegalInferenceEngine {
     try {
       await LegalProvisionsCatalog.initialize();
       await _loadCorpusVersion();
+      await OfflineBank.load(expectedCorpusVersion: _corpusVersion);
       final prefs = await SharedPreferences.getInstance();
       _isModelInstalled = prefs.getBool(_prefModelInstalledKey) ?? false;
       AppLogger.i(
@@ -120,6 +122,19 @@ class OfflineLegalInferenceEngine {
     // Never log the citizen's words (AGENTS.md); length and language only.
     AppLogger.i(
         'OfflineLegalInferenceEngine answering offline (${userMessage.length} chars, isBangla: $isBangla)');
+
+    // 0. The verified offline bank first (Phase D2): a matched answer written and checked online, at this
+    // corpus version. Inside a guided flow, follow-ups ("what papers?") get the flow's verified follow-up.
+    final bank = OfflineBank.instance;
+    if (bank != null) {
+      final userTurns = request.conversationHistory
+          .where((t) => t['role'] == 'user')
+          .map((t) => t['content'] ?? '')
+          .where((t) => t.trim().isNotEmpty)
+          .toList();
+      final hit = bank.lookup(userMessage, isBangla: isBangla, activeFlow: bank.flowFromHistory(userTurns));
+      if (hit != null) return _fromBank(request, hit, isBangla, userTurns);
+    }
 
     // 1. Detect Category & Situational Intent
     String category = 'general';
@@ -1073,6 +1088,103 @@ class OfflineLegalInferenceEngine {
           isBangla
             ? 'এই উত্তরটি ইন্টারনেট ছাড়া, আপনার ফোনে রাখা আইন ভাণ্ডার থেকে নিয়মভিত্তিকভাবে তৈরি (কোনো এআই নয়)। আইনের কথাগুলো ভাণ্ডারের সরকারি পাঠ থেকে নেওয়া।'
             : 'Made offline on your phone from the bundled law pack, by fixed rules (no AI). The legal points come from the pack\'s official text.',
+      ],
+    );
+  }
+
+  /// Why the last offline answer used the bank answer instead of the model's (benchmark only; no user text).
+  static String lastBankAdaptOutcome = '';
+
+  /// A response from a verified bank answer. With a loaded on-device model the model may adapt it to the
+  /// question (Phase D3); its text is shown only if every check passes, otherwise the bank answer is.
+  static Future<AnswerResponse> _fromBank(
+      AnswerRequest request, BankHit hit, bool isBangla, List<String> earlierUserTurns) async {
+    final userMessage = request.originalMessage.trim();
+    final a = hit.answer;
+    final verified = [a.understanding, a.answer].where((s) => s.trim().isNotEmpty).join('\n\n');
+    var meaning = verified;
+    var provenance = ProcessingEngine.offlineBank;
+    lastBankAdaptOutcome = 'no_model';
+
+    final rt = localRuntime;
+    if (rt != null && rt.isReady) {
+      final sources = a.sourceIds
+          .map(LegalProvisionsCatalog.getBundledById)
+          .whereType<SourceRecord>()
+          .map((r) => GroundingSource.fromRecord(r, isBangla: isBangla))
+          .toList();
+      final adapted = await composerFor(rt).adapt(
+        question: userMessage,
+        isBangla: isBangla,
+        verifiedAnswer: [verified, ...a.checklist].join('\n'),
+        sources: sources,
+        history: earlierUserTurns,
+      );
+      if (adapted != null) {
+        meaning = adapted;
+        provenance = ProcessingEngine.offlineModel;
+        lastBankAdaptOutcome = 'passed';
+      } else {
+        lastBankAdaptOutcome = GroundedOfflineComposer.lastAdaptRejection;
+      }
+    }
+
+    var checklist = <ChecklistStep>[
+      for (var i = 0; i < a.checklist.length; i++)
+        ChecklistStep(id: 'step-${i + 1}', text: a.checklist[i], completed: false),
+    ];
+    checklist = EmergencyDetector.withEmergencyStep(checklist, userMessage, isBangla);
+    final whatToDoNext =
+        EmergencyDetector.isImmediateDanger(userMessage) ? EmergencyDetector.emergencyStep(isBangla).text : '';
+
+    final claims = a.sourceIds.map((id) {
+      final record = LegalProvisionsCatalog.getById(id);
+      final text = record != null
+          ? (isBangla
+              ? '${record.actNameBn} — ${record.section}: ${record.plainExplanation}'
+              : '${record.actNameEn} — ${record.section}: ${record.plainExplanationEn}')
+          : 'Statutory provision under Bangladesh Code ($id)';
+      return Claim(text: text, sourceIds: [id]);
+    }).toList();
+
+    return AnswerResponse(
+      schemaVersion: 1,
+      answerId: 'offline_${DateTime.now().millisecondsSinceEpoch}',
+      caseId: request.caseId ?? 'case_offline',
+      turnId: request.turnId ?? 'turn_offline',
+      revision: 1,
+      engineProvenance: provenance,
+      outcome: Outcome.answered,
+      status: 'completed',
+      sourcePackVersion: _corpusVersion,
+      allowedDraftOptions: hit.drafts,
+      problemSummary: ProblemSummary(
+        identifiedIssue: hit.title,
+        understanding: '',
+        additionalInfoNeeded: const [],
+      ),
+      plainLanguageExplanation: PlainLanguageExplanation(
+        heading: null,
+        meaning: '$meaning${_lawNotes(a.sourceIds, isBangla)}',
+        userRightsAndOptions: const [],
+        whatToDoNext: whatToDoNext,
+      ),
+      explanation: claims,
+      checklist: checklist,
+      userFacts: [
+        Fact(fieldId: 'dispute_category', value: hit.category, status: FactStatus.inferred, originalText: userMessage),
+        Fact(fieldId: 'offline_bank_intent', value: hit.intentId, status: FactStatus.inferred),
+        if (hit.flow != null) Fact(fieldId: 'offline_flow', value: hit.flow!, status: FactStatus.inferred),
+      ],
+      limitations: [
+        if (provenance == ProcessingEngine.offlineModel)
+          isBangla
+              ? 'ইন্টারনেট ছাড়া আপনার ফোনের এআই একটি যাচাই করা উত্তর আপনার প্রশ্নের মতো করে সাজিয়েছে; প্রতিটি সংখ্যা, ধারা ও অর্থ যাচাই করা হয়েছে। যাচাই করা উত্তরটি অনলাইন সহকারী লিখেছিল; আইনজীবীর পর্যালোচনা এখনো বাকি।'
+              : 'The AI on your phone fitted a verified answer to your question, offline; every number, section and meaning was checked. The verified answer was written by the online assistant; a lawyer\'s review is still pending.'
+        else
+          isBangla
+              ? 'এটি ফোনে রাখা একটি যাচাই করা উত্তর (অনলাইন সহকারী লিখেছে, আইনের ধারার সাথে মিলিয়ে দেখা), ইন্টারনেট ছাড়াই দেখানো হচ্ছে। আইনজীবীর পর্যালোচনা এখনো বাকি।'
+              : 'A verified answer stored on your phone (written by the online assistant, checked against the law sections), shown without internet. A lawyer\'s review is still pending.',
       ],
     );
   }

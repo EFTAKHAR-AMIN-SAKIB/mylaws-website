@@ -1,0 +1,1685 @@
+{
+  "schema": "mylaws-offline-bank-concepts/1",
+  "notes": [
+    "Words that mean the same thing in Bangla, Banglish and English, mapped to one concept for the offline bank matcher (OfflineBankMatcher).",
+    "bn entries are stems: a Bangla word matches when it starts with the stem (বেতন matches বেতনের). latin entries cover Banglish and English and are compared after the matcher's spelling key (a/o, sh/s, bh/v/b, ph/f, z/j, w/o, y/i, double letters merged); a word matches when it starts with the keyed entry and the entry has 4+ letters, or equals it.",
+    "Only meaning is encoded here: no law, section, deadline or office.",
+    "weak: true marks a concept that names a thing or a person rather than a problem (a car, a husband, the police). A match needs at least one shared concept that is not weak.",
+    "papers, duration and cost are the follow-up questions asked inside a guided flow; follow-up matching does not require a non-weak concept."
+  ],
+  "stopwords": {
+    "bn": [
+      "আমার",
+      "আমি",
+      "আমাকে",
+      "আমাদের",
+      "আমরা",
+      "কি",
+      "কী",
+      "কিভাবে",
+      "কীভাবে",
+      "করব",
+      "করবো",
+      "করতে",
+      "করে",
+      "করেছে",
+      "হবে",
+      "হয়",
+      "না",
+      "এর",
+      "থেকে",
+      "কে",
+      "কোথায়",
+      "আছে",
+      "এখন",
+      "এটা",
+      "এই",
+      "যে",
+      "তো",
+      "দিয়ে",
+      "নিয়ে",
+      "জন্য",
+      "কেন",
+      "কোন",
+      "কোনো",
+      "একটা",
+      "একজন",
+      "পারি",
+      "পারব",
+      "চাই",
+      "বলছে",
+      "বলে",
+      "এবং",
+      "ও",
+      "বা",
+      "আর",
+      "কত",
+      "কার",
+      "সাথে",
+      "দিন",
+      "পর",
+      "আগে",
+      "দেওয়া",
+      "দেওয়ার",
+      "দিতে",
+      "হয়েছে",
+      "গেছে"
+    ],
+    "latin": [
+      "i",
+      "my",
+      "me",
+      "we",
+      "our",
+      "us",
+      "the",
+      "a",
+      "an",
+      "to",
+      "is",
+      "are",
+      "was",
+      "be",
+      "what",
+      "how",
+      "do",
+      "does",
+      "did",
+      "can",
+      "could",
+      "will",
+      "would",
+      "should",
+      "of",
+      "for",
+      "in",
+      "on",
+      "at",
+      "and",
+      "or",
+      "it",
+      "this",
+      "that",
+      "with",
+      "from",
+      "by",
+      "if",
+      "any",
+      "get",
+      "about",
+      "ami",
+      "amar",
+      "amake",
+      "amader",
+      "ki",
+      "kivabe",
+      "kibhabe",
+      "korbo",
+      "kori",
+      "kore",
+      "korte",
+      "hobe",
+      "hoy",
+      "na",
+      "theke",
+      "er",
+      "ke",
+      "kothay",
+      "ache",
+      "ase",
+      "ekhon",
+      "eta",
+      "ei",
+      "je",
+      "to",
+      "diye",
+      "niye",
+      "jonno",
+      "keno",
+      "kon",
+      "kono",
+      "ekta",
+      "ekjon",
+      "pari",
+      "parbo",
+      "chai",
+      "bolche",
+      "bole",
+      "ar",
+      "ba",
+      "koto",
+      "sathe",
+      "por",
+      "age",
+      "dise",
+      "nise",
+      "gese",
+      "hoise",
+      "hoisi",
+      "kore",
+      "korse",
+      "korche"
+    ]
+  },
+  "concepts": [
+    {
+      "id": "wage",
+      "bn": [
+        "বেতন",
+        "মাইনে",
+        "মজুরি",
+        "বকেয়া",
+        "পারিশ্রমিক"
+      ],
+      "latin": [
+        "salary",
+        "salaries",
+        "wage",
+        "wages",
+        "beton",
+        "betan",
+        "mojuri",
+        "majuri",
+        "mayne",
+        "maine",
+        "bokeya",
+        "bokeya"
+      ]
+    },
+    {
+      "id": "not_paid",
+      "bn": [
+        "দিচ্ছে না",
+        "দেয়নি",
+        "দেয় না",
+        "পাইনি",
+        "পাচ্ছি না",
+        "আটকে"
+      ],
+      "latin": [
+        "unpaid",
+        "withhold",
+        "withholding",
+        "holding",
+        "atke",
+        "deyni",
+        "dicche",
+        "delaying",
+        "delay"
+      ]
+    },
+    {
+      "id": "employer",
+      "bn": [
+        "মালিক",
+        "কোম্পানি",
+        "অফিস",
+        "প্রতিষ্ঠান",
+        "নিয়োগকর্তা",
+        "কারখানা",
+        "ফ্যাক্টরি",
+        "বস"
+      ],
+      "latin": [
+        "employer",
+        "company",
+        "office",
+        "boss",
+        "owner",
+        "malik",
+        "factory",
+        "karkhana",
+        "firm"
+      ],
+      "weak": true
+    },
+    {
+      "id": "terminate",
+      "bn": [
+        "ছাঁটাই",
+        "বরখাস্ত",
+        "চাকরিচ্যুত",
+        "বাদ দিয়েছে",
+        "বাদ দিয়ে",
+        "বের করে দিয়েছে",
+        "আসতে হবে না"
+      ],
+      "latin": [
+        "fired",
+        "fire",
+        "terminated",
+        "terminate",
+        "termination",
+        "dismissed",
+        "sacked",
+        "laid",
+        "layoff",
+        "chhatai",
+        "chatai",
+        "bad"
+      ]
+    },
+    {
+      "id": "notice",
+      "bn": [
+        "নোটিশ",
+        "চিঠি"
+      ],
+      "latin": [
+        "notice",
+        "letter"
+      ],
+      "weak": true
+    },
+    {
+      "id": "resign",
+      "bn": [
+        "রিজাইন",
+        "ইস্তফা",
+        "চাকরি ছেড়ে",
+        "চাকরি ছাড়ার",
+        "ছেড়ে দিয়েছি"
+      ],
+      "latin": [
+        "resign",
+        "resigned",
+        "quit",
+        "quitting",
+        "left",
+        "charar",
+        "chere",
+        "chara"
+      ]
+    },
+    {
+      "id": "final_dues",
+      "bn": [
+        "পাওনা",
+        "গ্র্যাচুইটি",
+        "শেষ মাসের",
+        "বাকি"
+      ],
+      "latin": [
+        "dues",
+        "gratuity",
+        "settlement",
+        "final",
+        "paona",
+        "baki"
+      ]
+    },
+    {
+      "id": "overtime",
+      "bn": [
+        "ওভারটাইম",
+        "অতিরিক্ত সময়",
+        "বাড়তি সময়",
+        "রাত পর্যন্ত"
+      ],
+      "latin": [
+        "overtime",
+        "extra",
+        "hours",
+        "ghonta"
+      ]
+    },
+    {
+      "id": "maternity",
+      "bn": [
+        "মাতৃত্ব",
+        "প্রসূতি",
+        "গর্ভবতী",
+        "সন্তান হবে"
+      ],
+      "latin": [
+        "maternity",
+        "pregnant",
+        "pregnancy",
+        "matritto"
+      ]
+    },
+    {
+      "id": "injury",
+      "bn": [
+        "আহত",
+        "দুর্ঘটনা",
+        "কেটে গেছে",
+        "জখম",
+        "আঘাত"
+      ],
+      "latin": [
+        "injured",
+        "injury",
+        "hurt",
+        "accident",
+        "ahot",
+        "kete",
+        "compensation"
+      ]
+    },
+    {
+      "id": "work",
+      "bn": [
+        "কাজ",
+        "চাকরি",
+        "শ্রমিক",
+        "কর্মস্থল",
+        "কর্মচারী",
+        "গার্মেন্টস"
+      ],
+      "latin": [
+        "work",
+        "job",
+        "worker",
+        "workers",
+        "workplace",
+        "employee",
+        "garment",
+        "garments",
+        "chakri",
+        "kaj"
+      ],
+      "weak": true
+    },
+    {
+      "id": "sexual_harassment",
+      "bn": [
+        "যৌন হয়রানি",
+        "অশ্লীল",
+        "গায়ে হাত",
+        "হয়রানি"
+      ],
+      "latin": [
+        "sexual",
+        "harass",
+        "harassing",
+        "harassment",
+        "obscene",
+        "inappropriately",
+        "touches",
+        "oshlil",
+        "hoyrani",
+        "jouno"
+      ]
+    },
+    {
+      "id": "minimum_wage",
+      "bn": [
+        "ন্যূনতম",
+        "সর্বনিম্ন",
+        "গ্রেড"
+      ],
+      "latin": [
+        "minimum",
+        "grade",
+        "below"
+      ]
+    },
+    {
+      "id": "expired",
+      "bn": [
+        "মেয়াদ",
+        "মেয়াদোত্তীর্ণ"
+      ],
+      "latin": [
+        "expired",
+        "expiry",
+        "expire",
+        "meyad"
+      ]
+    },
+    {
+      "id": "shop",
+      "bn": [
+        "দোকান",
+        "দোকানদার",
+        "বিক্রেতা",
+        "ফার্মেসি",
+        "বাজার",
+        "বিক্রি"
+      ],
+      "latin": [
+        "shop",
+        "shopkeeper",
+        "store",
+        "seller",
+        "vendor",
+        "pharmacy",
+        "market",
+        "bazar",
+        "dokan",
+        "dokandar",
+        "sold",
+        "bikri"
+      ],
+      "weak": true
+    },
+    {
+      "id": "price",
+      "bn": [
+        "দাম",
+        "মূল্য",
+        "এমআরপি",
+        "বেশি টাকা"
+      ],
+      "latin": [
+        "price",
+        "mrp",
+        "overcharg",
+        "overcharging",
+        "charged",
+        "charge",
+        "dam"
+      ],
+      "weak": true
+    },
+    {
+      "id": "weight",
+      "bn": [
+        "ওজন",
+        "মাপে",
+        "দাঁড়িপাল্লা",
+        "কেজি",
+        "গ্রাম"
+      ],
+      "latin": [
+        "weight",
+        "scale",
+        "ojon",
+        "map",
+        "kg",
+        "quantity",
+        "daripalla"
+      ]
+    },
+    {
+      "id": "online",
+      "bn": [
+        "অনলাইন",
+        "অর্ডার",
+        "ফেসবুক পেজ",
+        "পেজ",
+        "ডেলিভারি",
+        "পার্সেল"
+      ],
+      "latin": [
+        "online",
+        "ordered",
+        "page",
+        "delivery",
+        "delivered",
+        "parcel",
+        "arrived"
+      ],
+      "weak": true
+    },
+    {
+      "id": "wrong_item",
+      "bn": [
+        "ভুল পণ্য",
+        "অন্য মডেল",
+        "নষ্ট পণ্য",
+        "মিল নেই",
+        "রিপ্লেস"
+      ],
+      "latin": [
+        "wrong",
+        "different",
+        "damaged",
+        "replace",
+        "vul",
+        "size"
+      ]
+    },
+    {
+      "id": "refund",
+      "bn": [
+        "ফেরত",
+        "রিফান্ড"
+      ],
+      "latin": [
+        "refund",
+        "return",
+        "ferot"
+      ]
+    },
+    {
+      "id": "adulterated",
+      "bn": [
+        "ভেজাল",
+        "নষ্ট খাবার",
+        "পানি মেশানো",
+        "রং মেশানো",
+        "পেট খারাপ",
+        "অসুস্থ"
+      ],
+      "latin": [
+        "adulterated",
+        "adulterat",
+        "rotten",
+        "mixed",
+        "vejal",
+        "bhejal",
+        "sick",
+        "colour"
+      ]
+    },
+    {
+      "id": "food",
+      "bn": [
+        "খাবার",
+        "রেস্টুরেন্ট",
+        "দুধ",
+        "হোটেল",
+        "মসলা"
+      ],
+      "latin": [
+        "food",
+        "restaurant",
+        "milk",
+        "hotel",
+        "khabar",
+        "spices",
+        "juice",
+        "biscuit"
+      ],
+      "weak": true
+    },
+    {
+      "id": "consumer",
+      "bn": [
+        "ভোক্তা",
+        "অভিযোগকারী",
+        "পণ্য"
+      ],
+      "latin": [
+        "consumer",
+        "complainant",
+        "vokta",
+        "product",
+        "item",
+        "goods"
+      ],
+      "weak": true
+    },
+    {
+      "id": "reward",
+      "bn": [
+        "জরিমানার",
+        "ভাগ",
+        "শতাংশ",
+        "লাভ"
+      ],
+      "latin": [
+        "reward",
+        "percent",
+        "fine",
+        "gain",
+        "vag"
+      ]
+    },
+    {
+      "id": "dowry",
+      "bn": [
+        "যৌতুক",
+        "বাবার বাড়ি থেকে টাকা"
+      ],
+      "latin": [
+        "dowry",
+        "joutuk",
+        "joutok",
+        "demand",
+        "demands",
+        "demanding"
+      ]
+    },
+    {
+      "id": "husband",
+      "bn": [
+        "স্বামী",
+        "জামাই"
+      ],
+      "latin": [
+        "husband",
+        "swami",
+        "shami"
+      ],
+      "weak": true
+    },
+    {
+      "id": "wife",
+      "bn": [
+        "স্ত্রী",
+        "বউ",
+        "বৌ"
+      ],
+      "latin": [
+        "wife",
+        "stri",
+        "bou"
+      ],
+      "weak": true
+    },
+    {
+      "id": "beat",
+      "bn": [
+        "মারধর",
+        "মারে",
+        "মেরেছে",
+        "মারছে",
+        "পিটিয়েছে",
+        "নির্যাতন",
+        "হাত তোলে",
+        "লাঠি"
+      ],
+      "latin": [
+        "beat",
+        "beats",
+        "beaten",
+        "hits",
+        "hit",
+        "abuse",
+        "abuses",
+        "mare",
+        "marse",
+        "mardhor",
+        "nirjaton",
+        "torture"
+      ]
+    },
+    {
+      "id": "in_laws",
+      "bn": [
+        "শ্বশুরবাড়ি",
+        "শাশুড়ি",
+        "ননদ"
+      ],
+      "latin": [
+        "in-laws",
+        "inlaws",
+        "laws",
+        "shoshur",
+        "sasuri"
+      ]
+    },
+    {
+      "id": "protection_order",
+      "bn": [
+        "সুরক্ষা আদেশ",
+        "ঢুকতে না পারে",
+        "দূরে রাখ"
+      ],
+      "latin": [
+        "protection",
+        "suroksha",
+        "residence",
+        "court order",
+        "restraining"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "bn": [
+        "খরচ",
+        "ভরণপোষণ",
+        "খোরপোশ",
+        "টাকা দেয় না"
+      ],
+      "latin": [
+        "maintenance",
+        "khoroch",
+        "khorposh",
+        "bhoronposhon",
+        "support",
+        "income"
+      ]
+    },
+    {
+      "id": "child",
+      "bn": [
+        "সন্তান",
+        "বাচ্চা",
+        "ছেলে",
+        "মেয়ে"
+      ],
+      "latin": [
+        "child",
+        "children",
+        "kids",
+        "son",
+        "daughter",
+        "baccha",
+        "chele",
+        "meye"
+      ],
+      "weak": true
+    },
+    {
+      "id": "dower",
+      "bn": [
+        "দেনমোহর",
+        "মোহর",
+        "কাবিন"
+      ],
+      "latin": [
+        "dower",
+        "mohr",
+        "mahr",
+        "denmohor",
+        "kabin",
+        "nikahnama"
+      ]
+    },
+    {
+      "id": "second_marriage",
+      "bn": [
+        "দ্বিতীয় বিয়ে",
+        "আরেকটা বিয়ে",
+        "আরেকজনকে বিয়ে",
+        "আবার বিয়ে",
+        "গোপনে বিয়ে"
+      ],
+      "latin": [
+        "second",
+        "another",
+        "again",
+        "2nd",
+        "arekta",
+        "abar"
+      ]
+    },
+    {
+      "id": "marriage",
+      "bn": [
+        "বিয়ে",
+        "বিবাহ"
+      ],
+      "latin": [
+        "marriage",
+        "married",
+        "marry",
+        "marrying",
+        "biye",
+        "wedding"
+      ],
+      "weak": true
+    },
+    {
+      "id": "divorce",
+      "bn": [
+        "তালাক",
+        "ডিভোর্স",
+        "বিচ্ছেদ"
+      ],
+      "latin": [
+        "talaq",
+        "talak",
+        "divorce",
+        "separation"
+      ]
+    },
+    {
+      "id": "custody",
+      "bn": [
+        "হেফাজত",
+        "কার কাছে থাকবে",
+        "অভিভাবক"
+      ],
+      "latin": [
+        "custody",
+        "guardian",
+        "thakbe"
+      ]
+    },
+    {
+      "id": "minor",
+      "bn": [
+        "বাল্য",
+        "নাবালিকা",
+        "অপ্রাপ্তবয়স্ক",
+        "ক্লাস এইট",
+        "১৪ বছর",
+        "১৫ বছর"
+      ],
+      "latin": [
+        "child marriage",
+        "minor",
+        "underage",
+        "balyo",
+        "nabalika",
+        "15-year-old",
+        "14-year-old"
+      ]
+    },
+    {
+      "id": "parents",
+      "bn": [
+        "বাবা-মা",
+        "বাবা মা",
+        "মা-বাবা",
+        "পিতা-মাতা",
+        "বৃদ্ধ",
+        "বুড়ো"
+      ],
+      "latin": [
+        "parents",
+        "elderly",
+        "old",
+        "baba",
+        "bura",
+        "pita"
+      ],
+      "weak": true
+    },
+    {
+      "id": "land",
+      "bn": [
+        "জমি",
+        "প্লট",
+        "ভিটা",
+        "সম্পত্তি"
+      ],
+      "latin": [
+        "land",
+        "plot",
+        "jomi",
+        "property",
+        "sompotti"
+      ],
+      "weak": true
+    },
+    {
+      "id": "grab",
+      "bn": [
+        "দখল",
+        "বেড়া",
+        "জোর করে",
+        "ঘর তুলে",
+        "ভূমিদস্যু"
+      ],
+      "latin": [
+        "grab",
+        "grabbing",
+        "occupied",
+        "occupy",
+        "dokhol",
+        "fence",
+        "force",
+        "joor",
+        "jor"
+      ]
+    },
+    {
+      "id": "mutation",
+      "bn": [
+        "নামজারি",
+        "খারিজ",
+        "নিজের নামে",
+        "নামে করতে"
+      ],
+      "latin": [
+        "mutation",
+        "namjari",
+        "kharij",
+        "records",
+        "name"
+      ]
+    },
+    {
+      "id": "inheritance",
+      "bn": [
+        "উত্তরাধিকার",
+        "ওয়ারিশ",
+        "পৈতৃক",
+        "বোনের অংশ",
+        "অংশ",
+        "মারা গেছেন",
+        "মারা যাওয়ার",
+        "মারা গেলে"
+      ],
+      "latin": [
+        "inheritance",
+        "inherit",
+        "inherited",
+        "heir",
+        "ancestral",
+        "ongsho",
+        "died",
+        "dead",
+        "waris",
+        "uttoradhikar"
+      ]
+    },
+    {
+      "id": "partition",
+      "bn": [
+        "বণ্টন",
+        "বাটোয়ারা",
+        "শরিক",
+        "যৌথ",
+        "ভাগ করতে"
+      ],
+      "latin": [
+        "partition",
+        "co-owners",
+        "co-owner",
+        "joint",
+        "batoara",
+        "shorik",
+        "joutho",
+        "divide",
+        "split"
+      ]
+    },
+    {
+      "id": "rent",
+      "bn": [
+        "ভাড়া",
+        "বাড়িওয়ালা",
+        "বাসার মালিক",
+        "ভাড়াটিয়া"
+      ],
+      "latin": [
+        "rent",
+        "landlord",
+        "tenant",
+        "bhara",
+        "bariwala",
+        "barioala",
+        "house owner"
+      ]
+    },
+    {
+      "id": "evict",
+      "bn": [
+        "বাসা ছাড়",
+        "উঠিয়ে দিচ্ছে",
+        "উচ্ছেদ",
+        "বের করে দেবে"
+      ],
+      "latin": [
+        "vacate",
+        "evict",
+        "evicting",
+        "move out",
+        "charte",
+        "uched"
+      ]
+    },
+    {
+      "id": "advance_receipt",
+      "bn": [
+        "অগ্রিম",
+        "অ্যাডভান্স",
+        "রসিদ"
+      ],
+      "latin": [
+        "advance",
+        "upfront",
+        "receipt",
+        "roshid"
+      ]
+    },
+    {
+      "id": "boundary",
+      "bn": [
+        "সীমানা",
+        "দেয়াল",
+        "খুঁটি",
+        "রাস্তা বন্ধ",
+        "মাপজোখ"
+      ],
+      "latin": [
+        "boundary",
+        "wall",
+        "path",
+        "shimana",
+        "rasta",
+        "measured"
+      ]
+    },
+    {
+      "id": "forged",
+      "bn": [
+        "জাল",
+        "ভুয়া দলিল",
+        "নকল দলিল",
+        "দলিল",
+        "একই জমি"
+      ],
+      "latin": [
+        "forged",
+        "fake document",
+        "fake deed",
+        "deed",
+        "dolil",
+        "jal",
+        "same plot"
+      ]
+    },
+    {
+      "id": "theft",
+      "bn": [
+        "চুরি",
+        "ছিনতাই",
+        "তালা ভেঙে",
+        "নিয়ে গেছে"
+      ],
+      "latin": [
+        "stolen",
+        "stole",
+        "theft",
+        "thieves",
+        "snatched",
+        "snatch",
+        "broke",
+        "churi",
+        "chintai"
+      ]
+    },
+    {
+      "id": "lost",
+      "bn": [
+        "হারিয়ে",
+        "হারানো",
+        "হারিয়েছি"
+      ],
+      "latin": [
+        "lost",
+        "misplaced",
+        "hariye",
+        "harie"
+      ]
+    },
+    {
+      "id": "gd",
+      "bn": [
+        "জিডি",
+        "সাধারণ ডায়েরি"
+      ],
+      "latin": [
+        "gd",
+        "general diary",
+        "report"
+      ]
+    },
+    {
+      "id": "phone_nid",
+      "bn": [
+        "মোবাইল",
+        "ফোন",
+        "জাতীয় পরিচয়পত্র",
+        "এনআইডি",
+        "সিম"
+      ],
+      "latin": [
+        "phone",
+        "mobile",
+        "nid",
+        "national id",
+        "sim"
+      ],
+      "weak": true
+    },
+    {
+      "id": "vehicle",
+      "bn": [
+        "মোটরসাইকেল",
+        "বাইক",
+        "সাইকেল",
+        "গাড়ি",
+        "ব্যাগ",
+        "ল্যাপটপ",
+        "গয়না"
+      ],
+      "latin": [
+        "motorbike",
+        "bike",
+        "bicycle",
+        "car",
+        "bag",
+        "laptop",
+        "gari"
+      ],
+      "weak": true
+    },
+    {
+      "id": "assault",
+      "bn": [
+        "মেরেছে",
+        "মারধর",
+        "মারামারি",
+        "আক্রমণ",
+        "হামলা"
+      ],
+      "latin": [
+        "attacked",
+        "attack",
+        "assault",
+        "beaten",
+        "maramari"
+      ]
+    },
+    {
+      "id": "threat",
+      "bn": [
+        "হুমকি",
+        "ভয় দেখা",
+        "মেরে ফেলবে",
+        "খুন",
+        "প্রাণনাশ"
+      ],
+      "latin": [
+        "threat",
+        "threatening",
+        "threatens",
+        "threats",
+        "kill",
+        "humki",
+        "mere",
+        "felbe"
+      ]
+    },
+    {
+      "id": "eve_teasing",
+      "bn": [
+        "উত্যক্ত",
+        "ইভটিজিং",
+        "পিছু নেয়",
+        "বাজে কথা",
+        "ছেলেরা"
+      ],
+      "latin": [
+        "teasing",
+        "tease",
+        "eve",
+        "follows",
+        "comments",
+        "uttokto",
+        "pichu"
+      ]
+    },
+    {
+      "id": "cheque",
+      "bn": [
+        "চেক",
+        "ডিজঅনার",
+        "বাউন্স"
+      ],
+      "latin": [
+        "cheque",
+        "check",
+        "bounced",
+        "bounce",
+        "dishonour",
+        "dishonor",
+        "insufficient"
+      ]
+    },
+    {
+      "id": "loan",
+      "bn": [
+        "ধার",
+        "ঋণ",
+        "লোন",
+        "পাওনা টাকা"
+      ],
+      "latin": [
+        "loan",
+        "borrowed",
+        "borrow",
+        "lent",
+        "repay",
+        "dhar",
+        "debt"
+      ]
+    },
+    {
+      "id": "job_fraud",
+      "bn": [
+        "চাকরি দেওয়ার",
+        "চাকরি পাইয়ে",
+        "দালাল",
+        "উধাও",
+        "বিদেশে পাঠাবে",
+        "বিদেশ পাঠানোর নাম"
+      ],
+      "latin": [
+        "agent",
+        "recruiting",
+        "vanished",
+        "disappeared",
+        "dalal",
+        "promising",
+        "dalal",
+        "pathabe",
+        "sending abroad",
+        "send me abroad",
+        "job abroad"
+      ]
+    },
+    {
+      "id": "abroad",
+      "bn": [
+        "বিদেশ",
+        "ভিসা"
+      ],
+      "latin": [
+        "visa",
+        "abroad",
+        "malaysia",
+        "bidesh",
+        "dubai",
+        "saudi"
+      ],
+      "weak": true
+    },
+    {
+      "id": "fraud",
+      "bn": [
+        "প্রতারণা",
+        "প্রতারিত",
+        "ঠকিয়েছে"
+      ],
+      "latin": [
+        "cheated",
+        "cheat",
+        "fraud",
+        "scam",
+        "protarona",
+        "protarito",
+        "tricked"
+      ]
+    },
+    {
+      "id": "blackmail",
+      "bn": [
+        "ব্ল্যাকমেইল",
+        "ছবি",
+        "ভিডিও",
+        "ভাইরাল",
+        "ছড়িয়ে",
+        "গোপন"
+      ],
+      "latin": [
+        "blackmail",
+        "blackmailing",
+        "photos",
+        "photo",
+        "pictures",
+        "video",
+        "videos",
+        "viral",
+        "leak",
+        "intimate",
+        "private",
+        "chobi",
+        "chere"
+      ]
+    },
+    {
+      "id": "facebook",
+      "bn": [
+        "ফেসবুক",
+        "আইডি",
+        "অ্যাকাউন্ট",
+        "পাসওয়ার্ড",
+        "ইমেইল"
+      ],
+      "latin": [
+        "facebook",
+        "fb",
+        "account",
+        "password",
+        "email",
+        "id"
+      ],
+      "weak": true
+    },
+    {
+      "id": "hack",
+      "bn": [
+        "হ্যাক",
+        "অন্য কেউ চালাচ্ছে"
+      ],
+      "latin": [
+        "hack",
+        "hacked",
+        "hacker",
+        "changed the password",
+        "changed my password",
+        "locked out",
+        "took over my"
+      ]
+    },
+    {
+      "id": "fake_profile",
+      "bn": [
+        "ফেক",
+        "ভুয়া আইডি",
+        "আমার নামে",
+        "মানহানি",
+        "বাজে পোস্ট",
+        "নতুন আইডি",
+        "নতুন অ্যাকাউন্ট",
+        "খুলেছে"
+      ],
+      "latin": [
+        "fake",
+        "pretending",
+        "defamed",
+        "defame",
+        "posting",
+        "profile",
+        "khulse",
+        "khuleche",
+        "new account",
+        "opened",
+        "created",
+        "create"
+      ]
+    },
+    {
+      "id": "mfs",
+      "bn": [
+        "বিকাশ",
+        "নগদ",
+        "রকেট",
+        "ওটিপি",
+        "পিন",
+        "মোবাইল ব্যাংকিং"
+      ],
+      "latin": [
+        "bkash",
+        "nagad",
+        "rocket",
+        "otp",
+        "pin",
+        "wallet",
+        "mobile banking"
+      ]
+    },
+    {
+      "id": "calls",
+      "bn": [
+        "কল",
+        "ফোন করে",
+        "এসএমএস",
+        "অচেনা নম্বর",
+        "নম্বর থেকে",
+        "খারাপ কথা"
+      ],
+      "latin": [
+        "call",
+        "calls",
+        "calling",
+        "caller",
+        "sms",
+        "unknown",
+        "number",
+        "vulgar",
+        "rings",
+        "ochena"
+      ],
+      "weak": true
+    },
+    {
+      "id": "police",
+      "bn": [
+        "পুলিশ",
+        "থানা",
+        "থানায়",
+        "দারোগা",
+        "ওসি"
+      ],
+      "latin": [
+        "police",
+        "thana",
+        "officer",
+        "oc"
+      ],
+      "weak": true
+    },
+    {
+      "id": "arrest",
+      "bn": [
+        "গ্রেপ্তার",
+        "গ্রেফতার",
+        "ধরে নিয়ে",
+        "তুলে নিয়ে",
+        "আটক",
+        "রিমান্ড"
+      ],
+      "latin": [
+        "arrest",
+        "arrested",
+        "picked",
+        "detained",
+        "held",
+        "remand",
+        "greftar",
+        "dhore",
+        "tule"
+      ]
+    },
+    {
+      "id": "warrant",
+      "bn": [
+        "ওয়ারেন্ট",
+        "কাগজ দেখায়নি"
+      ],
+      "latin": [
+        "warrant"
+      ]
+    },
+    {
+      "id": "bail",
+      "bn": [
+        "জামিন"
+      ],
+      "latin": [
+        "bail",
+        "released",
+        "jamin",
+        "chharate"
+      ]
+    },
+    {
+      "id": "refuse_case",
+      "bn": [
+        "মামলা নিচ্ছে না",
+        "নিতে চাইছে না",
+        "অভিযোগ নিচ্ছে না",
+        "মামলা এখানে হবে না",
+        "নিচ্ছে না"
+      ],
+      "latin": [
+        "refused",
+        "refuse",
+        "would not record",
+        "sent me away",
+        "nicche",
+        "will not register",
+        "won t register",
+        "not register"
+      ]
+    },
+    {
+      "id": "case",
+      "bn": [
+        "মামলা",
+        "অভিযোগ",
+        "এজাহার"
+      ],
+      "latin": [
+        "case",
+        "complaint",
+        "complain",
+        "fir",
+        "mamla",
+        "ovijog"
+      ],
+      "weak": true
+    },
+    {
+      "id": "legal_aid",
+      "bn": [
+        "বিনামূল্যে",
+        "লিগ্যাল এইড",
+        "সরকারি আইনজীবী",
+        "সামর্থ্য নেই",
+        "টাকা নেই",
+        "গরিব"
+      ],
+      "latin": [
+        "free",
+        "legal aid",
+        "afford",
+        "poor",
+        "government lawyer"
+      ],
+      "weak": true
+    },
+    {
+      "id": "lawyer",
+      "bn": [
+        "উকিল",
+        "আইনজীবী"
+      ],
+      "latin": [
+        "lawyer",
+        "ukil",
+        "advocate"
+      ],
+      "weak": true
+    },
+    {
+      "id": "rti",
+      "bn": [
+        "তথ্য",
+        "হিসাব",
+        "বাজেট"
+      ],
+      "latin": [
+        "information",
+        "rti",
+        "tottho",
+        "records",
+        "spending",
+        "budget"
+      ]
+    },
+    {
+      "id": "torture",
+      "bn": [
+        "নির্যাতন",
+        "পিটিয়েছে",
+        "হেফাজতে",
+        "রিমান্ডে"
+      ],
+      "latin": [
+        "torture",
+        "tortured",
+        "custody",
+        "injuries"
+      ]
+    },
+    {
+      "id": "bribe",
+      "bn": [
+        "ঘুষ",
+        "দুর্নীতি",
+        "বাড়তি টাকা",
+        "টাকা ছাড়া কাজ"
+      ],
+      "latin": [
+        "bribe",
+        "bribes",
+        "corruption",
+        "ghush",
+        "durniti",
+        "extra money"
+      ]
+    },
+    {
+      "id": "gov_office",
+      "bn": [
+        "সরকারি অফিস",
+        "পাসপোর্ট",
+        "ভূমি অফিস",
+        "জন্ম নিবন্ধন",
+        "ইউনিয়ন পরিষদ",
+        "উপজেলা"
+      ],
+      "latin": [
+        "government",
+        "passport",
+        "clerk",
+        "union parishad",
+        "upazila",
+        "birth registration"
+      ],
+      "weak": true
+    },
+    {
+      "id": "papers",
+      "bn": [
+        "কাগজ",
+        "ডকুমেন্ট",
+        "প্রমাণ",
+        "নথি"
+      ],
+      "latin": [
+        "papers",
+        "paper",
+        "documents",
+        "document",
+        "proof",
+        "evidence",
+        "kagoj",
+        "kagaj",
+        "proman"
+      ]
+    },
+    {
+      "id": "duration",
+      "bn": [
+        "কত দিন",
+        "কতদিন",
+        "কত সময়",
+        "সময়সীমা",
+        "সময় লাগ",
+        "দেরি"
+      ],
+      "latin": [
+        "how long",
+        "time limit",
+        "deadline",
+        "koto din",
+        "somoy",
+        "shima",
+        "days"
+      ]
+    },
+    {
+      "id": "cost",
+      "bn": [
+        "খরচ",
+        "ফি",
+        "টাকা লাগ",
+        "টাকা ছাড়া",
+        "বিনা পয়সা"
+      ],
+      "latin": [
+        "cost",
+        "costs",
+        "fee",
+        "fees",
+        "khoroch",
+        "for free",
+        "taka chara",
+        "charge"
+      ]
+    }
+  ]
+}

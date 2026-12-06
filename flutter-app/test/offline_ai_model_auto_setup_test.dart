@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mylaws/core/data/legal_provisions_catalog.dart';
 import 'package:mylaws/core/services/model_file_storage/model_file_storage.dart';
 import 'package:mylaws/core/services/model_file_storage/model_file_storage_stub.dart';
+import 'package:mylaws/core/services/offline_bank/offline_bank.dart';
 import 'package:mylaws/core/services/offline_legal_inference_engine.dart';
 import 'package:mylaws/core/services/offline_llm/grounded_offline_composer.dart';
 import 'package:mylaws/data/remote/online_answer_repository.dart';
@@ -166,7 +167,17 @@ void main() {
       language: 'bn',
       requestedMode: 'offline',
     );
-    tearDown(() => OfflineLegalInferenceEngine.localRuntime = null);
+    // These test the rule-based guide (shown when no bank answer matches); the same rules on the bank path are
+    // in test/offline_bank_engine_test.dart.
+    OfflineBank? bank;
+    setUp(() {
+      bank = OfflineBank.instance;
+      OfflineBank.instance = null;
+    });
+    tearDown(() {
+      OfflineLegalInferenceEngine.localRuntime = null;
+      OfflineBank.instance = bank;
+    });
 
     test('validated model text is shown, labelled as the on-device model, with the same sources', () async {
       const good = 'বেতন না পাওয়ায় আপনি খুব চাপে আছেন, বুঝতে পারছি। শ্রম আইনের ধারা 123 বলছে, '
@@ -205,6 +216,13 @@ void main() {
   });
 
   group('Offline Legal Inference Engine Precision Tests', () {
+    // The rule-based guide; bank answers for the same questions: test/offline_bank_engine_test.dart.
+    OfflineBank? bank;
+    setUp(() {
+      bank = OfflineBank.instance;
+      OfflineBank.instance = null;
+    });
+    tearDown(() => OfflineBank.instance = bank);
     test('Labour wage query generates on-device Section 123 citation and DIFE draft option', () async {
       await OfflineLegalInferenceEngine.setModelInstalled(true);
 

@@ -63,6 +63,7 @@ flutter:
     - assets/images/
     - assets/licenses/
     - assets/corpus/
+    - assets/offline_bank/
     - contract/fixtures/
 
   fonts:

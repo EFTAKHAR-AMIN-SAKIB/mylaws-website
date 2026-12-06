@@ -112,6 +112,25 @@ class SourceRecord {
   String getCaution(bool isBangla) =>
       isBangla ? (cautionBn ?? '') : (cautionEn ?? cautionBn ?? '');
 
+  /// Everything the record says, in both languages: what an answer citing it may rely on. The same fields
+  /// as the web's provisionGroundingText (src/lib/grounding.ts).
+  String get groundingText => [
+        section,
+        actNameEn,
+        actNameBn,
+        titleEn,
+        title,
+        originalText,
+        plainExplanationEn,
+        plainExplanation,
+        cautionEn,
+        cautionBn,
+        modelDigestEn,
+        modelDigestBn,
+        deadline,
+        forum,
+      ].whereType<String>().where((s) => s.trim().isNotEmpty).join(' \n ');
+
   SourceRecord copyWith({
     String? id,
     String? type,
