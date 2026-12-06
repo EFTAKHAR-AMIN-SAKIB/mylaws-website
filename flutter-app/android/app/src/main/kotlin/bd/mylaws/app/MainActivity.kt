@@ -28,6 +28,9 @@ class MainActivity : FlutterActivity() {
                         mapOf(
                             "sdkInt" to Build.VERSION.SDK_INT,
                             "abis" to Build.SUPPORTED_ABIS.toList(),
+                            // The architecture this app process runs as. An x86_64 emulator also lists
+                            // arm64-v8a (ARM translation), but the app then runs as x86_64.
+                            "processArch" to (System.getProperty("os.arch") ?: ""),
                             "totalRamBytes" to mem.totalMem,
                             "freeStorageBytes" to stat.availableBytes,
                             "unmetered" to (cm.activeNetwork != null && !cm.isActiveNetworkMetered),

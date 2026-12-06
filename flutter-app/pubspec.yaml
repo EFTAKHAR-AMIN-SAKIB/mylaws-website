@@ -47,6 +47,9 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  # Flutter SDK package: device runs of the on-device model gate (Phase D).
+  integration_test:
+    sdk: flutter
   flutter_lints: ^4.0.0
   drift_dev: ^2.18.0
   build_runner: ^2.4.9

@@ -44,6 +44,30 @@ void main() {
     expect(OnDeviceModelGate.check(spec, phone(freeGb: 2), forDownload: true), [ModelGateReason.notEnoughStorage]);
     expect(OnDeviceModelGate.check(spec, DeviceCapability.unknown), [ModelGateReason.notAndroid]);
     expect(OnDeviceModelGate.runtimeSupported(phone(sdk: 29)), isFalse);
+
+    // Seen on the Android 14 x86_64 emulator: it lists arm64-v8a (ARM translation), but the app process
+    // runs as x86_64, where the arm64-only libLiteRtLm.so is not installed.
+    const emulator = DeviceCapability(
+      isAndroid: true,
+      sdkInt: 34,
+      abis: ['x86_64', 'arm64-v8a'],
+      processArch: 'x86_64',
+      totalRamBytes: 8 * 1024 * 1024 * 1024,
+      freeStorageBytes: 20 * 1024 * 1024 * 1024,
+      unmeteredNetwork: true,
+    );
+    expect(OnDeviceModelGate.check(spec, emulator), [ModelGateReason.notArm64]);
+    expect(OnDeviceModelGate.runtimeSupported(emulator), isFalse);
+    const armPhone = DeviceCapability(
+      isAndroid: true,
+      sdkInt: 34,
+      abis: ['arm64-v8a', 'armeabi-v7a'],
+      processArch: 'aarch64',
+      totalRamBytes: 8 * 1024 * 1024 * 1024,
+      freeStorageBytes: 20 * 1024 * 1024 * 1024,
+      unmeteredNetwork: true,
+    );
+    expect(OnDeviceModelGate.check(spec, armPhone), isEmpty);
   });
 
   test('reasoning blocks are removed from a reply', () {
