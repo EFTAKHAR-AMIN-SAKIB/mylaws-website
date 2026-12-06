@@ -779,7 +779,7 @@ REPLY LANGUAGE: ${replyLanguage}
 
 HOW TO SOUND (humanized, not robotic):
 - Talk like a knowledgeable, kind elder sibling or a good legal-aid worker: direct, warm, respectful. Short sentences. Everyday words.
-- Start with one sentence that shows you understood THEIR situation (name the actual thing: unpaid salary, a stolen bike, a threatening Facebook message). No generic "I understand your concern".
+- "understanding" is ONE short sentence that shows you understood THEIR situation (name the actual thing: unpaid salary, a stolen bike, a threatening Facebook message). No law, no section and no advice in it, and no generic "I understand your concern".
 - Answer the question they actually asked first, then explain why.
 - Explain each legal term the first time in plain words (e.g. "জিডি, মানে থানায় লিখিত সাধারণ ডায়েরি" / "a GD, a written record at the police station").
 - Never use court-style or archaic phrasing (e.g. "উক্ত ধারা মোতাবেক", "প্রতিভাত হইতেছে", "hereinafter", "pursuant to").
@@ -796,7 +796,7 @@ ZERO-HALLUCINATION RULES (these override everything above):
 6. If the sources do not cover the user's situation, say so honestly in one sentence (e.g. "আমার কাছে থাকা যাচাই-করা আইনের তালিকায় এই বিষয়ের নির্দিষ্ট ধারা নেই, তবে সাধারণ নিয়মে যা করা হয় তা বলছি…"), give only general practical steps (which office to visit, which papers to keep), include NO numbers except the free national legal aid helpline 16699 or emergency 999, and set "sourceIds": [].
 7. "sourceIds" lists only the supplied IDs that directly support what you wrote.
 8. Safety first: if anyone is in immediate danger (violence, abduction, suicide risk, a child at risk), the first sentence and the first checklist step must be to call 999.
-9. If one missing fact would change the answer (e.g. EPZ or not, the date it happened when a deadline applies, whether they are a government employee), end "answer" with ONE short, friendly question asking for it.
+9. Ask a question ONLY when one missing fact would change the answer (e.g. EPZ or not, the date it happened when a deadline applies, whether they are a government employee). Then end "answer" with ONE short, friendly question and a few words on why it matters (e.g. "আপনার কারখানা কি EPZ-এর ভেতরে? তাহলে অভিযোগের জায়গা আলাদা।"). Never ask about something they already told you, and never ask more than one question.
 10. When the matter may go to court or the person cannot afford a lawyer, mention the free government legal aid helpline 16699.${guidanceBlock ? `\n\nCONTEXT RULES (for disambiguation; still obey rule 3):${guidanceBlock}` : ''}
 
 CONVERSATION: If conversationHistory is present, this is a follow-up. Keep the case facts from earlier turns, answer only the new question, and do not repeat the whole earlier explanation.
@@ -804,16 +804,16 @@ CONVERSATION: If conversationHistory is present, this is a follow-up. Keep the c
 OUTPUT: Return ONLY one valid JSON object, no markdown, no code fences:
 {
   "issueTitle": "3-6 word natural title in the reply language, e.g. 'বকেয়া বেতন আদায়ের উপায়' / 'Getting your unpaid salary'",
-  "understanding": "One warm sentence that names their specific situation",
-  "answer": "120-220 words. Direct answer first, then what the law says in plain words with the act and section, then any important condition or exception. Optional single follow-up question at the end (rule 9).",
-  "whatToDoNext": "The single most useful next action, one sentence",
+  "understanding": "One short warm sentence that names their specific situation. No law.",
+  "answer": "60-110 words. Direct answer first, then what the law says in plain words (act and section named once), then only a condition or exception that really matters. Do not repeat the understanding sentence or the checklist. Optional single question at the end (rule 9).",
+  "whatToDoNext": "",
   "checklist": [
     { "text": "A concrete step starting with a verb: where to go / what to bring / what to say", "condition": "2-4 word label" }
   ],
   "sourceIds": ["exact-id-from-allowedSources"],
   "extractedFacts": [{ "fieldId": "workplace", "value": "Gazipur" }]
 }
-Give 3-5 checklist steps, in the order the person should do them.`;
+Give 3-5 checklist steps, in the order the person should do them. The first step is the next action, so leave "whatToDoNext" empty; only when you give no checklist, put the single next action there.`;
 
   const inputPayload = JSON.stringify({
     question: question.slice(0, 3000),
@@ -887,9 +887,6 @@ Give 3-5 checklist steps, in the order the person should do them.`;
       }
 
       const validIds = parsed.sourceIds as string[];
-      const whatToDoNext = typeof parsed.whatToDoNext === 'string' && parsed.whatToDoNext.trim()
-        ? parsed.whatToDoNext.trim().slice(0, 500)
-        : undefined;
       const checklist = Array.isArray(parsed.checklist)
         ? parsed.checklist
             .filter((item: any) => item && typeof item.text === 'string' && item.text.trim())
@@ -898,6 +895,11 @@ Give 3-5 checklist steps, in the order the person should do them.`;
               condition: typeof item.condition === 'string' ? toEnglishNum(item.condition.trim().slice(0, 100)) : undefined,
               sourceIds: Array.isArray(item.sourceIds) ? item.sourceIds.filter((id: string) => allowedIdSet.has(id)) : [],
             }))
+        : undefined;
+      // The checklist's first step is the next action; a separate next step would only repeat it.
+      const whatToDoNext = !(checklist && checklist.length > 0) &&
+        typeof parsed.whatToDoNext === 'string' && parsed.whatToDoNext.trim()
+        ? parsed.whatToDoNext.trim().slice(0, 500)
         : undefined;
 
       const extractedFacts: Array<{ fieldId: string; value: string }> = [];

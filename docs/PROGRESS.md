@@ -442,6 +442,27 @@ Baselines (committed): `tests/eval/reports/before-phase-b.json` (rule-based eval
 
 - **Shorter, warmer templates (verified by tests and eval).** The generic "closest provision" reply opens with a plain honest sentence, names the act and section once in the meaning, and its first step no longer claims the section requires keeping papers. The theft, threat and assault opening lines (40–80 words, repeating the law) are now one warm sentence. The domestic-violence meaning is shorter (the full statements stay in the claims). The legal-aid answer is shorter and drops claims no corpus provision supports ("24/7", acid-attack survivors as an eligible group); it now cites ss.11, 16, 20 only. The eval generic marker recognises old and new wording (NFC). Tests updated to look for the law in the whole answer, not in the opening line. Eval (`after-short-templates.json`): visible answer 159 → 135 words, every accuracy metric equal or better than `before-phase-b`.
 
+- **Model prompt (meta.ts), verified live.** "answer" asks for 60–110 words with the act and section named once, and repeats neither the understanding line nor the checklist. "understanding" is one sentence with no law. A question is asked only when one missing fact changes the answer, with a few words on why; never about something already said; at most one. `whatToDoNext` is left empty when there is a checklist, and the code drops it then (the checklist's first step is the next action; follow-up replies showed both). Validators and the checked text are unchanged: `whatToDoNext` is still checked even when dropped. Live sample (`live-after-phase-b.json` vs `live-before-phase-b.json`, same 20 questions):
+
+  | | Before | After |
+  |---|---|---|
+  | accepted | 20/20 | 20/20 |
+  | checker rejections | 0 | 0 |
+  | main answer (words) | 156 | 89 |
+  | with checklist (words) | 224 | 142 |
+  | main within 80–150 | 12/20 | 15/20 |
+  | right language | 20/20 | 20/20 |
+  | cites an expected source | 17/20 | 17/20 |
+  | answers ending in a question | 18/20 | 5/20, each with its reason |
+  | separate next step beside a checklist | 20/20 | 0/20 |
+  | avg time | 10.8 s | 9.5 s |
+
+  Examples (before → after):
+  - work-02 "মালিক তিন মাসের বেতন আটকে রেখেছে": 145 → 90 words. Same sections (123, DIFE mediation, 12 months, 25%, no court fee); the question "কর্মস্থল কি EPZ-এর ভিতরে?" now says why: "তাহলে অভিযোগের জায়গা আলাদা।"
+  - crime-01 "My neighbour hit me": 225 → 123 words. Before listed ss.320, 323, 324, 325, 326 and CrPC 154 with every penalty; after: file an FIR, s.323, grievous hurt under ss.320/325, and "Did you suffer any fracture or deep cut? It decides which charge applies."
+  - rights-03 "police amar baba ke dhore niye geche, kono karon bole nai": 146 → 70 words. Keeps CrPC 54A, Article 33 and s.61 (24 hours); drops the s.54 detail and the question about the time of arrest, which did not change the answer.
+  - Noted: two EPZ questions reuse the prompt's example wording; it is accurate there.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed; nothing from this branch is deployed yet. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
@@ -454,6 +475,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
   - one caring question
   - drafts without assumed facts
   - shorter templates
+  - model prompt (meta.ts), with the live after-sample
 
 **Current numbers, rule-based eval:**
 
@@ -473,16 +495,10 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 | visible answer (words) | 159 | 135 |
 | clarifying reply (words) | 176 | 94 |
 
-**Live "before" (20 answers):** 20/20 accepted, 0 rejections, main answer 156 words, total 224, 12/20 within 80–150, 17/20 cite an expected source, 20/20 right language.
+**Live (20 answers), before → after the prompt step:** 20/20 accepted both times, 0 rejections, main answer 156 → 89 words, total 224 → 142, within 80–150 12 → 15, expected source 17 → 17, language 20 → 20.
 
 **Left in Phase B (do next, in this order):**
-1. **The meta.ts prompt.**
-   - "answer" 60–110 words, so understanding + answer is 80–150.
-   - Understanding: one sentence, no law.
-   - One caring question, only when a missing fact changes the answer, with a short reason.
-   - Drop or de-duplicate `whatToDoNext` (the UI already hides it when a checklist exists).
-   - Then run the live sample with `LIVE_SAMPLE_LABEL=after-phase-b` and compare with `live-before-phase-b.json`. Fallback rate, rejections, language and source hits must not get worse.
-   - Pick 3 before/after examples from the two reports.
+1. ~~The meta.ts prompt~~ — done, see section 12.
 2. **`src/lib/followup.ts` fixed texts:** shorten them, no repeated summary, and assert nothing the citizen did not say.
 3. **Medium audit findings:**
    - M3: whitelist `extractedFacts` field ids, and keep only values present in the citizen's own words.
