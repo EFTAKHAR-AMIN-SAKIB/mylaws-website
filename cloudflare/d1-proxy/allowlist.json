@@ -1,0 +1,12 @@
+[
+  "DELETE FROM user_queries WHERE createdAt < ?",
+  "DELETE FROM user_queries WHERE userId = ?",
+  "DELETE FROM user_queries WHERE userId = ? AND id = ?",
+  "DELETE FROM users WHERE id = ?",
+  "INSERT INTO user_queries ( id, userId, question, language, engineProvenance, status, responseSnippet, createdAt ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+  "INSERT INTO users ( id, email, displayName, photoURL, provider, dailyQueryCount, lastQueryDate, totalQueries, createdAt, updatedAt ) VALUES (?, ?, ?, ?, ?, 0, ?, 0, ?, ?) ON CONFLICT(id) DO UPDATE SET email = coalesce(excluded.email, users.email), displayName = coalesce(excluded.displayName, users.displayName), photoURL = coalesce(excluded.photoURL, users.photoURL), provider = coalesce(excluded.provider, users.provider), updatedAt = excluded.updatedAt;",
+  "SELECT dailyQueryCount, lastQueryDate FROM users WHERE id = ? LIMIT 1",
+  "SELECT id, userId, question, language, engineProvenance, status, responseSnippet, createdAt FROM user_queries WHERE userId = ? AND createdAt >= ? ORDER BY createdAt DESC LIMIT ?",
+  "UPDATE users SET dailyQueryCount = CASE WHEN lastQueryDate = ? THEN dailyQueryCount + 1 ELSE 1 END, totalQueries = totalQueries + 1, lastQueryDate = ?, updatedAt = ? WHERE id = ? AND (lastQueryDate IS NULL OR lastQueryDate <> ? OR dailyQueryCount < ?) RETURNING dailyQueryCount",
+  "UPDATE users SET dailyQueryCount = dailyQueryCount - 1, totalQueries = CASE WHEN totalQueries > 0 THEN totalQueries - 1 ELSE 0 END, updatedAt = ? WHERE id = ? AND lastQueryDate = ? AND dailyQueryCount > 0"
+]
