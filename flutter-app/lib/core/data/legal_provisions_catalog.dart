@@ -1948,23 +1948,43 @@ class LegalProvisionsCatalog {
 
         final existing = _entries[cleanId];
         if (existing != null) {
-          final mergedKw = <String>{...existing.keywords, ...rec.keywords}.toList();
-          _entries[cleanId] = existing.copyWith(
-            actNameEn: existing.actNameEn ?? rec.actNameEn ?? actNames['en'],
-            actNameBn: existing.actNameBn ?? rec.actNameBn ?? actNames['bn'],
-            section: existing.section ?? rec.section ?? p['sectionNumber'] as String?,
-            cautionBn: existing.cautionBn ?? rec.cautionBn,
-            cautionEn: existing.cautionEn ?? rec.cautionEn,
-            plainExplanationEn: existing.plainExplanationEn ?? rec.plainExplanationEn,
-            modelDigestBn: rec.modelDigestBn ?? existing.modelDigestBn,
-            modelDigestEn: rec.modelDigestEn ?? existing.modelDigestEn,
-            appliesWhen: rec.appliesWhen ?? existing.appliesWhen,
-            doesNotApplyWhen: rec.doesNotApplyWhen ?? existing.doesNotApplyWhen,
-            forum: rec.forum ?? existing.forum,
-            deadline: rec.deadline ?? existing.deadline,
-            neighbors: rec.neighbors.isNotEmpty ? rec.neighbors : existing.neighbors,
+          // The bundled corpus is the checked official text: its fields win. The built-in entry only
+          // fills what the corpus record leaves empty (and adds its keywords for retrieval).
+          String? pick(String? corpus, String? builtIn) =>
+              (corpus != null && corpus.trim().isNotEmpty) ? corpus : builtIn;
+          final mergedKw =
+              <String>{...rec.keywords, ...existing.keywords}.toList();
+          _entries[cleanId] = rec.copyWith(
+            originalText: pick(rec.originalText, existing.originalText),
+            title: pick(
+                existing.title, rec.title), // display label, like the act name
+            // Act names are display labels, not legal text: the built-in short names are kept.
+            actNameEn:
+                pick(existing.actNameEn, pick(rec.actNameEn, actNames['en'])),
+            actNameBn:
+                pick(existing.actNameBn, pick(rec.actNameBn, actNames['bn'])),
+            section: pick(rec.section,
+                pick(p['sectionNumber'] as String?, existing.section)),
+            titleEn: pick(rec.titleEn, existing.titleEn),
+            plainExplanation:
+                pick(rec.plainExplanation, existing.plainExplanation),
+            plainExplanationEn:
+                pick(rec.plainExplanationEn, existing.plainExplanationEn),
+            cautionBn: pick(rec.cautionBn, existing.cautionBn),
+            cautionEn: pick(rec.cautionEn, existing.cautionEn),
+            modelDigestBn: pick(rec.modelDigestBn, existing.modelDigestBn),
+            modelDigestEn: pick(rec.modelDigestEn, existing.modelDigestEn),
+            appliesWhen: pick(rec.appliesWhen, existing.appliesWhen),
+            doesNotApplyWhen:
+                pick(rec.doesNotApplyWhen, existing.doesNotApplyWhen),
+            forum: pick(rec.forum, existing.forum),
+            deadline: pick(rec.deadline, existing.deadline),
+            neighbors:
+                rec.neighbors.isNotEmpty ? rec.neighbors : existing.neighbors,
+            categories: rec.categories.isNotEmpty
+                ? rec.categories
+                : existing.categories,
             keywords: mergedKw,
-            legalStatus: rec.legalStatus ?? existing.legalStatus,
           );
         } else {
           _entries[cleanId] = rec.copyWith(

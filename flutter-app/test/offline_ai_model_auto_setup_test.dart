@@ -172,7 +172,8 @@ void main() {
       // No on-device LLM runtime is linked, so offline answers are always the verified guided pack.
       expect(response.engineProvenance, ProcessingEngine.offlineGuided);
       expect(response.problemSummary?.identifiedIssue, contains('ভোক্তা'));
-      expect(response.explanation.any((s) => s.sourceIds.contains('consumer-50')), true);
+      // Torn clothes and no refund is a failure to deliver the promised product (CRPA s.45), not counterfeiting (s.50).
+      expect(response.explanation.any((s) => s.sourceIds.contains('consumer-45')), true);
       expect(response.allowedDraftOptions, contains('dncrp'));
     });
   });

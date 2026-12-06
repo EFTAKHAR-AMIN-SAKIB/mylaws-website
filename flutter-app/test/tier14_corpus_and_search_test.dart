@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mylaws/core/data/legal_provisions_catalog.dart';
 import 'package:mylaws/core/services/offline_legal_inference_engine.dart';
@@ -61,7 +63,9 @@ void main() {
       );
 
       expect(response.outcome, Outcome.answered);
-      expect(response.sourcePackVersion, contains('2026.12.04-tier14'));
+      // The answer names the corpus actually bundled (assets/corpus/version.json), not a hard-coded label.
+      final bundled = jsonDecode(File('assets/corpus/version.json').readAsStringSync()) as Map<String, dynamic>;
+      expect(response.sourcePackVersion, bundled['corpusVersion']);
       expect(response.explanation, isNotEmpty);
       expect(response.plainLanguageExplanation?.meaning, contains('**'));
       expect(response.checklist.length, greaterThanOrEqualTo(3));
