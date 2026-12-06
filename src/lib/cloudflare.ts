@@ -1,6 +1,6 @@
 /**
- * Cloudflare D1 over the REST API. D1 holds user data only (users, user_queries, offices); the legal corpus
- * is bundled with the app (src/data/legal). The old D1 corpus copy was dropped on 2026-12-06 (PROGRESS section 13).
+ * Cloudflare D1 over the REST API. D1 holds accounts and history (users, user_queries; schema in db/schema.sql)
+ * and a 4-row offices table nothing reads. The legal corpus and office list are bundled with the app. The old D1 corpus copy was dropped on 2026-12-06 (PROGRESS section 13).
  */
 export interface CloudflareD1Config {
   accountId: string;

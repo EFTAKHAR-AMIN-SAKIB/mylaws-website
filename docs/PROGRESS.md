@@ -398,7 +398,7 @@ A read-only review found answers that could mislead; the critical items are fixe
 - **Corpus text:** 7 `auto_checked` provisions remain, plus sra-1 and labour-104. Each needs a fuller official source than its bdlaws section page (see section 8). The 29 non-bdlaws entries have not been compared with their sources. Explanations of verified provisions were checked for numbers, not for every wording claim. For example, mflo-10 explains prompt and deferred dower, which s.10 itself does not mention.
 - **Semantic index:** 1,052/1,736 (61%), off; resume on a day with Gemini quota.
 - **Not checked:** the app on a real phone against the live API; screen-reader and contrast checks; the live LLM eval (`EVAL_LIVE=true`).
-- **Answer quality, still open (section 10):** grounding checks numbers and citations, not meaning; the topic-shift guard only runs on messages of 6+ words; clarifying questions are formal templates; answers are long for a casual chat (120-220 words plus a checklist); D1 holds a stale, unused corpus copy (1,650 provisions) while answers are labelled "Cloudflare D1"; `user_queries` has no indexes and its schema is not in the repo; the quota fails open and rate limiting is per instance.
+- **Answer quality, still open (section 10):** grounding checks numbers and citations, not meaning; the topic-shift guard only runs on messages of 6+ words; clarifying questions are formal templates; answers are long for a casual chat (120-220 words plus a checklist); the quota fails open and rate limiting is per instance. (The stale D1 corpus copy, the "Cloudflare D1" label and the missing indexes and schema are fixed in section 13.)
 - **APK for section 10:** the offline app fixes need a new APK (1.1.2).
 - **AGP 9** will soon be required (AGP is 8.11.1).
 
@@ -535,6 +535,27 @@ Goal: answers a worried citizen can read on a cheap phone (short, warm, one ques
 
 **Still open from Phase B:** generic fallback stays at 0.26 (questions outside the templates; the model answers them online); three conversation turns are measured, not fixed (an 8-word Banglish follow-up with only a question word, a lawyer question answered fresh, the 24-hour arrest rule without a fixed reply); the holdout set is unchanged at top3 0.537 (retrieval was not tuned in this phase).
 
+### 13. Phase C — D1 cleanup and indexes (2026-12-06)
+
+- **Backup first:** `backups/d1_backup_2026-12-06T06-54-06-662Z.json` (not committed; `backups/` is gitignored). Counts: acts 106, provisions 1,650, offices 4, users 11, user_queries 163, corpus_metadata 24. Time-travel bookmark before the drop: `0000025e-00000000-00005139-e8bb5ced8720703b93d1543f2241dbeb`.
+- **Proof the old corpus copy was unread:**
+  - Code: `fetchProvisionsFromD1` / `fetchProvisionByIdFromD1` were the only readers, with no callers since `6669d55`; before that only `/api/sources` used them, and it fell back to the bundled corpus anyway (it asked D1 for 1,000 rows, fewer than the bundled 1,650, so the result was discarded). Nothing in the Flutter app reads D1 (`cloudflareD1DatabaseUuid` is never used). No Worker has a D1 binding (`mylaws-api` none, `mylaws-app` none, `mylaws-model-uploader` R2 only).
+  - Live: Cloudflare D1 query analytics, 30 days. `SELECT * FROM provisions ORDER BY id LIMIT ?` ran 46 times, last on 2026-12-05 11h UTC (old deployments of `/api/sources`, which fall back to the bundled corpus when D1 errors). 13,114 provision upserts on 2026-12-03 came from `scripts/sync_pilot_to_d1.mjs` (run by hand).
+  - `37ba13e`: dead readers removed; answers no longer say "· Cloudflare D1" in `sourcePackVersion` (they never came from D1); `sync_pilot_to_d1.mjs`, `sync_d1_expanded.mjs` and `migrate_d1_category_column.mjs` exit before touching D1. npm test 677 passed, tsc clean.
+- **Dropped** acts, provisions, corpus_metadata (no foreign keys, views or triggers; counts matched the backup first). After: offices 4, user_queries 163, users 11, all unchanged.
+- **Indexes** `idx_user_queries_user_created (userId, createdAt)` and `idx_user_queries_created (createdAt)`. Measured with D1's own figures, median of 10, on 163 rows:
+
+| Query | Rows read before → after | D1 time before → after | Plan after |
+|---|---|---|---|
+| history (busiest user, last 90 days, 20 newest) | 261 → 20 | 0.74 → 0.34 ms | index search, no temp sort |
+| retention purge (`createdAt < cutoff`, as a count) | 163 → 1 | 0.17 → 0.12 ms | covering index |
+| delete one user's history (as a count) | 163 → 99 | 0.17 → 0.13 ms | covering index |
+
+  The table is tiny, so the time saved is well under 1 ms; the HTTPS round trip (about 160 ms from here) dominates. The gain is that reads now grow with one user's rows, not the whole table.
+- **Schema in the repo:** `db/schema.sql` (exported from the live sqlite_master, idempotent, no data).
+- **Section 7 verified:** 0 test-shaped users (`test_uid_%`, `quota-test-user%`), 0 test queries, no id containing "test", no query without a user. Users 11; queries 163 = 162 after section 7 plus 1 new real query.
+- Still in D1 and read by no code: `offices` (4 rows; the app uses `src/data/offices.ts`). Not in this step's scope; left as is.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed; nothing from this branch is deployed yet. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
@@ -557,9 +578,9 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 
 | Metric | Before Phase B | Now |
 |---|---|---|
-| top3 | 0.901 | 0.901 |
-| top5 | 0.947 | 0.947 |
-| cited | 0.57 | 0.662 |
+| top3 | 0.901 | 0.914 |
+| top5 | 0.947 | 0.960 |
+| cited | 0.57 | 0.669 |
 | generic fallback | 0.26 | 0.26 |
 | out-of-scope | 0.875 | 0.875 |
 | vague → question | 0.833 | 1.0 |
@@ -581,11 +602,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 5. ~~Phase B summary~~ — done, see "Phase B summary" above. **Phase B is complete; continue with Phase C.**
 
 **Phase C:**
-- D1:
-  - Back up first.
-  - Prove nothing reads the old corpus copy, then drop it (counts before and after).
-  - Add indexes on user_queries (userId, createdAt) and (createdAt), with timings before and after.
-  - Verify the test-user deletion from section 7.
+- ~~D1: backup, drop the old corpus copy, user_queries indexes, verify section 7~~ — done, see section 13.
 - Quota fail-safe: if the quota check fails, keep answering under a 10/hour per-IP limit and log the failure.
 - Audit fixes:
   - M1: translate quota.
