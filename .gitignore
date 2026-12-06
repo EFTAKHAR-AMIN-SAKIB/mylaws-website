@@ -61,3 +61,21 @@ tests/eval/reports/latest.json
 
 # bdlaws page cache (scripts/review_auto_checked.mjs)
 .cache/
+
+# Secrets and signing (final audit): never commit any of these
+.env.*
+!.env.example
+.dev.vars
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+*-credentials.json
+# Model files are large binaries served from R2, never from git
+*.gguf
+*.task
+*.litertlm
+# Partial dense index (built locally, not shipped)
+src/data/corpus/semantic_index.json
