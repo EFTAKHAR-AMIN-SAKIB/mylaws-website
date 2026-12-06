@@ -3039,20 +3039,23 @@ function createLegalWorkflowCore(
       explanation: [
         {
           text: isBn
-            ? 'পর্নোগ্রাফি নিয়ন্ত্রণ আইন, ২০১২-এর ধারা ৮(১), ৮(২) ও ৮(৩) অনুযায়ী কোনো ব্যক্তির ব্যক্তিগত বা অন্তরঙ্গ ছবি/ভিডিও ইন্টারনেটে ছড়িয়ে দেওয়ার ভয় দেখিয়ে টাকা বা সুবিধা দাবি করা মারাত্মক আমলযোগ্য ও অজামিনযোগ্য অপরাধ (অনূর্ধ্ব ৭ বছর সশ্রম কারাদণ্ড ও অর্থদণ্ড)।'
-            : 'Under Section 8(1), (2), and (3) of the Pornography Control Act 2012, blackmailing or threatening to disseminate non-consensual intimate media over the internet is a grave cognizable and non-bailable offense punishable by up to 7 years rigorous imprisonment and fine.',
-          sourceIds: ['cyber-pornography-8', 'pornography-8-2'],
+            ? 'পর্নোগ্রাফি নিয়ন্ত্রণ আইন, ২০১২-এর ধারা ৮(২) অনুযায়ী এমন ছবি বা ভিডিও দিয়ে ভয় দেখিয়ে টাকা বা অন্য সুবিধা আদায় করা অপরাধ; সাজা সর্বোচ্চ ৫ বছর সশ্রম কারাদণ্ড এবং ২ লক্ষ টাকা পর্যন্ত অর্থদণ্ড। ধারা ৮(৩) অনুযায়ী ইন্টারনেট বা মোবাইলে তা ছড়িয়ে দিলেও একই সাজা।'
+            : 'Under Section 8(2) of the Pornography Control Act 2012, using such photos or videos to threaten someone for money or any other benefit is an offence punishable by up to 5 years rigorous imprisonment and a fine of up to 2 lakh Taka. Under Section 8(3), spreading them through the internet or a mobile phone carries the same punishment.',
+          // Official text (pass 5): s.8(2) and s.8(3) are 5 years and 2 lakh; 7 years is s.8(1) (producing pornography),
+          // which this template used to quote for blackmail. Found in the production live check of 1.2.0, 2026-12-06.
+          sourceIds: ['pornography-8-2', 'pornography-8-3'],
         },
         {
           text: isBn
-            ? 'ডিজিটাল মাধ্যমে অর্থ দাবি বা ভয়ভীতি প্রদর্শনের ক্ষেত্রে সাইবার সুরক্ষা সংস্কার আইন ২০২৬-এর ধারা ২২ এবং দণ্ডবিধির ৩৮৪ ধারা (চাঁদাবাজি) সরাসরি প্রযোজ্য।'
-            : 'For extortion committed digitally, Section 22 of the Cyber Protection Act 2026 and Section 384 of the Penal Code (Extortion) apply directly.',
-          sourceIds: ['cyber-22', 'penal-384'],
+            ? 'সাইবার সুরক্ষা আইন, ২০২৬-এর ধারা ২৫ অনুযায়ী ডিজিটাল মাধ্যমে ব্ল্যাকমেইল বা সেক্সটর্শন অপরাধ: সাজা অনধিক ২ বছর কারাদণ্ড, বা অনধিক ১০ লক্ষ টাকা অর্থদণ্ড, বা উভয়; ভুক্তভোগী নারী বা শিশু হলে অনধিক ৫ বছর কারাদণ্ড, বা অনধিক ২০ লক্ষ টাকা অর্থদণ্ড, বা উভয়। টাকা আদায় করলে দণ্ডবিধির ৩৮৪ ধারা (চাঁদাবাজি) প্রযোজ্য হতে পারে।'
+            : 'Under Section 25 of the Cyber Protection Act 2026, blackmail or sextortion through digital media is punishable by up to 2 years imprisonment, or a fine of up to 10 lakh Taka, or both; if the victim is a woman or a child, up to 5 years imprisonment, or a fine of up to 20 lakh Taka, or both. If money is extorted, Section 384 of the Penal Code (extortion) may also apply.',
+          // This used to cite cyber-22 (Cyber Security Act 2023 s.22, digital forgery, repealed) as the 2026 law.
+          sourceIds: ['cyber-prot-25', 'penal-384'],
         },
         {
           text: isBn
-            ? 'অনলাইনে ছদ্মবেশ ধারণ বা আইডি হ্যাক করে প্রতারণার ক্ষেত্রে দণ্ডবিধির ৪১৯ ধারা এবং সাইবার আইনের সংশ্লিষ্ট ধারা অনুযায়ী বিশেষ সাইবার ট্রাইব্যুনালে বিচার্য।'
-            : 'Impersonation, hacking, or identity fraud in cyberspace is prosecuted under Penal Code Section 419 and specialized cyber legislation.',
+            ? 'কেউ অন্যের পরিচয় ধারণ করে প্রতারণা করলে দণ্ডবিধির ৪১৯ ধারাও প্রযোজ্য হতে পারে।'
+            : 'If someone cheats by pretending to be another person, Section 419 of the Penal Code may also apply.',
           sourceIds: ['penal-419'],
         },
       ],
