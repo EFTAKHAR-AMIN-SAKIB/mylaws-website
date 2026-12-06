@@ -120,6 +120,36 @@ const SECTION_BEFORE =
 const SECTION_AFTER = /(\d+[A-Za-z]?)\s*(?:নং|নম্বর)?\s*(?:ধারা|অনুচ্ছেদ)/gu;
 const QUANTITY = new RegExp(`(?:৳\\s*)?(\\d+(?:\\.\\d+)?)\\s*(?:\\(?[^\\d\\s)]{0,12}\\)?\\s*)?${UNIT_PATTERN}`, 'giu');
 const STANDALONE_LONG = /(?<![\d.])(\d{3,6})(?![\d.])/g;
+/**
+ * Phone-like numbers: 7+ digits in a row, or a Bangladeshi number written with spaces or dashes
+ * ("01712-345678", "+880 1712 345678"). A phone number is a claim like any other: it must be in the
+ * supplied sources or the verified office directory.
+ */
+const PHONE_LIKE = /(?<![\d.])(?:\+?880[\s-]?1\d{3}[\s-]?\d{6}|01\d{3}[\s-]\d{6}|\d{7,15})(?!\d|\.\d)/g;
+
+/** Digits only, with the Bangladesh country code folded into the national form (+8801… → 01…). */
+function phoneKey(raw: string): string {
+  const d = raw.replace(/\D/g, '');
+  return d.startsWith('880') && d.length >= 13 ? `0${d.slice(3)}` : d;
+}
+
+function phoneKeys(text: string): Set<string> {
+  const out = new Set<string>();
+  const t = normalizeDigits(text || '');
+  PHONE_LIKE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = PHONE_LIKE.exec(t)) !== null) out.add(phoneKey(m[0]));
+  return out;
+}
+
+let cachedDirectoryPhones: Set<string> | null = null;
+function directoryPhones(): Set<string> {
+  if (cachedDirectoryPhones) return cachedDirectoryPhones;
+  const s = new Set<string>();
+  for (const o of verifiedOffices) for (const k of phoneKeys(`${o.phone || ''} ${o.notes?.en || ''}`)) s.add(k);
+  cachedDirectoryPhones = s;
+  return s;
+}
 
 export interface UngroundedClaim {
   kind: 'section' | 'quantity' | 'number';
@@ -195,6 +225,19 @@ export function findUngroundedClaims(answer: string, groundingTexts: string[]): 
   const consumed: Array<[number, number]> = [];
   const markConsumed = (start: number, len: number) => consumed.push([start, start + len]);
   const isConsumed = (idx: number) => consumed.some(([a, b]) => idx >= a && idx < b);
+
+  // Phone-like numbers first, so their digit groups are not read as sections or quantities.
+  const sourcePhones = new Set<string>();
+  for (const g of groundingTexts) for (const k of phoneKeys(g)) sourcePhones.add(k);
+  PHONE_LIKE.lastIndex = 0;
+  let ph: RegExpExecArray | null;
+  while ((ph = PHONE_LIKE.exec(text)) !== null) {
+    markConsumed(ph.index, ph[0].length);
+    const key = phoneKey(ph[0]);
+    const asNumber = /^\d+$/.test(ph[0]) ? Number(ph[0]) : NaN;
+    if (sourcePhones.has(key) || directoryPhones().has(key) || supported.has(asNumber)) continue;
+    push('number', ph[0].trim());
+  }
 
   for (const re of [SECTION_BEFORE, SECTION_AFTER]) {
     re.lastIndex = 0;

@@ -340,21 +340,22 @@ function createLegalWorkflowCore(
     ? `${previousUserMessages} ${originalMessage}`.trim()
     : originalMessage.trim();
 
-  // If user is answering a clarification prompt with a timeline indicator like "গতকাল"
-  const isYesterday = /গতকাল|yesterday/i.test(originalMessage);
-  const isToday = /আজকে|আজ|today/i.test(originalMessage);
+  // A timeline word ("গতকাল", "today") is kept as the citizen said it. No legal conclusion is added: whether a
+  // limitation period applies depends on the law of the case, which the answer cites separately.
+  const isYesterday = /(?<![\p{L}\p{M}])(?:গতকাল|yesterday)(?![\p{L}\p{M}])/iu.test(originalMessage.normalize('NFC'));
+  const isToday = /(?<![\p{L}\p{M}])(?:আজকে|আজ|today)(?![\p{L}\p{M}])/iu.test(originalMessage.normalize('NFC'));
   const accumulatedFacts = [...(request.facts || [])];
   if (isYesterday && !accumulatedFacts.some(f => f.fieldId === 'occurrence_date')) {
     accumulatedFacts.push({
       fieldId: 'occurrence_date',
-      value: isBn ? 'গতকাল (ঘটনার ১ দিন অতিক্রম; ৩০ দিনের সংবিধিবদ্ধ মেয়াদের মধ্যে)' : 'Yesterday (1 day elapsed; well within 30-day statutory limitation)',
+      value: isBn ? 'গতকাল' : 'Yesterday',
       status: 'user_reported',
       provenance: 'user_input'
     });
   } else if (isToday && !accumulatedFacts.some(f => f.fieldId === 'occurrence_date')) {
     accumulatedFacts.push({
       fieldId: 'occurrence_date',
-      value: isBn ? 'আজকে (ঘটনার দিন; ৩০ দিনের সংবিধিবদ্ধ মেয়াদের মধ্যে)' : 'Today (incident day; well within 30-day statutory limitation)',
+      value: isBn ? 'আজ' : 'Today',
       status: 'user_reported',
       provenance: 'user_input'
     });

@@ -1046,10 +1046,15 @@ export function validateGroundedModelAnswer(
   // 8. Claim-level grounding: every section number, deadline, penalty, amount, percentage and helpline
   //    in the answer must be traceable to the context the model was given. This is the general guard
   //    that the topic-specific checks above only approximate.
-  const ungrounded = findUngroundedClaims(answer, [
-    ...candidateSources.map(provisionGroundingText),
-    ...extraGroundingTexts,
-  ]);
+  //    Only the provisions the answer cites count: a number backed by a retrieved but uncited provision
+  //    would reach the citizen with no source to check. An answer that cites nothing (general guidance)
+  //    may state no legal number at all, apart from the verified helplines.
+  const citedIds = new Set(Array.isArray(sourceIds) ? sourceIds : []);
+  const citedSources = candidateSources.filter((p) => citedIds.has(p.id));
+  const ungrounded = findUngroundedClaims(
+    answer,
+    citedSources.length > 0 ? [...citedSources.map(provisionGroundingText), ...extraGroundingTexts] : []
+  );
   if (ungrounded.length > 0) {
     return {
       isValid: false,

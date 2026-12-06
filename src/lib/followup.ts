@@ -591,13 +591,59 @@ export function inferDistrictFromContext(query: string, historyText: string): st
   return undefined;
 }
 
+// Word lists are built from NFC strings and tested against NFC text (Bangla letters come in two forms).
+const nfcWords = (words: string[], flags = 'iu') => new RegExp(words.map((w) => w.normalize('NFC')).join('|'), flags);
+const THEFT_WORDS = nfcWords(['churi', 'chor', 'stolen', 'stole', 'theft', 'thief', 'snatch', 'chintai', 'চুরি', 'চোর', 'ছিনতাই', 'খোয়া']);
+const VEHICLE_WORDS = nfcWords(['\\b(?:bike|motorbike|motorcycle|scooter|gari|car|cycle)\\b', 'বাইক', 'মোটরসাইকেল', 'গাড়ি', 'স্কুটার', 'সাইকেল']);
+const SHOP_WORDS = nfcWords(['dokan', 'maal', 'দোকান', 'মালামাল', 'ব্যবসায়িক']);
+const CAR_WORDS = nfcWords(['\\b(?:car|gari)\\b', 'গাড়ি']);
+const BIKE_WORDS = nfcWords(['\\b(?:bike|motorbike|motorcycle|scooter)\\b', 'বাইক', 'মোটরসাইকেল', 'স্কুটার']);
+const CYCLE_WORDS = nfcWords(['\\bbicycle\\b', '(?<!motor)\\bcycle\\b', '(?<!মোটর)সাইকেল']);
+const BIKE_NOUN = nfcWords(['মোটরসাইকেল', 'বাইক', '\\bmotorbike\\b', '\\bmotorcycle\\b', '\\bbike\\b'], 'giu');
+
+/** The vehicle the citizen named, so a car is never called a motorbike. Undefined: keep the default (bike) wording. */
+function namedVehicle(text: string): { bn: string; en: string } | undefined {
+  const t = text.normalize('NFC');
+  if (BIKE_WORDS.test(t)) return undefined;
+  if (CAR_WORDS.test(t)) return { bn: 'গাড়ি', en: 'car' };
+  if (CYCLE_WORDS.test(t)) return { bn: 'সাইকেল', en: 'bicycle' };
+  return undefined;
+}
+
+function renameVehicle(text: string | undefined, v: { bn: string; en: string }): string | undefined {
+  return text?.normalize('NFC').replace(BIKE_NOUN, (m) => (/[a-z]/i.test(m) ? v.en : v.bn));
+}
+
 export function generateFollowUpResponse(ctx: FollowUpContext): FollowUpResponse {
+  const res = buildFollowUpResponse(ctx);
+  const userText = [...ctx.conversationHistory.filter((m) => m.role === 'user').map((m) => m.content), ctx.query].join(' ');
+  const vehicle = namedVehicle(userText);
+  if (!vehicle) return res;
+  return {
+    ...res,
+    directAnswer: renameVehicle(res.directAnswer, vehicle) ?? res.directAnswer,
+    keyPoints: res.keyPoints?.map((k) => renameVehicle(k, vehicle) ?? k),
+    suggestedNextStep: renameVehicle(res.suggestedNextStep, vehicle),
+  };
+}
+
+function buildFollowUpResponse(ctx: FollowUpContext): FollowUpResponse {
   const { query, language, facts, issueType = '', conversationHistory, candidateSources = [] } = ctx;
   const isBn = language === 'bn';
   const q = query.trim().toLowerCase();
 
   // Combine conversation history to understand context
-  const fullContextText = conversationHistory.map((m) => m.content).join(' ').toLowerCase();
+  // Only what the citizen said: the assistant's own earlier replies must not decide which template fits.
+  const fullContextText = conversationHistory
+    .filter((m) => m.role === 'user')
+    .map((m) => m.content)
+    .join(' ')
+    .toLowerCase();
+  // Theft templates need a theft in the conversation: "shop" or "car" alone is not a theft.
+  const citizenText = `${fullContextText} ${q}`.normalize('NFC');
+  const hasTheftContext = issueType.includes('theft') || THEFT_WORDS.test(citizenText);
+  const vehicleTheft = hasTheftContext && (issueType.includes('vehicle') || VEHICLE_WORDS.test(citizenText));
+  const shopTheft = hasTheftContext && (issueType.includes('shop') || SHOP_WORDS.test(citizenText));
 
   // 0. GREETINGS & CAPABILITY OVERVIEW
   if (isGreetingQuery(query)) {
@@ -693,9 +739,11 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
 
   // 1. FACT CORRECTION (e.g. “না, বেতন ২০ হাজার নয়, ১২ হাজার।”)
   const isFactCorrection =
-    /^\s*(?:na|no|না|নয়)\s*[,।.\-]/i.test(query) ||
+    !isPoliceRefusalText(query) &&
+    !/police|thana|পুলিশ|থানা/i.test(q) &&
+    (    /^\s*(?:na|no|না|নয়)\s*[,।.\-]/i.test(query) ||
     /\b(?:instead\s+of|actually|correction|wrong\s+amount|vul\s+hoyeche|bhul\s+hoyeche|ভুল\s*হয়েছে|সংশোধন)\b/i.test(q) ||
-    (/\d+/.test(q) && /\b(?:noy|not|পরিবর্তে)\b/i.test(q) && !/police|mamla|gd|bujhlam|bujhini/i.test(q));
+    (/\d+/.test(q) && /\b(?:noy|not|পরিবর্তে)\b/i.test(q) && !/police|mamla|gd|bujhlam|bujhini/i.test(q)));
 
   if (isFactCorrection) {
     const numberMatch = query.match(/\d+(?:[.,]\d+)?(?:\s*(?:হাজার|লাখ|k|thousand))?/i);
@@ -727,8 +775,7 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
   if (isDocumentsQuery) {
     // A: Motorbike / Vehicle Theft
     if (
-      issueType.includes('vehicle') ||
-      /\b(bike|motorbike|motorcycle|scooter|gari|car|cycle|বাইক|মোটরসাইকেল|গাড়ি|স্কুটার)\b/i.test(fullContextText)
+      vehicleTheft
     ) {
       return {
         directAnswer: isBn
@@ -759,7 +806,7 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     }
 
     // B: Shop Theft / Burglary
-    if (issueType.includes('shop') || /dokan|maal|দোকান|মালামাল|ব্যবসায়িক/i.test(fullContextText)) {
+    if (shopTheft) {
       return {
         directAnswer: isBn
           ? 'বুঝলাম। আপনার দোকান থেকে মালামাল চুরির ঘটনায় থানায় এজাহার (FIR) বা মামলা করার জন্য যেসব কাগজপত্র ও প্রমাণ সবচেয়ে জরুরি:'
@@ -846,8 +893,7 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
 
   if (isSimplifyQuery) {
     if (
-      issueType.includes('vehicle') ||
-      /\b(bike|motorbike|motorcycle|scooter|gari|car|cycle|বাইক|মোটরসাইকেল|গাড়ি|স্কুটার)\b/i.test(fullContextText)
+      vehicleTheft
     ) {
       return {
         directAnswer: isBn
@@ -869,7 +915,7 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
       };
     }
 
-    if (issueType.includes('shop') || /dokan|maal|দোকান/i.test(fullContextText)) {
+    if (shopTheft) {
       return {
         directAnswer: isBn
           ? 'সহজ করে বলি: দোকান বা গুদামের মতো মাল রাখার জায়গা থেকে চুরি দণ্ডবিধির ৩৮০ ধারার অপরাধ, যার শাস্তি সর্বোচ্চ ৭ বছর কারাদণ্ড ও জরিমানা। ট্রেড লাইসেন্স আর মালের রসিদ নিয়ে থানায় এজাহার দিন, তাহলে পুলিশ মাল উদ্ধারে কাজ শুরু করতে পারে।'
@@ -913,8 +959,7 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
 
   if (isWhereToGoQuery) {
     if (
-      issueType.includes('vehicle') ||
-      /\b(bike|motorbike|motorcycle|scooter|gari|car|cycle|বাইক|মোটরসাইকেল|গাড়ি|স্কুটার)\b/i.test(fullContextText)
+      vehicleTheft
     ) {
       return {
         directAnswer: isBn
@@ -936,7 +981,7 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
       };
     }
 
-    if (issueType.includes('shop') || /dokan|maal|দোকান/i.test(fullContextText)) {
+    if (shopTheft) {
       return {
         directAnswer: isBn
           ? 'দোকান চুরির ক্ষেত্রে সবার আগে দোকান যে থানা এলাকায় অবস্থিত, সেই থানার অফিসার ইনচার্জ (ওসি) বরাবরে সরাসরি এজাহার নিয়ে যেতে হবে।'
@@ -1008,8 +1053,7 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
 
   if (isPenaltyQuery) {
     if (
-      issueType.includes('vehicle') ||
-      /\b(bike|motorbike|motorcycle|scooter|gari|car|cycle|বাইক|মোটরসাইকেল|গাড়ি|স্কুটার)\b/i.test(fullContextText)
+      vehicleTheft
     ) {
       return {
         directAnswer: isBn
@@ -1028,7 +1072,7 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
       };
     }
 
-    if (issueType.includes('shop') || /dokan|দোকান/i.test(fullContextText)) {
+    if (shopTheft) {
       return {
         directAnswer: isBn
           ? 'দণ্ডবিধি ১৮৬০-এর ধারা ৩৮০ অনুযায়ী দোকান, ব্যবসা প্রতিষ্ঠান বা বসতবাড়িতে মালামাল চুরির শাস্তি হলো সর্বোচ্চ ৭ বছর পর্যন্ত যেকোনো বর্ণনার কারাদণ্ড এবং অর্থদণ্ড।'
@@ -1056,9 +1100,8 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
 
   // 7. GENERAL CONTEXT-AWARE FALLBACK
   const hasVehicleContext =
-    issueType.includes('vehicle') ||
-    /\b(bike|motorbike|motorcycle|scooter|gari|car|cycle|বাইক|মোটরসাইকেল|গাড়ি|স্কুটার)\b/i.test(fullContextText);
-  const hasShopContext = issueType.includes('shop') || /dokan|দোকান/i.test(fullContextText);
+    vehicleTheft;
+  const hasShopContext = shopTheft;
   const hasWageContext = issueType.includes('wage') || /beton|salary|বেতন/i.test(fullContextText);
 
   let directAnswer = '';
