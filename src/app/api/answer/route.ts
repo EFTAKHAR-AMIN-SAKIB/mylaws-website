@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimitShared } from '@/lib/rateLimit';
-import { planRetrieval } from '@/lib/answerRetrieval';
+import { applyFollowUpReply, planRetrieval, requestForPlan } from '@/lib/answerRetrieval';
 import { withEmergencyStep } from '@/lib/emergency';
 import { createLegalWorkflow } from '@/lib/workflow';
 import { CORPUS_VERSION } from '@/data/legal';
 import {
-  generateFollowUpResponse,
   isGreetingQuery,
   isCapabilityQuery,
   isGeneralOrIrrelevantQuery,
@@ -381,8 +380,13 @@ export async function POST(req: NextRequest) {
     const matches = plan.matches;
     const candidateProvisions = matches.map((m) => m.provision);
 
+    // A new matter in an ongoing chat starts clean: the earlier topic's history and facts (its issue type)
+    // must not steer the answer to the new one (shared with the conversation eval).
+    const caseRequest = requestForPlan(request, plan);
+    const caseHistory = caseRequest.conversationHistory || [];
+
     // 2. Generate canonical Action Checklist & legal workflow (keep deterministic fallback display focused on top 3)
-    const workflowResult = createLegalWorkflow(request, 'online', candidateProvisions.slice(0, 3));
+    const workflowResult = createLegalWorkflow(caseRequest, 'online', candidateProvisions.slice(0, 3));
     workflowResult.engineProvenance = 'online_guided_fallback';
 
     // The workflow's explanation and checklist can cite verified procedure provisions that retrieval did
@@ -398,36 +402,7 @@ export async function POST(req: NextRequest) {
 
     // 2.5 Handle Follow-up Response Generation
     if (isFollowUp) {
-      workflowResult.isFollowUp = true;
-      const primaryIssue = workflowResult.userFacts.find((f) => f.fieldId === 'issue_type')?.value || '';
-      const followUpRes = generateFollowUpResponse({
-        query: request.originalMessage,
-        language: effectiveLanguage,
-        conversationHistory: sanitizedHistory,
-        facts: workflowResult.userFacts,
-        issueType: primaryIssue,
-        candidateSources: candidateProvisions,
-      });
-
-      // If user corrected a fact (e.g., wage amount), update workflowResult facts
-      if (followUpRes.updatedFact) {
-        const existingIdx = workflowResult.userFacts.findIndex(
-          (f) => f.fieldId === followUpRes.updatedFact!.fieldId
-        );
-        if (existingIdx >= 0) {
-          workflowResult.userFacts[existingIdx].value = followUpRes.updatedFact.value;
-          workflowResult.userFacts[existingIdx].status = 'user_confirmed';
-        } else {
-          workflowResult.userFacts.push({
-            fieldId: followUpRes.updatedFact.fieldId,
-            value: followUpRes.updatedFact.value,
-            status: 'user_confirmed',
-            provenance: 'user_correction',
-          });
-        }
-      }
-
-      workflowResult.followUpResponse = followUpRes;
+      applyFollowUpReply(workflowResult, request.originalMessage, effectiveLanguage, sanitizedHistory, candidateProvisions);
     }
 
     // 3. If Meta API is configured and inquiry is concrete, attempt model-assisted verification
@@ -445,7 +420,7 @@ export async function POST(req: NextRequest) {
           request.originalMessage,
           modelContextProvisions,
           effectiveLanguage,
-          sanitizedHistory
+          caseHistory
         );
 
         workflowResult.engineProvenance = 'online_meta';

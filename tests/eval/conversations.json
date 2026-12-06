@@ -1,0 +1,232 @@
+{
+  "about": "Multi-turn conversations for tests/eval/conversation_eval.test.ts. Each turn is replayed the way /ask and /api/answer handle it (history, carried facts, gates, retrieval plan, workflow, 999 step). Per turn: followUp (expected isFollowUp; default true after the first turn), fresh (a new matter: expected not a follow-up), emergency (999 must be the first thing shown), ids (expected sources, any match, * = prefix), mention / notMention (regexes over the shown text), correction (the corrected value, ASCII digits).",
+  "conversations": [
+    { "id": "conv-work-01", "category": "work", "lang": "en", "turns": [
+      { "say": "My employer has not paid my salary for two months", "ids": ["labour-123", "labour-124a", "labour-132"] },
+      { "say": "what papers do I need?" },
+      { "say": "how long do I have to file a case?" },
+      { "say": "Also, my landlord is evicting me from the flat next week", "fresh": true, "ids": ["premises-rent-*", "rent-control-*"], "notMention": ["DIFE"] }
+    ]},
+    { "id": "conv-work-02", "category": "work", "lang": "bn", "turns": [
+      { "say": "মালিক তিন মাসের বেতন আটকে রেখেছে", "ids": ["labour-123", "labour-124a", "labour-132"] },
+      { "say": "না, ৩ মাস না, ৫ মাস", "correction": "5" },
+      { "say": "আগে কোথায় যাব?", "mention": ["DIFE|কলকারখানা"] },
+      { "say": "আর?" }
+    ]},
+    { "id": "conv-work-03", "category": "work", "lang": "banglish", "turns": [
+      { "say": "amar company 2 mash beton dey nai", "ids": ["labour-123", "labour-124a", "labour-132"] },
+      { "say": "ki ki kagoj lagbe?" },
+      { "say": "malik bolche taka dibe na, ekhon ki korbo" }
+    ]},
+    { "id": "conv-work-04", "category": "work", "lang": "en", "turns": [
+      { "say": "I was fired without any notice after 6 years of work", "ids": ["labour-26", "labour-33"] },
+      { "say": "ok" },
+      { "say": "what if my employer refuses to pay my dues?" }
+    ]},
+    { "id": "conv-work-05", "category": "work", "lang": "bn", "turns": [
+      { "say": "গর্ভবতী অবস্থায় মাতৃত্বকালীন ছুটি দিচ্ছে না", "ids": ["labour-45", "labour-46"] },
+      { "say": "কত দিন ছুটি পাওয়ার কথা?" },
+      { "say": "আরেকটা বিষয়, আমার স্বামী খরচের টাকা দেয় না", "fresh": true, "ids": ["mflo-9", "family-court-2023-5"] }
+    ]},
+    { "id": "conv-work-06", "category": "work", "lang": "en", "turns": [
+      { "say": "I work 12 hours a day but get no overtime pay", "ids": ["labour-100", "labour-102", "labour-108"] },
+      { "say": "where do I complain?" },
+      { "say": "my supervisor is threatening to beat me right now outside the gate", "emergency": true },
+      { "say": "ok" }
+    ]},
+
+    { "id": "conv-cons-01", "category": "consumer", "lang": "en", "turns": [
+      { "say": "The shop sold me expired medicine", "ids": ["consumer-51", "consumer-60"] },
+      { "say": "what punishment can the shop get?" },
+      { "say": "where do I complain?" }
+    ]},
+    { "id": "conv-cons-02", "category": "consumer", "lang": "bn", "turns": [
+      { "say": "দোকানদার মেয়াদোত্তীর্ণ খাবার বিক্রি করেছে", "ids": ["consumer-51", "consumer-60"] },
+      { "say": "অভিযোগ করতে কী কী কাগজ লাগবে?" },
+      { "say": "কত দিনের মধ্যে অভিযোগ করতে হবে?" },
+      { "say": "হ্যাঁ" }
+    ]},
+    { "id": "conv-cons-03", "category": "consumer", "lang": "en", "turns": [
+      { "say": "I ordered a phone online, paid in advance, but never received it", "ids": ["ecommerce-delivery-2021", "ecommerce-refund-escrow-2021", "consumer-45"] },
+      { "say": "how long will the refund take?" },
+      { "say": "Separately, my Facebook account was hacked yesterday", "fresh": true, "ids": ["cyber-prot-*", "cyber-23", "cyber-24"] }
+    ]},
+    { "id": "conv-cons-04", "category": "consumer", "lang": "banglish", "turns": [
+      { "say": "online order er taka diyechi kintu product pai nai", "ids": ["ecommerce-delivery-2021", "ecommerce-refund-escrow-2021", "consumer-45"] },
+      { "say": "koto din er moddhe taka ferot pabo?" },
+      { "say": "ok" }
+    ]},
+    { "id": "conv-cons-05", "category": "consumer", "lang": "bn", "turns": [
+      { "say": "গায়ের মূল্যের চেয়ে বেশি দাম নিচ্ছে দোকানদার", "ids": ["consumer-40"] },
+      { "say": "কোথায় অভিযোগ করব?" },
+      { "say": "আর?" }
+    ]},
+    { "id": "conv-cons-06", "category": "consumer", "lang": "en", "turns": [
+      { "say": "Shopkeeper gave less rice than I paid for", "ids": ["consumer-47", "consumer-48"] },
+      { "say": "what evidence should I keep?" },
+      { "say": "and if the shop refuses to give the money back?" }
+    ]},
+
+    { "id": "conv-fam-01", "category": "family", "lang": "en", "turns": [
+      { "say": "My husband left and isn't giving money for our child", "ids": ["mflo-9", "family-court-2023-5"] },
+      { "say": "where do I file the case?" },
+      { "say": "he is at the door now threatening to hit me", "emergency": true },
+      { "say": "ok" }
+    ]},
+    { "id": "conv-fam-02", "category": "family", "lang": "bn", "turns": [
+      { "say": "স্বামী খরচের টাকা দেয় না, ভরণপোষণ কিভাবে পাব", "ids": ["mflo-9", "family-court-2023-5"] },
+      { "say": "কী কী কাগজ লাগবে?" },
+      { "say": "আমার কাছে টাকা নেই, আইনজীবী কিভাবে পাব?", "mention": ["16699|১৬৬৯৯"] }
+    ]},
+    { "id": "conv-fam-03", "category": "family", "lang": "banglish", "turns": [
+      { "say": "amar shami khoroch dey na, ki korbo", "ids": ["mflo-9", "family-court-2023-5"] },
+      { "say": "kothay mamla korbo?" },
+      { "say": "accha" }
+    ]},
+    { "id": "conv-fam-04", "category": "family", "lang": "en", "turns": [
+      { "say": "My husband married again without my permission", "ids": ["mflo-6"] },
+      { "say": "what can I do?" },
+      { "say": "Also, my husband beats me every week", "fresh": true, "ids": ["domestic-*", "penal-323"], "notMention": ["dower"] }
+    ]},
+    { "id": "conv-fam-05", "category": "family", "lang": "bn", "turns": [
+      { "say": "স্বামী আমার অনুমতি ছাড়া দ্বিতীয় বিয়ে করেছে", "ids": ["mflo-6"] },
+      { "say": "শাস্তি কী?" },
+      { "say": "আর?" }
+    ]},
+    { "id": "conv-fam-06", "category": "family", "lang": "bn", "turns": [
+      { "say": "দেনমোহরের টাকা পাইনি, কোথায় মামলা করব", "ids": ["mflo-10", "family-court-2023-5"] },
+      { "say": "কত দিন লাগবে?" },
+      { "say": "না, ২ লাখ না, ৩ লাখ টাকা", "correction": "3" },
+      { "say": "ok" }
+    ]},
+
+    { "id": "conv-land-01", "category": "land", "lang": "bn", "turns": [
+      { "say": "বাড়িওয়ালা হঠাৎ বাসা ছেড়ে দিতে বলছে", "ids": ["premises-rent-*", "rent-control-*"] },
+      { "say": "কত দিনের নোটিশ দিতে হয়?" },
+      { "say": "কোথায় অভিযোগ করব?" }
+    ]},
+    { "id": "conv-land-02", "category": "land", "lang": "banglish", "turns": [
+      { "say": "bariwala hothat basha chere dite bolche", "ids": ["premises-rent-*", "rent-control-*"] },
+      { "say": "ki korbo ekhon?" },
+      { "say": "ar?" }
+    ]},
+    { "id": "conv-land-03", "category": "land", "lang": "en", "turns": [
+      { "say": "My landlord won't give me a receipt for the rent", "ids": ["premises-rent-*", "rent-control-*"] },
+      { "say": "what papers should I keep?" },
+      { "say": "Another thing, someone stole my motorcycle from outside the market", "fresh": true, "ids": ["penal-379", "police-44-gd", "crpc-154"] }
+    ]},
+    { "id": "conv-land-04", "category": "land", "lang": "en", "turns": [
+      { "say": "My uncle is trying to take our land", "ids": ["land-crime-*", "sra-8", "sra-9", "crpc-145"] },
+      { "say": "which court should I go to?" },
+      { "say": "what if the police refuse to take my complaint?", "mention": ["190"] },
+      { "say": "ok" }
+    ]},
+    { "id": "conv-land-05", "category": "land", "lang": "bn", "turns": [
+      { "say": "চাচা আমাদের জমি দখল করতে চাইছে", "ids": ["land-crime-*", "sra-8", "sra-9", "crpc-145"] },
+      { "say": "কোন আদালতে যাব?" },
+      { "say": "এখন ওরা লাঠি নিয়ে আমাদের মারতে আসছে", "emergency": true }
+    ]},
+    { "id": "conv-land-06", "category": "land", "lang": "banglish", "turns": [
+      { "say": "pasher barir lok amader jomi dokhol kore niche", "ids": ["land-crime-*", "sra-8", "sra-9", "crpc-145"] },
+      { "say": "ki ki kagoj lagbe?" },
+      { "say": "police jodi mamla na ney?", "mention": ["190|১৯০"] }
+    ]},
+
+    { "id": "conv-threat-01", "category": "threat", "lang": "en", "turns": [
+      { "say": "My neighbour hit me", "ids": ["penal-323", "penal-324", "penal-325"] },
+      { "say": "I have injuries, do I need a medical certificate?" },
+      { "say": "what is the punishment?", "mention": ["323"] },
+      { "say": "ok" }
+    ]},
+    { "id": "conv-threat-02", "category": "threat", "lang": "bn", "turns": [
+      { "say": "প্রতিবেশী আমাকে মেরেছে", "ids": ["penal-323", "penal-324", "penal-325"] },
+      { "say": "থানা যদি মামলা না নেয়?", "mention": ["190|১৯০"] },
+      { "say": "আর?" }
+    ]},
+    { "id": "conv-threat-03", "category": "threat", "lang": "banglish", "turns": [
+      { "say": "bus e amar phone churi hoye geche", "ids": ["penal-379", "penal-380", "police-44-gd", "crpc-155"] },
+      { "say": "ki ki kagoj lagbe?", "mention": ["IMEI|আইএমইআই"] },
+      { "say": "thana te ki bolbo?" }
+    ]},
+    { "id": "conv-threat-04", "category": "threat", "lang": "en", "turns": [
+      { "say": "my motorcycle was stolen from outside the market", "ids": ["penal-379", "police-44-gd", "crpc-154"] },
+      { "say": "what documents do I need?", "mention": ["BRTA|Blue Book|chassis"] },
+      { "say": "where do I go first?" },
+      { "say": "what if the police refuse to take it?", "mention": ["190"] }
+    ]},
+    { "id": "conv-threat-05", "category": "threat", "lang": "en", "turns": [
+      { "say": "Someone is threatening to kill me", "ids": ["penal-503", "penal-506", "penal-507"] },
+      { "say": "should I file a GD?" },
+      { "say": "he is outside my house right now with a knife", "emergency": true }
+    ]},
+    { "id": "conv-threat-06", "category": "threat", "lang": "bn", "turns": [
+      { "say": "ছিনতাইকারী আমার ব্যাগ নিয়ে গেছে", "ids": ["penal-379", "penal-390", "penal-392"] },
+      { "say": "কী কী কাগজ লাগবে?" },
+      { "say": "আরেকটা বিষয়, আমার ফেসবুক আইডি হ্যাক হয়েছে", "fresh": true, "ids": ["cyber-prot-*", "cyber-23", "cyber-24"] }
+    ]},
+
+    { "id": "conv-dig-01", "category": "digital", "lang": "en", "turns": [
+      { "say": "someone is threatening to post my photos online", "ids": ["pornography-8-1", "pornography-8-2", "cyber-prot-*"] },
+      { "say": "what evidence should I keep?" },
+      { "say": "where do I report it?" },
+      { "say": "ok" }
+    ]},
+    { "id": "conv-dig-02", "category": "digital", "lang": "bn", "turns": [
+      { "say": "একজন আমার ছবি ছড়িয়ে দেওয়ার হুমকি দিচ্ছে", "ids": ["pornography-8-1", "pornography-8-2", "cyber-prot-*"] },
+      { "say": "শাস্তি কী?" },
+      { "say": "থানা যদি অভিযোগ না নেয়?", "mention": ["190|১৯০"] }
+    ]},
+    { "id": "conv-dig-03", "category": "digital", "lang": "banglish", "turns": [
+      { "say": "amar private chobi viral kore dibe bole blackmail korche", "ids": ["pornography-8-1", "pornography-8-2", "cyber-prot-*"] },
+      { "say": "ki korbo ekhon?" },
+      { "say": "accha" }
+    ]},
+    { "id": "conv-dig-04", "category": "digital", "lang": "en", "turns": [
+      { "say": "My Facebook account was hacked", "ids": ["cyber-prot-*", "cyber-23", "cyber-24"] },
+      { "say": "what papers do I need for the GD?" },
+      { "say": "Also, my employer has not paid my salary for two months", "fresh": true, "ids": ["labour-123", "labour-124a", "labour-132"], "notMention": ["Facebook|hack"] }
+    ]},
+    { "id": "conv-dig-05", "category": "digital", "lang": "bn", "turns": [
+      { "say": "অচেনা নম্বর থেকে বারবার ফোন করে গালিগালাজ করে", "ids": ["telecom-69", "telecom-70"] },
+      { "say": "কোথায় অভিযোগ করব?" },
+      { "say": "হ্যাঁ" }
+    ]},
+    { "id": "conv-dig-06", "category": "digital", "lang": "en", "turns": [
+      { "say": "I was cheated on bKash by someone pretending to be from the company", "ids": ["penal-419", "penal-420", "cyber-prot-*"] },
+      { "say": "how long do I have to report it?" },
+      { "say": "what is the punishment?" }
+    ]},
+
+    { "id": "conv-rights-01", "category": "rights", "lang": "en", "turns": [
+      { "say": "Police took my son yesterday without any warrant", "ids": ["crpc-54", "crpc-61", "constitution-33"] },
+      { "say": "it has been 2 days and they have not taken him to court" },
+      { "say": "I cannot afford a lawyer", "mention": ["16699"] }
+    ]},
+    { "id": "conv-rights-02", "category": "rights", "lang": "bn", "turns": [
+      { "say": "পুলিশ ওয়ারেন্ট ছাড়া আমার ভাইকে ধরে নিয়ে গেছে", "ids": ["crpc-54", "crpc-61", "constitution-33"] },
+      { "say": "কত ঘণ্টার মধ্যে আদালতে নিতে হবে?", "mention": ["24|২৪"] },
+      { "say": "আর?" }
+    ]},
+    { "id": "conv-rights-03", "category": "rights", "lang": "banglish", "turns": [
+      { "say": "police amar baba ke dhore niye geche, kono karon bole nai", "ids": ["crpc-54", "crpc-61", "constitution-33"] },
+      { "say": "ki korbo ekhon?" },
+      { "say": "ukil kivabe pabo?", "mention": ["16699|১৬৬৯৯"] }
+    ]},
+    { "id": "conv-rights-04", "category": "rights", "lang": "en", "turns": [
+      { "say": "The police refused to take my complaint at the thana", "ids": ["crpc-154", "crpc-155", "police-44-gd"] },
+      { "say": "what papers should I bring to the magistrate?" },
+      { "say": "ok" }
+    ]},
+    { "id": "conv-rights-05", "category": "rights", "lang": "bn", "turns": [
+      { "say": "মামলা চালানোর টাকা নেই, সরকারি আইনজীবী পাব?", "ids": ["legalaid-*"] },
+      { "say": "কোথায় আবেদন করব?" },
+      { "say": "আরেকটা বিষয়, প্রতিবেশী আমাকে মেরেছে", "fresh": true, "ids": ["penal-323", "penal-324", "penal-325"] }
+    ]},
+    { "id": "conv-rights-06", "category": "rights", "lang": "en", "turns": [
+      { "say": "How do I file a GD for a lost NID card?", "ids": ["police-44-gd", "crpc-155"] },
+      { "say": "what papers do I need?" },
+      { "say": "how long does it take?" },
+      { "say": "ok" }
+    ]}
+  ]
+}

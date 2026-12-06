@@ -472,6 +472,18 @@ Baselines (committed): `tests/eval/reports/before-phase-b.json` (rule-based eval
   - M8: follow-up wording matches whole words ("it" no longer matches "with", "time" no longer "sometimes"); a message that announces a new matter ("Also…", "Separately…", "Another thing…", "আরেকটা বিষয়…", 4+ words) starts fresh; a pronoun counts as continuing only at the start or in a message of 8 words or fewer; the topic-shift check now also runs on 3–5 word messages without follow-up wording (was 6+ only).
   - Tests: `tests/medium_audit_fixes.test.ts` (26). Eval (`after-medium-fixes.json` vs `after-short-templates.json`): follow-up detected 0.8 → 0.9, topic change fresh 0.5 → 1.0, language 0.994 → 1.0; top3, top5, cited and every other metric unchanged. `npm test` 67 files / 664 passed; tsc and lint clean.
 
+- **Conversation eval (verified).** `tests/eval/conversations.json`: 42 conversations, 137 turns, 6 per category, Bangla, Banglish and English; police refusal, papers, how long, 2 corrections ("না, ৩ মাস না, ৫ মাস"), 8 topic changes, 4 mid-chat emergencies, 20+ very short replies ("ok", "হ্যাঁ", "আর?"). `tests/eval/conversation_eval.test.ts` replays each turn as /ask and /api/answer do (history, carried facts, gates, retrieval plan, workflow, follow-up reply, 999 step; no model) and scores what /ask shows. Now part of `npm run eval`. The route's follow-up step moved to `applyFollowUpReply` so the eval runs the same code.
+  - Found and fixed:
+    - **Safety:** 3 of 4 mid-chat emergencies did not show 999 first: the 999 step went into the checklist, which a follow-up reply does not display. `withEmergencyStep` now also opens the reply with the 999 sentence (once).
+    - Corrections: Bangla digits were not read, so the whole sentence was stored; the corrected figure is now the last number. "না, …" corrections and police-refusal wording count as follow-up wording (my M8 change had made the correction a new topic).
+    - After a topic shift the old history and facts (issue type) still steered the workflow and the model ("Also, my landlord…" got DIFE). `requestForPlan` drops them.
+    - The same fixed reply could be sent twice in a row; a repeat now shows the case's full answer and steps instead.
+    - Follow-up wording has two tiers: strong (papers, punishment, court, deadline, refusal, correction) keeps 6–10 word messages as follow-ups; weak (bare question words) only 3–5 word ones.
+    - "I cannot afford a lawyer" and "ukil kivabe pabo" now get the legal aid answer (16699).
+  - Before → after (`conversations-before.json` → `conversations-after-fixes.json`): follow-up correct 0.925 → 0.985; topic change fresh 1.0 → 1.0; 999 shown first 0.25 → 1.0; must-mention 0.615 → 0.923; must-not-mention 0.667 → 1.0; corrections 0 → 1.0; no repeated reply 0.687 → 1.0; language 1.0; sources in top 5 0.98. Floors set at the new values.
+  - Left as measured: "malik bolche taka dibe na, ekhon ki korbo" (8 words, only a bare question word) is taken as a new topic; "আমার কাছে টাকা নেই, আইনজীবী কিভাবে পাব?" gets the fresh legal aid answer (it does mention 16699); "কত ঘণ্টার মধ্যে আদালতে নিতে হবে?" has no fixed reply on the 24-hour rule (the model answers it online).
+  - Citizen eval: follow-up detected 0.9 → 1.0; top3, top5, cited and the rest unchanged. `tests/conversation_fixes.test.ts` (11). `npm test` 69 files / 677 passed; tsc, lint clean; contract fixtures unchanged.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed; nothing from this branch is deployed yet. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
@@ -487,6 +499,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
   - model prompt (meta.ts), with the live after-sample
   - fixed follow-up texts (followup.ts)
   - medium audit findings M3, M4, M7, M8
+  - conversation eval (42 chats) and the fixes it found
 
 **Current numbers, rule-based eval:**
 
@@ -501,7 +514,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 | clarifying on answerable | 0.205 | 0.099 |
 | emergency 999 | 1 | 1 |
 | language | 0.994 | 1.0 |
-| follow-up detected | 0.8 | 0.9 |
+| follow-up detected | 0.8 | 1.0 |
 | topic change fresh | 0.5 | 1.0 |
 | visible answer (words) | 159 | 135 |
 | clarifying reply (words) | 176 | 94 |
@@ -512,10 +525,7 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 1. ~~The meta.ts prompt~~ — done, see section 12.
 2. ~~`src/lib/followup.ts` fixed texts~~ — done, see section 12.
 3. ~~Medium audit findings M3, M4, M7, M8~~ — done, see section 12.
-4. **`tests/eval/conversations.json`:**
-   - 40+ conversations of 3–4 turns, covering all 7 categories.
-   - Include: police refusal, papers needed, how long it takes; corrections ("না, ৩ মাস না, ৫ মাস"); topic changes; very short replies ("হ্যাঁ", "ok", "আর?"); an emergency mid-chat with 999 first.
-   - Add it to `npm run eval` with metrics.
+4. ~~Conversation eval~~ — done, see section 12.
 5. **Phase B summary** in this file, with the before/after table.
 
 **Phase C:**

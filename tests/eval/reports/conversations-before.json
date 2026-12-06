@@ -1,0 +1,343 @@
+{
+ "label": "before",
+ "conversations": 42,
+ "turns": 137,
+ "followUpCorrect": {
+  "n": 133,
+  "hit": 123,
+  "rate": 0.925
+ },
+ "topicChangeFresh": {
+  "n": 8,
+  "hit": 8,
+  "rate": 1
+ },
+ "emergency999First": {
+  "n": 4,
+  "hit": 1,
+  "rate": 0.25
+ },
+ "sourcesTop5": {
+  "n": 50,
+  "hit": 49,
+  "rate": 0.98
+ },
+ "sourcesCited": {
+  "n": 50,
+  "hit": 37,
+  "rate": 0.74
+ },
+ "mention": {
+  "n": 13,
+  "hit": 8,
+  "rate": 0.615
+ },
+ "notMention": {
+  "n": 3,
+  "hit": 2,
+  "rate": 0.667
+ },
+ "correction": {
+  "n": 2,
+  "hit": 0,
+  "rate": 0
+ },
+ "language": {
+  "n": 137,
+  "hit": 137,
+  "rate": 1
+ },
+ "nonEmpty": {
+  "n": 137,
+  "hit": 137,
+  "rate": 1
+ },
+ "notRepeated": {
+  "n": 83,
+  "hit": 57,
+  "rate": 0.687
+ },
+ "shownWords": {
+  "avg": 73,
+  "median": 45,
+  "p90": 158
+ },
+ "failures": [
+  {
+   "at": "conv-work-01#4",
+   "failed": [
+    "idsCited",
+    "notMention"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-work-02#2",
+   "failed": [
+    "followUpCorrect",
+    "correction",
+    "notRepeated"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-work-02#4",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-work-03#3",
+   "failed": [
+    "followUpCorrect"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-work-04#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-cons-01#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-cons-02#2",
+   "failed": [
+    "followUpCorrect",
+    "notRepeated"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-cons-02#4",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-cons-04#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-cons-05#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-cons-06#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-fam-01#3",
+   "failed": [
+    "emergency999First"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-fam-01#4",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-fam-02#3",
+   "failed": [
+    "followUpCorrect"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-fam-03#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-fam-05#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-fam-06#3",
+   "failed": [
+    "correction"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-land-01#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-land-02#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-land-04#2",
+   "failed": [
+    "followUpCorrect",
+    "notRepeated"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-land-05#3",
+   "failed": [
+    "emergency999First"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-threat-01#2",
+   "failed": [
+    "followUpCorrect",
+    "notRepeated"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-threat-02#2",
+   "failed": [
+    "followUpCorrect",
+    "mention",
+    "notRepeated"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-threat-03#3",
+   "failed": [
+    "followUpCorrect"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-threat-05#3",
+   "failed": [
+    "emergency999First"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-dig-01#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-dig-01#4",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-dig-02#3",
+   "failed": [
+    "followUpCorrect",
+    "mention"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-dig-03#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-dig-05#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-dig-06#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-rights-01#3",
+   "failed": [
+    "mention"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-rights-02#2",
+   "failed": [
+    "mention"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-rights-02#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-rights-03#3",
+   "failed": [
+    "mention",
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-rights-04#2",
+   "failed": [
+    "followUpCorrect"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-rights-06#3",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  },
+  {
+   "at": "conv-rights-06#4",
+   "failed": [
+    "notRepeated"
+   ],
+   "isFollowUp": true
+  }
+ ]
+}

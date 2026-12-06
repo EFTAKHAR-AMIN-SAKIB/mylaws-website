@@ -32,12 +32,24 @@ export function emergencyStep(language: 'en' | 'bn'): ChecklistStep {
 
 /**
  * Puts the 999 step first when the message describes immediate danger and the checklist does not
- * already open with it. Safe to call more than once (e.g. after a model rewrote the checklist).
+ * already open with it. A follow-up reply is shown without the checklist (/ask and the app render only
+ * the reply), so its answer opens with the same 999 sentence. Safe to call more than once (e.g. after a
+ * model rewrote the checklist or the reply).
  */
-export function withEmergencyStep<T extends Pick<AnswerResult, 'checklist'>>(result: T, message: string, language: 'en' | 'bn'): T {
+export function withEmergencyStep<T extends Pick<AnswerResult, 'checklist'> & Partial<Pick<AnswerResult, 'followUpResponse'>>>(
+  result: T,
+  message: string,
+  language: 'en' | 'bn'
+): T {
   if (!isImmediateDanger(message)) return result;
+  const step = emergencyStep(language);
   const checklist = result.checklist || [];
-  if (checklist[0]?.id === 'emergency-999') return result;
-  result.checklist = [emergencyStep(language), ...checklist.filter((s) => s.id !== 'emergency-999')];
+  if (checklist[0]?.id !== 'emergency-999') {
+    result.checklist = [step, ...checklist.filter((s) => s.id !== 'emergency-999')];
+  }
+  const reply = result.followUpResponse;
+  if (reply && !reply.directAnswer.startsWith(step.text)) {
+    reply.directAnswer = `${step.text}\n\n${reply.directAnswer}`;
+  }
   return result;
 }

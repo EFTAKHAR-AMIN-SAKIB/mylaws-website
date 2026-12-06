@@ -1,0 +1,88 @@
+{
+ "label": "latest",
+ "conversations": 42,
+ "turns": 137,
+ "followUpCorrect": {
+  "n": 133,
+  "hit": 131,
+  "rate": 0.985
+ },
+ "topicChangeFresh": {
+  "n": 8,
+  "hit": 8,
+  "rate": 1
+ },
+ "emergency999First": {
+  "n": 4,
+  "hit": 4,
+  "rate": 1
+ },
+ "sourcesTop5": {
+  "n": 50,
+  "hit": 49,
+  "rate": 0.98
+ },
+ "sourcesCited": {
+  "n": 50,
+  "hit": 38,
+  "rate": 0.76
+ },
+ "mention": {
+  "n": 13,
+  "hit": 12,
+  "rate": 0.923
+ },
+ "notMention": {
+  "n": 3,
+  "hit": 3,
+  "rate": 1
+ },
+ "correction": {
+  "n": 2,
+  "hit": 2,
+  "rate": 1
+ },
+ "language": {
+  "n": 137,
+  "hit": 137,
+  "rate": 1
+ },
+ "nonEmpty": {
+  "n": 137,
+  "hit": 137,
+  "rate": 1
+ },
+ "notRepeated": {
+  "n": 83,
+  "hit": 83,
+  "rate": 1
+ },
+ "shownWords": {
+  "avg": 86,
+  "median": 81,
+  "p90": 165
+ },
+ "failures": [
+  {
+   "at": "conv-work-03#3",
+   "failed": [
+    "followUpCorrect"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-fam-02#3",
+   "failed": [
+    "followUpCorrect"
+   ],
+   "isFollowUp": false
+  },
+  {
+   "at": "conv-rights-02#2",
+   "failed": [
+    "mention"
+   ],
+   "isFollowUp": true
+  }
+ ]
+}

@@ -79,3 +79,5 @@ service-account*.json
 *.litertlm
 # Partial dense index (built locally, not shipped)
 src/data/corpus/semantic_index.json
+
+tests/eval/reports/conversations-latest.json

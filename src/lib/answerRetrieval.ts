@@ -4,7 +4,9 @@
  * search context. No I/O beyond retrieveHybrid; no user text is logged.
  */
 import { retrieveHybrid } from './hybridRetrieval';
-import { hasFollowUpSignal, isFollowUpQuery, isPoliceRefusalText, isPrimaryLegalInquiry } from './followup';
+import { generateFollowUpResponse, hasFollowUpSignal, hasStrongFollowUpSignal, isFollowUpQuery, isPoliceRefusalText, isPrimaryLegalInquiry } from './followup';
+import type { AnswerResult } from '../types/contracts';
+import type { Provision } from '../data/legal';
 
 export type ChatTurn = { role: 'user' | 'assistant'; content: string };
 export type HybridMatches = Awaited<ReturnType<typeof retrieveHybrid>>;
@@ -57,6 +59,63 @@ export function startsNewTopic(message: string): boolean {
 // Police-refusal wording ("থানায় না নেয়") is detected by isPoliceRefusalText in followup.ts.
 const POLICE_REFUSAL_EXPANSION = 'police refusal to record fir cr case remedy মামলা গ্রহণ';
 
+/**
+ * The request the workflow and the model should answer. After a topic shift ("Also, my landlord…" after
+ * a wage question) the earlier history and carried facts belong to the other matter, so they are dropped.
+ */
+export function requestForPlan<T extends { conversationHistory?: ChatTurn[]; facts?: unknown[] }>(
+  request: T,
+  plan: Pick<RetrievalPlan, 'topicShift'>
+): T {
+  return plan.topicShift ? { ...request, conversationHistory: [], facts: [] } : request;
+}
+
+/**
+ * Turns a workflow result into a follow-up reply (/api/answer step 2.5, shared with the conversation
+ * eval): the short follow-up answer, and a corrected fact recorded as the citizen's own.
+ */
+export function applyFollowUpReply(
+  result: AnswerResult,
+  message: string,
+  language: 'en' | 'bn',
+  history: ChatTurn[],
+  candidates: Provision[]
+): AnswerResult {
+  const primaryIssue = result.userFacts.find((f) => f.fieldId === 'issue_type')?.value || '';
+  const reply = generateFollowUpResponse({
+    query: message,
+    language,
+    conversationHistory: history,
+    facts: result.userFacts,
+    issueType: primaryIssue,
+    candidateSources: candidates,
+  });
+  // Never send the same reply twice in a row ("ok" after a question, "where?" after "punishment?" with no
+  // fitting fixed text): show the case's full answer and steps instead.
+  const lastAssistant = [...history].reverse().find((m) => m.role === 'assistant')?.content || '';
+  const same = (a: string, b: string) => a.normalize('NFC').replace(/\s+/g, ' ').trim() === b.normalize('NFC').replace(/\s+/g, ' ').trim();
+  if (!reply.updatedFact && lastAssistant && same(reply.directAnswer, lastAssistant)) {
+    return result;
+  }
+  result.isFollowUp = true;
+  if (reply.updatedFact) {
+    const existing = result.userFacts.find((f) => f.fieldId === reply.updatedFact!.fieldId);
+    if (existing) {
+      existing.value = reply.updatedFact.value;
+      existing.status = 'user_confirmed';
+    } else {
+      result.userFacts.push({
+        fieldId: reply.updatedFact.fieldId,
+        value: reply.updatedFact.value,
+        status: 'user_confirmed',
+        provenance: 'user_correction',
+      });
+    }
+  }
+  result.followUpResponse = reply;
+  return result;
+}
+
 export function expandSearchQuery(text: string): string {
   return isPoliceRefusalText(text) ? `${text} ${POLICE_REFUSAL_EXPANSION}` : text;
 }
@@ -81,17 +140,18 @@ export async function planRetrieval(originalMessage: string, history: ChatTurn[]
     // after a salary question) is a new problem. If the message alone retrieves a different legal area
     // than the earlier turns, treat it as a fresh inquiry instead of mixing both topics into retrieval.
     // A message that explicitly continues the last turn ("and if…", "what about that?") is never a new
-    // topic; one that says so ("Also, …", "আরেকটা বিষয়, …") always is. Short messages (3-5 words) are
-    // checked only when they carry no follow-up wording ("what papers?", "কোথায় যাব?").
+    // topic; one that says so ("Also, …", "আরেকটা বিষয়, …") always is. Otherwise: 3-5 words are checked
+    // unless they carry any follow-up wording ("কোথায় যাব?"); 6-10 words unless they ask about the case
+    // already described (papers, punishment, court, deadline, a refusal, a correction); 11+ always.
     const wordCount = message.split(/\s+/).length;
+    const check =
+      wordCount >= 11 ||
+      (wordCount >= 6 && !hasStrongFollowUpSignal(message)) ||
+      (wordCount >= 3 && wordCount < 6 && !hasFollowUpSignal(message));
     if (prevQueries && startsNewTopic(message)) {
       isFollowUp = false;
       topicShift = true;
-    } else if (
-      prevQueries &&
-      !isContinuation(message) &&
-      (wordCount >= 6 || (wordCount >= 3 && !hasFollowUpSignal(message)))
-    ) {
+    } else if (prevQueries && !isContinuation(message) && check) {
       const [standalone, previous] = await Promise.all([
         retrieveHybrid(expandSearchQuery(message), 5),
         retrieveHybrid(prevQueries, 3),

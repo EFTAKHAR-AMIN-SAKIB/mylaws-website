@@ -463,36 +463,46 @@ export function isFollowUpQuery(query: string, historyLength: number): boolean {
   return true;
 }
 
-// Explicit follow-up wording (Bangla, Banglish, English). Latin words match as whole words only:
-// "it" must not match "with", "time" must not match "sometimes".
-const FOLLOW_UP_LATIN = new RegExp(
-  '\\b(?:' +
-    [
-      'bujhlam na', 'bujhini', 'sohoj kore', 'shohaj kore', 'simple', 'simplify',
-      'kagoj', 'kagojpotro', 'proman', 'papers?', 'documents?', 'evidence', 'proof',
-      'age kothay', 'kothay jabo', 'where to go', 'where (?:do|should|can) i', 'first step',
-      'dhara', 'sections?', 'kothay lekha', 'which law',
-      'police jodi', 'na ney', 'refuse[ds]?',
-      'shasti', 'jail', 'punishment', 'penalty', 'fine',
-      'koto din', 'how long', 'how much time', 'somoy',
-      'khoshra', 'draft', 'petition',
-      'eitar', 'eita', 'oita',
-      'where', 'how do i', 'how can i', 'what (?:do|should|can) i do', 'kothay', 'kothai', 'kivabe', 'kibhabe', 'ki korbo', 'ki korte pari',
-    ].join('|') +
-    ')\\b',
-  'i'
-);
-const FOLLOW_UP_BANGLA = [
-  'সহজ করে', 'বুঝলাম না', 'বুঝিনি', 'কী কাগজ', 'কাগজপত্র', 'প্রমাণ', 'কার কাছে', 'কোথায় যাব', 'আগে কোথায়',
+// Follow-up wording (Bangla, Banglish, English). Latin words match as whole words only: "it" must not
+// match "with", "time" must not match "sometimes".
+// Strong: asks about the case already described (its papers, punishment, court, deadline, a refusal, a
+// correction). Weak: a bare question word ("where?", "what do I do?"), which a new problem can carry too.
+const latinWords = (words: string[]) => new RegExp('\\b(?:' + words.join('|') + ')\\b', 'i');
+const STRONG_LATIN = latinWords([
+  'bujhlam na', 'bujhini', 'sohoj kore', 'shohaj kore', 'simple', 'simplify',
+  'kagoj', 'kagojpotro', 'proman', 'papers?', 'documents?', 'evidence', 'proof', 'certificate',
+  'age kothay', 'kothay jabo', 'where to go', 'where (?:do|should|can) i (?:go|complain|file|report)', 'first step',
+  'dhara', 'sections?', 'kothay lekha', 'which law', 'which court', 'kon adalot', 'kon adalote',
+  'police jodi', 'na ney', 'refuse[ds]?',
+  'shasti', 'jail', 'punishment', 'penalty', 'fine',
+  'koto din', 'how long', 'how much time', 'koto ghonta',
+  'khoshra', 'draft', 'petition',
+  'eitar', 'eita', 'oita',
+]);
+const WEAK_LATIN = latinWords([
+  'where', 'how do i', 'how can i', 'what (?:do|should|can) i do', 'kothay', 'kothai', 'kivabe', 'kibhabe',
+  'ki korbo', 'ki korte pari', 'ki bolbo', 'somoy',
+]);
+const nfcList = (xs: string[]) => xs.map((s) => s.normalize('NFC'));
+const STRONG_BANGLA = nfcList([
+  'সহজ করে', 'বুঝলাম না', 'বুঝিনি', 'কাগজ', 'প্রমাণ', 'কার কাছে', 'কোথায় যাব', 'আগে কোথায়',
   'কোন ধারা', 'কোথায় লেখা', 'আইন কোথায়', 'মামলা না নিলে', 'জিডি না নিলে', 'পুলিশ যদি', 'শাস্তি', 'জেল',
-  'জরিমানা', 'কত দিন', 'কত সময়', 'দরখাস্ত', 'খসড়া', 'কোন আদালতে',
-  'কোথায়', 'কীভাবে', 'কিভাবে', 'কী করব', 'কি করব', 'কী করতে পারি', 'কি করতে পারি',
-].map((s) => s.normalize('NFC'));
+  'জরিমানা', 'কত দিন', 'কত সময়', 'কত ঘণ্টা', 'দরখাস্ত', 'খসড়া', 'কোন আদালত', 'কোথায় অভিযোগ', 'কোথায় মামলা',
+]);
+const WEAK_BANGLA = nfcList(['কোথায়', 'কীভাবে', 'কিভাবে', 'কী করব', 'কি করব', 'কী করতে পারি', 'কি করতে পারি', 'কী বলব', 'কি বলব']);
+/** "না, ৩ মাস না, ৫ মাস" / "no, 12 not 20": correcting something said before. */
+const CORRECTION = /^\s*(?:na|no|না|নয়|nah)\s*[,।.\-]/iu;
 
-/** True when the message uses wording that only makes sense about an earlier turn (papers, where to go, how long…). */
+/** Wording that asks about the case already described: papers, punishment, court, deadline, a refusal, a correction. */
+export function hasStrongFollowUpSignal(query: string): boolean {
+  const t = query.trim().normalize('NFC');
+  return STRONG_LATIN.test(t) || STRONG_BANGLA.some((s) => t.includes(s)) || CORRECTION.test(t) || isPoliceRefusalText(t);
+}
+
+/** Any follow-up wording, including bare question words. */
 export function hasFollowUpSignal(query: string): boolean {
   const t = query.trim().normalize('NFC');
-  return FOLLOW_UP_LATIN.test(t) || FOLLOW_UP_BANGLA.some((s) => t.includes(s));
+  return hasStrongFollowUpSignal(t) || WEAK_LATIN.test(t) || WEAK_BANGLA.some((s) => t.includes(s));
 }
 
 /**
@@ -667,7 +677,8 @@ function buildFollowUpResponse(ctx: FollowUpContext): FollowUpResponse {
   const isLawyerInquiry =
     /\b(need.*(lawyer|advocate|attorney)|hire.*(lawyer|advocate)|talk.*to.*(lawyer|advocate)|find.*(lawyer|advocate)|recommend.*(lawyer|advocate)|lawyer.*needed|should\s+i\s+(get|hire|consult|talk)\s+(to\s+)?a?\s*(lawyer|advocate))\b/i.test(q) ||
     /আইনজীবী|উকিল|আইনজীবি|উকিল.*লাগবে|আইনজীবী.*দরকার|উকিল.*দরকার|আইনজীবী.*নিয়োগ|চেম্বার|উকিল.*পাব|আইনজীবী.*পাব|আইনজীবী.*খুঁজে|উকিল.*খুঁজে/u.test(q) ||
-    (/\b(lawyer|advocate|attorney)\b/i.test(q) && /\b(need|should|help|how|where|find|get|list|recommend)\b/i.test(q));
+    (/\b(lawyer|advocate|attorney)\b/i.test(q) && /\b(need|should|help|how|where|find|get|list|recommend|afford)\b/i.test(q)) ||
+    /\b(ukil|ukeel|ainjibi|aainjibi)\b/i.test(q);
 
   if (isLawyerInquiry) {
     const domain = inferDomainFromContext(query, fullContextText, issueType);
@@ -755,8 +766,10 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
     (/\d+/.test(q) && /\b(?:noy|not|পরিবর্তে)\b/i.test(q) && !/police|mamla|gd|bujhlam|bujhini/i.test(q)));
 
   if (isFactCorrection) {
-    const numberMatch = query.match(/\d+(?:[.,]\d+)?(?:\s*(?:হাজার|লাখ|k|thousand))?/i);
-    const updatedVal = numberMatch ? numberMatch[0] : query.trim();
+    // The corrected figure is the last one ("না, ৩ মাস না, ৫ মাস" -> ৫; "20 hajar noy, 12 hajar" -> 12),
+    // in Bangla or ASCII digits.
+    const numbers = [...query.matchAll(/[0-9০-৯]+(?:[.,][0-9০-৯]+)?(?:\s*(?:হাজার|লাখ|মাস|দিন|বছর|টাকা|k|thousand|lakh|months?|days?|years?|taka))?/gi)];
+    const updatedVal = numbers.length ? numbers[numbers.length - 1][0].trim() : query.trim();
 
     return {
       directAnswer: isBn

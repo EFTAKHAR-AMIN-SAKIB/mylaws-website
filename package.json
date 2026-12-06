@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "eval": "vitest run tests/eval/citizen_eval.test.ts"
+    "eval": "vitest run tests/eval/citizen_eval.test.ts tests/eval/conversation_eval.test.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
