@@ -569,6 +569,27 @@ Goal: answers a worried citizen can read on a cheap phone (short, warm, one ques
 - Also: the per-IP minute limit now runs before any D1 call (L4 note), and greetings no longer get a 429 when the day's questions are used up (they cost nothing).
 - Tests: `tests/quota_reservation.test.ts` (16), `tests/phase_c_routes.test.ts` (11). Test changes, no assertion removed: the contract test's mock adds `reserveQuota`/`recordQuery`/`refundQuota` (its fixtures, including `error_429_quota`, match unchanged); the status tests pass a request, and the provider test now also checks that the public response hides providers. npm test **71 files, 704 passed**; tsc and lint clean.
 
+### 15. Phase C — structured logs, D1 proxy, iad1 vs sin1 (2026-12-06)
+
+- **Structured logs** (`0d51017`, `src/lib/log.ts`): one JSON line per event, `{ts, level, event, …}`. Values must be numbers, booleans or short identifier-like strings; anything else (free text, Bangla, URLs, long strings) is written as `[redacted]`. Errors are logged by class name and HTTP status, never by message (a model error can quote the prompt). Every server log in `src/app/api` and `src/lib` now goes through it; the lawyer-match log no longer names the citizen's district. `tests/structured_logs.test.ts` fails if server code calls `console` directly.
+  - **Not verified:** that the lines are readable in Vercel. The Vercel token in `.env` gets `permission_denied` for runtime logs (`vercel logs`), and the runtime-log API stream returned nothing. Check in the Vercel dashboard → Logs, filter `"event":`.
+- **D1 proxy behind a flag** (`7947ce7`): Worker `mylaws-d1-proxy` (`cloudflare/d1-proxy`, deployed with `node scripts/deploy_d1_proxy.mjs`) with a D1 binding, so it holds no Cloudflare API token. It only accepts POST /query, signed with HMAC-SHA256 over `ts.body` (±60 s), and runs only the 10 statements `src/lib/userDb.ts` sends (`allowlist.json`; `tests/d1_allowlist.test.ts` fails if they differ). `queryD1` uses it only with `D1_TRANSPORT=proxy` + `D1_PROXY_URL` + `D1_PROXY_SECRET`, and falls back to REST if it fails. Those three are in local `.env` only; **Vercel is unchanged, production stays on REST.**
+  - Live refusal checks, 6/6: signed allowlisted read 200; no signature 401; wrong secret 401; 5-minute-old timestamp 401; a signed statement not on the list (`SELECT 1`) 403; `GET /` 404.
+  - Latency from Dhaka (Cloudflare colo DAC), same read, n=30 each, interleaved: **REST median 151 ms (p90 168), proxy 85 ms (p90 101)**.
+  - To switch: set the three variables in Vercel (production), redeploy, watch for `d1_proxy_fallback_to_rest` in the logs. Then the account-wide `CLOUDFLARE_API_TOKEN` can be removed from Vercel (audit M16); until then it stays as the fallback.
+- **iad1 vs sin1** (audit H13). Two CLI previews of `ad898c1`, identical except the region: `dpl_D6utZk7sXG9RJbogXpbaTLZXqkwx` (iad1) and `dpl_ANs4jPmkAR8JRk3WZ884szrZyBEw` (sin1). The protected `/api/status?probe=1` (`src/lib/regionProbe.ts`) times, from inside the function, a D1 read of a non-existent id and `GET /models` on each provider (free); 3 probes × 5 rounds per region. D1 runs in **APAC** (no read replicas).
+
+| Round trip | iad1 | sin1 |
+|---|---|---|
+| Dhaka → function (`/api/status`, median of 20) | 305 ms | **126 ms** |
+| function → D1 (REST read, medians of 3 probes) | 391 / 320 / 337 ms | **104 / 198 / 101 ms** |
+| function → meta (api.meta.ai, first in LLM_PROVIDER_ORDER) | **466 / 208 / 176 ms** | 713 / 663 / 335 ms |
+| function → Gemini | 72 / 62 / 58 ms | 70 / 65 / 63 ms |
+| function → Groq | **74 / 74 / 75 ms** | 205 / 198 / 188 ms |
+
+  An answer waits on: the citizen's round trip, 2 D1 calls (reserve, record) and 1–2 model calls, plus the model's own generation (seconds, the same in both regions). Network part, one model call: iad1 ≈ 305 + 2×330 + 200 ≈ **1.2 s**; sin1 ≈ 126 + 2×100 + 500 ≈ **0.8 s**. With a model retry they are about equal (meta is slower from sin1). History, sync and quota routes (D1 only) are about 3× faster from sin1. **Recommendation: sin1**, but meta's round trip varied a lot, so a short live comparison of real answers before switching is worthwhile. Switching the production region is yours to decide (Vercel → Settings → Functions → Region, or `"regions": ["sin1"]` in vercel.json).
+  - The two previews are still up (same code as the branch); delete them in Vercel if you like.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed; nothing from this branch is deployed yet. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
@@ -618,10 +639,10 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 - ~~D1: backup, drop the old corpus copy, user_queries indexes, verify section 7~~ — done, see section 13.
 - ~~Quota fail-safe (10/hour per IP, logged)~~ — done, see section 14.
 - ~~Audit fixes M1, M2, M5, M6, L1–L3~~ — done, see section 14.
-- Upstash stays open (no env vars).
-- D1 Worker proxy only behind a flag, with measurements and REST as the fallback.
-- Structured logs (no user text, no secrets). The protected section of /api/status is done (section 14, L2); still to do: one log format across routes, and confirm the logs are readable via Vercel.
-- Measure iad1 vs sin1.
+- Upstash stays open (no env vars); the fail-safe and minute limits are per instance until it is configured.
+- ~~D1 Worker proxy behind a flag, measured, REST fallback~~ — done, see section 15. Switching production to it is yours.
+- ~~Structured logs and the protected /api/status~~ — done, see sections 14–15. Not verified: reading them in Vercel (the token has no runtime-log access).
+- ~~Measure iad1 vs sin1~~ — done, see section 15: sin1 recommended; the switch is yours. **Phase C is complete; continue with Phase D.**
 
 **Phase D:**
 - Add flutter_gemma. Implement LocalLlmRuntime and wire it into GroundedOfflineComposer. Its output must pass the validator and a language check; on timeout or failure, use the deterministic answer.
