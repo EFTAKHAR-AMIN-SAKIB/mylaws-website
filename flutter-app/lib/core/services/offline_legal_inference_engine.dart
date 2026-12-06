@@ -10,6 +10,7 @@ import '../../domain/models/claim.dart';
 import '../../domain/models/fact.dart';
 import '../data/legal_provisions_catalog.dart';
 import '../logging/app_logger.dart';
+import 'emergency_detector.dart';
 
 /// Offline answer engine for MyLaws.
 /// Executes completely offline. It is a deterministic, keyword/category-driven composer over the
@@ -60,6 +61,16 @@ class OfflineLegalInferenceEngine {
     } catch (_) {
       _corpusVersion = '';
     }
+  }
+
+  /// Whether [keyword] occurs in [lower]. Latin keywords must start a word and may only take a common
+  /// suffix ("rent" matches "rented", not "parent" or "current"; "check" does not match "checklist").
+  /// Bangla keywords match as written (Bangla attaches case endings to the word).
+  static bool _hasKeyword(String lower, String keyword) {
+    final k = EmergencyDetector.fold(keyword.toLowerCase());
+    final t = EmergencyDetector.fold(lower);
+    if (!RegExp(r'^[a-z0-9 .\-]+$').hasMatch(k)) return t.contains(k);
+    return RegExp('(?<![a-z0-9])${RegExp.escape(k)}(?:s|es|ed|d|ing|er|ers|ion|ions|al)?(?![a-z0-9])').hasMatch(t);
   }
 
   /// The law behind a topic reply, taken only from the bundled corpus records of [ids]: the act, the
@@ -127,7 +138,7 @@ class OfflineLegalInferenceEngine {
       'terminated',
       'labour',
       'dife',
-    ].any((k) => lower.contains(k));
+    ].any((k) => _hasKeyword(lower, k));
 
     // --- Scenario B: Theft, Lost Valuables & Police GD ---
     final isTheftOrLost = [
@@ -150,7 +161,7 @@ class OfflineLegalInferenceEngine {
       'lost',
       'snatched',
       'pocketmar',
-    ].any((k) => lower.contains(k));
+    ].any((k) => _hasKeyword(lower, k));
 
     // --- Scenario C: Consumer Protection & E-Commerce Disputes ---
     final isConsumer = [
@@ -171,7 +182,7 @@ class OfflineLegalInferenceEngine {
       'daraz',
       'ecommerce',
       'cheat',
-    ].any((k) => lower.contains(k));
+    ].any((k) => _hasKeyword(lower, k));
 
     // --- Scenario D: Cyber Harassment & Digital Blackmail ---
     final isCyber = [
@@ -191,7 +202,7 @@ class OfflineLegalInferenceEngine {
       'facebook',
       'whatsapp',
       'hack',
-    ].any((k) => lower.contains(k));
+    ].any((k) => _hasKeyword(lower, k));
 
     // --- Scenario E: Land & Property Disputes ---
     final isProperty = [
@@ -212,7 +223,7 @@ class OfflineLegalInferenceEngine {
       'boundary',
       'property',
       'khotiyan',
-    ].any((k) => lower.contains(k));
+    ].any((k) => _hasKeyword(lower, k));
 
     // --- Scenario F: Administrative Procedures (No court draft needed) ---
     final isAdministrative = [
@@ -226,31 +237,41 @@ class OfflineLegalInferenceEngine {
       'brta',
       'passport',
       'trade license',
-    ].any((k) => lower.contains(k));
+    ].any((k) => _hasKeyword(lower, k));
 
     // --- Scenario G: Personal Family Distress & Domestic Emotional Crisis ---
-    final isFamilyDistress = [
-      'ঝগড়া',
-      'জঘড়া',
-      'রাগ করে চলে',
-      'চলে গেছে',
+    // A family word alone ("বাবা", or the "মা" inside "আমার") is not distress: it needs a distress cue too,
+    // and a message describing violence never gets this reply (it goes to the law and, if urgent, 999).
+    final mentionsFamily = [
       'আব্বু',
       'আম্মু',
       'বাবা',
-      'মা',
-      'ভয় লাগছে',
-      'কান্না পাচ্ছে',
-      'কান্না পাওয়া',
-      'একা একা লাগছে',
+      'বাবার',
+      'মায়ের',
+      'বাবা-মা',
       'abbu',
       'ammu',
       'baba',
-      'ma',
+      'parents',
+    ].any((k) => _hasKeyword(lower, k)) || RegExp(r'(^|\s)মা(\s|$|[,।?!])').hasMatch(lower);
+    final mentionsDistress = [
+      'ঝগড়া',
+      'জঘড়া',
+      'রাগ করে চলে',
+      'চলে গেছে',
+      'ভয় লাগছে',
+      'কান্না পাচ্ছে',
+      'কান্না পাওয়া',
+      'একা একা লাগছে',
       'jogra',
       'jhogra',
       'cole geche',
       'chole geche',
-    ].any((k) => lower.contains(k));
+      'fighting',
+      'scared',
+    ].any((k) => _hasKeyword(lower, k));
+    final isFamilyDistress =
+        mentionsFamily && mentionsDistress && !EmergencyDetector.describesViolence(userMessage);
 
     // --- Scenario H: Tenant Rights & House Rent Control ---
     final isTenantOrRent = [
@@ -275,7 +296,7 @@ class OfflineLegalInferenceEngine {
       'eviction',
       'evict',
       'premises',
-    ].any((k) => lower.contains(k));
+    ].any((k) => _hasKeyword(lower, k));
 
     // --- Scenario I: Dower, Maintenance & Family Court ---
     final isFamilyCourt = [
@@ -292,7 +313,7 @@ class OfflineLegalInferenceEngine {
       'divorce',
       'talaq',
       'child support',
-    ].any((k) => lower.contains(k));
+    ].any((k) => _hasKeyword(lower, k));
 
     // --- Scenario J: Cheque Dishonour & Financial Recovery ---
     final isCheque = [
@@ -307,7 +328,7 @@ class OfflineLegalInferenceEngine {
       'check',
       '১৩৮',
       '138',
-    ].any((k) => lower.contains(k));
+    ].any((k) => _hasKeyword(lower, k));
 
     // Tier 7-14 Specialty Bypass: Route specialized statutory queries directly to
     // BM25F + Bangla Stemmer + Neighbor Graph RAG across 115 Acts / 1,736 provisions
@@ -361,7 +382,7 @@ class OfflineLegalInferenceEngine {
       '১০ সিম',
       'neir',
       '১৬১৬১',
-    ].any((k) => lower.contains(k));
+    ].any((k) => _hasKeyword(lower, k));
 
     // Topic replies. The opener and steps are plain, practical text; every legal rule shown comes from the
     // bundled corpus records of sourceIds (_lawNotes), so nothing here states law the corpus does not hold.
@@ -726,7 +747,7 @@ class OfflineLegalInferenceEngine {
         ),
       ];
       allowedDraftOptions = []; // Empty, no court complaint needed!
-    } else if (isFamilyDistress) {
+    } else if (!preferDynamicTier14 && isFamilyDistress) {
       category = 'family_counseling';
       sourceIds = []; // No statutory provisions for personal emotional crisis
       identifiedIssue = isBangla
@@ -961,6 +982,13 @@ class OfflineLegalInferenceEngine {
         ];
         allowedDraftOptions = [];
       }
+    }
+
+    // Immediate danger: 999 comes first, as on the website (src/lib/emergency.ts).
+    checklist = EmergencyDetector.withEmergencyStep(checklist, userMessage, isBangla);
+    if (EmergencyDetector.isImmediateDanger(userMessage)) {
+      final step = EmergencyDetector.emergencyStep(isBangla).text;
+      if (!whatToDoNext.startsWith(step)) whatToDoNext = '$step $whatToDoNext';
     }
 
     final claims = sourceIds.map((id) {
