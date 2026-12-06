@@ -137,7 +137,15 @@ export function isAmbiguousOrVagueQuery(text: string): boolean {
     'i need legal help',
     'there has been injustice',
     'i was wronged',
-    'help me please'
+    'help me please',
+    'i want to file a complaint',
+    'i want to make a complaint',
+    'i want to file a case',
+    'i have a legal problem',
+    'অভিযোগ করতে চাই',
+    'মামলা করতে চাই',
+    'আমার একটা সমস্যা',
+    'একটা আইনি সমস্যা',
   ];
 
   const specificTerms = /জমি|বেতন|চাকরি|ভাড়া|বাড়ি|দখল|মারধর|চুরি|ছিনতাই|পণ্য|ওষুধ|টাকা|চেক|ডিভোর্স|দেনমোহর|ভরণপোষণ|পুলিশ|জিডি|সাইবার|হ্যাক|দোকান|ক্যাশ|মেমো|আইনজীবী|উকিল|লিগ্যাল এইড|১৬৬৯৯|আইনগত সহায়তা|আইনি সহায়তা|অসচ্ছল|blackmail|theft|salary|rent|land|evict|assault|cheating|fraud|wage|stolen|arrest|bail|lawyer|advocate|legal aid|16699|indigent/u;
@@ -155,11 +163,344 @@ export function isAmbiguousOrVagueQuery(text: string): boolean {
 
 // What the citizen must actually say for a land template to apply (see isLand below).
 const INHERITANCE_MUTATION_RE =
-  /বাবা\s*মারা|পিতা\s*মারা|মা\s*মারা|মারা\s*গেছেন?|ওয়ারিশ|ওয়ারিশান|নামজারি|মিউটেশন|উত্তরাধিকার|খতিয়ান\s*সংশোধন|বণ্টননামা|\b(?:inheritance|inherited|mutation|heirs?|successors?|passed\s*away|deceased)\b|\b(?:father|mother|parent)(?:['’]s|s)?\s+(?:land|property|plot)\b|\b(?:land|property|plot)\s+(?:in|into|to)\s+(?:my|our)\s+names?\b|\b(?:mara\s*geche|mara\s*gese|babar\s*jomi|mayer\s*jomi|jomi\s*nijer\s*name|namjari|warish|oarish)\b/i;
+  /পৈতৃক\s*(?:সম্পত্তি|জমি|ভিটা)|সম্পত্তি\s*ভাগ|\b(?:paitrik|poitrik)\b|\bancestral\s+(?:land|property)\b|বাবা\s*মারা|পিতা\s*মারা|মা\s*মারা|মারা\s*গেছেন?|ওয়ারিশ|ওয়ারিশান|নামজারি|মিউটেশন|উত্তরাধিকার|খতিয়ান\s*সংশোধন|বণ্টননামা|\b(?:inheritance|inherited|mutation|heirs?|successors?|passed\s*away|deceased)\b|\b(?:father|mother|parent)(?:['’]s|s)?\s+(?:land|property|plot)\b|\b(?:land|property|plot)\s+(?:in|into|to)\s+(?:my|our)\s+names?\b|\b(?:mara\s*geche|mara\s*gese|babar\s*jomi|mayer\s*jomi|jomi\s*nijer\s*name|namjari|warish|oarish)\b/i;
 const SOIL_CUTTING_RE =
   /মাটি\s*কাটা|মাটি\s*কেটে|ড্রেজার|টপসয়েল|মাটি\s*ভরাট|বালু\s*ভরাট|\bsoil\s*cutting\b|\bcutting\s+(?:the\s+)?(?:top\s*)?soil\b|\bsoil\s+(?:is\s+being\s+|being\s+)?(?:cut|dug|excavated|removed)\b|\bdredg|\btopsoil\b|\bmati\s*kat/i;
 const POSSESSION_DISPUTE_RE =
   /\b(?:dispossess\w*|evict\w*|kicked\s+(?:us\s+|me\s+)?out|encroach\w*|demolish\w*|demolition|(?:land|property)\s*grab\w*|grab\w*\s+(?:our|my|the)\s+(?:land|property|plot)|(?:take|took|taking|seize\w*|occup(?:y|ied|ying))\s+(?:away\s+)?(?:our|my|the)\s+(?:land|property|house|home|plot)|(?:land|property|house|plot)\s+(?:dispute|possession)|possession\s+of\s+(?:the\s+|our\s+|my\s+)?(?:land|property|house|plot))\b|দখল|বেদখল|উচ্ছেদ|বাস্তুচ্যুত|জোর\s*করে\s*(?:জমি|বাড়ি)|\b(?:dokhol|dakhal|uchhed|ucched)\b/i;
+
+// Bangla letters such as য় and ড় come in composed and decomposed forms; patterns and text are both NFC.
+const nfcRe = (source: string, flags = 'iu') => new RegExp(source.normalize('NFC'), flags);
+// Latin words need word boundaries ("bou" is inside "about"); short Bangla words that occur inside other
+// words (জা in জমি, মা in আমার) are left out on purpose.
+const FAMILY_MEMBER_SRC =
+  '(?:\\b(?:husband|wife|spouse|in-?laws?|mother-in-law|father-in-law|sister-in-law|brother-in-law|shami|swami|shoshur|shashuri)\\b|স্বামী|স্ত্রী|বউ|বৌ|শ্বশুর|শাশুড়ি|ননদ|দেবর|ভাসুর)';
+const HARM_SRC =
+  '(?:\\b(?:beat\\w*|hit(?:s|ting)?|slap\\w*|kick\\w*|abus\\w*|tortur\\w*|assault\\w*|hurt\\w*|mare|maare|marche|mardhor|maardhor|nirjaton|pitay)\\b|মারধর|মারে|মারছে|মেরেছে|মারেন|পেটায়|পেটাচ্ছে|পিটিয়েছে|নির্যাতন|আঘাত|গায়ে\\s*হাত|অত্যাচার)';
+/** Violence inside the family: the dower template must never answer it. */
+const DOMESTIC_VIOLENCE_RE = nfcRe(
+  `domestic\\s+(?:violence|abuse)|পারিবারিক\\s*(?:সহিংসতা|নির্যাতন)|সুরক্ষা\\s*আদেশ|protection\\s+order|${FAMILY_MEMBER_SRC}[^.?!।]{0,50}${HARM_SRC}|${HARM_SRC}[^.?!।]{0,50}${FAMILY_MEMBER_SRC}`
+);
+const DOWRY_RE = nfcRe('\\bdowry\\b|যৌতুক|\\bjoutuk\\b|\\bjoutok\\b');
+/** What the dower/maintenance/divorce template actually answers. */
+const DOWER_MAINTENANCE_RE = nfcRe(
+  `\\b(?:dower|mahr|mohr|denmohor|denmohar|maintenance|khorposh|divorce|talaq|talak|custody\\s+of\\s+(?:my|our|the)\\s+(?:child|children|son|daughter|kids?)|guardianship|nikah\\w*|kabin\\w*|family\\s+court|marriage|married)\\b|দেনমোহর|মোহরানা|ভরণপোষণ|খোরপোশ|ডিভোর্স|তালাক|সন্তানের\\s*হেফাজত|অভিভাবকত্ব|কাবিন|নিকাহ|পারিবারিক\\s*আদালত|বিয়ে|বিবাহ|বাবার\\s*বাড়ি|খরচ\\s*দেয়\\s*না|${FAMILY_MEMBER_SRC}`
+);
+
+export function isDomesticViolenceText(text: string): boolean {
+  const t = text.normalize('NFC');
+  return DOMESTIC_VIOLENCE_RE.test(t) || (DOWRY_RE.test(t) && nfcRe(HARM_SRC).test(t));
+}
+
+/**
+ * Violence or a dowry demand inside the family. Every legal statement comes from the official text in
+ * the corpus: Domestic Violence (Prevention and Protection) Act 2010 ss.3, 11, 13, 21; Dowry Prohibition
+ * Act 2018 s.3; Prevention of Women and Children Repression Act 2000 s.11. It does not assume who the
+ * citizen is (the 2010 Act protects women and children, so it says so), and it never names a deadline.
+ */
+function familyViolenceWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode,
+  isBn: boolean,
+  accumulatedFacts: FactValue[],
+  query: string
+): AnswerResult {
+  const t = query.normalize('NFC');
+  const violence = isDomesticViolenceText(t);
+  const dowry = DOWRY_RE.test(t);
+
+  const explanation: Claim[] = [];
+  if (violence) {
+    explanation.push(
+      {
+        text: isBn
+          ? 'পারিবারিক সহিংসতা (প্রতিরোধ ও সুরক্ষা) আইন, ২০১০-এর ধারা ৩ অনুযায়ী পরিবারের কোনো নারী বা শিশুর ওপর শারীরিক, মানসিক বা যৌন নির্যাতন, অথবা আর্থিক ক্ষতি, সবই পারিবারিক সহিংসতা।'
+          : 'Under Section 3 of the Domestic Violence (Prevention and Protection) Act 2010, physical, mental or sexual abuse of a woman or child in the family, or causing them financial harm, is domestic violence.',
+        sourceIds: ['domestic-3'],
+      },
+      {
+        text: isBn
+          ? 'ধারা ১১ অনুযায়ী নির্যাতনের শিকার ব্যক্তি নিজে, বা তাঁর পক্ষে অন্য কেউ, প্রতিকারের জন্য আদালতে আবেদন করতে পারেন; ধারা ২১ অনুযায়ী এটি জুডিশিয়াল বা মেট্রোপলিটন ম্যাজিস্ট্রেটের আদালতে চলে। ধারা ১৩ অনুযায়ী আদালত সন্তুষ্ট হলে অপর পক্ষের কথা শোনার আগেই অন্তর্বর্তী সুরক্ষা আদেশ দিতে পারে।'
+          : 'Under Section 11, the person harmed, or someone on their behalf, can apply to the court for relief; under Section 21 the case is heard by a Judicial or Metropolitan Magistrate. Under Section 13, if the court is satisfied, it can give an interim protection order even before hearing the other side.',
+        sourceIds: ['domestic-11', 'domestic-21', 'domestic-13'],
+      }
+    );
+  }
+  if (dowry) {
+    explanation.push({
+      text: isBn
+        ? 'যৌতুক নিরোধ আইন, ২০১৮-এর ধারা ৩ অনুযায়ী বিয়ের এক পক্ষ অন্য পক্ষের কাছে যৌতুক চাইলেই তা অপরাধ। যৌতুকের জন্য স্বামী বা তাঁর পরিবারের কেউ জখম করলে নারী ও শিশু নির্যাতন দমন আইন, ২০০০-এর ধারা ১১ অনুযায়ী কঠোর শাস্তি আছে।'
+        : 'Under Section 3 of the Dowry Prohibition Act 2018, a party to a marriage who demands dowry from the other commits an offence. If a husband or his family hurts a woman for dowry, Section 11 of the Prevention of Women and Children Repression Act 2000 provides severe punishment.',
+      sourceIds: ['dowry-2018-3', 'nari-shishu-11'],
+    });
+  }
+
+  const checklist: ChecklistStep[] = [
+    {
+      id: 'step-dv-evidence',
+      text: isBn
+        ? 'আঘাত থাকলে সরকারি হাসপাতালে চিকিৎসা নিন এবং চিকিৎসার কাগজ, আঘাতের ছবি ও হুমকির মেসেজ নিরাপদে রাখুন।'
+        : 'If you are hurt, get treated at a government hospital and keep the medical papers, photos of injuries and any threatening messages somewhere safe.',
+      sourceIds: [],
+    },
+    ...(violence
+      ? [{
+          id: 'step-dv-protection-order',
+          text: isBn
+            ? 'সুরক্ষা আদেশের জন্য জুডিশিয়াল বা মেট্রোপলিটন ম্যাজিস্ট্রেটের আদালতে আবেদন করুন (পারিবারিক সহিংসতা আইনের ধারা ১১)।'
+            : 'Apply to the Judicial or Metropolitan Magistrate’s court for a protection order (Domestic Violence Act, Section 11).',
+          sourceIds: ['domestic-11', 'domestic-21'],
+        }]
+      : []),
+    {
+      id: 'step-dv-police',
+      text: isBn
+        ? 'চাইলে থানায় গিয়ে লিখিত অভিযোগ দিন; ঘটনার তারিখ, কে কী করেছে আর সাক্ষীদের নাম লিখে নিয়ে যান।'
+        : 'If you choose, make a written complaint at the police station; take the dates, what each person did, and the names of any witnesses.',
+      sourceIds: dowry ? ['dowry-2018-3'] : [],
+    },
+    {
+      id: 'step-dv-legal-aid',
+      text: isBn
+        ? 'বিনামূল্যে সরকারি আইনজীবীর জন্য জাতীয় আইনগত সহায়তা হেল্পলাইন ১৬৬৯৯-এ ফোন করুন।'
+        : 'Call the national legal aid helpline 16699 for a free government lawyer.',
+      sourceIds: ['legalaid-16'],
+      officeId: nationalLegalAid.id,
+    },
+  ];
+
+  const meaning = isBn
+    ? `এখনই বিপদ মনে হলে আগে ৯৯৯-এ ফোন করুন বা নিরাপদ কারও কাছে চলে যান। ${explanation.map((c) => c.text).join(' ')}`
+    : `If you feel in danger right now, call 999 first or go to someone safe. ${explanation.map((c) => c.text).join(' ')}`;
+
+  return {
+    schemaVersion: 1,
+    answerId: request.requestId,
+    mode,
+    status: 'completed',
+    questions: [],
+    userFacts: [
+      ...accumulatedFacts,
+      { fieldId: 'issue_type', value: violence ? 'domestic_violence' : 'dowry_demand', status: 'inferred', provenance: 'intent_classification' },
+    ],
+    checklist,
+    explanation,
+    limitations: [
+      isBn
+        ? 'পারিবারিক সহিংসতা আইন, ২০১০ পরিবারের নারী ও শিশুদের সুরক্ষা দেয়; অন্যদের ক্ষেত্রে মারধরের জন্য সাধারণ ফৌজদারি আইনে থানায় অভিযোগ করা যায়।'
+        : 'The Domestic Violence Act 2010 protects women and children in the family; anyone else who is beaten can complain at the police station under the ordinary criminal law.',
+    ],
+    sourcePackVersion: SOURCE_VERSION,
+    allowedDraftOptions: [],
+    problemSummary: {
+      identifiedIssue: violence
+        ? (isBn ? 'পরিবারে নির্যাতন: সুরক্ষার উপায়' : 'Abuse at home: getting protection')
+        : (isBn ? 'যৌতুক দাবি: আইন কী বলে' : 'A dowry demand: what the law says'),
+      understanding: violence
+        ? (isBn
+            ? 'আপনি পরিবারের মানুষের হাতে নির্যাতনের কথা বলছেন; এটা সহ্য করার কথা নয়, আর আইন আপনাকে সুরক্ষা দেয়।'
+            : 'You are describing abuse by someone in your family. You do not have to put up with it, and the law can protect you.')
+        : (isBn
+            ? 'আপনি যৌতুক দাবির কথা বলছেন; যৌতুক চাওয়াই আইনে অপরাধ।'
+            : 'You are describing a dowry demand; demanding dowry is itself an offence.'),
+      additionalInfoNeeded: [],
+    },
+    plainLanguageExplanation: {
+      heading: isBn ? 'পারিবারিক সহিংসতা ও যৌতুক' : 'Domestic violence and dowry',
+      meaning,
+      userRightsAndOptions: [],
+      whatToDoNext: checklist[0].text,
+    },
+  };
+}
+
+const KIDNAP_RE = nfcRe(
+  '\\b(?:kidnap\\w*|abduct\\w*|opohoron|opohron)\\b|অপহরণ|তুলে\\s*নিয়ে\\s*গেছে|উঠিয়ে\\s*নিয়ে\\s*গেছে|ধরে\\s*নিয়ে\\s*গেছে'
+);
+const SEXUAL_HARASSMENT_RE = nfcRe(
+  '\\bsexual(?:ly)?\\s+(?:harass\\w*|messages?|comments?|advances?)\\b|\\b(?:touch(?:es|ing|ed)?\\s+me|groped?|jouno\\s*hoyrani|jouno\\s*hoyranir)\\b|যৌন\\s*হয়রানি|গায়ে\\s*হাত\\s*দেয়|শ্লীলতাহানি'
+);
+const WORKPLACE_RE = nfcRe(
+  '\\b(?:office|work|workplace|job|boss|manager|supervisor|colleague|factory|company|ofis)\\b|অফিস|কর্মস্থল|কর্মক্ষেত্র|বস|সুপারভাইজার|ম্যানেজার|কারখানা|সহকর্মী'
+);
+const STREET_HARASSMENT_RE = nfcRe(
+  '\\beve[\\s-]*teas\\w*|\\bharass\\w*\\b[^.?!]{0,40}\\b(?:way\\s+to|street|road|school|college|bus|market|outside)\\b|\\b(?:street|road)\\s+harass\\w*|উত্যক্ত|উত্ত্যক্ত|ইভ\\s*টিজিং|রাস্তায়[^।?!]{0,30}(?:হয়রানি|বিরক্ত|শিস)|\\b(?:utthokto|uttokto|eve\\s*teasing)\\b'
+);
+
+/** Which harassment or abduction answer applies, if any (the citizen's words only). */
+export function harassmentKind(text: string): 'abduction' | 'workplace' | 'street' | null {
+  const t = text.normalize('NFC');
+  if (KIDNAP_RE.test(t)) return 'abduction';
+  if (SEXUAL_HARASSMENT_RE.test(t) && WORKPLACE_RE.test(t)) return 'workplace';
+  if (STREET_HARASSMENT_RE.test(t)) return 'street';
+  return null;
+}
+
+/**
+ * Kidnapping, street harassment of women, and sexual harassment at work. Every number comes from the
+ * cited provisions' official text: Penal Code ss.363, 509; DMP Ordinance s.76; Prevention of Women and
+ * Children Repression Act 2000 ss.7, 10; the 2009 High Court workplace guidelines. Victim neutral: it
+ * never says "your sister" or "your child" unless the citizen did.
+ */
+function harassmentAbductionWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode,
+  isBn: boolean,
+  accumulatedFacts: FactValue[],
+  kind: 'abduction' | 'workplace' | 'street'
+): AnswerResult {
+  const legalAid: ChecklistStep = {
+    id: 'step-harass-legal-aid',
+    text: isBn
+      ? 'বিনামূল্যে সরকারি আইনজীবীর জন্য জাতীয় আইনগত সহায়তা হেল্পলাইন ১৬৬৯৯-এ ফোন করুন।'
+      : 'Call the national legal aid helpline 16699 for a free government lawyer.',
+    sourceIds: ['legalaid-16'],
+    officeId: nationalLegalAid.id,
+  };
+
+  let explanation: Claim[];
+  let checklist: ChecklistStep[];
+  let title: string;
+  let understanding: string;
+  let lead: string;
+
+  if (kind === 'abduction') {
+    explanation = [
+      {
+        text: isBn
+          ? 'দণ্ডবিধির ধারা ৩৬৩ অনুযায়ী কাউকে অপহরণ করা অপরাধ, সাজা ৭ বছর পর্যন্ত কারাদণ্ড ও অর্থদণ্ড। কোনো নারী বা শিশুকে অপহরণ করলে নারী ও শিশু নির্যাতন দমন আইন, ২০০০-এর ধারা ৭ অনুযায়ী যাবজ্জীবন বা অন্তত ১৪ বছর সশ্রম কারাদণ্ড।'
+          : 'Under Section 363 of the Penal Code, kidnapping is an offence punishable with up to 7 years’ imprisonment and a fine. Abducting a woman or a child is punishable under Section 7 of the Prevention of Women and Children Repression Act 2000 with life imprisonment or at least 14 years’ rigorous imprisonment.',
+        sourceIds: ['penal-363', 'nari-shishu-7'],
+      },
+    ];
+    checklist = [
+      {
+        id: 'step-abduction-999',
+        text: isBn ? 'এখনই ৯৯৯-এ ফোন করুন; দেরি করবেন না।' : 'Call 999 now; do not wait.',
+        sourceIds: [],
+      },
+      {
+        id: 'step-abduction-fir',
+        text: isBn
+          ? 'নিকটস্থ থানায় এজাহার (FIR) দিন: যাঁকে নিয়ে গেছে তাঁর ছবি, পরনের কাপড়, শেষ কোথায় দেখা গেছে আর সন্দেহভাজনের বিবরণ সঙ্গে নিন।'
+          : 'Make a first information report (FIR) at the nearest police station: take a photo of the person, what they were wearing, where they were last seen, and anything you know about the suspects.',
+        sourceIds: ['penal-363'],
+      },
+      {
+        id: 'step-abduction-calls',
+        text: isBn
+          ? 'মুক্তিপণ বা হুমকির ফোন বা মেসেজ এলে মুছবেন না; নম্বর ও সময় লিখে পুলিশকে দিন।'
+          : 'If ransom or threatening calls or messages come, do not delete them; note the number and time and give them to the police.',
+        sourceIds: [],
+      },
+      legalAid,
+    ];
+    title = isBn ? 'অপহরণ: এখনই যা করবেন' : 'Kidnapping: what to do now';
+    understanding = isBn
+      ? 'কাউকে অপহরণ করা হয়েছে, এটা ভীষণ ভয়ের; সবচেয়ে জরুরি হলো এখনই পুলিশকে জানানো।'
+      : 'Someone has been taken, which is terrifying; the most urgent thing is to tell the police right now.';
+    lead = isBn ? 'এখনই ৯৯৯-এ ফোন করুন।' : 'Call 999 now.';
+  } else if (kind === 'workplace') {
+    explanation = [
+      {
+        text: isBn
+          ? 'হাইকোর্টের ২০০৯ সালের বাধ্যতামূলক নির্দেশনা অনুযায়ী প্রতিটি সরকারি-বেসরকারি কর্মস্থলে একজন নারীর নেতৃত্বে যৌন হয়রানির অভিযোগ কমিটি থাকতে হয়; অভিযোগ পেলে কমিটি গোপনীয়তা রেখে ৩০ কার্যদিবসের মধ্যে (সর্বোচ্চ ৬০) তদন্ত করে।'
+          : 'Under the High Court’s binding 2009 guidelines, every public and private workplace must have a sexual harassment complaint committee led by a woman; it must inquire into a complaint confidentially within 30 working days (60 at most).',
+        sourceIds: ['hc-harass-workplace-2009'],
+      },
+      {
+        text: isBn
+          ? 'যৌন উদ্দেশ্যে কোনো নারী বা শিশুর শরীর স্পর্শ করা নারী ও শিশু নির্যাতন দমন আইন, ২০০০-এর ধারা ১০ অনুযায়ী যৌন পীড়ন, সাজা ৩ থেকে ১০ বছর সশ্রম কারাদণ্ড।'
+          : 'Touching a woman or child with sexual intent is sexual oppression under Section 10 of the Prevention of Women and Children Repression Act 2000, punishable with 3 to 10 years’ rigorous imprisonment.',
+        sourceIds: ['nari-shishu-10'],
+      },
+    ];
+    checklist = [
+      {
+        id: 'step-workplace-record',
+        text: isBn
+          ? 'প্রতিটি ঘটনার তারিখ, সময়, কী হয়েছে আর কে দেখেছে লিখে রাখুন; মেসেজের স্ক্রিনশট রাখুন।'
+          : 'Write down the date, time and what happened each time, and who saw it; keep screenshots of messages.',
+        sourceIds: [],
+      },
+      {
+        id: 'step-workplace-committee',
+        text: isBn
+          ? 'কর্মস্থলের যৌন হয়রানি অভিযোগ কমিটির কাছে লিখিত অভিযোগ দিন।'
+          : 'Give a written complaint to your workplace’s sexual harassment complaint committee.',
+        sourceIds: ['hc-harass-workplace-2009'],
+      },
+      {
+        id: 'step-workplace-case',
+        text: isBn
+          ? 'শরীরে হাত দিলে থানায় বা নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনালে মামলা করতে পারেন।'
+          : 'If you were touched, you can also file a case at the police station or the Women and Children Repression Prevention Tribunal.',
+        sourceIds: ['nari-shishu-10'],
+      },
+      legalAid,
+    ];
+    title = isBn ? 'কর্মস্থলে যৌন হয়রানি' : 'Sexual harassment at work';
+    understanding = isBn
+      ? 'কর্মস্থলে যৌন হয়রানির কথা বলছেন; এটা আপনার দোষ নয়, আর এর প্রতিকার আছে।'
+      : 'You are describing sexual harassment at work. It is not your fault, and there is a remedy.';
+    lead = '';
+  } else {
+    explanation = [
+      {
+        text: isBn
+          ? 'দণ্ডবিধির ধারা ৫০৯ অনুযায়ী কোনো নারীর শালীনতার অপমান করতে কথা, শব্দ বা অঙ্গভঙ্গি করা অপরাধ, সাজা ১ বছর পর্যন্ত বিনাশ্রম কারাদণ্ড বা জরিমানা বা দুটোই। ঢাকা মহানগরে রাস্তায় নারীকে উত্ত্যক্ত করলে ডিএমপি অধ্যাদেশের ধারা ৭৬-ও প্রযোজ্য।'
+          : 'Under Section 509 of the Penal Code, words, sounds or gestures meant to insult a woman’s modesty are an offence punishable with up to 1 year’s simple imprisonment, a fine, or both. In Dhaka city, harassing a woman in the street also falls under Section 76 of the DMP Ordinance.',
+        sourceIds: ['penal-509', 'dmp-76'],
+      },
+    ];
+    checklist = [
+      {
+        id: 'step-street-record',
+        text: isBn
+          ? 'কবে, কোথায়, কারা করছে লিখে রাখুন; নিরাপদে পারলে ছবি বা ভিডিও রাখুন।'
+          : 'Write down when, where and who; if it is safe, keep a photo or video.',
+        sourceIds: [],
+      },
+      {
+        id: 'step-street-police',
+        text: isBn
+          ? 'নিকটস্থ থানায় লিখিত অভিযোগ দিন; স্কুল-কলেজের পথে হলে প্রতিষ্ঠানের প্রধানকেও জানান।'
+          : 'Make a written complaint at the nearest police station; if it happens on the way to school or college, tell the head of the institution too.',
+        sourceIds: ['penal-509'],
+      },
+      legalAid,
+    ];
+    title = isBn ? 'রাস্তায় হয়রানি (ইভ টিজিং)' : 'Street harassment';
+    understanding = isBn
+      ? 'রাস্তায় মেয়েদের উত্ত্যক্ত করার কথা বলছেন; এটা অপরাধ, চুপ করে সহ্য করতে হবে না।'
+      : 'You are describing harassment of women in the street. It is an offence, and no one has to put up with it.';
+    lead = isBn ? 'কেউ এখনই বিপদে থাকলে ৯৯৯-এ ফোন করুন।' : 'If anyone is in danger right now, call 999.';
+  }
+
+  return {
+    schemaVersion: 1,
+    answerId: request.requestId,
+    mode,
+    status: 'completed',
+    questions: [],
+    userFacts: [
+      ...accumulatedFacts,
+      { fieldId: 'issue_type', value: kind === 'abduction' ? 'abduction' : kind === 'workplace' ? 'workplace_sexual_harassment' : 'street_harassment', status: 'inferred', provenance: 'intent_classification' },
+    ],
+    checklist,
+    explanation,
+    limitations: [],
+    sourcePackVersion: SOURCE_VERSION,
+    allowedDraftOptions: kind === 'workplace' ? [] : ['gd'],
+    problemSummary: { identifiedIssue: title, understanding, additionalInfoNeeded: [] },
+    plainLanguageExplanation: {
+      heading: title,
+      meaning: [lead, ...explanation.map((c) => c.text)].filter(Boolean).join(' '),
+      userRightsAndOptions: [],
+      whatToDoNext: checklist[0].text,
+    },
+  };
+}
 
 /**
  * Job ended (fired, dismissed, terminated, removed "without notice"). Every number comes from the
@@ -633,11 +974,15 @@ function createLegalWorkflowCore(
     /গ্রেফতার|গ্রেপ্তার|ওয়ারেন্ট|পরোয়ানা|ওয়ারেন্ট ছাড়া|পরোয়ানা ছাড়া|লকআপ|২৪ ঘণ্টা|৪৮ ঘণ্টা|ম্যাজিস্ট্রেট|রিমান্ড|জামিন|হেবিয়াস করপাস|আটক|হাজত/u.test(effectiveQuery) ||
     candidateProvisions.some((p) => (p.id === 'const-33-arrest' || p.id === 'crpc-61' || p.id === 'crpc-46a' || p.id === 'crpc-54' || p.id === 'crpc-167a') && !/\b(jomi|land|baba|mara|property|khotian|mutation)\b/i.test(effectiveQuery) && !/জমি|বাবা|মারা|সম্পত্তি|খতিয়ান|নামজারি/u.test(effectiveQuery)));
 
+  // Violence or a dowry demand in the family gets its own answer (protection order, 999), never the
+  // dower template. Only the citizen's words decide this, not a retrieval hit.
+  const isFamilyViolence =
+    !isLegalAid && (isDomesticViolenceText(effectiveQuery) || DOWRY_RE.test(effectiveQuery.normalize('NFC')));
+
+  // The dower/maintenance/divorce template applies only when the citizen raises one of those matters
+  // (or names a spouse), not because a family provision was retrieved for "I want to file a complaint".
   const isFamily =
-    !isLegalAid && !isRights &&
-    (/\b(family|marriage|dower|mahr|maintenance|divorce|talaq|domestic\s+violence|dowry|custody|minor)\b/i.test(effectiveQuery) ||
-      /দেনমোহর|ভরণপোষণ|ডিভোর্স|তালাক|পারিবারিক সহিংসতা|যৌতুক|বাবার বাড়ি|অপ্রাপ্তবয়স্ক|হেফাজত|স্ত্রী|স্বামী/u.test(effectiveQuery) ||
-      candidateProvisions.some((p) => p.category === 'family' || p.categories?.includes('family')));
+    !isLegalAid && !isRights && !isFamilyViolence && DOWER_MAINTENANCE_RE.test(effectiveQuery.normalize('NFC'));
 
   // Land templates apply only when the citizen raises a land matter (a possession dispute,
   // inheritance/mutation or soil cutting). A retrieval hit alone, e.g. an easement section for
@@ -660,6 +1005,15 @@ function createLegalWorkflowCore(
   // -------------------------------------------------------------
   // DOMAIN 1: WORKPLACE & UNPAID WAGES
   // -------------------------------------------------------------
+  if (isFamilyViolence) {
+    return familyViolenceWorkflow(request, mode, isBn, accumulatedFacts, effectiveQuery);
+  }
+
+  const harassment = !isLegalAid ? harassmentKind(effectiveQuery) : null;
+  if (harassment) {
+    return harassmentAbductionWorkflow(request, mode, isBn, accumulatedFacts, harassment);
+  }
+
   if (isWork) {
     // A job that was ended is a different question from unpaid wages (Labour Act ss.23-33).
     if (isTerminationQuestion(effectiveQuery)) {
@@ -2704,13 +3058,6 @@ function createLegalWorkflowCore(
           condition: isBn ? 'ডিজিটাল প্রমাণ সংরক্ষণ আবশ্যক' : 'Digital evidence preservation required',
         },
         {
-          id: 'step-cyber-2',
-          text: isBn
-            ? 'বাংলাদেশ পুলিশের সাইবার সাপোর্ট ফর উইমেন (০১৩২০০০-০৮৮৮) অথবা সিআইডি সাইবার পুলিশ সেন্টারে (০১৭৬৯৬৯১৫২২) অবিলম্বে অভিযোগ জানান।'
-            : 'Contact Police Cyber Support for Women (01320000888) or CID Cyber Police Centre (01769691522) immediately.',
-          sourceIds: ['cyber-pornography-8', 'cyber-22'],
-        },
-        {
           id: 'step-cyber-3',
           text: isBn
             ? 'নিকটস্থ থানায় পর্নোগ্রাফি নিয়ন্ত্রণ আইন ২০১২-এর ধারা ৮ এবং দণ্ডবিধির ৩৮৪ ধারায় তাৎক্ষণিক এজাহার (FIR) বা সাধারণ ডায়েরি (GD) দাখিল করুন।'
@@ -2720,9 +3067,9 @@ function createLegalWorkflowCore(
         {
           id: 'step-cyber-4',
           text: isBn
-            ? 'ব্ল্যাকমেইলকারীর কোনো আর্থিক দাবিতে টাকা প্রদান করবেন না এবং সাইবার হেল্পলাইনের সহায়তায় আপত্তিকর কনটেন্ট দ্রুত ব্লক করার আবেদন করুন।'
-            : 'Do not pay any extortion demands, and request emergency content blocking through the national cyber safety helplines.',
-          sourceIds: ['cyber-22'],
+            ? 'ব্ল্যাকমেইলকারীকে কোনো টাকা দেবেন না, কোনো মেসেজ মুছবেন না, আর যে অ্যাপ বা সাইটে ছবি ছড়ানোর ভয় দেখাচ্ছে সেখানে অ্যাকাউন্টটি রিপোর্ট করুন।'
+            : 'Do not pay the blackmailer and do not delete any messages; report the account on the app or site where they are threatening to post the images.',
+          sourceIds: [],
         },
       ],
       explanation: [
@@ -2764,22 +3111,22 @@ function createLegalWorkflowCore(
           ? 'পর্নোগ্রাফি নিয়ন্ত্রণ আইন ২০১২ (ধারা ৮) এবং সাইবার সুরক্ষা সংস্কার ২০২৬'
           : 'Pornography Control Act 2012 (Section 8) & Cyber Protection Act 2026',
         meaning: isBn
-          ? 'সহজ কথায়, কোনো ব্যক্তির ব্যক্তিগত বা গোপন ছবি ইন্টারনেটে ছড়িয়ে দেওয়ার ভয় দেখিয়ে টাকা চাওয়া পর্নোগ্রাফি নিয়ন্ত্রণ আইনের ৮ ধারা অনুযায়ী অজামিনযোগ্য অপরাধ, যার সাজা সর্বোচ্চ ৭ বছর সশ্রম কারাদণ্ড। অপরাধীকে কোনো টাকা দেবেন না, কারণ টাকা দিলে ব্ল্যাকমেইল বন্ধ হয় না। দ্রুত স্ক্রিনশট ও প্রোফাইল লিঙ্ক সংরক্ষণ করে পুলিশ সাইবার উইং (০১৩২০০০-০৮৮৮) ও থানায় যোগাযোগ করুন।'
-          : 'In plain language, threatening to viral intimate photos for money is a non-bailable offense under Section 8 of the Pornography Control Act 2012, carrying up to 7 years rigorous imprisonment. Do not yield to ransom demands. Safeguard all digital screenshots and report to Police Cyber Support (01320000888) and your local Thana immediately.',
+          ? 'সহজ কথায়, কারও ব্যক্তিগত বা গোপন ছবি ছড়িয়ে দেওয়ার ভয় দেখিয়ে টাকা বা অন্য কোনো সুবিধা আদায় করতে চাওয়া পর্নোগ্রাফি নিয়ন্ত্রণ আইনের ৮ ধারা অনুযায়ী অজামিনযোগ্য অপরাধ, যার সাজা সর্বোচ্চ ৭ বছর সশ্রম কারাদণ্ড। টাকা দিলে ব্ল্যাকমেইল সাধারণত থামে না, তাই কিছু দেবেন না। স্ক্রিনশট ও প্রোফাইল লিঙ্ক রেখে থানায় যোগাযোগ করুন; এখনই বিপদ মনে হলে ৯৯৯-এ ফোন করুন।'
+          : 'In plain language, threatening to spread someone’s private or intimate images to get money or any other benefit is a non-bailable offence under Section 8 of the Pornography Control Act 2012, punishable with up to 7 years’ rigorous imprisonment. Paying rarely stops blackmail, so do not pay. Keep screenshots and profile links and go to your police station; if you feel in danger right now, call 999.',
         userRightsAndOptions: isBn
           ? [
               'পর্নোগ্রাফি নিয়ন্ত্রণ আইন ২০১২-এর ধারা ৮ অনুযায়ী তাৎক্ষণিক পুলিশি হস্তক্ষেপ ও গ্রেফতারের দাবি।',
-              'পুলিশ সাইবার সাপোর্ট ফর উইমেন (০১৩২০০০-০৮৮৮) বা সিআইডি সাইবার ক্রাইম সেন্টারের জরুরি সহায়তা।',
+              'স্থানীয় থানায় পুলিশের সহায়তা, জরুরি হলে ৯৯৯।',
               'দণ্ডবিধির ৩৮৪ ধারায় চাঁদাবাজি ও সাইবার সুরক্ষা আইনে মামলা দায়েরের অধিকার।'
             ]
           : [
               'Immediate police arrest and intervention under Section 8 of Pornography Control Act 2012.',
-              'Emergency assistance from Police Cyber Support for Women (01320000888) or CID Cyber Police.',
+              'Police help at your local police station, or 999 in an emergency.',
               'Criminal prosecution under Section 384 of the Penal Code and Cyber Protection Act 2026.'
             ],
         whatToDoNext: isBn
-          ? 'সকল চ্যাট, মেসেজ ও প্রোফাইলের স্ক্রিনশট রাখুন, অপরাধীকে কোনো টাকা দেবেন না এবং পুলিশ সাইবার সাপোর্ট ফর উইমেনে (০১৩২০০০-০৮৮৮) কল করুন।'
-          : 'Preserve all messages and profile URLs, refuse payments, and call Police Cyber Support for Women (01320000888) immediately.'
+          ? 'সব চ্যাট, মেসেজ ও প্রোফাইলের স্ক্রিনশট রাখুন, অপরাধীকে কোনো টাকা দেবেন না এবং নিকটস্থ থানায় যোগাযোগ করুন।'
+          : 'Keep screenshots of every chat, message and profile, do not pay, and go to your nearest police station.'
       },
       draftOffer: {
         prompt: isBn
