@@ -8,6 +8,7 @@ import {
 import { legalPackManifest } from '@/data/manifest';
 import { canonicalProvisions } from '@/data/legal.generated';
 import { hasBearerSecret, statusSecret } from '@/lib/secretCompare';
+import { runRegionProbe } from '@/lib/regionProbe';
 
 /**
  * Public: whether the service is up and which corpus it answers from.
@@ -33,6 +34,8 @@ export async function GET(req: Request) {
       activeProvider: active?.provider ?? null,
       providers: getConfiguredProviders(),
     });
+    // ?probe=1: D1 and provider round trips from this function's region (src/lib/regionProbe.ts).
+    if (new URL(req.url).searchParams.get('probe') === '1') body.probe = await runRegionProbe();
   }
 
   return NextResponse.json(body, { headers: { 'Cache-Control': 'no-store, max-age=0' } });

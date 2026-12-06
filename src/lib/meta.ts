@@ -189,6 +189,11 @@ function resolveProviderConfigs(): ProviderConfig[] {
   return ordered;
 }
 
+/** Configured providers' chat endpoints and keys, in failover order. Server-only (src/lib/regionProbe.ts). */
+export function providerEndpoints(): Array<Pick<ProviderConfig, 'id' | 'url' | 'apiKey' | 'extraHeaders'>> {
+  return resolveProviderConfigs().map(({ id, url, apiKey, extraHeaders }) => ({ id, url, apiKey, extraHeaders }));
+}
+
 function getCircuitState(id: LLMProviderId): CircuitState | null {
   const state = circuitBreakers.get(id);
   if (!state) return null;
