@@ -826,12 +826,56 @@ The full report is in `docs/ux/phase-e/README.md`, with 36 before and 36 after s
 - The corpus explanation of `pornography-8` says "up to 7 years" for blackmail; 7 years is s.8(1), and s.8(2) blackmail is 5.
 - Repeated clarifying question and quota use on guided-fallback turns (conversation 1).
 
-**Production:** rollback point `dpl_7shxDmztzXyeFtNSAVi4mzGx4ihk` (main `8bc7a22`). Results are below once deployed.
+**Production** (rollback point `dpl_7shxDmztzXyeFtNSAVi4mzGx4ihk`, main `8bc7a22`):
+
+1. **`7657298` deployed** (`main` fast-forwarded, 41 commits): smoke 16/16. **React #418 on `/ask`:**
+   - **Cause:** `/ask` is prerendered at build time (UTC on Vercel) and the greeting read the clock during render. Before Phase E the page rendered only on the client.
+   - **Fix:** `77fef19` reads the hour after mount. Reproduced with a UTC build and verified clean (`tests/ask_greeting_hydration.test.ts`).
+   - **Deployed:** `77fef19` (`dpl_FNQ5mCs…`), smoke 16/16, `/ask` console clean.
+2. **Live check on production:**
+   - **5 questions:**
+     - cons-01, fam-01, dig-02, emg-01: right law. dig-02 has no gambling act; emg-01 puts 999 first.
+     - land-03 (Banglish eviction): an honest general answer without a section. It is a known "generic" eval case.
+   - **Conversation 1** (conv-dig-03, Banglish sextortion): stayed on topic. The follow-ups came from the guided template, which said **"up to 7 years" and "non-bailable"** and cited **cyber-22** (repealed 2023 Act, digital forgery) as the 2026 law.
+     - **Fixed in `3790f83`:** s.8(2)/(3) 5 years and 2 lakh; Cyber Protection Act 2026 s.25, 2 years or 10 lakh or both (5 years or 20 lakh for a woman or child). Test: `tests/cyber_blackmail_template.test.ts`, which fails on the old text.
+   - **Conversation 2** (conv-rights-02, bn): **failed.** "Police took my brother without a warrant", then "within how many hours to court?", got the **kidnapping** answer (Penal Code s.363), because the kidnapping pattern matches "ধরে নিয়ে গেছে". This was new in this release (`e8663bb`), and the conversation eval had flagged it.
+3. **Rolled back:**
+   - Promoted `dpl_7shx…` through the Vercel API. The Hobby plan's "rollback" only goes one deployment back; "promote" worked.
+   - The `3790f83` push then built and **took the domain again automatically** (promoting does not stop auto-assignment here), so I promoted `dpl_7shx…` a second time.
+   - From then on, fixes went to the preview branch only until verified.
+4. **Fixed in `6710649`:**
+   - A police/arrest/warrant context skips the kidnapping answer. A kidnapping where the thana refuses the case still gets it.
+   - A time question in an arrest conversation gets the 24-hour rule (Constitution art.33(2), CrPC s.61; s.167 for longer).
+   - Test `tests/police_arrest_followup.test.ts` fails on the old code. Conversation eval mention 12/13 → 13/13, no new failures.
+5. **Checks:** npm test 811 passed (4 skipped); tsc and lint clean. Eval top-3 0.927, top-5 0.974, cited 0.709, holdout unchanged.
+6. **Preview `6710649`:** smoke passed. conv-rights-02 gave the 24-hour answer. conv-dig-03 follow-ups now state 5 years and 2 lakh.
+   - Turn 1 was model-written: it garbled s.25 as "2 to 5 years and 10 to 20 lakh" and called 109 a cyber police line. See the finding below.
+7. **`6710649` to production** (`dpl_BwddcZ21HSpkRUB65MNMc1BS1PxZ`): smoke 16/16.
+   - conv-rights-02: 24-hour answer; "আর?" added the CrPC s.46A duties.
+   - conv-dig-03: 5 years and 2 lakh, no 7 years, no gambling.
+   - dig-02 and emg-01 re-asked: correct. Both came from the verified template (the model draft was not used); fam-01 right after was model-written.
+
+**Lighthouse, production before → after** (mobile, simulated, one run each):
+
+| Page | Perf | A11y | BP | SEO | LCP | TBT |
+|---|---|---|---|---|---|---|
+| `/` | 55 → 61 | 90 → 100 | 100 → 100 | 100 → 100 | 6.4 → 3.9 s | 370 → 840 ms |
+| `/ask` | 75 → 91 | 94 → 100 | 96 → 100 | 100 → 100 | 4.4 → 3.2 s | 70 → 150 ms |
+| `/sources` | 70 → 80 | 89 → 100 | 100 → 100 | 100 → 100 | 5.9 → 4.3 s | 50 → 280 ms |
+
+TBT is higher in these single runs; not investigated yet.
+
+**More findings for later (not changed):**
+- The `cyber-prot-25` corpus title says "(2–5 Years)". The model turned that into "2 to 5 years and 10 to 20 lakh". A title fix is a corpus change; it must ship with the app (one corpus version).
+- The model called 109 a cyber police number.
+- Banglish "koto ghontar moddhe court e nite hobe?" is read as a new question, not a follow-up (it names the court).
+- Short acknowledgements ("accha") still get the generic menu.
+- The production runtime logs could not be read: the log stream returned nothing in 15 s.
 
 
 ## HANDOFF — where to continue (written 2026-12-06)
 
-A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed; nothing from this branch is deployed yet. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
+A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed. Since Phase F, `main` equals `mylaws-final` and production runs it (section 20). Production deploys from `main` automatically, so push to `main` only what passed on the preview. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
 
 **Done:**
 - Phase A: the audit, plus every Critical and High finding that needed no decision from you.
@@ -895,20 +939,11 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 - ~~Sizes, languages, contrast, labels, 48 px targets, keyboard, Bangla fonts; before/after screenshots; /ask ≤ 220 kB; Lighthouse for /, /ask, /sources; M9 CSP report-only~~ — done, see section 19 and `docs/ux/phase-e/README.md`. Dark mode is not applicable (the website is light-only). **Phase E is complete; continue with Phase F.**
 
 **Phase F:**
-- Also: re-run Lighthouse against the preview deployment, and read the `csp_report_only` log events there before ever enforcing the CSP.
-- APK 1.2.0 (an honest debug preview unless a keystore exists) and `docs/PLAY_STORE_RELEASE.md`.
-- GitHub Release `release-1.2.0`; update `src/data/manifest.ts` and the Flutter fixture; keep the file in `release/`. M13, M14.
-- All checks with zero failures: npm test, tsc, lint, eval, `E:\flutter\bin\flutter.bat analyze lib test`, `flutter test`, `flutter build apk --flavor prod`.
-- Preview:
-  - Push.
-  - Smoke test: `node scripts/smoke_deployment.mjs <url>`.
-  - 10 live questions and 3 conversations.
-- Production, only if all pass:
-  - Record the rollback deployment id.
-  - Merge to main.
-  - Production smoke test, 5 questions and 2 conversations.
-  - On any failure, promote the previous deployment back.
-- Final report.
+- ~~APK 1.2.0 (debug preview), `docs/PLAY_STORE_RELEASE.md`, GitHub Release `release-1.2.0`, manifest and fixture, M13, M14, all checks, preview smoke and live check, production deploy, production smoke and live check~~ — done, see section 20.
+  - Production runs `6710649` (`dpl_BwddcZ21HSpkRUB65MNMc1BS1PxZ`). It was rolled back once on a live-check failure and redeployed after the fix was verified on the preview.
+  - Before enforcing the CSP: read the `csp_report_only` log events (the runtime-log stream returned nothing to the API token).
+  - **Phase F is complete.**
+- Next candidates: the findings at the end of section 20, the earlier and/or wording findings (land-crime-7, CP s.25), the online inheritance answer, focus traps in modals, a screen-reader run, and the TBT rise.
 
 **Still yours:**
 - Take down `mylawsbd.vercel.app` and remove it from Firebase authorized domains.
