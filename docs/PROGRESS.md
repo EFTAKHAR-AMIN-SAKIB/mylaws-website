@@ -590,6 +590,36 @@ Goal: answers a worried citizen can read on a cheap phone (short, warm, one ques
   An answer waits on: the citizen's round trip, 2 D1 calls (reserve, record) and 1–2 model calls, plus the model's own generation (seconds, the same in both regions). Network part, one model call: iad1 ≈ 305 + 2×330 + 200 ≈ **1.2 s**; sin1 ≈ 126 + 2×100 + 500 ≈ **0.8 s**. With a model retry they are about equal (meta is slower from sin1). History, sync and quota routes (D1 only) are about 3× faster from sin1. **Recommendation: sin1**, but meta's round trip varied a lot, so a short live comparison of real answers before switching is worthwhile. Switching the production region is yours to decide (Vercel → Settings → Functions → Region, or `"regions": ["sin1"]` in vercel.json).
   - The two previews are still up (same code as the branch); delete them in Vercel if you like.
 
+### 16. Phase D — on-device model: runtime, downloads, benchmark (2026-12-06)
+
+**Result: no on-device model is offered.** The runtime, downloads and gate are built and tested, but no candidate passed the bar (≥90% validator pass **and** answers that read correctly). Offline answers stay rule-based (`offlineGuided`, "no AI" label). `OnDeviceModels.*.offered` is `false` for all three; the Downloads screen keeps the "Coming soon" card.
+
+- **Runtime** (`427f84d`): `flutter_edge_ai` ^2.8.0 + `flutter_edge_ai_litertlm` ^1.23.0 (MIT, pub.dev 160/160; `flutter_gemma` is discontinued and renamed to these). `EdgeAiLocalLlmRuntime` implements `LocalLlmRuntime`; the offline engine calls `GroundedOfflineComposer` with the same provisions it cites and uses the text only if it passes `OfflineGroundingValidator`, the length and the script check; then the answer is labelled `offlineModel` with its own limitation line. Any failure, timeout or rejection keeps the deterministic text. Only real pack records reach the model (`LegalProvisionsCatalog.getBundledById` never returns the made-up fallback records `getById` can create).
+- **Device gate** (`427f84d`, `4af2aef`): LiteRT-LM ships arm64-v8a only and fails to load below Android 11. minSdk stays 26; `MainActivity` reports SDK, ABIs, the process architecture (`os.arch`), RAM, free storage and whether the network is unmetered; the runtime is loaded only on Android 11+ with an aarch64 process and enough RAM. The emulator showed why the process architecture matters: the Android 14 x86_64 image lists `arm64-v8a` (ARM translation) but runs the app as x86_64, where `libLiteRtLm.so` is not installed.
+- **Downloads**: commit-pinned Hugging Face URLs (`litert-community`), SHA-256 checked on the phone off the UI isolate, a mismatch deletes the file; HTTP Range resume; Wi-Fi (unmetered) by default with an opt-in for mobile data; free-storage check; delete in Downloads; old `.gguf` files from earlier versions are deleted at start-up. The Qwen 2.5 / Llama 3.2 tiers and their R2 URLs are gone from `AppConfig` (H12), with the unused D1 UUID.
+- **Also fixed**: the offline engine logged the citizen's whole question; it now logs its length only. M12: `share_plus` and `sqlite3_flutter_libs` removed (unused); `drift` stays because the tested legacy-migration service imports it; `crypto` is now used for the model hash.
+- **Tests**: the two old provider tests were ported to the pinned spec with every old check kept, plus SHA mismatch, Wi-Fi rule, device gate (incl. the emulator case), legacy clean-up, runtime load failure, and three engine tests (validated text is used and labelled; a number not in the sources is discarded; English for a Bangla question or a runtime error keeps the deterministic text). `flutter test`: 204 passed, 2 skipped (the opt-in benchmark steps). `flutter analyze` clean. Debug APK builds; `libLiteRtLm.so` (21 MB) is packaged for arm64-v8a only.
+- **Emulator run** (not a phone, nothing about model speed): `integration_test/on_device_gate_test.dart` on the Android 14 x86_64 emulator (API 34, 4 GB): `processArch=x86_64 … reasons=notArm64,notEnoughRam` — the model would not be offered there.
+
+**Benchmark** (`test/bench/offline_llm_bench_test.dart` exports the app's real prompts and re-checks outputs with the app's validator; the models ran outside the app with the LiteRT-LM 0.20.1 Python API, temperature 0.2, ≤380 output tokens, thinking off, on this PC's CPU — the integrated GPU hit "Device was lost" on long Bangla prompts). 40 Bangla (`legal/bn`) + 20 English (spread over `legal/en`) questions from `tests/eval/citizen_questions.json`, each with the top 3 provisions the offline engine cites.
+
+| Model (pinned file) | Validator pass | bn | en | Reading of the answers |
+|---|---|---|---|---|
+| Qwen3 0.6B | 47/60 (78%) | 28/40 | 19/20 | Most Bangla answers repeat one sentence or are word salad. Not usable. |
+| Qwen3 1.7B | 50/60 (83%) | 32/40 | 18/20 | Broken Bangla; reverses facts without new numbers ("12 months, not 6" became "6, not 12"); invents an office for mutation. Not usable. |
+| Gemma 4 E2B, prompt v1 | 59/60 (98%) | 39/40 | 20/20 | Fluent, but ~10/40 Bangla answers wrong in meaning: tells the victim *they* may be jailed or fined (4), echoes the question so the user sounds like the offender (3–4), reverses who owes the dower, presents unrelated laws as the answer. |
+| Gemma 4 E2B, prompt v2 | 59/60 (98%) | 39/40 | 20/20 | The victim-penalty errors are gone; still ~7–9/40 wrong: the user cast as offender (job fraud, child marriage, unpaid wages), unrelated laws explained (acid law for expired medicine, easement law for an assault), son's duty answered with a husband's duty. |
+| Gemini Nano | — | — | — | Not testable here (AICore phones only). |
+
+The single Gemma rejection is the validator refusing "১২ ঘণ্টা" that came from the question, not the sources; left as is (strict by design). Speed on this laptop CPU (Ryzen 7 5850U, 8 threads) was ~12 s per answer for Gemma 4 E2B and 65–110 s for the Qwen models (Bangla tokenises poorly for them; 4 long Bangla prompts exceeded their 2,048-token context). These are PC numbers, not phone numbers.
+
+What the benchmark showed about the safety net: `OfflineGroundingValidator` catches numbers that are not in the sources. It does not catch a misused number, a wrong "you", a looping answer, or unrelated provisions explained confidently. Passing it is not enough on its own to offer a model. The Bangla reading above is mine, not a native speaker's.
+
+**Prompt v2** (kept in `OfflinePromptBuilder.systemPrompt`): a punishment in SOURCES is for the one who broke the law, never the person asking; do not copy the question; if SOURCES are about a different problem, say so instead of explaining them. It removed the most harmful error class in this benchmark; it takes effect only if a model is offered.
+
+**To offer a model later (in order):** (1) a relevance gate so off-topic provisions never reach the model (many remaining errors start in retrieval); (2) a second automatic check for the error classes above (repetition; second-person penalty wording; question echo); (3) re-run this benchmark; (4) a native-speaker review of the Bangla answers; (5) a run on a real arm64 Android 11+ phone with ≥6 GB RAM for speed and memory (none was available here). Benchmark artefacts (models, outputs, logs) are outside the repo in `E:\mylaws-bench`.
+
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed; nothing from this branch is deployed yet. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
@@ -645,10 +675,10 @@ A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue
 - ~~Measure iad1 vs sin1~~ — done, see section 15: sin1 recommended; the switch is yours. **Phase C is complete; continue with Phase D.**
 
 **Phase D:**
-- Add flutter_gemma. Implement LocalLlmRuntime and wire it into GroundedOfflineComposer. Its output must pass the validator and a language check; on timeout or failure, use the deterministic answer.
-- Benchmark Gemma 4 E2B, Gemini Nano and a ~1B model on 40 bn + 20 en questions. Offer only models with ≥90% validator pass and natural Bangla.
-- Downloads: through the R2 Worker or HF with a pinned SHA-256; gated by RAM and free storage; Wi-Fi by default; resumable; delete in Settings.
-- Keep Qwen/Llama removed (H12). Honest labels. Emulator run (emulator ≠ phone). M12.
+- ~~Runtime (flutter_edge_ai + LiteRT-LM), LocalLlmRuntime wired into GroundedOfflineComposer, deterministic fallback~~ — done, see section 16.
+- ~~Benchmark~~ — done, see section 16: **no model passed, none is offered.** Gemini Nano not testable here. Next steps to offer one are listed there.
+- ~~Downloads: HF commit-pinned, SHA-256 on the phone, RAM/storage gate, Wi-Fi default, resumable, delete~~ — done, see section 16.
+- ~~H12, honest labels, emulator run (emulator ≠ phone), M12~~ — done, see section 16. Not done: a run on a real arm64 phone (none available). **Phase D is complete; continue with Phase E.**
 
 **Phase E:**
 - Check 360/768/1440 px, light and dark, bn and en, AA contrast, screen-reader labels, 48 px targets, keyboard, Bangla fonts, all states.
