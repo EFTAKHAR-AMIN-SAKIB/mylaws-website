@@ -57,7 +57,12 @@ const FLOORS = {
   emergency999: 1,
 };
 
-const GENERIC_MARKER = /The closest verified provision we found is|সবচেয়ে কাছাকাছি যাচাইকৃত বিধান|সবচেয়ে কাছাকাছি যাচাইকৃত বিধান/;
+// The closest-provision fallback, old and new wording (both NFC forms of the Bangla).
+const GENERIC_MARKER = new RegExp(
+  ["The closest verified provision we found is", "সবচেয়ে কাছাকাছি যাচাইকৃত বিধান", "Here is the law closest to your question", "আপনার প্রশ্নের সবচেয়ে কাছের আইনটি"]
+    .map((s) => s.normalize("NFC"))
+    .join("|")
+);
 
 function idMatches(expected: string, actual: string): boolean {
   return expected.endsWith('*') ? actual.startsWith(expected.slice(0, -1)) : expected === actual;
@@ -181,7 +186,7 @@ async function runCase(c: EvalCase): Promise<{ outcome: CaseOutcome; result?: An
     cited: [...cited],
     isFollowUp: plan.isFollowUp,
     topicShift: plan.topicShift,
-    generic: GENERIC_MARKER.test(result.problemSummary?.understanding || ''),
+    generic: GENERIC_MARKER.test((result.problemSummary?.understanding || '').normalize('NFC')),
     languageOk: expectedAnswerLang === 'bn' ? share >= 0.5 : share <= 0.05,
     issueType: (result.userFacts || []).find((f) => f.fieldId === 'issue_type')?.value,
     words: text.split(/\s+/).filter(Boolean).length,

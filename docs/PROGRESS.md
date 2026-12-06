@@ -439,3 +439,121 @@ Baselines (committed): `tests/eval/reports/before-phase-b.json` (rule-based eval
 - **One caring question, only when needed (verified by tests, eval, flutter test).** Clarifying replies ask one question with its reason: unpaid wages ask only private / EPZ / government ("এটা জানলে কোন আইন খাটে আর কোথায় অভিযোগ করবেন, ঠিক বলতে পারব"), not the district too; theft and GD answers no longer ask place and time (the answer does not depend on them; the GD draft form asks); vague messages get one warm question; Banglish vague phrases ("ekta problem", "help korben") are recognised; `oneQuestionAtMost` caps every template at one. The wage opening line says "not being paid is hard" only when the citizen said they were not paid. /ask and the app show the reason under the question ("একটা ছোট প্রশ্ন"), and hide "what to do next" when a checklist is shown (it repeated step 1). Eval (`after-one-question.json`): vague → question 0.833 → 1.0; clarifying on answerable questions 0.205 → 0.099; clarifying reply 176 → 94 words; visible answer 159 → 142 words; top3/top5/cited/generic/out-of-scope/999/language unchanged or better.
 - **Drafts no longer invent facts.** The possession-recovery suit filled in the boundaries ("উত্তরে বিবাদীর জমি, দক্ষিণে রাস্তা, পূর্বে সরকারি খাল…"); the domestic violence application said "physical, mental and verbal" violence. Both blank or neutral now, web and app. Guard: `tests/draft_no_assumed_facts.test.ts` (the old drafts fail both tests).
 - Contract fixtures in `flutter-app/test/fixtures/web_contract/` regenerated (shape: one clarification question; content: corpus pass 4). App widget test updated: the next-step callout shows only without a checklist (new test for that case). Checks: `npm test` 66 files / 628 passed; `flutter analyze` clean; `flutter test` 190 passed.
+
+- **Shorter, warmer templates (verified by tests and eval).** The generic "closest provision" reply opens with a plain honest sentence, names the act and section once in the meaning, and its first step no longer claims the section requires keeping papers. The theft, threat and assault opening lines (40–80 words, repeating the law) are now one warm sentence. The domestic-violence meaning is shorter (the full statements stay in the claims). The legal-aid answer is shorter and drops claims no corpus provision supports ("24/7", acid-attack survivors as an eligible group); it now cites ss.11, 16, 20 only. The eval generic marker recognises old and new wording (NFC). Tests updated to look for the law in the whole answer, not in the opening line. Eval (`after-short-templates.json`): visible answer 159 → 135 words, every accuracy metric equal or better than `before-phase-b`.
+
+## HANDOFF — where to continue (written 2026-12-06)
+
+A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed; nothing from this branch is deployed yet. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
+
+**Done:**
+- Phase A: the audit, plus every Critical and High finding that needed no decision from you.
+- Phase B steps 1–4:
+  - eval length metrics and the live 20-answer harness (`tests/eval/live_sample.test.ts`, opt-in with `RUN_LIVE_LLM_TESTS=true LIVE_SAMPLE_LABEL=<label>`)
+  - family, violence and harassment routing
+  - one caring question
+  - drafts without assumed facts
+  - shorter templates
+
+**Current numbers, rule-based eval:**
+
+| Metric | Before Phase B | Now |
+|---|---|---|
+| top3 | 0.901 | 0.901 |
+| top5 | 0.947 | 0.947 |
+| cited | 0.57 | 0.662 |
+| generic fallback | 0.26 | 0.26 |
+| out-of-scope | 0.875 | 0.875 |
+| vague → question | 0.833 | 1.0 |
+| clarifying on answerable | 0.205 | 0.099 |
+| emergency 999 | 1 | 1 |
+| language | 0.994 | 0.994 |
+| follow-up detected | 0.8 | 0.8 |
+| topic change fresh | 0.5 | 0.5 |
+| visible answer (words) | 159 | 135 |
+| clarifying reply (words) | 176 | 94 |
+
+**Live "before" (20 answers):** 20/20 accepted, 0 rejections, main answer 156 words, total 224, 12/20 within 80–150, 17/20 cite an expected source, 20/20 right language.
+
+**Left in Phase B (do next, in this order):**
+1. **The meta.ts prompt.**
+   - "answer" 60–110 words, so understanding + answer is 80–150.
+   - Understanding: one sentence, no law.
+   - One caring question, only when a missing fact changes the answer, with a short reason.
+   - Drop or de-duplicate `whatToDoNext` (the UI already hides it when a checklist exists).
+   - Then run the live sample with `LIVE_SAMPLE_LABEL=after-phase-b` and compare with `live-before-phase-b.json`. Fallback rate, rejections, language and source hits must not get worse.
+   - Pick 3 before/after examples from the two reports.
+2. **`src/lib/followup.ts` fixed texts:** shorten them, no repeated summary, and assert nothing the citizen did not say.
+3. **Medium audit findings:**
+   - M3: whitelist `extractedFacts` field ids, and keep only values present in the citizen's own words.
+   - M4: in `answer/route.ts`, match office ids to model steps by forum, not by position (or drop them).
+   - M7: Banglish detection in `src/lib/text.ts` ("malik 3 mash er salary dey nai" is read as English).
+   - M8: `isFollowUpQuery` in `followup.ts` treats almost every message as a follow-up, and the topic-shift guard needs 6+ words.
+4. **`tests/eval/conversations.json`:**
+   - 40+ conversations of 3–4 turns, covering all 7 categories.
+   - Include: police refusal, papers needed, how long it takes; corrections ("না, ৩ মাস না, ৫ মাস"); topic changes; very short replies ("হ্যাঁ", "ok", "আর?"); an emergency mid-chat with 999 first.
+   - Add it to `npm run eval` with metrics.
+5. **Phase B summary** in this file, with the before/after table.
+
+**Phase C:**
+- D1:
+  - Back up first.
+  - Prove nothing reads the old corpus copy, then drop it (counts before and after).
+  - Add indexes on user_queries (userId, createdAt) and (createdAt), with timings before and after.
+  - Verify the test-user deletion from section 7.
+- Quota fail-safe: if the quota check fails, keep answering under a 10/hour per-IP limit and log the failure.
+- Audit fixes:
+  - M1: translate quota.
+  - M2: reserve the quota first, refund on failure.
+  - M5: bound history and facts.
+  - M6: history delete returns 503 on failure.
+  - L1–L3.
+- Upstash stays open (no env vars).
+- D1 Worker proxy only behind a flag, with measurements and REST as the fallback.
+- Structured logs (no user text, no secrets) and a protected section of /api/status. Confirm the logs are readable via Vercel.
+- Measure iad1 vs sin1.
+
+**Phase D:**
+- Add flutter_gemma. Implement LocalLlmRuntime and wire it into GroundedOfflineComposer. Its output must pass the validator and a language check; on timeout or failure, use the deterministic answer.
+- Benchmark Gemma 4 E2B, Gemini Nano and a ~1B model on 40 bn + 20 en questions. Offer only models with ≥90% validator pass and natural Bangla.
+- Downloads: through the R2 Worker or HF with a pinned SHA-256; gated by RAM and free storage; Wi-Fi by default; resumable; delete in Settings.
+- Keep Qwen/Llama removed (H12). Honest labels. Emulator run (emulator ≠ phone). M12.
+
+**Phase E:**
+- Check 360/768/1440 px, light and dark, bn and en, AA contrast, screen-reader labels, 48 px targets, keyboard, Bangla fonts, all states.
+- Before/after screenshots in `docs/ux/`.
+- /ask ≤ 220 kB first-load JS.
+- Lighthouse mobile scores for /, /ask and /sources.
+- M9: CSP, report-only first.
+
+**Phase F:**
+- APK 1.2.0 (an honest debug preview unless a keystore exists) and `docs/PLAY_STORE_RELEASE.md`.
+- GitHub Release `release-1.2.0`; update `src/data/manifest.ts` and the Flutter fixture; keep the file in `release/`. M13, M14.
+- All checks with zero failures: npm test, tsc, lint, eval, `E:\flutter\bin\flutter.bat analyze lib test`, `flutter test`, `flutter build apk --flavor prod`.
+- Preview:
+  - Push.
+  - Smoke test: `node scripts/smoke_deployment.mjs <url>`.
+  - 10 live questions and 3 conversations.
+- Production, only if all pass:
+  - Record the rollback deployment id.
+  - Merge to main.
+  - Production smoke test, 5 questions and 2 conversations.
+  - On any failure, promote the previous deployment back.
+- Final report.
+
+**Still yours:**
+- Take down `mylawsbd.vercel.app` and remove it from Firebase authorized domains.
+- Rotate `MODEL_API_KEY`.
+- Raise the Firebase password minimum to 8+.
+- Set API key restrictions in Google Cloud.
+- Decide on the `ttc-network-study` bucket.
+- Decide on the git-history backups (decision 6).
+- Create the release keystore.
+- Rotate the GitHub token and the test account password.
+
+**Tooling notes:**
+- Bash heredocs here strip backslashes and break on quotes. Write scripts with the Write tool, or use the Edit tool.
+- Bangla text mixes composed and decomposed য়/ড়. Build regexes from NFC strings and normalize the text, or match whole lines in a script.
+- Working copies are CRLF.
+- `npm test` must not leave a `dump.json` behind.
+- Helper scripts (env, Cloudflare, Vercel) lived in the session scratchpad and may be gone. Recreate them reading `.env` without printing values.

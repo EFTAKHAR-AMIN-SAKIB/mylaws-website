@@ -276,9 +276,25 @@ function familyViolenceWorkflow(
     },
   ];
 
-  const meaning = isBn
-    ? `এখনই বিপদ মনে হলে আগে ৯৯৯-এ ফোন করুন বা নিরাপদ কারও কাছে চলে যান। ${explanation.map((c) => c.text).join(' ')}`
-    : `If you feel in danger right now, call 999 first or go to someone safe. ${explanation.map((c) => c.text).join(' ')}`;
+  // Short plain answer; the full statements (with their sections) are the explanation claims above.
+  const parts: string[] = [
+    isBn ? 'এখনই বিপদ মনে হলে আগে ৯৯৯-এ ফোন করুন বা নিরাপদ কারও কাছে চলে যান।' : 'If you feel in danger right now, call 999 first or go to someone safe.',
+  ];
+  if (violence) {
+    parts.push(
+      isBn
+        ? 'পারিবারিক সহিংসতা (প্রতিরোধ ও সুরক্ষা) আইন, ২০১০ অনুযায়ী পরিবারের নারী বা শিশুর ওপর শারীরিক, মানসিক, যৌন নির্যাতন বা আর্থিক ক্ষতি, সবই পারিবারিক সহিংসতা (ধারা ৩)। আপনি ম্যাজিস্ট্রেটের আদালতে সুরক্ষা আদেশ চাইতে পারেন (ধারা ১১), আর আদালত সন্তুষ্ট হলে অপর পক্ষের কথা শোনার আগেই অন্তর্বর্তী সুরক্ষা আদেশ দিতে পারে (ধারা ১৩)।'
+        : 'Under the Domestic Violence (Prevention and Protection) Act 2010, physical, mental or sexual abuse of a woman or child in the family, or financial harm to them, is domestic violence (Section 3). You can ask a Magistrate’s court for a protection order (Section 11), and if satisfied the court can give an interim order even before hearing the other side (Section 13).'
+    );
+  }
+  if (dowry) {
+    parts.push(
+      isBn
+        ? 'যৌতুক চাওয়াই অপরাধ (যৌতুক নিরোধ আইন, ২০১৮, ধারা ৩); যৌতুকের জন্য জখম করলে নারী ও শিশু নির্যাতন দমন আইন, ২০০০-এর ধারা ১১-তে কঠোর শাস্তি আছে।'
+        : 'Demanding dowry is itself an offence (Dowry Prohibition Act 2018, Section 3); hurting a woman for dowry carries severe punishment under Section 11 of the Prevention of Women and Children Repression Act 2000.'
+    );
+  }
+  const meaning = parts.join(' ');
 
   return {
     schemaVersion: 1,
@@ -2296,30 +2312,30 @@ function createLegalWorkflowCore(
         understanding: isAssault
           ? isBn
             ? saidWeapon
-              ? 'খুবই দুঃখজনক ও ভীতিকর একটি ঘটনা। ছুরি বা মারাত্মক অস্ত্র দিয়ে আঘাত করা দণ্ডবিধি, ১৮৬০ অনুযায়ী গুরুতর ফৌজদারি অপরাধ। এই মুহূর্তে আপনার নিরাপত্তা ও চিকিৎসাই সবচেয়ে বড় অগ্রাধিকার। হাসপাতাল থেকে নেওয়া ইনজুরি সার্টিফিকেট পুলিশের কাছে গুরুত্বপূর্ণ প্রমাণ। চলুন দেখি কী করতে হবে:'
-              : 'খুবই দুঃখজনক ও ভীতিকর একটি ঘটনা। কাউকে মারধর বা আঘাত করা দণ্ডবিধি, ১৮৬০ অনুযায়ী ফৌজদারি অপরাধ। এই মুহূর্তে আপনার নিরাপত্তা ও চিকিৎসাই সবচেয়ে বড় অগ্রাধিকার। আঘাত থাকলে হাসপাতাল থেকে নেওয়া ইনজুরি সার্টিফিকেট পুলিশের কাছে গুরুত্বপূর্ণ প্রমাণ। চলুন দেখি কী করতে হবে:'
+              ? 'খুবই দুঃখজনক ও ভয়ের ঘটনা; এই মুহূর্তে আপনার নিরাপত্তা আর চিকিৎসাই আগে।'
+              : 'খুবই দুঃখজনক ও ভয়ের ঘটনা; এই মুহূর্তে আপনার নিরাপত্তা আর চিকিৎসাই আগে।'
             : saidWeapon
-              ? 'I am very sorry this happened. Attacking someone with a knife or other dangerous weapon is a serious criminal offence under the Penal Code 1860. Right now, your safety and medical treatment come first. A hospital injury certificate is important evidence for the police. Here is what to do:'
-              : 'I am very sorry this happened. Attacking or hurting someone is a criminal offence under the Penal Code 1860. Right now, your safety and medical treatment come first. If you were injured, a hospital injury certificate is important evidence for the police. Here is what to do:'
+              ? 'I am very sorry this happened; right now your safety and medical care come first.'
+              : 'I am very sorry this happened; right now your safety and medical care come first.'
           : isVehicleTheft
           ? isBn
-            ? `খুবই মন খারাপ করা ঘটনা। আপনার ${vehicleWordBn} চুরি হওয়া বড় দুশ্চিন্তার বিষয়। দ্রুত থানায় জানালে এবং কাগজপত্র হাতের কাছে রাখলে ${vehicleWordBn} খুঁজে পাওয়ার সম্ভাবনা বাড়ে। চলুন দেখি ধাপে ধাপে কী করতে হবে:`
-            : `I am really sorry to hear that. Having your ${vehicleWordEn} stolen is upsetting. Reporting it to the police quickly, with its papers ready, improves the chance of finding it. Here is what to do step by step:`
+            ? `আপনার ${vehicleWordBn} চুরি হওয়া খুবই দুশ্চিন্তার; দ্রুত থানায় জানালে খুঁজে পাওয়ার সম্ভাবনা বাড়ে।`
+            : `Having your ${vehicleWordEn} stolen is upsetting; reporting it quickly improves the chance of finding it.`
           : isShopTheft
           ? isBn
-            ? 'খুবই উদ্বেগজনক একটি ঘটনা। আপনার দোকান বা ব্যবসা প্রতিষ্ঠান থেকে মালামাল চুরি হওয়া একটি বড় অর্থনৈতিক আঘাত। তবে ভালো খবর হলো, আইনের চোখে এটি একটি মারাত্মক আমলযোগ্য অপরাধ (দণ্ডবিধি ৩৮০ ধারা), যার কারণে পুলিশ আদালতের অনুমতির অপেক্ষা না করেই সরাসরি চোর ধরতে অভিযান চালাতে পারে এবং চোরাই মাল উদ্ধারে ব্যবস্থা নিতে পারে। মালামাল ফেরত পেতে দ্রুত এই পদক্ষেপগুলো নেওয়া দরকার:'
-            : 'I understand how stressful this is. Having merchandise or goods stolen from your shop is a major financial blow. Under Bangladesh law, this is treated as severe building burglary (Section 380), empowering police to arrest suspects and launch searches immediately without waiting for a warrant. Here are the most effective steps to take right now:'
+            ? 'দোকান থেকে মাল চুরি হওয়া বড় আর্থিক ক্ষতি; দ্রুত থানায় জানালে উদ্ধারের সম্ভাবনা বাড়ে।'
+            : 'Goods stolen from a shop are a real financial blow; reporting it quickly gives the best chance of getting them back.'
           : isMobileTheft
           ? isBn
-            ? 'খুবই মন খারাপ করা বিষয়। আপনার মোবাইল ফোনটি চুরি বা ছিনতাই হওয়া অনেক বড় একটি ঝামেলা। তবে দ্রুত সঠিক পদক্ষেপ নিলে ফোনটি উদ্ধার এবং যেকোনো অপব্যবহার ঠেকানো সম্ভব। দণ্ডবিধি ১৮৬০-এর ধারা ৩৭৯ অনুযায়ী মোবাইল চুরি শাস্তিযোগ্য অপরাধ। ফোন চুরি হলে পুলিশ আইএমইআই (IMEI) ট্র্যাকিং করে ডিভাইসটি শনাক্ত করতে পারে। এছাড়া চোর যেন আপনার সিম কার্ড দিয়ে কোনো অনৈতিক কাজ বা আর্থিক প্রতারণা না করতে পারে, সেজন্য দ্রুত কিছু আইনি ও নিরাপত্তামূলক কাজ করা দরকার। চলুন দেখি কী কী করতে হবে:'
-            : 'I am sorry to hear that. Having your mobile phone stolen is deeply stressful and disruptive. Under Section 379 of the Penal Code 1860, taking any mobile phone or property without consent is a criminal offense. Taking prompt action now protects you from fraud and maximizes recovery chances. Police can initiate tracking using your 15-digit IMEI number, while blocking the SIM prevents unauthorized financial transactions. Here is the step-by-step guidance:'
+            ? 'ফোন চুরি হওয়া খুবই ঝামেলার; দ্রুত কয়েকটা কাজ করলে এর অপব্যবহার ঠেকানো যায়।'
+            : 'Having your phone stolen is stressful; a few quick steps can stop it being misused.'
           : isTheft
           ? isBn
-            ? 'খুবই মন খারাপ করা ঘটনা। আপনার জিনিসপত্র চুরি হওয়া বড় একটি কষ্টের বিষয়। দণ্ডবিধি ১৮৬০-এর ধারা ৩৭৯ অনুযায়ী কারো সম্মতি ছাড়া কোনো জিনিস নিয়ে যাওয়া সরাসরি ফৌজদারি অপরাধ। চুরি যাওয়া মালামাল উদ্ধার এবং সরকারি রেকর্ডভুক্ত করতে নিকটস্থ থানায় একটি সাধারণ ডায়েরি (GD) করা আপনার প্রধান আইনি পদক্ষেপ। চলুন দেখে নিই কী কী পদক্ষেপ নিতে হবে:'
-            : 'I am really sorry to hear that. Having your personal property stolen is upsetting. Under Section 379 of the Penal Code 1860, taking any property without consent is a criminal offense. Lodging an immediate General Diary (GD) with the local police station creates an official record and initiates recovery efforts. Here is what you should do step-by-step:'
+            ? 'জিনিসপত্র চুরি হওয়া খুবই কষ্টের; থানায় জিডি করাই প্রথম কাজ।'
+            : 'Having your things stolen is upsetting; a GD at the police station is the first step.'
           : isBn
-          ? 'খুবই মানসিক চাপের একটি বিষয়। আপনাকে হুমকি বা ভয়ভীতি দেখানো আপনার মানসিক শান্তি ও ব্যক্তিগত নিরাপত্তার ওপর সরাসরি আঘাত। আইনের চোখে এটি শাস্তিযোগ্য অপরাধ (Criminal Intimidation)। ভয় না পেয়ে ডিজিটাল প্রমাণগুলো নিরাপদে সংরক্ষণ করে থানায় সাধারণ ডায়েরি (GD) করা আপনার প্রধান আইনি সুরক্ষা। চলুন দেখি ধাপে ধাপে কী করতে হবে:'
-          : 'I understand how distressing this is. Receiving threats or facing intimidation is stressful and a direct infringement on your peace of mind and personal safety. Under Bangladesh law, this is a punishable criminal offense. Securing digital evidence and lodging a GD at your local police station provides immediate legal protection. Here is how to proceed:',
+          ? 'হুমকি পাওয়া খুবই চাপের; প্রমাণ রেখে থানায় জানালে আইন আপনাকে সুরক্ষা দেয়।'
+          : 'Being threatened is frightening; keep the evidence and tell the police, and the law protects you.',
         additionalInfoNeeded: questions,
       },
       plainLanguageExplanation: {
@@ -3285,8 +3301,8 @@ function createLegalWorkflowCore(
           ? 'বিনামূল্যে সরকারি আইনি সহায়তা ও প্যানেল আইনজীবী প্রাপ্তি (লিগ্যাল এইড ১৬৬৯৯)'
           : 'Free Government Legal Aid & State Panel Lawyer Representation (Hotline 16699)',
         understanding: isBn
-          ? 'আপনি সরকারি খরচে আইনজীবী বা আইনি সহায়তা পাওয়ার উপায় জানতে চেয়েছেন। আইনগত সহায়তা প্রদান আইন, ২০০০ অনুযায়ী আর্থিকভাবে অসচ্ছল ও যোগ্য নাগরিকেরা বিনামূল্যে আইনি সহায়তা পেতে পারেন।'
-          : 'You asked how to get a lawyer or legal help at government cost. Under the Legal Aid Services Act 2000, people who cannot afford it and who qualify can get free legal aid.',
+          ? 'টাকা ছাড়া কীভাবে আইনজীবী পাবেন জানতে চেয়েছেন; সরকারি খরচে এই সাহায্য পাওয়া যায়।'
+          : 'You want to know how to get a lawyer without money; the government provides this help free of charge.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -3294,8 +3310,8 @@ function createLegalWorkflowCore(
           ? 'আইনগত সহায়তা প্রদান আইন, ২০০০ ও জাতীয় লিগ্যাল এইড নির্দেশিকা'
           : 'Legal Aid Services Act 2000 & National Legal Aid Guidelines',
         meaning: isBn
-          ? 'টাকার অভাবে আইনজীবী রাখতে না পারলে দুশ্চিন্তা করবেন না, আপনার জন্য সরকারি ব্যবস্থা আছে। সহজ করে বললে, আর্থিক বা অন্য কোনো কারণে আদালতে মামলা চালাতে অসমর্থ হলে সরকার আপনাকে আইনগত সহায়তা দেবে। প্রতিটি জেলা জজ আদালতে জেলা লিগ্যাল এইড অফিস আছে, যার সভাপতি হলেন জেলা জজ, সেখানে গেলে কমিটি আপনাকে সম্পূর্ণ সরকারি খরচে একজন প্যানেল আইনজীবী ও কোর্ট ফি দিয়ে সহায়তা করবে। নিঃস্ব, অসচ্ছল, বিধবা, তালাকপ্রাপ্তা বা স্বামী পরিত্যক্তা নারী, এসিডদগ্ধ ব্যক্তি, প্রতিবন্ধী এবং নির্ধারিত বার্ষিক আয়ের নিচে থাকা যে কেউ এই সহায়তা পাওয়ার যোগ্য। এর জন্য আপনি সরাসরি জেলা লিগ্যাল এইড অফিসে জাতীয় পরিচয়পত্র ও চেয়ারম্যান বা কাউন্সিলরের আয়ের প্রত্যয়নসহ আবেদন করতে পারেন, আর ঘরে বসে বিস্তারিত জানতে সপ্তাহে ৭ দিন ২৪ ঘণ্টা খোলা টোল-ফ্রি জাতীয় হেল্পলাইন ১৬৬৯৯ নম্বরে কল করতে পারেন।'
-          : 'If you cannot afford a private advocate due to financial distress, the state provides comprehensive free legal assistance. In plain words, the Legal Aid Services Act 2000 ensures that indigent citizens receive dedicated representation before courts at state expense. Every District Judgeship hosts a District Legal Aid Office headed by the Senior District & Sessions Judge. The Committee assigns a qualified panel advocate and covers associated filing fees for eligible individuals—including indigent persons, widows, divorced/abandoned women, disabled individuals, and those below statutory income limits. You can apply directly with your NID and local income certificate, or dial the 24/7 national toll-free helpline 16699.',
+          ? 'টাকার অভাবে আইনজীবী রাখতে না পারলে চিন্তা করবেন না, সরকারি ব্যবস্থা আছে। আইনগত সহায়তা প্রদান আইন, ২০০০ অনুযায়ী প্রতিটি জেলা জজ আদালতে লিগ্যাল এইড অফিস আছে, যেখানে অসচ্ছল বিচারপ্রার্থীর আইনজীবী ও মামলার খরচ সরকার দেয় (ধারা ১১)। দরিদ্র, দুস্থ বা স্বামী-পরিত্যক্তা নারী, প্রতিবন্ধী ব্যক্তি এবং বিনা বিচারে আটক ব্যক্তিরা এর যোগ্য (ধারা ২০)। আবেদন সরাসরি বা অনলাইনে করা যায় (ধারা ১৬); জানতে ১৬৬৯৯-এ ফোন করুন।'
+          : 'If you cannot afford a lawyer, do not worry: there is a government scheme. Under the Legal Aid Services Act 2000, every district judge court has a legal aid office where the government pays the lawyer and case costs for people who cannot afford them (Section 11). Poor or destitute people, distressed or abandoned women, people with disabilities and people held without trial qualify (Section 20). You can apply in person or online (Section 16); call 16699 to find out more.',
         userRightsAndOptions: isBn
           ? [
               'আইনগত সহায়তা প্রদান আইন, ২০০০-এর ধারা ১৬ অনুযায়ী সম্পূর্ণ বিনামূল্যে সরকারি প্যানেল আইনজীবী পাওয়ার আইনি অধিকার।',
@@ -3333,9 +3349,9 @@ function createLegalWorkflowCore(
       {
         id: 'step-retrieved-1',
         text: isBn
-          ? `ঘটনা সম্পর্কিত যাবতীয় নথিপত্র এবং প্রমাণ সংরক্ষণ করুন (${topAct}-এর ${topP.section} অনুযায়ী)।`
-          : `Safeguard relevant records and supporting documents in accordance with ${topAct} (${topP.section}).`,
-        sourceIds: [topP.id],
+          ? 'এই বিষয়ের কাগজপত্র, রসিদ, মেসেজ আর তারিখগুলো এক জায়গায় গুছিয়ে রাখুন।'
+          : 'Keep the papers, receipts, messages and dates about this in one place.',
+        sourceIds: [],
       },
       ...(forumHint
         ? [
@@ -3424,13 +3440,13 @@ function createLegalWorkflowCore(
       problemSummary: {
         identifiedIssue: topTitle,
         understanding: isBn
-          ? `আপনার প্রশ্নের সবচেয়ে কাছাকাছি যাচাইকৃত বিধান হলো ${topAct} (${topP.section})। এটি আপনার পরিস্থিতির সাথে মেলে কি না মিলিয়ে দেখুন।`
-          : `The closest verified provision we found is ${topAct} (${topP.section}). Please check whether it fits your situation.`,
+          ? 'আপনার প্রশ্নের সবচেয়ে কাছের আইনটি সহজ ভাষায় নিচে দিলাম; আপনার ঘটনার সাথে মেলে কি না একবার মিলিয়ে নিন।'
+          : 'Here is the law closest to your question, in plain words; please check that it matches what happened.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
         heading: `${topAct} (${topP.section})`,
-        meaning: topExplanation || topQuote,
+        meaning: topExplanation ? `${topAct}, ${topP.section}: ${topExplanation}` : topQuote,
         userRightsAndOptions: rightsList,
         whatToDoNext: isBn
           ? `${forumHint ? `${forumHint}-এ ` : ''}প্রয়োজনীয় কাগজপত্র নিয়ে যোগাযোগ করুন এবং প্রয়োজনে 16699 হেল্পলাইনে কল করুন।`

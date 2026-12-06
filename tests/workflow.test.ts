@@ -11,6 +11,11 @@ import {
 } from '../src/lib/followup';
 import type { AnswerRequest } from '../src/types/contracts';
 
+/** What the citizen reads: opening line, plain answer and the explanation claims. */
+function readText(res: any): string {
+  return [res.problemSummary?.understanding, res.plainLanguageExplanation?.meaning, ...(res.explanation || []).map((c: any) => c.text)].join(' ');
+}
+
 describe('Action Checklist & Legal Workflow Engine', () => {
   it('generates practical Action Checklist with 3-5 steps for wage query', () => {
     const req: AnswerRequest = {
@@ -128,7 +133,8 @@ describe('Action Checklist & Legal Workflow Engine', () => {
     // Step 1: Specific identified issue
     expect(res.problemSummary?.identifiedIssue).toBe('Mobile Phone Theft & Police General Diary (GD)');
     expect(res.problemSummary?.understanding).toContain('stolen');
-    expect(res.problemSummary?.understanding).toContain('Penal Code 1860');
+    // The law is named once, in the answer (Phase B), not in the opening line.
+    expect(readText(res)).toContain('Penal Code 1860');
 
     // Inferred incident date from text
     const dateFact = res.userFacts.find((f) => f.fieldId === 'incident_date');
@@ -170,7 +176,7 @@ describe('Action Checklist & Legal Workflow Engine', () => {
     const res = createLegalWorkflow(req);
     // Step 1: Physical assault & FIR, NOT mobile theft
     expect(res.problemSummary?.identifiedIssue).toContain('মারধর, ধারালো অস্ত্রের আঘাত ও ফৌজদারি এজাহার');
-    expect(res.problemSummary?.understanding).toContain('ছুরি বা মারাত্মক অস্ত্র');
+    expect(readText(res)).toMatch(/ছুরি|ধারালো অস্ত্র/);
 
     // Step 2: Penal Code 323/324 & CrPC 154
     expect(res.plainLanguageExplanation?.heading).toContain('ধারা ৩২৩/৩২৪');
@@ -227,7 +233,7 @@ describe('Action Checklist & Legal Workflow Engine', () => {
 
     const res = createLegalWorkflow(req);
     expect(res.problemSummary?.identifiedIssue).toContain('দোকান থেকে মালামাল চুরি');
-    expect(res.problemSummary?.understanding).toContain('৩৮০');
+    expect(readText(res)).toContain('৩৮০');
     expect(res.checklist[0].id).toBe('step-shop-1');
     expect(res.checklist[0].sourceIds).toContain('penal-380');
     expect(res.checklist[0].requiredDocuments?.some((d) => d.includes('ট্রেড লাইসেন্স') || d.includes('ইনভেন্টরি'))).toBe(true);
@@ -556,8 +562,9 @@ describe('Action Checklist & Legal Workflow Engine', () => {
     expect(res.status).toBe('completed');
     expect(res.problemSummary?.identifiedIssue).toContain('বিনামূল্যে সরকারি আইনি সহায়তা ও প্যানেল আইনজীবী প্রাপ্তি');
     expect(res.problemSummary?.identifiedIssue).not.toContain('গ্রেফতার');
-    expect(res.problemSummary?.understanding).toContain('সরকারি খরচে আইনজীবী বা আইনি');
-    expect(res.problemSummary?.understanding).toMatch(/২০০০/);
+    expect(res.problemSummary?.understanding).toContain('সরকারি খরচে');
+    // the Act is named once, in the answer (Phase B)
+    expect(readText(res)).toMatch(/আইনগত সহায়তা প্রদান আইন, ২০০০/);
     expect(res.checklist.length).toBe(4);
     expect(res.checklist.some((s) => s.officeId === 'bd-national-legal-aid')).toBe(true);
     const stepSourceIds = res.checklist.flatMap((s) => s.sourceIds || []);
