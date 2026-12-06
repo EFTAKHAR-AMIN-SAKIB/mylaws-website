@@ -9,8 +9,8 @@ import 'package:mylaws/core/services/offline_llm/offline_meaning_validator.dart'
 /// every correct answer must pass.
 void main() {
   test('embedded rules are the web rules (run node scripts/gen_meaning_rules.mjs after a change)', () {
-    final web = File('../src/lib/meaningRules.json').readAsStringSync().trimRight();
-    expect(meaningRulesJson.trim(), web.trim());
+    String lf(String s) => s.replaceAll('\r\n', '\n').trim();
+    expect(lf(meaningRulesJson), lf(File('../src/lib/meaningRules.json').readAsStringSync()));
   });
 
   final file = jsonDecode(File('../tests/eval/meaning_errors.json').readAsStringSync()) as Map<String, dynamic>;

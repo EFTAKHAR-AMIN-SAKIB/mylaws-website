@@ -1,0 +1,529 @@
+{
+  "schema": "mylaws-offline-bank-questions/1",
+  "notes": [
+    "Questions the offline answer bank must recognise. Each intent is one problem with one verified answer per language (bn, en); its questions are the ways citizens ask it: Bangla, Banglish (Bangla in Latin letters) and English, short and informal.",
+    "canonical is the question sent to the online pipeline to write the intent's answer. questions are the matcher's phrasings. tests/eval/offline_bank_holdout.json holds different rewordings that are never indexed; the matcher is measured on those.",
+    "flow marks the 10 problems with a guided offline flow (Phase D2 step 6). followUps are asked after one of those problems; their answers are written per flow, with the flow's canonical question as the earlier turn.",
+    "category is one of work, consumer, family, land, threats, digital, rights (the app's 7 categories)."
+  ],
+  "intents": [
+    {
+      "id": "wages_unpaid", "category": "work", "flow": "unpaid_wages",
+      "canonical": { "bn": "মালিক তিন মাস ধরে বেতন দিচ্ছে না, কী করব?", "en": "My employer has not paid my salary for three months. What can I do?" },
+      "questions": {
+        "bn": ["মালিক তিন মাসের বেতন আটকে রেখেছে", "দুই মাস ধরে বেতন পাচ্ছি না", "কারখানা বেতন দিচ্ছে না, কোথায় অভিযোগ করব", "বকেয়া মজুরি কিভাবে আদায় করব"],
+        "banglish": ["malik 3 mash dhore beton dicche na", "amar salary dicche na office theke", "betan atke rakhse ki korbo", "bokeya mojuri kivabe pabo"],
+        "en": ["My employer has not paid my salary for two months", "The factory owner is holding back our wages", "How do I recover unpaid wages from my company?"]
+      }
+    },
+    {
+      "id": "termination_no_notice", "category": "work", "flow": "termination",
+      "canonical": { "bn": "কোনো নোটিশ ছাড়াই আমাকে চাকরি থেকে বাদ দিয়েছে, আমার কী অধিকার আছে?", "en": "I was fired without any notice. What are my rights?" },
+      "questions": {
+        "bn": ["কোনো নোটিশ ছাড়াই চাকরি থেকে বাদ দিয়েছে", "হঠাৎ ছাঁটাই করে দিয়েছে, ক্ষতিপূরণ পাব?", "বিনা কারণে বরখাস্ত করেছে", "চাকরিচ্যুত হলে কী কী পাওনা পাব"],
+        "banglish": ["notice chara chakri theke bad dise", "hotat chhatai kore dilo ki korbo", "amake fire kore dise kono karon chara", "chakri gele ki ki paona pabo"],
+        "en": ["I was fired without notice", "My company terminated me without any reason", "What compensation do I get if I am laid off?"]
+      }
+    },
+    {
+      "id": "final_dues_after_resign", "category": "work",
+      "canonical": { "bn": "চাকরি ছেড়ে দিয়েছি, কিন্তু পাওনা টাকা দিচ্ছে না", "en": "I resigned but the company has not paid my final dues" },
+      "questions": {
+        "bn": ["চাকরি ছেড়ে দিয়েছি কিন্তু পাওনা দিচ্ছে না", "রিজাইন দেওয়ার পর শেষ মাসের বেতন দেয়নি", "চাকরি ছাড়ার পর গ্র্যাচুইটি পাইনি"],
+        "banglish": ["resign korar por paona dicche na", "chakri charar por last month er beton deyni", "gratuity dicche na chakri charar por"],
+        "en": ["I resigned but they have not paid my final settlement", "After quitting my job my last salary was not paid", "Company is not paying my gratuity after I left"]
+      }
+    },
+    {
+      "id": "overtime_unpaid", "category": "work",
+      "canonical": { "bn": "দিনে ১২ ঘণ্টা কাজ করি কিন্তু ওভারটাইমের টাকা দেয় না", "en": "I work 12 hours a day but get no overtime pay" },
+      "questions": {
+        "bn": ["ওভারটাইমের টাকা দেয় না", "অতিরিক্ত সময় কাজ করাচ্ছে কিন্তু টাকা দিচ্ছে না", "ওভারটাইমের হার কত হওয়া উচিত"],
+        "banglish": ["overtime er taka dey na", "12 ghonta kaj koray kintu overtime dey na", "overtime rate koto hobe"],
+        "en": ["I work extra hours without overtime pay", "What is the legal overtime rate?", "My boss makes us work 12 hours and pays no overtime"]
+      }
+    },
+    {
+      "id": "maternity_leave", "category": "work",
+      "canonical": { "bn": "গর্ভবতী অবস্থায় মাতৃত্বকালীন ছুটি দিচ্ছে না, আমার অধিকার কী?", "en": "My employer refuses maternity leave. What are my rights?" },
+      "questions": {
+        "bn": ["মাতৃত্বকালীন ছুটি দিচ্ছে না", "প্রসূতি ছুটি কত দিন পাব", "গর্ভবতী হওয়ায় চাকরি থেকে বাদ দিতে চায়"],
+        "banglish": ["maternity leave dicche na", "matritto kalin chuti koto din", "pregnant bole chakri theke bad dite chay"],
+        "en": ["How many days of maternity leave do I get?", "My company refuses to give maternity benefit", "They want to fire me because I am pregnant"]
+      }
+    },
+    {
+      "id": "workplace_injury", "category": "work",
+      "canonical": { "bn": "কারখানায় কাজ করতে গিয়ে আহত হয়েছি, ক্ষতিপূরণ পাব?", "en": "I was injured at work in the factory. Can I get compensation?" },
+      "questions": {
+        "bn": ["কারখানায় কাজ করতে গিয়ে হাত কেটে গেছে", "কাজের সময় দুর্ঘটনায় আহত হয়েছি, ক্ষতিপূরণ", "কর্মস্থলে দুর্ঘটনায় শ্রমিক মারা গেছে, পরিবার কী পাবে"],
+        "banglish": ["factory te kaj korte giye ahot hoyechi", "kajer somoy accident hoise khotipuron pabo", "worker mara gele family ki pabe"],
+        "en": ["I got hurt at work, can I claim compensation?", "A worker died in a factory accident, what does the family get?", "Injured on the job and the owner refuses to pay treatment"]
+      }
+    },
+    {
+      "id": "workplace_harassment", "category": "work",
+      "canonical": { "bn": "অফিসে বস যৌন হয়রানি করছে, কোথায় অভিযোগ করব?", "en": "My boss is sexually harassing me at work. Where can I complain?" },
+      "questions": {
+        "bn": ["অফিসে সহকর্মী যৌন হয়রানি করছে", "কর্মস্থলে যৌন হয়রানির অভিযোগ কোথায় করব", "বস অশ্লীল মেসেজ পাঠায়"],
+        "banglish": ["office e boss harass kore", "kormosthole jouno hoyrani ovijog", "boss oshlil message pathay"],
+        "en": ["My supervisor harasses me at the office", "Where do I report sexual harassment at the workplace?", "A colleague sends me obscene messages at work"]
+      }
+    },
+    {
+      "id": "minimum_wage", "category": "work",
+      "canonical": { "bn": "গার্মেন্টসে ন্যূনতম মজুরির চেয়ে কম বেতন দিচ্ছে", "en": "The garment factory pays less than the minimum wage" },
+      "questions": {
+        "bn": ["ন্যূনতম মজুরির চেয়ে কম বেতন দেয়", "গার্মেন্টস শ্রমিকের সর্বনিম্ন বেতন কত", "গ্রেড অনুযায়ী বেতন দিচ্ছে না"],
+        "banglish": ["minimum wage er kom beton dey", "garments worker er minimum salary koto", "grade onujayi beton dicche na"],
+        "en": ["What is the minimum wage for garment workers?", "My factory pays below the minimum wage", "They are not paying the wage for my grade"]
+      }
+    },
+    {
+      "id": "expired_product", "category": "consumer", "flow": "consumer_fraud",
+      "canonical": { "bn": "দোকানদার মেয়াদোত্তীর্ণ খাবার বিক্রি করেছে, কোথায় অভিযোগ করব?", "en": "A shop sold me expired food. Where can I complain?" },
+      "questions": {
+        "bn": ["দোকানদার মেয়াদোত্তীর্ণ খাবার বিক্রি করেছে", "মেয়াদ শেষ হওয়া পণ্য বিক্রি করছে", "ফার্মেসি থেকে মেয়াদোত্তীর্ণ ওষুধ দিয়েছে", "ভোক্তা অধিকারে কিভাবে অভিযোগ করব"],
+        "banglish": ["dokandar meyad sesh khabar bikri korse", "meyad uttirno oshud dise pharmacy", "expire product becche dokane", "vokta odhikar e ovijog kivabe korbo"],
+        "en": ["The shop sold me expired food", "The pharmacy gave me expired medicine", "How do I file a consumer complaint?"]
+      }
+    },
+    {
+      "id": "overcharge_mrp", "category": "consumer",
+      "canonical": { "bn": "দোকানদার গায়ের মূল্যের চেয়ে বেশি দাম নিচ্ছে", "en": "The shop is charging more than the printed price (MRP)" },
+      "questions": {
+        "bn": ["গায়ের দামের চেয়ে বেশি দাম নিয়েছে", "এমআরপির চেয়ে বেশি টাকা নিচ্ছে", "সরকার নির্ধারিত দামের বেশি নিচ্ছে"],
+        "banglish": ["gayer damer theke beshi dam nise", "MRP er beshi taka nicche", "dokandar beshi dam rakhse"],
+        "en": ["The seller charged me above MRP", "Shop overcharging more than the printed price", "They charge more than the government fixed price"]
+      }
+    },
+    {
+      "id": "short_weight", "category": "consumer",
+      "canonical": { "bn": "দোকানে ওজনে কম দিয়েছে, কী করতে পারি?", "en": "The shop gave me less weight than I paid for. What can I do?" },
+      "questions": {
+        "bn": ["দোকানে ওজনে কম দিয়েছে", "মাপে কম দেয় বাজারে", "দাঁড়িপাল্লায় কারচুপি করে"],
+        "banglish": ["ojone kom dise dokane", "mape kom dey bazare", "daripalla te karchupi kore"],
+        "en": ["The shop gave me less weight", "The seller cheats on the scale", "I got less quantity than I paid for"]
+      }
+    },
+    {
+      "id": "online_not_delivered", "category": "consumer", "flow": "consumer_fraud",
+      "canonical": { "bn": "অনলাইনে অর্ডার দিয়ে টাকা দিলাম, পণ্য দেয়নি", "en": "I paid for an online order but the product was never delivered" },
+      "questions": {
+        "bn": ["অনলাইনে অর্ডার করে টাকা দিয়েছি, পণ্য পাইনি", "ফেসবুক পেজ থেকে অর্ডার করে প্রতারিত হয়েছি", "অনলাইন শপ টাকা ফেরত দিচ্ছে না"],
+        "banglish": ["online e order kore taka disi product pai nai", "facebook page theke order kore protarito", "online shop refund dicche na"],
+        "en": ["I paid online but never got the product", "The online seller is not refunding my money", "Cheated by a Facebook page after advance payment"]
+      }
+    },
+    {
+      "id": "wrong_product_online", "category": "consumer",
+      "canonical": { "bn": "অনলাইন শপ ভুল পণ্য পাঠিয়েছে, বদলে দিচ্ছে না", "en": "The online shop sent a different product and refuses to replace it" },
+      "questions": {
+        "bn": ["অনলাইনে ভুল পণ্য দিয়েছে", "ছবির সাথে পণ্যের মিল নেই, ফেরত নিচ্ছে না", "নষ্ট পণ্য পাঠিয়েছে, রিপ্লেস করছে না"],
+        "banglish": ["online e vul product dise", "chobir sathe product mile na return nicche na", "noshto product pathaise replace korche na"],
+        "en": ["The product I received is different from the picture", "They sent a damaged item and refuse to replace it", "Online shop sent the wrong size and won't take it back"]
+      }
+    },
+    {
+      "id": "adulterated_food", "category": "consumer",
+      "canonical": { "bn": "খাবারে ভেজাল মেশানো ছিল, কোথায় অভিযোগ করব?", "en": "The food I bought was adulterated. Where do I complain?" },
+      "questions": {
+        "bn": ["খাবারে ভেজাল মেশানো", "রেস্টুরেন্টের খাবার নষ্ট ছিল, অসুস্থ হয়েছি", "দুধে পানি মেশানো, ব্যবস্থা কী"],
+        "banglish": ["khabare vejal", "restaurant er khabar kharap chilo osustho hoisi", "dudhe pani mishay"],
+        "en": ["The restaurant served rotten food and I got sick", "The milk was mixed with water", "How do I report adulterated food?"]
+      }
+    },
+    {
+      "id": "consumer_reward", "category": "consumer",
+      "canonical": { "bn": "ভোক্তা অধিকারে অভিযোগ সফল হলে কি আমি টাকা পাব?", "en": "Do I get a reward if my consumer complaint succeeds?" },
+      "questions": {
+        "bn": ["ভোক্তা অভিযোগে জরিমানার টাকার ভাগ পাব?", "অভিযোগকারী কত শতাংশ পায়", "ভোক্তা অধিকারে অভিযোগ করলে লাভ কী"],
+        "banglish": ["vokta ovijog korle taka pabo", "ovijogkari koto percent pay", "jorimanar vag pabo ki"],
+        "en": ["How much of the fine does the complainant get?", "Is there any reward for consumer complaints?", "What do I gain by filing a consumer complaint?"]
+      }
+    },
+    {
+      "id": "dowry_violence", "category": "family", "flow": "dowry_violence",
+      "canonical": { "bn": "যৌতুকের জন্য স্বামী আমাকে মারধর করে, কী করব?", "en": "My husband beats me for dowry. What can I do?" },
+      "questions": {
+        "bn": ["যৌতুকের জন্য স্বামী মারধর করে", "শ্বশুরবাড়ির লোকজন যৌতুক চায় আর নির্যাতন করে", "স্বামী প্রতিদিন মারে, কোথায় যাব", "যৌতুক না দেওয়ায় বাড়ি থেকে বের করে দিয়েছে"],
+        "banglish": ["joutuk er jonno swami mare", "shoshur barir lok joutuk chay nirjaton kore", "swami protidin mare ki korbo", "joutuk na deyay bari theke ber kore dise"],
+        "en": ["My husband beats me for dowry", "My in-laws demand dowry and abuse me", "My husband hits me every day, where can I go?"]
+      }
+    },
+    {
+      "id": "domestic_protection", "category": "family",
+      "canonical": { "bn": "পারিবারিক নির্যাতনের শিকার, সুরক্ষা আদেশ চাই", "en": "I am a victim of domestic violence and want a protection order" },
+      "questions": {
+        "bn": ["পারিবারিক সহিংসতার জন্য সুরক্ষা আদেশ", "নির্যাতনকারী স্বামীকে বাড়ি থেকে দূরে রাখার আদেশ", "পারিবারিক নির্যাতনে আদালতের আদেশ কিভাবে পাব"],
+        "banglish": ["paribarik nirjaton suroksha adesh", "domestic violence protection order kivabe", "nirjatonkari ke dure rakhar adesh"],
+        "en": ["How do I get a protection order for domestic violence?", "Can the court stop my husband from coming near me?", "Domestic violence protection and residence order"]
+      }
+    },
+    {
+      "id": "maintenance_wife", "category": "family", "flow": "maintenance_dower",
+      "canonical": { "bn": "স্বামী খরচের টাকা দেয় না, ভরণপোষণ কিভাবে পাব?", "en": "My husband does not give me maintenance. How can I get it?" },
+      "questions": {
+        "bn": ["স্বামী খরচ দেয় না", "স্বামী ছেড়ে চলে গেছে, ভরণপোষণ পাব?", "স্বামী সন্তানের খরচ দিচ্ছে না", "খোরপোশের মামলা কোথায় করব"],
+        "banglish": ["swami khoroch dey na", "swami chere chole gese bhoronposhon pabo", "baccha r khoroch dicche na swami", "khorposh er mamla kothay"],
+        "en": ["My husband left and isn't giving money for our child", "How do I claim maintenance from my husband?", "Where do I file a maintenance case?"]
+      }
+    },
+    {
+      "id": "dower_unpaid", "category": "family", "flow": "maintenance_dower",
+      "canonical": { "bn": "দেনমোহরের টাকা পাইনি, কোথায় মামলা করব?", "en": "I have not received my dower (mohr). Where can I file a case?" },
+      "questions": {
+        "bn": ["দেনমোহর দিচ্ছে না", "তালাকের পর দেনমোহর পাইনি", "কাবিনের টাকা আদায় করব কিভাবে"],
+        "banglish": ["denmohor dicche na", "talak er por mohr pai nai", "kabin er taka kivabe adai korbo"],
+        "en": ["My husband has not paid my dower", "I did not get my mohr after divorce", "How do I recover the kabin amount?"]
+      }
+    },
+    {
+      "id": "second_marriage", "category": "family",
+      "canonical": { "bn": "স্বামী আমার অনুমতি ছাড়া দ্বিতীয় বিয়ে করেছে", "en": "My husband married again without my permission" },
+      "questions": {
+        "bn": ["স্বামী গোপনে আরেকটা বিয়ে করেছে", "অনুমতি ছাড়া দ্বিতীয় বিয়ে কি অপরাধ", "স্বামী আবার বিয়ে করতে চায়"],
+        "banglish": ["swami gopone arekta biye korse", "onumoti chara 2nd biye oporadh ki", "swami abar biye korte chay"],
+        "en": ["My husband secretly married another woman", "Is a second marriage without the first wife's consent a crime?", "My husband wants to marry again"]
+      }
+    },
+    {
+      "id": "talaq_process", "category": "family",
+      "canonical": { "bn": "স্বামী মুখে তিন তালাক বলেছে, এতে কি তালাক হয়ে গেছে?", "en": "My husband said talaq three times verbally. Is the divorce valid?" },
+      "questions": {
+        "bn": ["মুখে তালাক দিলে কি তালাক হয়", "তালাকের নোটিশ কোথায় পাঠাতে হয়", "স্ত্রী কিভাবে তালাক দিতে পারে"],
+        "banglish": ["mukhe talak dile ki talak hoy", "talak er notice kothay pathate hoy", "stri kivabe talak dite pare"],
+        "en": ["Is verbal triple talaq valid in Bangladesh?", "How does a wife divorce her husband?", "Where is the talaq notice sent?"]
+      }
+    },
+    {
+      "id": "child_custody", "category": "family",
+      "canonical": { "bn": "তালাকের পর সন্তানের হেফাজত কে পাবে?", "en": "Who gets custody of the children after divorce?" },
+      "questions": {
+        "bn": ["বাচ্চা কার কাছে থাকবে তালাকের পর", "স্বামী বাচ্চা নিয়ে গেছে, ফেরত পাব কিভাবে", "মা কত বছর পর্যন্ত সন্তান রাখতে পারে"],
+        "banglish": ["talak er por baccha kar kache thakbe", "swami baccha niye gese ferot pabo", "ma koto bochor porjonto baccha rakhte pare"],
+        "en": ["Who keeps the child after divorce?", "My husband took our child away", "Until what age can a mother keep custody?"]
+      }
+    },
+    {
+      "id": "child_marriage", "category": "family",
+      "canonical": { "bn": "১৪ বছরের মেয়ের বিয়ে দিচ্ছে, কীভাবে থামাব?", "en": "A 14-year-old girl is being married off. How do I stop it?" },
+      "questions": {
+        "bn": ["বাল্যবিবাহ কিভাবে থামাব", "পাশের বাড়িতে নাবালিকা মেয়ের বিয়ে হচ্ছে", "বাল্যবিয়ের খবর কোথায় দেব"],
+        "banglish": ["balyo biye kivabe thamabo", "pasher barite nabalika meyer biye", "child marriage er khobor kothay dibo"],
+        "en": ["How do I stop a child marriage?", "My neighbour is marrying off their 15-year-old daughter", "Where do I report a child marriage?"]
+      }
+    },
+    {
+      "id": "parents_maintenance", "category": "family",
+      "canonical": { "bn": "ছেলে বাবা-মায়ের ভরণপোষণ দেয় না, কী করা যায়?", "en": "My son does not support us, his elderly parents. What can we do?" },
+      "questions": {
+        "bn": ["বৃদ্ধ বাবা-মাকে ছেলেরা খাবার দেয় না", "সন্তান বাবা-মায়ের খোঁজ নেয় না", "পিতা-মাতার ভরণপোষণ আইন"],
+        "banglish": ["chele baba ma ke khoroch dey na", "baba ma ke dekhe na chele", "pita mata r bhoronposhon ain"],
+        "en": ["My children do not look after us in old age", "Can parents claim maintenance from their son?", "Parents maintenance law in Bangladesh"]
+      }
+    },
+    {
+      "id": "land_grabbing", "category": "land", "flow": "land_grabbing",
+      "canonical": { "bn": "প্রভাবশালী লোক জোর করে আমাদের জমি দখল করে নিচ্ছে", "en": "A powerful person is forcibly grabbing our land" },
+      "questions": {
+        "bn": ["চাচা আমাদের জমি দখল করতে চাইছে", "জোর করে জমি দখল করেছে", "জমিতে ঘর তুলে দখল করে নিয়েছে", "ভূমিদস্যু জমি দখল করেছে, থানা কী করবে"],
+        "banglish": ["chacha amader jomi dokhol korte chay", "jor kore jomi dokhol korse", "jomite ghor tule dokhol nise", "vumi dossu jomi dokhol korse"],
+        "en": ["Someone has illegally occupied my land", "My relatives are grabbing our ancestral land by force", "A local leader built a house on our plot"]
+      }
+    },
+    {
+      "id": "mutation", "category": "land",
+      "canonical": { "bn": "বাবা মারা গেছেন, জমির নামজারি কীভাবে করব?", "en": "My father died. How do I get the land mutated into my name?" },
+      "questions": {
+        "bn": ["জমির নামজারি কিভাবে করব", "জমি কেনার পর খারিজ করতে কী লাগে", "অনলাইনে নামজারি আবেদন", "নামজারির ফি কত"],
+        "banglish": ["jomir namjari kivabe korbo", "jomi kinar por kharij", "online e namjari abedon", "namjari fee koto"],
+        "en": ["How do I get my father's land in my name?", "How do I apply for mutation online?", "What is the fee for land mutation?"]
+      }
+    },
+    {
+      "id": "inheritance_share", "category": "land",
+      "canonical": { "bn": "বাবার সম্পত্তিতে মেয়েরা কত অংশ পায়?", "en": "How much share do daughters get in their father's property?" },
+      "questions": {
+        "bn": ["ভাইয়েরা পৈতৃক সম্পত্তি ভাগ করে দিতে চায় না", "মুসলিম উত্তরাধিকার আইনে বোনের অংশ", "বাবা মারা যাওয়ার পর সম্পত্তি কিভাবে ভাগ হবে"],
+        "banglish": ["vai ra boner vag dite chay na", "baba r sompottite meyer ongsho koto", "uttoradhikar e sompotti kivabe vag hobe"],
+        "en": ["My brothers refuse to give my share of inheritance", "How is property divided after the father dies?", "What share does a wife get from her husband's property?"]
+      }
+    },
+    {
+      "id": "partition_suit", "category": "land",
+      "canonical": { "bn": "যৌথ জমি ভাগ করতে চাই, বাকিরা রাজি না", "en": "I want to partition jointly owned land but the others refuse" },
+      "questions": {
+        "bn": ["যৌথ সম্পত্তি বণ্টনের মামলা", "শরিকরা জমি ভাগ করতে রাজি না", "বাটোয়ারা মামলা কিভাবে করব"],
+        "banglish": ["joutho jomi vag korte chai", "shorik ra jomi vag korte raji na", "batoara mamla kivabe"],
+        "en": ["How do I file a partition suit?", "Co-owners will not agree to divide the land", "Dividing joint family land through court"]
+      }
+    },
+    {
+      "id": "rent_eviction", "category": "land",
+      "canonical": { "bn": "বাড়িওয়ালা হঠাৎ বাসা ছেড়ে দিতে বলছে", "en": "My landlord suddenly told me to vacate the flat" },
+      "questions": {
+        "bn": ["বাড়িওয়ালা নোটিশ ছাড়া উঠিয়ে দিচ্ছে", "ভাড়া বাড়িয়েছে না দিলে বের করে দেবে বলছে", "বাড়িওয়ালা ভাড়া নিচ্ছে না, উচ্ছেদ করতে চায়"],
+        "banglish": ["bariwala hotat basa charte bolse", "bari bhara barai dise na dile ber kore dibe", "barioala bhara nicche na uched korte chay"],
+        "en": ["My landlord is evicting me without notice", "The house owner is threatening to throw my things out if I don't vacate", "My landlord increased the rent twice this year"]
+      }
+    },
+    {
+      "id": "rent_advance_receipt", "category": "land",
+      "canonical": { "bn": "বাড়িওয়ালা ছয় মাসের অগ্রিম ভাড়া চাইছে, এটা কি বৈধ?", "en": "My landlord wants six months' rent in advance. Is that legal?" },
+      "questions": {
+        "bn": ["অগ্রিম কত মাসের ভাড়া নিতে পারে", "বাড়িওয়ালা ভাড়ার রসিদ দেয় না", "অ্যাডভান্সের টাকা ফেরত দিচ্ছে না"],
+        "banglish": ["advance koto masher bhara nite pare", "barioala bharar roshid dey na", "advance er taka ferot dicche na"],
+        "en": ["How much advance rent can a landlord take?", "Landlord does not give a rent receipt", "Landlord will not return my advance"]
+      }
+    },
+    {
+      "id": "boundary_dispute", "category": "land",
+      "canonical": { "bn": "প্রতিবেশী আমার জমির সীমানায় দেয়াল তুলেছে", "en": "My neighbour built a wall on my side of the boundary" },
+      "questions": {
+        "bn": ["সীমানা নিয়ে প্রতিবেশীর সাথে বিরোধ", "জমি মাপজোখ করে সীমানা ঠিক করব কিভাবে", "প্রতিবেশী আমার রাস্তা বন্ধ করে দিয়েছে"],
+        "banglish": ["shimana niye protibeshi r sathe jhamela", "jomi map kore shimana thik korbo", "protibeshi amar rasta bondho kore dise"],
+        "en": ["Boundary dispute with my neighbour", "My neighbour blocked the path to my house", "How do I get the land measured to settle the boundary?"]
+      }
+    },
+    {
+      "id": "forged_deed", "category": "land",
+      "canonical": { "bn": "জাল দলিল করে আমার জমি অন্যের নামে বিক্রি করেছে", "en": "Someone sold my land using a forged deed" },
+      "questions": {
+        "bn": ["ভুয়া দলিল দিয়ে জমি বিক্রি", "একই জমি দুইজনের কাছে বিক্রি করেছে", "জমি কেনার আগে কী যাচাই করব"],
+        "banglish": ["jal dolil kore jomi bikri korse", "ek jomi duijon ke bikri korse", "jomi kinar age ki jachai korbo"],
+        "en": ["My land was sold with a fake deed", "The seller sold the same plot to two buyers", "What should I check before buying land?"]
+      }
+    },
+    {
+      "id": "theft_gd", "category": "threats", "flow": "theft_loss_gd",
+      "canonical": { "bn": "আমার মোটরসাইকেল চুরি হয়েছে, থানায় কী করব?", "en": "My motorbike was stolen. What should I do at the police station?" },
+      "questions": {
+        "bn": ["বাইক চুরি হয়েছে", "ছিনতাইকারী আমার ব্যাগ নিয়ে গেছে", "বাসায় চুরি হয়েছে, মামলা করব কিভাবে", "চুরির জন্য জিডি না মামলা"],
+        "banglish": ["amar bike churi hoise", "chintaikari amar bag niye gese", "basay churi hoise mamla kivabe", "churi hole GD na mamla"],
+        "en": ["Someone stole my motorbike", "Someone broke into my house at night and took things", "My bag was snatched on the street"]
+      }
+    },
+    {
+      "id": "lost_phone_nid_gd", "category": "threats", "flow": "theft_loss_gd",
+      "canonical": { "bn": "মোবাইল ফোন হারিয়ে গেছে, জিডি কীভাবে করব?", "en": "I lost my mobile phone. How do I file a GD?" },
+      "questions": {
+        "bn": ["ফোন হারিয়েছি, জিডি করব কিভাবে", "হারানো জাতীয় পরিচয়পত্রের জন্য জিডি কিভাবে করব", "অনলাইনে জিডি করা যায়?", "সিম কার্ড হারালে কী করব"],
+        "banglish": ["phone hariye gese GD korbo kivabe", "NID hariye gese GD", "online e GD kora jay", "sim hariye gele ki korbo"],
+        "en": ["I lost my phone, how do I file a GD?", "How do I report a lost NID card?", "Can I file a GD online?"]
+      }
+    },
+    {
+      "id": "assault_beaten", "category": "threats",
+      "canonical": { "bn": "প্রতিবেশী আমাকে মেরেছে, মামলা করব কিভাবে?", "en": "My neighbour beat me. How do I file a case?" },
+      "questions": {
+        "bn": ["প্রতিবেশী আমাকে মেরেছে", "রাস্তায় কয়েকজন মারধর করেছে", "মারামারিতে আহত হয়েছি, মেডিকেল সার্টিফিকেট লাগবে?"],
+        "banglish": ["protibeshi amake marse", "rastay kojon mardhor korse", "maramari te ahot hoisi medical certificate lagbe"],
+        "en": ["Someone attacked me on the road", "My neighbour beat me badly", "Do I need a medical certificate to file an assault case?"]
+      }
+    },
+    {
+      "id": "death_threat", "category": "threats",
+      "canonical": { "bn": "একজন আমাকে খুন করার হুমকি দিচ্ছে, কী করব?", "en": "Someone is threatening to kill me. What should I do?" },
+      "questions": {
+        "bn": ["একজন আমাকে খুন করার হুমকি দিচ্ছে", "প্রাণনাশের হুমকি পাচ্ছি", "এলাকার লোক ভয় দেখাচ্ছে মেরে ফেলবে"],
+        "banglish": ["ekjon amake mere felar humki dicche", "pran nasher humki pacchi", "elakar lok voy dekhay mere felbe"],
+        "en": ["Someone is threatening to kill me", "I am getting death threats", "A local thug says he will hurt my family"]
+      }
+    },
+    {
+      "id": "eve_teasing", "category": "threats",
+      "canonical": { "bn": "রাস্তায় কিছু ছেলে মেয়েদের উত্যক্ত করে, কী করা যায়?", "en": "Some boys harass girls on the street. What can be done?" },
+      "questions": {
+        "bn": ["স্কুলে যাওয়ার পথে ছেলেরা উত্যক্ত করে", "ইভটিজিং এর বিরুদ্ধে কোথায় অভিযোগ", "একজন প্রতিদিন পিছু নেয়"],
+        "banglish": ["school e jawar pothe chele ra uttokto kore", "eve teasing er biruddhe ovijog", "ekjon protidin pichu ney"],
+        "en": ["Boys tease my daughter on the way to school", "Someone follows me every day", "Where do I report eve teasing?"]
+      }
+    },
+    {
+      "id": "cheque_bounce", "category": "threats", "flow": "cheque_bounce",
+      "canonical": { "bn": "একজন আমাকে চেক দিয়েছিল, ব্যাংকে চেক ডিজঅনার হয়েছে, কী করব?", "en": "A cheque someone gave me bounced. What can I do?" },
+      "questions": {
+        "bn": ["চেক ডিজঅনার হয়েছে", "চেক বাউন্স মামলা কিভাবে করব", "পাওনা টাকার চেক দিয়েছিল, ব্যাংকে টাকা নেই"],
+        "banglish": ["check dishonour hoise", "check bounce mamla kivabe", "paona takar check dise bank e taka nai"],
+        "en": ["The cheque I got bounced", "How do I file a cheque dishonour case?", "What notice must I send after a cheque bounces?"]
+      }
+    },
+    {
+      "id": "loan_not_returned", "category": "threats",
+      "canonical": { "bn": "ধার দেওয়া টাকা ফেরত দিচ্ছে না, কী করব?", "en": "Someone borrowed money from me and will not return it" },
+      "questions": {
+        "bn": ["ধারের টাকা ফেরত দিচ্ছে না", "লিখিত ছাড়া টাকা ধার দিয়েছিলাম, ফেরত পাব?", "পাওনা টাকা আদায়ের মামলা"],
+        "banglish": ["dhar er taka ferot dicche na", "likhito chara taka dhar disilam", "paona taka adayer mamla"],
+        "en": ["A friend borrowed money and won't pay back", "How do I recover a personal loan through court?", "I lent money without any paper, can I get it back?"]
+      }
+    },
+    {
+      "id": "job_fraud", "category": "threats",
+      "canonical": { "bn": "চাকরি দেওয়ার কথা বলে টাকা নিয়ে প্রতারণা করেছে", "en": "A man took money promising me a job and disappeared" },
+      "questions": {
+        "bn": ["চাকরি দেওয়ার নামে টাকা নিয়ে উধাও", "বিদেশে পাঠানোর কথা বলে টাকা নিয়েছে", "দালাল ভিসার নামে প্রতারণা করেছে"],
+        "banglish": ["chakri debe bole taka niye palaise", "bideshe pathanor kotha bole taka nise", "dalal visa r name protarona korse"],
+        "en": ["A man took money from me promising a job abroad and disappeared", "An agent cheated me with a fake visa", "I paid for a job that never existed"]
+      }
+    },
+    {
+      "id": "cyber_blackmail", "category": "digital", "flow": "cyber_blackmail",
+      "canonical": { "bn": "একজন আমার ব্যক্তিগত ছবি ছড়িয়ে দেওয়ার হুমকি দিয়ে টাকা চাইছে", "en": "Someone is threatening to post my private photos unless I pay" },
+      "questions": {
+        "bn": ["একজন আমার ছবি ছড়িয়ে দেওয়ার হুমকি দিচ্ছে", "ব্যক্তিগত ভিডিও দিয়ে ব্ল্যাকমেইল করছে", "এডিট করা ছবি ফেসবুকে দিয়েছে", "প্রাক্তন প্রেমিক ছবি ভাইরাল করার হুমকি দেয়"],
+        "banglish": ["amar chobi chere debar humki dicche", "private video diye blackmail korche", "edit kora chobi facebook e dise", "ex boyfriend chobi viral korar humki dey"],
+        "en": ["Someone is blackmailing me with private photos", "My ex threatens to leak our videos", "Someone posted edited photos of me on Facebook"]
+      }
+    },
+    {
+      "id": "facebook_hacked", "category": "digital",
+      "canonical": { "bn": "আমার ফেসবুক আইডি হ্যাক হয়েছে, কী করব?", "en": "My Facebook account was hacked. What should I do?" },
+      "questions": {
+        "bn": ["ফেসবুক আইডি হ্যাক হয়েছে", "হ্যাকার আমার আইডি থেকে টাকা চাইছে বন্ধুদের কাছে", "ইমেইল হ্যাক হয়েছে"],
+        "banglish": ["amar fb id hack hoise", "hacker amar id theke taka chay", "email hack hoise ki korbo"],
+        "en": ["My Facebook account was hacked", "A hacker is asking my friends for money from my account", "My email got hacked"]
+      }
+    },
+    {
+      "id": "fake_profile", "category": "digital",
+      "canonical": { "bn": "কেউ আমার নামে ভুয়া ফেসবুক আইডি খুলেছে", "en": "Someone made a fake Facebook profile in my name" },
+      "questions": {
+        "bn": ["আমার নামে ফেক আইডি", "ভুয়া আইডি দিয়ে আমার নামে বাজে পোস্ট দিচ্ছে", "ফেসবুকে মানহানিকর পোস্ট দিয়েছে"],
+        "banglish": ["amar name fake id khulse", "fake id diye baje post dicche", "facebook e manhanikor post dise"],
+        "en": ["Someone created a fake account using my photos", "A fake profile is posting bad things in my name", "Someone defamed me on Facebook"]
+      }
+    },
+    {
+      "id": "bkash_fraud", "category": "digital",
+      "canonical": { "bn": "বিকাশে প্রতারণা করে টাকা নিয়ে গেছে, কী করব?", "en": "I was cheated on bKash and lost money. What should I do?" },
+      "questions": {
+        "bn": ["বিকাশে প্রতারণা করে টাকা নিয়ে গেছে", "ওটিপি দিয়ে দিয়েছি, অ্যাকাউন্ট থেকে টাকা চলে গেছে", "নগদ অ্যাকাউন্টে ভুল নম্বরে টাকা চলে গেছে"],
+        "banglish": ["bkash e protarona kore taka nise", "OTP diye disi account theke taka gese", "nagad e vul number e taka gese"],
+        "en": ["I was cheated on bKash by someone pretending to be from the company", "I shared my OTP and lost my money", "Money sent to a wrong mobile banking number"]
+      }
+    },
+    {
+      "id": "harassing_calls", "category": "digital",
+      "canonical": { "bn": "অচেনা নম্বর থেকে বারবার ফোন করে গালিগালাজ করে", "en": "An unknown number keeps calling and abusing me" },
+      "questions": {
+        "bn": ["অচেনা নম্বর থেকে ফোন করে বিরক্ত করে", "ফোনে অশ্লীল কথা বলে", "এসএমএস দিয়ে হুমকি দিচ্ছে"],
+        "banglish": ["ochena number theke phone kore gali dey", "phone e oshlil kotha bole", "SMS diye humki dicche"],
+        "en": ["Someone keeps calling me and using abusive language", "I get obscene calls from an unknown number", "I receive threatening SMS"]
+      }
+    },
+    {
+      "id": "arrest_no_warrant", "category": "rights", "flow": "arrest_bail",
+      "canonical": { "bn": "পুলিশ ওয়ারেন্ট ছাড়া আমার ভাইকে ধরে নিয়ে গেছে, কী করব?", "en": "Police took my brother without a warrant. What can we do?" },
+      "questions": {
+        "bn": ["পুলিশ ওয়ারেন্ট ছাড়া ধরে নিয়ে গেছে", "গ্রেপ্তারের পর কত ঘণ্টার মধ্যে আদালতে নিতে হবে", "পুলিশ রিমান্ডে নিয়েছে, কী অধিকার আছে", "রাতে পুলিশ তুলে নিয়ে গেছে, থানা বলছে না"],
+        "banglish": ["police warrant chara dhore niye gese", "greftar er por koto ghontay court e nite hoy", "police remand e nise ki odhikar", "rate police tule niye gese thana bolche na"],
+        "en": ["Police took my son yesterday without any warrant", "How long can police hold someone before court?", "My cousin is being held illegally, can the High Court order his release?"]
+      }
+    },
+    {
+      "id": "bail", "category": "rights", "flow": "arrest_bail",
+      "canonical": { "bn": "আমার স্বামীকে গ্রেপ্তার করেছে, জামিন কীভাবে হবে?", "en": "My husband was arrested. How does bail work?" },
+      "questions": {
+        "bn": ["জামিনের আবেদন কিভাবে করব", "জামিনযোগ্য অপরাধে জামিন পাওয়া যায়?", "জামিনের জন্য কী কাগজ লাগে"],
+        "banglish": ["jamin er abedon kivabe", "jaminjoggo oporadhe jamin pawa jay", "jamin er jonno ki kagoj lage"],
+        "en": ["How do I apply for bail?", "Is bail a right for a bailable offence?", "What happens at a bail hearing?"]
+      }
+    },
+    {
+      "id": "police_refuse_case", "category": "rights",
+      "canonical": { "bn": "থানা আমার মামলা নিচ্ছে না, কী করব?", "en": "The police refused to take my complaint at the thana. What can I do?" },
+      "questions": {
+        "bn": ["থানা মামলা নিচ্ছে না", "পুলিশ জিডি নিতে চাইছে না", "ওসি অভিযোগ নিচ্ছে না, টাকা চাইছে"],
+        "banglish": ["thana mamla nicche na", "police GD nite chay na", "OC ovijog nicche na taka chay"],
+        "en": ["The police refused to take my complaint", "Police will not register my case", "The officer asked for a bribe to take my FIR"]
+      }
+    },
+    {
+      "id": "legal_aid", "category": "rights",
+      "canonical": { "bn": "মামলা চালানোর টাকা নেই, সরকারি আইনজীবী পাব?", "en": "I cannot afford a lawyer. Can I get a free government lawyer?" },
+      "questions": {
+        "bn": ["বিনামূল্যে আইনি সহায়তা কোথায় পাব", "লিগ্যাল এইডের জন্য আবেদন কিভাবে", "গরিব মানুষ উকিল পাবে কিভাবে"],
+        "banglish": ["free te ukil pabo kivabe", "legal aid er abedon", "taka nai mamla chalabo kivabe"],
+        "en": ["How do I get free legal aid?", "Is there a free legal helpline in Bangladesh?", "Who qualifies for a government lawyer?"]
+      }
+    },
+    {
+      "id": "rti_request", "category": "rights",
+      "canonical": { "bn": "সরকারি অফিস থেকে তথ্য চাইতে পারি কিভাবে?", "en": "How can I request information from a government office?" },
+      "questions": {
+        "bn": ["তথ্য অধিকার আইনে আবেদন", "সরকারি প্রকল্পের হিসাব জানতে চাই", "তথ্য দিচ্ছে না, আপিল কোথায়"],
+        "banglish": ["tottho odhikar ain e abedon", "sorkari prokolper hishab jante chai", "tottho dicche na appeal kothay"],
+        "en": ["How do I file an RTI application?", "Can I ask a government office for information about a road project?", "The office did not answer my information request"]
+      }
+    },
+    {
+      "id": "custodial_torture", "category": "rights",
+      "canonical": { "bn": "পুলিশ হেফাজতে আমার ভাইকে নির্যাতন করেছে", "en": "My brother was tortured in police custody" },
+      "questions": {
+        "bn": ["থানায় মারধর করেছে", "রিমান্ডে নির্যাতন হলে কী করব", "পুলিশ নির্যাতনের বিরুদ্ধে মামলা"],
+        "banglish": ["thanay mardhor korse", "remand e nirjaton hole ki korbo", "police nirjaton er biruddhe mamla"],
+        "en": ["Police beat my brother in custody", "What can I do about torture in remand?", "How do I complain against police torture?"]
+      }
+    },
+    {
+      "id": "bribe_government_service", "category": "rights",
+      "canonical": { "bn": "সরকারি অফিসে কাজ করাতে ঘুষ চাইছে, কোথায় অভিযোগ করব?", "en": "A government office is demanding a bribe. Where can I complain?" },
+      "questions": {
+        "bn": ["পাসপোর্ট অফিসে ঘুষ চাইছে", "ভূমি অফিসে টাকা ছাড়া কাজ হয় না", "দুর্নীতির অভিযোগ কোথায় করব"],
+        "banglish": ["passport office e ghush chay", "vumi office e taka chara kaj hoy na", "durniti r ovijog kothay"],
+        "en": ["Officials demand bribes for my passport", "Where do I report corruption?", "The land office will not work without a bribe"]
+      }
+    }
+  ],
+  "followUps": {
+    "flows": ["unpaid_wages", "termination", "theft_loss_gd", "land_grabbing", "dowry_violence", "maintenance_dower", "cyber_blackmail", "consumer_fraud", "cheque_bounce", "arrest_bail"],
+    "types": [
+      {
+        "id": "papers",
+        "canonical": { "bn": "এর জন্য কী কী কাগজপত্র লাগবে?", "en": "What papers or documents do I need for this?" },
+        "questions": {
+          "bn": ["কী কী কাগজ লাগবে?", "কোন ডকুমেন্ট নিয়ে যেতে হবে", "প্রমাণ হিসেবে কী রাখব"],
+          "banglish": ["ki ki kagoj lagbe", "kon document niye jete hobe", "proman hisebe ki rakhbo"],
+          "en": ["What documents do I need?", "What proof should I keep?", "Which papers should I bring?"]
+        }
+      },
+      {
+        "id": "police_refuse",
+        "canonical": { "bn": "থানা যদি অভিযোগ নিতে না চায় তাহলে কী করব?", "en": "What if the police refuse to take my complaint?" },
+        "questions": {
+          "bn": ["পুলিশ যদি মামলা না নেয়?", "থানা অভিযোগ নিতে না চাইলে", "পুলিশ সাহায্য না করলে কোথায় যাব"],
+          "banglish": ["police jodi mamla na ney", "thana ovijog nite na chaile", "police help na korle kothay jabo"],
+          "en": ["What if the police refuse?", "Police won't take the case, what now?", "Where do I go if the thana does not help?"]
+        }
+      },
+      {
+        "id": "how_long",
+        "canonical": { "bn": "এতে কত সময় লাগবে, কোনো সময়সীমা আছে কি?", "en": "How long will this take, and is there a deadline?" },
+        "questions": {
+          "bn": ["কত দিন লাগবে?", "কতদিনের মধ্যে অভিযোগ করতে হবে", "সময়সীমা কত"],
+          "banglish": ["koto din lagbe", "koto diner moddhe ovijog korte hobe", "somoy shima koto"],
+          "en": ["How long does it take?", "Is there a time limit to file?", "What is the deadline?"]
+        }
+      },
+      {
+        "id": "cost",
+        "canonical": { "bn": "এতে কত খরচ হবে?", "en": "How much will this cost?" },
+        "questions": {
+          "bn": ["খরচ কত হবে?", "কোনো ফি লাগে কি", "টাকা ছাড়া করা যায়?"],
+          "banglish": ["khoroch koto hobe", "kono fee lage ki", "taka chara kora jay"],
+          "en": ["How much does it cost?", "Is there any fee?", "Can I do it for free?"]
+        }
+      },
+      {
+        "id": "lawyer",
+        "canonical": { "bn": "এর জন্য কি উকিল লাগবে?", "en": "Do I need a lawyer for this?" },
+        "questions": {
+          "bn": ["উকিল লাগবে কি?", "আইনজীবী ছাড়া নিজে করা যায়?", "উকিল কোথায় পাব"],
+          "banglish": ["ukil lagbe ki", "nije kora jay ukil chara", "ukil kothay pabo"],
+          "en": ["Do I need a lawyer?", "Can I do this without a lawyer?", "Where can I find a lawyer?"]
+        }
+      }
+    ]
+  }
+}
