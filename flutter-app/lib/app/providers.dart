@@ -4,6 +4,7 @@ import '../core/services/saved_conversation_service.dart';
 import '../data/local/bundled_pack_repository.dart';
 import '../data/local/local_draft_repository.dart';
 import '../data/local/local_settings_repository.dart';
+import '../data/remote/answer_regenerator.dart';
 import '../data/remote/catalog_source_repository.dart';
 import '../data/remote/cloud_history_repository.dart';
 import '../data/remote/online_answer_repository.dart';
@@ -32,6 +33,10 @@ import '../domain/repositories/source_repository.dart';
 // Defaults are the REAL implementations. Demo fixtures exist only in lib/app/dev_overrides.dart,
 // which only lib/main_dev.dart imports (enforced by test/release_wiring_test.dart).
 final apiClientProvider = Provider<OnlineApiClient>((ref) => OnlineApiClient());
+
+/// "Show in the other language" for an answer, through the website (see AnswerRegenerator).
+final answerRegeneratorProvider =
+    Provider<AnswerRegenerator>((ref) => AnswerRegenerator(ref.watch(apiClientProvider)));
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return OnlineAuthRepository(ref.watch(apiClientProvider));

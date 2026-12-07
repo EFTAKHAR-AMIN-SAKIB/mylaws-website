@@ -655,6 +655,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap an answer'**
   String get guidedOptionsLabel;
+
+  /// Shown when the answer could not be rewritten in Bangla (offline or service unavailable)
+  ///
+  /// In en, this message translates to:
+  /// **'This answer could not be shown in Bangla without the internet. Connect and tap again.'**
+  String get translateNeedsInternet;
+
+  /// Shown when the answer could not be rewritten in English (offline or service unavailable)
+  ///
+  /// In en, this message translates to:
+  /// **'This answer could not be shown in English without the internet. Connect and tap again.'**
+  String get translateNeedsInternetToEnglish;
 }
 
 class _AppLocalizationsDelegate

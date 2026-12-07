@@ -139,5 +139,13 @@
   },
   "@guidedOptionsLabel": {
     "description": "Screen-reader hint for the clarifying answer chips"
+  },
+  "translateNeedsInternet": "This answer could not be shown in Bangla without the internet. Connect and tap again.",
+  "@translateNeedsInternet": {
+    "description": "Shown when the answer could not be rewritten in Bangla (offline or service unavailable)"
+  },
+  "translateNeedsInternetToEnglish": "This answer could not be shown in English without the internet. Connect and tap again.",
+  "@translateNeedsInternetToEnglish": {
+    "description": "Shown when the answer could not be rewritten in English (offline or service unavailable)"
   }
 }

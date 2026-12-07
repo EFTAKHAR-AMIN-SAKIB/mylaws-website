@@ -311,4 +311,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get guidedOptionsLabel => 'একটি উত্তর বেছে নিন';
+
+  @override
+  String get translateNeedsInternet =>
+      'ইন্টারনেট ছাড়া এই উত্তরটি বাংলায় দেখানো যায়নি। ইন্টারনেট চালু করে আবার চাপুন।';
+
+  @override
+  String get translateNeedsInternetToEnglish =>
+      'ইন্টারনেট ছাড়া এই উত্তরটি ইংরেজিতে দেখানো যায়নি। ইন্টারনেট চালু করে আবার চাপুন।';
 }

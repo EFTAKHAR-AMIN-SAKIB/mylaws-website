@@ -7,12 +7,14 @@ import '../../core/services/legal_translation_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/digits.dart';
 import '../../core/widgets/source_chip.dart';
+import '../../data/remote/answer_regenerator.dart';
 import '../../domain/models/answer_response.dart';
 import '../../domain/models/checklist_step.dart';
 import '../../domain/models/draft_document.dart';
 import '../../domain/models/fact.dart';
 import '../checklist/checklist_step_tile.dart';
 import '../drafts/draft_editor_screen.dart';
+import '../../l10n/app_localizations.dart';
 import 'answer_notices.dart';
 
 /// Unified Legal Answer Card
@@ -30,6 +32,9 @@ class AnswerCard extends StatefulWidget {
   final bool animate;
   /// Show digits in Bangla text as ১২৩ (Settings); English text always keeps 123.
   final bool banglaNumerals;
+  /// Rewrites this answer in the other language on the server (true: into Bangla); null when it could
+  /// not. Without it, only texts the on-device dictionary knows are switched.
+  final Future<RegeneratedAnswer?> Function(bool toBangla)? onRegenerate;
 
   const AnswerCard({
     super.key,
@@ -39,6 +44,7 @@ class AnswerCard extends StatefulWidget {
     this.onPrepareDraft,
     this.animate = false,
     this.banglaNumerals = false,
+    this.onRegenerate,
   });
 
   @override
@@ -49,6 +55,7 @@ class _AnswerCardState extends State<AnswerCard> {
   late bool _isBangla;
   late final bool _isOriginalBangla;
   bool _isTranslating = false;
+  bool _altFromServer = false;
 
   // Typewriter streaming state
   bool _isTypingComplete = true;
@@ -134,11 +141,15 @@ class _AnswerCardState extends State<AnswerCard> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.isBangla != widget.isBangla && widget.isBangla != _isBangla) {
       _skipTypewriter();
-      _toggleLanguage();
+      _toggleLanguage(useServer: false);
     }
     if (oldWidget.response.answerId != widget.response.answerId) {
       _sourcesExpanded = false;
       _checklistExpanded = false;
+      _altFromServer = false;
+      _altMeaning = _altUnderstanding = _altWhatToDoNext = _altHeading = _altIssueTitle = null;
+      _altDraftTitle = _altDraftDesc = null;
+      _altRights = _altChecklist = null;
       _completedStepIds.clear();
       for (final s in widget.response.checklist) {
         if (s.completed) _completedStepIds.add(s.id);
@@ -165,108 +176,78 @@ class _AnswerCardState extends State<AnswerCard> {
     widget.onChecklistToggled?.call(stepId);
   }
 
-  Future<void> _toggleLanguage() async {
+  /// Shows the answer in the other language.
+  ///
+  /// The answer is rewritten by the website from the same verified provisions ([AnswerCard.onRegenerate],
+  /// as on the website), so a real answer comes back whole in the other language. Offline, only texts
+  /// the on-device dictionary knows in full are swapped; nothing is ever word-swapped into half Bangla,
+  /// half English: what cannot be translated stays as written, and the citizen is told why.
+  ///
+  /// [useServer] is false when the whole app's language changes: that must not send one request (and
+  /// spend one daily question) per answer on screen.
+  Future<void> _toggleLanguage({bool useServer = true}) async {
     if (_isTranslating) return;
-    HapticFeedback.selectionClick();
     final targetToBangla = !_isBangla;
 
-    setState(() {
-      _isTranslating = true;
-    });
-
-    try {
-      final ple = widget.response.plainLanguageExplanation;
-      final rawMeaning = ple?.meaning ??
-          (widget.response.explanation.isNotEmpty
-              ? widget.response.explanation.map((e) => e.text).join('\n\n')
-              : '');
-      final rawUnderstanding =
-          widget.response.problemSummary?.understanding ?? '';
-      final rawWhat = ple?.whatToDoNext ?? '';
-      final rawHeading = ple?.heading ?? '';
-      final rawRights = ple?.userRightsAndOptions ?? const <String>[];
-      final rawChecklist =
-          widget.response.checklist.map((c) => c.text).toList();
-      final rawDraftTitle = widget.response.draftOffer?.documentTitle ?? '';
-      final rawDraftDesc = widget.response.draftOffer?.description ?? '';
-      final rawIssueTitle =
-          widget.response.problemSummary?.identifiedIssue ?? '';
-
-      final results = await Future.wait([
-        if (rawMeaning.isNotEmpty)
-          LegalTranslationService.translateAsync(rawMeaning,
-              toBangla: targetToBangla)
-        else
-          Future.value(''),
-        if (rawUnderstanding.isNotEmpty)
-          LegalTranslationService.translateAsync(rawUnderstanding,
-              toBangla: targetToBangla)
-        else
-          Future.value(''),
-        if (rawWhat.isNotEmpty)
-          LegalTranslationService.translateAsync(rawWhat,
-              toBangla: targetToBangla)
-        else
-          Future.value(''),
-        if (rawHeading.isNotEmpty)
-          LegalTranslationService.translateAsync(rawHeading,
-              toBangla: targetToBangla)
-        else
-          Future.value(''),
-        if (rawDraftTitle.isNotEmpty)
-          LegalTranslationService.translateAsync(rawDraftTitle,
-              toBangla: targetToBangla)
-        else
-          Future.value(''),
-        if (rawDraftDesc.isNotEmpty)
-          LegalTranslationService.translateAsync(rawDraftDesc,
-              toBangla: targetToBangla)
-        else
-          Future.value(''),
-        if (rawIssueTitle.isNotEmpty)
-          LegalTranslationService.translateAsync(rawIssueTitle,
-              toBangla: targetToBangla)
-        else
-          Future.value(''),
-      ]);
-
-      List<String>? translatedRights;
-      if (rawRights.isNotEmpty) {
-        translatedRights = await Future.wait(rawRights.map((r) =>
-            LegalTranslationService.translateAsync(r,
-                toBangla: targetToBangla)));
-      }
-
-      List<String>? translatedChecklist;
-      if (rawChecklist.isNotEmpty) {
-        translatedChecklist = await Future.wait(rawChecklist.map((c) =>
-            LegalTranslationService.translateAsync(c,
-                toBangla: targetToBangla)));
-      }
-
-      if (mounted) {
-        setState(() {
-          _isBangla = targetToBangla;
-          _isTranslating = false;
-          _altMeaning = results[0].isNotEmpty ? results[0] : null;
-          _altUnderstanding = results[1].isNotEmpty ? results[1] : null;
-          _altWhatToDoNext = results[2].isNotEmpty ? results[2] : null;
-          _altHeading = results[3].isNotEmpty ? results[3] : null;
-          _altDraftTitle = results[4].isNotEmpty ? results[4] : null;
-          _altDraftDesc = results[5].isNotEmpty ? results[5] : null;
-          _altIssueTitle = results[6].isNotEmpty ? results[6] : null;
-          _altRights = translatedRights;
-          _altChecklist = translatedChecklist;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _isBangla = targetToBangla;
-          _isTranslating = false;
-        });
-      }
+    // Back to the language the answer was written in, or to a translation already fetched.
+    if (targetToBangla == _isOriginalBangla || _altFromServer) {
+      if (useServer) HapticFeedback.selectionClick();
+      setState(() => _isBangla = targetToBangla);
+      return;
     }
+    if (useServer) HapticFeedback.selectionClick();
+
+    final ple = widget.response.plainLanguageExplanation;
+    final rawMeaning = ple?.meaning ??
+        (widget.response.explanation.isNotEmpty
+            ? widget.response.explanation.map((e) => e.text).join('\n\n')
+            : '');
+    final rawUnderstanding = widget.response.problemSummary?.understanding ?? '';
+    final rawWhat = ple?.whatToDoNext ?? '';
+
+    RegeneratedAnswer? server;
+    final regenerate = widget.onRegenerate;
+    if (useServer && regenerate != null) {
+      setState(() => _isTranslating = true);
+      try {
+        server = await regenerate(targetToBangla);
+      } catch (_) {
+        server = null;
+      }
+      if (!mounted) return;
+    }
+
+    String? known(String? text) => (text == null || text.trim().isEmpty)
+        ? null
+        : LegalTranslationService.translateIfKnown(text, toBangla: targetToBangla);
+
+    final meaning = server?.meaning ?? known(rawMeaning);
+    if (useServer && rawMeaning.trim().isNotEmpty && meaning == null) {
+      // The main text could not be rewritten (offline, or the service failed): it stays as written,
+      // and the citizen is told why instead of being shown word-swapped text.
+      final l10n = lookupAppLocalizations(Locale(_isBangla ? 'bn' : 'en'));
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+        content: Text(targetToBangla ? l10n.translateNeedsInternet : l10n.translateNeedsInternetToEnglish),
+      ));
+    }
+
+    final rawRights = ple?.userRightsAndOptions ?? const <String>[];
+    final rawChecklist = widget.response.checklist.map((c) => c.text).toList();
+    setState(() {
+      _isBangla = targetToBangla;
+      _isTranslating = false;
+      _altFromServer = server != null;
+      _altMeaning = meaning;
+      _altUnderstanding = server?.understanding ?? known(rawUnderstanding);
+      _altWhatToDoNext = server?.whatToDoNext ?? known(rawWhat);
+      _altHeading = known(ple?.heading);
+      _altIssueTitle = known(widget.response.problemSummary?.identifiedIssue);
+      _altDraftTitle = known(widget.response.draftOffer?.documentTitle);
+      _altDraftDesc = known(widget.response.draftOffer?.description);
+      // Items the dictionary does not know stay as written, never word-swapped.
+      _altRights = rawRights.isEmpty ? null : [for (final r in rawRights) known(r) ?? r];
+      _altChecklist = rawChecklist.isEmpty ? null : [for (final c in rawChecklist) known(c) ?? c];
+    });
   }
 
   static String _toBanglaDigit(int num) => '$num';
@@ -319,8 +300,7 @@ class _AnswerCardState extends State<AnswerCard> {
         ? _altMeaning!
         : (_isBangla == _isOriginalBangla
             ? rawMeaning
-            : LegalTranslationService.translate(rawMeaning,
-                toBangla: _isBangla));
+            : rawMeaning);
     return _cleanBrandName(active);
   }
 
@@ -331,8 +311,7 @@ class _AnswerCardState extends State<AnswerCard> {
         ? _altUnderstanding!
         : (_isBangla == _isOriginalBangla
             ? rawUnderstanding
-            : LegalTranslationService.translate(rawUnderstanding,
-                toBangla: _isBangla));
+            : rawUnderstanding);
     return _cleanBrandName(active);
   }
 
@@ -344,7 +323,7 @@ class _AnswerCardState extends State<AnswerCard> {
         ? _altWhatToDoNext!
         : (_isBangla == _isOriginalBangla
             ? rawWhat
-            : LegalTranslationService.translate(rawWhat, toBangla: _isBangla));
+            : rawWhat);
     return _cleanBrandName(active);
   }
 
@@ -355,8 +334,7 @@ class _AnswerCardState extends State<AnswerCard> {
         ? _altHeading!
         : (_isBangla == _isOriginalBangla
             ? rawHeading
-            : LegalTranslationService.translate(rawHeading,
-                toBangla: _isBangla));
+            : rawHeading);
     return _cleanBrandName(active);
   }
 
@@ -367,8 +345,7 @@ class _AnswerCardState extends State<AnswerCard> {
         ? _altIssueTitle!
         : (_isBangla == _isOriginalBangla
             ? rawIssue
-            : LegalTranslationService.translate(rawIssue,
-                toBangla: _isBangla));
+            : rawIssue);
     return _cleanBrandName(active);
   }
 
@@ -379,12 +356,7 @@ class _AnswerCardState extends State<AnswerCard> {
     if (rawRights.isEmpty) return const [];
     final active = (_isBangla != _isOriginalBangla && _altRights != null)
         ? _altRights!
-        : (_isBangla == _isOriginalBangla
-            ? rawRights
-            : rawRights
-                .map((r) =>
-                    LegalTranslationService.translate(r, toBangla: _isBangla))
-                .toList());
+        : rawRights;
     return active.map((r) => _cleanBrandName(r)).toList();
   }
 
@@ -399,8 +371,7 @@ class _AnswerCardState extends State<AnswerCard> {
           ? _altChecklist![index]
           : (_isBangla == _isOriginalBangla
               ? step.text
-              : LegalTranslationService.translate(step.text,
-                  toBangla: _isBangla));
+              : step.text);
       return step.copyWith(
         text: _cleanBrandName(activeText),
         completed: isCompleted,
@@ -415,8 +386,7 @@ class _AnswerCardState extends State<AnswerCard> {
         ? _altDraftTitle!
         : (_isBangla == _isOriginalBangla
             ? draftOffer.documentTitle
-            : LegalTranslationService.translate(draftOffer.documentTitle,
-                toBangla: _isBangla));
+            : draftOffer.documentTitle);
     return _cleanBrandName(active);
   }
 
@@ -427,8 +397,7 @@ class _AnswerCardState extends State<AnswerCard> {
         ? _altDraftDesc!
         : (_isBangla == _isOriginalBangla
             ? draftOffer.description
-            : LegalTranslationService.translate(draftOffer.description,
-                toBangla: _isBangla));
+            : draftOffer.description);
     return _cleanBrandName(active);
   }
 

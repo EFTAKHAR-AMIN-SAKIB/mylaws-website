@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../app/providers.dart';
 import '../../core/theme/app_colors.dart';
+import '../../data/remote/answer_regenerator.dart';
 import 'assistant_message.dart';
 import 'legal_reasoning_indicator.dart';
 import 'user_bubble.dart';
@@ -58,6 +59,29 @@ class _ThreadViewState extends State<ThreadView> {
         _scrollToBottom();
       });
     }
+  }
+
+  /// The citizen's latest message before the answer at [index].
+  String? _questionFor(int index) {
+    for (var i = index - 1; i >= 0; i--) {
+      final m = widget.messages[i];
+      if (m.role == 'user') return m.text;
+    }
+    return null;
+  }
+
+  /// The turns before that question (at most 6), sent as context like the website does.
+  List<RegenerateTurn> _historyBefore(int index) {
+    var q = index - 1;
+    while (q >= 0 && widget.messages[q].role != 'user') {
+      q--;
+    }
+    if (q <= 0) return const [];
+    final start = q > 6 ? q - 6 : 0;
+    return [
+      for (final m in widget.messages.sublist(start, q))
+        if (m.text.trim().isNotEmpty) RegenerateTurn(m.role == 'user' ? 'user' : 'assistant', m.text),
+    ];
   }
 
   @override
@@ -120,6 +144,8 @@ class _ThreadViewState extends State<ThreadView> {
                     isBangla: widget.isBangla,
                     onChecklistToggled: widget.onChecklistToggled,
                     onPrepareDraft: widget.onPrepareDraft,
+                    question: _questionFor(index),
+                    history: _historyBefore(index),
                     // Guided replies only under the latest answer, and not while a turn is running.
                     onQuickReply: index == widget.messages.length - 1 && !widget.isWorking ? widget.onQuickReply : null,
                   );

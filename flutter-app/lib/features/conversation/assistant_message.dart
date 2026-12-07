@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
+import '../../data/remote/answer_regenerator.dart';
 import '../../core/widgets/superseded_banner.dart';
 import '../../core/widgets/typewriter_text.dart';
 import '../answer/answer_card.dart';
@@ -13,6 +14,11 @@ class AssistantMessage extends ConsumerWidget {
   final VoidCallback? onPrepareDraft;
   final ValueChanged<String>? onQuickReply;
 
+  /// The citizen's message this answers, and the turns before it: sent when the answer is shown in
+  /// the other language, as the website does.
+  final String? question;
+  final List<RegenerateTurn> history;
+
   const AssistantMessage({
     super.key,
     required this.message,
@@ -20,6 +26,8 @@ class AssistantMessage extends ConsumerWidget {
     this.onChecklistToggled,
     this.onPrepareDraft,
     this.onQuickReply,
+    this.question,
+    this.history = const [],
   });
 
   @override
@@ -36,6 +44,14 @@ class AssistantMessage extends ConsumerWidget {
         onPrepareDraft: onPrepareDraft,
         animate: message.shouldAnimate,
         banglaNumerals: banglaNumerals,
+        onRegenerate: (question ?? '').trim().isEmpty
+            ? null
+            : (toBangla) => ref.read(answerRegeneratorProvider).regenerate(
+                  question: question!,
+                  toBangla: toBangla,
+                  answer: response,
+                  history: history,
+                ),
       );
       final guided = response.guided;
       final send = onQuickReply;

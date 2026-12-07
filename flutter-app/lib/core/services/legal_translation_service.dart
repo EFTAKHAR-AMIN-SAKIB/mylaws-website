@@ -785,6 +785,53 @@ class LegalTranslationService {
     }
   }
 
+  /// The dictionary's translation only when the whole text is known (every sentence an entry);
+  /// null otherwise. Unlike [translate], never falls back to swapping single words, which turns an
+  /// unknown answer into half Bangla, half English.
+  static String? translateIfKnown(String text, {required bool toBangla}) {
+    final trimmed = cleanBrandName(text).trim();
+    if (trimmed.isEmpty) return null;
+    final hasBn = hasBengali(trimmed);
+    if (toBangla == hasBn) return trimmed;
+    final whole = _lookup(trimmed, toBangla);
+    if (whole != null) return whole;
+    final sentences = trimmed
+        .split(RegExp(toBangla ? r'(?<=[.\n?!])\s*' : r'(?<=[।\n?!])\s*'))
+        .where((s) => s.trim().isNotEmpty)
+        .toList();
+    if (sentences.length < 2) return null;
+    final parts = <String>[];
+    for (final s in sentences) {
+      final t = _lookup(s.trim(), toBangla);
+      if (t == null) return null;
+      parts.add(t);
+    }
+    return parts.join(' ');
+  }
+
+  static String? _lookup(String text, bool toBangla) {
+    // Entries are compared the way the text was cleaned: single spaces, standard digits (৯৯৯ -> 999).
+    String n(String t) => normalizeStandardDigits(t.replaceAll(RegExp(r'\s+'), ' '));
+    final norm = n(text);
+    if (toBangla) {
+      for (final e in _enToBn.entries) {
+        if (n(e.key).toLowerCase() == norm.toLowerCase()) return e.value;
+      }
+      for (final e in _bnToEn.entries) {
+        if (n(e.value).toLowerCase() == norm.toLowerCase()) return e.key;
+      }
+    } else {
+      final clean = norm.replaceAll(RegExp(r'\[SYNTHETIC SAMPLE[^\]]*\]\s*', caseSensitive: false), '');
+      for (final e in _bnToEn.entries) {
+        if (n(e.key) == clean) return e.value;
+      }
+      for (final e in _enToBn.entries) {
+        if (n(e.value) == clean) return e.key;
+      }
+    }
+    return null;
+  }
+
   /// Bidirectional translation from the app's own legal dictionary, on the device.
   ///
   /// Answer text is never sent to a translation service: it can echo the citizen's own facts, and a

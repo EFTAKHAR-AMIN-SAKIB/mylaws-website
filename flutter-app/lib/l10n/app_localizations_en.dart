@@ -310,4 +310,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidedOptionsLabel => 'Tap an answer';
+
+  @override
+  String get translateNeedsInternet =>
+      'This answer could not be shown in Bangla without the internet. Connect and tap again.';
+
+  @override
+  String get translateNeedsInternetToEnglish =>
+      'This answer could not be shown in English without the internet. Connect and tap again.';
 }
