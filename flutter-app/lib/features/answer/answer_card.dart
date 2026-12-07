@@ -1425,51 +1425,54 @@ class _AnswerCardState extends State<AnswerCard> {
               color: cardBorder.withValues(alpha: 0.65),
             ),
 
-            // Empathetic Header Card with issueTitle & understanding
+            // The top of the answer: what this is about (a small topic line) and one plain sentence showing the
+            // problem was understood. No boxed panel and no law-name headline: the sections are under Sources.
             Builder(
               builder: (context) {
                 final issueTitle = _getActiveIssueTitle();
                 final hasIssueTitle = issueTitle != null &&
                     issueTitle.trim().isNotEmpty &&
                     issueTitle != 'আইনি পরামর্শ' &&
-                    issueTitle != 'Legal Advice';
+                    issueTitle != 'Legal Advice' &&
+                    !_looksLikeCitation(issueTitle);
                 final hasUnderstanding = displayUnderstanding != null &&
                     displayUnderstanding.trim().isNotEmpty &&
                     displayUnderstanding.trim() != displayMeaning.trim() &&
                     !displayMeaning.contains(displayUnderstanding.trim());
+                final showHeading = displayHeading != null &&
+                    displayHeading.trim().isNotEmpty &&
+                    displayHeading != 'আইনি পরামর্শ' &&
+                    displayHeading != 'Legal Advice' &&
+                    !displayMeaning.startsWith(displayHeading.trim()) &&
+                    !_looksLikeCitation(displayHeading) &&
+                    displayHeading.trim().toLowerCase() != (issueTitle ?? '').trim().toLowerCase();
+                final topic = hasIssueTitle ? issueTitle : null;
+                if (topic == null && !hasUnderstanding && !showHeading) return const SizedBox.shrink();
 
-                // If understanding is already part of displayMeaning or there is no standalone note,
-                // do not render a redundant empty title card.
-                if (!hasUnderstanding) {
-                  return const SizedBox.shrink();
-                }
-
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 16),
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? const Color(0xFF27211B)
-                        : const Color(0xFFF8F2E6),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border(
-                      left: BorderSide(color: bronzePrimary, width: 3),
-                    ),
-                  ),
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (hasIssueTitle) ...[
+                      if (topic != null)
                         Row(
                           children: [
-                            Icon(Icons.lightbulb_outline_rounded, size: 17, color: bronzePrimary),
+                            Container(
+                              width: 4,
+                              height: 18,
+                              decoration: BoxDecoration(
+                                color: bronzePrimary,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                issueTitle,
+                                topic,
                                 style: GoogleFonts.anekBangla(
-                                  fontSize: 15.5,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w700,
+                                  height: 1.3,
                                   color: isDark
                                       ? const Color(0xFFE2B872)
                                       : const Color(0xFF6B4E1B),
@@ -1478,59 +1481,31 @@ class _AnswerCardState extends State<AnswerCard> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 6),
-                      ],
-                      Text(
-                        displayUnderstanding,
-                        style: GoogleFonts.hindSiliguri(
-                          fontSize: 14.5,
-                          height: 1.55,
-                          fontWeight: FontWeight.w500,
-                          color: isDark
-                              ? const Color(0xFFF0ECE1)
-                              : const Color(0xFF26221E),
+                      if (hasUnderstanding) ...[
+                        if (topic != null) const SizedBox(height: 6),
+                        Text(
+                          displayUnderstanding,
+                          style: GoogleFonts.hindSiliguri(
+                            fontSize: 14.5,
+                            height: 1.55,
+                            fontStyle: FontStyle.italic,
+                            fontWeight: FontWeight.w500,
+                            color: secondaryTextColor,
+                          ),
                         ),
-                      ),
+                      ],
+                      if (showHeading) ...[
+                        const SizedBox(height: 10),
+                        Text(
+                          displayHeading,
+                          style: GoogleFonts.anekBangla(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: textColor,
+                          ),
+                        ),
+                      ],
                     ],
-                  ),
-                );
-              },
-            ),
-
-            // Plain Language Explanation & Meaning
-            Builder(
-              builder: (context) {
-                final issueTitle = _getActiveIssueTitle();
-                final hasUnderstanding = displayUnderstanding != null &&
-                    displayUnderstanding.trim().isNotEmpty &&
-                    displayUnderstanding.trim() != displayMeaning.trim() &&
-                    !displayMeaning.contains(displayUnderstanding.trim());
-
-                final showHeading = displayHeading != null &&
-                    displayHeading.trim().isNotEmpty &&
-                    displayHeading != 'আইনি পরামর্শ' &&
-                    displayHeading != 'Legal Advice' &&
-                    (!hasUnderstanding ||
-                        issueTitle == null ||
-                        displayHeading.trim().toLowerCase() !=
-                            issueTitle.trim().toLowerCase()) &&
-                    !displayMeaning.startsWith(displayHeading.trim()) &&
-                    !_looksLikeCitation(displayHeading);
-
-                if (!showHeading) return const SizedBox.shrink();
-
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 8.0),
-                  child: Text(
-                    displayHeading,
-                    style: GoogleFonts.anekBangla(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.2,
-                      color: isDark
-                          ? const Color(0xFFFAF7F0)
-                          : const Color(0xFF1A1815),
-                    ),
                   ),
                 );
               },
@@ -1567,8 +1542,21 @@ class _AnswerCardState extends State<AnswerCard> {
               secondChild: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Citizen Rights & Legal Protections
-                  if (displayRights.isNotEmpty) ...[
+                  // Where to go and the time limit, as two small facts.
+                  if (allSourceIds.isNotEmpty && _keyFacts(displayRights).isNotEmpty) ...[
+                    const SizedBox(height: 14),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final f in _keyFacts(displayRights))
+                          _factChip(f.$1, f.$2, f.$3, isDark, bronzePrimary, textColor),
+                      ],
+                    ),
+                  ],
+
+                  // Citizen Rights & Legal Protections (plain-language items only)
+                  if (_plainRights(displayRights).isNotEmpty) ...[
                     const SizedBox(height: 18),
                     _sectionLabel(
                       _isBangla ? 'আপনার অধিকার ও উপায়' : 'Your rights and options',
@@ -1576,7 +1564,7 @@ class _AnswerCardState extends State<AnswerCard> {
                       bronzePrimary,
                     ),
                     const SizedBox(height: 8),
-                    ...displayRights.map(
+                    ..._plainRights(displayRights).map(
                       (right) => Padding(
                         padding: const EdgeInsets.only(bottom: 8.0),
                         child: Row(
@@ -2057,11 +2045,62 @@ class _AnswerCardState extends State<AnswerCard> {
   /// listed under Sources instead.
   static bool _looksLikeCitation(String heading) {
     final h = heading.toLowerCase();
-    final namesLaw = h.contains('আইন') || h.contains('অধ্যাদেশ') || h.contains(' act') ||
-        h.contains('ordinance') || h.contains('code');
-    final namesSection = RegExp(r'(section|ধারা|\bs\.\s?\d|[0-9০-৯]{4})').hasMatch(h);
+    final namesLaw = RegExp(r'আইন|অধ্যাদেশ|নির্দেশিকা|বিধিমালা|নীতিমালা|সংবিধান|\b(act|ordinance|code|rules|regulations?|guidelines?|constitution)\b')
+        .hasMatch(h);
+    final namesSection = RegExp(r'section|clause|article|\brule\b|ধারা|অনুচ্ছেদ|বিধি|\bs\.\s?\d|[0-9০-৯]{4}|\([^)]*[0-9০-৯][^)]*\)')
+        .hasMatch(h);
     return namesLaw && namesSection;
   }
+
+  static final RegExp _citationRight = RegExp(
+      r'^(সংশ্লিষ্ট বিধান|Related|আবেদন/বিচার ফোরাম|Competent Forum|আইনি সময়সীমা|Statutory Deadline)\s*:|'
+      r'অনুযায়ী প্রযোজ্য আইনি প্রতিকার ও সুরক্ষার অধিকার|^Statutory protection under');
+
+  /// Rights written for a citizen. Generated lines that only name a section ("সংশ্লিষ্ট বিধান: … (Section 18)")
+  /// are left out: the sections are listed under Sources.
+  static List<String> _plainRights(List<String> rights) =>
+      rights.where((r) => !_citationRight.hasMatch(r.trim())).toList();
+
+  /// "Where to go" and "time limit" from the generated rights, as (icon, label, value).
+  List<(IconData, String, String)> _keyFacts(List<String> rights) {
+    final out = <(IconData, String, String)>[];
+    for (final r in rights) {
+      final m = RegExp(r'^(আবেদন/বিচার ফোরাম|Competent Forum|আইনি সময়সীমা|Statutory Deadline)\s*:\s*(.+)$').firstMatch(r.trim());
+      if (m == null) continue;
+      final isForum = m.group(1)!.contains('ফোরাম') || m.group(1)!.contains('Forum');
+      out.add((
+        isForum ? Icons.place_outlined : Icons.schedule_rounded,
+        isForum ? (_isBangla ? 'কোথায় যাবেন' : 'Where to go') : (_isBangla ? 'সময়সীমা' : 'Time limit'),
+        m.group(2)!.trim(),
+      ));
+    }
+    return out;
+  }
+
+  static Widget _factChip(IconData icon, String label, String value, bool isDark, Color accent, Color textColor) =>
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF25201B) : const Color(0xFFF6F0E4),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 15, color: accent),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text.rich(
+                TextSpan(children: [
+                  TextSpan(text: '$label: ', style: TextStyle(fontWeight: FontWeight.w700, color: accent)),
+                  TextSpan(text: value, style: TextStyle(color: textColor)),
+                ]),
+                style: const TextStyle(fontSize: 12.5, height: 1.35),
+              ),
+            ),
+          ],
+        ),
+      );
 
   static Widget _sectionLabel(String text, IconData icon, Color color) => Row(
         children: [
