@@ -62,6 +62,16 @@ const RULES: LexiconRule[] = [
     terms: 'workplace injury accident compensation employer liability labour act 150 151',
   },
   {
+    // "amar malik 7 mash er tk dey nai", "malik 2 mash dhore tk dicche nah": no "beton" in the question, and
+    // "malik" alone also means a landlord, so the employer, the money (or months) and "not paid" must all be
+    // there. A rent question (bhara, bariwala, basha) is the tenancy rules' case.
+    concept: 'unpaid wages (Banglish, without the word beton)',
+    pattern:
+      /^(?=.*\b(?:malik|maalik|company|kompani|office|boss|factory|garments?|employer|owner)\b)(?=.*\b(?:tk|taka|toka|beton|betan|salary|mash|mas|masher|month|months)\b)(?=.*\b(?:dey\s*nai|deynai|dey\s*ni|deyni|dey\s*na|dey\s*nah|dei\s*na|dicche\s*nah?|dicchena|dicchen\s*na|dise\s*na|dey\s*nai|pai\s*nai|painai|paini|atkiye|atke)\b)/i,
+    unless: /\b(bariwala|bariola|bari\s*malik|bhara|vara|basha|flat|rent|tenant|landlord|advance)\b|ভাড়া|ভাড়া|বাড়িওয়ালা|বাড়িওয়ালা/i,
+    terms: 'wages wage salary unpaid employment arrears worker employer labour act 123 132',
+  },
+  {
     concept: 'minimum wage',
     pattern: /\bminimum\s+wages?\b|নিম্নতম\s*মজুরি|ন্যূনতম\s*মজুরি|nimnotomo\s*mojuri/i,
     terms: 'minimum wage board garment worker labour act 148',
