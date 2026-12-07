@@ -134,7 +134,8 @@ class OfflineLegalInferenceEngine {
   /// Generates a complete, structured legal answer on-device without internet access
   static Future<AnswerResponse> generateOfflineAnswer(AnswerRequest request) async {
     try {
-      await _ensureRuntime();
+      // A greeting needs no model: answer it at once instead of loading 2.5 GB first.
+      if (!isSmallTalk(request.originalMessage)) await _ensureRuntime();
       stage.value = OfflineStage.searching;
       return await _answer(request, contextRetry: false);
     } finally {

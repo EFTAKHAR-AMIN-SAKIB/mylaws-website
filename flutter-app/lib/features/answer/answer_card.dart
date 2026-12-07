@@ -1182,7 +1182,7 @@ class _AnswerCardState extends State<AnswerCard> {
         .toLowerCase();
 
     final isSimOrTelecomIssue = fullTextContext.contains('সিম') ||
-        fullTextContext.contains('sim') ||
+        RegExp(r'\bsims?\b').hasMatch(fullTextContext) ||
         fullTextContext.contains('btrc') ||
         fullTextContext.contains('বিটিআরসি') ||
         fullTextContext.contains('16001') ||
@@ -1217,7 +1217,7 @@ class _AnswerCardState extends State<AnswerCard> {
           lower.contains('arms') ||
           lower.contains('sample') ||
           lower.contains('16001');
-    }) || allSourceIds.isEmpty;
+    });
 
     final hasIncongruentBlackmailSources = allSourceIds.any((id) {
       final lower = id.toLowerCase();
@@ -1253,8 +1253,7 @@ class _AnswerCardState extends State<AnswerCard> {
 
     if (isAdministrativeProcedure || isPersonalOrFamilyDistress) {
       allSourceIds.clear();
-    } else if (isBlackmailOrExtortionIssue &&
-        (hasIncongruentBlackmailSources || allSourceIds.isEmpty)) {
+    } else if (isBlackmailOrExtortionIssue && hasIncongruentBlackmailSources) {
       allSourceIds.clear();
       final hasPrivateMedia = fullTextContext.contains('ছবি') ||
           fullTextContext.contains('ভিডিও') ||
