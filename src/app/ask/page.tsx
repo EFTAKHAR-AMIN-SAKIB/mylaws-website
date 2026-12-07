@@ -23,7 +23,7 @@ import type {
 import type { SavedUserQuery } from '@/lib/userDb';
 import { detectInputLanguage } from '@/lib/text';
 import { detectDraftType, DRAFT_CATALOG } from '@/lib/drafts';
-import { registerProvisions } from '@/lib/provisionClientCache';
+import { fetchProvision, registerProvisions } from '@/lib/provisionClientCache';
 import { FormattedMessageText } from '@/components/FormattedMessageText';
 import { TypewriterText } from '@/components/TypewriterText';
 import { LegalReasoningIndicator } from '@/components/LegalReasoningIndicator';
@@ -88,10 +88,39 @@ function getSourceLabel(sid: string, currentLang: 'en' | 'bn'): string {
   if (prov) {
     const actName = currentLang === 'bn' ? prov.act.bn : prov.act.en;
     const shortAct = actName.split(',')[0].split('(')[0].trim();
-    const sec = prov.section ? `(${prov.section})` : '';
-    return `${shortAct} ${sec}`.trim();
+    // "Section 379" reads as "ধারা 379" in Bangla (likewise article, rule, clause), shown after a dot.
+    const section =
+      currentLang === 'bn' && prov.section
+        ? prov.section
+            .replace(/^section\s*/i, 'ধারা ')
+            .replace(/^article\s*/i, 'অনুচ্ছেদ ')
+            .replace(/^rule\s*/i, 'বিধি ')
+            .replace(/^clause\s*/i, 'দফা ')
+        : prov.section;
+    return section ? `${shortAct} · ${section}` : shortAct;
   }
   return sid;
+}
+
+/**
+ * A source chip's label: the act and section name, never the internal id ("penal-379"). When the section
+ * did not arrive with the answer (saved chats, the demo answer) it is fetched from /api/sources; until then
+ * the chip just says "law section".
+ */
+function SourceChipLabel({ sid, lang }: { sid: string; lang: 'en' | 'bn' }) {
+  const known = Boolean(findProvision(sid));
+  const [, setLoaded] = useState(0);
+  useEffect(() => {
+    if (known) return;
+    let live = true;
+    fetchProvision(sid).then((p) => {
+      if (live && p) setLoaded((n) => n + 1);
+    });
+    return () => {
+      live = false;
+    };
+  }, [sid, known]);
+  return <span>{known ? getSourceLabel(sid, lang) : lang === 'bn' ? 'আইনি ধারা' : 'Law section'}</span>;
 }
 
 export interface ChatTurn {
@@ -1460,7 +1489,7 @@ function AskContent() {
                                     onClick={() => setSelectedSourceId(sid)}
                                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-anek font-semibold bg-accent-light/10 text-accent-light hover:bg-accent-light hover:text-white transition-all cursor-pointer border border-accent-light/20"
                                   >
-                                    <span>{getSourceLabel(sid, lang)}</span>
+                                    <SourceChipLabel sid={sid} lang={lang} />
                                     <ArrowRight className="h-2.5 w-2.5 opacity-60" />
                                   </button>
                                 ))}
@@ -1775,7 +1804,7 @@ function AskContent() {
                                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-anek font-semibold bg-accent-light/10 text-accent-light hover:bg-accent-light hover:text-white transition-all cursor-pointer border border-accent-light/20 shadow-2xs"
                                         title={t('মূল সরকারি গেজেট ও ধারা দেখুন', 'View official statutory text')}
                                       >
-                                        <span>{getSourceLabel(sid, lang)}</span>
+                                        <SourceChipLabel sid={sid} lang={lang} />
                                         <ArrowRight className="h-2.5 w-2.5 opacity-60" />
                                       </button>
                                     ))}
