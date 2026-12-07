@@ -51,6 +51,14 @@ const nextConfig: NextConfig = {
       ],
     },
     {
+      // The service worker must be re-checked on every visit so a new version is picked up at once.
+      source: "/sw.js",
+      headers: [
+        { key: "Cache-Control", value: "no-cache, max-age=0, must-revalidate" },
+        { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+      ],
+    },
+    {
       // Personal/dynamic APIs are never cached. /api/sources serves the immutable, versioned corpus
       // and sets its own CDN-friendly Cache-Control + ETag.
       source: "/api/:path((?!sources).*)",

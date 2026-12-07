@@ -1,29 +1,67 @@
 {
+  "id": "/",
   "name": "MyLaws — বাংলাদেশ আইনি তথ্য ও প্রস্তুতি সহকারী",
   "short_name": "MyLaws",
-  "description": "সহজ বাংলায় আপনার অধিকার বুঝুন, যাচাইকৃত আইনি বিধান দেখুন এবং অভিযোগ বা জিডির খসড়া প্রস্তুত করুন।",
+  "description": "সহজ বাংলায় আপনার অধিকার বুঝুন, যাচাইকৃত আইনি বিধান দেখুন এবং অভিযোগ বা জিডির খসড়া প্রস্তুত করুন।",
+  "lang": "bn",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#F1EDE1",
   "theme_color": "#F1EDE1",
   "orientation": "portrait",
   "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
     {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "name": "প্রশ্ন করুন",
+      "short_name": "প্রশ্ন",
+      "description": "আপনার আইনি সমস্যা নিজের ভাষায় লিখুন",
+      "url": "/ask",
+      "icons": [{ "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "src": "/icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "name": "খসড়া ও আবেদন",
+      "short_name": "খসড়া",
+      "description": "জিডি ও অভিযোগের খসড়া",
+      "url": "/drafts",
+      "icons": [{ "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "src": "/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
+      "name": "বিনামূল্যে আইনি সহায়তা",
+      "short_name": "আইনজীবী",
+      "description": "সরকারি আইনি সহায়তা ও আইনজীবী",
+      "url": "/lawyers",
+      "icons": [{ "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/pwa-narrow-home.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "MyLaws হোম: নিজের ভাষায় আইনি প্রশ্ন করুন"
+    },
+    {
+      "src": "/screenshots/ask_mobile_chat_bn.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "আইনের ধারাসহ সহজ উত্তর"
+    },
+    {
+      "src": "/screenshots/pwa-wide-home.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "MyLaws ডেস্কটপ হোম"
     }
   ],
   "categories": ["legal", "government", "utilities"]

@@ -7,6 +7,7 @@ import { AuthProvider } from '@/components/AuthContext';
 import { AuthModal } from '@/components/AuthModal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NavigationProgressBar } from '@/components/NavigationProgressBar';
+import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
 import { LANG_BOOT_SCRIPT } from '@/lib/langBoot';
 
 // Self-hosted at build time (next/font): no request to Google from the browser, no render-blocking CSS.
@@ -74,6 +75,7 @@ export default function RootLayout({
 
             <AuthModal />
             <MobileBottomNav />
+            <ServiceWorkerRegister />
           </AuthProvider>
         </AppProvider>
       </body>
