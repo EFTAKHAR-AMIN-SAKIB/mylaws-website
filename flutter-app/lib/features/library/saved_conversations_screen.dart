@@ -109,7 +109,7 @@ class _SavedConversationsScreenState
     return Scaffold(
       appBar: AppBarShell(
         title: isBn ? 'সংরক্ষিত কথোপকথন' : 'Saved Conversations',
-        showBack: false,
+        showBack: true,
       ),
       body: SafeArea(
         child: Column(

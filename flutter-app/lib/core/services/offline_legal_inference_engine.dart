@@ -1198,7 +1198,8 @@ class OfflineLegalInferenceEngine {
       lastGuideOutcome = written != null ? 'model_passed' : 'model_rejected';
       AppLogger.perf('offline_guide_model outcome=$lastGuideOutcome ms=${watch.elapsedMilliseconds}');
       if (written != null) {
-        explanationMeaning = '$written${_lawNotes(sourceIds, isBangla)}';
+        // The cited sections stay in the sources panel; repeating them under the model's words doubles the answer.
+        explanationMeaning = written;
         provenance = ProcessingEngine.offlineModel;
       }
     }

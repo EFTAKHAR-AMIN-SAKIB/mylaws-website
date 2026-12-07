@@ -39,6 +39,21 @@ class _ComposerState extends State<Composer> {
   void initState() {
     super.initState();
     _focusNode.addListener(_handleFocusChanged);
+    // Text set by the app (an example card, Clear) must enable or disable Send too, not only typing.
+    widget.controller.addListener(_handleTextChanged);
+  }
+
+  void _handleTextChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void didUpdateWidget(covariant Composer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.removeListener(_handleTextChanged);
+      widget.controller.addListener(_handleTextChanged);
+    }
   }
 
   void _handleFocusChanged() {
@@ -51,6 +66,7 @@ class _ComposerState extends State<Composer> {
 
   @override
   void dispose() {
+    widget.controller.removeListener(_handleTextChanged);
     _focusNode.removeListener(_handleFocusChanged);
     _focusNode.dispose();
     super.dispose();

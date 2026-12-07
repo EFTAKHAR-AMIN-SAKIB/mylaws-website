@@ -24,7 +24,7 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBarShell(
         title: isBn ? 'সেটিংস' : 'Settings',
-        showBack: false,
+        showBack: true,
       ),
       body: SafeArea(
         child: ListView(

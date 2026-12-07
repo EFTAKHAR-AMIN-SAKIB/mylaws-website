@@ -79,7 +79,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
     return Scaffold(
       appBar: AppBarShell(
         title: isBn ? 'ডাউনলোড ও অফলাইন সেন্টার' : 'Downloads & Offline Center',
-        showBack: false,
+        showBack: true,
       ),
       body: SafeArea(
         child: ListView(

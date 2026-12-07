@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../theme/theme_extension.dart';
 
 class AppBarShell extends StatelessWidget implements PreferredSizeWidget {
@@ -36,7 +37,16 @@ class AppBarShell extends StatelessWidget implements PreferredSizeWidget {
       resolvedLeading = IconButton(
         icon: const Icon(Icons.arrow_back),
         tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-        onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+        // Back, or home when the screen was opened from the drawer (nothing to go back to).
+        onPressed: onBack ??
+            () {
+              final nav = Navigator.of(context);
+              if (nav.canPop()) {
+                nav.pop();
+              } else {
+                GoRouter.maybeOf(context)?.go('/');
+              }
+            },
       );
     }
 

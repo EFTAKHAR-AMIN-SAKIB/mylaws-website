@@ -141,7 +141,7 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
       backgroundColor: ext.surface,
       appBar: AppBarShell(
         title: isBn ? 'আইনি খসড়া ও আবেদন' : 'Legal Drafts & Applications',
-        showBack: false,
+        showBack: true,
       ),
       body: SafeArea(
         child: Column(

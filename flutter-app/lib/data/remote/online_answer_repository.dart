@@ -65,15 +65,27 @@ class OnlineAnswerRepository implements AnswerRepository {
 
   Future<AnswerResponse> _offline(AnswerRequest request, ServiceNotice notice) async {
     final res = await OfflineLegalInferenceEngine.generateOfflineAnswer(request);
-    return res.withNotice(notice);
+    return res.withNotice(res.engineProvenance == ProcessingEngine.offlineModel ? modelNotice(notice) : notice);
   }
+
+  static const _offlineSuffixBn = ' এখন অফলাইন আইন ভাণ্ডার থেকে উত্তর দেখানো হচ্ছে।';
+  static const _offlineSuffixEn = ' This answer comes from the offline law pack.';
+
+  /// The same notice, saying that the AI on the phone wrote this answer from the offline law pack.
+  static ServiceNotice modelNotice(ServiceNotice n) => ServiceNotice(
+        kind: n.kind,
+        messageBn: n.messageBn.replaceAll(_offlineSuffixBn,
+            ' এই উত্তরটি আপনার ফোনের এআই অফলাইন আইন ভাণ্ডার থেকে লিখেছে; প্রতিটি সংখ্যা যাচাই করা হয়েছে।'),
+        messageEn: n.messageEn.replaceAll(_offlineSuffixEn,
+            ' The AI on your phone wrote this answer from the offline law pack; every number was checked.'),
+      );
 
   /// The notice shown above an offline answer, from the failure that caused the fallback.
   static ServiceNotice noticeFor(AppFailure? f) {
     String bn(String fallback) => (f?.messageBn?.isNotEmpty ?? false) ? f!.messageBn! : fallback;
     String en(String fallback) => (f?.messageEn?.isNotEmpty ?? false) ? f!.messageEn! : fallback;
-    const offlineSuffixBn = ' এখন অফলাইন আইন ভাণ্ডার থেকে উত্তর দেখানো হচ্ছে।';
-    const offlineSuffixEn = ' This answer comes from the offline law pack.';
+    const offlineSuffixBn = _offlineSuffixBn;
+    const offlineSuffixEn = _offlineSuffixEn;
     switch (f) {
       case QuotaFailure():
         return ServiceNotice(

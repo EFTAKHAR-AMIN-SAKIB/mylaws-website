@@ -66,7 +66,7 @@ void main() {
     expect(r.explanation, isNotEmpty);
   });
 
-  test('tester build: a grounded model reply replaces the guide text, with the law notes kept', () async {
+  test('tester build: a grounded model reply replaces the guide text; the sections stay cited', () async {
     OfflineLegalInferenceEngine.modelWritesGuide = true;
     const good = 'বেতন না পাওয়ায় আপনি খুব চাপে আছেন, বুঝতে পারছি। শ্রম আইনে মালিককে সময়মতো মজুরি দিতে হয়; '
         'না দিলে আপনি শ্রম অধিদপ্তরে অভিযোগ করতে পারেন।';
@@ -76,8 +76,7 @@ void main() {
     expect(rt.calls, 1);
     expect(OfflineLegalInferenceEngine.lastGuideOutcome, 'model_passed');
     expect(r.engineProvenance, ProcessingEngine.offlineModel);
-    expect(r.plainLanguageExplanation?.meaning, startsWith(good));
-    expect(r.plainLanguageExplanation?.meaning, contains('আইনে যা আছে'));
+    expect(r.plainLanguageExplanation?.meaning, good);
     expect(r.explanation.any((s) => s.sourceIds.contains('labour-123')), true);
   });
 

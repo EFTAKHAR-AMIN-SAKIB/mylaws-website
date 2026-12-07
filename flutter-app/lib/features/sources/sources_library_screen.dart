@@ -158,7 +158,7 @@ class _SourcesLibraryScreenState extends ConsumerState<SourcesLibraryScreen> {
     return Scaffold(
       appBar: AppBarShell(
         title: isBn ? 'আইন ও ধারা সংগ্রহশালা' : 'Statutory Sources & Acts',
-        showBack: false,
+        showBack: true,
       ),
       body: SafeArea(
         child: Column(

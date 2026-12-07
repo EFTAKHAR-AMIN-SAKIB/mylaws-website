@@ -37,11 +37,11 @@ class LanguageCapsule extends StatelessWidget {
             decoration: BoxDecoration(
               border: Border.all(
                 color:
-                    isDark ? const Color(0xFF2C3540) : const Color(0xFFE2DDD2),
+                    isDark ? const Color(0xFF3A322A) : const Color(0xFFE2DDD2),
                 width: 1.2,
               ),
               borderRadius: BorderRadius.circular(20),
-              color: isDark ? const Color(0xFF1E232A) : const Color(0xFFF3EFE6),
+              color: isDark ? const Color(0xFF231E1A) : const Color(0xFFF3EFE6),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

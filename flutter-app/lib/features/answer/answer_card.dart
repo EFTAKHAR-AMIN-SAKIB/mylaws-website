@@ -2382,6 +2382,7 @@ class _AnswerCardState extends State<AnswerCard> {
       height: 1.5,
     );
 
+    var paragraphGap = false;
     for (int i = 0; i < lines.length; i++) {
       final rawLine = lines[i];
 
@@ -2407,13 +2408,19 @@ class _AnswerCardState extends State<AnswerCard> {
 
       // 2. Check for empty line (paragraph separation)
       if (rawLine.trim().isEmpty) {
-        if (i < lines.length - 1 &&
-            spans.isNotEmpty &&
-            spans.last.text?.endsWith('\n\n') != true) {
-          spans.add(const TextSpan(text: '\n\n'));
+        // One short gap between paragraphs: the previous line already ended with a line break, so a second,
+        // smaller one is enough (a full '\n\n' after it left two blank lines).
+        if (i < lines.length - 1 && spans.isNotEmpty && !paragraphGap) {
+          final endsWithBreak = spans.last.text?.endsWith('\n') == true;
+          spans.add(TextSpan(
+            text: endsWithBreak ? '\n' : '\n\n',
+            style: baseStyle.copyWith(fontSize: (baseStyle.fontSize ?? 15) * 0.6, height: 1.0),
+          ));
+          paragraphGap = true;
         }
         continue;
       }
+      paragraphGap = false;
 
       // 3. Process line content with inline bold and keyword highlighting
       String lineContent = rawLine;
@@ -2512,7 +2519,9 @@ class _AnswerCardState extends State<AnswerCard> {
     ];
 
     final escaped = keywords.map(RegExp.escape).join('|');
-    final pattern = RegExp('($escaped)', caseSensitive: false);
+    // A keyword ends at a word end: 'Section 5' must not light up half of 'Section 54', and a Bangla word
+    // with a vowel sign after it ('আদালতে') is not split (that breaks the glyph).
+    final pattern = RegExp('($escaped)(?![0-9A-Za-zঀ-৿])', caseSensitive: false);
 
     final result = <TextSpan>[];
     int lastIndex = 0;

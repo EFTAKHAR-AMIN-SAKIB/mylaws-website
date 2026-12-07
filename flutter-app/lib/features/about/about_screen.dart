@@ -27,7 +27,7 @@ class AboutScreen extends ConsumerWidget {
       backgroundColor: ext.surface,
       appBar: AppBarShell(
         title: isBn ? 'MyLaws সম্পর্কে' : 'About MyLaws',
-        showBack: false,
+        showBack: true,
       ),
       body: SafeArea(
         child: ListView(

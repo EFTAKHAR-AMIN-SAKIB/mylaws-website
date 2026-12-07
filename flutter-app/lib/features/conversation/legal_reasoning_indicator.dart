@@ -331,7 +331,7 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _buildStepperDots(bronzePrimary: bronzePrimary, active: dotIndex),
+                      _buildStepperDots(bronzePrimary: bronzePrimary, active: dotIndex, count: stepCount),
                       const Spacer(),
                       if (seconds >= 4)
                         Padding(
@@ -420,19 +420,20 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
   // =========================================================================
   // Stepper Dots (active width: 24, inactive width: 6)
   // =========================================================================
-  Widget _buildStepperDots({required Color bronzePrimary, required int active}) {
+  Widget _buildStepperDots({required Color bronzePrimary, required int active, int count = 4}) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(4, (index) {
         final isActive = index == active;
         final isDone = index < active;
+        final hidden = index >= count;
 
         return AnimatedContainer(
           duration: const Duration(milliseconds: 320),
           curve: Curves.easeOutCubic,
-          margin: const EdgeInsets.symmetric(horizontal: 2.5),
+          margin: EdgeInsets.symmetric(horizontal: hidden ? 0 : 2.5),
           height: 5,
-          width: isActive ? 24 : 6,
+          width: hidden ? 0 : (isActive ? 24 : 6),
           decoration: BoxDecoration(
             color: isActive
                 ? bronzePrimary
