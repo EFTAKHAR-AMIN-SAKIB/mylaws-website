@@ -898,6 +898,54 @@ The owner reported three app problems and asked for a better landing page. Every
 - Lighthouse on `/` (local production build, one run): Perf 63, A11y 100, BP 100, SEO 100, LCP 5.4 s, TBT 390 ms. That is within the range of the earlier local runs (64–69, 4.9–5.8 s, 340–390 ms).
 
 
+### 22. Offline model round: on-phone AI answers, edit and resend, device fixes (2026-12-07)
+
+Asked for: offline answers came at once, did not follow the conversation, and never used the downloaded Gemma 4 E2B model. Also asked: polish the chat (edit and resend a question), the working animation, and dark/light mode, with light as the default. All tested on the user's phone (Xiaomi 24116RACCG, Android 16, 7.8 GB RAM) over USB, with Wi-Fi and mobile data turned off. Profile builds were used.
+
+**App (tester builds only; public builds offer no model):**
+- **The model now answers** (`6765e57`).
+  - The downloaded model loads on the first offline question, with a 40 s load limit.
+  - It writes the answer from the rule-based guide's sections. The answer must pass `OfflineGroundingValidator` and `OfflineMeaningValidator`, which are unchanged.
+  - Writing is limited to 60 s (`EdgeAiRuntime.generationLimit`, `OfflineLegalInferenceEngine.modelBudget`). On a timeout, a failed check or a load failure, the answer comes from the offline pack as before.
+  - Bank answers are still adapted by the model as in section 18.
+  - Test: `test/offline_model_live_path_test.dart` (7 tests).
+- **Follow-ups use the conversation.** When a short follow-up finds nothing on its own, the engine asks again with the previous question added. Test: same file ("my father will give me land" → "my uncle wants to take it" gets the land sections).
+- **Greetings** ("hi", "ki obostha", "how are you", …) get a short reply asking what happened, with no sources. They do not load the model (`03da265`).
+- **Working card:** three offline stages are shown: starting the AI, searching the law pack, and writing. After 4 s a seconds counter appears. The online card is unchanged, because `test/legal_reasoning_indicator_test.dart` pins it.
+- **Labels:** model-written answers say "On-phone AI" / "ফোনের এআই". The notice says the AI on the phone wrote it from the offline law pack and that every number was checked.
+- **Edit and resend:**
+  - Tap a question for Copy and Edit; long-press opens Edit.
+  - Send replaces the answers after that question and asks again with the history before it.
+  - A reply that arrives after Stop or an edit is dropped.
+  - Tests: `test/edit_and_resend_test.dart` (4 tests).
+- **UI** (`464c069`, `bb002e6`, `6640e35`):
+  - The start screen has an intro line and four example cards that fill the box without sending.
+  - The Send button turns on for filled-in text.
+  - Back arrows are on the side screens.
+  - Paragraph gaps in answers are tighter.
+  - Keyword highlights no longer match inside longer words.
+  - The dark-mode language pill colours were fixed.
+  - The edit box now scrolls above the keyboard.
+  - The scroll-down button hides after an edit makes the thread shorter.
+  - Light is the default theme (unchanged setting).
+- **Bug found on the phone and fixed** (`03da265`): the answer card added telecom or blackmail citations to answers that cited nothing, because "sim" matched inside "simple" and an empty source list counted as "incongruent". Now "sim" must be a whole word and empty lists are left empty. `test/telecom_sources_alignment_test.dart` still passes.
+
+**Measured on the phone (profile build, offline, one run each):**
+
+| Question | Path | Result | Time |
+|---|---|---|---|
+| English land question | guide + model | model_passed | 31.9 s, 31.3 s |
+| Bangla wages question | bank + model adapt | passed | 45.9 s |
+| "but my uncle wants to take it" (follow-up) | guide + model | model_passed, used the earlier land context | 24.8 s |
+| Edited "my uncle is forcing me to sign over my land" | guide + model | model_passed | 28.3 s |
+| "ki obostha tre" | greeting | instant, no sources, no model load | — |
+
+**Checks:**
+- `flutter analyze` is clean; `flutter test` gives 337 passed and 4 skipped.
+- Not seen on the phone: the last fix in `6640e35` (the inner border of the edit box and the scroll-down button after an edit). The phone locked before the re-check.
+- Not done: a timing run on a second phone; a check of light mode on the phone (checked in tests and on the earlier build only).
+- Nothing pushed or released. The tester APK is local only.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed. Since Phase F, `main` equals `mylaws-final` and production runs it (section 20). Production deploys from `main` automatically, so push to `main` only what passed on the preview. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
