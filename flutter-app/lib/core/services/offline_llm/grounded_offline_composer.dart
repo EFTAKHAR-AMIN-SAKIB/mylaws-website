@@ -78,7 +78,7 @@ class OfflinePromptBuilder {
         'Do not copy the question. Then explain what the law says, naming the act and section once.\n'
         '5. If SOURCES are about a different problem or do not answer the question, say so honestly and suggest calling the free legal aid helpline 16699. Do not explain unrelated laws.\n'
         '6. If someone is in danger, tell them to call 999 first.\n'
-        '7. At most 120 words. No headings, no lists, no legal jargon.';
+        '7. Keep it short: 3 to 5 sentences, at most 80 words. No headings, no lists, no legal jargon.';
   }
 
   /// Phase D3: the model ADAPTS a verified bank answer to the person's actual question; it does not write
@@ -94,7 +94,7 @@ class OfflinePromptBuilder {
         '4. The person asking is the one who was harmed. A punishment is for the one who broke the law, never for the person asking.\n'
         '5. Start with one short sentence showing you understood. Do not copy the question.\n'
         '6. If someone is in danger, tell them to call 999 first.\n'
-        '7. At most 130 words. No headings, no lists.';
+        '7. Keep it short: 3 to 5 sentences, at most 90 words. No headings, no lists.';
   }
 
   static String adaptUserPrompt({

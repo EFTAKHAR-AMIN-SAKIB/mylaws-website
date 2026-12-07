@@ -241,12 +241,18 @@ class _AnswerCardState extends State<AnswerCard> {
       _altUnderstanding = server?.understanding ?? known(rawUnderstanding);
       _altWhatToDoNext = server?.whatToDoNext ?? known(rawWhat);
       _altHeading = known(ple?.heading);
-      _altIssueTitle = known(widget.response.problemSummary?.identifiedIssue);
+      _altIssueTitle = server?.heading ?? known(widget.response.problemSummary?.identifiedIssue);
       _altDraftTitle = known(widget.response.draftOffer?.documentTitle);
       _altDraftDesc = known(widget.response.draftOffer?.description);
       // Items the dictionary does not know stay as written, never word-swapped.
       _altRights = rawRights.isEmpty ? null : [for (final r in rawRights) known(r) ?? r];
-      _altChecklist = rawChecklist.isEmpty ? null : [for (final c in rawChecklist) known(c) ?? c];
+      // The offline pack rebuilds the steps in the other language; use them when the count matches.
+      final serverSteps = server?.checklist;
+      _altChecklist = rawChecklist.isEmpty
+          ? null
+          : (serverSteps != null && serverSteps.length == rawChecklist.length
+              ? serverSteps
+              : [for (final c in rawChecklist) known(c) ?? c]);
     });
   }
 

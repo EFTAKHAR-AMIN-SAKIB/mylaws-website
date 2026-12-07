@@ -106,11 +106,40 @@ class OfflineLegalInferenceEngine {
     return RegExp('(?<![a-z0-9])${RegExp.escape(k)}(?:s|es|ed|d|ing|er|ers|ion|ions|al)?(?![a-z0-9])').hasMatch(t);
   }
 
+  static final RegExp _banglishWords = RegExp(
+      r'\b(amr|amar|ami|kono|beton|betan|deynai|krbo|korbo|nai|tahole|ki|kivabe|jani|dhorse|police|thana|jomi|bari|mrp|dokan|taka|malik|bap|chek|cheque)\b',
+      caseSensitive: false);
+
+  /// The answer's language follows the question, like the website (src/lib/retrieval.ts detectLanguage):
+  /// Bangla script, or Banglish (Bangla in Latin letters), gets a Bangla answer; English gets English. A
+  /// message with no letters keeps the app's language.
+  static bool answerIsBangla(String message, String appLanguage) {
+    final bn = RegExp(r'[\u0980-\u09ff]').allMatches(message).length;
+    final en = RegExp(r'[a-zA-Z]').allMatches(message).length;
+    if (bn > 0) return bn >= en * 0.25;
+    if (_banglishWords.hasMatch(message)) return true;
+    return en > 0 ? false : appLanguage != 'en';
+  }
+
+  /// The first sentence of a record's explanation, at most about 180 characters, so the law block stays short.
+  static String _firstSentence(String text) {
+    final t = text.trim().replaceAll(RegExp(r'\s+'), ' ');
+    final m = RegExp(r'^(.+?[.।!?])(\s|$)').firstMatch(t);
+    var s = m != null ? m.group(1)! : t;
+    if (s.length > 180) {
+      final cut = s.lastIndexOf(' ', 177);
+      s = '${s.substring(0, cut > 80 ? cut : 177)}…';
+    }
+    return s;
+  }
+
   /// The law behind a topic reply, taken only from the bundled corpus records of [ids]: the act, the
-  /// section and the record's checked plain explanation. Ids the pack does not hold are left out.
+  /// section and the first sentence of the record's checked plain explanation (the full text is under
+  /// Sources). At most three; ids the pack does not hold are left out.
   static String _lawNotes(List<String> ids, bool isBangla) {
     final lines = <String>[];
     for (final id in ids) {
+      if (lines.length == 3) break;
       final r = LegalProvisionsCatalog.getById(id);
       if (r == null) continue;
       final act = isBangla ? (r.actNameBn ?? r.title) : (r.actNameEn ?? r.titleEn ?? r.title);
@@ -121,7 +150,7 @@ class OfflineLegalInferenceEngine {
         const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
         sec = sec.replaceAllMapped(RegExp(r'[0-9]'), (m) => bnDigits[int.parse(m[0]!)]);
       }
-      lines.add('• **$act — $sec:** ${note.trim()}');
+      lines.add('• **$act — $sec:** ${_firstSentence(note)}');
     }
     if (lines.isEmpty) return '';
     return '\n\n${isBangla ? '**আইনে যা আছে:**' : '**What the law says:**'}\n${lines.join('\n')}';
@@ -142,6 +171,30 @@ class OfflineLegalInferenceEngine {
       stage.value = null;
     }
   }
+
+  /// The same question answered from the offline pack in the other language, for the Translate button when
+  /// the website cannot be reached. The model is not used, so it comes back at once; the law, steps and
+  /// numbers are the pack's own checked text in that language (no machine translation).
+  static Future<AnswerResponse> translateOffline({
+    required String question,
+    required bool toBangla,
+    List<Map<String, String>> history = const [],
+  }) {
+    return _answer(
+      AnswerRequest(
+        requestId: 'translate_${DateTime.now().microsecondsSinceEpoch}',
+        originalMessage: question,
+        language: toBangla ? 'bn' : 'en',
+        answerLanguage: toBangla ? 'bn' : 'en',
+        conversationHistory: history,
+        recordHistory: false,
+        requestedMode: _translateMode,
+      ),
+      contextRetry: false,
+    );
+  }
+
+  static const _translateMode = 'offline_translate';
 
   /// Loads the on-device model if one is installed and not loaded yet (bounded; on failure the pack answers).
   static Future<void> _ensureRuntime() async {
@@ -205,7 +258,12 @@ class OfflineLegalInferenceEngine {
   static Future<AnswerResponse> _answer(AnswerRequest request, {required bool contextRetry}) async {
     final userMessage = request.originalMessage.trim();
     final lower = userMessage.toLowerCase();
-    final isBangla = request.language != 'en';
+    // A language asked for explicitly (Translate) wins; otherwise the question's own language.
+    final isBangla = switch (request.answerLanguage) {
+      'bn' => true,
+      'en' => false,
+      _ => answerIsBangla(userMessage, request.language),
+    };
     if (_corpusVersion.isEmpty) await _loadCorpusVersion();
 
     // Never log the citizen's words (AGENTS.md); length and language only.
@@ -1181,7 +1239,7 @@ class OfflineLegalInferenceEngine {
     // Phase D3: the on-device model only adapts a verified bank answer (see _fromBank); it never writes the
     // rule-based guide's text from provisions. With no bank match the guide's fixed text is shown as it is.
     var provenance = ProcessingEngine.offlineGuided;
-    final rt = localRuntime;
+    final rt = request.requestedMode == _translateMode ? null : localRuntime;
     if (modelWritesGuide && rt != null && rt.isReady && sourceIds.isNotEmpty && guideProblems.isEmpty) {
       stage.value = OfflineStage.writing;
       final sources = sourceIds
@@ -1320,7 +1378,7 @@ class OfflineLegalInferenceEngine {
     var provenance = ProcessingEngine.offlineBank;
     lastBankAdaptOutcome = 'no_model';
 
-    final rt = localRuntime;
+    final rt = request.requestedMode == _translateMode ? null : localRuntime;
     final watch = Stopwatch()..start();
     if (hit.unansweredFollowUp != null) {
       // No verified answer to this follow-up offline: say so, and repeat the problem's verified answer. The
@@ -1392,7 +1450,7 @@ class OfflineLegalInferenceEngine {
       ),
       plainLanguageExplanation: PlainLanguageExplanation(
         heading: null,
-        meaning: '$meaning${_lawNotes(a.sourceIds, isBangla)}',
+        meaning: meaning,
         userRightsAndOptions: const [],
         whatToDoNext: whatToDoNext,
       ),
