@@ -35,7 +35,7 @@ export default function NotFound() {
       >
         <ArrowLeft className="h-4 w-4" />
         <span className="font-hind font-bold text-xs">
-          {t('হোমে ফিরে যান', 'RETURN TO HOME')}
+          {t('হোমে ফিরে যান', 'Back to home')}
         </span>
       </Link>
     </div>

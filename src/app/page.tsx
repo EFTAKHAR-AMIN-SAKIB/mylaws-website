@@ -383,8 +383,8 @@ export default function HomePage() {
                       href="/ask"
                       className="bracket-btn text-primary-light hover:text-accent-light py-2 px-5 shadow-sm text-center active-press"
                     >
-                      <span className={lang === 'bn' ? 'font-hind font-bold text-xs' : 'font-cinzel text-xs font-bold'}>
-                        — {t('অনলাইন সহকারী খুলুন', 'LAUNCH ASSISTANT')} —
+                      <span className="font-hind font-bold text-xs">
+                        {t('অনলাইন সহকারী খুলুন', 'Open the assistant')}
                       </span>
                     </Link>
 
@@ -534,10 +534,10 @@ export default function HomePage() {
                               <span className="block text-xs font-cinzel uppercase tracking-wider text-white/60 font-semibold truncate">
                                 {t('ব্যক্তিগত আইনি পরামর্শ', 'CONFIDENTIAL CONSULTATION')}
                               </span>
-                              <span className="block text-sm sm:text-base font-bold font-anek text-white leading-snug truncate">
+                              <span className="block text-sm sm:text-base font-bold font-anek text-white leading-snug [text-wrap:balance]">
                                 {t('আপনার সমস্যাটি খুলে বলুন', 'Tell Us What Happened')}
                               </span>
-                              <span className="block text-xs font-hind text-white/50 leading-none mt-0.5 truncate">
+                              <span className="hidden sm:block text-xs font-hind text-white/50 leading-none mt-0.5 truncate">
                                 {t('গোপনীয় • নির্ভরযোগ্য আইনি সমাধান', 'Private • Clear statutory guidance')}
                               </span>
                             </div>
@@ -944,7 +944,7 @@ export default function HomePage() {
                     onClick={() => setSelectedTopic(null)}
                     className="bracket-btn text-xs font-bold tracking-wider inline-block text-center w-full py-2 shadow-2xs"
                   >
-                    <span>— {t('এই প্রশ্ন নিয়ে সহকারীকে জিজ্ঞেস করুন →', 'ASK ASSISTANT THIS QUESTION →')} —</span>
+                    <span>{t('এই প্রশ্ন নিয়ে সহকারীকে জিজ্ঞেস করুন →', 'Ask the assistant this →')}</span>
                   </Link>
                   <Link
                     href={`/lawyers?topic=${selectedTopic.id}`}
@@ -1003,7 +1003,7 @@ export default function HomePage() {
                 href="tel:16699"
                 className="bracket-btn text-xs font-bold tracking-wider py-2.5 px-6 shadow-sm active-press inline-flex items-center gap-2"
               >
-                <span>— {t('১৬৬৯৯ নম্বরে কল করুন', 'CALL 16699')} —</span>
+                <span>{t('১৬৬৯৯ নম্বরে কল করুন', 'Call 16699')}</span>
               </a>
               <Link
                 href="/lawyers"

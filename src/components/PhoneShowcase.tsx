@@ -16,7 +16,13 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  ChevronDown,
+  Clock3,
+  Copy,
   FileText,
+  MapPin,
+  ShieldCheck,
+  BadgeCheck,
   Languages,
   ListChecks,
   MessageSquare,
@@ -473,14 +479,38 @@ function AppBar({ bn }: { bn: boolean }) {
         <i />
         <i />
       </span>
-      <span className="ps-brand">
-        <Scale className="h-3 w-3 text-[#825A23]" />
-        MyLaws
+      <span className="flex items-center gap-1.5">
+        <span className="ps-lang">
+          <Languages className="h-2.5 w-2.5 text-[#825A23]" />
+          {bn ? 'বাংলা' : 'English'}
+        </span>
+        <span className="ps-account">
+          <i>S</i>
+          {bn ? '১৬' : '16'}
+        </span>
       </span>
-      <span className="ps-lang">
-        <Languages className="h-2.5 w-2.5" />
-        {bn ? 'English' : 'বাংলা'}
+    </div>
+  );
+}
+
+/** The answer card's header, as in the app: who answered, when, and that it was checked against the law. */
+function AnswerHead({ bn }: { bn: boolean }) {
+  return (
+    <div className="ps-ahead">
+      <span className="ps-avatar-light">
+        <Scale className="h-3 w-3" />
       </span>
+      <span className="ps-ahead-meta">
+        <b>MyLaws</b>
+        <small>
+          <Clock3 className="h-2 w-2" /> {bn ? 'সকাল ১০:৩০' : '10:30 AM'}
+          <BadgeCheck className="h-2.5 w-2.5 text-[#825A23] ml-1" /> {bn ? 'যাচাইকৃত' : 'Verified'}
+        </small>
+      </span>
+      <span className="ps-pill-dark ml-auto">
+        <Languages className="h-2.5 w-2.5" /> {bn ? 'English' : 'বাংলা'}
+      </span>
+      <Copy className="h-3 w-3 text-[#6b6359]" />
     </div>
   );
 }
@@ -511,9 +541,32 @@ function useTyping(text: string, run: boolean, reduced: boolean): string {
   return text.slice(0, n);
 }
 
+/** Steps ticked so far on the checklist screen, in time with the CSS ticks (400 ms + 700 ms per step). */
+function useTicked(total: number, run: boolean, reduced: boolean): number {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!run) {
+      setN(0);
+      return;
+    }
+    if (reduced) {
+      setN(total);
+      return;
+    }
+    setN(0);
+    const timers = Array.from({ length: total }, (_, i) => window.setTimeout(() => setN(i + 1), 750 + i * 700));
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [total, run, reduced]);
+  return n;
+}
+
+const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+const digits = (n: number, bn: boolean) => (bn ? String(n).replace(/\d/g,(d) => BN_DIGITS[Number(d)]) : String(n));
+
 function SceneScreen({ id, bn, active, reduced }: { id: SceneId; bn: boolean; active: boolean; reduced: boolean }) {
   const q = bn ? QUESTION[0] : QUESTION[1];
   const typed = useTyping(q, active && id === 'ask', reduced);
+  const ticked = useTicked(3, active && id === 'checklist', reduced);
 
   if (id === 'ask') {
     const done = typed.length === q.length;
@@ -564,33 +617,48 @@ function SceneScreen({ id, bn, active, reduced }: { id: SceneId; bn: boolean; ac
     return (
       <div className="ps-pane">
         <div className="ps-bubble-user">{q}</div>
-        <div className="ps-card ps-rise" style={{ animationDelay: '80ms' }}>
-          <div className="ps-card-head">
-            <span className="ps-chip-gold">{bn ? 'যাচাইকৃত উত্তর' : 'Verified answer'}</span>
+        <div className="ps-card ps-answer ps-rise" style={{ animationDelay: '80ms' }}>
+          <AnswerHead bn={bn} />
+          <div className="ps-topic ps-rise" style={{ animationDelay: '220ms' }}>
+            <i />
+            <b>{bn ? 'মানিব্যাগ চুরি: আপনার করণীয়' : 'Stolen wallet: what to do'}</b>
           </div>
-          <b className="ps-card-title">{bn ? 'মানিব্যাগ চুরি: আপনার করণীয়' : 'Stolen wallet: what to do'}</b>
-          <p>
-            {bn
-              ? 'অনুমতি ছাড়া অসৎ উদ্দেশ্যে কারও জিনিস নেওয়া চুরি। শাস্তি সর্বোচ্চ ৩ বছর কারাদণ্ড, জরিমানা বা উভয়ই।'
-              : 'Taking someone’s property dishonestly without consent is theft, punishable with up to 3 years’ imprisonment, a fine, or both.'}
+          <p className="ps-understood ps-rise" style={{ animationDelay: '320ms' }}>
+            {bn ? 'আপনার মানিব্যাগ চুরি হয়েছে, এখন কী করবেন জানতে চান।' : 'Your wallet was stolen and you want to know what to do.'}
           </p>
-          <div className="ps-source ps-rise" style={{ animationDelay: '420ms' }}>
+          <p className="ps-body ps-rise" style={{ animationDelay: '440ms' }}>
+            {bn ? (
+              <>
+                অনুমতি ছাড়া অসৎ উদ্দেশ্যে কারও জিনিস নেওয়া <mark>চুরি</mark>। <mark>দণ্ডবিধি</mark>র ধারা ৩৭৯ অনুযায়ী শাস্তি
+                সর্বোচ্চ ৩ বছর কারাদণ্ড, জরিমানা বা উভয়ই।
+              </>
+            ) : (
+              <>
+                Taking someone’s property dishonestly is <mark>theft</mark>. Under <mark>Penal Code</mark> s.379 it is
+                punishable with up to 3 years’ imprisonment, a fine, or both.
+              </>
+            )}
+          </p>
+          <div className="ps-fact ps-rise" style={{ animationDelay: '600ms' }}>
+            <MapPin className="h-2.5 w-2.5" />
+            <b>{bn ? 'কোথায় যাবেন:' : 'Where to go:'}</b> {bn ? 'নিকটস্থ থানা' : 'the nearest police station'}
+          </div>
+          <div className="ps-rights ps-rise" style={{ animationDelay: '740ms' }}>
+            <b>
+              <ShieldCheck className="h-3 w-3" /> {bn ? 'আপনার অধিকার ও উপায়' : 'Your rights and options'}
+            </b>
+            <span>{bn ? 'থানায় জিডি বা মামলা করতে পারেন।' : 'You can file a GD or a case at the police station.'}</span>
+          </div>
+          <div className="ps-tile ps-rise" style={{ animationDelay: '880ms' }}>
             <BookOpen className="h-3 w-3" />
-            <span>{bn ? 'দণ্ডবিধি, ১৮৬০ · ধারা ৩৭৯' : 'Penal Code, 1860 · s.379'}</span>
+            <span>{bn ? 'আইনি উৎস ও ধারা (১টি)' : 'Law sections used (1)'}</span>
+            <ChevronDown className="h-3 w-3 ml-auto" />
           </div>
-          <div className="ps-next ps-rise" style={{ animationDelay: '560ms' }}>
-            <b>{bn ? 'এখন কী করবেন' : 'What to do next'}</b>
-            <span>
-              {bn
-                ? 'কার্ডগুলো বন্ধ করুন, তারপর নিকটস্থ থানায় একটি জিডি করুন।'
-                : 'Block your cards, then file a GD at the nearest police station.'}
-            </span>
-          </div>
-          <div className="ps-actions ps-rise" style={{ animationDelay: '720ms' }}>
-            <span className="ps-pill-dark">
-              <Languages className="h-2.5 w-2.5" /> {bn ? 'English' : 'বাংলা'}
-            </span>
-            <span className="ps-pill-ghost">{bn ? 'কপি' : 'Copy'}</span>
+          <div className="ps-tile ps-rise" style={{ animationDelay: '980ms' }}>
+            <ListChecks className="h-3 w-3" />
+            <span>{bn ? 'এখন কী করবেন, ধাপে ধাপে' : 'What to do next, step by step'}</span>
+            <em>{bn ? '০/৩' : '0/3'}</em>
+            <ChevronDown className="h-3 w-3" />
           </div>
         </div>
       </div>
@@ -603,17 +671,18 @@ function SceneScreen({ id, bn, active, reduced }: { id: SceneId; bn: boolean; ac
       : ['Block bank & mobile-wallet cards', 'File a GD at the nearest police station', 'Keep the stamped GD copy'];
     return (
       <div className="ps-pane">
-        <div className="ps-mini">
-          <BookOpen className="h-3 w-3" />
-          <span>{bn ? 'মানিব্যাগ চুরি: আপনার করণীয়' : 'Stolen wallet: what to do'}</span>
-        </div>
-        <div className="ps-card">
-          <div className="ps-card-head">
-            <ListChecks className="h-3.5 w-3.5 text-[#825A23]" />
-            <b>{bn ? 'আপনার করণীয়' : 'Your checklist'}</b>
-            <span className="ps-count">
-              <span className="ps-count-fill" />
-            </span>
+        <div className="ps-card ps-answer">
+          <div className="ps-topic">
+            <i />
+            <b>{bn ? 'মানিব্যাগ চুরি: আপনার করণীয়' : 'Stolen wallet: what to do'}</b>
+          </div>
+          <div className="ps-tile is-open">
+            <ListChecks className="h-3 w-3" />
+            <span>{bn ? 'এখন কী করবেন, ধাপে ধাপে' : 'What to do next, step by step'}</span>
+            <em className="ps-progress">
+              {digits(ticked, bn)}/{digits(3, bn)}
+              {bn ? ' সম্পন্ন' : ' done'}
+            </em>
           </div>
           <ul className="ps-checks">
             {steps.map((s, i) => (
@@ -626,10 +695,17 @@ function SceneScreen({ id, bn, active, reduced }: { id: SceneId; bn: boolean; ac
             ))}
           </ul>
         </div>
-        <div className="ps-cta ps-rise" style={{ animationDelay: '2500ms' }}>
-          <FileText className="h-3.5 w-3.5" />
-          <span>{bn ? 'জিডির খসড়া তৈরি করুন' : 'Prepare the GD draft'}</span>
-          <ArrowRight className="h-3 w-3 ml-auto" />
+        <div className="ps-offer ps-rise" style={{ animationDelay: '2500ms' }}>
+          <b>{bn ? 'আবেদনের খসড়া লাগবে?' : 'Need the application drafted?'}</b>
+          <span className="ps-offer-row">
+            <span className="ps-avatar-light">
+              <FileText className="h-3 w-3" />
+            </span>
+            <span>{bn ? 'সাধারণ ডায়েরি (জিডি) আবেদন' : 'General Diary (GD) application'}</span>
+          </span>
+          <span className="ps-offer-btn">
+            <FileText className="h-3 w-3" /> {bn ? 'খসড়া তৈরি করুন' : 'Prepare the draft'}
+          </span>
         </div>
         <div className="ps-note ps-rise" style={{ animationDelay: '2800ms' }}>
           {bn ? 'জরুরি বিপদে ৯৯৯ · আইনি সহায়তা ১৬৬৯৯' : 'Emergency 999 · Legal aid 16699'}

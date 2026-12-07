@@ -10,6 +10,7 @@ import { useAuth } from './AuthContext';
 import { BrandLogo } from './BrandLogo';
 import {
   Menu,
+  MessageSquare,
   X,
   Globe,
   User as UserIcon,
@@ -239,16 +240,15 @@ export function Header() {
             </button>
           )}
 
-          {/* 3. Signature Bracketed Action: — ASK MYLAWS — */}
+          {/* 3. Main action: ask MyLaws */}
           <Link
             href="/ask"
             className="bracket-btn glassy-action-btn text-primary-light hover:text-black px-3.5 py-1.5 transition-all cursor-pointer"
           >
             <span className="glassy-shimmer-beam" aria-hidden="true" />
-            <span className="relative z-10 flex items-center gap-1.5 font-cinzel text-xs font-bold tracking-wider text-primary-light">
-              <span>—</span>
-              <span>{t('প্রশ্ন করুন', 'ASK MYLAWS')}</span>
-              <span>—</span>
+            <span className="relative z-10 flex items-center gap-1.5 font-hind text-xs font-bold text-primary-light">
+              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t('প্রশ্ন করুন', 'Ask MyLaws')}</span>
             </span>
           </Link>
 
@@ -366,11 +366,7 @@ export function Header() {
                 >
                   <span className="glassy-shimmer-beam" aria-hidden="true" />
                   <span className="relative z-10 flex items-center gap-1.5 text-primary-light">
-                    <span>—</span>
-                    <span className={lang === 'bn' ? 'font-hind font-bold text-xs' : 'font-cinzel text-xs font-bold'}>
-                      {t('লগইন', 'LOGIN')}
-                    </span>
-                    <span>—</span>
+                    <span className="font-hind font-bold text-xs">{t('লগইন', 'Log in')}</span>
                   </span>
                 </Link>
               )}

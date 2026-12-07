@@ -241,7 +241,7 @@ export default function ApplicationPage() {
                 title={t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK')}
               >
                 <Download className="h-4 sm:h-5 w-4 sm:w-5 text-accent-light group-hover:translate-y-0.5 transition-transform shrink-0" />
-                <span>{isDebugPreview ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'DOWNLOAD PREVIEW APK') : t('এপিকে ডাউনলোড করুন', 'DOWNLOAD APK')}</span>
+                <span>{isDebugPreview ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK') : t('এপিকে ডাউনলোড করুন', 'Download the APK')}</span>
                 {sizeLabel && (
                   <span className="text-xs font-mono opacity-80 border-l border-white/20 pl-2 ml-1 shrink-0 hidden sm:inline">
                     {sizeLabel}
