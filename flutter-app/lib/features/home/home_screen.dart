@@ -9,7 +9,9 @@ import '../../core/widgets/language_capsule.dart';
 import '../../core/widgets/profile_quota_pill.dart';
 import '../../core/widgets/state_banner.dart';
 import '../../core/widgets/typewriter_text.dart';
+import '../../l10n/app_localizations.dart';
 import '../conversation/composer.dart';
+import '../conversation/quick_starter_chips.dart';
 import '../conversation/thread_view.dart';
 import '../drawer/drawer_shell.dart';
 
@@ -278,8 +280,104 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 color: ext.onSurface,
               ),
             ),
+            const SizedBox(height: 10),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 360),
+              child: Text(
+                lookupAppLocalizations(Locale(isBn ? 'bn' : 'en')).homeSupporting,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14.5, height: 1.5, color: ext.onSurface.withValues(alpha: 0.68)),
+              ),
+            ),
+            const SizedBox(height: 28),
+            _StarterGrid(
+              isBangla: isBn,
+              onSelected: (text) {
+                // Fills the composer; the citizen decides whether to send (never auto-sent).
+                _composerController.text = text;
+                _composerController.selection = TextSelection.collapsed(offset: text.length);
+              },
+            ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Four example problems as cards; a tap fills the composer.
+class _StarterGrid extends StatelessWidget {
+  final bool isBangla;
+  final ValueChanged<String> onSelected;
+
+  const _StarterGrid({required this.isBangla, required this.onSelected});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final ext = context.appTheme;
+    final accent = isDark ? const Color(0xFFD8AE6A) : const Color(0xFF8C6735);
+    const starters = QuickStarterChips.starters;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 420),
+      child: GridView.count(
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
+        childAspectRatio: 1.9,
+        children: [
+          for (var i = 0; i < starters.length; i++)
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: Duration(milliseconds: 380 + i * 90),
+              curve: Curves.easeOutCubic,
+              builder: (context, v, child) => Opacity(
+                opacity: v,
+                child: Transform.translate(offset: Offset(0, (1 - v) * 12), child: child),
+              ),
+              child: Material(
+                color: isDark ? const Color(0xFF221D19) : Colors.white.withValues(alpha: 0.72),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: BorderSide(color: accent.withValues(alpha: isDark ? 0.28 : 0.22)),
+                ),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: () => onSelected(isBangla ? starters[i].textBn : starters[i].textEn),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                          child: Icon(starters[i].icon, size: 16, color: accent),
+                        ),
+                        Text(
+                          isBangla ? starters[i].labelBn : starters[i].labelEn,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.25,
+                            fontWeight: FontWeight.w600,
+                            color: ext.onSurface,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

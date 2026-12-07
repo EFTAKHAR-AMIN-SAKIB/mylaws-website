@@ -2185,8 +2185,8 @@ class _AnswerCardState extends State<AnswerCard> {
                             const SizedBox(width: 3),
                             Text(
                               _isBangla
-                                  ? 'অফলাইন'
-                                  : 'Offline',
+                                  ? 'ফোনের এআই'
+                                  : 'On-phone AI',
                               style: TextStyle(
                                 fontSize: 11,
                                 color: bronzePrimary,
