@@ -1111,6 +1111,32 @@ The owner approved deploying the retrieval fix only. The 3D landing page (`d4ccb
 - The install prompt on a real phone.
 - iOS Safari.
 
+### 27. Website round deployed to production (2026-12-07, night, owner approved)
+
+**What went live:** the 3D phone landing page (`d4ccb54`) and the round in section 26 (phone preview, buttons, Bangla typography, scroll reveal, source chips, PWA).
+
+**How:**
+- `origin/main` (`6c6aae3`) merged into `mylaws-final`; the merge added no content.
+- `mylaws-final` pushed (`3a3ea01`).
+- **Preview** `mylaws-41c9cuz1r`:
+  - smoke 15/15;
+  - `/sw.js`, `/offline.html`, the maskable icons and the manifest served, with `/sw.js` no-cache;
+  - the worker active, and no console errors apart from Vercel's preview toolbar.
+- **Production:** `main` fast-forwarded to `3a3ea01`; the deployment is `mylaws-b8in37a8i`.
+- **Rollback point:** `mylaws-3ebnz57by` (`6c6aae3`).
+
+**Live checks:**
+- `--production` smoke: all passed.
+- The worker is activated and controlling the page; the cache holds `mylaws-shell-v1` only; no console errors.
+- The Banglish wage question still cites labour-133, labour-123 and labour-148; rent questions are unchanged.
+- The shared limiter still gives 10 × 200 and 4 × 429.
+
+**Not checked:**
+- Lighthouse.
+- The install prompt on a real phone; iOS Safari.
+
+**App:** changes are committed and pushed on `mylaws-final`, but no APK was released.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed. Since Phase F, `main` equals `mylaws-final` and production runs it (section 20). Production deploys from `main` automatically, so push to `main` only what passed on the preview. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
