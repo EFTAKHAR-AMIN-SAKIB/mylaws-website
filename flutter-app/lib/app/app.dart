@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/services/offline_legal_inference_engine.dart';
 import '../core/theme/app_theme.dart';
+import '../features/downloads/local_model_provider.dart';
 import '../domain/repositories/settings_repository.dart';
 import 'providers.dart';
 import 'router.dart';
@@ -15,6 +17,8 @@ class MyLawsApp extends ConsumerWidget {
     final router = ref.watch(appRouterProvider);
     final settings = ref.watch(settingsProvider);
     ref.read(apiClientProvider).saveHistory = settings.saveCloudHistory;
+    // The on-device model loads on the first offline question, not only after the Downloads screen opened.
+    OfflineLegalInferenceEngine.runtimeLoader ??= () => ref.read(localAiModelProvider.notifier).ensureRuntime();
 
     final ThemeMode themeMode;
     switch (settings.themeMode) {

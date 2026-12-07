@@ -323,4 +323,52 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get modelTesterPreviewNotice =>
       'পরীক্ষামূলক সংস্করণ: এই মডেলটি এখনো পূর্ণ মূল্যায়নে উত্তীর্ণ হয়নি। এটি শুধু আপনার ফোনে চলে; এর লেখা প্রতিটি উত্তর আইন ভাণ্ডারের সাথে মেলানো হয়, না মিললে নিয়মভিত্তিক উত্তর দেখানো হয়। কোনো ভুল দেখলে জানান।';
+
+  @override
+  String get thinkingOfflineLoading => 'আপনার ফোনের এআই চালু হচ্ছে';
+
+  @override
+  String get thinkingOfflineLoadingDesc =>
+      'মডেলটি মেমোরিতে নেওয়া হচ্ছে। অ্যাপ খোলার পর একবারই এটি হয়।';
+
+  @override
+  String get thinkingOfflineSearching => 'ফোনের আইন ভাণ্ডারে খোঁজা হচ্ছে';
+
+  @override
+  String get thinkingOfflineSearchingDesc =>
+      'ইন্টারনেট ছাড়াই আপনার অবস্থার সাথে মেলে এমন ধারা খোঁজা হচ্ছে।';
+
+  @override
+  String get thinkingOfflineWriting => 'আপনার ফোনের এআই উত্তর লিখছে';
+
+  @override
+  String get thinkingOfflineWritingDesc =>
+      'সহজ ভাষায় আইন বুঝিয়ে লিখছে, তারপর প্রতিটি সংখ্যা যাচাই হবে। সর্বোচ্চ ১ মিনিট।';
+
+  @override
+  String thinkingSeconds(String seconds) {
+    return '$seconds সেকেন্ড';
+  }
+
+  @override
+  String get messageCopy => 'কপি';
+
+  @override
+  String get messageEdit => 'সম্পাদনা';
+
+  @override
+  String get messageCopied => 'কপি হয়েছে';
+
+  @override
+  String get messageEditCancel => 'বাতিল';
+
+  @override
+  String get messageEditSend => 'পাঠান';
+
+  @override
+  String get messageEditHint => 'আপনার প্রশ্নটি ঠিক করুন';
+
+  @override
+  String get messageEditNote =>
+      'এই প্রশ্নের পরের উত্তরগুলো নতুন উত্তরে বদলে যাবে।';
 }

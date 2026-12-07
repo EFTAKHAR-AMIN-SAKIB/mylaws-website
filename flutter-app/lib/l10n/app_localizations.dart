@@ -673,6 +673,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tester preview: this model has not passed the full benchmark yet. It runs only on your phone; every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Please report anything wrong.'**
   String get modelTesterPreviewNotice;
+
+  /// Offline thinking stage title
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the AI on your phone'**
+  String get thinkingOfflineLoading;
+
+  /// Offline thinking stage detail
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the model into memory. This happens once per app start.'**
+  String get thinkingOfflineLoadingDesc;
+
+  /// Offline thinking stage title
+  ///
+  /// In en, this message translates to:
+  /// **'Searching the law pack on your phone'**
+  String get thinkingOfflineSearching;
+
+  /// Offline thinking stage detail
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the sections that fit your situation, without internet.'**
+  String get thinkingOfflineSearchingDesc;
+
+  /// Offline thinking stage title
+  ///
+  /// In en, this message translates to:
+  /// **'The AI on your phone is writing'**
+  String get thinkingOfflineWriting;
+
+  /// Offline thinking stage detail
+  ///
+  /// In en, this message translates to:
+  /// **'It explains the law in plain words, then every number is checked. Up to 1 minute.'**
+  String get thinkingOfflineWritingDesc;
+
+  /// Seconds the answer has been running
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String thinkingSeconds(String seconds);
+
+  /// Chat message action
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get messageCopy;
+
+  /// Chat message action
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get messageEdit;
+
+  /// Chat message action
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get messageCopied;
+
+  /// Chat message action
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get messageEditCancel;
+
+  /// Chat message action
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get messageEditSend;
+
+  /// Chat message action
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your question'**
+  String get messageEditHint;
+
+  /// Chat message action
+  ///
+  /// In en, this message translates to:
+  /// **'The answers after this question will be replaced.'**
+  String get messageEditNote;
 }
 
 class _AppLocalizationsDelegate

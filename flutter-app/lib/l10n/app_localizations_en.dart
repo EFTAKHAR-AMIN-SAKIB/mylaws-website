@@ -322,4 +322,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get modelTesterPreviewNotice =>
       'Tester preview: this model has not passed the full benchmark yet. It runs only on your phone; every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Please report anything wrong.';
+
+  @override
+  String get thinkingOfflineLoading => 'Starting the AI on your phone';
+
+  @override
+  String get thinkingOfflineLoadingDesc =>
+      'Loading the model into memory. This happens once per app start.';
+
+  @override
+  String get thinkingOfflineSearching => 'Searching the law pack on your phone';
+
+  @override
+  String get thinkingOfflineSearchingDesc =>
+      'Finding the sections that fit your situation, without internet.';
+
+  @override
+  String get thinkingOfflineWriting => 'The AI on your phone is writing';
+
+  @override
+  String get thinkingOfflineWritingDesc =>
+      'It explains the law in plain words, then every number is checked. Up to 1 minute.';
+
+  @override
+  String thinkingSeconds(String seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get messageCopy => 'Copy';
+
+  @override
+  String get messageEdit => 'Edit';
+
+  @override
+  String get messageCopied => 'Copied';
+
+  @override
+  String get messageEditCancel => 'Cancel';
+
+  @override
+  String get messageEditSend => 'Send';
+
+  @override
+  String get messageEditHint => 'Edit your question';
+
+  @override
+  String get messageEditNote =>
+      'The answers after this question will be replaced.';
 }

@@ -18,6 +18,9 @@ class ThreadView extends StatefulWidget {
   /// Sends a tapped guided-flow reply as the next question.
   final ValueChanged<String>? onQuickReply;
 
+  /// Edit-and-resend of a user message (message id, new text).
+  final void Function(String messageId, String text)? onEditMessage;
+
   const ThreadView({
     super.key,
     required this.messages,
@@ -27,6 +30,7 @@ class ThreadView extends StatefulWidget {
     this.onChecklistToggled,
     this.onPrepareDraft,
     this.onQuickReply,
+    this.onEditMessage,
   });
 
   @override
@@ -138,7 +142,13 @@ class _ThreadViewState extends State<ThreadView> {
 
             final message = widget.messages[index];
             final childWidget = message.role == 'user'
-                ? UserBubble(text: message.text)
+                ? UserBubble(
+                    text: message.text,
+                    isBangla: widget.isBangla,
+                    onEditSubmitted: widget.onEditMessage == null || widget.isWorking
+                        ? null
+                        : (t) => widget.onEditMessage!(message.id, t),
+                  )
                 : AssistantMessage(
                     message: message,
                     isBangla: widget.isBangla,

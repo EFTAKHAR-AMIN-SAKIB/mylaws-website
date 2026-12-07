@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
+import '../../core/services/offline_legal_inference_engine.dart';
 import '../../core/theme/app_colors.dart';
+import '../../l10n/app_localizations.dart';
 
 /// A legal reasoning stage data definition.
 class ReasoningStage {
@@ -93,9 +95,19 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
   int _elapsedMs = 0;
   Timer? _stageTimer;
 
+  /// The real offline stage (null online): the card then says what the phone is actually doing.
+  OfflineStage? _offline;
+
+  void _onOfflineStage() {
+    if (!mounted) return;
+    setState(() => _offline = OfflineLegalInferenceEngine.stage.value);
+  }
+
   @override
   void initState() {
     super.initState();
+    _offline = OfflineLegalInferenceEngine.stage.value;
+    OfflineLegalInferenceEngine.stage.addListener(_onOfflineStage);
 
     // Golden Shimmer Sweep Bar
     _shimmerController = AnimationController(
@@ -111,6 +123,8 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
     _stageTimer = Timer.periodic(const Duration(milliseconds: 100), (timer) {
       if (!mounted) return;
       _elapsedMs += 100;
+      // Elapsed seconds are shown after a few seconds (an on-device answer can take up to a minute).
+      if (_elapsedMs >= 4000 && _elapsedMs % 1000 == 0) setState(() {});
       int nextIndex;
       if (_elapsedMs < 1500) {
         nextIndex = 0;
@@ -131,6 +145,7 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
 
   @override
   void dispose() {
+    OfflineLegalInferenceEngine.stage.removeListener(_onOfflineStage);
     _shimmerController.dispose();
     _stageTimer?.cancel();
     super.dispose();
@@ -151,7 +166,42 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
     final secondaryTextColor =
         isDark ? const Color(0xFFA69E93) : const Color(0xFF4E453A);
 
-    final stage = LegalReasoningIndicator.stages[_currentStageIndex];
+    final l10n = lookupAppLocalizations(Locale(widget.isBangla ? 'bn' : 'en'));
+    final offline = _offline;
+    final online = LegalReasoningIndicator.stages[_currentStageIndex];
+    final ReasoningStage stage;
+    final int dotIndex;
+    switch (offline) {
+      case OfflineStage.loadingModel:
+        stage = ReasoningStage(
+            icon: Icons.memory_rounded,
+            titleBn: l10n.thinkingOfflineLoading,
+            titleEn: l10n.thinkingOfflineLoading,
+            descBn: l10n.thinkingOfflineLoadingDesc,
+            descEn: l10n.thinkingOfflineLoadingDesc);
+        dotIndex = 0;
+      case OfflineStage.searching:
+        stage = ReasoningStage(
+            icon: Icons.menu_book_rounded,
+            titleBn: l10n.thinkingOfflineSearching,
+            titleEn: l10n.thinkingOfflineSearching,
+            descBn: l10n.thinkingOfflineSearchingDesc,
+            descEn: l10n.thinkingOfflineSearchingDesc);
+        dotIndex = 1;
+      case OfflineStage.writing:
+        stage = ReasoningStage(
+            icon: Icons.edit_note_rounded,
+            titleBn: l10n.thinkingOfflineWriting,
+            titleEn: l10n.thinkingOfflineWriting,
+            descBn: l10n.thinkingOfflineWritingDesc,
+            descEn: l10n.thinkingOfflineWritingDesc);
+        dotIndex = 2;
+      case null:
+        stage = online;
+        dotIndex = _currentStageIndex;
+    }
+    final stepCount = offline == null ? 4 : 3;
+    final seconds = _elapsedMs ~/ 1000;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -214,7 +264,7 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
                             );
                           },
                           child: Column(
-                            key: ValueKey<int>(_currentStageIndex),
+                            key: ValueKey<String>('${offline?.name ?? 'online'}_$_currentStageIndex'),
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
@@ -281,11 +331,25 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _buildStepperDots(bronzePrimary: bronzePrimary),
+                      _buildStepperDots(bronzePrimary: bronzePrimary, active: dotIndex),
+                      const Spacer(),
+                      if (seconds >= 4)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: Text(
+                            l10n.thinkingSeconds(widget.isBangla ? _toBanglaDigit(seconds) : '$seconds'),
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                              fontFeatures: const [FontFeature.tabularFigures()],
+                              color: bronzePrimary,
+                            ),
+                          ),
+                        ),
                       Text(
                         widget.isBangla
-                            ? 'ধাপ ${_toBanglaDigit(_currentStageIndex + 1)}/৪'
-                            : 'Stage ${_currentStageIndex + 1}/4',
+                            ? 'ধাপ ${_toBanglaDigit(dotIndex + 1)}/${_toBanglaDigit(stepCount)}'
+                            : 'Stage ${dotIndex + 1}/$stepCount',
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w600,
@@ -356,12 +420,12 @@ class _LegalReasoningIndicatorState extends State<LegalReasoningIndicator>
   // =========================================================================
   // Stepper Dots (active width: 24, inactive width: 6)
   // =========================================================================
-  Widget _buildStepperDots({required Color bronzePrimary}) {
+  Widget _buildStepperDots({required Color bronzePrimary, required int active}) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(4, (index) {
-        final isActive = index == _currentStageIndex;
-        final isDone = index < _currentStageIndex;
+        final isActive = index == active;
+        final isDone = index < active;
 
         return AnimatedContainer(
           duration: const Duration(milliseconds: 320),

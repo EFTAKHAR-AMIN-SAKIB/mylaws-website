@@ -151,5 +151,66 @@
   "modelTesterPreviewNotice": "Tester preview: this model has not passed the full benchmark yet. It runs only on your phone; every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Please report anything wrong.",
   "@modelTesterPreviewNotice": {
     "description": "Shown on the on-device model card in tester builds only"
+  },
+  "thinkingOfflineLoading": "Starting the AI on your phone",
+  "thinkingOfflineLoadingDesc": "Loading the model into memory. This happens once per app start.",
+  "@thinkingOfflineLoading": {
+    "description": "Offline thinking stage title"
+  },
+  "@thinkingOfflineLoadingDesc": {
+    "description": "Offline thinking stage detail"
+  },
+  "thinkingOfflineSearching": "Searching the law pack on your phone",
+  "thinkingOfflineSearchingDesc": "Finding the sections that fit your situation, without internet.",
+  "@thinkingOfflineSearching": {
+    "description": "Offline thinking stage title"
+  },
+  "@thinkingOfflineSearchingDesc": {
+    "description": "Offline thinking stage detail"
+  },
+  "thinkingOfflineWriting": "The AI on your phone is writing",
+  "thinkingOfflineWritingDesc": "It explains the law in plain words, then every number is checked. Up to 1 minute.",
+  "@thinkingOfflineWriting": {
+    "description": "Offline thinking stage title"
+  },
+  "@thinkingOfflineWritingDesc": {
+    "description": "Offline thinking stage detail"
+  },
+  "thinkingSeconds": "{seconds} s",
+  "@thinkingSeconds": {
+    "description": "Seconds the answer has been running",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "messageCopy": "Copy",
+  "@messageCopy": {
+    "description": "Chat message action"
+  },
+  "messageEdit": "Edit",
+  "@messageEdit": {
+    "description": "Chat message action"
+  },
+  "messageCopied": "Copied",
+  "@messageCopied": {
+    "description": "Chat message action"
+  },
+  "messageEditCancel": "Cancel",
+  "@messageEditCancel": {
+    "description": "Chat message action"
+  },
+  "messageEditSend": "Send",
+  "@messageEditSend": {
+    "description": "Chat message action"
+  },
+  "messageEditHint": "Edit your question",
+  "@messageEditHint": {
+    "description": "Chat message action"
+  },
+  "messageEditNote": "The answers after this question will be replaced.",
+  "@messageEditNote": {
+    "description": "Chat message action"
   }
 }

@@ -315,7 +315,14 @@ class ConversationNotifier extends StateNotifier<ConversationState> {
         requestedMode: preferOffline ? 'offline' : 'online',
       );
 
+      final started = DateTime.now();
       final res = await _answerRepo.sendTurn(req);
+      // Stopped, edited or a new conversation meanwhile: this reply belongs to nothing on screen.
+      if (state.activeRequestId != reqId) return;
+      // An instant offline answer still shows the working card briefly, so the reply does not flash in.
+      final took = DateTime.now().difference(started);
+      if (took < minWorkingTime) await Future<void>.delayed(minWorkingTime - took);
+      if (state.activeRequestId != reqId) return;
 
       // Check if response supersedes previous
       List<ChatMessage> updatedMessages = state.messages;
@@ -354,6 +361,7 @@ class ConversationNotifier extends StateNotifier<ConversationState> {
       );
       SavedConversationService.saveConversation(state);
     } catch (e) {
+      if (state.activeRequestId != reqId) return;
       final errorMsg =
           e is AppFailure ? (e.messageBn ?? e.message) : e.toString();
       state = state.copyWith(
@@ -363,6 +371,28 @@ class ConversationNotifier extends StateNotifier<ConversationState> {
         preservedInput: userText,
       );
     }
+  }
+
+  /// Shortest time the working card stays up; tests set zero.
+  static Duration minWorkingTime = const Duration(milliseconds: 900);
+
+  /// Edit-and-resend: replaces the user message [messageId] with [newText], drops every message after it, and
+  /// asks again. Facts and the checklist are rebuilt from the answers that remain.
+  Future<void> editAndResend(String messageId, String newText, {required String language}) async {
+    final text = newText.trim();
+    if (text.isEmpty) return;
+    final index = state.messages.indexWhere((m) => m.id == messageId && m.role == 'user');
+    if (index < 0) return;
+    if (state.activeRequestId != null) _answerRepo.cancel(state.activeRequestId!);
+    final kept = state.messages.sublist(0, index);
+    final answers = kept.where((m) => m.role == 'assistant' && m.response != null).toList();
+    state = ConversationState(
+      caseId: state.caseId,
+      messages: kept,
+      facts: [for (final m in answers) ...m.response!.userFacts],
+      checklist: answers.isEmpty ? const [] : answers.last.response!.checklist,
+    );
+    await sendNarrative(text, language: language);
   }
 
   void stop() {

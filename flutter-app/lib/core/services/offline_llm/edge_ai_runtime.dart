@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_edge_ai/flutter_edge_ai.dart';
 import 'package:flutter_edge_ai_litertlm/flutter_edge_ai_litertlm.dart';
 
@@ -10,6 +12,11 @@ import 'grounded_offline_composer.dart';
 class EdgeAiLocalLlmRuntime implements LocalLlmRuntime {
   final InferenceModel _model;
   bool _closed = false;
+  bool _busy = false;
+
+  /// Hard limit for one reply. On expiry the native generation is stopped (not just abandoned), so the next
+  /// question can use the model again.
+  static Duration generationLimit = const Duration(seconds: 60);
 
   EdgeAiLocalLlmRuntime._(this._model);
 
@@ -39,7 +46,7 @@ class EdgeAiLocalLlmRuntime implements LocalLlmRuntime {
       };
 
   @override
-  bool get isReady => !_closed && !_model.isClosed;
+  bool get isReady => !_closed && !_model.isClosed && !_busy;
 
   @override
   Future<String> generate({
@@ -48,18 +55,29 @@ class EdgeAiLocalLlmRuntime implements LocalLlmRuntime {
     int maxTokens = 380,
     double temperature = 0.2,
   }) async {
-    final session = await _model.openSession(
-      systemInstruction: systemPrompt,
-      temperature: temperature,
-      maxOutputTokens: maxTokens,
-      enableThinking: false,
-    );
+    if (_busy) throw StateError('model busy');
+    _busy = true;
+    InferenceModelSession? session;
     try {
+      session = await _model.openSession(
+        systemInstruction: systemPrompt,
+        temperature: temperature,
+        maxOutputTokens: maxTokens,
+        enableThinking: false,
+      );
       await session.addQueryChunk(Message(text: userPrompt, isUser: true));
-      final reply = await session.getResponse();
+      final reply = await session.getResponse().timeout(generationLimit, onTimeout: () async {
+        try {
+          await session!.stopGeneration();
+        } catch (_) {}
+        throw TimeoutException('on-device reply', generationLimit);
+      });
       return stripThinking(reply);
     } finally {
-      await session.close();
+      try {
+        await session?.close();
+      } catch (_) {}
+      _busy = false;
     }
   }
 

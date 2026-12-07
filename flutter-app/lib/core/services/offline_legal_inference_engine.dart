@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,12 +10,16 @@ import '../../domain/models/checklist_step.dart';
 import '../../domain/models/claim.dart';
 import '../../domain/models/fact.dart';
 import '../../domain/models/source_record.dart';
+import '../config/on_device_models.dart';
 import '../data/legal_provisions_catalog.dart';
 import '../logging/app_logger.dart';
 import 'emergency_detector.dart';
 import 'offline_bank/offline_bank.dart';
 import 'offline_llm/grounded_offline_composer.dart';
 import 'offline_llm/offline_meaning_validator.dart';
+
+/// What an offline answer is doing now; drives the "thinking" animation.
+enum OfflineStage { loadingModel, searching, writing }
 
 /// Offline answer engine for MyLaws.
 /// Executes completely offline. A deterministic, keyword/category-driven composer over the verified
@@ -35,7 +40,21 @@ class OfflineLegalInferenceEngine {
 
   /// Composer used with [localRuntime]; replaceable in tests.
   static GroundedOfflineComposer Function(LocalLlmRuntime rt) composerFor =
-      (rt) => GroundedOfflineComposer(runtime: rt);
+      (rt) => GroundedOfflineComposer(runtime: rt, timeout: modelBudget);
+
+  /// Loads the on-device model on first offline use (set at start-up by the downloads provider, so the model
+  /// works without the Downloads screen being opened first). Null in tests and when no model is installed.
+  static Future<LocalLlmRuntime?> Function()? runtimeLoader;
+
+  /// How long the on-device model may take for one answer; after that the pack's answer is shown.
+  static Duration modelBudget = const Duration(seconds: 60);
+
+  /// Tester builds: the model also writes the rule-based guide's explanation from the retrieved provisions
+  /// (every grounding and meaning check still applies). Public builds keep Phase D3 (bank answers only).
+  static bool modelWritesGuide = OnDeviceModels.testerPreview;
+
+  /// The current offline stage, or null when idle.
+  static final ValueNotifier<OfflineStage?> stage = ValueNotifier<OfflineStage?>(null);
 
   /// Initialize engine state from local persistence and statutory catalog
   static Future<void> initialize() async {
@@ -113,8 +132,76 @@ class OfflineLegalInferenceEngine {
   static bool isAvailable() => true;
 
   /// Generates a complete, structured legal answer on-device without internet access
-  static Future<AnswerResponse> generateOfflineAnswer(
-      AnswerRequest request) async {
+  static Future<AnswerResponse> generateOfflineAnswer(AnswerRequest request) async {
+    try {
+      await _ensureRuntime();
+      stage.value = OfflineStage.searching;
+      return await _answer(request, contextRetry: false);
+    } finally {
+      stage.value = null;
+    }
+  }
+
+  /// Loads the on-device model if one is installed and not loaded yet (bounded; on failure the pack answers).
+  static Future<void> _ensureRuntime() async {
+    if (localRuntime != null) return;
+    final loader = runtimeLoader;
+    if (loader == null) return;
+    stage.value = OfflineStage.loadingModel;
+    try {
+      final rt = await loader().timeout(const Duration(seconds: 40));
+      if (rt != null) localRuntime = rt;
+    } catch (e) {
+      AppLogger.w('On-device model not ready: ${e.runtimeType}');
+    }
+  }
+
+  /// Greetings and "who are you" messages: no law applies, so none is cited.
+  static final RegExp _smallTalk = RegExp(
+      r'^(?:hi+|hello|hey|salam|assalamu ?alaikum|ki obost?ha\b.*|kemon (?:acho|achen|aso|asen)\b.*|'
+      r'how are you\b.*|who are you\b.*|what are you\b.*|thanks?(?: you)?|thank u|dhonnobad|ok(?:ay)?|'
+      r'হাই|হ্যালো|সালাম|আসসালামু আলাইকুম.*|কেমন আছ.*|কী অবস্থা.*|কি অবস্থা.*|তুমি কে.*|আপনি কে.*|ধন্যবাদ.*|ঠিক আছে)$',
+      caseSensitive: false);
+
+  static bool isSmallTalk(String message) {
+    final t = message.trim().replaceAll(RegExp(r'[?!.,।]+'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
+    return t.isNotEmpty && t.length <= 40 && _smallTalk.hasMatch(t);
+  }
+
+  static AnswerResponse _smallTalkAnswer(AnswerRequest request, bool isBangla) {
+    final meaning = isBangla
+        ? 'আমি MyLaws, বাংলাদেশের আইন নিয়ে সহজ ভাষায় তথ্য দিই। আপনার সমস্যাটা একটু খুলে বলুন: কী হয়েছে, কার সাথে, কবে। তাহলে আপনার ফোনে রাখা আইন থেকে উত্তর খুঁজে দেব।'
+        : 'I am MyLaws. I explain Bangladesh law in simple words. Tell me a little about your problem: what happened, with whom, and when. Then I will look for the answer in the law pack on your phone.';
+    return AnswerResponse(
+      schemaVersion: 1,
+      answerId: 'offline_${DateTime.now().millisecondsSinceEpoch}',
+      caseId: request.caseId ?? 'case_offline',
+      turnId: request.turnId ?? 'turn_offline',
+      revision: 1,
+      engineProvenance: ProcessingEngine.offlineGuided,
+      outcome: Outcome.answered,
+      status: 'completed',
+      sourcePackVersion: _corpusVersion,
+      allowedDraftOptions: const [],
+      problemSummary: ProblemSummary(
+        identifiedIssue: isBangla ? 'আপনার প্রশ্ন লিখুন' : 'Tell me your problem',
+        understanding: '',
+        additionalInfoNeeded: const [],
+      ),
+      plainLanguageExplanation: PlainLanguageExplanation(
+        heading: null,
+        meaning: meaning,
+        userRightsAndOptions: const [],
+        whatToDoNext: '',
+      ),
+      explanation: const [],
+      checklist: const [],
+      userFacts: const [],
+      limitations: const [],
+    );
+  }
+
+  static Future<AnswerResponse> _answer(AnswerRequest request, {required bool contextRetry}) async {
     final userMessage = request.originalMessage.trim();
     final lower = userMessage.toLowerCase();
     final isBangla = request.language != 'en';
@@ -136,6 +223,10 @@ class OfflineLegalInferenceEngine {
         .toList();
     // The app's history already ends with this message; only earlier turns count as context.
     if (userTurns.isNotEmpty && userTurns.last.trim() == userMessage) userTurns.removeLast();
+    if (!contextRetry && isSmallTalk(userMessage)) {
+      lastGuideOutcome = 'small_talk';
+      return _smallTalkAnswer(request, isBangla);
+    }
     final bank = OfflineBank.instance;
     if (bank != null) {
       final hit = bank.lookup(userMessage, isBangla: isBangla, activeFlow: bank.flowFromHistory(userTurns));
@@ -1038,6 +1129,31 @@ class OfflineLegalInferenceEngine {
           MeaningSource(r.id, r.groundingText),
       ],
     );
+    // A short follow-up ("but my uncle wants to take it") carries no topic of its own: read it together with
+    // the previous question once, before giving up.
+    if (!contextRetry && userTurns.isNotEmpty && (guideProblems.isNotEmpty || (category == 'rights' && sourceIds.isEmpty))) {
+      final retry = await _answer(
+        AnswerRequest(
+          requestId: request.requestId,
+          idempotencyKey: request.idempotencyKey,
+          caseId: request.caseId,
+          turnId: request.turnId,
+          parentRevision: request.parentRevision,
+          originalMessage: '${userTurns.last} $userMessage',
+          language: request.language,
+          answerLanguage: request.answerLanguage,
+          facts: request.facts,
+          conversationHistory: request.conversationHistory,
+          location: request.location,
+          date: request.date,
+          recordHistory: request.recordHistory,
+          requestedMode: request.requestedMode,
+        ),
+        contextRetry: true,
+      );
+      if (!lastGuideOutcome.startsWith('replaced_') && retry.explanation.isNotEmpty) return retry;
+      lastGuideOutcome = '';
+    }
     if (guideProblems.isNotEmpty) {
       lastGuideOutcome = 'replaced_${guideProblems.first.kind.wire}';
       AppLogger.perf('offline_guide_replaced reason=${guideProblems.first.kind.wire}');
@@ -1063,7 +1179,29 @@ class OfflineLegalInferenceEngine {
 
     // Phase D3: the on-device model only adapts a verified bank answer (see _fromBank); it never writes the
     // rule-based guide's text from provisions. With no bank match the guide's fixed text is shown as it is.
-    const provenance = ProcessingEngine.offlineGuided;
+    var provenance = ProcessingEngine.offlineGuided;
+    final rt = localRuntime;
+    if (modelWritesGuide && rt != null && rt.isReady && sourceIds.isNotEmpty && guideProblems.isEmpty) {
+      stage.value = OfflineStage.writing;
+      final sources = sourceIds
+          .map(LegalProvisionsCatalog.getBundledById)
+          .whereType<SourceRecord>()
+          .map((r) => GroundingSource.fromRecord(r, isBangla: isBangla))
+          .toList();
+      final watch = Stopwatch()..start();
+      final written = await composerFor(rt).compose(
+        question: userMessage,
+        isBangla: isBangla,
+        sources: sources,
+        history: userTurns,
+      );
+      lastGuideOutcome = written != null ? 'model_passed' : 'model_rejected';
+      AppLogger.perf('offline_guide_model outcome=$lastGuideOutcome ms=${watch.elapsedMilliseconds}');
+      if (written != null) {
+        explanationMeaning = '$written${_lawNotes(sourceIds, isBangla)}';
+        provenance = ProcessingEngine.offlineModel;
+      }
+    }
 
     final claims = sourceIds.map((id) {
       final record = LegalProvisionsCatalog.getById(id);
@@ -1190,6 +1328,7 @@ class OfflineLegalInferenceEngine {
           ? 'এই প্রশ্নের যাচাই করা উত্তর আপনার ফোনে নেই; ইন্টারনেট পেলে আবার জিজ্ঞেস করুন, অথবা ১৬৬৯৯-এ কল করুন। আপনার সমস্যার যাচাই করা উত্তরটি আবার দেওয়া হলো:\n\n$verified'
           : 'There is no verified answer to this question on your phone; ask again when you are online, or call 16699. Here is the verified answer to your problem again:\n\n$verified';
     } else if (rt != null && rt.isReady) {
+      stage.value = OfflineStage.writing;
       final sources = a.sourceIds
           .map(LegalProvisionsCatalog.getBundledById)
           .whereType<SourceRecord>()

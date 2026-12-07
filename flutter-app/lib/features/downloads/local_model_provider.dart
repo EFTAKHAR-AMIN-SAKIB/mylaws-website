@@ -250,6 +250,25 @@ class LocalAiModelNotifier extends StateNotifier<LocalAiModelState> {
     }
   }
 
+  Future<void>? _loading;
+
+  /// The loaded model, loading it first if the file is installed and verified (used by the offline engine on
+  /// the first offline question, so the Downloads screen need not be opened). Null if no model can run.
+  Future<LocalLlmRuntime?> ensureRuntime() async {
+    await ready;
+    if (_runtime != null) return _runtime;
+    if (state.status != InstallStatus.ready || state.issue == ModelDownloadIssue.runtimeFailed) return null;
+    _loading ??= () async {
+      try {
+        await _activateRuntime(await _readCapability());
+      } finally {
+        _loading = null;
+      }
+    }();
+    await _loading;
+    return _runtime;
+  }
+
   Future<void> setAllowMobileData(bool allow) async {
     state = state.copyWith(allowMobileData: allow);
     final prefs = await SharedPreferences.getInstance();
