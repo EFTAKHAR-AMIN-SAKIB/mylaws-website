@@ -872,6 +872,31 @@ TBT is higher in these single runs; not investigated yet.
 - Short acknowledgements ("accha") still get the generic menu.
 - The production runtime logs could not be read: the log stream returned nothing in 15 s.
 
+### 21. Citizen test round: login, translate, tester model, landing preview (2026-12-07)
+
+The owner reported three app problems and asked for a better landing page. Everything here is committed on `mylaws-final` and **not pushed or deployed**. The owner asked to test locally and on their own 8 GB phone first.
+
+**App (Flutter):**
+- **Signed out after a few hours** (`b7ae4fa`). The start-up screen picked a screen after a fixed 600 ms, without waiting for the saved session to be read from secure storage. A cold start can take longer, so the sign-in screen opened although the session was saved. It now waits for the restore, capped at 8 s. A token refresh now signs out only on a revoked or expired refresh token or a disabled account, not on any server error. Test: `test/session_persistence_test.dart`, where 2 of the 4 tests fail on the old code. This still needs confirming on the phone.
+- **Translate button gave half-Bangla, half-English** (`c4866ab`). The app only swapped phrases from its small dictionary. It now calls `/api/translate`, like the website, which rewrites the answer from the same provisions.
+  - Offline, only texts the dictionary knows in full are switched; the rest stay as written, and a message (ARB) says the internet is needed.
+  - Switching the whole app's language no longer sends one request per answer.
+  - The dictionary lookup now matches entries written with Bangla digits.
+  - Test: `test/answer_translate_test.dart`.
+  - Limit: the server rewrites the explanation, understanding and next steps. Rights, checklist and draft titles switch only when the dictionary knows them, which is the same as on the website.
+- **Tester-only model switch** (`6ae83da`). `--dart-define=MYLAWS_TESTER_MODEL=true` offers Gemma 4 E2B for download with a "tester preview" notice. Public builds are unchanged: no model is offered. Test: `test/tester_model_flag_test.dart`, run with and without the flag.
+- Checks: `flutter analyze` is clean; `flutter test` gives 324 passed and 4 skipped.
+- Tester APK: `flutter build apk --flavor prod --release` with the Firebase web key and the tester flag gives `build/app/outputs/flutter-apk/app-prod-release.apk` (97.6 MB). It is local only, not released, and has not yet been run on a phone.
+
+**Website:**
+- New `src/components/PhoneShowcase.tsx`, placed after the hero. It replaces the old "web vs Android" section.
+  - An interactive 3D phone in pure CSS, with no 3D library. It follows the pointer, can be turned by dragging, and has a pose per step.
+  - It plays five steps in Bangla and English: ask, cited answer, checklist, GD draft, offline.
+  - Autoplay pauses on hover or focus, when off screen, or when the tab is hidden. With reduced motion nothing moves on its own.
+  - The example matches the corpus: Penal Code s.379, up to 3 years, a fine or both.
+- Checks: lint and tsc are clean; `npm test` gives 811 passed and 4 skipped; the `TZ=UTC` build passes; the local production build shows no console errors.
+- Lighthouse on `/` (local production build, one run): Perf 63, A11y 100, BP 100, SEO 100, LCP 5.4 s, TBT 390 ms. That is within the range of the earlier local runs (64–69, 4.9–5.8 s, 340–390 ms).
+
 
 ## HANDOFF — where to continue (written 2026-12-06)
 
