@@ -82,4 +82,38 @@ void main() {
     expect(find.textContaining('কোথায় যাবেন', findRichText: true), findsNothing);
     expect(find.textContaining('শ্রম আদালত', findRichText: true), findsNothing);
   });
+
+  testWidgets('the server spelling of য় (one code point, U+09DF) is filtered too', (tester) async {
+    // Seen on the phone 2026-12-07: "… (Section 133) অনুযায়ী প্রযোজ্য …" stayed in the list because the server
+    // writes য় as U+09DF and the card's filter used য + nukta.
+    const yo = '\u09DF';
+    final a = answer(sources: ['labour-133']);
+    final server = AnswerResponse(
+      schemaVersion: a.schemaVersion,
+      answerId: a.answerId,
+      caseId: a.caseId,
+      turnId: a.turnId,
+      revision: a.revision,
+      engineProvenance: a.engineProvenance,
+      outcome: a.outcome,
+      status: a.status,
+      sourcePackVersion: a.sourcePackVersion,
+      problemSummary: a.problemSummary,
+      plainLanguageExplanation: const PlainLanguageExplanation(
+        heading: '',
+        meaning: 'লিখিতভাবে বকেয়া বেতন চান।',
+        userRightsAndOptions: [
+          'বাংলাদেশ শ্রম আইন, 2006 (Section 133) অনুযা$yoী প্রযোজ্য আইনি প্রতিকার ও সুরক্ষার অধিকার।',
+          'আইনি সম$yoসীমা: 12 months',
+          'সরকারি জাতী$yo আইনি সহা$yoতা সংস্থা (16699) থেকে বিনামূল্যে পরামর্শ গ্রহণের সুযোগ।',
+        ],
+        whatToDoNext: '',
+      ),
+      explanation: a.explanation,
+    );
+    await pump(tester, server);
+    expect(find.textContaining('Section 133'), findsNothing);
+    expect(find.textContaining('16699'), findsOneWidget);
+    expect(find.textContaining('12 months', findRichText: true), findsOneWidget);
+  });
 }

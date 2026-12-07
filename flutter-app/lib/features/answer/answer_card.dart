@@ -2044,7 +2044,7 @@ class _AnswerCardState extends State<AnswerCard> {
   /// helpful headline for a citizen, and it may name a law the answer does not rest on; the sections are
   /// listed under Sources instead.
   static bool _looksLikeCitation(String heading) {
-    final h = heading.toLowerCase();
+    final h = _bnNfc(heading.toLowerCase());
     final namesLaw = RegExp(r'আইন|অধ্যাদেশ|নির্দেশিকা|বিধিমালা|নীতিমালা|সংবিধান|\b(act|ordinance|code|rules|regulations?|guidelines?|constitution)\b')
         .hasMatch(h);
     final namesSection = RegExp(r'section|clause|article|\brule\b|ধারা|অনুচ্ছেদ|বিধি|\bs\.\s?\d|[0-9০-৯]{4}|\([^)]*[0-9০-৯][^)]*\)')
@@ -2052,20 +2052,30 @@ class _AnswerCardState extends State<AnswerCard> {
     return namesLaw && namesSection;
   }
 
-  static final RegExp _citationRight = RegExp(
+  /// The same Bangla letter can arrive as one code point (য় U+09DF) or as letter + nukta (য + U+09BC), and the
+  /// server and this file do not always agree. Filters compare both sides in the one-code-point form.
+  static String _bnNfc(String s) => s
+      .replaceAll('\u09AF\u09BC', '\u09DF')
+      .replaceAll('\u09A1\u09BC', '\u09DC')
+      .replaceAll('\u09A2\u09BC', '\u09DD');
+
+  static final RegExp _citationRight = RegExp(_bnNfc(
       r'^(সংশ্লিষ্ট বিধান|Related|আবেদন/বিচার ফোরাম|Competent Forum|আইনি সময়সীমা|Statutory Deadline)\s*:|'
-      r'অনুযায়ী প্রযোজ্য আইনি প্রতিকার ও সুরক্ষার অধিকার|^Statutory protection under');
+      r'অনুযায়ী প্রযোজ্য আইনি প্রতিকার ও সুরক্ষার অধিকার|^Statutory protection under'));
 
   /// Rights written for a citizen. Generated lines that only name a section ("সংশ্লিষ্ট বিধান: … (Section 18)")
   /// are left out: the sections are listed under Sources.
   static List<String> _plainRights(List<String> rights) =>
-      rights.where((r) => !_citationRight.hasMatch(r.trim())).toList();
+      rights.where((r) => !_citationRight.hasMatch(_bnNfc(r.trim()))).toList();
+
+  static final RegExp _keyFactLine =
+      RegExp(_bnNfc(r'^(আবেদন/বিচার ফোরাম|Competent Forum|আইনি সময়সীমা|Statutory Deadline)\s*:\s*(.+)$'));
 
   /// "Where to go" and "time limit" from the generated rights, as (icon, label, value).
   List<(IconData, String, String)> _keyFacts(List<String> rights) {
     final out = <(IconData, String, String)>[];
     for (final r in rights) {
-      final m = RegExp(r'^(আবেদন/বিচার ফোরাম|Competent Forum|আইনি সময়সীমা|Statutory Deadline)\s*:\s*(.+)$').firstMatch(r.trim());
+      final m = _keyFactLine.firstMatch(_bnNfc(r.trim()));
       if (m == null) continue;
       final isForum = m.group(1)!.contains('ফোরাম') || m.group(1)!.contains('Forum');
       out.add((
