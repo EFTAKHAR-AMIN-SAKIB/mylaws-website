@@ -121,6 +121,26 @@ class OfflineLegalInferenceEngine {
     return en > 0 ? false : appLanguage != 'en';
   }
 
+  // Same rule as the website (src/lib/queryLexicon.ts, "unpaid wages (Banglish, without the word beton)"):
+  // an employer, money or months, and "not paid"; a rent question is a tenancy question.
+  static final RegExp _banglishWageEmployer =
+      RegExp(r'\b(?:malik|maalik|company|kompani|office|boss|factory|garments?|employer|owner)\b', caseSensitive: false);
+  static final RegExp _banglishWageMoney =
+      RegExp(r'\b(?:tk|taka|toka|beton|betan|salary|mash|mas|masher|month|months)\b', caseSensitive: false);
+  static final RegExp _banglishWageNotPaid = RegExp(
+      r'\b(?:dey\s*nai|deynai|dey\s*ni|deyni|dey\s*na|dey\s*nah|dei\s*na|dicche\s*nah?|dicchena|dicchen\s*na|dise\s*na|pai\s*nai|painai|paini|atkiye|atke)\b',
+      caseSensitive: false);
+  static final RegExp _banglishRent = RegExp(
+      r'\b(?:bariwala|bariola|bari\s*malik|bhara|vara|basha|flat|rent|tenant|landlord|advance)\b|ভাড়া|ভাড়া|বাড়িওয়ালা|বাড়িওয়ালা',
+      caseSensitive: false);
+
+  /// "amar malik 7 mash er tk dey nai": unpaid wages, although the word "beton" is missing.
+  static bool isBanglishUnpaidWages(String message) =>
+      _banglishWageEmployer.hasMatch(message) &&
+      _banglishWageMoney.hasMatch(message) &&
+      _banglishWageNotPaid.hasMatch(message) &&
+      !_banglishRent.hasMatch(message);
+
   /// The first sentence of a record's explanation, at most about 180 characters, so the law block stays short.
   static String _firstSentence(String text) {
     final t = text.trim().replaceAll(RegExp(r'\s+'), ' ');
@@ -329,7 +349,7 @@ class OfflineLegalInferenceEngine {
       'terminated',
       'labour',
       'dife',
-    ].any((k) => _hasKeyword(lower, k));
+    ].any((k) => _hasKeyword(lower, k)) || isBanglishUnpaidWages(userMessage);
 
     // --- Scenario B: Theft, Lost Valuables & Police GD ---
     final isTheftOrLost = [

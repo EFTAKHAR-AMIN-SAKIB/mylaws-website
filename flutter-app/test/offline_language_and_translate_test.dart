@@ -109,4 +109,15 @@ void main() {
     expect(AnswerRegenerator.isOfflineAnswer(withEngine(ProcessingEngine.offlineGuided)), true);
     expect(AnswerRegenerator.isOfflineAnswer(withEngine(ProcessingEngine.onlineMeta)), false);
   });
+
+  test('Banglish unpaid wages without "beton" get the Labour Act offline (same rule as the website)', () async {
+    for (final q in ['amar malik 7 mash er tk dey nai', 'malik 2 mash dhore tk dicche nah']) {
+      final r = await OfflineLegalInferenceEngine.generateOfflineAnswer(
+          AnswerRequest(requestId: 'w', originalMessage: q, language: 'en', requestedMode: 'offline'));
+      final ids = r.explanation.expand((c) => c.sourceIds).toList();
+      expect(ids.any((id) => id.startsWith('labour-')), true, reason: q);
+      expect(LegalTranslationService.hasBengali(r.plainLanguageExplanation!.meaning), true, reason: q);
+    }
+    expect(OfflineLegalInferenceEngine.isBanglishUnpaidWages('bari malik advance er tk dicche na'), false);
+  });
 }
