@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
+import '../../data/remote/online_auth_repository.dart';
 import '../../core/theme/app_colors.dart';
 
 class StartupScreen extends ConsumerStatefulWidget {
@@ -24,14 +25,21 @@ class _StartupScreenState extends ConsumerState<StartupScreen> {
   }
 
   Future<void> _bootstrap() async {
-    // Artificial brief initialization delay to simulate DB opening and settings load
-    await Future.delayed(const Duration(milliseconds: 600));
+    // Wait for the saved session to be read from encrypted storage before choosing a screen. Before
+    // this, a fixed 600 ms delay was used: on a cold start (Android had closed the app, hours later)
+    // the Keystore read could take longer, currentUser was still null and the sign-in screen opened
+    // although the session was saved. The wait is capped so a broken store cannot hold the app.
+    final authRepo = ref.read(authRepositoryProvider);
+    await Future.wait([
+      Future<void>.delayed(const Duration(milliseconds: 600)),
+      if (authRepo is OnlineAuthRepository)
+        authRepo.ready.timeout(const Duration(seconds: 8), onTimeout: () {}),
+    ]);
 
     if (mounted) {
       if (widget.onReady != null) {
         widget.onReady!();
       } else {
-        final authRepo = ref.read(authRepositoryProvider);
         if (authRepo.currentUser == null) {
           context.go('/auth');
         } else {

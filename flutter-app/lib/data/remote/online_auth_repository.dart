@@ -112,11 +112,17 @@ class OnlineAuthRepository implements AuthRepository {
       _session = next;
       await _store.write(next);
       return next;
-    } on AuthFailure {
-      // Refresh token revoked or account deleted elsewhere: sign out quietly, the UI asks to sign in.
-      await _clearSession();
-      _setUser(null);
-      return null;
+    } on AuthFailure catch (e) {
+      // Only a definite answer ends the session: the refresh token was revoked or expired, or the
+      // account was deleted or disabled elsewhere. Any other error (a server error, an unexpected
+      // code) keeps the saved session; the next request tries the refresh again.
+      if (e.code == 'session_expired' || e.code == 'user_disabled') {
+        await _clearSession();
+        _setUser(null);
+        return null;
+      }
+      AppLogger.w('Token refresh failed, session kept: ${e.code}');
+      return s;
     } on AppFailure {
       // Offline: keep the old token; the request will fail as "offline" and use the offline pack.
       return s;
