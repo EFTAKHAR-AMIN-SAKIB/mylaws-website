@@ -1055,6 +1055,16 @@ The owner approved deploying the retrieval fix only. The 3D landing page (`d4ccb
 - A signed-in `/api/answer` (online model) call on production. It needs a user token; the retrieval it uses is the one checked above.
 - The app on the phone online: the phone has no working internet (section 24).
 
+**Update: shared limiter live on production (same day).**
+- The owner saved the Upstash URL and token in the local `.env` (git-ignored). A REST `ping` returned PONG.
+- Both were added to Vercel Production with `vercel env add … production --sensitive`, values through stdin, not printed.
+- `vercel redeploy` of `mylaws-kfl04czp2` gave production deployment `mylaws-3ebnz57by` (same code, `6c6aae3`).
+- **Checks:**
+  - 14 parallel `/api/translate` requests gave 10 × 200 and 4 × 429, twice. Before this, the same burst gave 14 × 200.
+  - Right after the bursts the store held 2 keys, so production counts there.
+  - `--production` smoke: all passed.
+  - The Banglish wage question still cites labour-133, labour-123 and labour-148.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed. Since Phase F, `main` equals `mylaws-final` and production runs it (section 20). Production deploys from `main` automatically, so push to `main` only what passed on the preview. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
