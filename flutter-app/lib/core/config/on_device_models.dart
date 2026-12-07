@@ -86,11 +86,19 @@ class OnDeviceModels {
 
   static const all = [gemma4E2b, qwen3_1_7b, qwen3_0_6b];
 
-  /// The model the app offers, or null when none passed the benchmark.
+  /// Tester builds only (`--dart-define=MYLAWS_TESTER_MODEL=true`): offers [gemma4E2b] for download
+  /// although it has not passed the benchmark, so it can be tried on a real phone. Public builds never
+  /// set it. Answers from it still pass OfflineGroundingValidator and OfflineMeaningValidator first.
+  static const bool testerPreview = bool.fromEnvironment('MYLAWS_TESTER_MODEL');
+
+  /// The model the app offers, or null when none passed the benchmark (and this is not a tester build).
   static OnDeviceModelSpec? get offered {
     for (final m in all) {
       if (m.offered) return m;
     }
-    return null;
+    return testerPreview ? gemma4E2b : null;
   }
+
+  /// True when [offered] is a tester-only preview, not a benchmarked model: the UI says so.
+  static bool get isTesterPreview => testerPreview && !all.any((m) => m.offered);
 }

@@ -319,4 +319,8 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get translateNeedsInternetToEnglish =>
       'ইন্টারনেট ছাড়া এই উত্তরটি ইংরেজিতে দেখানো যায়নি। ইন্টারনেট চালু করে আবার চাপুন।';
+
+  @override
+  String get modelTesterPreviewNotice =>
+      'পরীক্ষামূলক সংস্করণ: এই মডেলটি এখনো পূর্ণ মূল্যায়নে উত্তীর্ণ হয়নি। এটি শুধু আপনার ফোনে চলে; এর লেখা প্রতিটি উত্তর আইন ভাণ্ডারের সাথে মেলানো হয়, না মিললে নিয়মভিত্তিক উত্তর দেখানো হয়। কোনো ভুল দেখলে জানান।';
 }

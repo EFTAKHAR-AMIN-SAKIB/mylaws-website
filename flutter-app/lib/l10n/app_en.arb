@@ -147,5 +147,9 @@
   "translateNeedsInternetToEnglish": "This answer could not be shown in English without the internet. Connect and tap again.",
   "@translateNeedsInternetToEnglish": {
     "description": "Shown when the answer could not be rewritten in English (offline or service unavailable)"
+  },
+  "modelTesterPreviewNotice": "Tester preview: this model has not passed the full benchmark yet. It runs only on your phone; every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Please report anything wrong.",
+  "@modelTesterPreviewNotice": {
+    "description": "Shown on the on-device model card in tester builds only"
   }
 }

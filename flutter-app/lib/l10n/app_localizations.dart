@@ -667,6 +667,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This answer could not be shown in English without the internet. Connect and tap again.'**
   String get translateNeedsInternetToEnglish;
+
+  /// Shown on the on-device model card in tester builds only
+  ///
+  /// In en, this message translates to:
+  /// **'Tester preview: this model has not passed the full benchmark yet. It runs only on your phone; every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Please report anything wrong.'**
+  String get modelTesterPreviewNotice;
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,7 @@ import '../../data/local/bundled_pack_repository.dart';
 import '../../domain/models/pack_state.dart';
 import '../../core/config/on_device_models.dart';
 import '../../core/services/device_capability.dart';
+import '../../l10n/app_localizations.dart';
 import 'local_model_provider.dart';
 
 /// Counts and version of the law pack that ships inside the app (null when the pack repository
@@ -460,6 +461,21 @@ class _OnDeviceModelCard extends ConsumerWidget {
                   : 'Writes the offline explanation in plain words, only from the provisions in the law pack on your phone. Every number is checked against the pack; if a check fails, the rule-based answer is shown instead. Size ${_formatMb(m.spec.sizeBytes, false)}.',
               style: theme.textTheme.bodySmall?.copyWith(color: ext.onSurfaceVariant, height: 1.4),
             ),
+            if (OnDeviceModels.isTesterPreview) ...[
+              const SizedBox(height: 10),
+              Container(
+                key: const Key('local_model_tester_preview'),
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: ext.outlineVariant),
+                ),
+                child: Text(
+                  lookupAppLocalizations(Locale(isBn ? 'bn' : 'en')).modelTesterPreviewNotice,
+                  style: theme.textTheme.bodySmall?.copyWith(color: ext.onSurface, height: 1.4),
+                ),
+              ),
+            ],
             if (unsupported.isNotEmpty) ...[
               const SizedBox(height: 10),
               for (final r in unsupported)

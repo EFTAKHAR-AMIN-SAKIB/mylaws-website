@@ -318,4 +318,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get translateNeedsInternetToEnglish =>
       'This answer could not be shown in English without the internet. Connect and tap again.';
+
+  @override
+  String get modelTesterPreviewNotice =>
+      'Tester preview: this model has not passed the full benchmark yet. It runs only on your phone; every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Please report anything wrong.';
 }
