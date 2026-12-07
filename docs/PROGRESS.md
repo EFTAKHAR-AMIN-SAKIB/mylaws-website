@@ -984,6 +984,45 @@ Asked for:
 - The online answer's wrong headline law ("ভূমি সংস্কার আইন" for a question about hitting an employer) comes from the server answer. The card now hides it, but the server's choice of sections for that question is not fixed. It is a candidate for the website's meaning checks.
 - Nothing pushed or released.
 
+### 24. Round 3: "the database has the law but the answer said it doesn't" (2026-12-07)
+
+**Asked for:**
+- Check the user's screenshot: a Banglish question ("malik … tk dey nai") got "no matching law", but the Labour Act is in the corpus.
+- Make sure online answers come from the online model (API).
+- A plainer answer layout.
+- Check everything on the phone.
+
+**Finding:** the user was right.
+- The online answer did come from the online model (`online_meta`).
+- But the website's retrieval sent it the wrong sections: for a Banglish question about unpaid wages without the word "beton", BM25 matched "malik" and "tk" to rent, dowry and e-commerce sections.
+- The model then said, correctly for what it was given, that none applied. A vitest probe confirmed the retrieval.
+
+**Changes:**
+- **Web retrieval** (`6741487`).
+  - New lexicon rule in `src/lib/queryLexicon.ts`: employer word, plus money or months, plus a "not paid" phrase, unless the question is about rent. It adds the Labour Act wage terms.
+  - Top results are now labour-123, labour-133 and labour-132; rent questions are unchanged.
+  - `tests/banglish_unpaid_wages.test.ts` (5 tests).
+  - The full suite passes; `npm run eval` gives top-3 140/151, unchanged.
+- **Offline** (`657c947`): the same rule in `OfflineLegalInferenceEngine.isBanglishUnpaidWages`, so the offline pack picks the Labour Act. 1 new test.
+- **Answer card** (`db5e0f6`).
+  - The top of the answer is a small topic line with a bronze bar and the "we understood" sentence in italics. There is no boxed panel and no law-name headline.
+  - Rights show plain-language items only. Lines that only name a section are left out, because they are under Sources.
+  - "Where to go" and "time limit" are two small fact chips, shown only when the answer cites sections.
+  - `test/answer_card_layout_test.dart` (3 tests).
+  - `flutter test`: 350 passed, 4 skipped.
+
+**Verified on the phone (Xiaomi, tester profile build, offline):**
+- "amar malik 3 mash beton dey na": Bangla answer by the on-phone AI (bank adapt passed, 29.8 s), new layout.
+- "amar malik 7 mash er tk dey nai": Labour Act guide in Bangla. The model's text was rejected, so the pack was shown, with 3 short law notes.
+- Offline Translate to English: immediate.
+- "amar malik 2 mash beton dey nai" with mobile data on: Android had not validated the SIM's data connection (no internet, ping fails). The online call timed out after 35 s and the app fell back to the on-phone AI (bank adapt passed, 26 s).
+
+**Not verified:**
+- An online answer on the phone. There was no working internet: the user's wifi was out of range and the SIM data was not validated.
+- The web retrieval fix only changes online answers after the website is deployed, which needs the user's go-ahead.
+- Phone restored to its earlier state: wifi off, data off, stay-awake off.
+- Nothing pushed or released.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed. Since Phase F, `main` equals `mylaws-final` and production runs it (section 20). Production deploys from `main` automatically, so push to `main` only what passed on the preview. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
