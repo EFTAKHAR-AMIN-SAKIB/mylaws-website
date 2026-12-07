@@ -7,6 +7,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { TurntableScales } from '@/components/TurntableScales';
 import { TiltCard } from '@/components/TiltCard';
+import { PhoneShowcase } from '@/components/PhoneShowcase';
 import {
   ArrowRight,
   ShieldCheck,
@@ -596,6 +597,10 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Interactive 3D phone preview: the MyLaws flow played on a phone (replaces the old web vs
+            Android comparison lower down). */}
+        <PhoneShowcase />
+
         {/* ========================================================
             THE INTERACTIVE LEGAL ENGINE THEATER (Consolidated Core Capabilities)
             ======================================================== */}
@@ -1007,73 +1012,6 @@ export default function HomePage() {
                 <span>{t('কোথায় যাবেন, ধাপে ধাপে', 'Where to go, step by step')}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================
-            WEB VS ANDROID COMPARISON
-            Empowerment & Accessibility for Every Citizen
-            ======================================================== */}
-        <section className="py-8 sm:py-16 md:py-20 border-b border-border-light/80">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center space-y-2 mb-8 sm:mb-10">
-              <span className="font-cinzel text-xs font-semibold uppercase tracking-[0.2em] text-accent-light">
-                {t('প্ল্যাটফর্ম সমন্বয়', 'PLATFORM ACCESSIBILITY')}
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#231F1C]">
-                {t('ওয়েব ও অ্যান্ড্রয়েড অ্যাপের সমন্বিত সুবিধা', 'Seamless Web & Mobile Legal Empowerment')}
-              </h2>
-              <p className="text-xs sm:text-sm text-secondary-light font-hind max-w-xl mx-auto">
-                {t(
-                  'যেকোনো ডিভাইসে তাৎক্ষণিক সমাধান নিন অথবা অ্যাপে ব্যক্তিগত খসড়া নিরাপদে সংরক্ষণ করুন।',
-                  'Instant web access from any device or offline on-device drafting with our native mobile companion.'
-                )}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-              <div className="p-5 sm:p-6 rounded-2xl border border-border-light bg-surface-light space-y-3.5 shadow-sm">
-                <div className="flex items-center gap-2 text-sm font-cinzel font-bold text-[#231F1C]">
-                  <Globe2 className="h-5 w-5 text-accent-light" />
-                  <span>{t('অনলাইন ওয়েব সহকারী (Current Portal)', 'Online Web Assistant')}</span>
-                </div>
-                <ul className="text-xs space-y-2 text-[#5A534A] font-hind">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-accent-light shrink-0 mt-0.5" />
-                    <span>{t('কোনো অ্যাপ ইনস্টল বা রেজিস্ট্রেশন ছাড়াই ব্রাউজারে তাৎক্ষণিক ব্যবহারযোগ্য', 'Instant access on any smartphone or PC with zero installation or sign-up')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-accent-light shrink-0 mt-0.5" />
-                    <span>{t('থানা বা আদালতে জমা উপযোগী পূর্ণাঙ্গ A4 প্রিন্ট ও বাংলা পিডিএফ এক্সপোর্ট', 'Complete print-ready multi-page A4 Bangla PDF petition and GD export')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-accent-light shrink-0 mt-0.5" />
-                    <span>{t('১০০% ব্রাউজার গোপনীয়তা—সার্ভারে কোনো ব্যক্তিগত মামলার নথি জমা থাকে না', '100% in-browser confidentiality—zero personal case drafts stored on servers')}</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="p-5 sm:p-6 rounded-2xl border border-border-light bg-surface-light space-y-3.5 shadow-sm">
-                <div className="flex items-center gap-2 text-sm font-cinzel font-bold text-[#231F1C]">
-                  <Smartphone className="h-5 w-5 text-accent-light" />
-                  <span>{t('ফ্লাটার নেটিভ অ্যান্ড্রয়েড অ্যাপ', 'Native Android App (Flutter)')}</span>
-                </div>
-                <ul className="text-xs space-y-2 text-[#5A534A] font-hind">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-accent-light shrink-0 mt-0.5" />
-                    <span>{t('ডিভাইসের নিজস্ব মেমরিতে সম্পূর্ণ গোপনীয়তার সাথে কেস ও খসড়া সংরক্ষণ', 'Private on-device storage of personal drafts and legal checklists')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-accent-light shrink-0 mt-0.5" />
-                    <span>{t('ইন্টারনেট ছাড়াও জরুরি আইনি ধারা ও প্রাথমিক গাইডলাইন অনুসন্ধানের সুবিধা', 'Offline legal corpus lookup and step-by-step guidance without active internet')}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-accent-light shrink-0 mt-0.5" />
-                    <span>{t('ওয়েব ও মোবাইল উভয় মাধ্যমেই একই নির্ভরযোগ্য সরকারি আইন ও ফরম্যাটের নিশ্চয়তা', 'Exact statutory parity with official gazettes and verified complaint templates')}</span>
-                  </li>
-                </ul>
-              </div>
             </div>
           </div>
         </section>
