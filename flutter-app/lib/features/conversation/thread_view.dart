@@ -63,6 +63,13 @@ class _ThreadViewState extends State<ThreadView> {
         _scrollToBottom();
       });
     }
+    if (widget.messages.length < oldWidget.messages.length) {
+      // An edit removed later turns: the list got shorter and may not scroll at all, so no scroll event will
+      // come to hide the scroll-down button. Check it once the new layout is in.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _onScroll();
+      });
+    }
   }
 
   /// The citizen's latest message before the answer at [index].

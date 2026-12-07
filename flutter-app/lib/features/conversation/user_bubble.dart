@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -29,6 +31,7 @@ class _UserBubbleState extends State<UserBubble> {
   bool _editing = false;
   late final TextEditingController _controller = TextEditingController(text: widget.text);
   final FocusNode _focus = FocusNode();
+  Timer? _revealTimer;
 
   @override
   void didUpdateWidget(UserBubble old) {
@@ -40,6 +43,7 @@ class _UserBubbleState extends State<UserBubble> {
 
   @override
   void dispose() {
+    _revealTimer?.cancel();
     _controller.dispose();
     _focus.dispose();
     super.dispose();
@@ -54,6 +58,18 @@ class _UserBubbleState extends State<UserBubble> {
       _showActions = false;
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => _focus.requestFocus());
+    // Once the keyboard is up, bring the whole editor (with Cancel and Send) to the top of the thread, so the
+    // composer and the scroll-down button do not cover it.
+    _revealTimer?.cancel();
+    _revealTimer = Timer(const Duration(milliseconds: 450), () {
+      if (!mounted || !_editing) return;
+      Scrollable.ensureVisible(
+        context,
+        alignment: 0.02,
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeOutCubic,
+      );
+    });
   }
 
   void _submit() {
@@ -112,7 +128,10 @@ class _UserBubbleState extends State<UserBubble> {
                   style: TextStyle(fontSize: 15, height: 1.45, color: textColor),
                   decoration: InputDecoration(
                     isCollapsed: true,
+                    filled: false,
                     border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
                     hintText: l10n.messageEditHint,
                     hintStyle: TextStyle(color: muted),
                   ),
