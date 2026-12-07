@@ -1023,6 +1023,38 @@ Asked for:
 - Phone restored to its earlier state: wifi off, data off, stay-awake off.
 - Nothing pushed or released.
 
+### 25. Retrieval fix to production; shared rate limiter tested on preview (2026-12-07)
+
+The owner approved deploying the retrieval fix only. The 3D landing page (`d4ccb54`) stays on `mylaws-final` until the owner has reviewed it.
+
+**How:**
+- Branch `deploy/retrieval-fix` = `origin/main` (`3b7425a`) + the cherry-picked fix (`6c6aae3`, same change as `6741487`).
+- **Checks on that exact tree:**
+  - tsc and lint clean;
+  - `npx vitest run` 816 passed, 4 skipped;
+  - eval top-3 140/151 (0.927, unchanged);
+  - the `TZ=UTC` build compiles.
+- **Preview** `mylaws-ma3wgjrvb`: smoke 15/15.
+- **Production:** `main` fast-forwarded to `6c6aae3`. The deployment is `mylaws-kfl04czp2`; `--production` smoke all passed.
+- **Rollback point:** the previous production deployment, `mylaws-neflhyq2h` (`6710649`/`3b7425a`).
+
+**Live check, sections cited by `/api/translate`** (same retrieval as `/api/answer`):
+
+| Question | Production before | Production after |
+|---|---|---|
+| "amar malik 7 mash er tk dey nai" | ecommerce-delivery-tracking-2021, dowry-2018-2, ecommerce-product-disclosure-2021 | labour-133, labour-123, labour-148 |
+| "amar malik 2 mash beton dey nai" | labour-123, labour-124a, labour-132 | unchanged |
+| "bariwala advance er tk ferot dey nai" (control) | rent-control-13, premises-rent-15, premises-rent-27 | unchanged |
+
+**Shared rate limiter (Upstash):**
+- The owner added `UPSTASH_REDIS_REST_URL`/`_TOKEN` on Vercel, but for **Preview only**; `vercel env ls` shows no Production entry.
+- On the preview, 14 parallel `/api/translate` requests gave 10 × 200 and 4 × 429, twice. On production (no store), the same burst gave 14 × 200, because the per-instance limiter does not hold across instances.
+- So the shared limiter works, but production does not use it yet. It needs the variables added for Production and then a redeploy.
+
+**Not verified:**
+- A signed-in `/api/answer` (online model) call on production. It needs a user token; the retrieval it uses is the one checked above.
+- The app on the phone online: the phone has no working internet (section 24).
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed. Since Phase F, `main` equals `mylaws-final` and production runs it (section 20). Production deploys from `main` automatically, so push to `main` only what passed on the preview. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
