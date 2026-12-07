@@ -1065,6 +1065,52 @@ The owner approved deploying the retrieval fix only. The 3D landing page (`d4ccb
   - `--production` smoke: all passed.
   - The Banglish wage question still cites labour-133, labour-123 and labour-148.
 
+### 26. Online answer on the phone; website design, motion and PWA round (2026-12-07, evening)
+
+**Online answer on the phone** (release tester APK, wifi validated):
+- "amar malik 7 mash er tk dey nai" was answered by the online model: label "যাচাইকৃত", quota 17 → 16.
+- The answer was in Bangla, citing the Labour Act section 132, with the topic line, "কোথায় যাবেন: DIFE Helpline 16104 / Labour Court", the rights list and the tiles.
+- Saved conversations show the before (the old answer "…নির্দিষ্ট ধারা নেই") and the after.
+- **One leftover** fixed in `83695bb`:
+  - The rights list kept "… (Section 133) অনুযায়ী প্রযোজ্য আইনি প্রতিকার …".
+  - Cause: the server writes য় as U+09DF, but the card's filter used য + nukta (U+09AF U+09BC).
+  - Fix: both sides are compared in the one-code-point form, with a test that uses the server's spelling.
+  - Checked on the phone after reinstalling: the line is gone.
+
+**Website** (local only, not pushed or deployed; the owner reviews first):
+- **Phone preview** (`1066600`): drawn like the app's current answer card.
+  - App bar with the language and account chips; the user bubble is light, as in the app.
+  - Answer: header with the verified badge, topic line, understood sentence, marked key words, "কোথায় যাবেন", rights, and the two tiles.
+  - Checklist: the steps tile ticks with a live 0/3 → 3/3 count, then the "আবেদনের খসড়া লাগবে?" offer.
+- **Buttons:** `.bracket-btn` (8 uses) is a bronze-outlined rounded button instead of corner brackets. Labels lost the em dashes and the all-caps English.
+- **Bangla typography:** 17 Bangla labels had letter-spacing from `tracking-*` utilities, which splits vowel signs from letters. In Bangla mode those utilities fall back to normal.
+- **Hero start card:** the title wraps instead of being cut with "…"; the third line hides on phones.
+- **Motion:** landing titles and cards rise into view.
+  - CSS scroll-driven animations, with no JavaScript.
+  - Off for reduced motion and in browsers without `animation-timeline`.
+- **Source chips** (`4d3e66b`): saved chats and the demo answer showed internal ids ("penal-379").
+  - A chip now fetches its section from `/api/sources` when needed.
+  - In Bangla it reads "দণ্ডবিধি · ধারা 379".
+- **PWA** (`32deffd`):
+  - `public/sw.js` handles page loads only: network first, and `/offline.html` when the network fails. It caches nothing else (no API, answer or script).
+  - It is registered in production builds after load and removed in development; `/sw.js` is served `no-cache`.
+  - Manifest: `id`, `scope`, `lang`, separate `any`/`maskable` icons (the emblem inside the safe zone, `public/icons/`), shortcuts to `/ask`, `/drafts` and `/lawyers`, and narrow and wide screenshots.
+
+**Checks:**
+- tsc and lint clean.
+- `npx vitest run` 816 passed, 4 skipped.
+- The `TZ=UTC` production build compiles.
+- **Local production server:**
+  - The worker was activated and controlling the page.
+  - Only `/offline.html` and its icon were cached.
+  - With the server stopped, `/drafts` and `/lawyers` showed the offline page with its logo.
+- Flutter: `flutter test` 351 passed, 4 skipped.
+
+**Not checked:**
+- Lighthouse, which was not allowed to run in this session.
+- The install prompt on a real phone.
+- iOS Safari.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed. Since Phase F, `main` equals `mylaws-final` and production runs it (section 20). Production deploys from `main` automatically, so push to `main` only what passed on the preview. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
