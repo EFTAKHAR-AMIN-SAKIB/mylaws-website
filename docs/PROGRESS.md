@@ -946,6 +946,44 @@ Asked for: offline answers came at once, did not follow the conversation, and ne
 - Not done: a timing run on a second phone; a check of light mode on the phone (checked in tests and on the earlier build only).
 - Nothing pushed or released. The tester APK is local only.
 
+### 23. Citizen round 2: answer language, shorter answers, offline Translate, calmer answer card (2026-12-07)
+
+Asked for:
+- the on-phone AI's answers are too long;
+- Bangla and Banglish questions were answered in English;
+- the online answer card looks cluttered;
+- the Translate button should work offline.
+
+**Changes:**
+- **Answer language follows the question** (`f26a446`).
+  - The offline engine uses the website's rule (`src/lib/retrieval.ts` `detectLanguage`): Bangla script or Banglish gets a Bangla answer, English gets English, whatever the app's language.
+  - Before, it used the app's language, so a Bangla question in an English app got English.
+  - `OfflineLegalInferenceEngine.answerIsBangla`; an explicit `answerLanguage` (Translate) wins.
+- **Shorter answers** (`f26a446`).
+  - Verified bank answers no longer append the full section texts ("What the law says"); those are under Sources.
+  - Guide answers show one sentence per section, at most three.
+  - The on-phone AI is asked for 3 to 5 sentences (80 words for the guide, 90 for bank answers). The validators are unchanged.
+- **Translate offline** (`f26a446`).
+  - When `/api/translate` cannot be reached, an answer that was made offline is rebuilt from the offline pack in the other language (`OfflineLegalInferenceEngine.translateOffline`), together with its steps and issue title.
+  - The model is not used, so it is immediate, and there is no machine translation.
+  - Online answers still say the internet is needed, because the pack may rest on different sections.
+  - "No reliable offline answer" is never shown as a translation.
+- **Answer card** (`7c77cc4`).
+  - The understanding note is a soft panel with an accent bar.
+  - A headline that is only a law name and section is hidden. This was seen on "আমি কি মালিক কে মারবো", headed "ভূমি সংস্কার আইন, 2023 (Section 5)"; the sections are under Sources.
+  - Rights are headed "আপনার অধিকার ও উপায়" and use plain bullets.
+  - Sources and steps are two quiet 48 px tiles: "আইনি উৎস ও ধারা (nটি)" and "এখন কী করবেন, ধাপে ধাপে".
+  - The draft offer asks "আবেদনের খসড়া লাগবে?" with one filled button, "খসড়া তৈরি করুন".
+- **Tests.**
+  - New: `test/offline_language_and_translate_test.dart` (9 tests).
+  - `answer_card_test` and `source_and_contextual_draft_test` look for the new labels, and the source chip is scrolled into view before the tap. No assertion was removed.
+  - `flutter analyze` is clean; `flutter test` gives 346 passed and 4 skipped.
+
+**Not verified:**
+- None of this round has been checked on the phone. The tester APK is installed on it, but the phone was in use, so no test run was made.
+- The online answer's wrong headline law ("ভূমি সংস্কার আইন" for a question about hitting an employer) comes from the server answer. The card now hides it, but the server's choice of sections for that question is not fixed. It is a candidate for the website's meaning checks.
+- Nothing pushed or released.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed. Since Phase F, `main` equals `mylaws-final` and production runs it (section 20). Production deploys from `main` automatically, so push to `main` only what passed on the preview. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.
