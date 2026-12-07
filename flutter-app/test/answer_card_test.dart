@@ -233,6 +233,8 @@ void main() {
       expect(find.byType(SourceChip), findsWidgets);
 
       // Tap the statutory card to open the authoritative SourceSheet modal
+      await tester.ensureVisible(find.byType(SourceChip).first);
+      await tester.pumpAndSettle();
       await tester.tap(find.byType(SourceChip).first);
       await tester.pumpAndSettle();
 
@@ -264,7 +266,7 @@ void main() {
       );
 
       // Sequential checklist dropdown header
-      expect(find.text('পরবর্তী করণীয় পদক্ষেপ ও চেকলিস্ট'), findsOneWidget);
+      expect(find.text('এখন কী করবেন, ধাপে ধাপে'), findsOneWidget);
 
       // Expand checklist dropdown
       final dropdownTrigger =
@@ -277,7 +279,7 @@ void main() {
       expect(find.byType(ChecklistStepTile), findsWidgets);
 
       // Bracketed CTA button
-      final ctaFinder = find.text('[ — আনুষ্ঠানিক খসড়া তৈরি করুন — ]');
+      final ctaFinder = find.text('খসড়া তৈরি করুন');
       expect(ctaFinder, findsOneWidget);
 
       // Scroll to make sure CTA button is visible before tapping

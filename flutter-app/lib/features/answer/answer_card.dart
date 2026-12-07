@@ -1445,16 +1445,15 @@ class _AnswerCardState extends State<AnswerCard> {
                 }
 
                 return Container(
-                  margin: const EdgeInsets.only(bottom: 14),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  margin: const EdgeInsets.only(bottom: 16),
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                   decoration: BoxDecoration(
                     color: isDark
-                        ? const Color(0xFF26201A)
-                        : const Color(0xFFF9F5EC),
+                        ? const Color(0xFF27211B)
+                        : const Color(0xFFF8F2E6),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: bronzePrimary.withValues(alpha: 0.35),
-                      width: 1.0,
+                    border: Border(
+                      left: BorderSide(color: bronzePrimary, width: 3),
                     ),
                   ),
                   child: Column(
@@ -1463,13 +1462,13 @@ class _AnswerCardState extends State<AnswerCard> {
                       if (hasIssueTitle) ...[
                         Row(
                           children: [
-                            Icon(Icons.gavel_rounded, size: 16, color: bronzePrimary),
+                            Icon(Icons.lightbulb_outline_rounded, size: 17, color: bronzePrimary),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
                                 issueTitle,
                                 style: GoogleFonts.anekBangla(
-                                  fontSize: 15,
+                                  fontSize: 15.5,
                                   fontWeight: FontWeight.w700,
                                   color: isDark
                                       ? const Color(0xFFE2B872)
@@ -1515,7 +1514,8 @@ class _AnswerCardState extends State<AnswerCard> {
                         issueTitle == null ||
                         displayHeading.trim().toLowerCase() !=
                             issueTitle.trim().toLowerCase()) &&
-                    !displayMeaning.startsWith(displayHeading.trim());
+                    !displayMeaning.startsWith(displayHeading.trim()) &&
+                    !_looksLikeCitation(displayHeading);
 
                 if (!showHeading) return const SizedBox.shrink();
 
@@ -1569,35 +1569,32 @@ class _AnswerCardState extends State<AnswerCard> {
                 children: [
                   // Citizen Rights & Legal Protections
                   if (displayRights.isNotEmpty) ...[
-                    const SizedBox(height: 14),
-                    Text(
-                      _isBangla
-                          ? 'আপনার আইনি অধিকার ও সুরক্ষা:'
-                          : 'Your Statutory Rights & Protections:',
-                      style: TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w700,
-                        color: bronzePrimary,
-                      ),
+                    const SizedBox(height: 18),
+                    _sectionLabel(
+                      _isBangla ? 'আপনার অধিকার ও উপায়' : 'Your rights and options',
+                      Icons.verified_user_outlined,
+                      bronzePrimary,
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 8),
                     ...displayRights.map(
                       (right) => Padding(
-                        padding: const EdgeInsets.only(bottom: 6.0),
+                        padding: const EdgeInsets.only(bottom: 8.0),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(
-                              Icons.check_circle_outline_rounded,
-                              size: 16,
-                              color: bronzePrimary,
+                            Padding(
+                              padding: const EdgeInsets.only(top: 8, left: 4, right: 10),
+                              child: Container(
+                                width: 6,
+                                height: 6,
+                                decoration: BoxDecoration(color: bronzePrimary, shape: BoxShape.circle),
+                              ),
                             ),
-                            const SizedBox(width: 8),
                             Expanded(
                               child: Text(
                                 right,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 14.5,
                                   height: 1.55,
                                   color: textColor,
                                 ),
@@ -1611,25 +1608,16 @@ class _AnswerCardState extends State<AnswerCard> {
 
                   // Collapsible Dropdown for Statutory Sources & Gazette Sections
                   if (allSourceIds.isNotEmpty) ...[
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 16),
                     InkWell(
                       borderRadius: BorderRadius.circular(12),
                       onTap: () =>
                           setState(() => _sourcesExpanded = !_sourcesExpanded),
                       child: Container(
+                        constraints: const BoxConstraints(minHeight: 48),
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? const Color(0xFF26211C)
-                              : const Color(0xFFF7F2E8),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: bronzePrimary
-                                .withValues(alpha: _sourcesExpanded ? 0.6 : 0.35),
-                            width: 1.1,
-                          ),
-                        ),
+                            horizontal: 14, vertical: 12),
+                        decoration: _tileDecoration(isDark, bronzePrimary, _sourcesExpanded),
                         child: Row(
                           children: [
                             Icon(Icons.menu_book_rounded,
@@ -1638,10 +1626,10 @@ class _AnswerCardState extends State<AnswerCard> {
                             Expanded(
                               child: Text(
                                 _isBangla
-                                    ? 'আইনি উৎস ও ধারা (${allSourceIds.length}টি সংবিধিবদ্ধ বিধান)'
-                                    : 'Statutory Sources & Citations (${allSourceIds.length} cited)',
+                                    ? 'আইনি উৎস ও ধারা (${allSourceIds.length}টি)'
+                                    : 'Law sections used (${allSourceIds.length})',
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 13.5,
                                   fontWeight: FontWeight.w700,
                                   color: isDark
                                       ? const Color(0xFFE2B872)
@@ -1681,8 +1669,8 @@ class _AnswerCardState extends State<AnswerCard> {
                           children: [
                             Text(
                               _isBangla
-                                  ? 'উক্ত আইনি অধিকার নিশ্চিত করতে নিম্নলিখিত সংবিধিবদ্ধ আইন ও সরকারি গেজেট ধারা প্রযোজ্য:'
-                                  : 'The following statutory provisions and official gazette sections govern these rights:',
+                                  ? 'এই উত্তরটি নিচের আইনের ধারাগুলোর উপর ভিত্তি করে লেখা। ধারায় চাপ দিলে মূল লেখা দেখতে পাবেন।'
+                                  : 'This answer is based on these law sections. Tap one to read the original text.',
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w500,
@@ -1739,26 +1727,17 @@ class _AnswerCardState extends State<AnswerCard> {
 
                   // Collapsible Action Checklist Drop-down
                   if (widget.response.checklist.isNotEmpty) ...[
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
                     InkWell(
                       key: const ValueKey('checklist_dropdown_trigger'),
                       borderRadius: BorderRadius.circular(12),
                       onTap: () => setState(
                           () => _checklistExpanded = !_checklistExpanded),
                       child: Container(
+                        constraints: const BoxConstraints(minHeight: 48),
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? const Color(0xFF26211C)
-                              : const Color(0xFFF7F2E8),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: bronzePrimary.withValues(
-                                alpha: _checklistExpanded ? 0.6 : 0.35),
-                            width: 1.1,
-                          ),
-                        ),
+                            horizontal: 14, vertical: 12),
+                        decoration: _tileDecoration(isDark, bronzePrimary, _checklistExpanded),
                         child: Row(
                           children: [
                             Icon(Icons.checklist_rounded,
@@ -1767,10 +1746,10 @@ class _AnswerCardState extends State<AnswerCard> {
                             Expanded(
                               child: Text(
                                 _isBangla
-                                    ? 'পরবর্তী করণীয় পদক্ষেপ ও চেকলিস্ট'
-                                    : 'Action Checklist & Next Steps',
+                                    ? 'এখন কী করবেন, ধাপে ধাপে'
+                                    : 'What to do next, step by step',
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 13.5,
                                   fontWeight: FontWeight.w700,
                                   color: isDark
                                       ? const Color(0xFFE2B872)
@@ -1944,8 +1923,8 @@ class _AnswerCardState extends State<AnswerCard> {
                               ),
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(
-                                color: bronzePrimary.withValues(alpha: 0.4),
-                                width: 1.2,
+                                color: bronzePrimary.withValues(alpha: 0.22),
+                                width: 1,
                               ),
                             ),
                             child: Column(
@@ -1953,8 +1932,8 @@ class _AnswerCardState extends State<AnswerCard> {
                               children: [
                                 Text(
                                   _isBangla
-                                      ? 'এই বিষয়ের আনুষ্ঠানিক আইনি খসড়া ও আবেদনপত্র প্রস্তুত করতে চান?'
-                                      : 'Ready to prepare a formal legal draft?',
+                                      ? 'আবেদনের খসড়া লাগবে?'
+                                      : 'Need a written application?',
                                   style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w700,
@@ -2006,27 +1985,24 @@ class _AnswerCardState extends State<AnswerCard> {
                                 const SizedBox(height: 12),
                                 SizedBox(
                                   width: double.infinity,
-                                  child: OutlinedButton.icon(
-                                    style: OutlinedButton.styleFrom(
-                                      foregroundColor: bronzePrimary,
-                                      side: BorderSide(
-                                          color: bronzePrimary, width: 1.3),
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 11),
+                                  child: FilledButton.icon(
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: bronzePrimary,
+                                      foregroundColor: isDark ? const Color(0xFF1A1612) : Colors.white,
+                                      minimumSize: const Size.fromHeight(48),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
+                                        borderRadius: BorderRadius.circular(12),
                                       ),
                                     ),
                                     icon:
-                                        const Icon(Icons.edit_document, size: 16),
+                                        const Icon(Icons.edit_document, size: 17),
                                     label: Text(
                                       _isBangla
-                                          ? '[ — আনুষ্ঠানিক খসড়া তৈরি করুন — ]'
-                                          : '[ — PREPARE FORMAL DRAFT — ]',
+                                          ? 'খসড়া তৈরি করুন'
+                                          : 'Prepare the draft',
                                       style: const TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w800,
-                                        letterSpacing: 0.3,
+                                        fontSize: 14.5,
+                                        fontWeight: FontWeight.w700,
                                       ),
                                     ),
                                     onPressed: () => _openDraftEditor(
@@ -2075,6 +2051,34 @@ class _AnswerCardState extends State<AnswerCard> {
       ),
     );
   }
+
+  /// A heading that is only a law's name and section ("Land Reform Act, 2023 (Section 5)") is not a
+  /// helpful headline for a citizen, and it may name a law the answer does not rest on; the sections are
+  /// listed under Sources instead.
+  static bool _looksLikeCitation(String heading) {
+    final h = heading.toLowerCase();
+    final namesLaw = h.contains('আইন') || h.contains('অধ্যাদেশ') || h.contains(' act') ||
+        h.contains('ordinance') || h.contains('code');
+    final namesSection = RegExp(r'(section|ধারা|\bs\.\s?\d|[0-9০-৯]{4})').hasMatch(h);
+    return namesLaw && namesSection;
+  }
+
+  static Widget _sectionLabel(String text, IconData icon, Color color) => Row(
+        children: [
+          Icon(icon, size: 16, color: color),
+          const SizedBox(width: 6),
+          Text(
+            text,
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color),
+          ),
+        ],
+      );
+
+  static BoxDecoration _tileDecoration(bool isDark, Color accent, bool open) => BoxDecoration(
+        color: isDark ? const Color(0xFF25201B) : const Color(0xFFF6F0E4),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: accent.withValues(alpha: open ? 0.45 : 0.14), width: 1),
+      );
 
   // =========================================================================
   // Top Action Bar inside the unified card

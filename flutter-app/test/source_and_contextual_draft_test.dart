@@ -152,7 +152,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Primary bottom CTA draft offer is displayed even if draftOffer was null
-      final mainCtaFinder = find.text('[ — আনুষ্ঠানিক খসড়া তৈরি করুন — ]');
+      final mainCtaFinder = find.text('খসড়া তৈরি করুন');
       expect(mainCtaFinder, findsOneWidget);
 
       // Expand checklist dropdown to view in-line step draft button
@@ -315,7 +315,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Bottom formal draft CTA MUST NOT BE RENDERED
-      expect(find.text('[ — আনুষ্ঠানিক খসড়া তৈরি করুন — ]'), findsNothing);
+      expect(find.text('খসড়া তৈরি করুন'), findsNothing);
       expect(find.textContaining('আনুষ্ঠানিক আবেদনপত্র'), findsNothing);
       expect(find.textContaining('Formal Legal Draft'), findsNothing);
 
@@ -405,7 +405,7 @@ void main() {
       expect(find.textContaining('স্থাবর সম্পত্তি অধিগ্রহণ'), findsNothing);
 
       // 2. Draft preparation CTA MUST NOT be rendered
-      expect(find.text('[ — আনুষ্ঠানিক খসড়া তৈরি করুন — ]'), findsNothing);
+      expect(find.text('খসড়া তৈরি করুন'), findsNothing);
       expect(find.textContaining('থানায় সাধারণ ডায়েরি'), findsNothing);
       expect(find.textContaining('General Diary'), findsNothing);
     });
