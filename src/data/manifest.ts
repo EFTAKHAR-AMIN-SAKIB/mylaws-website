@@ -38,36 +38,33 @@ export const legalPackManifest: PackState = {
 };
 
 /**
- * The APK offered on /download. There is no release keystore yet, so the build is signed with the
- * Android debug key and offered as a preview for direct download. It is not a Play Store release.
- * The file is a GitHub Release asset (tag release-1.2.0), not part of the Vercel build, so a
- * Git-triggered deployment serves the same download as a CLI one. fileSizeBytes and sha256Checksum
- * are checked against the local build in release/<file> by tests/audit_regression.test.ts when it is
- * present, and against the downloaded asset by scripts/smoke_deployment.mjs.
+ * The APK offered on /download. Built with the release upload keystore and distributed as a direct
+ * download from GitHub Releases (tag release-1.2.1) ahead of the Play Store release.
+ * The file is a GitHub Release asset, not part of the Vercel build, so a Git-triggered deployment
+ * serves the same download as a CLI one. fileSizeBytes and sha256Checksum are checked against the
+ * local build in release/<file> by tests/audit_regression.test.ts when it is present, and against
+ * the downloaded asset by scripts/smoke_deployment.mjs.
  */
 export const androidReleaseManifest: AndroidReleaseManifest = {
-  version: '1.2.0',
-  versionCode: 4,
-  releaseDate: '2026-12-06',
-  status: 'preview',
-  signing: 'debug',
+  version: '1.2.1',
+  versionCode: 5,
+  releaseDate: '2026-12-09',
+  status: 'available',
+  signing: 'release',
   distribution: 'direct_download_preview',
-  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.0/MyLaws-1.2.0-preview-debug.apk',
-  fileSizeBytes: 102093828,
-  sha256Checksum: '9cd112d7290762de9bc7b87e2c498a4213b9aa319e69dbc5e6de67f6261b924f',
+  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.1/MyLaws-1.2.1-release.apk',
+  fileSizeBytes: 102639244,
+  sha256Checksum: '79a1ca435e65bb167b28f22c7a6d34dadcacf892dee15a95b02e79d3ad3fa0cd',
   minimumAndroidVersion: 'Android 8.0 (API level 26)',
   recommendedRam: 'Not yet measured on low-RAM phones',
   // Only devices this exact build was actually run on. None yet: automated tests only.
   testedDevices: [],
   changeLog: [
-    'Law pack updated to 2026.12.06-tier14-official-text-pass5, the same as the website: the Pornography Control Act s.8(2) fine is corrected to 2 lakh, as in the official text.',
-    'Without internet: answers to common questions from a hand-checked answer bank (Bangla and English), and step-by-step guides for 10 common problems.',
-    'Offline answers are checked against the cited law text before they are shown.',
-    'On-device AI is not switched on: the runtime is included (most of the larger size), but no model passed the checks, so none is offered or downloaded.',
-    'Online answers come from the same checked service as the website (sign-in needed).',
-    'Bundled law pack: the same corpus as the website (115 Acts, 1,736 provisions), with its version and hash shown in Downloads.',
-    'Sign-in through Firebase with secure session storage; account deletion removes your data on the server.',
-    'Option to keep or not keep your questions in your account history.',
-    'Preview build: signed with a development (debug) key, not published on Google Play.',
+    'Signed release build (1.2.1, versionCode 5): if you have an older 1.2.0 debug preview installed, uninstall it first before installing this update.',
+    'Beta on-device AI model (Gemma 4 E2B) enabled for capable phones (6 GB+ RAM, arm64, Android 11+); every answer is checked against the bundled law pack before it is shown.',
+    'Draft auto-fill: names, phone numbers, dates, locations, amounts, cheque/case numbers, and certificate correction details mentioned in chat now pre-fill into drafts.',
+    'Three new document-correction drafts: board certificate correction, birth registration correction, and NID correction.',
+    'Topic-routing fix (Wave 0.2): previous unrelated chat turns no longer pull a new question into the wrong legal template.',
+    'Bundled law pack: 2026.12.06-tier14-official-text-pass5 (115 Acts, 1,736 provisions), matching the website.',
   ],
 };

@@ -45,7 +45,8 @@ export default function ApplicationPage() {
   const apkSizeMb = apk.fileSizeBytes ? (apk.fileSizeBytes / (1024 * 1024)).toFixed(1) : null;
   const bnDigits = (s: string) => s.replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
   const sizeLabel = apkSizeMb ? t(`${bnDigits(apkSizeMb)} MB`, `${apkSizeMb} MB`) : '';
-  const isDebugPreview = apk.signing === 'debug' || apk.distribution !== 'play_store';
+  const isDebugSigned = apk.signing === 'debug';
+  const isDirectDownload = apk.distribution !== 'play_store';
   const [copiedChecksum, setCopiedChecksum] = React.useState(false);
 
   const handleCopyChecksum = () => {
@@ -211,23 +212,30 @@ export default function ApplicationPage() {
                   data-testid="apk-channel-badge"
                   className="rounded-full bg-amber-500/15 border border-amber-600/35 px-2.5 py-0.5 text-xs font-bold font-mono text-amber-900 uppercase tracking-wide"
                 >
-                  {isDebugPreview
+                  {isDebugSigned
                     ? t(`প্রিভিউ v${bnDigits(apk.version)} · ডিবাগ-স্বাক্ষরিত`, `Preview v${apk.version} · debug-signed`)
-                    : `v${apk.version}`}
+                    : isDirectDownload
+                      ? t(`v${bnDigits(apk.version)} · রিলিজ-স্বাক্ষরিত`, `v${apk.version} · release-signed`)
+                      : `v${apk.version}`}
                 </span>
               </div>
             </div>
 
             {/* What this build is, stated plainly */}
-            {isDebugPreview && (
+            {(isDebugSigned || isDirectDownload) && (
               <p
                 data-testid="apk-preview-notice"
                 className="font-hind text-xs sm:text-sm text-amber-950 bg-amber-50/80 border border-amber-300/80 rounded-xl px-4 py-3 leading-relaxed max-w-lg mx-auto relative z-10 text-left"
               >
-                {t(
-                  'এটি পরীক্ষার জন্য প্রিভিউ বিল্ড, ডেভেলপমেন্ট (ডিবাগ) কী দিয়ে স্বাক্ষরিত। এটি প্লে স্টোর রিলিজ নয়। ইনস্টলের সময় অ্যান্ড্রয়েড ব্রাউজার থেকে ইনস্টলের অনুমতি চাইবে। শুধু এই পেজ থেকে ডাউনলোড করুন এবং নিচের SHA-256 মিলিয়ে নিন।',
-                  'This is a preview build for testing, signed with a development (debug) key. It is not a Play Store release. Android will ask you to allow installs from your browser. Download it only from this page and compare the SHA-256 below.'
-                )}
+                {isDebugSigned
+                  ? t(
+                      'এটি পরীক্ষার জন্য প্রিভিউ বিল্ড, ডেভেলপমেন্ট (ডিবাগ) কী দিয়ে স্বাক্ষরিত। এটি প্লে স্টোর রিলিজ নয়। ইনস্টলের সময় অ্যান্ড্রয়েড ব্রাউজার থেকে ইনস্টলের অনুমতি চাইবে। শুধু এই পেজ থেকে ডাউনলোড করুন এবং নিচের SHA-256 মিলিয়ে নিন।',
+                      'This is a preview build for testing, signed with a development (debug) key. It is not a Play Store release. Android will ask you to allow installs from your browser. Download it only from this page and compare the SHA-256 below.'
+                    )
+                  : t(
+                      'এটি রিলিজ কী দিয়ে স্বাক্ষরিত সরাসরি ডাউনলোড বিল্ড (প্লে স্টোরে প্রকাশের আগে)। আপনার ফোনে আগে থেকে ১.২.০ বা পুরোনো ডিবাগ প্রিভিউ ইনস্টল করা থাকলে, নতুনটি ইনস্টল করার আগে আগেরটি Uninstall করে নিন। শুধু এই পেজ থেকে ডাউনলোড করুন এবং নিচের SHA-256 মিলিয়ে নিন।',
+                      'This is a release-signed direct-download build (ahead of Play Store release). If you previously installed an older 1.2.0 debug preview, uninstall it first before installing this update. Download only from this page and verify the SHA-256 below.'
+                    )}
               </p>
             )}
 
@@ -238,10 +246,10 @@ export default function ApplicationPage() {
                 download={apkFileName}
                 data-testid="apk-download"
                 className="glassy-action-btn bracket-btn group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-bold tracking-wider text-center shadow-lg hover:shadow-accent-light/20 transition-all cursor-pointer whitespace-nowrap w-full sm:w-auto"
-                title={t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK')}
+                title={isDebugSigned ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK') : t('অ্যান্ড্রয়েড এপিকে ডাউনলোড করুন', 'Download the Android APK')}
               >
                 <Download className="h-4 sm:h-5 w-4 sm:w-5 text-accent-light group-hover:translate-y-0.5 transition-transform shrink-0" />
-                <span>{isDebugPreview ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK') : t('এপিকে ডাউনলোড করুন', 'Download the APK')}</span>
+                <span>{isDebugSigned ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK') : t('অ্যান্ড্রয়েড এপিকে ডাউনলোড করুন', 'Download Android APK')}</span>
                 {sizeLabel && (
                   <span className="text-xs font-mono opacity-80 border-l border-white/20 pl-2 ml-1 shrink-0 hidden sm:inline">
                     {sizeLabel}
@@ -716,7 +724,7 @@ export default function ApplicationPage() {
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-border-light bg-surface-cardLight hover:bg-bg-light hover:border-accent-light/50 text-secondary-light hover:text-primary-light text-xs font-bold transition-all shadow-xs"
                   >
                     <Download className="h-4 w-4 text-accent-light" />
-                    <span>{t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK')}</span>
+                    <span>{isDebugSigned ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK') : t('অ্যান্ড্রয়েড এপিকে ডাউনলোড করুন', 'Download Android APK')}</span>
                   </a>
                 </div>
               </div>
