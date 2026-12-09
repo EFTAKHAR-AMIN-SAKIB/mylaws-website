@@ -12,7 +12,11 @@ class GuidedReplies extends StatefulWidget {
   final bool isBangla;
   final ValueChanged<String> onSend;
 
-  const GuidedReplies({super.key, required this.prompt, required this.isBangla, required this.onSend});
+  const GuidedReplies(
+      {super.key,
+      required this.prompt,
+      required this.isBangla,
+      required this.onSend});
 
   @override
   State<GuidedReplies> createState() => _GuidedRepliesState();
@@ -38,8 +42,12 @@ class _GuidedRepliesState extends State<GuidedReplies> {
       excludeSemantics: true,
       child: ActionChip(
         label: Text(r.label, style: const TextStyle(fontSize: 14, height: 1.3)),
-        avatar: selected ? Icon(Icons.check_rounded, size: 18, color: theme.colorScheme.primary) : null,
-        materialTapTargetSize: MaterialTapTargetSize.padded, // 48 dp touch target
+        avatar: selected
+            ? Icon(Icons.check_rounded,
+                size: 18, color: theme.colorScheme.primary)
+            : null,
+        materialTapTargetSize:
+            MaterialTapTargetSize.padded, // 48 dp touch target
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         onPressed: () => _tap(r),
       ),
@@ -54,7 +62,9 @@ class _GuidedRepliesState extends State<GuidedReplies> {
     final chosen = _chosen;
     String? shown;
     if (chosen != null) {
-      shown = chosen.emergency ? EmergencyDetector.emergencyStep(widget.isBangla).text : chosen.note;
+      shown = chosen.emergency
+          ? EmergencyDetector.emergencyStep(widget.isBangla).text
+          : chosen.note;
     }
 
     return Padding(
@@ -63,12 +73,17 @@ class _GuidedRepliesState extends State<GuidedReplies> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (p.question != null && p.options.isNotEmpty && chosen == null) ...[
-            Text(p.question!, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+            Text(p.question!,
+                style: theme.textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
             Semantics(
               container: true,
               label: t.guidedOptionsLabel,
-              child: Wrap(spacing: 8, runSpacing: 4, children: [for (final o in p.options) _chip(context, o)]),
+              child: Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [for (final o in p.options) _chip(context, o)]),
             ),
             const SizedBox(height: 12),
           ],
@@ -77,13 +92,17 @@ class _GuidedRepliesState extends State<GuidedReplies> {
             if (shown != null && shown.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 6, bottom: 10),
-                child: Text(shown, style: theme.textTheme.bodyMedium?.copyWith(height: 1.5)),
+                child: Text(shown,
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.5)),
               ),
           ],
           if (p.followUps.isNotEmpty) ...[
             Text(t.guidedAlsoAsk, style: theme.textTheme.labelLarge),
             const SizedBox(height: 6),
-            Wrap(spacing: 8, runSpacing: 4, children: [for (final f in p.followUps) _chip(context, f)]),
+            Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [for (final f in p.followUps) _chip(context, f)]),
           ],
         ],
       ),

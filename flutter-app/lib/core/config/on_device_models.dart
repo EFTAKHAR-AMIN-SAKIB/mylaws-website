@@ -86,10 +86,14 @@ class OnDeviceModels {
 
   static const all = [gemma4E2b, qwen3_1_7b, qwen3_0_6b];
 
-  /// Tester builds only (`--dart-define=MYLAWS_TESTER_MODEL=true`): offers [gemma4E2b] for download
-  /// although it has not passed the benchmark, so it can be tried on a real phone. Public builds never
-  /// set it. Answers from it still pass OfflineGroundingValidator and OfflineMeaningValidator first.
-  static const bool testerPreview = bool.fromEnvironment('MYLAWS_TESTER_MODEL');
+  /// Beta preview, on by default since release 1.2.1: offers [gemma4E2b] for download although it has
+  /// not passed the full benchmark, so capable phones (6 GB+ RAM, arm64, Android 11+) can try it.
+  /// `--dart-define=MYLAWS_TESTER_MODEL=false` turns it off. OnDeviceModelGate still checks RAM, ABI and
+  /// storage, and every answer still passes OfflineGroundingValidator and OfflineMeaningValidator first.
+  static const bool testerPreview = bool.fromEnvironment('MYLAWS_TESTER_MODEL', defaultValue: true);
+
+  /// Same flag under the name the UI uses: the offered model is a Beta.
+  static const bool betaPreview = testerPreview;
 
   /// The model the app offers, or null when none passed the benchmark (and this is not a tester build).
   static OnDeviceModelSpec? get offered {

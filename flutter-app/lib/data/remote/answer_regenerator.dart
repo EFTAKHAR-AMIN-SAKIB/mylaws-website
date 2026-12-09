@@ -9,11 +9,23 @@ class RegeneratedAnswer {
   final String? meaning;
   final String? whatToDoNext;
 
-  /// Set only by the offline pack (it rebuilds the whole answer): the issue title and the steps.
+  /// The issue title (offline pack only) and the steps (faithful translation and offline pack).
   final String? heading;
   final List<String>? checklist;
 
-  const RegeneratedAnswer({this.understanding, this.meaning, this.whatToDoNext, this.heading, this.checklist});
+  /// The draft offer's title and description (faithful translation only).
+  final String? draftTitle;
+  final String? draftDescription;
+
+  const RegeneratedAnswer({
+    this.understanding,
+    this.meaning,
+    this.whatToDoNext,
+    this.heading,
+    this.checklist,
+    this.draftTitle,
+    this.draftDescription,
+  });
 
   bool get isEmpty =>
       (understanding ?? '').trim().isEmpty && (meaning ?? '').trim().isEmpty && (whatToDoNext ?? '').trim().isEmpty;
@@ -26,19 +38,43 @@ class RegenerateTurn {
   const RegenerateTurn(this.role, this.content);
 }
 
-/// "Show in the other language" for an answer, the same way as the website: the server rebuilds the
-/// answer in the target language from the same verified provisions (model under the source checker
-/// for a signed-in citizen with a question left, otherwise the free bilingual workflow). No machine
-/// translation of legal text and no third party.
+/// "Show in the other language" for an answer.
 ///
-/// Before this, the app only swapped phrases from a small on-device dictionary. Real answers are not
-/// in that dictionary, so the "translated" answer came out half Bangla, half English.
+/// Since 2026-12-08 the app sends the exact texts on screen (explanation, next step, checklist, draft
+/// offer) to the website's /api/translate in faithful mode: the same model provider that wrote the
+/// answer translates them, and the server refuses a translation that changes a number, section or
+/// helpline, drops or merges a step, or is in the wrong language. It needs a signed-in account and does
+/// not take a daily question.
+///
+/// Before this, the server wrote a *new* answer from the question: it could say something different,
+/// the steps stayed in the old language, and each tap took a daily question.
 class AnswerRegenerator {
   final OnlineApiClient _client;
   AnswerRegenerator(this._client);
 
-  /// Returns null when neither the service nor the offline pack gives a usable answer; the caller then
-  /// keeps the on-device dictionary fallback.
+  /// The texts the card shows, as the server's faithful mode expects them.
+  static Map<String, dynamic> textsOf(AnswerResponse answer) {
+    final ple = answer.plainLanguageExplanation;
+    final meaning = (ple?.meaning ?? '').trim().isNotEmpty
+        ? ple!.meaning
+        : answer.explanation.map((c) => c.text).join('\n\n');
+    final out = <String, dynamic>{};
+    void put(String k, String? v) {
+      if (v != null && v.trim().isNotEmpty) out[k] = v.trim();
+    }
+
+    put('meaning', meaning);
+    put('whatToDoNext', ple?.whatToDoNext);
+    put('understanding', answer.problemSummary?.understanding);
+    put('draftTitle', answer.draftOffer?.documentTitle);
+    put('draftDescription', answer.draftOffer?.description);
+    final steps = [for (final c in answer.checklist) c.text.trim()];
+    if (steps.isNotEmpty && steps.every((t) => t.isNotEmpty)) out['checklist'] = steps.take(12).toList();
+    return out;
+  }
+
+  /// Returns null when neither the service nor the offline pack gives a usable translation; the card
+  /// then keeps the answer as written and says why.
   Future<RegeneratedAnswer?> regenerate({
     required String question,
     required bool toBangla,
@@ -46,22 +82,15 @@ class AnswerRegenerator {
     List<RegenerateTurn> history = const [],
   }) async {
     final q = question.trim();
-    if (q.isEmpty || q.length > 3000) return null;
-    final sourceIds = <String>{
-      ...answer.explanation.expand((c) => c.sourceIds),
-      ...answer.relevantSourceIds,
-    }.take(10).toList();
+    final texts = textsOf(answer);
+    if (texts['meaning'] == null) return null;
     final turns = history.length > 6 ? history.sublist(history.length - 6) : history;
     try {
-      final data = await _client.post('/api/translate', {
-        'question': q,
-        'targetLang': toBangla ? 'bn' : 'en',
-        'conversationHistory': [
-          for (final t in turns)
-            {'role': t.role, 'content': t.content.length > 1000 ? t.content.substring(0, 1000) : t.content},
-        ],
-        'sourceIds': sourceIds,
-      });
+      final data = await _client.post(
+        '/api/translate',
+        {'texts': texts, 'targetLang': toBangla ? 'bn' : 'en'},
+        timeout: const Duration(seconds: 40),
+      );
       final tr = data['translated'];
       if (tr is! Map) return null;
       String? s(String k) {
@@ -69,19 +98,22 @@ class AnswerRegenerator {
         return v is String && v.trim().isNotEmpty ? v : null;
       }
 
+      final steps = tr['checklist'];
       final out = RegeneratedAnswer(
         understanding: s('understanding'),
-        meaning: s('meaning') ?? s('directAnswer'),
+        meaning: s('meaning'),
         whatToDoNext: s('whatToDoNext'),
+        draftTitle: s('draftTitle'),
+        draftDescription: s('draftDescription'),
+        checklist: steps is List && steps.every((x) => x is String) ? steps.cast<String>() : null,
       );
       return out.isEmpty ? null : out;
     } catch (e) {
-      // Offline, rate-limited or a server error: the offline pack answers the same question in the other
-      // language. No answer text logged.
-      AppLogger.w('Answer regenerate failed: ${e.runtimeType}; using the offline pack');
-      // Only an answer made offline is rebuilt from the pack: an online answer may rest on sections the
-      // pack answers differently, so it waits for the internet (the card says so).
-      if (!isOfflineAnswer(answer)) return null;
+      // Offline, signed out, rate-limited or the translation failed the check. No answer text logged.
+      AppLogger.w('Answer translate failed: ${e.runtimeType}');
+      // An answer made offline can be rebuilt from the pack in the other language; an online answer may
+      // rest on sections the pack answers differently, so it waits for the internet (the card says so).
+      if (!isOfflineAnswer(answer) || q.isEmpty || q.length > 3000) return null;
       return offline(question: q, toBangla: toBangla, history: turns);
     }
   }

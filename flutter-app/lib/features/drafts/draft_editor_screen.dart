@@ -107,9 +107,28 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
       false
     ),
     'applicationDate': ('আবেদনের তারিখ', 'Application date', true),
+    'institution': ('শিক্ষাপ্রতিষ্ঠানের নাম ও ঠিকানা', 'School / college name and address', true),
+    'documentDetails': (
+      'সনদ / নিবন্ধনের বিবরণ (সাল, বোর্ড, রোল, রেজিস্ট্রেশন বা নিবন্ধন / এনআইডি নম্বর)',
+      'Document details (year, board, roll, registration, or birth registration / NID number)',
+      true
+    ),
+    'wrongEntry': ('ভুল তথ্য (যেভাবে লেখা আছে)', 'Wrong entry (as written now)', true),
+    'correctEntry': ('সঠিক তথ্য (যেভাবে হওয়া উচিত)', 'Correct entry (as it should be)', true),
   };
 
   bool _isFieldApplicable(String key, DocumentType type) {
+    // Correction applications ask only for their own fields (no incident date, place or respondent).
+    const corrections = {
+      DocumentType.board_certificate_correction,
+      DocumentType.birth_registration_correction,
+      DocumentType.nid_correction,
+    };
+    if (corrections.contains(type)) {
+      return key == 'attachments' || type.requiredFieldKeys.contains(key);
+    }
+    const correctionOnly = {'institution', 'documentDetails', 'wrongEntry', 'correctEntry'};
+    if (correctionOnly.contains(key)) return false;
     switch (key) {
       case 'chequeNo':
       case 'dishonourDate':

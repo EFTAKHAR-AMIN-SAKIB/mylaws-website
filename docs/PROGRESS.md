@@ -1137,6 +1137,82 @@ The owner approved deploying the retrieval fix only. The 3D landing page (`d4ccb
 
 **App:** changes are committed and pushed on `mylaws-final`, but no APK was released.
 
+### 28. Simpler answer card; database audit and expansion roadmap (2026-12-08)
+
+**Owner request:** remove the legal-aid callout, the title/understood line and the "আপনার অধিকার ও উপায়" list from the app's answer; audit the database from birth to death; plan the expansion and drafts.
+
+**App (`flutter-app/lib/features/answer/`):**
+- Removed `GeneralGuidanceNote` (16699 box), the topic line, the italic understood sentence, the headline, the rights list and the forum/time-limit chips (they came from the same rights data).
+- General-guidance answers now show a quiet "সাধারণ নির্দেশনা / General guidance" badge and footer instead of "যাচাইকৃত / Verified".
+- Tests updated (`answer_card_layout_test.dart`, `answer_card_test.dart`, `answer_notices_test.dart`). `flutter analyze`: no issues. `flutter test`: 348 passed.
+- **Phone run** (Xiaomi 24116RACCG, prod release build, online): "My SSC certificate has my fathers name wrong" shows only the explanation, the checklist and the general-guidance badge. Screenshot: `docs/ux/2026-12-08-answer-card-simplified.png`. No APK released.
+
+**Website:** `src/app/api/answer/route.ts` clears template rights and heading when the model cites no section. `tsc` clean, vitest 816 passed. **Not deployed.**
+
+**Audit:** `docs/MYLAWS_KNOWLEDGE_EXPANSION_ROADMAP.md` (life-stage coverage matrix, new entity types, sizing, waves 0–8, draft plan, lawyer/student goals). Root cause of the unrelated rights is in its wave 0.
+
+### 29. Answer translation; draft that fits the question; offline certificate misfire (2026-12-08)
+
+**Owner request:** the answer's Bangla↔English button "is not working properly"; the offered draft must fit the context. No commit or push until told.
+
+**Translation, root causes:** the button asked the server for a *new* answer in the other language (a different answer, and for uncovered questions a template); the checklist was never translated; it spent a daily question; on failure the label flipped although nothing was translated.
+
+**Translation, fix:**
+- `src/lib/answerTranslate.ts`: translates the shown texts (meaning, what to do next, understanding, draft title and description, checklist), then checks:
+  - the same keys and list lengths;
+  - the target language;
+  - the same numbers.
+  It retries once with a correction.
+- `/api/translate` uses it when the body has `texts`. It needs sign-in, does not use the daily quota, and is limited to 20 per minute per user. The old mode stays for older apps.
+- The app (`answer_regenerator.dart`, `answer_card.dart`) sends those texts and translates the checklist. On failure the language stays and a snackbar explains. The website `/ask` does the same.
+- Tests:
+  - `tests/answer_faithful_translate.test.ts` (11);
+  - `flutter-app/test/answer_translate_test.dart`.
+
+**Drafts:**
+- `features/answer/draft_context.dart` scores the citizen's question (×3), then the issue (×2), then the answer (×1).
+  - English cues match whole words.
+  - There is no default GD.
+  - The server's suggestion only breaks ties.
+- Three new types: `board_certificate_correction`, `birth_registration_correction` and `nid_correction`. Each has its own fields; only the birth one cites a section (s.15, in the corpus).
+- The draft button sits on the filing step.
+- Tests: `test/draft_context_test.dart`.
+
+**Offline misfire found on the phone:** "My SSC certificate has my fathers name wrong" got the land-mutation answer.
+- Cause: in `assets/offline_bank/concepts.json`, bare "name"/"records" counted as the mutation concept, and bare "wrong" as a wrong online product. Both lists are now phrases.
+- Fallback: the rule-based guide then cited the Real Estate Act. `src/lib/meaningRules.json` gained an `education_certificate` topic with no allowed sources, so the guide now says plainly that it has no offline answer.
+- Test: `test/offline_certificate_question_test.dart`.
+
+**Checks:**
+- `flutter analyze`: clean.
+- `flutter test`: 369 passed, then +3.
+- Website: `tsc` clean; vitest 827 passed.
+
+**Phone:**
+- The draft offered for the certificate question is "Education Board certificate correction". Its title now uses the type's name, not `BOARD_CERTIFICATE_CORRECTION`.
+- Release builds need `--dart-define=FIREBASE_WEB_API_KEY` from `.env`. Without it the app is offline-only and shows "session expired".
+- Rebuilt with the key; the phone is now at the sign-in screen, waiting for the owner.
+- **Not verified live:**
+  - Online translation, because production does not have the `texts` mode until the website is deployed (needs the owner's go-ahead).
+  - Wave 1 data (offline answers for birth, death, NID and certificate corrections).
+
+Nothing committed.
+
+**Deployed (owner approved, 2026-12-08 evening), without a commit or push:**
+- Deployed from the working tree with the Vercel CLI, because the owner asked for no push yet. `.vercelignore` gained `.claude/`.
+- Preview `mylaws-p2a4ra776` (`dpl_63dKjw…`):
+  - smoke 15/15;
+  - `/api/translate` with `texts` and no sign-in returns 401.
+- Live model check (local, `RUN_LIVE_LLM_TESTS=true`, script deleted afterwards): `translateAnswerTexts` en→bn→en kept the 3 steps and "30 days", and the meaning matched. It took about 4.5 s each way.
+- Production `mylaws-kq5ijk2w6` (`dpl_H7z1MLRG1EkHBWNpAv9ZUYKrbXSF`) on `mylaws-bd.vercel.app`:
+  - `--production` smoke all passed;
+  - `/ask` loads with no console errors;
+  - translate without sign-in returns 401.
+- **Rollback point:** `dpl_GvSMXzCRovVynEJfhunm7GKuhz2C` (`mylaws-b8in37a8i`, `3a3ea01`).
+  - The CLI's `promote` failed ("User not found"), and the API refuses to promote a preview. Roll back by promoting that production deployment through the API.
+- **Caution:** production now runs code that is not in git. The next push to `main` will replace it, so commit these changes before any other push.
+- **Not checked:** a signed-in translate tap on the phone; it needs the owner to sign in.
+
 ## HANDOFF — where to continue (written 2026-12-06)
 
 A new session should read this section, then `docs/FINAL_AUDIT.md`, and continue in order. Branch `mylaws-final`; every step is committed and pushed. Since Phase F, `main` equals `mylaws-final` and production runs it (section 20). Production deploys from `main` automatically, so push to `main` only what passed on the preview. The standing rules from the mission prompt still apply: never weaken grounding.ts, the meta.ts validators, OfflineGroundingValidator or any test; never print secrets; work in small steps, committing and updating this file after each; back up before changing live data; keep web and app on one corpus version.

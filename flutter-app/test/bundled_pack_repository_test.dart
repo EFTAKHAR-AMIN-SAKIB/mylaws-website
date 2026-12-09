@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mylaws/app/providers.dart';
+import 'package:mylaws/core/config/on_device_models.dart';
 import 'package:mylaws/core/theme/app_theme.dart';
 import 'package:mylaws/data/local/bundled_pack_repository.dart';
 import 'package:mylaws/domain/models/pack_state.dart';
@@ -47,10 +48,15 @@ void main() {
 
     expect(find.textContaining('${info!.provisionCount}'), findsWidgets);
     expect(find.textContaining('${info.actsCount}'), findsWidgets);
-    expect(find.byKey(const Key('local_model_coming_soon')), findsOneWidget);
-    expect(find.textContaining('468'), findsNothing);
-    expect(find.textContaining('808'), findsNothing);
-    expect(find.text('Download'), findsNothing);
-    expect(find.byKey(const Key('local_model_free_space')), findsNothing);
+    if (OnDeviceModels.betaPreview) {
+      // 1.2.1: the Beta model is offered, always with its Beta notice.
+      expect(find.byKey(const Key('local_model_tester_preview')), findsOneWidget);
+    } else {
+      expect(find.textContaining('468'), findsNothing);
+      expect(find.textContaining('808'), findsNothing);
+      expect(find.byKey(const Key('local_model_coming_soon')), findsOneWidget);
+      expect(find.text('Download'), findsNothing);
+      expect(find.byKey(const Key('local_model_free_space')), findsNothing);
+    }
   });
 }

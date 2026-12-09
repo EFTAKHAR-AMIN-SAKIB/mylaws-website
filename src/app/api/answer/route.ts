@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimitShared } from '@/lib/rateLimit';
-import { applyFollowUpReply, planRetrieval, requestForPlan } from '@/lib/answerRetrieval';
+import { applyFollowUpReply, planRetrieval, requestForPlan, requestForWorkflow } from '@/lib/answerRetrieval';
 import { withEmergencyStep } from '@/lib/emergency';
 import { createLegalWorkflow } from '@/lib/workflow';
 import { CORPUS_VERSION } from '@/data/legal';
@@ -377,7 +377,8 @@ export async function POST(req: NextRequest) {
     const caseHistory = caseRequest.conversationHistory || [];
 
     // 2. Generate canonical Action Checklist & legal workflow (keep deterministic fallback display focused on top 3)
-    const workflowResult = createLegalWorkflow(caseRequest, 'online', candidateProvisions.slice(0, 3));
+    // Template flags read the current message; earlier turns only for a true follow-up (Wave 0.2).
+    const workflowResult = createLegalWorkflow(requestForWorkflow(request, plan), 'online', candidateProvisions.slice(0, 3));
     workflowResult.engineProvenance = 'online_guided_fallback';
 
     // The workflow's explanation and checklist can cite verified procedure provisions that retrieval did
@@ -473,6 +474,13 @@ export async function POST(req: NextRequest) {
             ];
             // Clear irrelevant canned candidate provisions if Meta verified no direct statute applies
             workflowResult.relevantProvisions = [];
+            // The template's rights and heading describe whatever law the template matched (seen 2026-12-08:
+            // a certificate-correction question got Pornography Control Act rights from an earlier cyber
+            // message in the thread). With no cited section, none of them belong to this answer.
+            if (workflowResult.plainLanguageExplanation) {
+              workflowResult.plainLanguageExplanation.userRightsAndOptions = [];
+              workflowResult.plainLanguageExplanation.heading = '';
+            }
           } else {
             workflowResult.explanation = [
               {

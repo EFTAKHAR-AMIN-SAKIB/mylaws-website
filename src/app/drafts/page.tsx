@@ -93,6 +93,12 @@ export default function DraftsPage() {
                 updated[f.fieldId] = f.value;
               }
             });
+            // Facts the citizen wrote in the chat fill only fields that are still empty.
+            if (parsed.extracted && typeof parsed.extracted === 'object') {
+              for (const [k, v] of Object.entries(parsed.extracted as Record<string, unknown>)) {
+                if (typeof v === 'string' && v.trim() && !updated[k]) updated[k] = v.trim();
+              }
+            }
             if (parsed.query && !updated.chronology) {
               updated.chronology = parsed.query;
             }
@@ -461,7 +467,7 @@ export default function DraftsPage() {
         </div>
 
         {/* Main Workspace Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start lg:items-stretch">
           {/* Left Column: Friendly Grouped Form Editor */}
           <div className={`no-print lg:col-span-5 space-y-4 ${mobileTab === 'preview' ? 'hidden lg:block' : 'block'}`}>
             <div className="space-y-4">
@@ -527,7 +533,7 @@ export default function DraftsPage() {
               })}
 
               {/* Factual Review Confirmation Card */}
-              <div className="p-4 rounded-2xl border border-border-light bg-surface-cardLight shadow-xs space-y-3">
+              <div className="p-4 rounded-2xl border border-border-light bg-surface-cardLight shadow-xs">
                 <label className="flex items-start gap-3 cursor-pointer text-xs text-secondary-light font-hind">
                   <input
                     type="checkbox"
@@ -543,7 +549,7 @@ export default function DraftsPage() {
                   </span>
                 </label>
 
-                <div className="pt-2 lg:hidden">
+                <div className="pt-3 lg:hidden">
                   <button
                     type="button"
                     onClick={() => setMobileTab('preview')}
@@ -558,9 +564,9 @@ export default function DraftsPage() {
           </div>
 
           {/* Right Column: A4 Court Bond Paper Preview */}
-          <div className={`lg:col-span-7 space-y-4 ${mobileTab === 'edit' ? 'hidden lg:block' : 'block'}`}>
+          <div className={`lg:col-span-7 space-y-4 lg:space-y-0 lg:gap-4 lg:flex-col lg:h-0 lg:min-h-[max(100%,640px)] ${mobileTab === 'edit' ? 'hidden lg:flex' : 'block lg:flex'}`}>
             {/* Action Bar (no-print) */}
-            <div className="no-print flex flex-wrap items-center justify-between p-3.5 rounded-2xl border border-border-light bg-surface-cardLight gap-2.5 shadow-xs">
+            <div className="no-print flex flex-wrap items-center justify-between p-3.5 rounded-2xl border border-border-light bg-surface-cardLight gap-2.5 shadow-xs lg:shrink-0">
               <div className="flex items-center gap-2">
                 <span
                   className={`text-xs font-bold px-3 py-1 rounded-full font-cinzel ${
@@ -627,7 +633,7 @@ export default function DraftsPage() {
             {/* A4 Document Paper Sheet (Authentic Bangladesh Legal Format with Zero Watermarks) */}
             <div
               ref={printRef}
-              className="printable-document bg-white text-neutral-950 p-6 sm:p-14 rounded-2xl border border-border-light shadow-xl min-h-[650px] sm:min-h-[820px] font-bangla text-[13.5px] sm:text-[14.5px] leading-[1.85] space-y-5 overflow-x-auto relative"
+              className="printable-document bg-white text-neutral-950 p-6 sm:p-14 rounded-2xl border border-border-light shadow-xl min-h-[650px] sm:min-h-[820px] lg:min-h-0 lg:flex-1 lg:overflow-y-auto font-bangla text-[13.5px] sm:text-[14.5px] leading-[1.85] space-y-5 overflow-x-auto relative"
             >
               {/* Document Paragraphs */}
               <div className="space-y-4 relative z-10">
@@ -640,7 +646,7 @@ export default function DraftsPage() {
             </div>
 
             {/* Legal Notice Footer Card */}
-            <div className="no-print p-4 rounded-2xl border border-border-light bg-surface-cardLight text-xs text-secondary-light space-y-2 shadow-2xs">
+            <div className="no-print p-4 rounded-2xl border border-border-light bg-surface-cardLight text-xs text-secondary-light space-y-2 shadow-2xs lg:shrink-0">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-light/60 pb-2">
                 <span>
                   <strong className="text-primary-light font-medium">{t('আইনি ফরম্যাট:', 'Legal Format:')}</strong>{' '}

@@ -82,6 +82,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { scrollBehavior } from '@/lib/motion';
+import { extractDraftFacts } from '@/lib/draftFactExtractor';
 
 function getSourceLabel(sid: string, currentLang: 'en' | 'bn'): string {
   const prov = findProvision(sid);
@@ -192,6 +193,8 @@ function AskContent() {
         translatedWhatToDoNext?: string;
         translatedUnderstanding?: string;
         translatedDirectAnswer?: string;
+        translatedChecklist?: string[];
+        error?: 'signin' | 'failed';
       }
     >
   >({});
@@ -228,32 +231,30 @@ function AskContent() {
     }));
 
     try {
-      // Regenerate the answer in the other language from the same verified provisions (see
-      // src/app/api/translate/route.ts): no machine translation of legal text, no third party.
-      const idx = chatTurns.findIndex((t) => t.id === turnId);
-      const earlier = idx > 0 ? chatTurns.slice(0, idx) : [];
-      const question = [...earlier].reverse().find((t) => t.role === 'user')?.content || '';
-      const history = earlier
-        .slice(0, Math.max(0, earlier.length - 1))
-        .slice(-6)
-        .map((t) => ({ role: t.role, content: t.content.slice(0, 1000) }));
-      const sourceIds = [
-        ...new Set([
-          ...(result.explanation || []).flatMap((c) => c.sourceIds || []),
-          ...(result.relevantProvisions || []).map((p: { id?: string }) => p?.id).filter((id): id is string => Boolean(id)),
-        ]),
-      ].slice(0, 10);
+      // Faithful translation of the exact texts on screen (src/lib/answerTranslate.ts): the server
+      // refuses a translation that changes a number, section or helpline or drops a step. It needs a
+      // signed-in account and does not take a daily question.
+      const steps = (result.checklist || []).map((c) => c.text).filter((t) => t && t.trim());
+      const texts: Record<string, unknown> = {
+        meaning: result.plainLanguageExplanation?.meaning,
+        whatToDoNext: result.plainLanguageExplanation?.whatToDoNext,
+        understanding: result.problemSummary?.understanding,
+        directAnswer: result.followUpResponse?.directAnswer,
+        ...(steps.length === (result.checklist || []).length && steps.length > 0 ? { checklist: steps.slice(0, 12) } : {}),
+      };
+      for (const k of Object.keys(texts)) if (!texts[k]) delete texts[k];
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
       const idToken = user ? await getIdToken().catch(() => null) : null;
-      if (idToken) headers.Authorization = `Bearer ${idToken}`;
+      if (!idToken) throw new Error('sign in to translate');
+      headers.Authorization = `Bearer ${idToken}`;
       const res = await fetch('/api/translate', {
         method: 'POST',
         headers,
-        body: JSON.stringify({ question, targetLang, conversationHistory: history, sourceIds }),
+        body: JSON.stringify({ texts, targetLang }),
       });
-      if (!res.ok || !question) throw new Error(`regenerate failed (${res.status})`);
+      if (!res.ok) throw new Error(`translate failed (${res.status})`);
       const data = (await res.json()) as {
-        translated?: { understanding?: string; meaning?: string; whatToDoNext?: string; directAnswer?: string };
+        translated?: { understanding?: string; meaning?: string; whatToDoNext?: string; directAnswer?: string; checklist?: string[] };
       };
       const tr = data.translated || {};
 
@@ -267,13 +268,15 @@ function AskContent() {
           translatedWhatToDoNext: result.plainLanguageExplanation?.whatToDoNext ? tr.whatToDoNext : undefined,
           translatedUnderstanding: result.problemSummary?.understanding ? tr.understanding : undefined,
           translatedDirectAnswer: result.followUpResponse?.directAnswer ? tr.directAnswer : undefined,
+          translatedChecklist: tr.checklist && tr.checklist.length === (result.checklist || []).length ? tr.checklist : undefined,
         },
       }));
     } catch (err) {
       console.error('Translation error:', err);
+      const signin = err instanceof Error && /sign in|(401)/.test(err.message);
       setTranslatedTurns((prev) => ({
         ...prev,
-        [turnId]: { isTranslated: false, isLoading: false, targetLang },
+        [turnId]: { isTranslated: false, isLoading: false, targetLang, error: signin ? 'signin' : 'failed' },
       }));
     }
   };
@@ -906,9 +909,12 @@ function AskContent() {
     if (!activeResult) return;
 
     const lastUserTurn = [...chatTurns].reverse().find((t) => t.role === 'user');
+    // Only what the citizen wrote in this conversation, never the generated answer (draftFactExtractor.ts).
+    const userMessages = chatTurns.filter((t) => t.role === 'user').map((t) => t.content || '');
     const draftPayload = {
       type: docType,
       facts: activeResult.userFacts,
+      extracted: extractDraftFacts(userMessages, docType),
       query: lastUserTurn?.content || '',
       stepContext: stepContext || '',
       issueTitle: activeResult.problemSummary?.identifiedIssue || '',
@@ -1204,6 +1210,14 @@ function AskContent() {
                             const targetLabel = isBn ? 'English' : 'বাংলা';
 
                             return (
+                              <>
+                              {transState?.error && !transState.isLoading && (
+                                <span role="status" className="text-[11px] font-hind text-zinc-500 max-w-[11rem] leading-tight text-right">
+                                  {transState.error === 'signin'
+                                    ? t('অনুবাদ দেখতে সাইন ইন করুন', 'Sign in to translate')
+                                    : t('অনুবাদ করা যায়নি, আবার চেষ্টা করুন', 'Could not translate, try again')}
+                                </span>
+                              )}
                               <button
                                 type="button"
                                 onClick={() => handleToggleTranslate(turn.id, turn.result!)}
@@ -1239,6 +1253,7 @@ function AskContent() {
                                   </>
                                 )}
                               </button>
+                              </>
                             );
                           })()}
 
@@ -1836,7 +1851,11 @@ function AskContent() {
                             <div className="pt-2 border-t border-border-light/60 space-y-3.5">
                               <Checklist
                                 caseId={turn.result.answerId}
-                                steps={turn.result.checklist}
+                                steps={
+                                  translatedTurns[turn.id]?.isTranslated && translatedTurns[turn.id]?.translatedChecklist
+                                    ? turn.result.checklist.map((c, i) => ({ ...c, text: translatedTurns[turn.id]!.translatedChecklist![i] }))
+                                    : turn.result.checklist
+                                }
                                 onOpenSource={(id: string) => setSelectedSourceId(id)}
                                 onOpenOffice={(id: string) => setSelectedOfficeId(id)}
                                 onStartDraft={(dType, sText) => handleGoToDraft(dType, turn.result, sText)}

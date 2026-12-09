@@ -12,7 +12,10 @@ enum DocumentType {
   land_mutation,
   land_crime_complaint,
   possession_recovery,
-  bail_petition;
+  bail_petition,
+  board_certificate_correction,
+  birth_registration_correction,
+  nid_correction;
 
   static DocumentType fromString(String? val) {
     if (val == null) return DocumentType.gd;
@@ -46,6 +49,17 @@ enum DocumentType {
         return DocumentType.possession_recovery;
       case 'dife':
         return DocumentType.dife;
+      case 'board_certificate_correction':
+      case 'boardcertificatecorrection':
+      case 'certificate_correction':
+        return DocumentType.board_certificate_correction;
+      case 'birth_registration_correction':
+      case 'birthregistrationcorrection':
+      case 'birth_certificate_correction':
+        return DocumentType.birth_registration_correction;
+      case 'nid_correction':
+      case 'nidcorrection':
+        return DocumentType.nid_correction;
       case 'dncrp':
         return DocumentType.dncrp;
       case 'gd':
@@ -58,6 +72,12 @@ enum DocumentType {
 
   String get titleBn {
     switch (this) {
+      case DocumentType.board_certificate_correction:
+        return 'পরীক্ষার সনদ ও রেজিস্ট্রেশন কার্ডে ভুল তথ্য সংশোধনের আবেদন';
+      case DocumentType.birth_registration_correction:
+        return 'জন্ম নিবন্ধন সনদের ভুল তথ্য সংশোধনের আবেদন';
+      case DocumentType.nid_correction:
+        return 'জাতীয় পরিচয়পত্রের (এনআইডি) তথ্য সংশোধনের আবেদন';
       case DocumentType.cheque_dishonour:
         return 'চেক ডিজঅনার নোটিশ (এনআই এক্ট ১৩৮ অনুযায়ী ৩০ দিনের আইনি নোটিশ)';
       case DocumentType.bail_petition:
@@ -83,6 +103,12 @@ enum DocumentType {
 
   String get titleEn {
     switch (this) {
+      case DocumentType.board_certificate_correction:
+        return 'Application to Correct an Exam Certificate / Registration Card';
+      case DocumentType.birth_registration_correction:
+        return 'Application to Correct a Birth Registration Certificate';
+      case DocumentType.nid_correction:
+        return 'Application to Correct National ID (NID) Information';
       case DocumentType.cheque_dishonour:
         return 'Statutory 30-Day Cheque Dishonour Legal Notice under Section 138 NI Act';
       case DocumentType.bail_petition:
@@ -108,6 +134,10 @@ enum DocumentType {
 
   String get category {
     switch (this) {
+      case DocumentType.board_certificate_correction:
+      case DocumentType.birth_registration_correction:
+      case DocumentType.nid_correction:
+        return 'admin';
       case DocumentType.cheque_dishonour:
         return 'notice';
       case DocumentType.bail_petition:
@@ -127,6 +157,12 @@ enum DocumentType {
 
   String get categoryLabelBn {
     switch (this) {
+      case DocumentType.board_certificate_correction:
+        return 'শিক্ষা বোর্ড';
+      case DocumentType.birth_registration_correction:
+        return 'জন্ম নিবন্ধন';
+      case DocumentType.nid_correction:
+        return 'নির্বাচন কমিশন';
       case DocumentType.cheque_dishonour:
         return 'আইনি নোটিশ';
       case DocumentType.bail_petition:
@@ -152,6 +188,12 @@ enum DocumentType {
 
   String get categoryLabelEn {
     switch (this) {
+      case DocumentType.board_certificate_correction:
+        return 'Education Board';
+      case DocumentType.birth_registration_correction:
+        return 'Birth Registration';
+      case DocumentType.nid_correction:
+        return 'Election Commission';
       case DocumentType.cheque_dishonour:
         return 'Legal Notice';
       case DocumentType.bail_petition:
@@ -177,6 +219,12 @@ enum DocumentType {
 
   String get recipientDefaultBn {
     switch (this) {
+      case DocumentType.board_certificate_correction:
+        return 'চেয়ারম্যান / পরীক্ষা নিয়ন্ত্রক, মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, [বোর্ডের নাম] (শিক্ষাপ্রতিষ্ঠান প্রধানের মাধ্যমে)';
+      case DocumentType.birth_registration_correction:
+        return 'নিবন্ধক, জন্ম ও মৃত্যু নিবন্ধন (ইউনিয়ন পরিষদ চেয়ারম্যান / পৌরসভা মেয়র / সিটি কর্পোরেশনের দায়িত্বপ্রাপ্ত কর্মকর্তা)';
+      case DocumentType.nid_correction:
+        return 'উপজেলা / থানা নির্বাচন কর্মকর্তা, [উপজেলা বা থানার নাম]';
       case DocumentType.cheque_dishonour:
         return 'চেক প্রদানকারী ব্যক্তি / প্রতিষ্ঠানের ব্যবস্থাপনা কর্তৃপক্ষ';
       case DocumentType.bail_petition:
@@ -202,6 +250,12 @@ enum DocumentType {
 
   String get recipientDefaultEn {
     switch (this) {
+      case DocumentType.board_certificate_correction:
+        return 'Chairman / Controller of Examinations, [name] Education Board (through the head of the institution)';
+      case DocumentType.birth_registration_correction:
+        return 'Registrar of Births and Deaths (Union Parishad Chairman / Pourashava Mayor / City Corporation officer)';
+      case DocumentType.nid_correction:
+        return 'Upazila / Thana Election Officer, [upazila or thana]';
       case DocumentType.cheque_dishonour:
         return 'Drawer of Dishonoured Cheque / Debtor';
       case DocumentType.bail_petition:
@@ -227,6 +281,12 @@ enum DocumentType {
 
   String get shortDescBn {
     switch (this) {
+      case DocumentType.board_certificate_correction:
+        return 'নাম, পিতা-মাতার নাম বা জন্মতারিখ ভুল হলে শিক্ষাপ্রতিষ্ঠানের মাধ্যমে শিক্ষা বোর্ড বরাবর সংশোধনের আবেদন। বোর্ডের ওয়েবসাইটে বর্তমান ফরম ও ফি দেখে নিন।';
+      case DocumentType.birth_registration_correction:
+        return 'জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪-এর ধারা ১৫ অনুযায়ী নিবন্ধকের কাছে জন্ম সনদের ভুল তথ্য সংশোধনের আবেদন।';
+      case DocumentType.nid_correction:
+        return 'এনআইডিতে নাম, পিতা-মাতার নাম বা জন্মতারিখ ভুল হলে প্রমাণসহ নির্বাচন কর্মকর্তার কাছে সংশোধনের আবেদন।';
       case DocumentType.cheque_dishonour:
         return 'ব্যাংক চেক বাউন্স বা প্রত্যাখ্যাত হওয়ার ৩০ দিনের মধ্যে এনআই অ্যাক্টের ১৩৮ ধারা অনুযায়ী প্রেরিত বাধ্যতামূলক রেজিস্ট্রি আইনি নোটিশ।';
       case DocumentType.bail_petition:
@@ -252,6 +312,12 @@ enum DocumentType {
 
   String get shortDescEn {
     switch (this) {
+      case DocumentType.board_certificate_correction:
+        return 'Application through your school or college to the Education Board to correct a name, parent\'s name or date of birth. Check the board\'s website for the current form and fee.';
+      case DocumentType.birth_registration_correction:
+        return 'Application to the registrar to correct a birth certificate under Section 15 of the Births and Deaths Registration Act, 2004.';
+      case DocumentType.nid_correction:
+        return 'Application with proof to the Election Officer to correct a name, parent\'s name or date of birth on the NID.';
       case DocumentType.cheque_dishonour:
         return 'Mandatory 30-day statutory demand notice served to the cheque drawer under Section 138 of the Negotiable Instruments Act 1881.';
       case DocumentType.bail_petition:
@@ -369,6 +435,32 @@ enum DocumentType {
         return [...common, 'respondent', 'amount'];
       case DocumentType.gd:
         return common;
+      case DocumentType.board_certificate_correction:
+        return [
+          'name',
+          'contact',
+          'address',
+          'recipient',
+          'institution',
+          'documentDetails',
+          'wrongEntry',
+          'correctEntry',
+          'chronology',
+          'applicationDate',
+        ];
+      case DocumentType.birth_registration_correction:
+      case DocumentType.nid_correction:
+        return [
+          'name',
+          'contact',
+          'address',
+          'recipient',
+          'documentDetails',
+          'wrongEntry',
+          'correctEntry',
+          'chronology',
+          'applicationDate',
+        ];
     }
   }
 }
@@ -410,6 +502,10 @@ class DraftDocument {
     'assistance': 'প্রার্থিত প্রতিকার বা সুরক্ষা আদেশ',
     'attachments': 'সংযুক্ত নথিপত্র',
     'applicationDate': 'আবেদনের তারিখ',
+    'institution': 'শিক্ষাপ্রতিষ্ঠানের নাম ও ঠিকানা',
+    'documentDetails': 'সনদ / নিবন্ধনের বিবরণ (পরীক্ষা, সাল, বোর্ড, রোল ও রেজিস্ট্রেশন নম্বর, বা নিবন্ধন / এনআইডি নম্বর)',
+    'wrongEntry': 'ভুল তথ্য (সনদে যেভাবে লেখা আছে)',
+    'correctEntry': 'সঠিক তথ্য (যেভাবে হওয়া উচিত)',
   };
 
   final String id;
@@ -709,7 +805,7 @@ class DraftDocument {
           'বরাবর\n$recipient',
           'বিষয়: রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০ (State Acquisition & Tenancy Act, 1950)-এর ধারা ১৪৩এ এবং ভূমি ব্যবস্থাপনা ম্যানুয়াল অনুযায়ী পিতার মৃত্যুর পর ওয়ারিশান সূত্রে প্রাপ্ত জমির ই-নামজারি ও নতুন খতিয়ান প্রস্তুতের আবেদন।',
           'মহোদয়,\nবিনীত নিবেদন এই যে, আমি নিম্নস্বাক্ষরকারী আবেদনকারী আপনার কার্যালয়ের সদয় সুবিবেচনার জন্য প্রার্থনা জানাইতেছি যে—',
-          '১. আবেদনকারীর পরিচয় ও ওয়ারিশান স্বত্ব:\nআমি ${v('name')}, পিতা: মরহুম পূর্ববর্তী রেকর্ডীয় মালিক। পিতার মৃত্যুর পর আমি ও অন্যান্য বৈধ ওয়ারিশগণ মুসলিম ফারায়েজ ও পারিবারিক আইন অনুযায়ী নালিশি সম্পত্তির নিরঙ্কুশ উত্তরাধিকারী হইয়াছি।',
+          '১. আবেদনকারীর পরিচয় ও ওয়ারিশান স্বত্ব:\nআমি ${v('name')}, পিতা: মরহুম পূর্ববর্তী রেকর্ডীয় মালিক। পিতার মৃত্যুর পর আমি ও অন্যান্য বৈধ ওয়ারিশগণ মুসলিম ফারায়েজ ও পারিবারিক আইন অনুযায়ী নালিশি সম্পত্তির নিরঙ্কুশ উত্তরাধিকারী হইয়াছি।',
           '২. নালিশি ভূমির তফসিল পরিচয়:\nমৌজা ও এলাকা: ${v('place')}\nখতিয়ান, দাগ ও ভূমির পরিমাণ: ${v('khatianDag')}',
           '৩. ঘটনার বিবরণ ও নামজারির প্রয়োজনীয়তা:\n${v('chronology')}\nপিতার মৃত্যুর পর নিজ নামে সরকারি রেকর্ড হালনাগাদ ও ই-নামজারি সম্পন্ন করিয়া সরকারের অনুকূলে নিয়মিত ভূমি উন্নয়ন কর (খাজনা) দাখিলা প্রদানের জন্য নামজারি আবশ্যক হইয়া পড়িয়াছে।',
           '৪. প্রার্থিত প্রতিকার:\n${values['assistance']?.isNotEmpty == true ? values['assistance']! : 'সরজমিন তদন্ত ও শুনানি অন্তে পিতার নামীয় খতিয়ান সংশোধনপূর্বক আবেদনকারীর নামে পৃথক জোত/খতিয়ান সৃজন করা হউক।'}',
@@ -864,6 +960,58 @@ class DraftDocument {
           'সংযুক্ত নথিপত্র:\n${values['attachments']?.isNotEmpty == true ? values['attachments']! : '১. এজাহার (FIR) ও জব্দ তালিকার অনুলিপি, ২. চিকিৎসা সনদপত্র / শিক্ষার্থী পরিচয়পত্র (প্রযোজ্য ক্ষেত্রে), ৩. স্থানীয় স্থায়ী ঠিকানার প্রমাণপত্র ও এনআইডি'}',
           'আবেদনের তারিখ: $dateDisplay',
           'আবেদনকারী / নিয়োজিত আইনজীবীর স্বাক্ষর: ____________________\n(${values['name']?.isNotEmpty == true ? values['name']! : 'আসামির পক্ষে আইনজীবী / তদ্বিরকারী'})',
+        ];
+      // 11. EDUCATION BOARD CERTIFICATE CORRECTION (no section cited: the corpus holds no board rules yet)
+      case DocumentType.board_certificate_correction:
+        return [
+          'বরাবর\n$recipient',
+          'মাধ্যম: প্রধান শিক্ষক / অধ্যক্ষ, ${v('institution')}',
+          'বিষয়: পরীক্ষার সনদ ও রেজিস্ট্রেশন কার্ডে ভুল তথ্য সংশোধনের আবেদন।',
+          'জনাব,\nবিনীত নিবেদন এই যে, আমি নিম্নস্বাক্ষরকারী আপনার বোর্ডের অধীনে নিম্নবর্ণিত পরীক্ষায় অংশগ্রহণ করিয়াছি। আমার সনদ ও সংশ্লিষ্ট রেকর্ডে নিম্নোক্ত তথ্যটি ভুলভাবে লিপিবদ্ধ হইয়াছে—',
+          '১. আবেদনকারীর পরিচয়:\nনাম: ${v('name')}\nবর্তমান ঠিকানা: ${v('address')}\nমোবাইল নম্বর: ${v('contact')}',
+          '২. পরীক্ষা ও সনদের বিবরণ:\n${v('documentDetails')}',
+          '3. ভুল তথ্য (যেভাবে লেখা আছে):\n${v('wrongEntry')}',
+          '4. সঠিক তথ্য (যেভাবে হওয়া উচিত):\n${v('correctEntry')}',
+          '5. প্রাসঙ্গিক বিবরণ:\n${v('chronology')}',
+          'অতএব বিনীত প্রার্থনা এই যে, সংযুক্ত প্রমাণপত্র যাচাইপূর্বক আমার সনদ ও সংশ্লিষ্ট রেকর্ডে উল্লিখিত তথ্যটি সংশোধন করিয়া সংশোধিত সনদ প্রদানের জন্য আপনার সদয় মর্জি হয়।',
+          'সংযুক্ত নথিপত্র:\n${values['attachments']?.isNotEmpty == true ? values['attachments']! : '১. মূল সনদ ও রেজিস্ট্রেশন কার্ডের সত্যায়িত অনুলিপি, ২. জন্ম নিবন্ধন সনদ, ৩. পিতা/মাতার জাতীয় পরিচয়পত্রের অনুলিপি, ৪. শিক্ষাপ্রতিষ্ঠান প্রধানের সুপারিশপত্র, ৫. বোর্ডের নির্ধারিত ফি জমার রসিদ'}',
+          'আবেদনের তারিখ: $dateDisplay',
+          'আবেদনকারীর স্বাক্ষর: ____________________\n(${values['name']?.isNotEmpty == true ? values['name']! : 'আবেদনকারী'})',
+          'শিক্ষাপ্রতিষ্ঠান প্রধানের সুপারিশ, সিল ও স্বাক্ষর: ____________________',
+        ];
+
+      // 12. BIRTH REGISTRATION CORRECTION (Births and Deaths Registration Act 2004, s.15)
+      case DocumentType.birth_registration_correction:
+        return [
+          'বরাবর\n$recipient',
+          'বিষয়: জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪-এর ধারা ১৫ অনুযায়ী জন্ম নিবন্ধন সনদের ভুল তথ্য সংশোধনের আবেদন।',
+          'জনাব,\nবিনীত নিবেদন এই যে, আমার জন্ম নিবন্ধন সনদে নিম্নোক্ত তথ্যটি ভুলভাবে লিপিবদ্ধ হইয়াছে। নির্ধারিত ফিসহ উহা সংশোধনের জন্য আবেদন করিতেছি—',
+          '১. আবেদনকারীর পরিচয়:\nনাম: ${v('name')}\nবর্তমান ঠিকানা: ${v('address')}\nমোবাইল নম্বর: ${v('contact')}',
+          '২. জন্ম নিবন্ধনের বিবরণ:\n${v('documentDetails')}',
+          '3. ভুল তথ্য (যেভাবে লেখা আছে):\n${v('wrongEntry')}',
+          '4. সঠিক তথ্য (যেভাবে হওয়া উচিত):\n${v('correctEntry')}',
+          '5. প্রাসঙ্গিক বিবরণ:\n${v('chronology')}',
+          'অতএব বিনীত প্রার্থনা এই যে, জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪-এর ধারা ১৫ অনুযায়ী নিবন্ধন বহি ও জন্ম সনদের উক্ত তথ্য সংশোধন করিয়া সংশোধিত সনদ প্রদানের জন্য আপনার সদয় মর্জি হয়।',
+          'সংযুক্ত নথিপত্র:\n${values['attachments']?.isNotEmpty == true ? values['attachments']! : '১. অনলাইন সংশোধন আবেদনের প্রিন্ট কপি (প্রযোজ্য ক্ষেত্রে), ২. বর্তমান জন্ম সনদের অনুলিপি, ৩. সঠিক তথ্যের প্রমাণ (যেমন শিক্ষাগত সনদ, পিতা-মাতার জাতীয় পরিচয়পত্র), ৪. নির্ধারিত ফি জমার রসিদ'}',
+          'আবেদনের তারিখ: $dateDisplay',
+          'আবেদনকারীর স্বাক্ষর: ____________________\n(${values['name']?.isNotEmpty == true ? values['name']! : 'আবেদনকারী'})',
+        ];
+
+      // 13. NID CORRECTION (no section cited: confirm the NID law in force before citing one)
+      case DocumentType.nid_correction:
+        return [
+          'বরাবর\n$recipient',
+          'বিষয়: জাতীয় পরিচয়পত্রের (এনআইডি) তথ্য সংশোধনের আবেদন।',
+          'জনাব,\nবিনীত নিবেদন এই যে, আমার জাতীয় পরিচয়পত্রে নিম্নোক্ত তথ্যটি ভুলভাবে লিপিবদ্ধ হইয়াছে। প্রমাণপত্রসহ উহা সংশোধনের জন্য আবেদন করিতেছি—',
+          '১. আবেদনকারীর পরিচয়:\nনাম: ${v('name')}\nবর্তমান ঠিকানা: ${v('address')}\nমোবাইল নম্বর: ${v('contact')}',
+          '২. জাতীয় পরিচয়পত্রের বিবরণ:\n${v('documentDetails')}',
+          '3. ভুল তথ্য (যেভাবে লেখা আছে):\n${v('wrongEntry')}',
+          '4. সঠিক তথ্য (যেভাবে হওয়া উচিত):\n${v('correctEntry')}',
+          '5. প্রাসঙ্গিক বিবরণ:\n${v('chronology')}',
+          'অতএব বিনীত প্রার্থনা এই যে, সংযুক্ত প্রমাণপত্র যাচাইপূর্বক আমার জাতীয় পরিচয়পত্রের উক্ত তথ্য সংশোধনের প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য আপনার সদয় মর্জি হয়।',
+          'সংযুক্ত নথিপত্র:\n${values['attachments']?.isNotEmpty == true ? values['attachments']! : '১. বর্তমান জাতীয় পরিচয়পত্রের অনুলিপি, ২. সঠিক তথ্যের প্রমাণ (যেমন জন্ম নিবন্ধন সনদ, শিক্ষাগত সনদ, পিতা-মাতার জাতীয় পরিচয়পত্র), ৩. অনলাইন আবেদন ও ফি জমার রসিদ (প্রযোজ্য ক্ষেত্রে)'}',
+          'আবেদনের তারিখ: $dateDisplay',
+          'আবেদনকারীর স্বাক্ষর: ____________________\n(${values['name']?.isNotEmpty == true ? values['name']! : 'আবেদনকারী'})',
         ];
     }
   }

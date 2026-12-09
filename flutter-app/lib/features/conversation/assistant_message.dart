@@ -44,6 +44,8 @@ class AssistantMessage extends ConsumerWidget {
         onPrepareDraft: onPrepareDraft,
         animate: message.shouldAnimate,
         banglaNumerals: banglaNumerals,
+        question: question,
+        userMessages: [for (final t in history) if (t.role == 'user') t.content],
         onRegenerate: (question ?? '').trim().isEmpty
             ? null
             : (toBangla) => ref.read(answerRegeneratorProvider).regenerate(

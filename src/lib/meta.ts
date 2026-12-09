@@ -414,7 +414,7 @@ function logRejection(provider: LLMProviderId, model: string, category: string, 
   logEvent('warn', 'answer_rejected', { provider, model, category, retrying });
 }
 
-async function callLLMWithFailover<T = string>(
+export async function callLLMWithFailover<T = string>(
   instructions: string,
   input: string,
   options?: {

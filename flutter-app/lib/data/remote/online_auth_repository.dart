@@ -43,7 +43,7 @@ class OnlineAuthRepository implements AuthRepository {
             GoogleSignIn(
               // The web OAuth client of the shared Firebase project: Google issues an ID token for
               // it, and Firebase accepts that token in accounts:signInWithIdp.
-              serverClientId: _googleWebClientId,
+              serverClientId: kIsWeb ? null : _googleWebClientId,
               clientId: kIsWeb ? _googleWebClientId : null,
               scopes: const ['email', 'profile'],
             ) {

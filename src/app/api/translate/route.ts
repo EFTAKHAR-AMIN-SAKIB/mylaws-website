@@ -29,6 +29,7 @@ import {
 import { provisions, type Provision } from '@/data/legal';
 import type { AnswerRequest } from '@/types/contracts';
 import { logEvent, errorFields } from '@/lib/log';
+import { sanitizeTexts, translateAnswerTexts } from '@/lib/answerTranslate';
 
 const NO_STORE = { 'Cache-Control': 'no-store, max-age=0' };
 const byId = new Map(provisions.map((p) => [p.id, p]));
@@ -97,8 +98,34 @@ async function regenerate(req: NextRequest) {
     return json({ error: 'Malformed JSON payload in request body.' }, 400);
   }
 
-  const question = typeof body?.question === 'string' ? body.question.trim() : '';
   const targetLang: 'en' | 'bn' | null = body?.targetLang === 'bn' ? 'bn' : body?.targetLang === 'en' ? 'en' : null;
+
+  // Faithful mode (app and website from 2026-12-08): translate the exact texts on screen. Signed-in
+  // only (the model costs money) and rate-limited per account, but it does not take a daily question:
+  // the citizen already asked it.
+  if (body?.texts !== undefined) {
+    const texts = sanitizeTexts(body.texts);
+    if (!texts || !targetLang) {
+      return json({ error: 'texts (an object of strings) and targetLang ("en" or "bn") are required.' }, 400);
+    }
+    const token = (req.headers.get('authorization') || '').match(/^Bearer\s+(.+)$/i)?.[1];
+    const user = token ? await verifyFirebaseToken(token) : null;
+    if (!user) return json({ error: 'Sign in to translate answers.', code: 'signin_required' }, 401);
+    if (!isMetaConfigured()) return json({ error: 'Translation is not available right now.', code: 'unavailable' }, 503);
+    if (!isTestRunner && !(await checkRateLimitShared(`translate-texts:${user.uid}`, 20))) {
+      return json({ error: 'Too many translations. Please wait a minute.', code: 'rate_limited' }, 429);
+    }
+    try {
+      const translated = await translateAnswerTexts(texts, targetLang);
+      logEvent('info', 'answer_translated', { targetLang, fields: Object.keys(texts).length });
+      return json({ targetLang, provenance: 'faithful_translation', translated });
+    } catch (err) {
+      logEvent('warn', 'answer_translate_failed', { targetLang, ...errorFields(err) });
+      return json({ error: 'The translation could not be checked. The answer stays as written.', code: 'translation_failed' }, 502);
+    }
+  }
+
+  const question = typeof body?.question === 'string' ? body.question.trim() : '';
   if (!question || question.length > 3000 || !targetLang) {
     return json({ error: 'question (non-empty, under 3000 characters) and targetLang ("en" or "bn") are required.' }, 400);
   }

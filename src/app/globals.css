@@ -1248,3 +1248,64 @@ html, body {
 /* Bangla is never letter-spaced: tracking splits vowel signs and conjuncts from their letters ("স র া স রি").
    The tracking-* utilities were chosen for English capitals, so in Bangla mode they fall back to normal. */
 html[lang='bn'] [class*='tracking-'] { letter-spacing: normal; }
+
+/* ---------- 2026-12-09 polish round ---------- */
+
+/* Light-deep brown band for the home "pillars" and "legal aid" sections. Body text #4A453E on it is
+   about 5:1 (AA); white cards inside keep their own colours. */
+.section-brown {
+  background: linear-gradient(180deg, #EBDDC8 0%, #E2CFB3 100%);
+}
+.section-brown .text-secondary-light { color: #3F362C; }
+.section-brown .text-accent-light:not([class*='bg-']) { color: #5C3F17; }
+
+/* Home page: soft drifting dots behind the content. Low opacity, below everything, off for reduced motion. */
+.home-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle, rgba(130, 90, 35, 0.22) 1.2px, transparent 1.6px),
+    radial-gradient(circle, rgba(184, 134, 11, 0.16) 1px, transparent 1.4px);
+  background-size: 46px 46px, 73px 73px;
+  background-position: 0 0, 23px 31px;
+  animation: home-ambient-drift 60s linear infinite;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 85%);
+}
+@keyframes home-ambient-drift {
+  from { background-position: 0 0, 23px 31px; }
+  to { background-position: 460px 230px, -342px 469px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-ambient { animation: none; }
+}
+
+/* Site footer: deep brown with white text on every page (contrast above 12:1). */
+.site-footer {
+  background: #2E2116;
+  color: #FFFFFF;
+  border-top-color: #2E2116;
+}
+.site-footer .text-primary-light,
+.site-footer .text-primary-dark { color: #FFFFFF; }
+.site-footer .text-secondary-light,
+.site-footer .text-secondary-dark { color: rgba(255, 255, 255, 0.86); }
+.site-footer .text-accent-light,
+.site-footer a:hover,
+.site-footer a:focus-visible { color: #F2D7A6; }
+.site-footer [class*='border-'] { border-color: rgba(255, 255, 255, 0.16); }
+.site-footer .bg-accent-light\/5 { background: rgba(255, 255, 255, 0.08); }
+.site-footer a:focus-visible { outline: 2px solid #F2D7A6; outline-offset: 2px; border-radius: 4px; }
+
+/* Sources: category pills and law cards turn brown with white text and icons on hover. */
+.hover-brown { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+@media (hover: hover) {
+  .hover-brown:hover { background-color: #825A23 !important; border-color: #825A23 !important; color: #FFFFFF !important; }
+  .hover-brown:hover *:not(img) { color: #FFFFFF !important; border-color: rgba(255, 255, 255, 0.4) !important; }
+  .hover-brown:hover svg { stroke: currentColor; }
+  .hover-brown:hover [class*='bg-']:not(.hover-brown) { background-color: rgba(255, 255, 255, 0.14) !important; }
+}
+.hover-brown:focus-visible { outline: 2px solid #825A23; outline-offset: 2px; }

@@ -15,6 +15,15 @@ if (localPropertiesFile.exists()) {
 def flutterVersionCode = localProperties.getProperty("flutter.versionCode") ?: "1"
 def flutterVersionName = localProperties.getProperty("flutter.versionName") ?: "1.0.0"
 
+// Upload key for Google Play (docs/PLAY_STORE_RELEASE.md). key.properties and the keystore are never
+// committed; without them the release build falls back to the debug key, as before.
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+def hasReleaseKey = keystorePropertiesFile.exists() && keystoreProperties["storeFile"]
+
 android {
     namespace "bd.mylaws.app"
     compileSdk 36
@@ -62,9 +71,20 @@ android {
         }
     }
 
+    signingConfigs {
+        release {
+            if (hasReleaseKey) {
+                storeFile file(keystoreProperties["storeFile"])
+                storePassword keystoreProperties["storePassword"]
+                keyAlias keystoreProperties["keyAlias"]
+                keyPassword keystoreProperties["keyPassword"]
+            }
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig signingConfigs.debug
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
             // R8: shrink and optimise Java/Kotlin code and drop unused resources (smaller APK, faster start).
             minifyEnabled true
             shrinkResources true

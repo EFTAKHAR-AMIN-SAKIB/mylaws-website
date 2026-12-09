@@ -62,7 +62,7 @@ void main() {
     });
 
     test(
-        'DraftDocument supports all 10 canonical document types with verbatim templates',
+        'DraftDocument supports all 13 canonical document types with verbatim templates',
         () {
       final types = [
         DocumentType.domestic_violence,
@@ -75,9 +75,12 @@ void main() {
         DocumentType.dife,
         DocumentType.cheque_dishonour,
         DocumentType.bail_petition,
+        DocumentType.board_certificate_correction,
+        DocumentType.birth_registration_correction,
+        DocumentType.nid_correction,
       ];
 
-      expect(DocumentType.values.length, 10);
+      expect(DocumentType.values.length, 13);
 
       for (final type in types) {
         expect(type.titleBn.isNotEmpty, true);

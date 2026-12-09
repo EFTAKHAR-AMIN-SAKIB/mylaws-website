@@ -170,13 +170,18 @@ void main() {
     // These test the rule-based guide (shown when no bank answer matches); the same rules on the bank path are
     // in test/offline_bank_engine_test.dart.
     OfflineBank? bank;
+    var writesGuide = OfflineLegalInferenceEngine.modelWritesGuide;
     setUp(() {
+      writesGuide = OfflineLegalInferenceEngine.modelWritesGuide;
       bank = OfflineBank.instance;
       OfflineBank.instance = null;
+      // Phase D3 behaviour: the model writes bank answers only (the Beta default also lets it write the guide).
+      OfflineLegalInferenceEngine.modelWritesGuide = false;
     });
     tearDown(() {
       OfflineLegalInferenceEngine.localRuntime = null;
       OfflineBank.instance = bank;
+      OfflineLegalInferenceEngine.modelWritesGuide = writesGuide;
     });
 
     test('Phase D3: with no bank answer the model is not asked; the guide\'s fixed text is shown, cited', () async {

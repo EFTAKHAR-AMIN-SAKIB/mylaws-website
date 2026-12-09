@@ -51,10 +51,15 @@ export default function LawyersPage() {
             </p>
           </div>
 
-          <section className={card}>
+          <ol className="relative space-y-5 pl-12 sm:pl-16" aria-label={t('ধাপসমূহ', 'Steps')}>
+            <span aria-hidden="true" className="absolute left-[19px] sm:left-[27px] top-6 bottom-6 w-[3px] rounded-full bg-gradient-to-b from-[#825A23] via-[#B8860B] to-[#D3C7B5]" />
+          <li className="relative">
+            <span aria-hidden="true" className="absolute -left-12 sm:-left-16 top-4 flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#825A23] text-white font-display text-lg sm:text-2xl font-bold shadow-md ring-4 ring-[#FBF9F5]">{t('১', '1')}</span>
+          <section className={`${card} border-l-4 border-l-[#825A23]`}>
+            <p className="font-cinzel text-[11px] font-bold uppercase tracking-widest text-[#825A23]">{t('ধাপ ১ · সবচেয়ে দ্রুত', 'Step 1 · Fastest')}</p>
             <h2 className={h2}>
               <Phone className="h-5 w-5 text-[#825A23]" />
-              {t('১. আগে ১৬৬৯৯ নম্বরে ফোন করুন', '1. Call 16699 first')}
+              {t('আগে ১৬৬৯৯ নম্বরে ফোন করুন', 'Call 16699 first')}
             </h2>
             <p className={body}>
               {t(
@@ -70,11 +75,15 @@ export default function LawyersPage() {
               {t('১৬৬৯৯ নম্বরে কল করুন', 'Call 16699')}
             </a>
           </section>
+          </li>
 
-          <section className={card}>
+          <li className="relative">
+            <span aria-hidden="true" className="absolute -left-12 sm:-left-16 top-4 flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#9A6F32] text-white font-display text-lg sm:text-2xl font-bold shadow-md ring-4 ring-[#FBF9F5]">{t('২', '2')}</span>
+          <section className={`${card} border-l-4 border-l-[#9A6F32]`}>
+            <p className="font-cinzel text-[11px] font-bold uppercase tracking-widest text-[#7A5524]">{t('ধাপ ২ · সরাসরি সাহায্য', 'Step 2 · In person')}</p>
             <h2 className={h2}>
               <Building className="h-5 w-5 text-[#825A23]" />
-              {t('২. জেলা জজ আদালতের লিগ্যাল এইড অফিস', '2. The legal aid office at your district judge court')}
+              {t('জেলা জজ আদালতের লিগ্যাল এইড অফিস', 'The legal aid office at your district judge court')}
             </h2>
             <p className={body}>
               {t(
@@ -89,11 +98,15 @@ export default function LawyersPage() {
               )}
             </p>
           </section>
+          </li>
 
-          <section className={card}>
+          <li className="relative">
+            <span aria-hidden="true" className="absolute -left-12 sm:-left-16 top-4 flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#5C3F17] text-white font-display text-lg sm:text-2xl font-bold shadow-md ring-4 ring-[#FBF9F5]">{t('৩', '3')}</span>
+          <section className={`${card} border-l-4 border-l-[#5C3F17]`}>
+            <p className="font-cinzel text-[11px] font-bold uppercase tracking-widest text-[#5C3F17]">{t('ধাপ ৩ · নিজে আইনজীবী নিলে', 'Step 3 · If you hire privately')}</p>
             <h2 className={h2}>
               <ShieldCheck className="h-5 w-5 text-[#825A23]" />
-              {t('৩. নিজে আইনজীবী ঠিক করলে যাচাই করে নিন', '3. Hiring a private lawyer? Check first')}
+              {t('নিজে আইনজীবী ঠিক করলে যাচাই করে নিন', 'Hiring a private lawyer? Check first')}
             </h2>
             <ul className={`${body} list-disc pl-5 space-y-1.5`}>
               <li>
@@ -116,6 +129,8 @@ export default function LawyersPage() {
               </li>
             </ul>
           </section>
+          </li>
+          </ol>
 
           <section className={card}>
             <h2 className={h2}>

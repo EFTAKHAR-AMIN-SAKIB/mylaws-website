@@ -11,12 +11,14 @@ export function Footer() {
   const { t } = useApp();
 
   return (
-    <footer className="no-print border-t border-border-light/70 bg-surface-light transition-colors relative">
+    <footer className="site-footer no-print border-t transition-colors relative">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand & Purpose */}
           <div className="md:col-span-2 space-y-4">
-            <BrandLogo showSubtitle={true} />
+            <div className="inline-block rounded-2xl bg-[#FBF9F5] px-4 py-2 shadow-sm">
+              <BrandLogo showSubtitle={true} />
+            </div>
             <p className="font-hind text-xs text-secondary-light leading-relaxed max-w-md">
               {t(
                 'MyLaws বাংলাদেশের সাধারণ মানুষের জন্য একটি আইনি তথ্য ও প্রস্তুতি সহায়ক প্ল্যাটফর্ম। এটি কোনো আইনজীবী, আদালত বা সরকারি সংস্থা নয়। এখানে প্রদত্ত তথ্য কোনো আনুষ্ঠানিক আইনি পরামর্শ বা মামলার চূড়ান্ত সিদ্ধান্ত হিসেবে বিবেচনা করা যাবে না।',

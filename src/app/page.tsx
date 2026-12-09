@@ -280,7 +280,8 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-bg-light text-primary-light transition-colors drafting-grid-96">
+    <div className="min-h-screen flex flex-col bg-bg-light text-primary-light transition-colors drafting-grid-96 relative isolate">
+      <div className="home-ambient" aria-hidden="true" />
       <Header />
 
       <main className="flex-1">
@@ -604,7 +605,7 @@ export default function HomePage() {
         {/* ========================================================
             THE INTERACTIVE LEGAL ENGINE THEATER (Consolidated Core Capabilities)
             ======================================================== */}
-        <section id="how-it-works" className="py-8 sm:py-16 md:py-20 border-b border-border-light/80 bg-surface-light/40 scroll-mt-16">
+        <section id="how-it-works" className="section-brown py-8 sm:py-16 md:py-20 border-b border-[#D3BF9F] scroll-mt-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             
             {/* Section Header */}
@@ -636,7 +637,7 @@ export default function HomePage() {
                     onClick={() => setActivePillar(idx)}
                     className={`flex-1 py-2 px-1 text-center text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                       activePillar === idx
-                        ? 'bg-[#141210] text-white shadow-xs font-bold'
+                        ? 'bg-[#825A23] text-white shadow-xs font-bold'
                         : 'text-secondary-light hover:text-primary-light'
                     }`}
                   >
@@ -654,7 +655,7 @@ export default function HomePage() {
                   return (
                     <div className="p-5 rounded-2xl border border-border-light bg-surface-cardLight shadow-xs space-y-4">
                       <div className="flex items-center justify-between">
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light">
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#825A23] text-white">
                           <ActiveIcon className="h-3.5 w-3.5 shrink-0" />
                           <span className="font-cinzel text-xs tracking-wider uppercase font-bold">
                             {activeItem.tag}
@@ -692,7 +693,7 @@ export default function HomePage() {
                       <div className="pt-2">
                         <Link
                           href={activeItem.ctaLink}
-                          className="w-full py-2.5 rounded-xl bg-[#141210] text-white text-xs font-bold font-hind text-center block shadow-xs active:scale-95 transition-all"
+                          className="w-full py-2.5 rounded-xl bg-[#825A23] hover:bg-[#6E4B1C] text-white text-xs font-bold font-hind text-center block shadow-xs active:scale-95 transition-all"
                         >
                           <span>{activeItem.ctaText} →</span>
                         </Link>
@@ -712,7 +713,7 @@ export default function HomePage() {
                     <div className="p-6 sm:p-7 rounded-3xl border border-border-light bg-surface-cardLight shadow-xs flex flex-col justify-between space-y-4 hover:border-accent-light/50 hover:shadow-md transition-all h-full">
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between gap-2">
-                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light">
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#825A23] text-white">
                             <PillarIcon className="h-3.5 w-3.5 shrink-0" />
                             <span className="font-cinzel text-xs tracking-wider uppercase font-bold truncate max-w-[160px]">
                               {pillar.tag}
@@ -751,7 +752,7 @@ export default function HomePage() {
                       <div className="pt-3 border-t border-border-light/60">
                         <Link
                           href={pillar.ctaLink}
-                          className="w-full py-2.5 rounded-xl bg-[#141210] hover:bg-[#231F1C] text-white text-xs font-bold font-hind text-center block shadow-xs transition-colors"
+                          className="w-full py-2.5 rounded-xl bg-[#825A23] hover:bg-[#6E4B1C] text-white text-xs font-bold font-hind text-center block shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#825A23] focus-visible:ring-offset-2"
                         >
                           <span>{pillar.ctaText} →</span>
                         </Link>
@@ -987,12 +988,12 @@ export default function HomePage() {
         {/* ========================================================
             LEGAL HELP: free government legal aid (no individual lawyer listings)
             ======================================================== */}
-        <section className="py-8 sm:py-14 border-b border-border-light/80 bg-[#F4EFE3]/60 dark:bg-[#201C19]/60">
+        <section className="section-brown py-8 sm:py-14 border-b border-[#D3BF9F]">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-4">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#231F1C] tracking-tight leading-tight">
               {t('আইনজীবী দরকার, কিন্তু টাকা নেই?', "Need a lawyer but can't afford one?")}
             </h2>
-            <p className="text-sm text-[#5A534A] leading-relaxed font-hind">
+            <p className="text-sm text-[#3F362C] leading-relaxed font-hind">
               {t(
                 'সরকারিভাবে ফ্রি আইনজীবী পাওয়া যায়। ১৬৬৯৯ নম্বরে ফোন করুন, অথবা আপনার জেলা জজ আদালতের লিগ্যাল এইড অফিসে যান।',
                 'You can get a free government lawyer. Call 16699, or go to the legal aid office at your district judge court.'
@@ -1007,7 +1008,7 @@ export default function HomePage() {
               </a>
               <Link
                 href="/lawyers"
-                className="text-xs font-anek font-semibold text-accent-light hover:underline inline-flex items-center gap-1"
+                className="text-xs font-anek font-semibold text-[#5C3F17] hover:underline inline-flex items-center gap-1"
               >
                 <span>{t('কোথায় যাবেন, ধাপে ধাপে', 'Where to go, step by step')}</span>
                 <ArrowRight className="h-3.5 w-3.5" />

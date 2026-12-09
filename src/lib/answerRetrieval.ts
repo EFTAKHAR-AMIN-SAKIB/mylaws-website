@@ -71,6 +71,19 @@ export function requestForPlan<T extends { conversationHistory?: ChatTurn[]; fac
 }
 
 /**
+ * The request the deterministic workflow routes its template on (Wave 0.2): the domain flags read the
+ * current message, and earlier user turns only when this message is a true follow-up. One earlier
+ * "ফেসবুক হ্যাক" message must not send a later certificate question into the cyber template.
+ */
+export function requestForWorkflow<T extends { conversationHistory?: ChatTurn[]; facts?: unknown[] }>(
+  request: T,
+  plan: Pick<RetrievalPlan, 'topicShift' | 'isFollowUp'>
+): T {
+  const base = requestForPlan(request, plan);
+  return plan.isFollowUp ? base : { ...base, conversationHistory: [] };
+}
+
+/**
  * Turns a workflow result into a follow-up reply (/api/answer step 2.5, shared with the conversation
  * eval): the short follow-up answer, and a corrected fact recorded as the citizen's own.
  */
@@ -158,7 +171,10 @@ export async function planRetrieval(originalMessage: string, history: ChatTurn[]
       ]);
       const standaloneCat = standalone[0]?.provision.primaryCategory || standalone[0]?.provision.category;
       const previousCat = previous[0]?.provision.primaryCategory || previous[0]?.provision.category;
-      if (standalone.length > 0 && previousCat && standaloneCat && standaloneCat !== previousCat) {
+      // Wave 0.2: earlier turns that retrieved nothing are no topic to continue, so a long self-contained
+      // message (11+ words) that retrieves something on its own is a new topic too.
+      const previousFoundNothing = previous.length === 0 && wordCount >= 11;
+      if (standalone.length > 0 && (previousFoundNothing || (previousCat && standaloneCat && standaloneCat !== previousCat))) {
         isFollowUp = false;
         topicShift = true;
         matches = standalone;

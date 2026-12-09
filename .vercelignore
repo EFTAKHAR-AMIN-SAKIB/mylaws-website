@@ -22,3 +22,4 @@ src/data/corpus/semantic_index.json
 # Local APK builds: the APK is served from GitHub Releases
 release/
 public/downloads/*.apk
+.claude/

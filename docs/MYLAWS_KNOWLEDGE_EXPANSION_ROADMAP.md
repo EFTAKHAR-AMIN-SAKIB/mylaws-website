@@ -1,0 +1,573 @@
+# MyLaws Knowledge Expansion Roadmap
+
+**Written:** 2026-12-08 · **Corpus measured:** `2026.12.06-tier14-official-text-pass5` · **Branch:** `mylaws-final`
+
+This is the working plan for growing MyLaws from "good answers for about 50 common problems" into a
+reference that covers a Bangladeshi citizen's legal life from birth to death, and that lawyers, law
+students and teachers can also use. It is written for the agent who does the next piece of work.
+
+**How to use this file**
+
+1. Read section 1 (where we are) and section 2 (how the data is built) once.
+2. Pick the first unchecked item in section 6 (the waves). Do one item per session.
+3. Follow the SOP in section 8 for that item. Tick the box in section 6 and add a line to
+   `docs/PROGRESS.md` with the evidence (test names, counts, phone run).
+4. Never skip a quality gate in section 9 to go faster. A wrong legal answer is worse than none.
+
+`docs/DATABASE_STRUCTURE_AND_AI_EXPANSION_SPEC.md` holds the field-by-field schema of an act and a
+provision. Parts of its section 1 are out of date (it still says D1 stores the corpus; that copy was
+dropped on 2026-12-06). Where the two files disagree, this file and the code win.
+
+---
+
+## 1. Where we are (measured 2026-12-08)
+
+| Layer | Count | Notes |
+|---|---:|---|
+| Acts, ordinances, guidelines | **115** | Same 115 in the website (`src/data/corpus`) and the app (`flutter-app/assets/corpus`). |
+| Provisions (sections/articles) | **1,736** | 1,729 `verified`, 7 `auto_checked`. Scope: 792 private dispute, 406 administrative complaint, 331 criminal, 170 writ against the state, 37 repealed reference. |
+| Offline answer bank topics | **52** | `flutter-app/assets/offline_bank/bank.json`, 594 example phrasings, built by `tests/eval/offline_bank_build.test.ts`. Not lawyer-reviewed (`docs/offline_bank_review.csv`). |
+| Offline concepts (synonyms) | **86** | `concepts.json`: Bangla, Banglish and English words mapped to one meaning. |
+| Guided offline flows | **10** | `flows.json`: wages, termination, theft/GD, land grabbing, dowry violence, maintenance/dower, cyber blackmail, consumer fraud, cheque bounce, arrest/bail. |
+| Draft documents | **10** | GD, DIFE, DNCRP, cheque notice, bail, domestic violence, maintenance/dower, land mutation, land crime, possession recovery. |
+| Office directory | **4** | National legal aid, DIFE HQ, police GD, DNCRP (`src/data/offices.ts`). No district or upazila offices. |
+| Case law (court decisions) | **1** | Only the BLAST arrest/remand guidelines and the 2009 sexual-harassment guidelines, stored as "acts". |
+| Government procedures (step-by-step services) | **0** | No structured data. Procedures live only inside answer text and checklists. |
+
+### 1.1 Where the depth is
+
+Well covered (30+ sections): Constitution 167, Labour Act 103, Children Act 100, Food Safety 90,
+Consumer Rights 83, Penal Code 54, BSTI 52, Land Acquisition 51, Specific Relief 51, Real Estate 39,
+CrPC 37, Domestic Violence 37, Premises Rent 36, Family Courts 34.
+
+By the seven old categories: rights 64 acts, threats 47, consumer 43, land 32, family 25, work 16,
+digital 14 (an act can carry more than one).
+
+### 1.2 What this audit found wrong
+
+1. **The question in the screenshot (father's name wrong on JSC/SSC/HSC certificates) has no law in
+   the corpus at all.** It is governed by the education boards' own rules and the Intermediate and
+   Secondary Education Ordinance, 1961, none of which we hold. The server fell back to "general
+   guidance", and the rights list was filled with lines from unrelated laws (Pornography Control
+   Act s.8, 999, Penal Code s.384). The app no longer shows the rights list (2026-12-08), but the
+   server still produces it; see wave 0.
+2. **Birth registration is thin, not missing.** We hold six sections of the Birth and Death
+   Registration Act, 2004 (5, 8, 11, 13, 15, 21) and the website's retrieval knows the words
+   জন্ম নিবন্ধন / জন্ম সনদ / birth certificate. But:
+   - there is **no offline topic** for it, so the app with no internet (or with the online answer
+     timing out) has nothing to say;
+   - we hold **none of the Birth and Death Registration Rules, 2018** (documents, fees, who signs,
+     online BDRIS steps), which is what a citizen actually needs;
+   - the **concepts list has no word for birth, death, certificate, NID correction, passport,
+     school or board**, so the offline matcher cannot even recognise the question.
+3. **Most real citizen problems are procedures, not statute sections**: correcting a certificate,
+   getting a warish (heirship) certificate, changing NID data, applying for a passport, getting a
+   trade licence, claiming a pension. The data model has no place for a procedure (documents,
+   fee, office, time, online link, appeal). This is the single biggest structural gap.
+4. **Large codes are sampled, not covered.** Penal Code 54 of 511 sections, CrPC 37 of 565, CPC 21
+   of 158 sections and none of the Orders, Evidence Act 15 of 167, Registration Act 4, Limitation
+   Act 6. Fine for a citizen, not enough for a lawyer.
+5. **No case law layer.** Lawyers and law students need leading Appellate and High Court Division
+   decisions (DLR, BLD, BLC, ADC citations). We have none as structured data.
+6. **The office directory has 4 rows.** Every checklist says "go to the Upazila office" but we
+   cannot give an address, phone or hotline below national level.
+
+---
+
+## 2. How the data is built today (the real pipeline)
+
+```
+src/data/corpus/acts.json  ─┐
+src/data/corpus/provisions.json ─┤  scripts/compile_release.mjs   → src/data/legal.generated.ts (website)
+                              │  (hashes, version.json)          → flutter-app/assets/corpus/* (app copy)
+                              │
+src/lib/retrieval.ts + hybridRetrieval.ts + queryLexicon.ts  (BM25 + Banglish + semantic_index.json)
+        │
+src/lib/workflow.ts / meta.ts   (model call; the model only sees retrieved sections)
+        │
+src/lib/grounding.ts + meaning.ts + meaningRules.json   (every claim must cite a retrieved section;
+        │                                               meaning rules catch wrong deadlines/forums)
+        ▼
+POST /api/answer  → website /ask and the Flutter app (online)
+
+tests/eval/offline_bank_build.test.ts  → flutter-app/assets/offline_bank/{bank,concepts,flows}.json
+        │                                 (answers written by the online pipeline, then re-checked)
+        ▼
+Flutter OfflineBankMatcher  (no internet, or online timed out)
+```
+
+Rules that follow from this pipeline:
+
+- **The corpus JSON is the only source of truth.** Never edit `legal.generated.ts`, the app's
+  corpus copy, or `bank.json` by hand. Regenerate them.
+- **A topic is not "covered" until all three exist:** sections in the corpus, an offline bank
+  topic (with concepts), and a passing eval question in `tests/eval`.
+- **The website and the app must ship the same corpus version.** `tests/corpus_parity.test.ts`
+  checks this.
+
+---
+
+## 3. Target data model (what to add to the schema)
+
+Keep `acts` and `provisions` as they are. Add four new entity types, each in its own JSON file under
+`src/data/corpus/`, compiled the same way and copied to the app.
+
+### 3.1 `procedures.json` (new, highest value)
+
+A government or court service, step by step. This is what most citizen questions need.
+
+```json
+{
+  "id": "proc_birth_certificate_correction",
+  "lifeStage": "birth_identity",
+  "topic": "birth_registration",
+  "title": { "bn": "জন্ম নিবন্ধন সনদের তথ্য সংশোধন", "en": "Correcting a birth registration certificate" },
+  "legalBasis": ["birth-death-15", "birth-death-rules-2018-r12"],
+  "office": "office_type_birth_registrar",
+  "online": { "url": "https://bdris.gov.bd", "label": { "bn": "BDRIS অনলাইন আবেদন", "en": "BDRIS online application" } },
+  "documents": [ { "bn": "…", "en": "…" } ],
+  "fees": [ { "condition": { "bn": "…", "en": "…" }, "amountBdt": null, "sourceId": "birth-death-rules-2018-sch" } ],
+  "timeLimit": { "bn": "…", "en": "…", "sourceId": "birth-death-15" },
+  "steps": [ { "order": 1, "bn": "…", "en": "…", "sourceId": "…" } ],
+  "ifRefused": { "bn": "…", "en": "…", "sourceId": "…" },
+  "draftType": "birth_registration_correction",
+  "sourceUrls": ["https://bdris.gov.bd/…"],
+  "retrievalDate": "YYYY-MM-DD",
+  "reviewStatus": "auto_checked | verified | lawyer_reviewed"
+}
+```
+
+Rules: every fee, deadline and office must carry a `sourceId` (a provision, a rule or a gazette
+notice). A step without a source is allowed only for neutral practical advice ("keep a photocopy").
+Fees change often: store the gazette or circular date and show it.
+
+### 3.2 `offices.json` (replace the 4-row `offices.ts`)
+
+Office **types** first (Union Parishad, Pourashava, City Corporation zonal office, AC Land, UNO,
+DC, District Legal Aid Office, Family Court, Labour Court, DIFE regional office, DNCRP district
+office, Passport office, Election Commission upazila office, Sub-Registry, Education Board ×11,
+etc.), then office **instances** by district and upazila with phone and address, each with a
+source URL and a `checkedOn` date. Start with types only; instances are wave 7.
+
+### 3.3 `cases.json` (case law, for lawyers and students)
+
+```json
+{
+  "id": "case_blast_v_bangladesh_2003",
+  "citation": "55 DLR (HCD) 363",
+  "court": "High Court Division",
+  "parties": "BLAST v Bangladesh",
+  "year": 2003,
+  "subject": ["arrest", "remand"],
+  "provisionsInterpreted": ["crpc-54", "crpc-167"],
+  "holding": { "bn": "…", "en": "…" },
+  "status": "followed | modified | overruled",
+  "laterHistory": "Upheld with modifications, 69 DLR (AD) 63 (2016)",
+  "sourceUrl": "…",
+  "reviewStatus": "…"
+}
+```
+
+Only cases with a checked citation and a public source. Never paraphrase a holding from memory.
+
+### 3.4 `lifeEvents.json` (the taxonomy, section 4)
+
+Maps each life stage and topic to the acts, procedures, offline topics and drafts that answer it.
+This drives the coverage report (section 7), the home-screen topic browser and the gap list.
+
+### 3.5 New fields on existing provisions
+
+| Field | Why |
+|---|---|
+| `lifeStage[]` | Lets retrieval and the coverage report group by life stage (section 4). |
+| `audience[]` | `citizen`, `lawyer`, `student`. Lawyer-only sections (court procedure detail) should not crowd a citizen's answer. |
+| `amendedBy[]`, `amendmentNote` | Several acts were amended in 2024–2026; show when the text was last checked against an amendment. |
+| `relatedProvisions[]` | Cross-references ("see also s.498A"), used for "related sections" and for students. |
+
+Raise the `categories` list from 7 to the 14 life-stage areas below, keeping the 7 old values as
+aliases so nothing breaks.
+
+---
+
+## 4. The life-cycle taxonomy (birth to death)
+
+Status key: **✅ good** (sections + offline topic + eval) · **🟡 partial** (some sections, no offline
+topic or no procedure) · **❌ missing** (no law in the corpus).
+
+### A. Birth, identity and citizenship
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| Birth registration, late registration | 🟡 | Birth & Death Reg. Act 2004 ss.5, 8, 11, 13 | Birth & Death Registration Rules 2018; BDRIS procedure; offline topic; concepts |
+| Birth certificate correction | 🟡 | s.15 | Rules 2018 (documents, fees); procedure; draft |
+| Citizenship, dual citizenship | ❌ | — | Citizenship Act 1951; Bangladesh Citizenship (Temporary Provisions) Order 1972; dual-citizenship procedure |
+| NID: new, correction, lost | 🟡 | NID Act 2010 ss.4, 5, 8, 10, 11, 14, 15, 18 | Check which NID law is in force now (a 2023 act was passed); EC correction categories and fees; procedure; offline topic |
+| Passport | 🟡 | Passport Order 1973 (6) | e-Passport procedure, fees, police verification; offline topic |
+| Name or date-of-birth mismatch across documents | ❌ | — | A cross-document procedure (birth cert → NID → certificates → passport order of correction) |
+
+### B. Childhood and children's rights
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| Child protection, juvenile justice | ✅ | Children Act 2013 (100) | Offline topics (child arrested, child abuse) |
+| Child marriage | ✅ | Child Marriage Restraint Act 2017 (5) | Rules 2018 |
+| Custody and guardianship | 🟡 | Guardians and Wards Act 1890 (5) | More sections (7, 17, 25); offline topic exists |
+| Child labour | 🟡 | Labour Act ss.34–44 | Hazardous work list (gazette) |
+| Adoption / taking in a child | ❌ | — | Explain the legal position (no general adoption law for Muslims; guardianship route) with sources |
+
+### C. Education
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| **Board certificate correction (name, parents' names, date of birth)** | ❌ | — | Intermediate and Secondary Education Ordinance 1961; each board's correction regulations and fees; procedure; **draft** |
+| Lost certificate / duplicate | ❌ | — | Board procedure; GD link |
+| Compulsory primary education, admission | ❌ | — | Primary Education (Compulsory) Act 1990 |
+| Exam malpractice | ❌ | — | Public Examinations (Crimes) Act 1980 |
+| Private universities, fees | ❌ | — | Private University Act 2010 |
+| Ragging, harassment on campus | 🟡 | Sexual-harassment guidelines 2009 | Penal Code sections, institutional complaint procedure |
+
+### D. Work and livelihood
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| Wages, termination, overtime, maternity, injury, minimum wage | ✅ | Labour Act 103, Rules 6, EPZ 8, RMG wage gazette | Domestic Workers Protection and Welfare Policy 2015 |
+| Government service | 🟡 | Public Service Act 2018 (8), Admin Tribunals 1980 (5) | Govt Servants (Discipline & Appeal) Rules 2018; (Conduct) Rules 1979; pension rules |
+| Migrant workers | 🟡 | Overseas Employment Act 2013 (9) | Wage Earners' Welfare Board Act 2018; procedure for complaints at BMET |
+| Workers' welfare fund, provident fund | ❌ | — | Bangladesh Labour Welfare Foundation Act 2006 |
+
+### E. Marriage and family
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| Muslim marriage, registration, talaq, dower, maintenance, second marriage | ✅ | MFLO 1961, Family Courts 2023, DMMA 1939, Registration Act 1974 | Muslim Marriages and Divorces (Registration) Rules 2009 (kazi fees) |
+| Hindu marriage and maintenance | 🟡 | Hindu Marriage Registration Act 2012 (4) | Hindu Married Women's Right to Separate Residence and Maintenance Act 1946 |
+| Christian / special marriage | 🟡 | 1872 acts, Divorce Act 1869 (2) | More Divorce Act sections |
+| Dowry, domestic violence | ✅ | Dowry 2018, DV 2010 (37), Nari o Shishu 2000 | — |
+| Parents' maintenance | ✅ | Parents Care Act 2013 | — |
+
+### F. Housing, land and property
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| Mutation, inheritance share, partition, possession, forged deed, land crime | ✅ | SAT 1950, Partition 1893, Specific Relief, Land Crime 2023, etc. | Land Development Tax Act 2023; Survey Act 1875; Non-Agricultural Tenancy Act 1949 |
+| Buying land, registration, stamp duty | 🟡 | Registration Act 1908 (4), Stamp Act (5), TP Act (12) | More Registration Act sections (17, 23, 49, 52A); registration fee schedule |
+| Flats, apartments, developers | 🟡 | Real Estate Act 2010 (39) | Apartment Ownership Act 2008 |
+| Renting | ✅ | Premises Rent Control Act 1991 (36) | — |
+| Vested property, waqf, khas land | ❌ | — | Vested Property Return Act 2001; Waqf Ordinance 1962 |
+| Hill Tracts land | ❌ | — | CHT Land Dispute Resolution Commission Act 2001 |
+
+### G. Money, business and consumers
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| Consumer complaints, food, drugs, standards | ✅ | Consumer 2009 (83), Food Safety (90), BSTI (52), Drugs | — |
+| Cheque bounce, loans, banks | ✅ | NI Act (4), Artha Rin (8), Bank Company (7) | More NI Act sections (138–141) |
+| Mobile money (bKash, Nagad) fraud | 🟡 | Cyber laws, BTRC directives | Bangladesh Bank MFS regulations; Payment and Settlement Systems Act |
+| Starting a business, trade licence, TIN, VAT | 🟡 | Companies 1994 (9), Partnership (7), Income Tax 2023 (9), VAT (10) | Trade licence rules (City Corp / Pourashava); procedure set |
+| Insurance claims | 🟡 | Insurance Act 2010 (7) | Claim procedure; IDRA complaint |
+| Bankruptcy | ❌ | — | Bankruptcy Act 1997 |
+
+### H. Health
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| Private clinics, doctor misconduct | 🟡 | Private Clinics Ordinance 1982 (3), BMDC 2010 (3) | Medical negligence route (Consumer Act s.52?, civil suit, BMDC complaint) with sources |
+| Mental health | ❌ | — | Mental Health Act 2018 |
+| Organ donation, blood | ❌ | — | Transplantation of Human Organs Act 1999; Safe Blood Transfusion Act 2002 |
+| Tobacco | ✅ | Tobacco Control Act 2005 | — |
+
+### I. Safety, crime and police
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| GD, FIR, arrest, bail, remand, torture | ✅ | CrPC (37), BLAST guidelines, Torture Act | CrPC 154–157, 173, 200, 204, 497–498, 561A in full |
+| Theft, assault, threats, cheating | ✅ | Penal Code (54) | Grow toward all commonly charged sections (~150) |
+| Women and children repression, acid, trafficking | ✅ | 2000, 2002, trafficking acts | Victim compensation route |
+| Road accidents | 🟡 | Road Transport Act 2018 (7) | Accident compensation fund sections and procedure |
+| Drugs, arms | ✅ | Narcotics 2018, Arms 1878 | — |
+| Probation, first offenders | ❌ | — | Probation of Offenders Ordinance 1960 |
+
+### J. Digital life
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| Hacking, blackmail, fake profiles, harassment, data | ✅ | Cyber Protection 2026, Cyber Security 2023, ICT 2006, Pornography 2012, PDPA 2026 | Procedures: BTRC, CIRT, police cyber units |
+
+### K. Government, rights and services
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| Fundamental rights, writs | ✅ | Constitution (167) | — |
+| RTI, legal aid, NHRC, anti-corruption | ✅ | RTI 2009, Legal Aid 2000 (7), NHRC, ACC | Legal Aid Regulations 2015 (who is eligible) |
+| Local government services (warish certificate, trade licence, holding tax) | 🟡 | UP 2009, Pourashava 2009, City Corp 2009 (6–7 each) | Procedures for each certificate |
+| Disability, social safety net | 🟡 | Disability Act 2013 (8) | Allowance procedures |
+| Elections and voting | ❌ | — | Representation of the People Order 1972; Electoral Rolls Act 2009 |
+| Environment, noise | 🟡 | Environment Conservation Act 1995 (7) | Noise Pollution (Control) Rules 2006; Brick Kilns Act 2013 |
+
+### L. Courts and procedure (for lawyers and students)
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| Civil procedure | 🟡 | CPC 21 sections | All sections + key Orders (VII, IX, XXI, XXXIX) |
+| Evidence | 🟡 | 15 sections | Full act |
+| Limitation | 🟡 | 6 sections | First Schedule articles most used |
+| Court fees | 🟡 | 6 | Schedules |
+| Bar and practice | ❌ | — | Bangladesh Legal Practitioners and Bar Council Order 1972 |
+| Case law | ❌ | 2 guidelines | `cases.json` layer (section 3.3) |
+
+### M. Old age, death and inheritance
+
+| Topic | Status | Have | Need |
+|---|---|---|---|
+| Death registration | 🟡 | Birth & Death Reg. Act | Rules 2018; procedure; offline topic |
+| Warish (heirship) certificate | ❌ | — | Procedure from UP/Pourashava/City Corp; legal basis |
+| Succession certificate (bank money, shares) | 🟡 | Succession Act 1925 (23) | Sections 370–390 in full; procedure; draft |
+| Muslim inheritance shares | 🟡 | Shariat Act 1937 (2), MFLO s.4 | A faraid calculator with sourced shares (see 10.2) |
+| Hindu inheritance | 🟡 | Hindu Women's Property Act 1937 (2) | Explain Dayabhaga position with sources |
+| Wills | 🟡 | Succession Act | Probate procedure |
+| Pension and nominee claims | ❌ | — | Public Servants (Retirement) Act 1974; pension procedure; bank nominee rules |
+| Old-age allowance | ❌ | — | Programme rules (policy, not statute; mark as such) |
+
+---
+
+## 5. How much more is needed (sizing)
+
+These are targets, not promises. Each wave below is sized so it can be checked properly.
+
+| Layer | Today | After waves 1–4 (citizen-complete) | After waves 5–8 (lawyer/student) |
+|---|---:|---:|---:|
+| Acts and rules | 115 | ~170 | ~230 |
+| Provisions | 1,736 | ~2,600 | ~6,000 (full CPC, CrPC, Evidence, Penal Code) |
+| Procedures | 0 | ~120 | ~200 |
+| Offline topics | 52 | ~150 | ~250 |
+| Concepts | 86 | ~200 | ~300 |
+| Drafts | 10 | ~25 | ~40 |
+| Office types / instances | 4 / 0 | ~40 / 0 | ~40 / ~1,000 |
+| Cases | 0 | 0 | ~500 leading cases |
+
+Rough effort: a wave of 15–25 topics is 3–6 agent sessions plus your review. Waves 0–4 make the
+app answer nearly every everyday citizen question; waves 5–8 make it useful to lawyers and
+students. The app bundle is 73.5 MB today; at 6,000 provisions the corpus JSON is about 30 MB, so
+from wave 6 the app should download the full codes on demand instead of bundling them (section 10.4).
+
+---
+
+## 6. The waves (do them in order, one item per session)
+
+### Wave 0: answer quality fixes (before adding data)
+
+**Root cause of the screenshot (traced 2026-12-08).** Only `createLegalWorkflow` in
+`src/lib/workflow.ts` writes the rights list; each domain template has a hard-coded one. The
+routing flags (`isDigital` at about workflow.ts:1020) test `effectiveQuery`, which is *all earlier
+user messages plus the current one* (about workflow.ts:718). One earlier message with
+ইন্টারনেট/ফেসবুক/হ্যাক sends every later question in the thread into the cyber template, whose
+rights are exactly the Pornography Act s.8 / 999 / Penal Code s.384 lines in the screenshot. The
+topic-shift guard (`src/lib/answerRetrieval.ts`, about 146–166) only drops history when both the old
+and new questions retrieve a category, so "old question matched nothing" never counts as a shift.
+With no history at all, the question falls to Domain 9 (about workflow.ts:3347), which titles the
+answer after the closest unrelated section (Special Marriage Act s.14).
+
+- [x] **0.1 Server: no template rights or heading when the model cites nothing.** Done 2026-12-08 in
+  `src/app/api/answer/route.ts` (the `metaRes.sourceIds.length === 0` branch clears
+  `userRightsAndOptions` and `heading`). **Not deployed.** Still to do: a route test with the
+  certificate question and a cyber message earlier in the history.
+- [ ] **0.2 Route templates on the current message, not the whole history.** Build the template
+  flags from the current message (history only for a true follow-up), and count "the earlier turns
+  retrieved nothing" as a topic shift for a long self-contained message.
+- [ ] **0.3 Dense ranker is switched off.** `semantic_index.json` holds 1,052 vectors for 1,736
+  provisions (built for corpus `2026.12.05`), under the 90% coverage the loader requires
+  (`hybridRetrieval.ts` about line 216), so only BM25 runs. It has no `birth-death-*` vectors.
+  Rebuild it for the current corpus and after every wave.
+- [ ] **0.4 Banglish and word collisions.** "jonmo nibondhon" gets no category; "নিবন্ধন" next to a
+  land word adds deed-registration terms, and "মৃত্যু" triggers the land-inheritance expansion
+  (`retrieval.ts` about 875–887). "certificate" and "সংশোধন/ভুল হয়েছে" are read as follow-up or
+  fact-correction words (`followup.ts` about 473 and 765).
+- [ ] **0.5 Offline concepts.** জন্ম নিবন্ধন / birth registration exist only inside the `gov_office`
+  concept, which is `weak`, so the offline matcher can never match on it. Add real concepts in
+  wave 1.
+- [ ] **0.6 Eval set by life stage.** Add `tests/eval/life_events.json`: 5 real questions per topic
+  in section 4, Bangla, Banglish and English. Record today's pass rate. Every later wave must raise
+  it and never lower another topic's.
+
+### Wave 1: identity documents (the screenshot's gap)
+
+- [ ] 1.1 Birth and Death Registration Rules 2018: the rules on documents, fees, correction and
+  late registration. Add `procedures.json` with `proc_birth_registration`,
+  `proc_birth_late_registration`, `proc_birth_certificate_correction`, `proc_death_registration`.
+- [ ] 1.2 Offline topics and concepts: `birth_registration`, `birth_certificate_correction`,
+  `death_registration`. Concepts: জন্ম, মৃত্যু, সনদ, নিবন্ধন, সংশোধন, ভুল, BDRIS, jonmo, nibondhon.
+- [ ] 1.3 NID: confirm which NID law is in force; add the correction categories and fees;
+  procedure; offline topics `nid_correction`, `nid_lost`.
+- [ ] 1.4 Passport: e-passport procedure and fees; offline topic.
+- [ ] 1.5 **Education board certificates**: Intermediate and Secondary Education Ordinance 1961 and
+  the boards' correction rules; procedure for name / parent's name / date-of-birth correction;
+  offline topic `board_certificate_correction`; draft (wave 1 drafts below).
+- [ ] 1.6 Cross-document mismatch procedure (which document to fix first, and why).
+
+### Wave 2: death, inheritance and old age
+
+- [ ] 2.1 Warish certificate procedure (UP, Pourashava, City Corporation) with legal basis.
+- [ ] 2.2 Succession Act ss.370–390; succession certificate procedure; draft.
+- [ ] 2.3 Muslim inheritance shares as structured data with sources; Hindu inheritance explanation.
+- [ ] 2.4 Pension, provident fund and bank nominee claims.
+- [ ] 2.5 Offline topics: death registration, warish certificate, succession certificate, pension claim.
+
+### Wave 3: education, health and local services
+
+- [ ] 3.1 Primary Education (Compulsory) Act 1990; Public Examinations (Crimes) Act 1980; Private University Act 2010.
+- [ ] 3.2 Mental Health Act 2018; organ and blood acts; medical negligence route.
+- [ ] 3.3 Local government certificates: character, citizenship, income, trade licence, holding tax.
+- [ ] 3.4 Social safety net and disability allowance procedures (mark as policy where not statute).
+
+### Wave 4: money, business, transport
+
+- [ ] 4.1 MFS and payment rules; bank complaint (Bangladesh Bank CIPC) procedure.
+- [ ] 4.2 Trade licence, TIN, VAT registration procedures.
+- [ ] 4.3 Road accident compensation; driving licence procedures.
+- [ ] 4.4 Apartment Ownership Act 2008; Land Development Tax Act 2023; registration fee schedule.
+
+### Wave 5: full codes for lawyers
+
+- [ ] 5.1 Penal Code: every section, `audience: lawyer` for the rarely used ones.
+- [ ] 5.2 CrPC full, CPC full with Orders, Evidence Act full, Limitation Act First Schedule.
+- [ ] 5.3 Retrieval: keep citizen answers on citizen sections (filter by `audience`).
+
+### Wave 6: case law
+
+- [ ] 6.1 `cases.json` schema, compile step, source rules.
+- [ ] 6.2 First 100 leading cases tied to sections we already cite most.
+- [ ] 6.3 Show "Courts have said" under a section in the source sheet (lawyer mode only).
+
+### Wave 7: office directory
+
+- [ ] 7.1 `offices.json` office types (about 40).
+- [ ] 7.2 Instances for all 64 districts, then upazilas, each with a source and `checkedOn`.
+- [ ] 7.3 "Nearest office" in the app (district picker; no location tracking by default).
+
+### Wave 8: students and teachers (section 10.3)
+
+---
+
+## 7. Coverage report (build this in wave 0)
+
+Add `scripts/coverage_report.mjs` that reads `lifeEvents.json`, the corpus, the procedures, the
+bank and the eval results and writes `docs/coverage/COVERAGE.md`: one row per topic with
+✅/🟡/❌, counts and the eval pass rate. Run it at the end of every wave and paste the summary
+into `docs/PROGRESS.md`. Section 4 of this file is the hand-made first version of that report.
+
+---
+
+## 8. SOP: adding one topic (agent checklist)
+
+1. **Find the official text.** Acts: `bdlaws.minlaw.gov.bd`. Rules and fees: the gazette
+   (`dpp.gov.bd/bgpress`) or the ministry's own site. Procedures: the official service portal
+   (for example `bdris.gov.bd`, `services.nidw.gov.bd`, `epassport.gov.bd`). Save the URL and the
+   date you read it. If you cannot reach the official source, stop and report; never write a
+   section from memory.
+2. **Add the act** to `src/data/corpus/acts.json` (schema in the existing spec, section 2.1).
+3. **Add provisions** with the verbatim `originalText`, a plain `bn` and `en` explanation, `caution`,
+   `sourceUrl`, `retrievalDate`, `reviewStatus: "auto_checked"`. Only a human may set `verified`.
+4. **Add the procedure** (section 3.1) if the topic is a service. Every fee, deadline and office has a
+   `sourceId`.
+5. **Retrieval words**: add the topic's words to `src/lib/queryLexicon.ts` (Bangla, Banglish,
+   English) and to the offline `concepts.json` source.
+6. **Meaning rules**: if the topic has a deadline, fee or forum that a model could get wrong, add a
+   rule to `src/lib/meaningRules.json`.
+7. **Eval**: add at least 5 questions to `tests/eval/life_events.json` and the expected sections.
+8. **Compile**: `node scripts/compile_release.mjs`, then copy to the app as the script documents;
+   `tests/corpus_parity.test.ts` must pass.
+9. **Offline bank**: rebuild with `tests/eval/offline_bank_build.test.ts`; never hand-edit `bank.json`.
+10. **Tests**: `npm test` (website) and `flutter test` (app). Both green.
+11. **Phone check**: ask the question online and in airplane mode on a real phone; screenshot both.
+12. **Record**: tick the item here, add evidence to `docs/PROGRESS.md`, and list the new rows in
+    `docs/offline_bank_review.csv` for lawyer review.
+
+---
+
+## 9. Quality gates (never skip)
+
+- **No section without verbatim official text and a source URL.**
+- **No fee, deadline or office in UI code.** They come from the corpus, a procedure or the office
+  data, as `flutter-app/AGENTS.md` already requires.
+- **General guidance must say so** (the app shows a quiet "General guidance" badge and footer
+  instead of "Verified" when no section matched).
+- **Law in force only.** Mark repealed or replaced laws `repealed_reference`; check 2024–2026
+  amendments and ordinances before relying on an older text.
+- **`verified` and `lawyer_reviewed` are set by people, not agents.**
+- **Eval pass rate never goes down** for a topic that was already passing.
+
+---
+
+## 10. Future goals beyond the corpus
+
+### 10.1 For citizens
+
+- Topic browser on the home screen grouped by life stage (A–M above), each opening its procedure.
+- "What documents do I need?" checklists that the user can tick and keep.
+- Reminders for deadlines that come from the corpus (for example the 45-day birth registration duty,
+  30-day cheque notice), stored on the device only.
+- Read-aloud of answers in Bangla for people who read with difficulty.
+
+### 10.2 For lawyers
+
+- **Lawyer mode** (a setting): shows section numbers inline, full original text, amendments, related
+  sections and case law; hides the simplified explanation unless asked.
+- Search by section ("CrPC 497", "ধারা ৪৯৭") straight to the text.
+- Limitation calculator (from the Limitation Act schedule) and court-fee calculator (from the Court
+  Fees Act schedules), both showing the article they used.
+- Faraid (Muslim inheritance) calculator with each share sourced.
+- Draft library with formal court formats (plaint, written statement, petition, affidavit, vakalatnama
+  cover) once the templates are reviewed by a practising lawyer.
+- Export a "case file" (question, sections, checklist, drafts) as PDF.
+
+### 10.3 For law students and teachers
+
+- **Study mode**: act-by-act reading with plain explanations next to the original text.
+- **Case briefs** from `cases.json`: facts, issue, holding, reasoning, later history.
+- **Practice questions**: multiple choice and short answers generated only from corpus text, with the
+  answer's section shown; bar-exam and LLB-syllabus tags (`syllabus: ["llb_hons_y2_crpc", "bar_mcq"]`).
+- **Flashcards** for sections and leading cases, with spaced repetition on the device.
+- **Teacher tools**: build a reading list or quiz from chosen sections and share it as a link; class
+  progress only with the students' consent.
+- **Moot problems**: fact patterns tagged to sections, with the relevant cases listed, no model answer
+  presented as authoritative.
+
+### 10.4 Platform work these goals need
+
+- Split the corpus into a small bundled "citizen pack" and downloadable "full code" and "case law"
+  packs with hashes, like the model download in Phase D.
+- Move retrieval for full codes to the server (D1 or a vector index) so the app stays small.
+- A review queue for lawyers: each new or changed row goes to `docs/*_review.csv` or a small admin
+  page, and `reviewStatus` is only raised from there.
+
+---
+
+## 11. Draft expansion plan
+
+Each new draft needs: an entry in `src/lib/drafts.ts` (catalog, fields, template, detection), the
+same in `flutter-app/lib/domain/models/draft_document.dart` (enum, titles, recipient, template), the
+draft offer mapping in `answer_card.dart`, the saved-drafts icon, a test on both sides, and a
+procedure or provision as its legal basis. Templates name no fee or deadline that is not in the
+corpus.
+
+| Wave | Draft id | To whom | Basis |
+|---|---|---|---|
+| 1 | `board_certificate_correction` | Controller of Examinations, the relevant Education Board (through the school or college head) | Ordinance 1961 + board rules |
+| 1 | `birth_registration_correction` | Birth and death registrar (UP chairman / Pourashava mayor / City Corp. officer) | Act 2004 s.15 + Rules 2018 |
+| 1 | `nid_correction_statement` | Upazila/Thana Election Officer | NID law (confirm current act) |
+| 1 | `affidavit_name_correction` | Notary public / First Class Magistrate (format only) | Practice; mark as format |
+| 2 | `warish_certificate_application` | UP chairman / Pourashava mayor / City Corp. councillor | Local government acts |
+| 2 | `succession_certificate_petition` | District Judge's court | Succession Act s.372 |
+| 2 | `pension_claim_letter` | Accounts office of the employer | Retirement Act 1974 + rules |
+| 3 | `rti_request` | Designated officer of the office | RTI Act 2009 s.8 (form "ক") |
+| 3 | `rti_appeal` | Appellate authority | RTI Act s.24 |
+| 3 | `legal_aid_application` | District Legal Aid Officer | Legal Aid Act 2000 + Regulations 2015 |
+| 3 | `school_admission_complaint` | Upazila Education Officer | Primary Education Act 1990 |
+| 4 | `bank_complaint_cipc` | Bangladesh Bank, Customer Interest Protection Centre | BB circulars |
+| 4 | `mfs_fraud_complaint` | MFS provider, then Bangladesh Bank | MFS regulations |
+| 4 | `security_deposit_refund_notice` | Landlord | Premises Rent Control Act |
+| 4 | `employer_experience_certificate_request` | Employer | Labour Act s.31 |
+| 4 | `consumer_legal_notice` | Seller / company | Consumer Act 2009 |
+| 5 | Formal court formats (plaint, written statement, affidavit) | Courts | CPC; lawyer review required |
+
+Wave 1 drafts come first because they answer the screenshot's question directly.

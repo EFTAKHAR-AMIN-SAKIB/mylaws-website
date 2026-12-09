@@ -69,6 +69,12 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
         return Icons.home_work_outlined;
       case DocumentType.bail_petition:
         return Icons.gavel_rounded;
+      case DocumentType.board_certificate_correction:
+        return Icons.school_outlined;
+      case DocumentType.birth_registration_correction:
+        return Icons.child_care_outlined;
+      case DocumentType.nid_correction:
+        return Icons.badge_outlined;
     }
   }
 
@@ -115,6 +121,12 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
       case 'police':
         return [
           DocumentType.gd,
+        ];
+      case 'identity':
+        return [
+          DocumentType.board_certificate_correction,
+          DocumentType.birth_registration_correction,
+          DocumentType.nid_correction,
         ];
       default:
         return DocumentType.values;
@@ -335,7 +347,7 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              _buildFilterChip('all', isBn ? 'সকল ড্রাফট (১০)' : 'All (10)',
+              _buildFilterChip('all', isBn ? 'সকল ড্রাফট (১৩)' : 'All (13)',
                   bronzePrimary, isDark),
               _buildFilterChip(
                   'court',
@@ -360,6 +372,11 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
               _buildFilterChip(
                   'police',
                   isBn ? 'থানা ও জিডি (১)' : 'Police GD (1)',
+                  bronzePrimary,
+                  isDark),
+              _buildFilterChip(
+                  'identity',
+                  isBn ? 'সনদ ও পরিচয়পত্র সংশোধন (৩)' : 'Certificate & ID corrections (3)',
                   bronzePrimary,
                   isDark),
             ],

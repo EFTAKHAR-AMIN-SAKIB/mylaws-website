@@ -544,11 +544,19 @@
         "রিপ্লেস"
       ],
       "latin": [
-        "wrong",
-        "different",
+        "wrong product",
+        "wrong item",
+        "wrong size",
+        "wrong colour",
+        "wrong color",
+        "wrong model",
+        "different product",
+        "different item",
+        "different from the picture",
         "damaged",
         "replace",
-        "vul",
+        "vul product",
+        "vul jinis",
         "size"
       ]
     },
@@ -960,8 +968,14 @@
         "mutation",
         "namjari",
         "kharij",
-        "records",
-        "name"
+        "land records",
+        "land record",
+        "record of rights",
+        "khatian",
+        "in my name",
+        "into my name",
+        "in our name",
+        "into our name"
       ]
     },
     {

@@ -992,6 +992,28 @@ const String meaningRulesJson = r'''
         "ins-",
         "evidence-"
       ]
+    },
+    {
+      "id": "education_certificate",
+      "patterns": [
+        "এসএসসি",
+        "এইচএসসি",
+        "জেএসসি",
+        "জেডিসি",
+        "শিক্ষা বোর্ড",
+        "মার্কশিট",
+        "পরীক্ষার সনদ",
+        "একাডেমিক সনদ",
+        "\\bssc\\b",
+        "\\bhsc\\b",
+        "\\bjsc\\b",
+        "\\bjdc\\b",
+        "\\beducation board\\b",
+        "\\bmark ?sheet\\b",
+        "\\bacademic certificate\\b",
+        "\\bexam(?:ination)? certificate\\b"
+      ],
+      "allow": []
     }
   ],
   "selfLiabilityQuestion": [

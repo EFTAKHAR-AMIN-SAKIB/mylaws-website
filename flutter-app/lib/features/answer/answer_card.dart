@@ -14,8 +14,10 @@ import '../../domain/models/draft_document.dart';
 import '../../domain/models/fact.dart';
 import '../checklist/checklist_step_tile.dart';
 import '../drafts/draft_editor_screen.dart';
+import '../drafts/draft_fact_extractor.dart';
 import '../../l10n/app_localizations.dart';
 import 'answer_notices.dart';
+import 'draft_context.dart';
 
 /// Unified Legal Answer Card
 ///
@@ -30,11 +32,19 @@ class AnswerCard extends StatefulWidget {
   final ValueChanged<String>? onChecklistToggled;
   final VoidCallback? onPrepareDraft;
   final bool animate;
+
   /// Show digits in Bangla text as ১২৩ (Settings); English text always keeps 123.
   final bool banglaNumerals;
+
   /// Rewrites this answer in the other language on the server (true: into Bangla); null when it could
   /// not. Without it, only texts the on-device dictionary knows are switched.
   final Future<RegeneratedAnswer?> Function(bool toBangla)? onRegenerate;
+
+  /// The citizen's message this card answers; the draft offer is matched against it first.
+  final String? question;
+
+  /// The citizen's earlier messages in this conversation, oldest first; drafts are pre-filled from them.
+  final List<String> userMessages;
 
   const AnswerCard({
     super.key,
@@ -45,6 +55,8 @@ class AnswerCard extends StatefulWidget {
     this.animate = false,
     this.banglaNumerals = false,
     this.onRegenerate,
+    this.question,
+    this.userMessages = const [],
   });
 
   @override
@@ -66,9 +78,6 @@ class _AnswerCardState extends State<AnswerCard> {
   String? _altMeaning;
   String? _altUnderstanding;
   String? _altWhatToDoNext;
-  String? _altHeading;
-  String? _altIssueTitle;
-  List<String>? _altRights;
   List<String>? _altChecklist;
   String? _altDraftTitle;
   String? _altDraftDesc;
@@ -147,9 +156,9 @@ class _AnswerCardState extends State<AnswerCard> {
       _sourcesExpanded = false;
       _checklistExpanded = false;
       _altFromServer = false;
-      _altMeaning = _altUnderstanding = _altWhatToDoNext = _altHeading = _altIssueTitle = null;
+      _altMeaning = _altUnderstanding = _altWhatToDoNext = null;
       _altDraftTitle = _altDraftDesc = null;
-      _altRights = _altChecklist = null;
+      _altChecklist = null;
       _completedStepIds.clear();
       for (final s in widget.response.checklist) {
         if (s.completed) _completedStepIds.add(s.id);
@@ -202,7 +211,8 @@ class _AnswerCardState extends State<AnswerCard> {
         (widget.response.explanation.isNotEmpty
             ? widget.response.explanation.map((e) => e.text).join('\n\n')
             : '');
-    final rawUnderstanding = widget.response.problemSummary?.understanding ?? '';
+    final rawUnderstanding =
+        widget.response.problemSummary?.understanding ?? '';
     final rawWhat = ple?.whatToDoNext ?? '';
 
     RegeneratedAnswer? server;
@@ -219,19 +229,24 @@ class _AnswerCardState extends State<AnswerCard> {
 
     String? known(String? text) => (text == null || text.trim().isEmpty)
         ? null
-        : LegalTranslationService.translateIfKnown(text, toBangla: targetToBangla);
+        : LegalTranslationService.translateIfKnown(text,
+            toBangla: targetToBangla);
 
     final meaning = server?.meaning ?? known(rawMeaning);
     if (useServer && rawMeaning.trim().isNotEmpty && meaning == null) {
-      // The main text could not be rewritten (offline, or the service failed): it stays as written,
-      // and the citizen is told why instead of being shown word-swapped text.
+      // The main text could not be translated (offline, signed out, or the translation failed the
+      // server's check). The card stays in its language, so labels and text never disagree, and the
+      // citizen is told why.
       final l10n = lookupAppLocalizations(Locale(_isBangla ? 'bn' : 'en'));
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-        content: Text(targetToBangla ? l10n.translateNeedsInternet : l10n.translateNeedsInternetToEnglish),
+        content: Text(targetToBangla
+            ? l10n.translateNeedsInternet
+            : l10n.translateNeedsInternetToEnglish),
       ));
+      setState(() => _isTranslating = false);
+      return;
     }
 
-    final rawRights = ple?.userRightsAndOptions ?? const <String>[];
     final rawChecklist = widget.response.checklist.map((c) => c.text).toList();
     setState(() {
       _isBangla = targetToBangla;
@@ -240,13 +255,9 @@ class _AnswerCardState extends State<AnswerCard> {
       _altMeaning = meaning;
       _altUnderstanding = server?.understanding ?? known(rawUnderstanding);
       _altWhatToDoNext = server?.whatToDoNext ?? known(rawWhat);
-      _altHeading = known(ple?.heading);
-      _altIssueTitle = server?.heading ?? known(widget.response.problemSummary?.identifiedIssue);
-      _altDraftTitle = known(widget.response.draftOffer?.documentTitle);
-      _altDraftDesc = known(widget.response.draftOffer?.description);
-      // Items the dictionary does not know stay as written, never word-swapped.
-      _altRights = rawRights.isEmpty ? null : [for (final r in rawRights) known(r) ?? r];
-      // The offline pack rebuilds the steps in the other language; use them when the count matches.
+      _altDraftTitle = server?.draftTitle ?? known(widget.response.draftOffer?.documentTitle);
+      _altDraftDesc = server?.draftDescription ?? known(widget.response.draftOffer?.description);
+      // Translated steps (faithful translation, or the offline pack's rebuilt steps) when the count matches.
       final serverSteps = server?.checklist;
       _altChecklist = rawChecklist.isEmpty
           ? null
@@ -304,9 +315,7 @@ class _AnswerCardState extends State<AnswerCard> {
                 : 'Under statutory law, timely payment following completion of work is an inviolable right.'));
     final active = (_isBangla != _isOriginalBangla && _altMeaning != null)
         ? _altMeaning!
-        : (_isBangla == _isOriginalBangla
-            ? rawMeaning
-            : rawMeaning);
+        : (_isBangla == _isOriginalBangla ? rawMeaning : rawMeaning);
     return _cleanBrandName(active);
   }
 
@@ -327,43 +336,8 @@ class _AnswerCardState extends State<AnswerCard> {
     if (rawWhat.isEmpty) return '';
     final active = (_isBangla != _isOriginalBangla && _altWhatToDoNext != null)
         ? _altWhatToDoNext!
-        : (_isBangla == _isOriginalBangla
-            ? rawWhat
-            : rawWhat);
+        : (_isBangla == _isOriginalBangla ? rawWhat : rawWhat);
     return _cleanBrandName(active);
-  }
-
-  String? _getActiveHeading() {
-    final rawHeading = widget.response.plainLanguageExplanation?.heading;
-    if (rawHeading == null || rawHeading.isEmpty) return null;
-    final active = (_isBangla != _isOriginalBangla && _altHeading != null)
-        ? _altHeading!
-        : (_isBangla == _isOriginalBangla
-            ? rawHeading
-            : rawHeading);
-    return _cleanBrandName(active);
-  }
-
-  String? _getActiveIssueTitle() {
-    final rawIssue = widget.response.problemSummary?.identifiedIssue;
-    if (rawIssue == null || rawIssue.trim().isEmpty) return null;
-    final active = (_isBangla != _isOriginalBangla && _altIssueTitle != null)
-        ? _altIssueTitle!
-        : (_isBangla == _isOriginalBangla
-            ? rawIssue
-            : rawIssue);
-    return _cleanBrandName(active);
-  }
-
-  List<String> _getActiveRights() {
-    final rawRights =
-        widget.response.plainLanguageExplanation?.userRightsAndOptions ??
-            const <String>[];
-    if (rawRights.isEmpty) return const [];
-    final active = (_isBangla != _isOriginalBangla && _altRights != null)
-        ? _altRights!
-        : rawRights;
-    return active.map((r) => _cleanBrandName(r)).toList();
   }
 
   List<ChecklistStep> _getActiveChecklist() {
@@ -375,9 +349,7 @@ class _AnswerCardState extends State<AnswerCard> {
               index < _altChecklist!.length &&
               _isBangla != _isOriginalBangla)
           ? _altChecklist![index]
-          : (_isBangla == _isOriginalBangla
-              ? step.text
-              : step.text);
+          : (_isBangla == _isOriginalBangla ? step.text : step.text);
       return step.copyWith(
         text: _cleanBrandName(activeText),
         completed: isCompleted,
@@ -461,413 +433,34 @@ class _AnswerCardState extends State<AnswerCard> {
     );
   }
 
-  DocumentType _resolvePrimaryDraftType() {
-    // 0. Prioritize allowedDraftOptions from backend
-    if (widget.response.allowedDraftOptions.isNotEmpty) {
-      final firstOpt = widget.response.allowedDraftOptions.first.trim();
-      if (firstOpt.isNotEmpty) {
-        return DocumentType.fromString(firstOpt);
-      }
-    }
-
-    final offerType = widget.response.draftOffer?.documentType;
-    if (offerType != null && offerType.trim().isNotEmpty) {
-      return DocumentType.fromString(offerType);
-    }
-
-    final cat = widget.response.userFacts
-            .where((f) => f.fieldId == 'issue.category')
-            .map((f) => f.value.toLowerCase())
-            .firstOrNull ??
-        '';
-    final combined = '${widget.response.problemSummary?.identifiedIssue ?? ''} '
-            '${widget.response.problemSummary?.understanding ?? ''} '
-            '${widget.response.explanation.map((e) => e.text).join(' ')} '
-            '${widget.response.plainLanguageExplanation?.meaning ?? ''} '
-            '${widget.response.checklist.map((c) => c.text).join(' ')}'
-        .toLowerCase();
-
-    // 1. Cheque Dishonour (NI Act 138)
-    if (combined.contains('চেক') ||
-        combined.contains('cheque') ||
-        combined.contains('check') ||
-        combined.contains('dishonour') ||
-        combined.contains('dishonor') ||
-        combined.contains('বাউন্স') ||
-        combined.contains('bounce') ||
-        combined.contains('138') ||
-        combined.contains('১৩৮') ||
-        combined.contains('ni act') ||
-        combined.contains('এনআই এক্ট') ||
-        combined.contains('ডিজঅনার') ||
-        combined.contains('তহবিল নেই') ||
-        combined.contains('insufficient funds')) {
-      return DocumentType.cheque_dishonour;
-    }
-
-    // 2. Criminal Regular / Urgent Bail Petition (CrPC 496/497)
-    if (combined.contains('জামিন') ||
-        combined.contains('bail') ||
-        combined.contains('গ্রেপ্তার') ||
-        combined.contains('আটক') ||
-        combined.contains('হাজত') ||
-        combined.contains('জেলে') ||
-        combined.contains('কারাগার') ||
-        combined.contains('arrest') ||
-        combined.contains('custody') ||
-        combined.contains('remand') ||
-        combined.contains('রিমান্ড') ||
-        combined.contains('496') ||
-        combined.contains('497') ||
-        combined.contains('৪৯৬') ||
-        combined.contains('৪৯৭') ||
-        combined.contains('crpc')) {
-      return DocumentType.bail_petition;
-    }
-
-    // 3. Land / Possession / Topsoil / Mutation
-    if (combined.contains('অধিগ্রহণ') ||
-        combined.contains('acquisition') ||
-        combined.contains('বেদখল') ||
-        combined.contains('দখল উদ্ধার') ||
-        combined.contains('দখল') ||
-        combined.contains('possession') ||
-        combined.contains('sra-9') ||
-        combined.contains('sra-54')) {
-      return DocumentType.possession_recovery;
-    }
-    if (combined.contains('নামজারি') ||
-        combined.contains('জমাভাগ') ||
-        combined.contains('mutation') ||
-        combined.contains('sat-143') ||
-        combined.contains('ওয়ারিশ')) {
-      return DocumentType.land_mutation;
-    }
-    if (combined.contains('অবৈধ মাটি') ||
-        combined.contains('টপসয়েল') ||
-        combined.contains('landcrime') ||
-        combined.contains('ইউএনও') ||
-        combined.contains('সহকারী কমিশনার (ভূমি)')) {
-      return DocumentType.land_crime_complaint;
-    }
-
-    // 4. Consumer Protection (DNCRP)
-    if (combined.contains('ভোক্তা') ||
-        combined.contains('dncrp') ||
-        combined.contains('প্রতারণা') ||
-        combined.contains('দোকান') ||
-        combined.contains('পণ্য') ||
-        combined.contains('বিক্রেতা') ||
-        combined.contains('consumer') ||
-        cat == 'consumer') {
-      return DocumentType.dncrp;
-    }
-
-    // 5. Labour Rights / Unpaid Wages (DIFE)
-    if (combined.contains('মজুরি') ||
-        combined.contains('শ্রম') ||
-        combined.contains('dife') ||
-        combined.contains('বেতন') ||
-        combined.contains('বরখাস্ত') ||
-        combined.contains('labour') ||
-        combined.contains('wage') ||
-        cat == 'labour') {
-      return DocumentType.dife;
-    }
-
-    // 6. Domestic Violence
-    if (combined.contains('যৌতুক') ||
-        combined.contains('মারধর') ||
-        combined.contains('সহিংসতা') ||
-        combined.contains('নির্যাতন') ||
-        combined.contains('domestic')) {
-      return DocumentType.domestic_violence;
-    }
-
-    // 7. Family Maintenance / Dower
-    if (combined.contains('দেনমোহর') ||
-        combined.contains('ভরণপোষণ') ||
-        combined.contains('খোরপোশ') ||
-        combined.contains('maintenance') ||
-        cat == 'family') {
-      return DocumentType.family_maintenance;
-    }
-
-    // 8. Police / GD
-    if (combined.contains('জিডি') ||
-        combined.contains('gd') ||
-        combined.contains('থানা') ||
-        combined.contains('হুমকি') ||
-        combined.contains('নিখোঁজ') ||
-        combined.contains('হারানো') ||
-        combined.contains('general diary') ||
-        cat == 'police') {
-      return DocumentType.gd;
-    }
-
-    if (cat == 'land') return DocumentType.possession_recovery;
-    return DocumentType.gd;
+  /// The draft that fits this answer and the citizen's question, or null (see [DraftContext]).
+  DocumentType? _contextDraftType() {
+    final type = DraftContext.forAnswer(widget.response, question: widget.question);
+    if (type == null) return null;
+    // The correction drafts come from the citizen's own words; the older types also need the server to
+    // have offered a draft for this answer.
+    const fromCitizen = {
+      DocumentType.board_certificate_correction,
+      DocumentType.birth_registration_correction,
+      DocumentType.nid_correction,
+    };
+    final serverOffered = widget.response.allowedDraftOptions.isNotEmpty || widget.response.draftOffer != null;
+    return (fromCitizen.contains(type) || serverOffered) ? type : null;
   }
 
-  bool _isDraftWarrantedForContext(
-      DocumentType type, String fullTextContext) {
-    // 1. Personal, family emotional distress or domestic quarrels never warrant formal court/GD drafts
-    final isPersonalOrFamilyDistress = fullTextContext.contains('ঝগড়া') ||
-        fullTextContext.contains('মনের অবস্থা') ||
-        fullTextContext.contains('ভয় লাগছে') ||
-        fullTextContext.contains('কান্না পাওয়া') ||
-        fullTextContext.contains('আব্বু-আম্মু') ||
-        fullTextContext.contains('আব্বু আম্মু') ||
-        fullTextContext.contains('পিতা-মাতা') ||
-        fullTextContext.contains('একা লাগছে') ||
-        fullTextContext.contains('শান্ত থেকে') ||
-        fullTextContext.contains('abbu') ||
-        fullTextContext.contains('ammu') ||
-        fullTextContext.contains('jogra');
-    if (isPersonalOrFamilyDistress) {
-      return false;
-    }
-
-    // 2. Administrative procedures (Driving license, passport) apply at official portals, not legal drafts
-    final isAdministrative = fullTextContext.contains('driving') ||
-        fullTextContext.contains('ড্রাইভিং') ||
-        fullTextContext.contains('বিআরটিএ') ||
-        fullTextContext.contains('brta') ||
-        fullTextContext.contains('passport') ||
-        fullTextContext.contains('পাসপোর্ট');
-    if (isAdministrative) {
-      return false;
-    }
-
-    // 3. Strict verification of substantive actionable grounds for each draft type
-    switch (type) {
-      case DocumentType.gd:
-        return fullTextContext.contains('মানিব্যাগ') ||
-            fullTextContext.contains('wallet') ||
-            fullTextContext.contains('হারিয়ে') ||
-            fullTextContext.contains('হারানো') ||
-            fullTextContext.contains('lost') ||
-            fullTextContext.contains('stolen') ||
-            fullTextContext.contains('চুরি') ||
-            fullTextContext.contains('ছিনতাই') ||
-            fullTextContext.contains('নিখোঁজ') ||
-            fullTextContext.contains('এনআইডি') ||
-            fullTextContext.contains('nid') ||
-            fullTextContext.contains('পাসপোর্ট হারানো') ||
-            fullTextContext.contains('লাইসেন্স হারানো') ||
-            fullTextContext.contains('সার্টিফিকেট হারানো') ||
-            fullTextContext.contains('হুমকি') ||
-            fullTextContext.contains('মারধর') ||
-            fullTextContext.contains('চাঁদাবাজি') ||
-            fullTextContext.contains('ব্ল্যাকমেইল') ||
-            fullTextContext.contains('threat') ||
-            fullTextContext.contains('extortion') ||
-            fullTextContext.contains('blackmail') ||
-            fullTextContext.contains('থানায় জিডি');
-
-      case DocumentType.dife:
-        return fullTextContext.contains('বেতন') ||
-            fullTextContext.contains('মজুরি') ||
-            fullTextContext.contains('বকেয়া') ||
-            fullTextContext.contains('ছাঁটাই') ||
-            fullTextContext.contains('বরখাস্ত') ||
-            fullTextContext.contains('salary') ||
-            fullTextContext.contains('wage') ||
-            fullTextContext.contains('dife') ||
-            fullTextContext.contains('শ্রমিক') ||
-            fullTextContext.contains('কারখানা');
-
-      case DocumentType.dncrp:
-        return fullTextContext.contains('ভোক্তা') ||
-            fullTextContext.contains('পণ্য') ||
-            fullTextContext.contains('প্রতারণা') ||
-            fullTextContext.contains('মেয়াদোত্তীর্ণ') ||
-            fullTextContext.contains('ভেজাল') ||
-            fullTextContext.contains('ওজনে কম') ||
-            fullTextContext.contains('রিফান্ড') ||
-            fullTextContext.contains('dncrp') ||
-            fullTextContext.contains('fake') ||
-            fullTextContext.contains('defective');
-
-      case DocumentType.cheque_dishonour:
-        return fullTextContext.contains('চেক') ||
-            fullTextContext.contains('cheque') ||
-            fullTextContext.contains('ডিজঅনার') ||
-            fullTextContext.contains('dishonour') ||
-            fullTextContext.contains('বাউন্স') ||
-            fullTextContext.contains('bounce') ||
-            fullTextContext.contains('১৩৮') ||
-            fullTextContext.contains('138');
-
-      case DocumentType.bail_petition:
-        return fullTextContext.contains('জামিন') ||
-            fullTextContext.contains('bail') ||
-            fullTextContext.contains('গ্রেপ্তার') ||
-            fullTextContext.contains('আটক') ||
-            fullTextContext.contains('কারাগার') ||
-            fullTextContext.contains('হাজত') ||
-            fullTextContext.contains('arrest') ||
-            fullTextContext.contains('custody') ||
-            fullTextContext.contains('রিমান্ড');
-
-      case DocumentType.possession_recovery:
-        return fullTextContext.contains('বেদখল') ||
-            fullTextContext.contains('দখল উদ্ধার') ||
-            fullTextContext.contains('জমি দখল') ||
-            fullTextContext.contains('দখল') ||
-            fullTextContext.contains('উচ্ছেদ') ||
-            fullTextContext.contains('দেওয়ানি আদালত');
-
-      case DocumentType.land_mutation:
-        return fullTextContext.contains('নামজারি') ||
-            fullTextContext.contains('জমাভাগ') ||
-            fullTextContext.contains('mutation') ||
-            fullTextContext.contains('খারিজ');
-
-      case DocumentType.land_crime_complaint:
-        return fullTextContext.contains('অবৈধ মাটি') ||
-            fullTextContext.contains('টপসয়েল') ||
-            fullTextContext.contains('বালু উত্তোলন') ||
-            fullTextContext.contains('ভূমি অপরাধ');
-
-      case DocumentType.domestic_violence:
-        return fullTextContext.contains('যৌতুক') ||
-            fullTextContext.contains('নির্যাতন') ||
-            fullTextContext.contains('সহিংসতা') ||
-            fullTextContext.contains('শারীরিক নির্যাতন');
-
-      case DocumentType.family_maintenance:
-        return fullTextContext.contains('দেনমোহর') ||
-            fullTextContext.contains('ভরণপোষণ') ||
-            fullTextContext.contains('খোরপোশ') ||
-            fullTextContext.contains('পারিবারিক আদালত');
-    }
-  }
-
-  DocumentType? _detectStepDraftType(
-      ChecklistStep step, DocumentType primaryDocType) {
-    final text = step.text.toLowerCase();
-
-    // Check specific explicit authorities and remedies first
-    if (text.contains('চেক') ||
-        text.contains('cheque') ||
-        text.contains('ডিজঅনার') ||
-        text.contains('১৩৮ ধারা')) {
-      return DocumentType.cheque_dishonour;
-    }
-    if (text.contains('জামিন') ||
-        text.contains('bail') ||
-        text.contains('জামিনের আবেদন') ||
-        text.contains('৪৯৬') ||
-        text.contains('৪৯৭')) {
-      return DocumentType.bail_petition;
-    }
-    final isMereGdRef = text.contains('জিডি নম্বর') ||
-        text.contains('জিডির কপি') ||
-        text.contains('জিডি কপি') ||
-        text.contains('জিডি নং') ||
-        text.contains('gd number') ||
-        text.contains('gd copy') ||
-        text.contains('copy of gd') ||
-        text.contains('প্রমাণ হিসাবে') ||
-        text.contains('ফটো সংরক্ষণ') ||
-        text.contains('কপি সংরক্ষণ') ||
-        text.contains('সংরক্ষণ করুন') ||
-        text.contains('ব্যবহার করুন') ||
-        text.contains('ব্যবহার করে');
-
-    final isGdFilingAction = !isMereGdRef &&
-        (text.contains('জিডি ফাইল') ||
-            text.contains('জিডি দায়ের') ||
-            text.contains('জিডি দায়ের') ||
-            text.contains('জিডি দাখিল') ||
-            text.contains('জিডি করুন') ||
-            text.contains('অনলাইন জিডি') ||
-            text.contains('file a gd') ||
-            text.contains('lodge a gd') ||
-            text.contains('file a general diary') ||
-            text.contains('lodge a general diary') ||
-            ((text.contains('জিডি') ||
-                    text.contains('gd') ||
-                    text.contains('সাধারণ ডায়েরি') ||
-                    text.contains('সাধারণ ডায়েরি')) &&
-                (text.contains('করুন') ||
-                    text.contains('যান') ||
-                    text.contains('ফাইল') ||
-                    text.contains('দাখিল') ||
-                    text.contains('দায়ের') ||
-                    text.contains('lodge') ||
-                    text.contains('file') ||
-                    text.contains('register'))) ||
-            (text.contains('থানায়') &&
-                (text.contains('অভিযোগ দায়ের') ||
-                    text.contains('অভিযোগ দাখিল') ||
-                    text.contains('লিখিত অভিযোগ'))));
-
-    if (isGdFilingAction) {
-      return DocumentType.gd;
-    }
-    if (text.contains('dncrp') ||
-        text.contains('ভোক্তা অধিকার') ||
-        text.contains('ভোক্তা অধিদপ্তরে') ||
-        text.contains('জাতীয় ভোক্তা অধিকার')) {
-      return DocumentType.dncrp;
-    }
-    if (text.contains('dife') ||
-        text.contains('কলকারখানা') ||
-        text.contains('শ্রম আদালত') ||
-        text.contains('শ্রম পরিদর্শক') ||
-        text.contains('শ্রম অধিদপ্তর')) {
-      return DocumentType.dife;
-    }
-    if (text.contains('নামজারি') ||
-        text.contains('ই-নামজারি') ||
-        text.contains('mutation') ||
-        text.contains('জমাভাগ')) {
-      return DocumentType.land_mutation;
-    }
-    if (text.contains('দখল উদ্ধার') ||
-        text.contains('আরজি দাখিল') ||
-        text.contains('নিষেধাজ্ঞা') ||
-        text.contains('দেওয়ানি আদালত') ||
-        text.contains('দেওয়ানি মোকদ্দমা') ||
-        text.contains('অস্থায়ী নিষেধাজ্ঞা')) {
-      return DocumentType.possession_recovery;
-    }
-    if (text.contains('ইউএনও') ||
-        text.contains('সহকারী কমিশনার (ভূমি)') ||
-        text.contains('অবৈধ মাটি') ||
-        text.contains('ভূমি অপরাধ')) {
-      return DocumentType.land_crime_complaint;
-    }
-    if (text.contains('সুরক্ষা আদেশ') ||
-        text.contains('পারিবারিক সহিংসতা') ||
-        text.contains('নির্যাতন বন্ধ')) {
-      return DocumentType.domestic_violence;
-    }
-    if (text.contains('ভরণপোষণ') ||
-        text.contains('দেনমোহর') ||
-        text.contains('খোরপোশ দাবি')) {
-      return DocumentType.family_maintenance;
-    }
-
-    // Generic drafting cues
-    if (text.contains('খসড়া') ||
-        text.contains('আবেদন প্রস্তুত') ||
-        text.contains('দরখাস্ত দাখিল') ||
-        text.contains('লিখিত অভিযোগ') ||
-        text.contains('নোটিশ পাঠান') ||
-        text.contains('আরজি প্রস্তুত') ||
-        text.contains('ড্রাফট') ||
-        text.contains('draft')) {
-      return primaryDocType;
-    }
-
-    return null;
+  /// The server's draft title and description describe its own draft type; show them only when that is
+  /// the draft this card offers.
+  bool _serverOfferMatches(DocumentType type) {
+    final offer = widget.response.draftOffer?.documentType;
+    return offer != null && offer.trim().isNotEmpty && DocumentType.fromString(offer) == type;
   }
 
   String _getContextualDraftDescription(DocumentType type, bool isBangla) {
     switch (type) {
+      case DocumentType.board_certificate_correction:
+      case DocumentType.birth_registration_correction:
+      case DocumentType.nid_correction:
+        return isBangla ? type.shortDescBn : type.shortDescEn;
       case DocumentType.cheque_dishonour:
         return isBangla
             ? 'ব্যাংক চেক বাউন্স বা তহবিলের অপর্যাপ্ততার কারণে এনআই অ্যাক্টের ১৩৮ ধারা অনুযায়ী ৩০ দিনের মধ্যে টাকা পরিশোধের সংবিধিবদ্ধ আইনি নোটিশ।'
@@ -947,11 +540,8 @@ class _AnswerCardState extends State<AnswerCard> {
     // 2. Extract from problem summary & explanation if missing
     final understanding = widget.response.problemSummary?.understanding ?? '';
     final issue = widget.response.problemSummary?.identifiedIssue ?? '';
-    final meaning = widget.response.plainLanguageExplanation?.meaning ?? '';
     final whatToDo =
         widget.response.plainLanguageExplanation?.whatToDoNext ?? '';
-    final allText =
-        '$understanding $issue $meaning $whatToDo ${widget.response.explanation.map((e) => e.text).join(' ')}';
 
     // Chronology fallback
     if (!values.containsKey('chronology') || values['chronology']!.isEmpty) {
@@ -969,38 +559,19 @@ class _AnswerCardState extends State<AnswerCard> {
       }
     }
 
-    // Amount extraction
-    if (!values.containsKey('amount') || values['amount']!.isEmpty) {
-      final match = RegExp(r'(\d+[\d,]*(?:\.\d+)?)\s*(?:টাকা|টাকার|bdt|tk|\/-)',
-              caseSensitive: false)
-          .firstMatch(allText);
-      if (match != null) {
-        values['amount'] = '${match.group(1)} টাকা';
-      }
-    }
-
-    // Cheque number extraction
-    if (type == DocumentType.cheque_dishonour &&
-        (!values.containsKey('chequeNo') || values['chequeNo']!.isEmpty)) {
-      final match = RegExp(
-              r'(?:চেক\s*(?:নং|নম্বর)?|cheque\s*(?:no\.?)?)[:\s]*([a-zA-Z0-9\-_/]+)',
-              caseSensitive: false)
-          .firstMatch(allText);
-      if (match != null) {
-        values['chequeNo'] = match.group(1)!;
-      }
-    }
-
-    // Case number extraction
-    if (type == DocumentType.bail_petition &&
-        (!values.containsKey('caseNo') || values['caseNo']!.isEmpty)) {
-      final match = RegExp(
-              r'(?:মামলা\s*(?:নং|নম্বর)?|জিআর\s*(?:নং)?|case\s*(?:no\.?)?|gr\s*(?:no\.?)?)[:\s]*([a-zA-Z0-9\-_/]+)',
-              caseSensitive: false)
-          .firstMatch(allText);
-      if (match != null) {
-        values['caseNo'] = match.group(1)!;
-      }
+    // 3. Facts the citizen wrote in this conversation (name, phone, thana, amount, cheque / case number,
+    // certificate details …). Only their own messages are read, never the generated answer, so a fine or
+    // section number in the answer can never land in the draft. Missing fields stay empty.
+    final userMessages = [
+      ...widget.userMessages,
+      if ((widget.question ?? '').trim().isNotEmpty && (widget.userMessages.isEmpty || widget.userMessages.last != widget.question))
+        widget.question!,
+    ];
+    DraftFactExtractor.extract(userMessages, type).forEach((k, v) {
+      if ((values[k] ?? '').trim().isEmpty) values[k] = v;
+    });
+    if ((values['chronology'] ?? '').trim().isEmpty && userMessages.isNotEmpty) {
+      values['chronology'] = userMessages.join('\n');
     }
 
     // Application date default: today
@@ -1027,7 +598,8 @@ class _AnswerCardState extends State<AnswerCard> {
   }
 
   void _openDraftEditor(BuildContext context, [DocumentType? type]) {
-    final docType = type ?? _resolvePrimaryDraftType();
+    final docType = type ?? _contextDraftType();
+    if (docType == null) return;
     final prefilled = _buildPrefilledDraft(docType);
     Navigator.of(context).push(
       MaterialPageRoute(
@@ -1043,16 +615,12 @@ class _AnswerCardState extends State<AnswerCard> {
   @override
   Widget build(BuildContext context) {
     final notice = widget.response.serviceNotice;
-    final showGuidanceNote = widget.response.isGeneralGuidance &&
-        widget.response.outcome == Outcome.answered;
-    if (notice == null && !showGuidanceNote) return _buildCard(context);
+    if (notice == null) return _buildCard(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (notice != null)
-          ServiceNoticeBanner(notice: notice, isBangla: _isBangla),
-        if (showGuidanceNote) GeneralGuidanceNote(isBangla: _isBangla),
+        ServiceNoticeBanner(notice: notice, isBangla: _isBangla),
         _buildCard(context),
       ],
     );
@@ -1082,7 +650,8 @@ class _AnswerCardState extends State<AnswerCard> {
         decoration: BoxDecoration(
           color: isDark ? const Color(0xFF3B1E1E) : const Color(0xFFFFF0F0),
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.lightError.withValues(alpha: 0.5)),
+          border:
+              Border.all(color: AppColors.lightError.withValues(alpha: 0.5)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1168,9 +737,6 @@ class _AnswerCardState extends State<AnswerCard> {
     // 3. Unified Single Response Card (Everything in ONE cohesive flow)
     final displayMeaning = _getActiveMeaning();
     final displayWhatToDoNext = _getActiveWhatToDoNext();
-    final displayUnderstanding = _getActiveUnderstanding();
-    final displayHeading = _getActiveHeading();
-    final displayRights = _getActiveRights();
     final displayChecklist = _getActiveChecklist();
     final displayDraftTitle = _getActiveDraftTitle();
     final displayDraftDesc = _getActiveDraftDesc();
@@ -1184,8 +750,9 @@ class _AnswerCardState extends State<AnswerCard> {
     // Contextual Source Validation & Alignment:
     // If backend returned incongruent arrest/remand or arms guidelines due to generic default categories,
     // dynamically align sources with authoritative Bangladesh statutory provisions for the specific citizen situation.
-    final fullTextContext = ('${widget.response.plainLanguageExplanation?.meaning ?? ''} ${widget.response.problemSummary?.understanding ?? ''} ${widget.response.problemSummary?.identifiedIssue ?? ''}')
-        .toLowerCase();
+    final fullTextContext =
+        ('${widget.response.plainLanguageExplanation?.meaning ?? ''} ${widget.response.problemSummary?.understanding ?? ''} ${widget.response.problemSummary?.identifiedIssue ?? ''}')
+            .toLowerCase();
 
     final isSimOrTelecomIssue = fullTextContext.contains('সিম') ||
         RegExp(r'\bsims?\b').hasMatch(fullTextContext) ||
@@ -1200,19 +767,20 @@ class _AnswerCardState extends State<AnswerCard> {
         fullTextContext.contains('হয়রানি কল') ||
         fullTextContext.contains('হুমকি কল');
 
-    final isBlackmailOrExtortionIssue = fullTextContext.contains('ব্ল্যাকমেইল') ||
-        fullTextContext.contains('blackmail') ||
-        fullTextContext.contains('চাঁদাবাজি') ||
-        fullTextContext.contains('extortion') ||
-        fullTextContext.contains('ছবি দিয়ে') ||
-        fullTextContext.contains('গোপন ছবি') ||
-        fullTextContext.contains('ভিডিও দিয়ে') ||
-        fullTextContext.contains('ভাইরাল') ||
-        fullTextContext.contains('টাকা দাবি') ||
-        fullTextContext.contains('টাকা চাচ্ছে') ||
-        fullTextContext.contains('সাইবার পুলিশ') ||
-        fullTextContext.contains('লিগ্যাল এইড ১৬৪৩০') ||
-        fullTextContext.contains('লিগ্যাল এইড ১৬৬৯৯');
+    final isBlackmailOrExtortionIssue =
+        fullTextContext.contains('ব্ল্যাকমেইল') ||
+            fullTextContext.contains('blackmail') ||
+            fullTextContext.contains('চাঁদাবাজি') ||
+            fullTextContext.contains('extortion') ||
+            fullTextContext.contains('ছবি দিয়ে') ||
+            fullTextContext.contains('গোপন ছবি') ||
+            fullTextContext.contains('ভিডিও দিয়ে') ||
+            fullTextContext.contains('ভাইরাল') ||
+            fullTextContext.contains('টাকা দাবি') ||
+            fullTextContext.contains('টাকা চাচ্ছে') ||
+            fullTextContext.contains('সাইবার পুলিশ') ||
+            fullTextContext.contains('লিগ্যাল এইড ১৬৪৩০') ||
+            fullTextContext.contains('লিগ্যাল এইড ১৬৬৯৯');
 
     final hasIncongruentTelecomSources = allSourceIds.any((id) {
       final lower = id.toLowerCase();
@@ -1377,7 +945,9 @@ class _AnswerCardState extends State<AnswerCard> {
             fullTextContext.contains('থানায়');
         return !isTheftOrLost;
       }
-      if (lower.contains('blast') || lower.contains('remand') || lower.contains('arrest-54')) {
+      if (lower.contains('blast') ||
+          lower.contains('remand') ||
+          lower.contains('arrest-54')) {
         final isArrestContext = fullTextContext.contains('গ্রেপ্তার') ||
             fullTextContext.contains('আটক') ||
             fullTextContext.contains('রিমান্ড') ||
@@ -1425,92 +995,6 @@ class _AnswerCardState extends State<AnswerCard> {
               color: cardBorder.withValues(alpha: 0.65),
             ),
 
-            // The top of the answer: what this is about (a small topic line) and one plain sentence showing the
-            // problem was understood. No boxed panel and no law-name headline: the sections are under Sources.
-            Builder(
-              builder: (context) {
-                final issueTitle = _getActiveIssueTitle();
-                final hasIssueTitle = issueTitle != null &&
-                    issueTitle.trim().isNotEmpty &&
-                    issueTitle != 'আইনি পরামর্শ' &&
-                    issueTitle != 'Legal Advice' &&
-                    !_looksLikeCitation(issueTitle);
-                final hasUnderstanding = displayUnderstanding != null &&
-                    displayUnderstanding.trim().isNotEmpty &&
-                    displayUnderstanding.trim() != displayMeaning.trim() &&
-                    !displayMeaning.contains(displayUnderstanding.trim());
-                final showHeading = displayHeading != null &&
-                    displayHeading.trim().isNotEmpty &&
-                    displayHeading != 'আইনি পরামর্শ' &&
-                    displayHeading != 'Legal Advice' &&
-                    !displayMeaning.startsWith(displayHeading.trim()) &&
-                    !_looksLikeCitation(displayHeading) &&
-                    displayHeading.trim().toLowerCase() != (issueTitle ?? '').trim().toLowerCase();
-                final topic = hasIssueTitle ? issueTitle : null;
-                if (topic == null && !hasUnderstanding && !showHeading) return const SizedBox.shrink();
-
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (topic != null)
-                        Row(
-                          children: [
-                            Container(
-                              width: 4,
-                              height: 18,
-                              decoration: BoxDecoration(
-                                color: bronzePrimary,
-                                borderRadius: BorderRadius.circular(2),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                topic,
-                                style: GoogleFonts.anekBangla(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                  height: 1.3,
-                                  color: isDark
-                                      ? const Color(0xFFE2B872)
-                                      : const Color(0xFF6B4E1B),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      if (hasUnderstanding) ...[
-                        if (topic != null) const SizedBox(height: 6),
-                        Text(
-                          displayUnderstanding,
-                          style: GoogleFonts.hindSiliguri(
-                            fontSize: 14.5,
-                            height: 1.55,
-                            fontStyle: FontStyle.italic,
-                            fontWeight: FontWeight.w500,
-                            color: secondaryTextColor,
-                          ),
-                        ),
-                      ],
-                      if (showHeading) ...[
-                        const SizedBox(height: 10),
-                        Text(
-                          displayHeading,
-                          style: GoogleFonts.anekBangla(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: textColor,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                );
-              },
-            ),
-
             _buildLegalRichText(
               text: _isTypingComplete
                   ? displayMeaning
@@ -1523,9 +1007,8 @@ class _AnswerCardState extends State<AnswerCard> {
                 fontWeight: FontWeight.w500,
                 height: 1.68,
                 letterSpacing: 0.1,
-                color: isDark
-                    ? const Color(0xFFF7F5F0)
-                    : const Color(0xFF1E1A17),
+                color:
+                    isDark ? const Color(0xFFF7F5F0) : const Color(0xFF1E1A17),
               ),
               boldStyle: GoogleFonts.hindSiliguri(
                 fontSize: _isBangla ? 16.0 : 15.5,
@@ -1542,58 +1025,6 @@ class _AnswerCardState extends State<AnswerCard> {
               secondChild: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Where to go and the time limit, as two small facts.
-                  if (allSourceIds.isNotEmpty && _keyFacts(displayRights).isNotEmpty) ...[
-                    const SizedBox(height: 14),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final f in _keyFacts(displayRights))
-                          _factChip(f.$1, f.$2, f.$3, isDark, bronzePrimary, textColor),
-                      ],
-                    ),
-                  ],
-
-                  // Citizen Rights & Legal Protections (plain-language items only)
-                  if (_plainRights(displayRights).isNotEmpty) ...[
-                    const SizedBox(height: 18),
-                    _sectionLabel(
-                      _isBangla ? 'আপনার অধিকার ও উপায়' : 'Your rights and options',
-                      Icons.verified_user_outlined,
-                      bronzePrimary,
-                    ),
-                    const SizedBox(height: 8),
-                    ..._plainRights(displayRights).map(
-                      (right) => Padding(
-                        padding: const EdgeInsets.only(bottom: 8.0),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 8, left: 4, right: 10),
-                              child: Container(
-                                width: 6,
-                                height: 6,
-                                decoration: BoxDecoration(color: bronzePrimary, shape: BoxShape.circle),
-                              ),
-                            ),
-                            Expanded(
-                              child: Text(
-                                right,
-                                style: TextStyle(
-                                  fontSize: 14.5,
-                                  height: 1.55,
-                                  color: textColor,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-
                   // Collapsible Dropdown for Statutory Sources & Gazette Sections
                   if (allSourceIds.isNotEmpty) ...[
                     const SizedBox(height: 16),
@@ -1605,7 +1036,8 @@ class _AnswerCardState extends State<AnswerCard> {
                         constraints: const BoxConstraints(minHeight: 48),
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 12),
-                        decoration: _tileDecoration(isDark, bronzePrimary, _sourcesExpanded),
+                        decoration: _tileDecoration(
+                            isDark, bronzePrimary, _sourcesExpanded),
                         child: Row(
                           children: [
                             Icon(Icons.menu_book_rounded,
@@ -1679,7 +1111,8 @@ class _AnswerCardState extends State<AnswerCard> {
                   ],
 
                   // Immediate Action Callout Banner
-                  if (displayWhatToDoNext.isNotEmpty && displayChecklist.isEmpty) ...[
+                  if (displayWhatToDoNext.isNotEmpty &&
+                      displayChecklist.isEmpty) ...[
                     const SizedBox(height: 12),
                     Container(
                       padding: const EdgeInsets.symmetric(
@@ -1689,8 +1122,8 @@ class _AnswerCardState extends State<AnswerCard> {
                             ? const Color(0xFF332A1C)
                             : const Color(0xFFFBF4E7),
                         borderRadius: BorderRadius.circular(10),
-                        border:
-                            Border.all(color: bronzePrimary.withValues(alpha: 0.35)),
+                        border: Border.all(
+                            color: bronzePrimary.withValues(alpha: 0.35)),
                       ),
                       child: Row(
                         children: [
@@ -1725,7 +1158,8 @@ class _AnswerCardState extends State<AnswerCard> {
                         constraints: const BoxConstraints(minHeight: 48),
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 12),
-                        decoration: _tileDecoration(isDark, bronzePrimary, _checklistExpanded),
+                        decoration: _tileDecoration(
+                            isDark, bronzePrimary, _checklistExpanded),
                         child: Row(
                           children: [
                             Icon(Icons.checklist_rounded,
@@ -1826,30 +1260,22 @@ class _AnswerCardState extends State<AnswerCard> {
                       const SizedBox(height: 10),
                       Builder(
                         builder: (context) {
-                          final primaryDraftType = _resolvePrimaryDraftType();
-                          final isDraftWarranted = _isDraftWarrantedForContext(primaryDraftType, fullTextContext);
-                          final hasAllowedDraft =
-                              (widget.response.allowedDraftOptions.isNotEmpty ||
-                                      widget.response.draftOffer != null) &&
-                                  isDraftWarranted;
-                          final assignedDraftTypes = <DocumentType>{};
+                          final contextDraft = _contextDraftType();
+                          var draftStepAssigned = false;
 
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: displayChecklist.asMap().entries.map((entry) {
+                            children:
+                                displayChecklist.asMap().entries.map((entry) {
                               final index = entry.key;
                               final step = entry.value;
-                              var stepDraftType = hasAllowedDraft
-                                  ? _detectStepDraftType(step, primaryDraftType)
-                                  : null;
-
-                              // Only show draft CTA on at most one step per document type to avoid redundant button flooding
-                              if (stepDraftType != null) {
-                                if (assignedDraftTypes.contains(stepDraftType)) {
-                                  stepDraftType = null;
-                                } else {
-                                  assignedDraftTypes.add(stepDraftType);
-                                }
+                              // The draft button sits on the one step that is the filing action.
+                              DocumentType? stepDraftType;
+                              if (contextDraft != null &&
+                                  !draftStepAssigned &&
+                                  DraftContext.stepFiles(contextDraft, step.text)) {
+                                stepDraftType = contextDraft;
+                                draftStepAssigned = true;
                               }
 
                               return ChecklistStepTile(
@@ -1858,12 +1284,13 @@ class _AnswerCardState extends State<AnswerCard> {
                                 stepNumber: index + 1,
                                 onToggle: (_) => _toggleChecklistStep(step.id),
                                 onDraft: stepDraftType != null
-                                    ? () => _openDraftEditor(context, stepDraftType!)
+                                    ? () => _openDraftEditor(
+                                        context, stepDraftType!)
                                     : null,
                                 draftLabel: stepDraftType != null
                                     ? (_isBangla
                                         ? 'খসড়া প্রস্তুত করুন (${stepDraftType.categoryLabelBn})'
-                                        : 'Prepare Draft (${stepDraftType.name.toUpperCase()})')
+                                        : 'Prepare draft: ${stepDraftType.titleEn}')
                                     : null,
                               );
                             }).toList(),
@@ -1875,18 +1302,17 @@ class _AnswerCardState extends State<AnswerCard> {
 
                   // Formal Draft Preparation Section (Contextual Legal Draft)
                   // Only offer draft when permitted by backend AND genuinely warranted by the citizen's context
-                  if ((widget.response.allowedDraftOptions.isNotEmpty ||
-                          widget.response.draftOffer != null) &&
-                      _isDraftWarrantedForContext(_resolvePrimaryDraftType(), fullTextContext)) ...[
+                  if (_contextDraftType() != null) ...[
                     Builder(
                       builder: (context) {
-                        final primaryDraftType = _resolvePrimaryDraftType();
-                        final effectiveDraftTitle = displayDraftTitle.isNotEmpty
+                        final primaryDraftType = _contextDraftType()!;
+                        final offerMatches = _serverOfferMatches(primaryDraftType);
+                        final effectiveDraftTitle = offerMatches && displayDraftTitle.isNotEmpty
                             ? displayDraftTitle
                             : (_isBangla
-                                ? '${primaryDraftType.categoryLabelBn} সংক্রান্ত আনুষ্ঠানিক আবেদনপত্র'
-                                : 'Formal Legal Draft (${primaryDraftType.name.toUpperCase()})');
-                        final effectiveDraftDesc = displayDraftDesc.isNotEmpty
+                                ? primaryDraftType.titleBn
+                                : primaryDraftType.titleEn);
+                        final effectiveDraftDesc = offerMatches && displayDraftDesc.isNotEmpty
                             ? displayDraftDesc
                             : _getContextualDraftDescription(
                                 primaryDraftType, _isBangla);
@@ -1937,7 +1363,8 @@ class _AnswerCardState extends State<AnswerCard> {
                                       padding: const EdgeInsets.all(6),
                                       margin: const EdgeInsets.only(top: 2),
                                       decoration: BoxDecoration(
-                                        color: bronzePrimary.withValues(alpha: 0.15),
+                                        color: bronzePrimary.withValues(
+                                            alpha: 0.15),
                                         shape: BoxShape.circle,
                                       ),
                                       child: Icon(
@@ -1976,14 +1403,16 @@ class _AnswerCardState extends State<AnswerCard> {
                                   child: FilledButton.icon(
                                     style: FilledButton.styleFrom(
                                       backgroundColor: bronzePrimary,
-                                      foregroundColor: isDark ? const Color(0xFF1A1612) : Colors.white,
+                                      foregroundColor: isDark
+                                          ? const Color(0xFF1A1612)
+                                          : Colors.white,
                                       minimumSize: const Size.fromHeight(48),
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                     ),
-                                    icon:
-                                        const Icon(Icons.edit_document, size: 17),
+                                    icon: const Icon(Icons.edit_document,
+                                        size: 17),
                                     label: Text(
                                       _isBangla
                                           ? 'খসড়া তৈরি করুন'
@@ -2018,9 +1447,13 @@ class _AnswerCardState extends State<AnswerCard> {
                             ? (_isBangla
                                 ? '— MyLaws · অফলাইন সংবিধিবদ্ধ আইনি ধারা দ্বারা যাচাইকৃত'
                                 : '— MyLaws · Verified by offline statutory pack')
-                            : (_isBangla
-                                ? '— MyLaws · ১২০০+ গেজেট ও সংবিধিবদ্ধ ধারা দ্বারা যাচাইকৃত'
-                                : '— MyLaws · Verified against Bangladesh Code statutory provisions'),
+                            : widget.response.isGeneralGuidance
+                                ? (_isBangla
+                                    ? '— MyLaws · সাধারণ দিকনির্দেশনা; এ বিষয়ে নির্দিষ্ট আইনের ধারা মেলেনি'
+                                    : '— MyLaws · General guidance; no specific law section matched this question')
+                                : (_isBangla
+                                    ? '— MyLaws · ১২০০+ গেজেট ও সংবিধিবদ্ধ ধারা দ্বারা যাচাইকৃত'
+                                    : '— MyLaws · Verified against Bangladesh Code statutory provisions'),
                     style: TextStyle(
                       fontSize: 11,
                       fontStyle: FontStyle.italic,
@@ -2040,93 +1473,12 @@ class _AnswerCardState extends State<AnswerCard> {
     );
   }
 
-  /// A heading that is only a law's name and section ("Land Reform Act, 2023 (Section 5)") is not a
-  /// helpful headline for a citizen, and it may name a law the answer does not rest on; the sections are
-  /// listed under Sources instead.
-  static bool _looksLikeCitation(String heading) {
-    final h = _bnNfc(heading.toLowerCase());
-    final namesLaw = RegExp(r'আইন|অধ্যাদেশ|নির্দেশিকা|বিধিমালা|নীতিমালা|সংবিধান|\b(act|ordinance|code|rules|regulations?|guidelines?|constitution)\b')
-        .hasMatch(h);
-    final namesSection = RegExp(r'section|clause|article|\brule\b|ধারা|অনুচ্ছেদ|বিধি|\bs\.\s?\d|[0-9০-৯]{4}|\([^)]*[0-9০-৯][^)]*\)')
-        .hasMatch(h);
-    return namesLaw && namesSection;
-  }
-
-  /// The same Bangla letter can arrive as one code point (য় U+09DF) or as letter + nukta (য + U+09BC), and the
-  /// server and this file do not always agree. Filters compare both sides in the one-code-point form.
-  static String _bnNfc(String s) => s
-      .replaceAll('\u09AF\u09BC', '\u09DF')
-      .replaceAll('\u09A1\u09BC', '\u09DC')
-      .replaceAll('\u09A2\u09BC', '\u09DD');
-
-  static final RegExp _citationRight = RegExp(_bnNfc(
-      r'^(সংশ্লিষ্ট বিধান|Related|আবেদন/বিচার ফোরাম|Competent Forum|আইনি সময়সীমা|Statutory Deadline)\s*:|'
-      r'অনুযায়ী প্রযোজ্য আইনি প্রতিকার ও সুরক্ষার অধিকার|^Statutory protection under'));
-
-  /// Rights written for a citizen. Generated lines that only name a section ("সংশ্লিষ্ট বিধান: … (Section 18)")
-  /// are left out: the sections are listed under Sources.
-  static List<String> _plainRights(List<String> rights) =>
-      rights.where((r) => !_citationRight.hasMatch(_bnNfc(r.trim()))).toList();
-
-  static final RegExp _keyFactLine =
-      RegExp(_bnNfc(r'^(আবেদন/বিচার ফোরাম|Competent Forum|আইনি সময়সীমা|Statutory Deadline)\s*:\s*(.+)$'));
-
-  /// "Where to go" and "time limit" from the generated rights, as (icon, label, value).
-  List<(IconData, String, String)> _keyFacts(List<String> rights) {
-    final out = <(IconData, String, String)>[];
-    for (final r in rights) {
-      final m = _keyFactLine.firstMatch(_bnNfc(r.trim()));
-      if (m == null) continue;
-      final isForum = m.group(1)!.contains('ফোরাম') || m.group(1)!.contains('Forum');
-      out.add((
-        isForum ? Icons.place_outlined : Icons.schedule_rounded,
-        isForum ? (_isBangla ? 'কোথায় যাবেন' : 'Where to go') : (_isBangla ? 'সময়সীমা' : 'Time limit'),
-        m.group(2)!.trim(),
-      ));
-    }
-    return out;
-  }
-
-  static Widget _factChip(IconData icon, String label, String value, bool isDark, Color accent, Color textColor) =>
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-        decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF25201B) : const Color(0xFFF6F0E4),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 15, color: accent),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text.rich(
-                TextSpan(children: [
-                  TextSpan(text: '$label: ', style: TextStyle(fontWeight: FontWeight.w700, color: accent)),
-                  TextSpan(text: value, style: TextStyle(color: textColor)),
-                ]),
-                style: const TextStyle(fontSize: 12.5, height: 1.35),
-              ),
-            ),
-          ],
-        ),
-      );
-
-  static Widget _sectionLabel(String text, IconData icon, Color color) => Row(
-        children: [
-          Icon(icon, size: 16, color: color),
-          const SizedBox(width: 6),
-          Text(
-            text,
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color),
-          ),
-        ],
-      );
-
-  static BoxDecoration _tileDecoration(bool isDark, Color accent, bool open) => BoxDecoration(
+  static BoxDecoration _tileDecoration(bool isDark, Color accent, bool open) =>
+      BoxDecoration(
         color: isDark ? const Color(0xFF25201B) : const Color(0xFFF6F0E4),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: accent.withValues(alpha: open ? 0.45 : 0.14), width: 1),
+        border: Border.all(
+            color: accent.withValues(alpha: open ? 0.45 : 0.14), width: 1),
       );
 
   // =========================================================================
@@ -2242,9 +1594,7 @@ class _AnswerCardState extends State<AnswerCard> {
                             ),
                             const SizedBox(width: 3),
                             Text(
-                              _isBangla
-                                  ? 'ফোনের এআই'
-                                  : 'On-phone AI',
+                              _isBangla ? 'ফোনের এআই' : 'On-phone AI',
                               style: TextStyle(
                                 fontSize: 11,
                                 color: bronzePrimary,
@@ -2266,14 +1616,33 @@ class _AnswerCardState extends State<AnswerCard> {
                             ),
                             const SizedBox(width: 3),
                             Text(
-                              _isBangla
-                                  ? 'অফলাইন ডেটাবেজ'
-                                  : 'Offline Database',
+                              _isBangla ? 'অফলাইন ডেটাবেজ' : 'Offline Database',
                               style: TextStyle(
                                 fontSize: 11,
                                 color: bronzePrimary,
                                 fontWeight: FontWeight.w700,
                               ),
+                            ),
+                          ],
+                        );
+                      }
+
+                      // No verified law section matched: say so quietly instead of claiming "Verified".
+                      if (widget.response.isGeneralGuidance) {
+                        return Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.info_outline_rounded,
+                                size: 12, color: secondaryTextColor),
+                            const SizedBox(width: 3),
+                            Text(
+                              _isBangla
+                                  ? 'সাধারণ নির্দেশনা'
+                                  : 'General guidance',
+                              style: TextStyle(
+                                  fontSize: 11,
+                                  color: secondaryTextColor,
+                                  fontWeight: FontWeight.w600),
                             ),
                           ],
                         );
@@ -2342,7 +1711,8 @@ class _AnswerCardState extends State<AnswerCard> {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.12),
+                          color: Colors.black
+                              .withValues(alpha: isDark ? 0.25 : 0.12),
                           blurRadius: 4,
                           offset: const Offset(0, 1.5),
                         ),
@@ -2366,9 +1736,8 @@ class _AnswerCardState extends State<AnswerCard> {
                           Icon(
                             Icons.translate_rounded,
                             size: 14,
-                            color: isDark
-                                ? const Color(0xFF18181B)
-                                : Colors.white,
+                            color:
+                                isDark ? const Color(0xFF18181B) : Colors.white,
                           ),
                         const SizedBox(width: 5),
                         Text(
@@ -2379,9 +1748,8 @@ class _AnswerCardState extends State<AnswerCard> {
                             fontSize: 11.5,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.2,
-                            color: isDark
-                                ? const Color(0xFF18181B)
-                                : Colors.white,
+                            color:
+                                isDark ? const Color(0xFF18181B) : Colors.white,
                           ),
                         ),
                       ],
@@ -2453,7 +1821,8 @@ class _AnswerCardState extends State<AnswerCard> {
               spans.last.text?.endsWith('\n\n') != true &&
               spans.last.text?.endsWith('\n') != true) {
             spans.add(const TextSpan(text: '\n\n'));
-          } else if (spans.isNotEmpty && spans.last.text?.endsWith('\n') == true) {
+          } else if (spans.isNotEmpty &&
+              spans.last.text?.endsWith('\n') == true) {
             spans.add(const TextSpan(text: '\n'));
           }
           spans.add(TextSpan(text: headingText, style: headingStyle));
@@ -2472,7 +1841,8 @@ class _AnswerCardState extends State<AnswerCard> {
           final endsWithBreak = spans.last.text?.endsWith('\n') == true;
           spans.add(TextSpan(
             text: endsWithBreak ? '\n' : '\n\n',
-            style: baseStyle.copyWith(fontSize: (baseStyle.fontSize ?? 15) * 0.6, height: 1.0),
+            style: baseStyle.copyWith(
+                fontSize: (baseStyle.fontSize ?? 15) * 0.6, height: 1.0),
           ));
           paragraphGap = true;
         }
@@ -2579,7 +1949,8 @@ class _AnswerCardState extends State<AnswerCard> {
     final escaped = keywords.map(RegExp.escape).join('|');
     // A keyword ends at a word end: 'Section 5' must not light up half of 'Section 54', and a Bangla word
     // with a vowel sign after it ('আদালতে') is not split (that breaks the glyph).
-    final pattern = RegExp('($escaped)(?![0-9A-Za-zঀ-৿])', caseSensitive: false);
+    final pattern =
+        RegExp('($escaped)(?![0-9A-Za-zঀ-৿])', caseSensitive: false);
 
     final result = <TextSpan>[];
     int lastIndex = 0;

@@ -313,15 +313,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get translateNeedsInternet =>
-      'This answer could not be shown in Bangla without the internet. Connect and tap again.';
+      'This answer could not be shown in Bangla right now. Check that you are online and signed in, then tap again.';
 
   @override
   String get translateNeedsInternetToEnglish =>
-      'This answer could not be shown in English without the internet. Connect and tap again.';
+      'This answer could not be shown in English right now. Check that you are online and signed in, then tap again.';
 
   @override
   String get modelTesterPreviewNotice =>
-      'Tester preview: this model has not passed the full benchmark yet. It runs only on your phone; every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Please report anything wrong.';
+      'Beta model for capable phones (6 GB+ RAM). It runs only on your phone and is still being tested: every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Future updates will add a Lightweight model for more phones and a Pro model for the most capable ones. Please report anything wrong.';
 
   @override
   String get thinkingOfflineLoading => 'Starting the AI on your phone';

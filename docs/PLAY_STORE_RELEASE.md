@@ -45,7 +45,7 @@ Written 2026-12-06 for app version 1.2.0 (versionCode 4).
    keyPassword=...
    ```
 
-3. **Let the build use it.** This change is not made yet; it is the one code change needed. It is safe to make now, because without `key.properties` the build falls back to the debug key as today. In `android/app/build.gradle`:
+3. **Let the build use it.** Done in 1.2.1 (2026-12-09): with `key.properties` present the release build is signed with the upload key; without it, it falls back to the debug key. In `android/app/build.gradle`:
    ```groovy
    def keystoreProperties = new Properties()
    def keystorePropertiesFile = rootProject.file('key.properties')

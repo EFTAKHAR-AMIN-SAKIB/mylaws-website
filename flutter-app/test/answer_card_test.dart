@@ -10,6 +10,7 @@ import 'package:mylaws/domain/models/answer_response.dart';
 import 'package:mylaws/domain/models/checklist_step.dart';
 import 'package:mylaws/domain/models/claim.dart';
 import 'package:mylaws/domain/models/fact.dart';
+import 'package:mylaws/data/remote/answer_regenerator.dart';
 import 'package:mylaws/features/answer/answer_card.dart';
 import 'package:mylaws/features/checklist/checklist_step_tile.dart';
 
@@ -145,7 +146,7 @@ void main() {
     });
 
     testWidgets(
-        'Renders simple plain explanation, citizen rights, and immediate callout directly in one unified body',
+        'Renders the main explanation only: no understood sentence, headline or rights list',
         (tester) async {
       await tester.pumpWidget(
         ProviderScope(
@@ -163,15 +164,15 @@ void main() {
         ),
       );
 
-      // Understanding intro
-      expect(find.text(sampleAnswer.problemSummary!.understanding),
-          findsOneWidget);
-
-      // Plain language explanation heading & content
-      if (sampleAnswer.plainLanguageExplanation?.heading != null) {
-        expect(find.text(sampleAnswer.plainLanguageExplanation!.heading!),
-            findsOneWidget);
+      await tester.pumpAndSettle();
+      // Removed 2026-12-08 at the user's request: the understood sentence, the headline and the rights list.
+      expect(find.text(sampleAnswer.problemSummary!.understanding), findsNothing);
+      final heading = sampleAnswer.plainLanguageExplanation?.heading;
+      if (heading != null && heading.isNotEmpty) {
+        expect(find.text(heading), findsNothing);
       }
+      expect(find.text('আপনার অধিকার ও উপায়'), findsNothing);
+      expect(find.text(sampleAnswer.plainLanguageExplanation!.meaning, findRichText: true), findsOneWidget);
 
       // The "what to do next" callout repeats the first checklist step, so it is shown only when there is
       // no checklist (Phase B: no repeated summaries).
@@ -411,11 +412,16 @@ void main() {
         ProviderScope(
           child: MaterialApp(
             theme: AppTheme.lightTheme,
-            home: const Scaffold(
+            home: Scaffold(
               body: SingleChildScrollView(
                 child: AnswerCard(
                   response: englishAnswer,
                   isBangla: false,
+                  // The faithful translation the server returns (no translation, no switch).
+                  onRegenerate: (toBangla) async => const RegeneratedAnswer(
+                    meaning: 'সংবিধিবদ্ধ আইনে নকল পণ্য বিক্রি কঠোরভাবে নিষিদ্ধ।',
+                    whatToDoNext: 'কেনার রসিদ সংগ্রহ করুন এবং ৩০ দিনের মধ্যে অভিযোগ করুন।',
+                  ),
                 ),
               ),
             ),

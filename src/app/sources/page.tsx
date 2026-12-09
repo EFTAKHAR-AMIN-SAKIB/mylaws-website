@@ -164,7 +164,7 @@ export default function SourcesPage() {
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 active-press whitespace-nowrap ${
                   selectedCategory === c.id
                     ? 'bg-accent-light text-surface-light dark:bg-accent-dark dark:text-bg-dark font-semibold'
-                    : 'bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-secondary-light dark:text-secondary-dark hover:border-accent-light dark:hover:border-accent-dark'
+                    : 'hover-brown bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-secondary-light dark:text-secondary-dark'
                 }`}
               >
                 {c.label}
@@ -215,7 +215,15 @@ export default function SourcesPage() {
             <div
               key={p.id}
               onClick={() => setActiveSourceId(p.id)}
-              className="p-5 rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark hover:border-accent-light/50 dark:hover:border-accent-dark/50 transition-all cursor-pointer flex flex-col justify-between space-y-4 shadow-sm"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActiveSourceId(p.id);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              className="hover-brown p-5 rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark hover:border-accent-light/50 dark:hover:border-accent-dark/50 transition-all cursor-pointer flex flex-col justify-between space-y-4 shadow-sm"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs text-accent-light dark:text-accent-dark font-medium">
