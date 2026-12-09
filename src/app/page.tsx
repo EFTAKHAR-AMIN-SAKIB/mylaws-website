@@ -391,11 +391,18 @@ export default function HomePage() {
 
                     <Link
                       href="/download"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-light bg-surface-cardLight px-4 py-2 text-xs tracking-wider text-primary-light hover:border-accent-light hover:text-accent-light transition-all shadow-2xs active-press"
+                      className="glassy-action-btn glassy-delay group inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold tracking-wider transition-all shadow-sm hover:scale-[1.02] active:scale-95"
+                      title={t('অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করুন', 'Download Android App (APK)')}
                     >
-                      <Smartphone className="h-4 w-4 text-accent-light" />
-                      <span className={lang === 'bn' ? 'font-hind font-semibold text-xs' : 'font-cinzel text-xs'}>
-                        {t('অফলাইন অ্যাপ', 'OFFLINE APP')}
+                      <span className="glassy-shimmer-beam" aria-hidden="true" />
+                      <span className="relative z-10 flex items-center gap-1.5">
+                        <Smartphone className="h-4 w-4 text-accent-light group-hover:scale-110 transition-transform shrink-0" />
+                        <span className={lang === 'bn' ? 'font-hind font-bold text-xs text-primary-light' : 'font-cinzel font-bold text-xs text-primary-light'}>
+                          {t('অফলাইন অ্যাপ', 'GET APP')}
+                        </span>
+                        <span className="ml-0.5 rounded px-1.5 py-0.5 text-[10px] font-bold tracking-tight bg-black text-white shadow-2xs">
+                          APK
+                        </span>
                       </span>
                     </Link>
                   </div>
@@ -986,36 +993,110 @@ export default function HomePage() {
         )}
 
         {/* ========================================================
-            LEGAL HELP: free government legal aid (no individual lawyer listings)
+            LEGAL HELP: handcrafted scratch-pad margin note (not a section card)
             ======================================================== */}
-        <section className="section-brown py-8 sm:py-14 border-b border-[#D3BF9F]">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-4">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#231F1C] tracking-tight leading-tight">
-              {t('আইনজীবী দরকার, কিন্তু টাকা নেই?', "Need a lawyer but can't afford one?")}
-            </h2>
-            <p className="text-sm text-[#3F362C] leading-relaxed font-hind">
-              {t(
-                'সরকারিভাবে ফ্রি আইনজীবী পাওয়া যায়। ১৬৬৯৯ নম্বরে ফোন করুন, অথবা আপনার জেলা জজ আদালতের লিগ্যাল এইড অফিসে যান।',
-                'You can get a free government lawyer. Call 16699, or go to the legal aid office at your district judge court.'
-              )}
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="tel:16699"
-                className="bracket-btn text-xs font-bold tracking-wider py-2.5 px-6 shadow-sm active-press inline-flex items-center gap-2"
-              >
-                <span>{t('১৬৬৯৯ নম্বরে কল করুন', 'Call 16699')}</span>
-              </a>
-              <Link
-                href="/lawyers"
-                className="text-xs font-anek font-semibold text-[#5C3F17] hover:underline inline-flex items-center gap-1"
-              >
-                <span>{t('কোথায় যাবেন, ধাপে ধাপে', 'Where to go, step by step')}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+        <div className="my-10 sm:my-14 mx-auto max-w-2xl px-5 sm:px-6">
+          <aside
+            aria-label={t('সরকারি আইনি সহায়তা নোট', 'Free Legal Aid Note')}
+            className="scratch-note-pad relative mx-auto border border-[#DEC9A2] rounded-xs rounded-br-[26px] pl-12 pr-5 pt-7 pb-6 sm:pl-14 sm:pr-7 sm:pt-8 sm:pb-7 sm:-rotate-[0.75deg] hover:rotate-0 transition-transform duration-300"
+          >
+            {/* Masking tape strip pinning the scratch note */}
+            <div
+              aria-hidden="true"
+              className="scratch-note-tape pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 h-5 w-24 -rotate-2 rounded-[2px] border border-[#C9B387]/50"
+            />
+
+            {/* Folded bottom-right dog-ear corner */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 right-0 h-6 w-6 bg-gradient-to-tl from-[#D5BE94] via-[#EFE0C1] to-transparent rounded-tl-md shadow-[-2px_-2px_5px_rgba(46,33,22,0.08)]"
+            />
+
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+              <div className="space-y-2.5 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-cinzel text-[11px] font-bold tracking-widest uppercase text-[#8A3B28]">
+                    {t('আইনি সহায়তা নোট', 'MARGIN NOTE · FREE LEGAL AID')}
+                  </span>
+                  <span className="inline-flex items-center rounded-full border border-dashed border-[#825A23]/60 px-2 py-0.5 font-mono text-[11px] font-bold text-[#5C3F17] -rotate-1">
+                    {t('১৬৬৯৯', '16699')}
+                  </span>
+                </div>
+
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#1F1A15] leading-snug">
+                  {lang === 'bn' ? (
+                    <>
+                      <span>আইনজীবী দরকার, </span>
+                      <span className="relative inline-block font-bold text-[#5C3F17] pb-1">
+                        <span>কিন্তু টাকা নেই?</span>
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 220 12"
+                          preserveAspectRatio="none"
+                          className="pointer-events-none absolute left-0 -bottom-0.5 w-full h-2.5 text-[#8A3B28]"
+                        >
+                          <path
+                            d="M2,8 Q58,2 112,7 T218,5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.6"
+                            strokeLinecap="round"
+                            className="scratch-ink-draw"
+                          />
+                        </svg>
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Need a lawyer </span>
+                      <span className="relative inline-block italic font-extrabold text-[#5C3F17] pb-1">
+                        <span>but can&apos;t afford one?</span>
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 240 12"
+                          preserveAspectRatio="none"
+                          className="pointer-events-none absolute left-0 -bottom-0.5 w-full h-2.5 text-[#8A3B28]"
+                        >
+                          <path
+                            d="M2,9 Q65,2 125,7 T238,4"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            className="scratch-ink-draw"
+                          />
+                        </svg>
+                      </span>
+                    </>
+                  )}
+                </h2>
+
+                <p className="text-xs sm:text-sm text-[#3A3025] leading-relaxed font-hind max-w-lg">
+                  {t(
+                    'সরকারিভাবে ফ্রি আইনজীবী পাওয়া যায়। ১৬৬৯৯ নম্বরে ফোন করুন, অথবা আপনার জেলা জজ আদালতের লিগ্যাল এইড অফিসে যান।',
+                    'You can get a free government lawyer. Call 16699, or visit the legal aid office at your district judge court.'
+                  )}
+                </p>
+              </div>
+
+              <div className="flex flex-row sm:flex-col items-center sm:items-end gap-3 shrink-0">
+                <a
+                  href="tel:16699"
+                  className="inline-flex items-center gap-1.5 rounded-md border-2 border-[#5C3F17] bg-[#5C3F17] hover:bg-[#3F2A0E] text-[#FFF9E6] text-xs font-bold tracking-wider py-2 px-4 shadow-xs transition-all active:scale-95 whitespace-nowrap"
+                >
+                  <span>{t('১৬৬৯৯-এ কল করুন', 'Call 16699')}</span>
+                </a>
+                <Link
+                  href="/lawyers"
+                  className="text-xs font-anek font-bold text-[#6E3524] hover:text-[#3D1B11] underline decoration-dashed underline-offset-4 inline-flex items-center gap-1 whitespace-nowrap"
+                >
+                  <span>{t('কোথায় যাবেন, ধাপে ধাপে', 'Where to go, step by step')}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
-          </div>
-        </section>
+          </aside>
+        </div>
 
         {/* ========================================================
             HIGH-CONVERSION CLOSING CALL-TO-ACTION

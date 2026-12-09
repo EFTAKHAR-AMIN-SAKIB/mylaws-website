@@ -196,23 +196,7 @@ export function Header() {
 
         {/* Right Section: Desktop Controls */}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
-          {/* 1. Offline App Download */}
-          <Link
-            href="/download"
-            className="glassy-action-btn glassy-delay group hidden xl:flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg font-cinzel font-bold tracking-wider uppercase transition-all cursor-pointer shadow-sm hover:scale-[1.02] active:scale-95"
-            title={t(`অ্যান্ড্রয়েড অ্যাপ (v${toBanglaNum(appVersion)} প্রিভিউ এপিকে, ডিবাগ-স্বাক্ষরিত)`, `Download Android App (v${appVersion} preview APK, debug-signed)`)}
-          >
-            <span className="glassy-shimmer-beam" aria-hidden="true" />
-            <span className="relative z-10 flex items-center gap-1.5">
-              <Smartphone className="h-3.5 w-3.5 text-zinc-800 group-hover:scale-110 transition-transform shrink-0" />
-              <span className="text-zinc-900 font-bold">{t('GET APP', 'GET APP')}</span>
-              <span className="ml-1 rounded px-1.5 py-0.5 text-xs font-bold tracking-tight bg-black text-white shadow-2xs">
-                APK
-              </span>
-            </span>
-          </Link>
-
-          {/* 2. Language Switch */}
+          {/* 1. Language Switch */}
           <button
             onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-zinc-200/80 bg-white/70 hover:bg-white text-zinc-700 hover:border-zinc-400 hover:text-black transition-all shadow-2xs cursor-pointer"

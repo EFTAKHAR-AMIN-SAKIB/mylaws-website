@@ -5,6 +5,7 @@ import './globals.css';
 import { AppProvider } from '@/components/AppContext';
 import { AuthProvider } from '@/components/AuthContext';
 import { AuthModal } from '@/components/AuthModal';
+import { FloatingAgent } from '@/components/FloatingAgent';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NavigationProgressBar } from '@/components/NavigationProgressBar';
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
@@ -78,6 +79,7 @@ export default function RootLayout({
             </div>
 
             <AuthModal />
+            <FloatingAgent />
             <MobileBottomNav />
             <ServiceWorkerRegister />
           </AuthProvider>

@@ -442,26 +442,26 @@ export default function DraftsPage() {
           <button
             type="button"
             onClick={() => setMobileTab('edit')}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+            className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-2.5 text-xs font-semibold rounded-xl whitespace-nowrap transition-all cursor-pointer ${
               mobileTab === 'edit'
                 ? 'bg-accent-light text-white shadow-xs'
                 : 'text-secondary-light hover:text-primary-light'
             }`}
           >
-            <Edit3 className="h-3.5 w-3.5" />
-            <span>{t('তথ্য পূরণ (Edit Form)', 'Edit Details')}</span>
+            <Edit3 className="h-3.5 w-3.5 shrink-0" />
+            <span>{t('তথ্য পূরণ', 'Edit Details')}</span>
             <span className="text-xs opacity-80">({filledCount}/{requiredFields.length})</span>
           </button>
           <button
             type="button"
             onClick={() => setMobileTab('preview')}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+            className={`flex-1 flex items-center justify-center gap-1.5 px-2 py-2.5 text-xs font-semibold rounded-xl whitespace-nowrap transition-all cursor-pointer ${
               mobileTab === 'preview'
                 ? 'bg-accent-light text-white shadow-xs'
                 : 'text-secondary-light hover:text-primary-light'
             }`}
           >
-            <Eye className="h-3.5 w-3.5" />
+            <Eye className="h-3.5 w-3.5 shrink-0" />
             <span>{t('খসড়া প্রাকদর্শন (A4)', 'Preview Draft')}</span>
           </button>
         </div>

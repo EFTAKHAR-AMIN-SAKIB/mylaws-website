@@ -9,6 +9,7 @@ interface BrandLogoProps {
   showSubtitle?: boolean;
   size?: 'sm' | 'md' | 'lg';
   layout?: 'horizontal' | 'stacked';
+  inverted?: boolean;
 }
 
 export function BrandLogo({
@@ -16,6 +17,7 @@ export function BrandLogo({
   showSubtitle = false,
   size = 'md',
   layout = 'horizontal',
+  inverted = false,
 }: BrandLogoProps) {
   if (layout === 'stacked') {
     return (
@@ -30,11 +32,11 @@ export function BrandLogo({
           width={180}
           height={168}
           style={{ width: 'auto', height: 'auto', maxHeight: '96px' }}
-          className="w-auto h-20 sm:h-24 object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+          className={`w-auto h-20 sm:h-24 object-contain transition-transform duration-300 group-hover:scale-[1.02] ${inverted ? 'brightness-0 invert' : ''}`}
           priority
         />
         {showSubtitle && (
-          <span className="font-cinzel text-[9px] uppercase tracking-widest text-secondary-light font-medium mt-1">
+          <span className={`font-cinzel text-[9px] uppercase tracking-widest font-medium mt-1 ${inverted ? 'text-white/80' : 'text-secondary-light'}`}>
             Legal Assistant
           </span>
         )}
@@ -88,7 +90,7 @@ export function BrandLogo({
             width: 'auto',
             maxWidth: `${targetWidthPx}px`,
           }}
-          className={`${activeHeight} w-auto object-contain transform transition-transform duration-300 group-hover:scale-[1.02]`}
+          className={`${activeHeight} w-auto object-contain transform transition-transform duration-300 group-hover:scale-[1.02] ${inverted ? 'brightness-0 invert' : ''}`}
           priority
         />
       </div>
