@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -198,7 +199,10 @@ class OnlineAuthRepository implements AuthRepository {
       } catch (_) {}
       account = await _googleSignIn.signIn().timeout(const Duration(seconds: 60), onTimeout: () => null);
     } catch (e) {
-      AppLogger.e('Google sign-in error: ${e.runtimeType}');
+      // The Play Services code says why (it holds no personal data): "ApiException: 10" (DEVELOPER_ERROR)
+      // means this APK's signing certificate SHA-1 is not registered for bd.mylaws.frontend in the
+      // Firebase / Google Cloud project; "12500" is a missing support email or consent screen; "7" is network.
+      AppLogger.e('Google sign-in error: ${e is PlatformException ? '${e.code} ${e.message}' : e.runtimeType}');
       throw const AppFailure.auth(
         code: 'google_unavailable',
         messageBn: 'গুগল সাইন-ইন এখন কাজ করছে না। ইমেইল ও পাসওয়ার্ড দিয়ে সাইন ইন করুন, অথবা পরে চেষ্টা করুন।',

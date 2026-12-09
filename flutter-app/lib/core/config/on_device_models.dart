@@ -51,7 +51,9 @@ class OnDeviceModels {
         '2e12bfd869b2962984f97a1f2a26807316d534cc/gemma-4-E2B-it.litertlm',
     sha256: '181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c',
     sizeBytes: 2588147712,
-    minRamBytes: 6 * _gb,
+    // "4 GB" phones: Android reports their total memory as about 3.5-3.8 GiB, so the gate is 3.5 GiB.
+    // It runs on them, more slowly than on 6 GB+ phones (owner test, 2026-12-09).
+    minRamBytes: 7 * _gb ~/ 2,
     // Phase D3 (PROGRESS.md section 18): adapting verified bank answers, 78/81 outputs passed every
     // check, but the hand-check of the final shown answers still found meaning errors in both
     // languages, and the rule is zero. Not offered.
@@ -87,7 +89,7 @@ class OnDeviceModels {
   static const all = [gemma4E2b, qwen3_1_7b, qwen3_0_6b];
 
   /// Beta preview, on by default since release 1.2.1: offers [gemma4E2b] for download although it has
-  /// not passed the full benchmark, so capable phones (6 GB+ RAM, arm64, Android 11+) can try it.
+  /// not passed the full benchmark, so phones with 4 GB+ RAM (arm64, Android 11+) can try it.
   /// `--dart-define=MYLAWS_TESTER_MODEL=false` turns it off. OnDeviceModelGate still checks RAM, ABI and
   /// storage, and every answer still passes OfflineGroundingValidator and OfflineMeaningValidator first.
   static const bool testerPreview = bool.fromEnvironment('MYLAWS_TESTER_MODEL', defaultValue: true);

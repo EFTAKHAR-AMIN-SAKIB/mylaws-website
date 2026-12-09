@@ -671,7 +671,7 @@ abstract class AppLocalizations {
   /// Shown on the on-device model card in tester builds only
   ///
   /// In en, this message translates to:
-  /// **'Beta model for capable phones (6 GB+ RAM). It runs only on your phone and is still being tested: every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Future updates will add a Lightweight model for more phones and a Pro model for the most capable ones. Please report anything wrong.'**
+  /// **'Beta model for phones with 4 GB+ RAM (faster with 6 GB or more). It runs only on your phone and is still being tested: every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Future updates will add a Lightweight model for more phones and a Pro model for the most capable ones. Please report anything wrong.'**
   String get modelTesterPreviewNotice;
 
   /// Offline thinking stage title

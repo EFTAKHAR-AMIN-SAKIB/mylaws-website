@@ -39,7 +39,9 @@ void main() {
     expect(OnDeviceModelGate.check(spec, phone()), isEmpty);
     expect(OnDeviceModelGate.check(spec, phone(sdk: 29)), contains(ModelGateReason.androidTooOld));
     expect(OnDeviceModelGate.check(spec, phone(arm64: false)), contains(ModelGateReason.notArm64));
-    expect(OnDeviceModelGate.check(spec, phone(ramGb: 4)), contains(ModelGateReason.notEnoughRam));
+    // 4 GB phones are offered the Beta (2026-12-09); 3 GB phones are not.
+    expect(OnDeviceModelGate.check(spec, phone(ramGb: 4)), isEmpty);
+    expect(OnDeviceModelGate.check(spec, phone(ramGb: 3)), contains(ModelGateReason.notEnoughRam));
     expect(OnDeviceModelGate.check(spec, phone(freeGb: 2)), isEmpty);
     expect(OnDeviceModelGate.check(spec, phone(freeGb: 2), forDownload: true), [ModelGateReason.notEnoughStorage]);
     expect(OnDeviceModelGate.check(spec, DeviceCapability.unknown), [ModelGateReason.notAndroid]);

@@ -11,8 +11,8 @@ void main() {
     expect(OnDeviceModels.all.where((m) => m.offered), isEmpty);
   });
 
-  test('the Beta model still needs a capable phone (6 GB RAM)', () {
-    expect(OnDeviceModels.gemma4E2b.minRamBytes, 6 * 1024 * 1024 * 1024);
+  test('the Beta model is offered to 4 GB phones (Android reports them as about 3.5-3.8 GiB)', () {
+    expect(OnDeviceModels.gemma4E2b.minRamBytes, 7 * 1024 * 1024 * 1024 ~/ 2);
   });
 
   if (OnDeviceModels.betaPreview) {
