@@ -27,7 +27,8 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>('en');
   const [mounted, setMounted] = useState(false);
-  const [numerals, setNumeralsState] = useState<Numerals>('latin');
+  // Bangla mode shows Bangla digits (১২৩); the header toggle was removed on 2026-12-09.
+  const [numerals, setNumeralsState] = useState<Numerals>('bangla');
   const [saveHistory, setSaveHistoryState] = useState(true);
 
   useEffect(() => {
@@ -56,7 +57,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       // In private browsing or restricted environments, keep in-memory defaults
     }
     try {
-      if (localStorage.getItem('mylaws_numerals') === 'bangla') setNumeralsState('bangla');
       if (localStorage.getItem('mylaws_save_history') === 'off') setSaveHistoryState(false);
     } catch {}
     setMounted(true);

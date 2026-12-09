@@ -38,7 +38,7 @@ import { toBanglaNum } from '@/lib/text';
 const appVersion = androidReleaseManifest.version;
 
 export function Header() {
-  const { lang, setLang, t, numerals, setNumerals } = useApp();
+  const { lang, setLang, t } = useApp();
   const { user, quota, openAuthModal, signOutUser, getIdToken, loading: authLoading } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
@@ -226,20 +226,6 @@ export function Header() {
             </span>
           </button>
 
-
-          {/* Numerals: 123 or ১২৩ in Bangla answers */}
-          {lang === 'bn' && (
-            <button
-              onClick={() => setNumerals(numerals === 'bangla' ? 'latin' : 'bangla')}
-              className="tap-target min-h-[32px] min-w-[44px] px-2 py-1.5 text-xs font-hind font-semibold rounded-lg border border-zinc-200/80 bg-white/70 hover:bg-white text-zinc-700 hover:border-zinc-400 transition-all shadow-2xs cursor-pointer"
-              title={numerals === 'bangla' ? 'সংখ্যা ইংরেজি অঙ্কে দেখান (123)' : 'সংখ্যা বাংলা অঙ্কে দেখান (১২৩)'}
-              aria-label={numerals === 'bangla' ? 'Show numbers as 123' : 'Show numbers as ১২৩'}
-              aria-pressed={numerals === 'bangla'}
-            >
-              {numerals === 'bangla' ? '১২৩' : '123'}
-            </button>
-          )}
-
           {/* 3. Main action: ask MyLaws */}
           <Link
             href="/ask"
@@ -389,20 +375,6 @@ export function Header() {
             <Globe className="h-3 w-3 text-accent-light shrink-0" />
             <span>{lang === 'bn' ? 'English' : 'বাংলা'}</span>
           </button>
-
-
-          {/* Numerals: 123 or ১২৩ in Bangla answers */}
-          {lang === 'bn' && (
-            <button
-              onClick={() => setNumerals(numerals === 'bangla' ? 'latin' : 'bangla')}
-              className="min-h-[32px] min-w-[40px] px-2 py-1 text-xs font-hind font-bold rounded-lg border border-border-light bg-surface-light text-secondary-light active-press transition-all shadow-2xs"
-              title={numerals === 'bangla' ? 'সংখ্যা ইংরেজি অঙ্কে দেখান (123)' : 'সংখ্যা বাংলা অঙ্কে দেখান (১২৩)'}
-              aria-label={numerals === 'bangla' ? 'Show numbers as 123' : 'Show numbers as ১২৩'}
-              aria-pressed={numerals === 'bangla'}
-            >
-              {numerals === 'bangla' ? '১২৩' : '123'}
-            </button>
-          )}
 
           {/* User Profile Avatar Trigger (Opens Dedicated Mobile Profile Sheet) */}
           {user ? (

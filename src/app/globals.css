@@ -1309,3 +1309,44 @@ html[lang='bn'] [class*='tracking-'] { letter-spacing: normal; }
   .hover-brown:hover [class*='bg-']:not(.hover-brown) { background-color: rgba(255, 255, 255, 0.14) !important; }
 }
 .hover-brown:focus-visible { outline: 2px solid #825A23; outline-offset: 2px; }
+
+/* ---------- Bangla typography (2026-12-09) ----------
+   Applies only in Bangla mode (html[lang='bn']); English is unchanged.
+   - Reading text: Noto Sans Bengali, taller line height (vowel signs above and below the line need room).
+   - Headings: Noto Serif Bengali at weight 700 (the 800/900 Anek weights clogged conjuncts like ক্লি, স্যা).
+   - No synthetic italics (Bangla has no italic; slanting breaks the matra line).
+   - Nothing under 13px: 10-12px Bangla is hard to read on phones.
+   - Cinzel (Latin-only small caps) labels fall back to the Bangla sans, without uppercase or tracking. */
+html[lang='bn'] {
+  --font-hind: var(--font-bn-sans);
+  --font-anek: var(--font-bn-sans);
+}
+html[lang='bn'] body {
+  font-family: var(--font-bn-sans), system-ui, sans-serif;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+html[lang='bn'] :is(h1, h2, h3, .font-display) {
+  font-family: var(--font-bn-serif), var(--font-bn-sans), serif;
+  letter-spacing: normal;
+}
+html[lang='bn'] :is(h1, h2, h3) { line-height: 1.38; }
+html[lang='bn'] h1 { font-weight: 700; line-height: 1.32; }
+html[lang='bn'] :is(h1, h2, h3, .font-display):is(.font-extrabold, .font-black) { font-weight: 700; }
+html[lang='bn'] :is(h4, h5, h6) { font-family: var(--font-bn-sans), sans-serif; font-weight: 600; line-height: 1.5; }
+html[lang='bn'] :is(p, li, label, dd, td) { line-height: 1.75; }
+html[lang='bn'] :is(.italic, em, i) { font-style: normal; }
+html[lang='bn'] .font-cinzel {
+  font-family: var(--font-bn-sans), var(--font-cinzel), sans-serif;
+  text-transform: none;
+  font-weight: 600;
+}
+html[lang='bn'] .uppercase { text-transform: none; }
+html[lang='bn'] :is(.text-xs, .text-\[9px\], .text-\[10px\], .text-\[11px\], .text-\[12px\]) { font-size: 0.8125rem; line-height: 1.6; }
+html[lang='bn'] :is(button, a, input, textarea, select) { line-height: 1.5; }
+html[lang='bn'] :is(input, textarea)::placeholder { line-height: 1.5; }
+/* Leading set for Latin display text is too tight for Bangla. */
+html[lang='bn'] :is(.leading-none, .leading-tight, .leading-snug, [class*='leading-[1.1'], [class*='leading-[1.0']) { line-height: 1.35; }
+/* Bangla glyphs look smaller than Latin at the same size: 14px reading text goes to 15px. */
+html[lang='bn'] .text-sm { font-size: 0.9375rem; line-height: 1.7; }

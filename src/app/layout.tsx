@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Anek_Bangla, Cinzel, Hind_Siliguri, Inter } from 'next/font/google';
+import { Anek_Bangla, Cinzel, Hind_Siliguri, Inter, Noto_Sans_Bengali, Noto_Serif_Bengali } from 'next/font/google';
 import React, { Suspense } from 'react';
 import './globals.css';
 import { AppProvider } from '@/components/AppContext';
@@ -15,6 +15,10 @@ import { LANG_BOOT_SCRIPT } from '@/lib/langBoot';
 const anek = Anek_Bangla({ subsets: ['bengali', 'latin'], variable: '--font-anek', display: 'swap' });
 const hind = Hind_Siliguri({ subsets: ['bengali', 'latin'], weight: ['400', '500', '600', '700'], variable: '--font-hind', display: 'swap' });
 const cinzel = Cinzel({ subsets: ['latin'], variable: '--font-cinzel', display: 'swap', preload: false });
+// Bangla mode (2026-12-09): Noto Sans Bengali for reading text and Noto Serif Bengali for headings, which
+// keep conjuncts and vowel signs clear at small sizes (see the html[lang='bn'] rules in globals.css).
+const notoSansBn = Noto_Sans_Bengali({ subsets: ['bengali', 'latin'], variable: '--font-bn-sans', display: 'swap' });
+const notoSerifBn = Noto_Serif_Bengali({ subsets: ['bengali', 'latin'], variable: '--font-bn-serif', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', preload: false });
 
 // No maximum-scale or user-scalable=no: people must be able to zoom (WCAG 1.4.4).
@@ -56,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${anek.variable} ${hind.variable} ${cinzel.variable} ${inter.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${anek.variable} ${hind.variable} ${cinzel.variable} ${inter.variable} ${notoSansBn.variable} ${notoSerifBn.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
       </head>
