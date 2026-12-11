@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useApp } from './AppContext';
 import {
-  Scale,
   Sparkles,
   FileText,
   BookOpen,
@@ -19,9 +18,9 @@ export function MobileBottomNav() {
   // Primary mobile navigation items:
   // 1. Home (Overview)
   // 2. Assistant (AI Legal Guidance - Highlighted)
-  // 3. Lawyers (District Advocates & Chambers)
-  // 4. Drafts (Legal Petitions & GDs)
-  // 5. Sources (Statutory Acts & Corpus)
+  // 3. Drafts (Legal Petitions & GDs)
+  // 4. Sources (Statutory Acts & Corpus)
+  // Legal help (/lawyers) is reached from the landing page's legal-aid note and the footer.
   const navItems = [
     {
       href: '/',
@@ -35,12 +34,6 @@ export function MobileBottomNav() {
       icon: Sparkles,
       exact: false,
       highlight: true,
-    },
-    {
-      href: '/lawyers',
-      label: t('আইনজীবী', 'Lawyers'),
-      icon: Scale,
-      exact: false,
     },
     {
       href: '/drafts',

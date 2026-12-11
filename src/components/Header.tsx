@@ -23,7 +23,6 @@ import {
   BookOpen,
   Smartphone,
   Home,
-  Scale,
   ShieldCheck,
   Clock,
   ArrowRight,
@@ -122,7 +121,6 @@ export function Header() {
   const navLinks = [
     { href: '/', label: t('হোম', 'HOME'), icon: Home },
     { href: '/ask', label: t('সহকারী', 'ASSISTANT'), icon: Sparkles },
-    { href: '/lawyers', label: t('আইনজীবী', 'LAWYERS'), icon: Scale },
     { href: '/drafts', label: t('খসড়া', 'DRAFTS'), icon: FileText },
     { href: '/sources', label: t('আইনি উৎস', 'SOURCES'), icon: BookOpen },
   ];
