@@ -80,4 +80,25 @@ service-account*.json
 # Partial dense index (built locally, not shipped)
 src/data/corpus/semantic_index.json
 
-tests/eval/reports/conversations-latest.json
+tests/eval/reports/*.json
+
+# Local AI workspace & scratch outputs
+.claude/
+Claude outputs/
+
+# Local-only UX screenshot dumps, internal notes, raw videos & unused captures
+docs/ux/
+docs/corpus_review/
+docs/COMPETITOR_MAMLA_GURU_GAP_ANALYSIS.md
+docs/offline_bank_review.csv
+docs/PROGRESS.md
+docs/REAL_PHONE_TEST.md
+docs/PROJECT_ANALYSIS_AND_DEV_HANDOFF.md
+docs/WEBSITE_RELEASE_REPORT.md
+public/Videos/
+public/screenshots/ask_desktop_chat.png
+public/screenshots/ask_mobile_chat.png
+public/screenshots/desktop_bn.png
+public/screenshots/desktop_en.png
+public/screenshots/mobile_bn.png
+public/screenshots/mobile_en.png
