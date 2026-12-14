@@ -1,113 +1,279 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { useApp } from '@/components/AppContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { ShieldCheck, Lock, UserCheck, Server, Database } from 'lucide-react';
+import {
+  ShieldCheck,
+  Lock,
+  UserCheck,
+  Server,
+  Database,
+  Smartphone,
+  Globe2,
+  Trash2,
+  EyeOff,
+} from 'lucide-react';
 
 export default function PrivacyPage() {
-  const { t, saveHistory, setSaveHistory } = useApp();
+  const { lang, t, saveHistory, setSaveHistory } = useApp();
+  const bn = lang === 'bn';
 
   return (
     <div className="min-h-screen flex flex-col bg-bg-light text-primary-light transition-colors bg-parchment-grid">
       <Header />
 
       <main className="flex-1 py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8">
+        {/* Header */}
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light">
-            <Lock className="h-4 w-4" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 border border-accent-light/20 text-accent-light">
+            <Lock className="h-3.5 w-3.5" />
             <span>{t('গোপনীয়তা ও তথ্য সংরক্ষণ নীতি', 'Privacy & Data Protection')}</span>
           </div>
 
-          <h1 className="font-cinzel text-3xl font-bold tracking-wide text-primary-light">
-            {t('গোপনীয়তা নীতি (Privacy Policy)', 'Privacy Policy')}
+          <h1
+            className={`${bn ? 'font-anek' : 'font-display'} text-3xl sm:text-4xl font-bold tracking-tight text-primary-light [text-wrap:balance]`}
+          >
+            {t('গোপনীয়তা নীতি (ওয়েবসাইট ও অ্যান্ড্রয়েড অ্যাপ)', 'Privacy Policy (Website & Android App)')}
           </h1>
 
-          <p className="text-xs text-secondary-light dark:text-secondary-dark">
-            {t('সর্বশেষ হালনাগাদ: ৫ ডিসেম্বর ২০২৬', 'Last updated: 5 December 2026')}
+          <p className="text-xs sm:text-sm text-secondary-light font-hind leading-relaxed max-w-2xl [text-wrap:pretty]">
+            {t(
+              'এই নীতিমালায় স্পষ্টভাবে জানানো হয়েছে MyLaws ওয়েবসাইট এবং MyLaws অ্যান্ড্রয়েড অ্যাপ কীভাবে আপনার তথ্য সংরক্ষণ করে, কখন সার্ভার বা এআই ব্যবহৃত হয় এবং আপনার নিয়ন্ত্রণে কী কী সুবিধা রয়েছে।',
+              'This policy explains exactly how both the MyLaws website and the MyLaws Android app store your data locally, when online processing or AI providers are used, and how you control or delete your information.'
+            )}
+          </p>
+
+          <p className="text-xs text-secondary-light/80 font-hind">
+            {t('সর্বশেষ হালনাগাদ: ১৪ ডিসেম্বর ২০২৬', 'Last updated: 14 December 2026')}
           </p>
         </div>
 
-        <div className="space-y-6 text-xs sm:text-sm text-secondary-light dark:text-secondary-dark leading-relaxed">
-          <div className="p-5 rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark space-y-2">
-            <h2 className="text-base font-bold text-primary-light dark:text-primary-dark flex items-center gap-2">
-              <UserCheck className="h-4 w-4 text-accent-light dark:text-accent-dark" />
-              <span>{t('১. উন্মুক্ত ব্রাউজিং ও অনলাইন সহকারীর জন্য ঐচ্ছিক লগইন', '1. Open Browsing & Optional Account Sign-In')}</span>
-            </h2>
-            <p>
+        {/* At-a-glance architecture summary: Web vs Android */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="p-4 rounded-2xl border border-border-light bg-surface-cardLight space-y-1.5">
+            <div className="flex items-center gap-2 text-accent-light">
+              <Globe2 className="h-4 w-4 shrink-0" />
+              <span className="text-xs font-bold uppercase tracking-wider font-cinzel">
+                {t('ওয়েবসাইট', 'Website')}
+              </span>
+            </div>
+            <p className="text-xs text-secondary-light font-hind leading-relaxed">
               {t(
-                'আইনি উৎস (/sources), খসড়া স্টুডিও (/drafts), আইনি সাহায্যের নির্দেশিকা (/lawyers) ও অফলাইন অ্যান্ড্রয়েড অ্যাপ (/download) কোনো সাইন-ইন ছাড়াই সম্পূর্ণ বিনামূল্যে ব্যবহার করা যায়। অনলাইন এআই সহকারী (/ask) ব্যবহারে অপব্যবহার রোধ, দৈনিক কোটা (৩০টি প্রশ্ন/দিন) ও কথোপকথন সিঙ্ক সুবিধার জন্য ফায়ারবেস (Firebase Authentication) ব্যবহার করা হয়।',
-                'Statutory sources (/sources), Draft Studio (/drafts), the legal help guide (/lawyers), and the offline Android app (/download) can be used freely without creating an account. To prevent abuse and manage daily query quotas (30 queries/day) and optional history sync on the online AI assistant (/ask), Firebase Authentication is used.'
+                'কথোপকথন ও সেটিংস ব্রাউজারে থাকে; খসড়া কেবল মেমোরিতে থাকে ও PDF ডিভাইসেই তৈরি হয়। অনলাইন /ask ব্যবহারে সাইন ইন লাগে।',
+                'Chats and settings stay in browser storage; drafts stay in memory and PDFs render locally. Online /ask requires sign in.'
               )}
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark space-y-2">
-            <h2 className="text-base font-bold text-primary-light dark:text-primary-dark flex items-center gap-2">
-              <Database className="h-4 w-4 text-accent-light dark:text-accent-dark" />
-              <span>{t('২. ব্যক্তিগত খসড়া ও কথোপকথনের স্থানীয় সংরক্ষণ ও মুছে ফেলার অধিকার', '2. Local Browser Storage & Full Deletion Controls')}</span>
-            </h2>
-            <p>
+          <div className="p-4 rounded-2xl border border-border-light bg-surface-cardLight space-y-1.5">
+            <div className="flex items-center gap-2 text-accent-light">
+              <Smartphone className="h-4 w-4 shrink-0" />
+              <span className="text-xs font-bold uppercase tracking-wider font-cinzel">
+                {t('অ্যান্ড্রয়েড অ্যাপ', 'Android App')}
+              </span>
+            </div>
+            <p className="text-xs text-secondary-light font-hind leading-relaxed">
               {t(
-                'খসড়া তৈরির সময় আপনার নাম, মোবাইল নম্বর, ঠিকানা ও ঘটনার বিবরণ আপনার ব্রাউজারের অস্থায়ী মেমোরিতে (Session/Local Storage) থাকে এবং A4 PDF সরাসরি ব্রাউজারেই তৈরি হয়। আপনি যে কোনো সময় /ask এর ইতিহাস প্যানেল থেকে একক আলোচনা কিংবা "Purge All" বাটনের মাধ্যমে ডিভাইস ও ক্লাউড থেকে সকল তথ্য স্থায়ীভাবে মুছে ফেলতে পারেন।',
-                'Draft details (names, phone numbers, addresses, facts) remain within your browser storage and A4 PDFs are rendered locally on your device. From the /ask History drawer, you can permanently delete individual threads or wipe all local and cloud-synced history at any time.'
+                'অফলাইন ফার্স্ট: ১,৭৩৬টি ধারা ও ১৩টি খসড়া টেমপ্লেট ডিভাইসেই চলে। অ্যান্ড্রয়েড অটো ব্যাকআপ বন্ধ রাখা হয়েছে।',
+                'Offline first: 1,736 provisions and 13 draft templates run on device. Android Auto Backup is disabled.'
               )}
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark space-y-2">
+          <div className="p-4 rounded-2xl border border-border-light bg-surface-cardLight space-y-1.5">
+            <div className="flex items-center gap-2 text-accent-light">
+              <EyeOff className="h-4 w-4 shrink-0" />
+              <span className="text-xs font-bold uppercase tracking-wider font-cinzel">
+                {t('শূন্য ট্র্যাকিং', 'Zero Tracking')}
+              </span>
+            </div>
+            <p className="text-xs text-secondary-light font-hind leading-relaxed">
+              {t(
+                'কোনো বিজ্ঞাপন ট্র্যাকার, Google Analytics, Firebase Analytics বা তৃতীয় পক্ষের ট্র্যাকিং কুকি নেই।',
+                'No ad trackers, no Google Analytics, no Firebase Analytics or Crashlytics, and no third party tracking cookies.'
+              )}
+            </p>
+          </div>
+        </div>
+
+        {/* Detailed policy sections */}
+        <div className="space-y-5 text-xs sm:text-sm text-secondary-light font-hind leading-relaxed">
+          {/* Section 1 */}
+          <section className="p-5 sm:p-6 rounded-2xl border border-border-light bg-surface-cardLight space-y-2.5">
             <h2 className="text-base font-bold text-primary-light flex items-center gap-2">
-              <Server className="h-4 w-4 text-accent-light" />
-              <span>{t('৩. অনলাইন ডাটা-ফ্লো, এআই প্রসেসিং ও ক্লাউড সিঙ্ক', '3. Online Data Flow, AI Grounding & Cloud Sync')}</span>
+              <UserCheck className="h-4 w-4 text-accent-light shrink-0" />
+              <span>
+                {t(
+                  '১. অ্যাকাউন্ট ছাড়া ব্যবহার ও Firebase সাইন ইন',
+                  '1. Open Access & Firebase Authentication'
+                )}
+              </span>
             </h2>
             <p>
               {t(
-                'অনলাইন সহকারীতে প্রশ্ন পাঠালে আমাদের সার্ভার প্রাসঙ্গিক আইনি ধারা খুঁজে বের করে এবং কনফিগারকৃত সুরক্ষিত এআই মডেল (Meta AI, এবং ব্যাকআপ হিসেবে Gemini বা Groq) দিয়ে উদ্ধৃতি-যাচাইকৃত উত্তর তৈরি করে। সাইন-ইন করা ব্যবহারকারীর দৈনিক কোটা এবং (আপনি বন্ধ না করলে) প্রশ্ন ও উত্তরের সংক্ষিপ্ত অংশ Cloudflare D1-এ সংরক্ষিত থাকে; ৯০ দিন পর তা স্বয়ংক্রিয়ভাবে মুছে যায় এবং আপনি যে কোনো সময় নিজেই মুছতে পারেন (নিচে ৫ নম্বর দেখুন)। অনুরোধ: সংবেদনশীল এনআইডি নম্বর, ব্যাংক পিন বা পাসওয়ার্ড অনুসন্ধানে দেবেন না।',
-                'When submitting questions online, our server retrieves matching statutory provisions and generates citation-validated explanations using configured AI providers (Meta AI, with Gemini or Groq failover). For signed-in users, the daily quota count and (unless you turn it off) your questions with a short answer excerpt are stored in Cloudflare D1. Saved questions are deleted automatically after 90 days, and you can delete them yourself at any time (see section 5). Please avoid submitting sensitive NID numbers, passwords, or banking PINs in prompts.'
+                'আইনি উৎস (/sources), খসড়া স্টুডিও (/drafts), আইনি সহায়তার নির্দেশিকা (/lawyers) এবং অ্যান্ড্রয়েড অ্যাপের গেস্ট/অফলাইন মোড কোনো অ্যাকাউন্ট ছাড়াই ব্যবহার করা যায়।',
+                'You can browse statutory sources (/sources), prepare A4 PDFs in Draft Studio (/drafts), view the legal help directory (/lawyers), and use the Android app in Guest or Offline mode without creating an account.'
               )}
             </p>
-          </div>
-
-          <div className="p-5 rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark space-y-2">
-            <h2 className="text-base font-bold text-primary-light dark:text-primary-dark flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-accent-light dark:text-accent-dark" />
-              <span>{t('৪. অফলাইন অ্যান্ড্রয়েড অ্যাপ ও শেয়ার্ড ডিভাইস সতর্কতা', '4. Offline Android App & Shared Device Caution')}</span>
-            </h2>
             <p>
               {t(
-                'অফলাইন অ্যান্ড্রয়েড অ্যাপে ১,৭৩৬টি আইনি ধারা ও ১০টি ড্রাফট ফরম্যাট সরাসরি ডিভাইসে কাজ করে এবং সংবেদনশীল তথ্য রিমোট সার্ভারে পাঠায় না। শেয়ার্ড বা পাবলিক কম্পিউটার ব্যবহার করলে কাজ শেষে "Purge All" ব্যবহার করে ব্রাউজার হিস্ট্রি ও ক্যাশ পরিষ্কার করুন।',
-                'The offline Android app runs 1,736 verified provisions and 10 draft templates directly on your device without telemetry. When using shared or public devices, use private browsing mode and trigger "Purge All" after exporting your documents.'
+                'ওয়েবসাইটে অনলাইন এআই সহকারী (/ask) ও অনলাইন অনুবাদ ব্যবহার করতে এবং অ্যান্ড্রয়েড অ্যাপে ঐচ্ছিকভাবে অনলাইন মোড ব্যবহার করতে Firebase Authentication (Google Sign In বা ইমেইল/পাসওয়ার্ড) ব্যবহৃত হয়। এটি অপব্যবহার রোধ, দৈনিক সীমা (বাংলাদেশ সময় মধ্যরাতে রিসেট হওয়া ৩০টি প্রশ্ন/দিন) ও ঐচ্ছিক অ্যাকাউন্ট ইতিহাস পরিচালনা করে।',
+                'Firebase Authentication (Google Sign In or email and password) is required on the website for the online AI assistant (/ask) and online answer translation, and is optional in the Android app for online mode. It prevents abuse, manages the daily limit (30 queries per day, resetting at midnight Bangladesh time, UTC+6), and supports optional account history.'
               )}
             </p>
-          </div>
+            <p>
+              {t(
+                'সেশন টোকেন ওয়েবসাইটে ব্রাউজারের IndexedDB (বিকল্প হিসেবে localStorage/sessionStorage) এবং অ্যান্ড্রয়েড অ্যাপে Android Keystore এনক্রিপ্টেড স্টোরেজে (flutter_secure_storage) সংরক্ষিত থাকে।',
+                'Session tokens are stored in browser IndexedDB on the website (with localStorage/sessionStorage fallback) and in Android Keystore backed encrypted storage (flutter_secure_storage) on Android.'
+              )}
+            </p>
+          </section>
 
-          <div className="p-5 rounded-2xl border border-border-light bg-surface-light space-y-3">
+          {/* Section 2 */}
+          <section className="p-5 sm:p-6 rounded-2xl border border-border-light bg-surface-cardLight space-y-2.5">
             <h2 className="text-base font-bold text-primary-light flex items-center gap-2">
-              <Database className="h-4 w-4 text-accent-light" />
-              <span>{t('৫. কত দিন রাখা হয় ও কীভাবে বন্ধ করবেন', '5. How long we keep your questions, and how to turn it off')}</span>
+              <Database className="h-4 w-4 text-accent-light shrink-0" />
+              <span>
+                {t(
+                  '২. আপনার ডিভাইসে স্থানীয় সংরক্ষণ (ওয়েবসাইট)',
+                  '2. Local Device Storage on the Website'
+                )}
+              </span>
             </h2>
-            <ul className="list-disc pl-5 space-y-1">
+            <ul className="list-disc pl-5 space-y-1.5">
               <li>
                 {t(
-                  'সংরক্ষিত প্রশ্ন ও উত্তরের অংশ ৯০ দিন পর প্রতিদিনের স্বয়ংক্রিয় মোছার মাধ্যমে স্থায়ীভাবে মুছে যায়।',
-                  'Saved questions and answer excerpts are deleted permanently by a daily purge once they are 90 days old.'
+                  'কথোপকথন ও পছন্দসমূহ: /ask-এর সর্বশেষ ৩০টি পর্যন্ত আলোচনা, ভাষা, সংখ্যা পদ্ধতি এবং ক্লাউড ইতিহাস টগল আপনার ব্রাউজারের localStorage-এ সংরক্ষিত থাকে।',
+                  'Conversations & preferences: up to 30 recent /ask threads, your language, numeral preference, and cloud history setting are stored locally in browser localStorage.'
                 )}
               </li>
               <li>
                 {t(
-                  'অ্যাকাউন্ট মুছলে সব প্রশ্ন ও কোটার তথ্য সঙ্গে সঙ্গে মুছে যায়।',
-                  'Deleting your account deletes all saved questions and the quota record at once.'
+                  'খসড়া ও A4 PDF: Draft Studio (/drafts)-এ লেখা আপনার নাম, ফোন নম্বর, ঠিকানা ও ঘটনার বিবরণ কেবল ব্রাউজারের অস্থায়ী মেমোরিতে থাকে (পেজ রিফ্রেশ বা বন্ধ করলে মুছে যায়) এবং A4 PDF সরাসরি আপনার ডিভাইসেই তৈরি হয়। /ask থেকে খসড়ায় তথ্য স্থানান্তরের জন্য সাময়িকভাবে sessionStorage ব্যবহৃত হয়। খসড়া কখনোই ক্লাউডে বা Cloudflare D1-এ সংরক্ষিত হয় না।',
+                  'Drafts & A4 PDFs: personal details entered in Draft Studio (/drafts) live only in temporary browser memory (cleared when you refresh or close the tab), and A4 PDFs are rendered locally on your device. Moving a draft handoff from /ask to /drafts briefly uses sessionStorage. Drafts are never stored in Cloudflare D1.'
                 )}
               </li>
               <li>
                 {t(
-                  'ইতিহাস বন্ধ রাখলে প্রশ্ন শুধু দৈনিক সীমার জন্য গোনা হয়; প্রশ্ন বা উত্তর সংরক্ষণ করা হয় না।',
-                  'With history off, a question is only counted toward the daily limit; neither the question nor the answer is stored.'
+                  'সার্ভিস ওয়ার্কার ক্যাশ: অফলাইন শেল ক্যাশ কেবল ন্যূনতম অফলাইন পেজ ও আইকন রাখে; কখনোই কোনো এপিআই উত্তর বা ব্যক্তিগত তথ্য ক্যাশ করে না।',
+                  'Service Worker cache: caches only the minimal offline fallback page and app icon; it never caches API responses, legal answers, or personal data.'
                 )}
               </li>
             </ul>
-            <label className="flex items-start gap-3 p-3 rounded-xl border border-border-light bg-bg-light cursor-pointer">
+          </section>
+
+          {/* Section 3 */}
+          <section className="p-5 sm:p-6 rounded-2xl border border-border-light bg-surface-cardLight space-y-2.5">
+            <h2 className="text-base font-bold text-primary-light flex items-center gap-2">
+              <Smartphone className="h-4 w-4 text-accent-light shrink-0" />
+              <span>
+                {t(
+                  '৩. অ্যান্ড্রয়েড অ্যাপের গোপনীয়তা ও অফলাইন আর্কিটেকচার',
+                  '3. Android App Privacy & Offline Architecture'
+                )}
+              </span>
+            </h2>
+            <ul className="list-disc pl-5 space-y-1.5">
+              <li>
+                {t(
+                  'অফলাইনে পূর্ণ সক্ষমতা: অ্যাপের ভেতরেই ১,৭৩৬টি যাচাইকৃত ধারা, অফলাইন আইনি ভাণ্ডার এবং ১৩টি খসড়া টেমপ্লেট (জিডি, শ্রম, ভোক্তা ও সনদ/এনআইডি সংশোধনসহ) যুক্ত আছে। গেস্ট বা অফলাইন মোডে কোনো সার্ভারে ডেটা না পাঠিয়েই সবকিছু ডিভাইসে চলে।',
+                  'Full offline capability: the app bundles 1,736 verified provisions, an offline legal answer bank, and 13 draft templates (including GD, labour, consumer, and certificate or NID corrections). In Guest or Offline mode, browsing, Q&A, and PDF export run entirely on device with zero network calls.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'স্থানীয় সংরক্ষণ ও ব্যাকআপ সুরক্ষা: সংরক্ষিত কথোপকথন, খসড়া ও সেটিংস ডিভাইসের স্থানীয় স্টোরেজে (SharedPreferences) থাকে। Android Auto Backup (allowBackup="false") বন্ধ রাখা হয়েছে, তাই আপনার আইনি তথ্য স্বয়ংক্রিয়ভাবে Google Drive-এ আপলোড হয় না।',
+                  'Local storage & backup protection: saved conversations, saved drafts, and settings are stored locally on your phone (SharedPreferences). Android Auto Backup is disabled (allowBackup="false"), so local conversations and drafts are never auto backed up to Google Drive.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'ন্যূনতম অনুমতি: অ্যাপটি কেবল INTERNET এবং ACCESS_NETWORK_STATE অনুমতি নেয়—লোকেশন, ক্যামেরা, মাইক্রোফোন, কন্টাক্ট বা বাহ্যিক স্টোরেজ অ্যাক্সেস করে না।',
+                  'Minimal permissions: the app requests only INTERNET and ACCESS_NETWORK_STATE. It does not request location, camera, microphone, contacts, or external storage permissions.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'ঐচ্ছিক অনলাইন মোড ও অন-ডিভাইস এআই মডেল: আপনি সাইন ইন করে অনলাইন মোড চালু করলে অ্যাপটি mylaws-bd.vercel.app এপিআই (উত্তর, অনুবাদ, অফিস তালিকা ও অ্যাকাউন্ট সিঙ্ক) এবং Firebase Auth-এর সাথে যোগাযোগ করে। এছাড়া প্রিভিউ বিল্ডে আপনি নিজে ডাউনলোড বাটনে চাপ দিলে Gemma 4 E2B (~২.৫৯ জিবি) অন-ডিভাইস এআই মডেল সরাসরি Hugging Face (huggingface.co) থেকে HTTPS ও SHA-256 যাচাইসহ আপনার ফোনে ডাউনলোড হয় এবং এরপর সম্পূর্ণ অফলাইনে চলে।',
+                  'Optional online mode & on device AI model: if you sign in and enable online mode, the app contacts the MyLaws API (answers, translation, office directory, and account sync) and Firebase Auth. In preview builds offering local AI, tapping Download fetches the optional Gemma 4 E2B model (~2.59 GB) directly from Hugging Face (huggingface.co) over HTTPS with SHA-256 verification, after which inference runs fully offline on your phone.'
+                )}
+              </li>
+            </ul>
+          </section>
+
+          {/* Section 4 */}
+          <section className="p-5 sm:p-6 rounded-2xl border border-border-light bg-surface-cardLight space-y-2.5">
+            <h2 className="text-base font-bold text-primary-light flex items-center gap-2">
+              <Server className="h-4 w-4 text-accent-light shrink-0" />
+              <span>
+                {t(
+                  '৪. অনলাইন এআই প্রসেসিং ও ক্লাউড ডেটা (Cloudflare D1)',
+                  '4. Online AI Processing & Cloud Storage (Cloudflare D1)'
+                )}
+              </span>
+            </h2>
+            <p>
+              {t(
+                'অনলাইনে প্রশ্ন করলে আমাদের সার্ভার প্রথমে যাচাইকৃত বাংলাদেশ কোড থেকে প্রাসঙ্গিক ধারাগুলো খুঁজে বের করে। এরপর আপনার প্রশ্ন, প্রয়োজনে সাম্প্রতিক সর্বোচ্চ ৪টি পূর্ববর্তী বার্তা এবং প্রাপ্ত আইনি ধারাগুলো কনফিগারকৃত এআই প্রদানকারীর কাছে পাঠানো হয় (Meta AI, এবং ব্যাকআপ হিসেবে Google Gemini, Groq বা OpenRouter)। উত্তরের যথার্থতা যাচাইয়ের জন্য একই প্রক্রিয়ায় একটি দ্বিতীয় যাচাই ধাপ এবং অনলাইন অনুবাদের ক্ষেত্রে প্রদর্শিত উত্তরের লেখা পাঠানো হতে পারে।',
+                'When you ask a question online, our server first retrieves matching provisions from the verified Bangladesh Code. Your question, up to 4 recent conversation turns for context, and the retrieved statutes are sent to our configured AI providers (Meta AI, with Google Gemini, Groq, and OpenRouter failover). A second verification pass may check the generated answer against the cited statutes, and online translation sends the on screen answer text through the same provider chain.'
+              )}
+            </p>
+            <p>
+              {t(
+                'এআই প্রদানকারীর কাছে কখনোই আপনার ব্যক্তিগত পরিচয় (Firebase UID, ইমেইল, নাম বা আইপি ঠিকানা) পাঠানো হয় না। সার্ভার লগও স্বয়ংক্রিয়ভাবে মুক্ত লেখা ও ব্যক্তিগত তথ্য মুছে ফেলে এবং রেট লিমিটিংয়ে হ্যাশ করা কী ব্যবহৃত হয়।',
+                'Your personal identity (Firebase UID, email, display name, and IP address) is never sent to AI providers. Server logs automatically redact free text and never log user IDs, IPs, questions, or answers, and rate limiting uses salted SHA-256 hashes.'
+              )}
+            </p>
+            <p>
+              {t(
+                'সাইন ইন করা ব্যবহারকারীর জন্য Cloudflare D1-এ দুটি অংশ থাকে: (ক) প্রোফাইল ও দৈনিক কোটা রেকর্ড (UID, ইমেইল, নাম, দৈনিক/মোট প্রশ্নের সংখ্যা), এবং (খ) অ্যাকাউন্ট ইতিহাস (আপনি বন্ধ না করলে আপনার প্রশ্ন ও উত্তরের সংক্ষিপ্ত অংশ)। সাধারণ সম্ভাষণ বা সক্ষমতা-সংক্রান্ত প্রশ্ন কোটায় গোনা হয় না এবং সংরক্ষিতও হয় না। অনুগ্রহ করে প্রশ্নে সংবেদনশীল এনআইডি নম্বর, পাসওয়ার্ড বা ব্যাংক পিন দেবেন না।',
+                'For signed in users, Cloudflare D1 stores: (a) your profile and quota record (Firebase UID, email, display name, provider, and daily or total query counts), and (b) your account history (unless turned off: your question up to 2,000 characters and a short answer snippet up to 1,000 characters). Greetings and capability questions are neither counted nor saved. Please avoid entering sensitive NID numbers, passwords, or banking PINs in prompts.'
+              )}
+            </p>
+          </section>
+
+          {/* Section 5 */}
+          <section className="p-5 sm:p-6 rounded-2xl border border-border-light bg-surface-cardLight space-y-3">
+            <h2 className="text-base font-bold text-primary-light flex items-center gap-2">
+              <Trash2 className="h-4 w-4 text-accent-light shrink-0" />
+              <span>
+                {t(
+                  '৫. তথ্য সংরক্ষণের সময়সীমা, ক্লাউড টগল ও মুছে ফেলার অধিকার',
+                  '5. Retention, Cloud History Toggle & Deletion Rights'
+                )}
+              </span>
+            </h2>
+            <ul className="list-disc pl-5 space-y-1.5">
+              <li>
+                {t(
+                  '৯০ দিনে স্বয়ংক্রিয় মোছা: Cloudflare D1-এ সংরক্ষিত প্রশ্ন ও উত্তরের সংক্ষিপ্ত অংশ ৯০ দিন পূর্ণ হলে প্রতিদিনের স্বয়ংক্রিয় জবের মাধ্যমে স্থায়ীভাবে মুছে যায়।',
+                  '90 day automatic purge: saved questions and answer snippets in Cloudflare D1 are permanently deleted by a daily scheduled job once they reach 90 days.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'ইতিহাস বন্ধ রাখলে: নিচের টগল বন্ধ রাখলে প্রশ্ন কেবল দৈনিক সীমার জন্য গোনা হয়; কোনো প্রশ্ন বা উত্তর Cloudflare D1-এ সংরক্ষিত হয় না।',
+                  'Turning history off: with the toggle below switched off, online questions are only counted toward your daily quota; neither the question nor the answer snippet is stored in Cloudflare D1.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'তাৎক্ষণিক মোছা: ওয়েবসাইটের /ask ইতিহাস প্যানেল থেকে "Purge All" ব্যবহার করলে আপনার স্থানীয় কথোপকথন ও ক্লাউডে সংরক্ষিত সব প্রশ্ন স্থায়ীভাবে মুছে যায়। শেয়ার্ড বা পাবলিক কম্পিউটারে কাজ শেষে সাইন আউট করুন এবং প্রাইভেট ব্রাউজিং ব্যবহার করুন।',
+                  'Immediate history deletion: from the /ask History drawer on the website, "Purge All" permanently wipes your local saved conversations and all cloud saved queries. On shared or public computers, also sign out or use private browsing.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'সম্পূর্ণ অ্যাকাউন্ট মোছা: অ্যান্ড্রয়েড অ্যাপের Settings থেকে অ্যাকাউন্ট মুছলে (অথবা আমাদের অ্যাকাউন্ট ডিলিশন এন্ডপয়েন্টের মাধ্যমে) Cloudflare D1-এর সব প্রশ্ন, কোটা/প্রোফাইল রেকর্ড এবং Firebase অ্যাকাউন্ট সঙ্গে সঙ্গে মুছে যায়। নিরাপত্তার কারণে Firebase নতুন করে লগইন চাইলে D1-এর তথ্য সঙ্গে সঙ্গেই মুছে যায় এবং পুনরায় লগইন করে অ্যাকাউন্ট মোছা সম্পন্ন করা যায়।',
+                  'Full account deletion: deleting your account from Android app Settings removes all saved queries, your profile and quota record from Cloudflare D1, and your Firebase login immediately. If Firebase requires a recent sign in for security, your D1 data is still deleted right away and signing in again completes login removal.'
+                )}
+              </li>
+            </ul>
+
+            <label className="flex items-start gap-3 p-3.5 rounded-xl border border-border-light bg-bg-light cursor-pointer">
               <input
                 type="checkbox"
                 className="mt-0.5 h-4 w-4 accent-accent-light"
@@ -119,15 +285,38 @@ export default function PrivacyPage() {
                 <span className="block font-semibold text-primary-light">
                   {t('আমার প্রশ্ন অ্যাকাউন্টের ইতিহাসে রাখুন', 'Keep my questions in my account history')}
                 </span>
-                <span className="block text-xs">
+                <span className="block text-xs text-secondary-light mt-0.5">
                   {t(
-                    'এই ব্রাউজারের জন্য প্রযোজ্য। মোবাইল অ্যাপে সেটিংস থেকে আলাদাভাবে বেছে নিন।',
-                    'Applies to this browser. In the mobile app, choose it in Settings.'
+                    'এই ব্রাউজারের জন্য প্রযোজ্য। বন্ধ রাখলে প্রশ্ন Cloudflare D1 ইতিহাসে সংরক্ষিত হবে না। অ্যান্ড্রয়েড অ্যাপে Settings থেকে আলাদাভাবে নিয়ন্ত্রণ করুন।',
+                    'Applies to this browser. When unchecked, questions are not saved to your Cloudflare D1 history. In the Android app, control this separately in Settings.'
                   )}
                 </span>
               </span>
             </label>
-          </div>
+          </section>
+
+          {/* Section 6: Zero tracking & contact */}
+          <section className="p-5 sm:p-6 rounded-2xl border border-border-light bg-surface-cardLight space-y-2">
+            <h2 className="text-base font-bold text-primary-light flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-accent-light shrink-0" />
+              <span>
+                {t(
+                  '৬. ট্র্যাকিং, ফন্ট ও নিরাপত্তা সুরক্ষা',
+                  '6. Zero Analytics, Self Hosted Fonts & Security'
+                )}
+              </span>
+            </h2>
+            <p>
+              {t(
+                'MyLaws ওয়েবসাইট ও অ্যান্ড্রয়েড অ্যাপে কোনো বিজ্ঞাপন নেটওয়ার্ক, অ্যানালিটিক্স বা ব্যবহারকারীর আচরণ ট্র্যাকিং নেই। ওয়েবসাইটের ফন্টগুলো সার্ভার থেকেই পরিবেশন করা হয় এবং ব্রাউজারে ক্যামেরা, মাইক্রোফোন ও লোকেশন নীতিগতভাবে বন্ধ রাখা হয়। আরও জানতে ',
+                'Neither the MyLaws website nor the Android app uses ad networks, analytics SDKs, or behavioral tracking. Website fonts are self hosted at build time, and browser camera, microphone, and geolocation permissions are disabled by security policy. You can also review our '
+              )}
+              <Link href="/sources" className="text-accent-light font-semibold underline underline-offset-2">
+                {t('যাচাইকৃত আইনি উৎস', 'verified statutory sources')}
+              </Link>
+              {t(' দেখতে পারেন।', '.')}
+            </p>
+          </section>
         </div>
       </main>
 

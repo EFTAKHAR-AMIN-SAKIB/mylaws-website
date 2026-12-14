@@ -8,6 +8,7 @@ import { Footer } from '@/components/Footer';
 import { TurntableScales } from '@/components/TurntableScales';
 import { TiltCard } from '@/components/TiltCard';
 import { PhoneShowcase } from '@/components/PhoneShowcase';
+import { TrustPillars } from '@/components/TrustPillars';
 import {
   ArrowRight,
   ShieldCheck,
@@ -50,7 +51,6 @@ export default function HomePage() {
   const { lang, t } = useApp();
   const turntableContainerRef = useRef<HTMLDivElement | null>(null);
   const [selectedTopic, setSelectedTopic] = useState<TopicItem | null>(null);
-  const [activePillar, setActivePillar] = useState<number>(0);
   const [desktopQueryInput, setDesktopQueryInput] = useState<string>('');
 
   // Close topic details modal on Escape key
@@ -200,84 +200,6 @@ export default function HomePage() {
   const currentTopicIndex = selectedTopic ? supportedTopics.findIndex((item) => item.id === selectedTopic.id) : -1;
   const prevTopic = currentTopicIndex > 0 ? supportedTopics[currentTopicIndex - 1] : supportedTopics[supportedTopics.length - 1];
   const nextTopic = currentTopicIndex >= 0 && currentTopicIndex < supportedTopics.length - 1 ? supportedTopics[currentTopicIndex + 1] : supportedTopics[0];
-
-  const foundationalPillars = [
-    {
-      id: 'statutes',
-      num: '০১',
-      tag: t('গেজেটভিত্তিক তথ্য', 'VERIFIED CITATIONS'),
-      icon: ShieldCheck,
-      title: t(
-        'সরকারি গেজেট ও আইনের মূল ধারা থেকে সরাসরি উদ্ধৃতি',
-        'Verified Statutory Grounding & Exact Gazette Citations'
-      ),
-      desc: t(
-        'MyLaws কোনো কাল্পনিক বা অনুমাননির্ভর পরামর্শ দেয় না। প্রতিটি উত্তরের সাথে বাংলাদেশ কোডের (bdlaws) সংশ্লিষ্ট ধারা ও হুবহু পাঠ প্রদর্শিত হয়।',
-        'No fabricated statutes or hallucinated legal advice. Every claim is strictly grounded in verified legislation from the official Bangladesh Code with verbatim quotations.'
-      ),
-      metrics: [
-        { value: t('১,৭৩৬টি', '1,736'), label: t('যাচাইকৃত ধারা', 'Sections') },
-        { value: t('১১৫টি', '115'), label: t('প্রধান আইন', 'Major Acts') },
-        { value: '100%', label: t('bdlaws লিঙ্ক', 'Official Link') },
-      ],
-      highlights: [
-        t('বাংলাদেশ কোডের প্রামাণিক গেজেট ও ধারা থেকে হুবহু উদ্ধৃতি', 'Verbatim Bangladesh Code text & official gazette links'),
-        t('শ্রম, জমি, পারিবারিক, ভোক্তা ও সাইবারসহ ১১৫টি প্রধান আইন', 'Cross-referenced coverage across 115 Acts and 7 core domains'),
-      ],
-      ctaText: t('আইনি ডাটাবেজ অন্বেষণ করুন', 'EXPLORE LEGAL CORPUS'),
-      ctaLink: '/sources',
-    },
-    {
-      id: 'checklists',
-      num: '০২',
-      tag: t('অ্যাকশন চেকলিস্ট', 'ACTION CHECKLIST'),
-      icon: CheckSquare,
-      title: t(
-        'সহজ ৩ থেকে ৫টি করণীয় পদক্ষেপ ও সরকারি হটলাইন',
-        'Clear Action Checklists & Official Hotlines'
-      ),
-      desc: t(
-        'জটিল আইনে দিশেহারা না হয়ে জানুন কী কী প্রমাণ সংরক্ষণ করবেন এবং কোন সরকারি দপ্তর বা জরুরি হটলাইনে যোগাযোগ করবেন।',
-        'Translate complex statutes into an intuitive 3 to 5 step checklist. Know what evidence to preserve and which public hotline to contact.'
-      ),
-      metrics: [
-        { value: t('৩-৫টি', '3-5'), label: t('করণীয় ধাপ', 'Action Steps') },
-        { value: t('৪টি', '4'), label: t('জরুরি হটলাইন', 'Hotlines') },
-        { value: '24/7', label: t('তাৎক্ষণিক গাইড', 'Instant') },
-      ],
-      highlights: [
-        t('প্রমাণ ও দালিলিক কাগজপত্র সংরক্ষণের সুনির্দিষ্ট দিকনির্দেশনা', 'Specific instructions for preserving essential evidence & documents'),
-        t('জরুরি হটলাইন (৯৯৯ / ১৬১০৪) ও সরকারি আইনি সহায়তা (১৬৬৯৯)', 'Hotlines: DIFE (16104), Police (999), and Legal Aid (16699)'),
-      ],
-      ctaText: t('অনলাইন সহকারী ব্যবহার করুন', 'TRY ACTION ASSISTANT'),
-      ctaLink: '/ask',
-    },
-    {
-      id: 'drafts',
-      num: '০৩',
-      tag: t('প্রমিত খসড়া ও PDF', 'FORMAL DRAFTS'),
-      icon: FileText,
-      title: t(
-        'বাংলায় প্রমিত আইনি আবেদন ও প্রিন্ট-রেডি A4 PDF',
-        'Standardized Bangla Complaints & Print-Ready A4 PDF'
-      ),
-      desc: t(
-        'আপনার দেওয়া তথ্যের ভিত্তিতে সরাসরি অভিযোগ বা জিডির ফরম্যাট তৈরি হয়। ব্রাউজারে বাংলায় সম্পাদনা ও নির্ভুল মার্জিনসহ A4 PDF ডাউনলোড করুন।',
-        'Generate structured General Diary (GD) or formal complaint drafts. Review, edit in Bangla, and export crisp multi-page A4 PDFs.'
-      ),
-      metrics: [
-        { value: t('১০টি', '10'), label: t('প্রমিত ফরম্যাট', 'Templates') },
-        { value: 'A4 PDF', label: t('প্রিন্ট-রেডি', 'Print-Ready') },
-        { value: '100%', label: t('ব্যক্তিগত সুরক্ষা', 'Private') },
-      ],
-      highlights: [
-        t('শ্রম, পারিবারিক, ভোক্তা ও জিডিসহ ১০টি প্রমিত ফরম্যাট', '10 verified statutory templates for GD, Labour, and Consumer'),
-        t('১০০% ব্রাউজারে সুরক্ষিত—ব্যক্তিগত কোনো ডেটা ক্লাউডে জমা থাকে না', '100% private in browser—zero personal data stored in cloud'),
-      ],
-      ctaText: t('খসড়া তৈরি শুরু করুন', 'START DRAFTING'),
-      ctaLink: '/drafts',
-    },
-  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-bg-light text-primary-light transition-colors drafting-grid-96 relative isolate">
@@ -433,12 +355,12 @@ export default function HomePage() {
                   {/* Desktop Interactive Scroll Cue */}
                   <div className="pt-1 flex items-center justify-start">
                     <a
-                      href="#how-it-works"
+                      href="#trust"
                       className="group inline-flex items-center gap-2 text-xs text-secondary-light hover:text-accent-light transition-all py-1.5 px-3.5 rounded-full bg-surface-cardLight border border-border-light shadow-2xs"
                     >
                       <ChevronDown className="h-3.5 w-3.5 text-accent-light animate-scroll-bounce" />
                       <span className={lang === 'bn' ? 'font-hind font-semibold text-xs' : 'font-cinzel text-xs tracking-wider'}>
-                        {t('৩টি মৌলিক স্তম্ভ দেখুন', 'EXPLORE 3 PILLARS')}
+                        {t('কেন MyLaws বিশ্বাসযোগ্য', 'WHY YOU CAN TRUST IT')}
                       </span>
                     </a>
                   </div>
@@ -583,12 +505,12 @@ export default function HomePage() {
                   {/* Mobile Compact Scroll Cue */}
                   <div className="pt-0.5 flex items-center justify-center">
                     <a
-                      href="#how-it-works"
+                      href="#trust"
                       className="tap-target group inline-flex items-center gap-1.5 text-xs text-secondary-light hover:text-accent-light transition-all py-1 px-3.5 rounded-full bg-surface-cardLight border border-border-light shadow-2xs"
                     >
                       <ChevronDown className="h-3 w-3 text-accent-light animate-scroll-bounce" />
                       <span className={lang === 'bn' ? 'font-hind font-semibold text-xs' : 'font-cinzel text-xs tracking-wider'}>
-                        {t('৩টি মৌলিক স্তম্ভ দেখুন', 'SEE 3 PILLARS')}
+                        {t('কেন বিশ্বাসযোগ্য', 'WHY TRUST IT')}
                       </span>
                     </a>
                   </div>
@@ -609,168 +531,9 @@ export default function HomePage() {
             Android comparison lower down). */}
         <PhoneShowcase />
 
-        {/* ========================================================
-            THE INTERACTIVE LEGAL ENGINE THEATER (Consolidated Core Capabilities)
-            ======================================================== */}
-        <section id="how-it-works" className="section-brown py-8 sm:py-16 md:py-20 border-b border-[#D3BF9F] scroll-mt-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            
-            {/* Section Header */}
-            <div className="text-center space-y-2 mb-8 sm:mb-12 max-w-2xl mx-auto">
-              <span className="font-cinzel text-xs font-semibold uppercase tracking-[0.2em] text-accent-light">
-                {t('মৌলিক ৩টি আইনি সুরক্ষা স্তম্ভ', 'THREE FOUNDATIONAL PILLARS')}
-              </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-primary-light tracking-tight">
-                {t(
-                  'আইনি সচেতনতা থেকে কার্যকর পদক্ষেপ—MyLaws এর ৩টি মূল স্তম্ভ',
-                  'From Legal Awareness to Action: Three Foundational Pillars'
-                )}
-              </h2>
-              <p className="text-xs sm:text-sm text-secondary-light font-hind leading-relaxed">
-                {t(
-                  'সরকারি গেজেট যাচাই, ধাপে ধাপে ব্যবহারিক চেকলিস্ট এবং প্রমিত আইনি আবেদনপত্রের সহজ ও সমন্বিত সমাধান।',
-                  'A streamlined framework combining verified statutory citations, practical checklists, and verified draft preparation.'
-                )}
-              </p>
-            </div>
-
-            {/* Mobile 3-Pillar Tab Switcher (< lg) */}
-            <div className="lg:hidden mb-6">
-              <div className="flex items-center p-1 rounded-xl bg-surface-cardLight border border-border-light shadow-2xs">
-                {foundationalPillars.map((pillar, idx) => (
-                  <button
-                    key={pillar.id}
-                    type="button"
-                    onClick={() => setActivePillar(idx)}
-                    className={`flex-1 py-2 px-1 text-center text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                      activePillar === idx
-                        ? 'bg-[#825A23] text-white shadow-xs font-bold'
-                        : 'text-secondary-light hover:text-primary-light'
-                    }`}
-                  >
-                    <span className="font-anek">{pillar.num}. </span>
-                    <span className="font-hind">{pillar.tag}</span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Single Active Pillar Card on Mobile */}
-              <div className="mt-3.5">
-                {(() => {
-                  const activeItem = foundationalPillars[activePillar];
-                  const ActiveIcon = activeItem.icon;
-                  return (
-                    <div className="p-5 rounded-2xl border border-border-light bg-surface-cardLight shadow-xs space-y-4">
-                      <div className="flex items-center justify-between">
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#825A23] text-white">
-                          <ActiveIcon className="h-3.5 w-3.5 shrink-0" />
-                          <span className="font-cinzel text-xs tracking-wider uppercase font-bold">
-                            {activeItem.tag}
-                          </span>
-                        </div>
-                        <span className="font-cinzel font-bold text-accent-light text-sm">{activeItem.num}</span>
-                      </div>
-
-                      <h3 className="font-anek text-base font-bold text-primary-light leading-snug">
-                        {activeItem.title}
-                      </h3>
-
-                      <p className="font-hind text-xs text-secondary-light leading-relaxed">
-                        {activeItem.desc}
-                      </p>
-
-                      <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-                        {activeItem.metrics.map((m, mIdx) => (
-                          <div key={mIdx} className="p-2 rounded-xl border border-border-light bg-surface-light">
-                            <span className="font-bold text-accent-light font-cinzel text-xs block">{m.value}</span>
-                            <p className="text-xs text-secondary-light font-hind truncate">{m.label}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="space-y-1.5 pt-1 text-xs font-hind border-t border-border-light/60">
-                        {activeItem.highlights.map((h, hIdx) => (
-                          <div key={hIdx} className="flex items-start gap-2 text-secondary-light">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-accent-light shrink-0 mt-0.5" />
-                            <span>{h}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="pt-2">
-                        <Link
-                          href={activeItem.ctaLink}
-                          className="w-full py-2.5 rounded-xl bg-[#825A23] hover:bg-[#6E4B1C] text-white text-xs font-bold font-hind text-center block shadow-xs active:scale-95 transition-all"
-                        >
-                          <span>{activeItem.ctaText} →</span>
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                })()}
-              </div>
-            </div>
-
-            {/* Desktop 3-Column Dossier Grid (hidden on mobile, visible on lg:) */}
-            <div className="hidden lg:grid grid-cols-3 gap-6 items-stretch">
-              {foundationalPillars.map((pillar) => {
-                const PillarIcon = pillar.icon;
-                return (
-                  <TiltCard key={pillar.id} maxTilt={4} className="h-full">
-                    <div className="p-6 sm:p-7 rounded-3xl border border-border-light bg-surface-cardLight shadow-xs flex flex-col justify-between space-y-4 hover:border-accent-light/50 hover:shadow-md transition-all h-full">
-                      <div className="space-y-3.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#825A23] text-white">
-                            <PillarIcon className="h-3.5 w-3.5 shrink-0" />
-                            <span className="font-cinzel text-xs tracking-wider uppercase font-bold truncate max-w-[160px]">
-                              {pillar.tag}
-                            </span>
-                          </div>
-                          <span className="font-cinzel font-bold text-accent-light text-base">{pillar.num}</span>
-                        </div>
-
-                        <h3 className="font-anek text-lg font-bold text-primary-light tracking-tight leading-snug">
-                          {pillar.title}
-                        </h3>
-
-                        <p className="font-hind text-xs text-secondary-light leading-relaxed">
-                          {pillar.desc}
-                        </p>
-
-                        <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-                          {pillar.metrics.map((m, mIdx) => (
-                            <div key={mIdx} className="p-2 rounded-xl border border-border-light bg-surface-light">
-                              <span className="font-bold text-accent-light font-cinzel text-sm block">{m.value}</span>
-                              <p className="text-xs text-secondary-light font-hind">{m.label}</p>
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className="space-y-1.5 pt-1 text-xs font-hind border-t border-border-light/60">
-                          {pillar.highlights.map((h, hIdx) => (
-                            <div key={hIdx} className="flex items-start gap-2 text-secondary-light">
-                              <CheckCircle2 className="h-3.5 w-3.5 text-accent-light shrink-0 mt-0.5" />
-                              <span>{h}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="pt-3 border-t border-border-light/60">
-                        <Link
-                          href={pillar.ctaLink}
-                          className="w-full py-2.5 rounded-xl bg-[#825A23] hover:bg-[#6E4B1C] text-white text-xs font-bold font-hind text-center block shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#825A23] focus-visible:ring-offset-2"
-                        >
-                          <span>{pillar.ctaText} →</span>
-                        </Link>
-                      </div>
-                    </div>
-                  </TiltCard>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        {/* Built for trust: zero AI hallucination (RAG) and local first privacy. Replaces the old
+            three foundational pillars block. */}
+        <TrustPillars />
 
         {/* ========================================================
             SIMPLIFIED TOPIC COVERAGE SECTION

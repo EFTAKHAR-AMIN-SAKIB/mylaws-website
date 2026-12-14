@@ -1447,3 +1447,454 @@ html[lang='bn'] :is(input, textarea)::placeholder { line-height: 1.5; }
 html[lang='bn'] :is(.leading-none, .leading-tight, .leading-snug, [class*='leading-[1.1'], [class*='leading-[1.0']) { line-height: 1.35; }
 /* Bangla glyphs look smaller than Latin at the same size: 14px reading text goes to 15px. */
 html[lang='bn'] .text-sm { font-size: 0.9375rem; line-height: 1.7; }
+
+/* ==========================================================================
+   Trust section (TrustPillars.tsx): kinetic typography + sketchy editorial vibe.
+   Warm parchment, ink and bronze palette matching MyLaws. Flat surfaces,
+   weighted cubic-bezier motion, self-drawing SVG ink strokes, reduced-motion safe.
+   ========================================================================== */
+.tp-section {
+  --tp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tp-bronze: #825A23;
+  --tp-bronze-deep: #6B4819;
+  background: #F2EAE0;
+  border-bottom: 1px solid #DFD3BE;
+  color: #161412;
+  overflow: clip;
+}
+
+.tp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 1px dashed rgba(130, 90, 35, 0.4);
+  background: rgba(130, 90, 35, 0.07);
+  color: var(--tp-bronze-deep);
+  font-family: var(--font-cinzel), serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.tp-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--tp-bronze);
+}
+
+/* Kinetic Typography Headline */
+.tp-kline {
+  display: block;
+}
+.tp-kline + .tp-kline {
+  margin-top: 10px;
+}
+.tp-kword-mask {
+  display: inline-block;
+  overflow: visible;
+  vertical-align: baseline;
+}
+.tp-kword {
+  position: relative;
+  display: inline-block;
+  opacity: 0.16;
+  transform: translateY(18px);
+  transition: opacity 680ms var(--tp-ease), transform 680ms var(--tp-ease);
+}
+.tp-kinetic.is-in .tp-kword {
+  opacity: 1;
+  transform: none;
+}
+.tp-kword-muted {
+  color: #5C5449;
+  font-weight: 500;
+}
+.tp-kword-underline {
+  color: #161412;
+  padding: 0 4px 6px;
+}
+.tp-kword-hilite {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 5px;
+  height: 36%;
+  border-radius: 6px;
+  background: #E8D5A7;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 760ms var(--tp-ease) 280ms;
+  z-index: 0;
+}
+.tp-kinetic.is-in .tp-kword-hilite {
+  transform: scaleX(1);
+}
+.tp-kword-circle {
+  color: var(--tp-bronze-deep);
+  padding: 2px 12px 4px;
+  margin-left: 2px;
+}
+
+/* Animated hand-drawn SVG strokes */
+.tp-sketch-underline {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -6px;
+  width: calc(100% + 4px);
+  height: 13px;
+  color: var(--tp-bronze);
+  pointer-events: none;
+}
+.tp-sketch-circle {
+  position: absolute;
+  inset: -6px -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 12px);
+  color: var(--tp-bronze);
+  pointer-events: none;
+}
+.tp-sketch-spark {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  width: 18px;
+  height: 18px;
+  color: var(--tp-bronze);
+  opacity: 0;
+  transform: scale(0.4) rotate(-25deg);
+  transition: opacity 500ms var(--tp-ease) 780ms, transform 650ms var(--tp-ease) 780ms;
+  pointer-events: none;
+}
+.tp-kinetic.is-in .tp-sketch-spark {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+.tp-draw-path {
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 1100;
+  transition: stroke-dashoffset 920ms var(--tp-ease) 360ms;
+}
+.tp-draw-delay {
+  transition-delay: 520ms;
+}
+.tp-draw-delay-2 {
+  transition-delay: 620ms;
+}
+.tp-kinetic.is-in .tp-draw-path {
+  stroke-dashoffset: 0;
+}
+
+/* Annotated editorial cards with subtle sketchy tactile feel */
+.tp-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1.5px solid #D9CCB7;
+  background: #FFFFFF;
+  box-shadow: 4px 4px 0 #E4D8C5;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 650ms var(--tp-ease), transform 650ms var(--tp-ease), border-color 300ms var(--tp-ease), box-shadow 300ms var(--tp-ease);
+}
+.tp-cards.is-in .tp-card {
+  opacity: 1;
+  transform: none;
+}
+.tp-card:hover {
+  border-color: var(--tp-bronze);
+  box-shadow: 6px 6px 0 #DFCFAF;
+}
+@media (min-width: 640px) {
+  .tp-card { padding: 32px; }
+}
+
+.tp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: #825A23;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.tp-index {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #8A7F70;
+}
+
+/* Sketchy notebook diagram board */
+.tp-sketch-board {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1.5px dashed #D6C9B4;
+  background: #FAF7F1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tp-paper-note {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #E2D7C6;
+  background: #FFFFFF;
+  transition: border-color 300ms var(--tp-ease), background-color 300ms var(--tp-ease);
+}
+.tp-paper-answer {
+  border-color: rgba(130, 90, 35, 0.4);
+}
+.tp-paper-cloud {
+  background: #F6F1E8;
+  border-style: dashed;
+  border-color: #D5C8B2;
+}
+.tp-paper-cloud.is-active {
+  background: #FFFFFF;
+  border-style: solid;
+  border-color: rgba(130, 90, 35, 0.45);
+}
+
+.tp-highlight {
+  background: #F4E4BC;
+  color: #161412;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.tp-arrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+.tp-sketch-arrow {
+  width: 24px;
+  height: 22px;
+  color: #9A8F7F;
+  flex-shrink: 0;
+  transition: color 300ms var(--tp-ease), transform 400ms var(--tp-ease);
+}
+.tp-sketch-arrow.is-active {
+  color: var(--tp-bronze);
+}
+.tp-margin-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-hind), sans-serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: #5C472A;
+}
+
+.tp-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(130, 90, 35, 0.1);
+  color: var(--tp-bronze);
+}
+.tp-code-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #F5EFE4;
+  border: 1px solid #E2D6C3;
+  color: var(--tp-bronze-deep);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+.tp-verified-tag {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #E9F3EC;
+  color: #245B38;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+.tp-cite {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #F5EFE4;
+  border: 1px solid #DECFA9;
+  color: var(--tp-bronze-deep);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  vertical-align: baseline;
+}
+
+/* Device vault chips & status */
+.tp-local-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #E9F3EC;
+  color: #245B38;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+.tp-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #2F7A4B;
+  flex-shrink: 0;
+}
+.tp-vault-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px dashed #D8CCB8;
+  background: #FAF7F1;
+  color: #2E2924;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.tp-cloud-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #EAE2D4;
+  color: #6B6257;
+  transition: background-color 300ms var(--tp-ease), color 300ms var(--tp-ease);
+}
+.tp-cloud-icon.is-active {
+  background: rgba(130, 90, 35, 0.14);
+  color: var(--tp-bronze);
+}
+
+/* Tactile switch */
+.tp-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #D5CBB9;
+  cursor: pointer;
+  transition: background-color 300ms var(--tp-ease);
+}
+.tp-switch.is-on {
+  background: var(--tp-bronze);
+}
+.tp-switch:focus-visible {
+  outline: 2px solid var(--tp-bronze);
+  outline-offset: 2px;
+}
+.tp-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(22, 20, 18, 0.2);
+  transition: transform 400ms var(--tp-ease);
+}
+.tp-switch.is-on .tp-switch-knob {
+  transform: translateX(16px);
+}
+
+/* Bottom CTA buttons matching MyLaws aesthetic */
+.tp-btn-primary,
+.tp-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  transition: transform 400ms var(--tp-ease), background-color 300ms var(--tp-ease), border-color 300ms var(--tp-ease), color 300ms var(--tp-ease);
+}
+.tp-btn-primary {
+  background: #161412;
+  color: #FBF9F5;
+}
+.tp-btn-primary:hover {
+  background: #2C2722;
+  transform: translateY(-2px);
+}
+.tp-btn-ghost {
+  background: #FFFFFF;
+  border: 1.5px solid #D9CEBC;
+  color: #161412;
+}
+.tp-btn-ghost:hover {
+  border-color: var(--tp-bronze);
+  color: var(--tp-bronze-deep);
+  transform: translateY(-2px);
+}
+.tp-btn-primary:active,
+.tp-btn-ghost:active {
+  transform: scale(0.98);
+}
+.tp-btn-primary:focus-visible,
+.tp-btn-ghost:focus-visible {
+  outline: 2px solid var(--tp-bronze);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-section *,
+  .tp-section *::before,
+  .tp-section *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .tp-kword,
+  .tp-card,
+  .tp-sketch-spark {
+    opacity: 1;
+    transform: none;
+  }
+  .tp-kword-hilite {
+    transform: scaleX(1);
+  }
+  .tp-draw-path {
+    stroke-dashoffset: 0;
+  }
+}
