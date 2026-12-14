@@ -1697,6 +1697,98 @@
       "weak": true
     },
     {
+      "id": "birth",
+      "bn": [
+        "জন্ম",
+        "নবজাতক"
+      ],
+      "latin": [
+        "birth",
+        "born",
+        "newborn",
+        "jonmo",
+        "jonmer",
+        "jonom",
+        "jnmo"
+      ]
+    },
+    {
+      "id": "death",
+      "bn": [
+        "মৃত্যু",
+        "মৃত ব্যক্তি"
+      ],
+      "latin": [
+        "death",
+        "deceased",
+        "mrittu",
+        "mritto",
+        "mrityu",
+        "mirtu"
+      ]
+    },
+    {
+      "id": "bdris",
+      "bn": [
+        "বিডিআরআইএস"
+      ],
+      "latin": [
+        "bdris"
+      ]
+    },
+    {
+      "id": "registration",
+      "bn": [
+        "নিবন্ধন"
+      ],
+      "latin": [
+        "registration",
+        "registry",
+        "nibondhon",
+        "nibandhan",
+        "nibondon"
+      ],
+      "weak": true
+    },
+    {
+      "id": "certificate",
+      "bn": [
+        "সনদ",
+        "সার্টিফিকেট"
+      ],
+      "latin": [
+        "certificate",
+        "sonod",
+        "shonod",
+        "sanad",
+        "sertificate"
+      ],
+      "weak": true
+    },
+    {
+      "id": "correction",
+      "bn": [
+        "সংশোধন",
+        "ভুল",
+        "বানান",
+        "ঠিক করব",
+        "ঠিক করতে"
+      ],
+      "latin": [
+        "correction",
+        "correct",
+        "mistake",
+        "misspelled",
+        "spelling",
+        "songshodhon",
+        "shongshodhon",
+        "sangshodhan",
+        "vul",
+        "bhul"
+      ],
+      "weak": true
+    },
+    {
       "id": "papers",
       "bn": [
         "কাগজ",

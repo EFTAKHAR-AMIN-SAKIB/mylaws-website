@@ -17,6 +17,8 @@ interface LexiconRule {
   terms: string;
   /** the rule does not apply when this matches (a more specific rule covers the case) */
   unless?: RegExp;
+  /** the rule applies only when this also matches (a detail word that means something else on its own) */
+  requires?: RegExp;
 }
 
 /** Violence inside the family is a Domestic Violence / Dowry matter first, not ordinary hurt. */
@@ -30,7 +32,7 @@ const FAMILY_ATTACKER =
  * that expands or routes on those words checks this first (Wave 0.4).
  */
 export const CIVIL_REGISTRATION =
-  /\b(?:birth\s*(?:certificate|registration|reg(?:istry)?|record)|death\s*(?:certificate|registration|reg(?:istry)?|record)|date\s+of\s+birth|dob|bdris|(?:jonm|jonom|jnm)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|regi|sonod|shonod|sanad|certificate|tarikh)\w*|(?:mrit|mirtu)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|sonod|shonod|sanad|certificate)\w*)\b|জন্ম\s*(?:নিবন্ধন|সনদ|তারিখ)|জন্মনিবন্ধন|মৃত্যু\s*(?:নিবন্ধন|সনদ)|মৃত্যুনিবন্ধন/i;
+  /\b(?:birth\s*(?:certificate|registration|reg(?:istry)?|record)|death\s*(?:certificate|registration|reg(?:istry)?|record)|regist\w*\s+(?:(?:of|my|our|a|the|his|her|their|new)\s+){0,2}(?:(?:child|baby|son|daughter|newborn|kid|father|mother)['’]?s?['’]?\s+)?(?:birth|death)|(?:birth|death)\s+(?:for|of\s+\w+)\s+regist\w*|date\s+of\s+birth|dob|bdris|(?:jonm|jonom|jnm)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|regi|sonod|shonod|sanad|certificate|tarikh)\w*|(?:mrit|mirtu)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|sonod|shonod|sanad|certificate)\w*)\b|জন্ম\s*(?:নিবন্ধন|সনদ|তারিখ)|জন্মনিবন্ধন|মৃত্যু\s*(?:নিবন্ধন|সনদ)|মৃত্যুনিবন্ধন/i;
 
 /** The query is about a birth or death registration record (see CIVIL_REGISTRATION). */
 export function isCivilRegistration(text: string): boolean {
@@ -335,6 +337,49 @@ const RULES: LexiconRule[] = [
     pattern: CIVIL_REGISTRATION,
     terms: 'birth death registration act 2004 registrar certificate correction',
   },
+  // Wave 1.1/1.2: details of a birth or death registration question. Each word (fee, late, wrong, online)
+  // means something else on its own, so these apply only next to a civil-registration word.
+  {
+    concept: 'birth / death registration fee',
+    pattern: /\b(?:fees?|costs?|charges?|how\s+much|koto\s*taka|khoroch|taka\s*lag\w*)\b|ফি(?:\s|$|[,।?])|খরচ|কত\s*টাকা|টাকা\s*লাগ/i,
+    requires: CIVIL_REGISTRATION,
+    terms: 'birth death registration fee schedule taka bdris correction fee',
+  },
+  {
+    concept: 'late birth / death registration',
+    pattern: /\b(?:late|delay(?:ed)?|years?\s+(?:later|old)|never\s+(?:registered|got|had)|deri\w*|beshi\s+din)\b|দেরি|বিলম্ব|পার\s*হয়ে|পার\s*হয়ে|করা\s*হয়নি|করা\s*হয়নি|বছর\s*বয়স|বছর\s*বয়স/i,
+    requires: CIVIL_REGISTRATION,
+    terms: 'delayed late registration birth death act 13 fee 45 days',
+  },
+  {
+    concept: 'birth / death certificate correction',
+    pattern: /\b(?:correct\w*|wrong|mistakes?|misspel\w*|spelt|spelled|fix|songshodh\w*|shongshodh\w*|sangshodh\w*|vul|bhul)\b|সংশোধন|ভুল|বানান|ঠিক\s*কর/i,
+    requires: CIVIL_REGISTRATION,
+    terms: 'birth death certificate correction errors section 15 registrar fee',
+  },
+  {
+    concept: 'BDRIS online service / helpline',
+    pattern: /\b(?:online|bdris|helpline|hotline|website|apply|abedon|verify|verification|reprint)\b|অনলাইন|হেল্পলাইন|আবেদন|যাচাই|পুনঃ\s*মুদ্রণ/i,
+    requires: CIVIL_REGISTRATION,
+    terms: 'bdris online services helpline application verification',
+  },
+  {
+    concept: 'English version of a birth / death certificate',
+    pattern: /\b(?:english|ingreji|engreji)\b|ইংরেজি|ইংরেজী/i,
+    requires: CIVIL_REGISTRATION,
+    terms: 'english birth certificate correction rule 15 bangla only registration',
+  },
+  {
+    concept: '17-digit birth registration number',
+    pattern: /\b17\s*-?\s*digits?\b|১৭\s*(?:ডিজিট|সংখ্যা)|17\s*(?:ডিজিট|সংখ্যা)/i,
+    terms: '17 digit birth registration number old certificate registrar',
+  },
+  {
+    concept: 'birth registration compulsory or required',
+    pattern: /\b(?:mandatory|compulsory|required|requirement|obligatory|badhyotamulok|lagbe\s*ki)\b|বাধ্যতামূলক|আবশ্যক|লাগবে\s*কি|লাগে\s*কি|কোথায়\s*লাগে|কোথায়\s*লাগে/i,
+    requires: CIVIL_REGISTRATION,
+    terms: 'birth registration compulsory certificate required school passport national identity',
+  },
   {
     concept: 'lawyer after arrest',
     pattern: /\bright\s+to\s+(?:a\s+)?lawyer\b|আইনজীবীর\s*সাথে\s*দেখা/i,
@@ -353,9 +398,87 @@ function applicable(text: string): LexiconRule[] {
   return RULES.filter((r) => {
     if (!r.pattern.test(text)) return false;
     if (r.unless?.test(text)) return false;
+    if (r.requires && !r.requires.test(text)) return false;
     if (r.concept === 'violence by husband or in-laws') return FAMILY_ATTACKER.test(text);
     return true;
   });
+}
+
+/**
+ * Practical details of a birth or death registration question (a fee, a late registration, a correction, the
+ * online service, an English copy, the 17-digit number, whether it is compulsory). The official ORGBDR /
+ * BDRIS notices (act_bdr_official_notices) answer those; the Act answers the rest.
+ */
+const CIVIL_REGISTRATION_DETAIL: Record<string, string> = {
+  'birth / death registration fee': 'fee',
+  'late birth / death registration': 'late',
+  'birth / death certificate correction': 'correction',
+  'BDRIS online service / helpline': 'online',
+  'English version of a birth / death certificate': 'english',
+  '17-digit birth registration number': 'digits',
+  'birth registration compulsory or required': 'required',
+};
+
+/** Which details each official notice answers. A notice not listed here answers none. */
+const NOTICE_ANSWERS: Record<string, string[]> = {
+  'birth-death-fee-schedule': ['fee', 'late', 'correction'],
+  'birth-death-bdris-services': ['online'],
+  'birth-death-faq-english-correction': ['english'],
+  'birth-death-faq-17-digit': ['digits'],
+  'birth-death-faq-mandatory': ['required'],
+};
+
+/** The practical birth/death registration details the query asks about (empty when none). */
+export function civilRegistrationDetails(text: string): string[] {
+  return applicable(text)
+    .map((r) => CIVIL_REGISTRATION_DETAIL[r.concept])
+    .filter((d): d is string => Boolean(d));
+}
+
+/**
+ * Whether the official notice `provisionId` answers one of `details` (from civilRegistrationDetails). Retrieval
+ * keeps a notice behind the Act's sections unless it does, so a fee table never crowds out s.15 for a plain
+ * "how do I correct my certificate" question.
+ */
+export function noticeAnswersDetails(provisionId: string, details: string[]): boolean {
+  const answers = NOTICE_ANSWERS[provisionId];
+  return !!answers && answers.some((d) => details.includes(d));
+}
+
+/**
+ * The section of the Births and Deaths Registration Act 2004 that answers a detail: s.15 is the correction
+ * of a certificate, s.13 registration after the time limit. The generic civil-registration expansion names
+ * every section (5, 8, 11, 13, 15, 21), so a correction question would otherwise rank s.15 level with them.
+ */
+const SECTION_ANSWERS: Record<string, string[]> = {
+  'birth-death-15': ['correction'],
+  'birth-death-13': ['late'],
+};
+
+export function sectionAnswersDetails(provisionId: string, details: string[]): boolean {
+  const answers = SECTION_ANSWERS[provisionId];
+  return !!answers && answers.some((d) => details.includes(d));
+}
+
+const CIVIL_GLOSS: Array<[RegExp, string]> = [
+  [/\b(?:jonm|jonom|jnm)\w*/i, 'birth'],
+  [/\b(?:mrit|mirt)\w*/i, 'death'],
+  [/\b(?:nibon?dh?on|niban?dh?an)\w*/i, 'registration'],
+  [/\b(?:sonod|shonod|sanad)\w*/i, 'certificate'],
+  [/\b(?:songshodh|shongshodh|sangshodh)\w*|\b(?:vul|bhul)\b/i, 'correction'],
+  [/\b(?:deri\w*|late|delay\w*)\b|দেরি|বিলম্ব/i, 'late বিলম্বিত'],
+];
+
+/**
+ * English (and Bangla) words for the Banglish words of a birth or death registration question, so a
+ * procedure title ("Death registration", "মৃত্যু নিবন্ধন") can be matched from "mrittu sonod". Empty when
+ * the query is not about a civil registration.
+ */
+export function civilRegistrationGloss(text: string): string {
+  if (!isCivilRegistration(text)) return '';
+  return CIVIL_GLOSS.filter(([re]) => re.test(text))
+    .map(([, w]) => w)
+    .join(' ');
 }
 
 /** For tests and review: which concepts a query triggers. */

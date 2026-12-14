@@ -1,0 +1,25 @@
+{
+  "schema": "mylaws-offline-bank-holdout/1",
+  "notes": [
+    "Third held-out set (Wave 1.2, 2026-12-14): rewordings for the birth registration, birth certificate correction and death registration intents, written before those intents, their phrasings or their concepts were added and before the matcher was run on them. They are never indexed.",
+    "The null cases are look-alike questions with no bank answer yet (an education board certificate, an NID card, a marriage registration): the matcher must stay below its threshold on them rather than answer with the birth certificate answer.",
+    "Same rules as the first two holdouts."
+  ],
+  "cases": [
+    { "lang": "bn", "query": "মেয়ের জন্মের দুই মাস হয়ে গেছে, এখনো নিবন্ধন করিনি", "intent": "birth_registration" },
+    { "lang": "banglish", "query": "amar chelar jonmo sonod korte chai", "intent": "birth_registration" },
+    { "lang": "en", "query": "how can I register my newborn son's birth", "intent": "birth_registration" },
+    { "lang": "bn", "query": "ছোটবেলায় জন্ম সনদ করা হয়নি, এখন বয়স ৩০", "intent": "birth_registration" },
+    { "lang": "bn", "query": "জন্ম সনদে মায়ের নামের বানান ভুল এসেছে", "intent": "birth_certificate_correction" },
+    { "lang": "banglish", "query": "jonmo nibondhone date of birth vul ase thik korbo kivabe", "intent": "birth_certificate_correction" },
+    { "lang": "en", "query": "the birth certificate has the wrong spelling of my name", "intent": "birth_certificate_correction" },
+    { "lang": "en", "query": "can I change the date of birth on my birth registration", "intent": "birth_certificate_correction" },
+    { "lang": "bn", "query": "মায়ের মৃত্যু নিবন্ধন করতে চাই", "intent": "death_registration" },
+    { "lang": "banglish", "query": "dadar mrittu sonod lagbe", "intent": "death_registration" },
+    { "lang": "en", "query": "my grandfather passed away, how do we get his death certificate", "intent": "death_registration" },
+    { "lang": "bn", "query": "মৃত্যু সনদ কোথা থেকে নেব", "intent": "death_registration" },
+    { "lang": "bn", "query": "এসএসসি সনদে বাবার নামের বানান ভুল, কিভাবে ঠিক করব", "intent": null },
+    { "lang": "en", "query": "my NID card has the wrong name, how do I correct it", "intent": null },
+    { "lang": "bn", "query": "বিয়ে নিবন্ধন করা হয়নি, কী করব", "intent": null }
+  ]
+}

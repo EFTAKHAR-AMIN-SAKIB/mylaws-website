@@ -947,13 +947,11 @@ const String meaningRulesJson = r'''
         "জাতীয় পরিচয়পত্র",
         "এনআইডি",
         "পাসপোর্ট",
-        "জন্ম নিবন্ধন",
         "ঘুষ",
         "দুর্নীতি",
         "\\bNID\\b",
         "\\bnational id\\b",
         "\\bpassport\\b",
-        "\\bbirth (?:certificate|registration)\\b",
         "\\bbribe",
         "\\bcorruption\\b"
       ],
@@ -967,6 +965,24 @@ const String meaningRulesJson = r'''
         "constitution-",
         "whistleblower-",
         "psa-",
+        "up-",
+        "pouro-"
+      ]
+    },
+    {
+      "id": "civil_registration",
+      "patterns": [
+        "জন্ম ?নিবন্ধন",
+        "জন্ম ?সনদ",
+        "মৃত্যু ?নিবন্ধন",
+        "মৃত্যু ?সনদ",
+        "\\bBDRIS\\b",
+        "\\b(?:birth|death) (?:certificate|registration|record)\\b",
+        "\\b(?:jonmo?|jonom) ?(?:nibondhon|nibandhan|sonod|shonod|sanad|registration|certificate)\\b",
+        "\\b(?:mrittu|mritto|mrityu|mirtu) ?(?:nibondhon|nibandhan|sonod|shonod|sanad|registration|certificate)\\b"
+      ],
+      "allow": [
+        "birth-death-",
         "up-",
         "pouro-"
       ]
@@ -1201,6 +1217,59 @@ const String meaningRulesJson = r'''
       ],
       "ifQuestion": "^(?=[\\s\\S]*(?:\\bmy wife\\b|\\bmy ex-?wife\\b|আমার স্ত্রী|আমার বউ|আমার বৌ|\\bamar (?:bou|stri)\\b))(?=[\\s\\S]*(?:দেনমোহর|মোহরানা|ভরণপোষণ|খোরপোশ|\\bdower\\b|\\bmohr\\b|\\bmahr\\b|\\bmaintenance\\b))",
       "message": "the person asking is the husband, who owes the dower or maintenance; the answer tells him to claim it"
+    },
+    {
+      "id": "civil_reg_free_window",
+      "all": [
+        "45 ?(?:\\(পঁয়তাল্লিশ\\) ?)?দিনের মধ্যে|45 ?দিন পর্যন্ত|\\bwithin (?:the first )?45 days\\b|\\bin the first 45 days\\b",
+        "\\b(?:25|50|100) ?(?:\\(.{1,12}\\) ?)?(?:টাকা|taka|tk\\b|bdt\\b)|\\b(?:tk|bdt)\\.? ?(?:25|50|100)\\b"
+      ],
+      "none": [
+        "বিনা|বিনামূল্যে|ফ্রি|ফি লাগে না|ফি লাগবে না|ফি ছাড়া|কোনো ফি|\\bfree\\b|\\bno fee\\b|\\bwithout (?:a |any )?fee\\b|\\bnot? charge",
+        "পরে|পর থেকে|পর হতে|পার হ|পেরিয়ে|দেরি|বিলম্ব|\\bafter\\b|\\blate\\b|\\bdelay",
+        "সংশোধন|\\bcorrect|নকল|\\bcopy\\b|\\bduplicate\\b|জরিমানা|অর্থদণ্ড|\\bfine\\b"
+      ],
+      "ifQuestion": "জন্ম ?(?:নিবন্ধন|সনদ)|মৃত্যু ?(?:নিবন্ধন|সনদ)|\\bBDRIS\\b|\\b(?:birth|death) (?:certificate|registration|record)\\b|\\b(?:jonmo?|jonom|mrittu|mritto|mrityu|mirtu) ?(?:nibondhon|nibandhan|sonod|shonod|sanad|registration|certificate)\\b",
+      "message": "registering a birth or death within 45 days is free (ORGBDR fee schedule); the 25 / 50 taka fees are for later registration"
+    },
+    {
+      "id": "civil_reg_dob_fee",
+      "all": [
+        "জন্ম ?তারিখ|\\bdate of birth\\b|\\bDOB\\b",
+        "সংশোধন|\\bcorrect",
+        "\\b50 ?(?:\\(.{1,12}\\) ?)?(?:টাকা|taka|tk\\b|bdt\\b)|\\b(?:tk|bdt)\\.? ?50\\b"
+      ],
+      "none": [
+        "\\b100\\b",
+        "ব্যতীত|ছাড়া|বাদে|অন্যান্য|অন্য তথ্য|\\bother (?:details|information|corrections?)\\b|\\bexcept\\b|\\bapart from\\b",
+        "নকল|\\bcopy\\b|\\bduplicate\\b|বছর|বৎসর|\\byears?\\b"
+      ],
+      "ifQuestion": "জন্ম ?(?:নিবন্ধন|সনদ)|মৃত্যু ?(?:নিবন্ধন|সনদ)|\\bBDRIS\\b|\\b(?:birth|death) (?:certificate|registration|record)\\b|\\b(?:jonmo?|jonom|mrittu|mritto|mrityu|mirtu) ?(?:nibondhon|nibandhan|sonod|shonod|sanad|registration|certificate)\\b",
+      "message": "correcting a date of birth costs 100 taka (ORGBDR fee schedule); 50 taka is for other details"
+    },
+    {
+      "id": "civil_reg_name_fee",
+      "all": [
+        "নাম|ঠিকানা|\\bname\\b|\\baddress\\b",
+        "সংশোধন|\\bcorrect",
+        "\\b100 ?(?:\\(.{1,12}\\) ?)?(?:টাকা|taka|tk\\b|bdt\\b)|\\b(?:tk|bdt)\\.? ?100\\b"
+      ],
+      "none": [
+        "জন্ম ?তারিখ|\\bdate of birth\\b|\\bDOB\\b|\\b50\\b"
+      ],
+      "ifQuestion": "জন্ম ?(?:নিবন্ধন|সনদ)|মৃত্যু ?(?:নিবন্ধন|সনদ)|\\bBDRIS\\b|\\b(?:birth|death) (?:certificate|registration|record)\\b|\\b(?:jonmo?|jonom|mrittu|mritto|mrityu|mirtu) ?(?:nibondhon|nibandhan|sonod|shonod|sanad|registration|certificate)\\b",
+      "message": "correcting a name, a parent's name or an address costs 50 taka (ORGBDR fee schedule); 100 taka is for the date of birth"
+    },
+    {
+      "id": "bdris_helpline",
+      "all": [
+        "BDRIS(?:-এর|'s)? ?(?:হেল্পলাইন|হটলাইন|\\bhelpline\\b|\\bhotline\\b)|(?:হেল্পলাইন|হটলাইন|\\bhelpline\\b|\\bhotline\\b)[^।.]{0,25}BDRIS|জন্ম ?(?:ও মৃত্যু )?নিবন্ধনের (?:হেল্পলাইন|হটলাইন)|\\bbirth (?:and death )?registration (?:helpline|hotline)\\b",
+        "\\b\\d{3,5}\\b"
+      ],
+      "none": [
+        "16152"
+      ],
+      "message": "the BDRIS birth and death registration helpline is 16152"
     }
   ],
   "quantityUnits": [

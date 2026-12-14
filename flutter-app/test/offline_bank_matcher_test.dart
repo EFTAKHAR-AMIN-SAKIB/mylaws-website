@@ -35,7 +35,10 @@ void main() {
   // 4 no-answer matches above the threshold); offline_bank_holdout2.json was written afterwards. Its first run: 55/55
   // top-1, no wrong category, one no-answer question above the threshold (a visa fee question matched job fraud);
   // visa/abroad then became a weak concept. Both sets are therefore seen now; PROGRESS.md reports the first runs.
-  for (final file in ['offline_bank_holdout.json', 'offline_bank_holdout2.json']) {
+  // offline_bank_holdout3.json (Wave 1.2: birth/death registration) was written before the matcher ran on it. Its
+  // first run: 11/12 top-1, no wrong category, no no-answer question above the threshold; the miss (a late birth
+  // registration question matched birth_certificate_correction) was left as it is, untuned.
+  for (final file in ['offline_bank_holdout.json', 'offline_bank_holdout2.json', 'offline_bank_holdout3.json']) {
     final holdout = cases(file);
     test('$file: top-1 >= 85%, no wrong-category match above the threshold', () {
       var withIntent = 0, top1 = 0, answered = 0, wrongCatAbove = 0, nullAbove = 0;

@@ -1,7 +1,8 @@
 /**
  * Wave 0.7 (docs/MYLAWS_KNOWLEDGE_EXPANSION_ROADMAP.md): procedures.json (schema in roadmap 3.1) is wired
- * through compile/export, retrieval, the model prompt and claim grounding. It ships empty, so the answer
- * pipeline must behave exactly as before; a filled-in procedure must reach the model and ground its numbers.
+ * through compile/export, retrieval, the model prompt and claim grounding. Wave 1.1 filled it with the four
+ * birth/death registration procedures; a procedure must reach the model only with its legal basis and ground
+ * its numbers, and a question outside those topics must behave exactly as before.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,18 +50,52 @@ function fixture(overrides: Partial<Procedure> = {}): Procedure {
   };
 }
 
-describe('procedures.json ships empty and changes nothing', () => {
-  it('web and app copies are empty arrays and version.json counts them', () => {
-    expect(readJson('src/data/corpus/procedures.json')).toEqual([]);
-    expect(readJson('flutter-app/assets/corpus/procedures.json')).toEqual([]);
-    expect(readJson('src/data/corpus/version.json').procedureCount).toBe(0);
-    expect(canonicalProcedures).toEqual([]);
+describe('procedures.json (Wave 1.1: birth and death registration)', () => {
+  const WAVE1 = ['proc_birth_certificate_correction', 'proc_birth_late_registration', 'proc_birth_registration', 'proc_death_registration'];
+
+  it('web and app copies match, version.json counts them, and the Wave 1.1 procedures are there', () => {
+    const web = readJson('src/data/corpus/procedures.json');
+    expect(readJson('flutter-app/assets/corpus/procedures.json')).toEqual(web);
+    expect(readJson('src/data/corpus/version.json').procedureCount).toBe(web.length);
+    expect(canonicalProcedures.map((p) => p.id).sort()).toEqual(expect.arrayContaining(WAVE1));
   });
 
-  it('the retrieval plan carries no procedures', async () => {
+  it('the shipped file passes the validator, and no agent set a human review state', () => {
+    expect(() => validateProcedures(canonicalProcedures, new Set(provisions.map((p) => p.id)))).not.toThrow();
+    for (const p of canonicalProcedures.filter((x) => WAVE1.includes(x.id))) expect(p.reviewStatus).toBe('auto_checked');
+  });
+
+  it('every Wave 1.1 fee comes from the verified ORGBDR fee schedule (no mission fees, no invented amounts)', () => {
+    const fees = canonicalProcedures.filter((p) => WAVE1.includes(p.id)).flatMap((p) => p.fees);
+    expect(fees.length).toBeGreaterThan(0);
+    for (const f of fees) {
+      expect(f.sourceId).toBe('birth-death-fee-schedule');
+      expect([0, 25, 50, 100]).toContain(f.amountBdt);
+    }
+    // The schedule's own text carries every amount the procedures state.
+    const schedule = byId('birth-death-fee-schedule').quote;
+    for (const amount of ['২৫ টাকা', '৫০ টাকা', '১০০ টাকা', 'বিনা ফিসে']) expect(schedule).toContain(amount);
+  });
+
+  it('a wage question carries no procedure (none rests on the Labour Act yet)', async () => {
     const plan = await planRetrieval('amar company 2 mash beton dey nai', []);
     expect(plan.matches.length).toBeGreaterThan(0);
     expect(plan.procedures).toEqual([]);
+  });
+
+  it('birth and death registration questions carry the matching procedure', async () => {
+    const cases: Array<[string, string]> = [
+      ['জন্ম সনদে বাবার নাম ভুল, কিভাবে সংশোধন করব?', 'proc_birth_certificate_correction'],
+      ['How do I correct my date of birth on my birth certificate and what is the fee?', 'proc_birth_certificate_correction'],
+      ['How do I register my baby\'s birth in Bangladesh?', 'proc_birth_registration'],
+      ['আমার বয়স ২২ বছর, জন্ম নিবন্ধন করা হয়নি, এখন কী করব?', 'proc_birth_late_registration'],
+      ['How do I register a death and get a death certificate?', 'proc_death_registration'],
+      ['mrittu sonod kivabe tulbo', 'proc_death_registration'],
+    ];
+    for (const [q, id] of cases) {
+      const plan = await planRetrieval(q, []);
+      expect(plan.procedures.map((p) => p.id), q).toContain(id);
+    }
   });
 
   it('the validator accepts the empty file', () => {

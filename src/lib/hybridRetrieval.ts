@@ -3,6 +3,7 @@ import path from 'path';
 import { provisions, type Provision } from '../data/legal';
 import { intentCategories, normalize, retrieve, searchVariant, tokens, type Match } from './retrieval';
 import { logEvent, errorFields } from './log';
+import { civilRegistrationDetails, noticeAnswersDetails, sectionAnswersDetails } from './queryLexicon';
 
 interface SemanticIndexEntry {
   id: string;
@@ -133,6 +134,8 @@ function searchSubwordSemantic(
     asksConstitution: boolean;
     asksEpz: boolean;
     asksDhaka: boolean;
+    /** Wave 1.1: the question asks a fee / online / correction detail that the ORGBDR notices answer */
+    civilRegDetails?: string[];
     intents: string[];
   },
   topK: number
@@ -178,6 +181,12 @@ function searchSubwordSemantic(
     }
     if (p.actId === 'act_dmp_1976') {
       cos *= guards.asksDhaka ? 1.08 : 0.62;
+    }
+    if (p.actId === 'act_bdr_official_notices' && !noticeAnswersDetails(p.id, guards.civilRegDetails || [])) {
+      cos *= 0.7;
+    }
+    if (sectionAnswersDetails(p.id, guards.civilRegDetails || [])) {
+      cos *= 1.15;
     }
 
     if (cos >= 0.12) {
@@ -292,6 +301,7 @@ export function getSemanticNeighbors(provisionId: string): string[] {
       asksConstitution: p.actId === 'act_constitution_1972',
       asksEpz: p.actId === 'act_epz_labour_2019',
       asksDhaka: p.actId === 'act_dmp_1976',
+      civilRegDetails: p.actId === 'act_bdr_official_notices' ? ['fee', 'late', 'correction', 'online', 'english', 'digits', 'required'] : [],
       intents: [],
     },
     6
@@ -382,6 +392,7 @@ export async function retrieveHybrid(query: string, limit = 5): Promise<Match[]>
     asksConstitution: /\b(constitution|article|ombudsman|emergency|voter|election\s*commission|administrative\s*tribunal|state\s*religion|state\s*language|ordinance|writ|supremacy|parliament|president)\b|সংবিধান|অনুচ্ছেদ|ন্যায়পাল|জরুরি\s*অবস্থা|ভোটার|নির্বাচন|প্রশাসনিক\s*ট্রাইব্যুনাল|রাষ্ট্রধর্ম|রাষ্ট্রভাষা|ক্ষমতার\s*মালিক|মৌলিক\s*নীতি|সংসদ|রাষ্ট্রপতি|অধ্যাদেশ|রিট/i.test(query),
     asksEpz: /\b(epz|bepza|export\s*processing)\b|ইপিজেড|বেপজা/i.test(query),
     asksDhaka: /\b(dhaka|dmp|mirpur|gulshan|uttara|dhanmondi|banani|motijheel|mohammadpur|tejg[a-z]+)\b|ঢাকা|ডিএমপি|মিরপুর|গুলশান|উত্তরা|ধানমন্ডি|বনানী|মতিঝিল|মোহাম্মদপুর/i.test(query),
+    civilRegDetails: civilRegistrationDetails(query),
     intents: intentCategories(expanded),
   };
 
@@ -414,6 +425,7 @@ export async function retrieveHybrid(query: string, limit = 5): Promise<Match[]>
         }
         if (p.actId === 'act_epz_labour_2019') cos *= guards.asksEpz ? 1.1 : 0.65;
         if (p.actId === 'act_dmp_1976') cos *= guards.asksDhaka ? 1.06 : 0.72;
+        if (p.actId === 'act_bdr_official_notices' && !noticeAnswersDetails(p.id, guards.civilRegDetails || [])) cos *= 0.8;
         if (cos >= 0.56) scored.push({ provision: p, cos });
       }
       scored.sort((a, b) => b.cos - a.cos);

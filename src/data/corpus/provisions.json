@@ -85914,5 +85914,272 @@
       "mobile-court-6"
     ],
     "contentHash": "24c9cf8d2bef263f01299c784dde7ccfe4ba4e583aaf02dda2ad6e5f17b5fcb6"
+  },
+  {
+    "actId": "act_bdr_official_notices",
+    "categories": [
+      "rights",
+      "family"
+    ],
+    "primaryCategory": "rights",
+    "applicableScope": "administrative_complaint",
+    "originalLanguage": "bn",
+    "retrievalDate": "2026-12-14",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "id": "birth-death-fee-schedule",
+    "sectionNumber": "ORGBDR domestic fee schedule (জন্ম ও মৃত্যু নিবন্ধন ফি)",
+    "title": {
+      "bn": "ORGBDR অফিসিয়াল ফি তালিকা: নিবন্ধন, বিলম্ব ও সংশোধনের ফি (দেশের ভেতরে)",
+      "en": "ORGBDR official fee schedule: registration, late and correction fees (domestic)"
+    },
+    "originalText": "ক্রম নং | বাবদ | হার\n১। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন - | বিনা ফিসে\n২। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর হইতে ৫ (পাঁচ) বৎসর পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ২৫ টাকা\n৩। | জন্ম বা মৃত্যুর ৫ (পাঁচ) বৎসর পর হইতে কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ৫০ টাকা\n৪। | জন্ম তারিখ সংশোধনের জন্য আবেদন ফি - | ১০০ টাকা\n৫। | জন্ম তারিখ ব্যতীত নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি অন্যান্য তথ্য সংশোধনের জন্য আবেদন ফি - | ৫০ টাকা\n৬। | বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা তথ্য সংশোধনের পর সনদের কপি সরবরাহ | বিনা ফিসে\n৭। | বাংলা ও ইংরেজি উভয় ভাষায় সনদের নকল সরবরাহ | ৫০ টাকা",
+    "plainExplanation": {
+      "bn": "অফিসিয়াল দেশীয় ফি তালিকা অনুযায়ী: জন্ম বা মৃত্যুর ৪৫ দিনের মধ্যে নিবন্ধন বিনা ফিতে; ৪৫ দিন পর থেকে ৫ বছর পর্যন্ত ২৫ টাকা; ৫ বছর পর ৫০ টাকা। জন্ম তারিখ সংশোধনের আবেদন ফি ১০০ টাকা; জন্ম তারিখ ছাড়া নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি সংশোধনের আবেদন ফি ৫০ টাকা। বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা সংশোধনের পর সনদের কপি বিনা ফিতে; সনদের নকল ৫০ টাকা।",
+      "en": "Under the official domestic fee schedule: registering a birth or death within 45 days is free; from 45 days up to 5 years it costs 25 taka; after 5 years, 50 taka. Applying to correct a date of birth costs 100 taka; correcting other details (name, father's name, mother's name, address and so on) costs 50 taka. The original certificate, or the certificate after a correction, in both Bangla and English is free; a duplicate copy costs 50 taka."
+    },
+    "caution": {
+      "bn": "এগুলো দেশের ভেতরের ফি। বিদেশে বাংলাদেশ মিশনের মাধ্যমে নিবন্ধনের ফি এখানে নেই (অফিসিয়াল PDF এখনো যাচাই হয়নি)। ফি বদলাতে পারে; টাকা দেওয়ার আগে bdris.gov.bd বা নিবন্ধকের কার্যালয়ে মিলিয়ে নিন।",
+      "en": "These are domestic fees. Fees for registration through Bangladesh missions abroad are not covered (the official PDF has not been verified yet). Fees can change; check bdris.gov.bd or the registrar's office before paying."
+    },
+    "modelDigest": {
+      "coreRuleBn": "জন্ম বা মৃত্যুর ৪৫ দিনের মধ্যে নিবন্ধন বিনা ফিতে; ৪৫ দিন পর থেকে ৫ বছর পর্যন্ত ২৫ টাকা; ৫ বছর পর ৫০ টাকা। জন্ম তারিখ সংশোধন ১০০ টাকা; অন্য তথ্য সংশোধন ৫০ টাকা। মূল বা সংশোধিত সনদ বিনা ফিতে; নকল ৫০ টাকা।",
+      "coreRuleEn": "Birth or death registration is free within 45 days; 25 taka from 45 days to 5 years; 50 taka after 5 years. Date-of-birth correction 100 taka; other corrections 50 taka. Original or corrected certificate free; duplicate copy 50 taka.",
+      "appliesWhen": "জন্ম বা মৃত্যু নিবন্ধন, বিলম্বিত নিবন্ধন, জন্ম/মৃত্যু সনদ সংশোধন বা সনদের নকলের ফি জানতে চাইলে।",
+      "doesNotApplyWhen": "বিদেশে বাংলাদেশ মিশনের মাধ্যমে নিবন্ধনের ফি (যাচাই হয়নি); এনআইডি, পাসপোর্ট বা শিক্ষা বোর্ডের সনদ সংশোধনের ফি।",
+      "forum": "জন্ম ও মৃত্যু নিবন্ধক (ইউনিয়ন পরিষদ / পৌরসভা / সিটি কর্পোরেশন) — bdris.gov.bd, হেল্পলাইন ১৬১৫২",
+      "deadline": "45 days (free)"
+    },
+    "sourceUrl": "https://orgbdr.gov.bd/pages/static-pages/69cf48059d736d71f1a34c8c",
+    "keywords": [
+      "birth registration fee",
+      "death registration fee",
+      "birth certificate correction fee",
+      "late birth registration fee",
+      "jonmo nibondhon fee",
+      "jonmo nibondhon songshodhon fee",
+      "mrittu nibondhon fee",
+      "জন্ম নিবন্ধন ফি",
+      "মৃত্যু নিবন্ধন ফি",
+      "জন্ম সনদ সংশোধন ফি",
+      "জন্ম তারিখ সংশোধন ফি",
+      "বিলম্বে জন্ম নিবন্ধন ফি",
+      "সনদের নকল",
+      "bdris fee"
+    ],
+    "relatedProvisions": [
+      "birth-death-8",
+      "birth-death-11",
+      "birth-death-13",
+      "birth-death-15"
+    ],
+    "contentHash": "b5bd4676ecf9577966dee92bfe43f6e5db493bb80eeb0a513684d9ec1bc018db"
+  },
+  {
+    "actId": "act_bdr_official_notices",
+    "categories": [
+      "rights",
+      "family"
+    ],
+    "primaryCategory": "rights",
+    "applicableScope": "administrative_complaint",
+    "originalLanguage": "bn",
+    "retrievalDate": "2026-12-14",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "id": "birth-death-bdris-services",
+    "sectionNumber": "BDRIS online services and helpline (bdris.gov.bd)",
+    "title": {
+      "bn": "BDRIS অনলাইন সেবা ও হেল্পলাইন ১৬১৫২",
+      "en": "BDRIS online services and helpline 16152"
+    },
+    "originalText": "Helpline (bdris.gov.bd header): ১৬১৫২\nজন্ম নিবন্ধন আবেদন: https://bdris.gov.bd/br/application\nজন্ম নিবন্ধন আবেদনের বর্তমান অবস্থা: https://bdris.gov.bd/br/application/status\nজন্ম নিবন্ধন তথ্য সংশোধন আবেদন: https://bdris.gov.bd/br/correction\nজন্ম নিবন্ধন সনদ পুনঃ মুদ্রন: https://bdris.gov.bd/br/reprint/add\nজন্ম নিবন্ধন তথ্য অনুসন্ধান: https://everify.bdris.gov.bd\nনতুন মৃত্যু নিবন্ধন আবেদন: https://bdris.gov.bd/dr/application\nমৃত্যু নিবন্ধন তথ্য সংশোধন আবেদন: https://bdris.gov.bd/dr/correction\nমৃত্যু নিবন্ধন সনদ পুনঃ মুদ্রন: https://bdris.gov.bd/dr/reprint/add\nমৃত্যু নিবন্ধন তথ্য অনুসন্ধান: https://everify.bdris.gov.bd/UDRNVerification\nজন্ম নিবন্ধন আবেদন পত্র প্রিন্ট: https://bdris.gov.bd/application/print",
+    "plainExplanation": {
+      "bn": "জন্ম ও মৃত্যু নিবন্ধনের সরকারি অনলাইন ব্যবস্থা BDRIS (bdris.gov.bd)। এখানে নতুন জন্ম বা মৃত্যু নিবন্ধনের আবেদন, আবেদনের অবস্থা দেখা, তথ্য সংশোধনের আবেদন, সনদ পুনঃমুদ্রণ ও আবেদনপত্র প্রিন্ট করা যায়; সনদ যাচাই হয় everify.bdris.gov.bd-তে। হেল্পলাইন ১৬১৫২।",
+      "en": "BDRIS (bdris.gov.bd) is the official online system for birth and death registration. It takes new birth or death registration applications, shows application status, takes correction applications, reprints certificates and prints application forms; certificates are verified at everify.bdris.gov.bd. Helpline 16152."
+    },
+    "caution": {
+      "bn": "শুধু অফিসিয়াল bdris.gov.bd ও everify.bdris.gov.bd ঠিকানা ব্যবহার করুন; নকল ওয়েবসাইট বা দালালকে তথ্য বা টাকা দেবেন না।",
+      "en": "Use only the official bdris.gov.bd and everify.bdris.gov.bd addresses; do not give details or money to look-alike websites or middlemen."
+    },
+    "modelDigest": {
+      "coreRuleBn": "জন্ম/মৃত্যু নিবন্ধনের আবেদন, সংশোধন, পুনঃমুদ্রণ ও আবেদনের অবস্থা bdris.gov.bd-তে; সনদ যাচাই everify.bdris.gov.bd-তে; হেল্পলাইন ১৬১৫২।",
+      "coreRuleEn": "Birth/death registration, correction, reprint and application status are on bdris.gov.bd; certificate verification at everify.bdris.gov.bd; helpline 16152.",
+      "appliesWhen": "অনলাইনে জন্ম বা মৃত্যু নিবন্ধন/সংশোধনের আবেদন কোথায় করবে, সনদ কীভাবে যাচাই বা পুনঃমুদ্রণ করবে বা হেল্পলাইন নম্বর জানতে চাইলে।",
+      "doesNotApplyWhen": "এনআইডি (services.nidw.gov.bd) বা পাসপোর্টের অনলাইন সেবা।",
+      "forum": "জন্ম ও মৃত্যু নিবন্ধক (ইউনিয়ন পরিষদ / পৌরসভা / সিটি কর্পোরেশন) — bdris.gov.bd, হেল্পলাইন ১৬১৫২"
+    },
+    "sourceUrl": "https://bdris.gov.bd/",
+    "keywords": [
+      "bdris",
+      "bdris helpline 16152",
+      "birth registration online",
+      "birth certificate online application",
+      "death registration online",
+      "birth certificate verification",
+      "everify bdris",
+      "birth certificate reprint",
+      "jonmo nibondhon online abedon",
+      "mrittu nibondhon online",
+      "জন্ম নিবন্ধন অনলাইন আবেদন",
+      "জন্ম সনদ যাচাই",
+      "মৃত্যু নিবন্ধন আবেদন",
+      "হেল্পলাইন ১৬১৫২"
+    ],
+    "relatedProvisions": [
+      "birth-death-5",
+      "birth-death-11",
+      "birth-death-15"
+    ],
+    "contentHash": "212b16ef67972317245907e29bae415e683f75c0e464141da9eb48ddc41ec054"
+  },
+  {
+    "actId": "act_bdr_official_notices",
+    "categories": [
+      "rights",
+      "family"
+    ],
+    "primaryCategory": "rights",
+    "applicableScope": "administrative_complaint",
+    "originalLanguage": "bn",
+    "retrievalDate": "2026-12-14",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "id": "birth-death-faq-mandatory",
+    "sectionNumber": "ORGBDR FAQ 1 (জন্ম নিবন্ধন বাধ্যতামূলক)",
+    "title": {
+      "bn": "ORGBDR প্রশ্নোত্তর: জন্ম সনদ কোথায় লাগে; মৃত্যু নিবন্ধনের আগে জন্ম নিবন্ধন",
+      "en": "ORGBDR FAQ: where a birth certificate is required; birth registration before death registration"
+    },
+    "originalText": "১। জন্মের ৪৫ দিনের মধ্যে কিংবা পরবর্তী সময়েও নিবন্ধন করতে অনেক সময় পিতা মাতার জন্ম নিবন্ধন পাওয়া যায় না, করণীয় কী?\nজন্ম ও মৃত্যু নিবন্ধন আইন ২০০৪ অনুযায়ী জন্ম নিবন্ধন সকলের জন্য ব্যধ্যতামূলক (ধারা ৫(১), ৬ক এবং ৮(১)) । আইনের এ নির্দেশনা কেউ না মানলে তিনি আইন লঙ্ঘনকারী হিসাবে গণ্য হবেন এবং অনধিক ৫০০০ টাকা অর্থ দণ্ডে দণ্ডিত হতে পারেন। তাছাড়া, এখন বিদ্যালয়ে ভর্তি, চাকরিতে নিয়োগ, পাসপোর্ট, জাতীয় পরিচয় পত্রসহ ১৯ টি ক্ষেত্রে জন্ম সনদ আবশ্যক। আবার জন্ম নিবন্ধন ব্যতীত কোন ব্যক্তির মৃত্যু নিবন্ধন করা যাবে না। মৃত্যু নিবন্ধন না হলে উত্তরাধিকার নিশ্চিত করা যাবে না।",
+    "plainExplanation": {
+      "bn": "জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪ অনুযায়ী জন্ম নিবন্ধন সবার জন্য বাধ্যতামূলক; না মানলে অনধিক ৫০০০ টাকা অর্থদণ্ড হতে পারে। বিদ্যালয়ে ভর্তি, চাকরিতে নিয়োগ, পাসপোর্ট, জাতীয় পরিচয়পত্রসহ ১৯টি ক্ষেত্রে জন্ম সনদ লাগে। জন্ম নিবন্ধন ছাড়া কারও মৃত্যু নিবন্ধন করা যায় না, আর মৃত্যু নিবন্ধন না হলে উত্তরাধিকার নিশ্চিত করা যায় না।",
+      "en": "Under the Birth and Death Registration Act, 2004, birth registration is compulsory for everyone; not complying can bring a fine of up to 5000 taka. A birth certificate is required in 19 areas, including school admission, job appointment, passport and national ID card. A person's death cannot be registered without their birth registration, and without death registration inheritance cannot be confirmed."
+    },
+    "caution": {
+      "bn": "মৃত ব্যক্তির জন্ম নিবন্ধন না থাকলে মৃত্যু নিবন্ধনের আগে সেটি নিয়ে নিবন্ধকের সাথে কথা বলুন।",
+      "en": "If the person who died had no birth registration, raise this with the registrar before applying for the death registration."
+    },
+    "modelDigest": {
+      "coreRuleBn": "জন্ম নিবন্ধন সবার জন্য বাধ্যতামূলক (অমান্যে অনধিক ৫০০০ টাকা অর্থদণ্ড); স্কুলে ভর্তি, চাকরি, পাসপোর্ট, এনআইডিসহ ১৯টি ক্ষেত্রে জন্ম সনদ লাগে; জন্ম নিবন্ধন ছাড়া মৃত্যু নিবন্ধন হয় না; মৃত্যু নিবন্ধন ছাড়া উত্তরাধিকার নিশ্চিত হয় না।",
+      "coreRuleEn": "Birth registration is compulsory (fine up to 5000 taka); a birth certificate is needed in 19 areas incl. school, jobs, passport, NID; no death registration without birth registration; no confirmed inheritance without death registration.",
+      "appliesWhen": "জন্ম নিবন্ধন বাধ্যতামূলক কি না, কোথায় জন্ম সনদ লাগে, বা মৃত্যু নিবন্ধনের আগে জন্ম নিবন্ধন লাগবে কি না জানতে চাইলে।",
+      "doesNotApplyWhen": "নিবন্ধনের ফি বা সংশোধনের পদ্ধতি (ফি তালিকা ও ধারা ১৫ দেখুন)।",
+      "forum": "জন্ম ও মৃত্যু নিবন্ধক (ইউনিয়ন পরিষদ / পৌরসভা / সিটি কর্পোরেশন) — bdris.gov.bd, হেল্পলাইন ১৬১৫২"
+    },
+    "sourceUrl": "https://orgbdr.gov.bd/pages/static-pages/6922e065933eb65569e26d6e",
+    "keywords": [
+      "birth registration compulsory",
+      "birth certificate required",
+      "death registration needs birth registration",
+      "jonmo nibondhon badhyotamulok",
+      "জন্ম নিবন্ধন বাধ্যতামূলক",
+      "মৃত্যু নিবন্ধনের জন্য জন্ম নিবন্ধন",
+      "১৯টি ক্ষেত্রে জন্ম সনদ"
+    ],
+    "relatedProvisions": [
+      "birth-death-5",
+      "birth-death-8",
+      "birth-death-21"
+    ],
+    "contentHash": "c7047d5268d978a56e47aaf414e808f15915e4e5513419ceca61813f9565c11f"
+  },
+  {
+    "actId": "act_bdr_official_notices",
+    "categories": [
+      "rights",
+      "family"
+    ],
+    "primaryCategory": "rights",
+    "applicableScope": "administrative_complaint",
+    "originalLanguage": "bn",
+    "retrievalDate": "2026-12-14",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "id": "birth-death-faq-english-correction",
+    "sectionNumber": "ORGBDR FAQ 4 (ইংরেজি তথ্য যোগ করা = সংশোধন, বিধি ১৫)",
+    "title": {
+      "bn": "ORGBDR প্রশ্নোত্তর: শুধু বাংলায় থাকা সনদে ইংরেজি যোগ (বিধি ১৫)",
+      "en": "ORGBDR FAQ: adding English to a Bangla-only record (rule 15)"
+    },
+    "originalText": "৪। পূর্বের যে সকল জন্ম-মৃত্যু নিবন্ধন শুধু বাংলায় আছে সেগুলি কীভাবে ইংরেজিতে করা হবে?\nসফটওয়্যারে কোন তথ্য সংযোজন বা বিয়োজন সংশোধন হিসাবে গণ্য হবে। নিবন্ধনের ক্ষেত্রে প্রথমেই তা উভয় ভাষায় করা প্রয়োজন ছিল। ইংরেজিতে না থাকায় তা এখন সংযোজন করতে গেলে তাও সংশোধন হিসাবে গণ্য হবে এবং তা জন্ম ও মৃত্যু নিবন্ধন বিধিমালা ২০১৮-এর ১৫ বিধি অনুযায়ী সংশোধন করতে হবে।",
+    "plainExplanation": {
+      "bn": "BDRIS সফটওয়্যারে কোনো তথ্য যোগ বা বাদ দেওয়াও সংশোধন হিসেবে গণ্য। আগের যে জন্ম বা মৃত্যু নিবন্ধন শুধু বাংলায় আছে, তাতে ইংরেজি যোগ করতে হলে জন্ম ও মৃত্যু নিবন্ধন বিধিমালা ২০১৮-এর বিধি ১৫ অনুযায়ী সংশোধনের আবেদন করতে হয়।",
+      "en": "Adding or removing any detail in the BDRIS software counts as a correction. To add English to an older birth or death registration that exists only in Bangla, you apply for a correction under rule 15 of the Birth and Death Registration Rules 2018."
+    },
+    "caution": {
+      "bn": "বিধিমালা ২০১৮-এর পূর্ণ পাঠ এখনো যাচাই করা যায়নি; বিধি ১৫-এর কাগজপত্রের তালিকা নিবন্ধকের কার্যালয় থেকে জেনে নিন।",
+      "en": "The full text of the Rules 2018 has not been verified yet; ask the registrar's office for the papers rule 15 requires."
+    },
+    "modelDigest": {
+      "coreRuleBn": "শুধু বাংলায় থাকা নিবন্ধনে ইংরেজি যোগ করা সংশোধন হিসেবে গণ্য; বিধিমালা ২০১৮-এর বিধি ১৫ অনুযায়ী সংশোধনের আবেদন লাগে।",
+      "coreRuleEn": "Adding English to a Bangla-only registration counts as a correction under rule 15 of the Rules 2018.",
+      "appliesWhen": "পুরোনো জন্ম/মৃত্যু সনদ শুধু বাংলায় আছে, ইংরেজি সনদ বা ইংরেজি নাম যোগ করতে চাইলে।",
+      "doesNotApplyWhen": "নতুন নিবন্ধন (তখন শুরু থেকেই উভয় ভাষায় করতে হয়)।",
+      "forum": "জন্ম ও মৃত্যু নিবন্ধক (ইউনিয়ন পরিষদ / পৌরসভা / সিটি কর্পোরেশন) — bdris.gov.bd, হেল্পলাইন ১৬১৫২"
+    },
+    "sourceUrl": "https://orgbdr.gov.bd/pages/static-pages/6922e065933eb65569e26d6e",
+    "keywords": [
+      "birth certificate english version",
+      "add english to birth certificate",
+      "english birth certificate correction",
+      "jonmo sonod english",
+      "ইংরেজি জন্ম সনদ",
+      "জন্ম সনদ ইংরেজিতে",
+      "বিধি ১৫ সংশোধন"
+    ],
+    "relatedProvisions": [
+      "birth-death-15",
+      "birth-death-fee-schedule"
+    ],
+    "contentHash": "9462d8597fbc2fdb0e8dc6035e445620d55e5f47f6fa30fb7759279c9386b499"
+  },
+  {
+    "actId": "act_bdr_official_notices",
+    "categories": [
+      "rights",
+      "family"
+    ],
+    "primaryCategory": "rights",
+    "applicableScope": "administrative_complaint",
+    "originalLanguage": "bn",
+    "retrievalDate": "2026-12-14",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "id": "birth-death-faq-17-digit",
+    "sectionNumber": "ORGBDR FAQ 6 (১৭ ডিজিটের জন্ম নিবন্ধন নম্বর)",
+    "title": {
+      "bn": "ORGBDR প্রশ্নোত্তর: ১৭ ডিজিটের নম্বর",
+      "en": "ORGBDR FAQ: getting a 17-digit number"
+    },
+    "originalText": "৬। ১৭ ডিজিটের কম জন্ম নিবন্ধন নম্বর কিভাবে ১৭ ডিজিটে উন্নীত করা যাবে?\n১৭ ডিজিটের কম জন্ম নিবন্ধন নম্বর হলে সংশ্লিষ্ট নিবন্ধকের কার্যালয়ে পুরাতন সনদটি জমা প্রদান করে ১৭ ডিজিটের জন্ম নিবন্ধন নম্বর সম্বলিত সনদ নেওয়া যাবে।",
+    "plainExplanation": {
+      "bn": "জন্ম নিবন্ধন নম্বর ১৭ ডিজিটের কম হলে সংশ্লিষ্ট নিবন্ধকের কার্যালয়ে পুরোনো সনদ জমা দিয়ে ১৭ ডিজিটের নম্বরসহ সনদ নেওয়া যায়।",
+      "en": "If a birth registration number has fewer than 17 digits, hand in the old certificate at the registrar's office concerned and take a certificate with a 17-digit number."
+    },
+    "caution": {
+      "bn": "জমা দেওয়ার আগে পুরোনো সনদের একটি ফটোকপি নিজের কাছে রাখুন।",
+      "en": "Keep a photocopy of the old certificate before handing it in."
+    },
+    "modelDigest": {
+      "coreRuleBn": "১৭ ডিজিটের কম নম্বরের পুরোনো জন্ম সনদ নিবন্ধকের কার্যালয়ে জমা দিয়ে ১৭ ডিজিটের সনদ নেওয়া যায়।",
+      "coreRuleEn": "An old birth certificate with a number under 17 digits is exchanged at the registrar's office for one with a 17-digit number.",
+      "appliesWhen": "পুরোনো (হাতে লেখা বা ১৭ ডিজিটের কম নম্বরের) জন্ম সনদ অনলাইনে পাওয়া যাচ্ছে না বা ১৭ ডিজিটের নম্বর লাগবে।",
+      "doesNotApplyWhen": "সনদের নাম, তারিখ বা অন্য তথ্য ভুল থাকলে (ধারা ১৫ অনুযায়ী সংশোধন)।",
+      "forum": "জন্ম ও মৃত্যু নিবন্ধক (ইউনিয়ন পরিষদ / পৌরসভা / সিটি কর্পোরেশন) — bdris.gov.bd, হেল্পলাইন ১৬১৫২"
+    },
+    "sourceUrl": "https://orgbdr.gov.bd/pages/static-pages/6922e065933eb65569e26d6e",
+    "keywords": [
+      "17 digit birth registration number",
+      "old birth certificate number",
+      "17 digit jonmo nibondhon",
+      "১৭ ডিজিট জন্ম নিবন্ধন",
+      "পুরাতন জন্ম সনদ"
+    ],
+    "relatedProvisions": [
+      "birth-death-11",
+      "birth-death-bdris-services"
+    ],
+    "contentHash": "8bf0c5a2efff7c30b6b78cc9c42eda5fd5215fc38c73a9280f7681a2e101cead"
   }
 ]

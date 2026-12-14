@@ -1,7 +1,7 @@
 {
  "schema": "mylaws-offline-bank/1",
  "corpusVersion": "2026.12.06-tier14-official-text-pass5",
- "corpusHash": "089ba0b8c29bc2ad8fd29aba0aecfb3d83a436a9db45213904522eb6b9a8620e",
+ "corpusHash": "4483bdcc9ad46144a1294c8bfa4a45636da8f3c04f369557d75f8bc3bac08e99",
  "reviewStatus": "pending human review",
  "notes": [
   "Verified offline answers written by the online pipeline (model + every validator, or its rule-based fallback), rechecked against the corpus with the grounding and meaning checks, partly hand-checked by the developer. Not reviewed by a lawyer: docs/offline_bank_review.csv is the list for that review.",
@@ -3004,12 +3004,15 @@
     "পাসপোর্ট অফিসে ঘুষ চাইছে",
     "ভূমি অফিসে টাকা ছাড়া কাজ হয় না",
     "দুর্নীতির অভিযোগ কোথায় করব",
+    "জন্ম নিবন্ধন করতে ঘুষ চাইছে",
     "passport office e ghush chay",
     "vumi office e taka chara kaj hoy na",
     "durniti r ovijog kothay",
+    "jonmo nibondhon korte ghush chay",
     "Officials demand bribes for my passport",
     "Where do I report corruption?",
-    "The land office will not work without a bribe"
+    "The land office will not work without a bribe",
+    "The union office wants a bribe for a birth certificate"
    ],
    "answers": {
     "bn": {
@@ -3043,6 +3046,201 @@
       "acc-17",
       "acc-28b",
       "acc-28c"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "birth_registration",
+   "category": "rights",
+   "titles": {
+    "bn": "বাচ্চার জন্ম নিবন্ধন কীভাবে করব, ফি কত?",
+    "en": "How do I register my child's birth, and what is the fee?"
+   },
+   "drafts": [],
+   "phrases": [
+    "বাচ্চার জন্ম নিবন্ধন কীভাবে করব, ফি কত?",
+    "How do I register my child's birth, and what is the fee?",
+    "জন্ম নিবন্ধন কিভাবে করব",
+    "নবজাতকের জন্ম সনদ কোথায় পাব",
+    "বড় হয়ে গেছি, জন্ম নিবন্ধন করা হয়নি",
+    "জন্ম নিবন্ধনের ফি কত",
+    "jonmo nibondhon kivabe korbo",
+    "bacchar jonmo sonod kothay pabo",
+    "jonmo nibondhon er fee koto",
+    "boro hoye gechi jonmo nibondhon kora hoyni",
+    "How do I get a birth certificate for my baby?",
+    "I was never registered at birth, can I register now?",
+    "What is the fee for birth registration?"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "আপনার বাচ্চার জন্ম নিবন্ধনটা সহজে করে নিতে চান।",
+     "answer": "bdris.gov.bd-তে অনলাইনে আবেদন করে আপনার এলাকার ইউনিয়ন পরিষদ, পৌরসভা বা সিটি কর্পোরেশনের নিবন্ধকের কাছে জমা দিলেই জন্ম সনদ পাবেন। জন্ম ও মৃত্যু নিবন্ধন আইন, 2004-এর ধারা 8 বলছে জন্মের 45 দিনের মধ্যে তথ্য দেওয়া বাবা-মায়ের দায়িত্ব, আর ধারা 11 অনুযায়ী নিবন্ধক সনদ দিতে বাধ্য। ফি হলো 45 দিনের মধ্যে বিনা ফিতে, 45 দিন পর থেকে 5 বছর পর্যন্ত 25 টাকা, 5 বছর পর 50 টাকা, আর বাংলা-ইংরেজি মূল সনদ বিনা ফিতে।",
+     "checklist": [
+      "bdris.gov.bd/br/application-এ গিয়ে বাচ্চার জন্ম নিবন্ধনের আবেদন পূরণ করুন",
+      "আবেদন নম্বর নিয়ে ইউনিয়ন পরিষদ / পৌরসভা / সিটি কর্পোরেশন নিবন্ধকের অফিসে যান",
+      "বয়স অনুযায়ী ফি দিন: 45 দিনে ফ্রি, 45 দিন-5 বছরে 25 টাকা, 5 বছরের পর 50 টাকা",
+      "নিবন্ধকের কাছ থেকে বাংলা ও ইংরেজি মূল সনদ বিনা ফিতে বুঝে নিন ও everify.bdris.gov.bd-তে মিলিয়ে দেখুন"
+     ],
+     "sourceIds": [
+      "birth-death-5",
+      "birth-death-8",
+      "birth-death-11",
+      "birth-death-13",
+      "birth-death-fee-schedule"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "You want to get your child's birth registered quickly and know the cost.",
+     "answer": "Apply to your birth registrar, that means the Union Parishad, municipality or city corporation office, or online through BDRIS. Registration is required for every child under Section 5 of the Birth and Death Registration Act 2004. You must give the birth details within 45 days under Section 8, and then the registrar must give you the certificate under Section 11. It is free within 45 days, 25 taka from 45 days up to 5 years, and 50 taka after 5 years. Even if you are late, you can still register under Section 13 with the fee.",
+     "checklist": [
+      "Apply for birth registration on BDRIS at bdris.gov.bd/br/application",
+      "Declare that the details are correct and the birth was not registered before",
+      "Check your application status and collect the free original certificate in Bangla and English",
+      "Verify the certificate at everify.bdris.gov.bd and keep photocopies"
+     ],
+     "sourceIds": [
+      "birth-death-5",
+      "birth-death-8",
+      "birth-death-11",
+      "birth-death-13",
+      "birth-death-fee-schedule"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "birth_certificate_correction",
+   "category": "rights",
+   "titles": {
+    "bn": "জন্ম সনদে নাম বা জন্ম তারিখ ভুল, কীভাবে সংশোধন করব?",
+    "en": "My birth certificate has a wrong name or date of birth. How do I correct it?"
+   },
+   "drafts": [
+    "birth_registration_correction"
+   ],
+   "phrases": [
+    "জন্ম সনদে নাম বা জন্ম তারিখ ভুল, কীভাবে সংশোধন করব?",
+    "My birth certificate has a wrong name or date of birth. How do I correct it?",
+    "জন্ম নিবন্ধনে বাবার নাম ভুল",
+    "জন্ম সনদের তথ্য সংশোধনের ফি কত",
+    "জন্ম তারিখ সংশোধন করব কিভাবে",
+    "জন্ম সনদ ইংরেজিতে করতে চাই",
+    "jonmo sonode nam vul",
+    "jonmo nibondhon songshodhon kivabe korbo",
+    "jonmo tarikh vul hoyeche",
+    "birth certificate e babar nam bhul",
+    "My name is misspelled on my birth certificate",
+    "How do I fix the date of birth on a birth registration?",
+    "How much does birth certificate correction cost?"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "আপনার জন্ম সনদে নাম বা জন্মতারিখ ভুল রয়েছে।",
+     "answer": "জন্ম সনদের ভুল সংশোধনের জন্য অনলাইনে আবেদন করতে হবে। জন্ম ও মৃত্যু নিবন্ধন আইন, 2004-এর ধারা 15 বলছে, নির্ধারিত ফি দিয়ে নিবন্ধকের কাছে আবেদন করলে এই ভুল সংশোধন করা সম্ভব। সনদ ইস্যুর 90 দিনের মধ্যে আবেদন করলে 30 কার্যদিবসের মধ্যে এবং এর পরে আবেদন করলে উপজেলা নির্বাহী অফিসার বা জেলা প্রশাসকের অনুমোদনে সংশোধন করা হয়।",
+     "checklist": [
+      "অনলাইনে bdris.gov.bd ওয়েবসাইটে গিয়ে জন্ম নিবন্ধন তথ্য সংশোধনের জন্য আবেদন করুন।",
+      "জন্ম তারিখ সংশোধনের জন্য 100 টাকা এবং নাম বা অন্যান্য তথ্যের জন্য 50 টাকা নির্ধারিত ফি জমা দিন।",
+      "সঠিক তথ্যের সমর্থনে প্রয়োজনীয় দালিলিক প্রমাণপত্র বা কাগজপত্রের কপি সংযুক্ত করুন।",
+      "অনলাইন আবেদনের প্রিন্ট কপি এবং ফি জমার রসিদ নিজের কাছে সংরক্ষণ করুন।",
+      "আবেদন অনুমোদিত হলে সংশোধিত নতুন সনদ সংগ্রহের সময় পুরোনো ভুল সনদটি নিবন্ধক অফিসে ফেরত দিন।"
+     ],
+     "sourceIds": [
+      "birth-death-15",
+      "birth-death-fee-schedule"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "You want to know how to correct a wrong name or date of birth on your birth certificate.",
+     "answer": "You can correct mistakes on your birth certificate by applying online through the official BDRIS website or directly at your local registrar office. Section 15 of the Birth and Death Registration Act 2004 says that errors in certificates can be corrected upon an application with the prescribed fee. Applying to correct a date of birth costs 100 taka, while correcting other details like a name costs 50 taka. If you apply within 90 days of the certificate being issued, the registrar decides within 30 working days; after 90 days, it goes to the Upazila Nirbahi Officer or Deputy Commissioner for approval.",
+     "checklist": [
+      "Apply for the correction online on the BDRIS portal: https://bdris.gov.bd/br/correction",
+      "Pay the application fee: 100 taka to correct the date of birth, or 50 taka to correct names and other details",
+      "Submit supporting documents to the registrar concerned",
+      "Hand in your old erroneous certificate once the new corrected certificate is ready"
+     ],
+     "sourceIds": [
+      "birth-death-15",
+      "birth-death-fee-schedule"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "death_registration",
+   "category": "rights",
+   "titles": {
+    "bn": "মৃত্যু নিবন্ধন কীভাবে করব, মৃত্যু সনদ কোথায় পাব?",
+    "en": "How do I register a death and get a death certificate?"
+   },
+   "drafts": [],
+   "phrases": [
+    "মৃত্যু নিবন্ধন কীভাবে করব, মৃত্যু সনদ কোথায় পাব?",
+    "How do I register a death and get a death certificate?",
+    "বাবার মৃত্যু সনদ কিভাবে তুলব",
+    "মৃত্যু নিবন্ধন করতে কী লাগে",
+    "মৃত্যুর অনেক দিন পর নিবন্ধন করা যাবে?",
+    "মৃত্যু সনদ অনলাইনে আবেদন",
+    "mrittu sonod kivabe tulbo",
+    "mrittu nibondhon kivabe korbo",
+    "babar death certificate kothay pabo",
+    "mrittu nibondhon online e abedon",
+    "How do I get a death certificate for my father?",
+    "How do I register my mother's death?",
+    "Can a death be registered years later?"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "আপনি মৃত্যু নিবন্ধন করার নিয়ম এবং মৃত্যু সনদ পাওয়ার জায়গা সম্পর্কে জানতে চেয়েছেন।",
+     "answer": "মৃত্যু সনদ পেতে অনলাইন পোর্টালের মাধ্যমে আবেদন করতে হয়। জন্ম ও মৃত্যু নিবন্ধন আইন, 2004-এর ধারা 11 অনুযায়ী, নির্দিষ্ট ফি ও আবেদন সাপেক্ষে নিবন্ধক মৃত্যু সনদ দিতে বাধ্য। মৃত ব্যক্তির পুত্র, কন্যা বা অভিভাবক মৃত্যুর 45 দিনের মধ্যে তথ্য দিতে আইনগতভাবে বাধ্য, যা ধারা 8-এ বলা হয়েছে। 45 দিনের মধ্যে জানালে কোনো ফি লাগে না, তবে দেরি হলে নির্ধারিত ফি দিয়ে আবেদন করতে হয়।",
+     "checklist": [
+      "মৃত ব্যক্তির জন্ম নিবন্ধন নম্বর বা তথ্য প্রস্তুত করুন, কারণ এটি মৃত্যু নিবন্ধনের জন্য প্রয়োজন।",
+      "অনলাইনে bdris.gov.bd ওয়েবসাইটে গিয়ে মৃত্যু নিবন্ধনের জন্য আবেদন করুন।",
+      "তথ্য দেওয়ার সময় ঘোষণা দিন যে তথ্য সঠিক এবং মৃত্যুটি আগে নিবন্ধিত হয়নি।",
+      "নিবন্ধক অফিস থেকে নির্ধারিত ফি দিয়ে আবেদন সম্পন্ন করুন এবং মৃত্যু সনদ সংগ্রহ করুন।"
+     ],
+     "sourceIds": [
+      "birth-death-5",
+      "birth-death-8",
+      "birth-death-11",
+      "birth-death-fee-schedule"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "You want to know how to register a death and get a death certificate.",
+     "answer": "You can register a death by applying online or through your local registrar office and paying the required fee. Section 8 of the Birth and Death Registration Act 2004 says that family members or guardians must report a death within 45 days. If you apply after 45 days, delayed registration is still allowed with a fee. Section 11 states that the registrar must issue the death certificate upon receiving a valid application and fee.",
+     "checklist": [
+      "Make sure the deceased person has a birth registration before starting.",
+      "Submit the death registration application online at the BDRIS website.",
+      "Provide a declaration that the information is correct and the death has not been registered before.",
+      "Pay the registration fee, which is free within 45 days, 25 taka up to 5 years, and 50 taka after 5 years.",
+      "Collect the death certificate from the registrar once the application is processed."
+     ],
+     "sourceIds": [
+      "birth-death-5",
+      "birth-death-8",
+      "birth-death-11",
+      "birth-death-13",
+      "birth-death-fee-schedule"
      ],
      "origin": "online_meta",
      "handChecked": true,

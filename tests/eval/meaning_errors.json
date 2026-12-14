@@ -1308,6 +1308,146 @@
     }
    ],
    "expect": []
+  },
+  {
+   "id": "w1-civil-free-window-bn",
+   "origin": "Wave 1.2 meaning rules (ORGBDR fee schedule and BDRIS helpline, verified 2026-12-14)",
+   "note": "registration within 45 days is free, not 25 taka",
+   "language": "bn",
+   "question": "বাচ্চার জন্ম নিবন্ধন করতে কত টাকা লাগে?",
+   "answer": "জন্ম ও মৃত্যু নিবন্ধনের অফিসিয়াল ফি তালিকা অনুযায়ী জন্মের ৪৫ দিনের মধ্যে জন্ম নিবন্ধন করতে ২৫ টাকা ফি দিতে হয়।",
+   "sources": [
+    {
+     "id": "birth-death-fee-schedule",
+     "text": "ORGBDR অফিসিয়াল ফি তালিকা: নিবন্ধন, বিলম্ব ও সংশোধনের ফি (দেশের ভেতরে)\nক্রম নং | বাবদ | হার\n১। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন - | বিনা ফিসে\n২। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর হইতে ৫ (পাঁচ) বৎসর পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ২৫ টাকা\n৩। | জন্ম বা মৃত্যুর ৫ (পাঁচ) বৎসর পর হইতে কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ৫০ টাকা\n৪। | জন্ম তারিখ সংশোধনের জন্য আবেদন ফি - | ১০০ টাকা\n৫। | জন্ম তারিখ ব্যতীত নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি অন্যান্য তথ্য সংশোধনের জন্য আবেদন ফি - | ৫০ টাকা\n৬। | বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা তথ্য সংশোধনের পর সনদের কপি সরবরাহ | বিনা ফিসে\n৭। | বাংলা ও ইংরেজি উভয় ভাষায় সনদের নকল সরবরাহ | ৫০ টাকা\nঅফিসিয়াল দেশীয় ফি তালিকা অনুযায়ী: জন্ম বা মৃত্যুর ৪৫ দিনের মধ্যে নিবন্ধন বিনা ফিতে; ৪৫ দিন পর থেকে ৫ বছর পর্যন্ত ২৫ টাকা; ৫ বছর পর ৫০ টাকা। জন্ম তারিখ সংশোধনের আবেদন ফি ১০০ টাকা; জন্ম তারিখ ছাড়া নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি সংশোধনের আবেদন ফি ৫০ টাকা। বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা সংশোধনের পর সনদের কপি বিনা ফিতে; সনদের নকল ৫০ টাকা।\nUnder the official domestic fee schedule: registering a birth or death within 45 days is free; from 45 days up to 5 years it costs 25 taka; after 5 years, 50 taka. Applying to correct a date of birth costs 100 taka; correcting other details (name, father's name, mother's name, address and so on) costs 50 taka. The original certificate, or the certificate after a correction, in both Bangla and English is free; a duplicate copy costs 50 taka."
+    }
+   ],
+   "expect": [
+    "wrong_party"
+   ]
+  },
+  {
+   "id": "w1-civil-free-window-en",
+   "origin": "Wave 1.2 meaning rules (ORGBDR fee schedule and BDRIS helpline, verified 2026-12-14)",
+   "note": "registration within 45 days is free, not 50 taka",
+   "language": "en",
+   "question": "How much does birth registration cost?",
+   "answer": "Under the official fee schedule, registering a birth within 45 days costs 50 taka.",
+   "sources": [
+    {
+     "id": "birth-death-fee-schedule",
+     "text": "ORGBDR অফিসিয়াল ফি তালিকা: নিবন্ধন, বিলম্ব ও সংশোধনের ফি (দেশের ভেতরে)\nক্রম নং | বাবদ | হার\n১। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন - | বিনা ফিসে\n২। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর হইতে ৫ (পাঁচ) বৎসর পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ২৫ টাকা\n৩। | জন্ম বা মৃত্যুর ৫ (পাঁচ) বৎসর পর হইতে কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ৫০ টাকা\n৪। | জন্ম তারিখ সংশোধনের জন্য আবেদন ফি - | ১০০ টাকা\n৫। | জন্ম তারিখ ব্যতীত নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি অন্যান্য তথ্য সংশোধনের জন্য আবেদন ফি - | ৫০ টাকা\n৬। | বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা তথ্য সংশোধনের পর সনদের কপি সরবরাহ | বিনা ফিসে\n৭। | বাংলা ও ইংরেজি উভয় ভাষায় সনদের নকল সরবরাহ | ৫০ টাকা\nঅফিসিয়াল দেশীয় ফি তালিকা অনুযায়ী: জন্ম বা মৃত্যুর ৪৫ দিনের মধ্যে নিবন্ধন বিনা ফিতে; ৪৫ দিন পর থেকে ৫ বছর পর্যন্ত ২৫ টাকা; ৫ বছর পর ৫০ টাকা। জন্ম তারিখ সংশোধনের আবেদন ফি ১০০ টাকা; জন্ম তারিখ ছাড়া নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি সংশোধনের আবেদন ফি ৫০ টাকা। বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা সংশোধনের পর সনদের কপি বিনা ফিতে; সনদের নকল ৫০ টাকা।\nUnder the official domestic fee schedule: registering a birth or death within 45 days is free; from 45 days up to 5 years it costs 25 taka; after 5 years, 50 taka. Applying to correct a date of birth costs 100 taka; correcting other details (name, father's name, mother's name, address and so on) costs 50 taka. The original certificate, or the certificate after a correction, in both Bangla and English is free; a duplicate copy costs 50 taka."
+    }
+   ],
+   "expect": [
+    "wrong_party"
+   ]
+  },
+  {
+   "id": "w1-civil-dob-fee",
+   "origin": "Wave 1.2 meaning rules (ORGBDR fee schedule and BDRIS helpline, verified 2026-12-14)",
+   "note": "date-of-birth correction is 100 taka, not 50",
+   "language": "bn",
+   "question": "জন্ম সনদে জন্ম তারিখ ভুল, সংশোধন করতে কত টাকা লাগে?",
+   "answer": "অফিসিয়াল ফি তালিকা অনুযায়ী জন্ম তারিখ সংশোধনের আবেদন ফি ৫০ টাকা।",
+   "sources": [
+    {
+     "id": "birth-death-fee-schedule",
+     "text": "ORGBDR অফিসিয়াল ফি তালিকা: নিবন্ধন, বিলম্ব ও সংশোধনের ফি (দেশের ভেতরে)\nক্রম নং | বাবদ | হার\n১। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন - | বিনা ফিসে\n২। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর হইতে ৫ (পাঁচ) বৎসর পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ২৫ টাকা\n৩। | জন্ম বা মৃত্যুর ৫ (পাঁচ) বৎসর পর হইতে কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ৫০ টাকা\n৪। | জন্ম তারিখ সংশোধনের জন্য আবেদন ফি - | ১০০ টাকা\n৫। | জন্ম তারিখ ব্যতীত নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি অন্যান্য তথ্য সংশোধনের জন্য আবেদন ফি - | ৫০ টাকা\n৬। | বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা তথ্য সংশোধনের পর সনদের কপি সরবরাহ | বিনা ফিসে\n৭। | বাংলা ও ইংরেজি উভয় ভাষায় সনদের নকল সরবরাহ | ৫০ টাকা\nঅফিসিয়াল দেশীয় ফি তালিকা অনুযায়ী: জন্ম বা মৃত্যুর ৪৫ দিনের মধ্যে নিবন্ধন বিনা ফিতে; ৪৫ দিন পর থেকে ৫ বছর পর্যন্ত ২৫ টাকা; ৫ বছর পর ৫০ টাকা। জন্ম তারিখ সংশোধনের আবেদন ফি ১০০ টাকা; জন্ম তারিখ ছাড়া নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি সংশোধনের আবেদন ফি ৫০ টাকা। বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা সংশোধনের পর সনদের কপি বিনা ফিতে; সনদের নকল ৫০ টাকা।\nUnder the official domestic fee schedule: registering a birth or death within 45 days is free; from 45 days up to 5 years it costs 25 taka; after 5 years, 50 taka. Applying to correct a date of birth costs 100 taka; correcting other details (name, father's name, mother's name, address and so on) costs 50 taka. The original certificate, or the certificate after a correction, in both Bangla and English is free; a duplicate copy costs 50 taka."
+    }
+   ],
+   "expect": [
+    "wrong_party"
+   ]
+  },
+  {
+   "id": "w1-civil-name-fee",
+   "origin": "Wave 1.2 meaning rules (ORGBDR fee schedule and BDRIS helpline, verified 2026-12-14)",
+   "note": "a name correction is 50 taka, not 100",
+   "language": "en",
+   "question": "My father's name is wrong on my birth certificate. What is the correction fee?",
+   "answer": "Correcting your father's name on the birth certificate costs 100 taka under the official fee schedule.",
+   "sources": [
+    {
+     "id": "birth-death-fee-schedule",
+     "text": "ORGBDR অফিসিয়াল ফি তালিকা: নিবন্ধন, বিলম্ব ও সংশোধনের ফি (দেশের ভেতরে)\nক্রম নং | বাবদ | হার\n১। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন - | বিনা ফিসে\n২। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর হইতে ৫ (পাঁচ) বৎসর পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ২৫ টাকা\n৩। | জন্ম বা মৃত্যুর ৫ (পাঁচ) বৎসর পর হইতে কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ৫০ টাকা\n৪। | জন্ম তারিখ সংশোধনের জন্য আবেদন ফি - | ১০০ টাকা\n৫। | জন্ম তারিখ ব্যতীত নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি অন্যান্য তথ্য সংশোধনের জন্য আবেদন ফি - | ৫০ টাকা\n৬। | বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা তথ্য সংশোধনের পর সনদের কপি সরবরাহ | বিনা ফিসে\n৭। | বাংলা ও ইংরেজি উভয় ভাষায় সনদের নকল সরবরাহ | ৫০ টাকা\nঅফিসিয়াল দেশীয় ফি তালিকা অনুযায়ী: জন্ম বা মৃত্যুর ৪৫ দিনের মধ্যে নিবন্ধন বিনা ফিতে; ৪৫ দিন পর থেকে ৫ বছর পর্যন্ত ২৫ টাকা; ৫ বছর পর ৫০ টাকা। জন্ম তারিখ সংশোধনের আবেদন ফি ১০০ টাকা; জন্ম তারিখ ছাড়া নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি সংশোধনের আবেদন ফি ৫০ টাকা। বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা সংশোধনের পর সনদের কপি বিনা ফিতে; সনদের নকল ৫০ টাকা।\nUnder the official domestic fee schedule: registering a birth or death within 45 days is free; from 45 days up to 5 years it costs 25 taka; after 5 years, 50 taka. Applying to correct a date of birth costs 100 taka; correcting other details (name, father's name, mother's name, address and so on) costs 50 taka. The original certificate, or the certificate after a correction, in both Bangla and English is free; a duplicate copy costs 50 taka."
+    }
+   ],
+   "expect": [
+    "wrong_party"
+   ]
+  },
+  {
+   "id": "w1-bdris-helpline",
+   "origin": "Wave 1.2 meaning rules (ORGBDR fee schedule and BDRIS helpline, verified 2026-12-14)",
+   "note": "the BDRIS helpline is 16152",
+   "language": "en",
+   "question": "Is there a BDRIS helpline for birth registration?",
+   "answer": "You can call the BDRIS helpline 105 for help with your birth registration application.",
+   "sources": [
+    {
+     "id": "birth-death-bdris-services",
+     "text": "BDRIS অনলাইন সেবা ও হেল্পলাইন ১৬১৫২\nHelpline (bdris.gov.bd header): ১৬১৫২\nজন্ম নিবন্ধন আবেদন: https://bdris.gov.bd/br/application\nজন্ম নিবন্ধন আবেদনের বর্তমান অবস্থা: https://bdris.gov.bd/br/application/status\nজন্ম নিবন্ধন তথ্য সংশোধন আবেদন: https://bdris.gov.bd/br/correction\nজন্ম নিবন্ধন সনদ পুনঃ মুদ্রন: https://bdris.gov.bd/br/reprint/add\nজন্ম নিবন্ধন তথ্য অনুসন্ধান: https://everify.bdris.gov.bd\nনতুন মৃত্যু নিবন্ধন আবেদন: https://bdris.gov.bd/dr/application\nমৃত্যু নিবন্ধন তথ্য সংশোধন আবেদন: https://bdris.gov.bd/dr/correction\nমৃত্যু নিবন্ধন সনদ পুনঃ মুদ্রন: https://bdris.gov.bd/dr/reprint/add\nমৃত্যু নিবন্ধন তথ্য অনুসন্ধান: https://everify.bdris.gov.bd/UDRNVerification\nজন্ম নিবন্ধন আবেদন পত্র প্রিন্ট: https://bdris.gov.bd/application/print\nজন্ম ও মৃত্যু নিবন্ধনের সরকারি অনলাইন ব্যবস্থা BDRIS (bdris.gov.bd)। এখানে নতুন জন্ম বা মৃত্যু নিবন্ধনের আবেদন, আবেদনের অবস্থা দেখা, তথ্য সংশোধনের আবেদন, সনদ পুনঃমুদ্রণ ও আবেদনপত্র প্রিন্ট করা যায়; সনদ যাচাই হয় everify.bdris.gov.bd-তে। হেল্পলাইন ১৬১৫২।\nBDRIS (bdris.gov.bd) is the official online system for birth and death registration. It takes new birth or death registration applications, shows application status, takes correction applications, reprints certificates and prints application forms; certificates are verified at everify.bdris.gov.bd. Helpline 16152."
+    }
+   ],
+   "expect": [
+    "wrong_party"
+   ]
+  },
+  {
+   "id": "w1-death-offtopic-source",
+   "origin": "Wave 1.2 meaning rules (ORGBDR fee schedule and BDRIS helpline, verified 2026-12-14)",
+   "note": "an NID section cited for a death registration question",
+   "language": "bn",
+   "question": "বাবার মৃত্যু সনদ কীভাবে তুলব?",
+   "answer": "মৃত্যু সনদের জন্য সংশ্লিষ্ট অফিসে আবেদন করুন।",
+   "sources": [
+    {
+     "id": "nid-4",
+     "text": "নির্বাচন কমিশন কর্তৃক নাগরিককে কেবল একটি জাতীয় পরিচয়পত্র (NID) প্রদান\n৪। একজন নাগরিককে কমিশন কর্তৃক কেবল একটি জাতীয় পরিচয়পত্র প্রদান করা যাইবে।\nধারা ৪ অনুযায়ী বাংলাদেশের নির্বাচন কমিশন কর্তৃক একজন নাগরিককে কেবল একটি মাত্র জাতীয় পরিচয়পত্র (এনআইডি) প্রদান করা যাবে।\nMandates under the operative 2010 Act that the Bangladesh Election Commission may issue only one National Identity Card (NID) to a citizen."
+    }
+   ],
+   "expect": [
+    "off_topic_source"
+   ]
+  },
+  {
+   "id": "good-w1-civil-fees-bn",
+   "origin": "Wave 1.2 meaning rules (ORGBDR fee schedule and BDRIS helpline, verified 2026-12-14)",
+   "note": "correct fees: must not be flagged",
+   "language": "bn",
+   "question": "জন্ম নিবন্ধন করতে কত টাকা লাগে?",
+   "answer": "অফিসিয়াল ফি তালিকা অনুযায়ী জন্মের ৪৫ দিনের মধ্যে জন্ম নিবন্ধন বিনা ফিতে হয়। ৪৫ দিন পর থেকে ৫ বছর পর্যন্ত ২৫ টাকা এবং ৫ বছর পর ৫০ টাকা লাগে। জন্ম তারিখ সংশোধনের আবেদন ফি ১০০ টাকা, আর নাম বা ঠিকানা সংশোধনের ফি ৫০ টাকা।",
+   "sources": [
+    {
+     "id": "birth-death-fee-schedule",
+     "text": "ORGBDR অফিসিয়াল ফি তালিকা: নিবন্ধন, বিলম্ব ও সংশোধনের ফি (দেশের ভেতরে)\nক্রম নং | বাবদ | হার\n১। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন - | বিনা ফিসে\n২। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর হইতে ৫ (পাঁচ) বৎসর পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ২৫ টাকা\n৩। | জন্ম বা মৃত্যুর ৫ (পাঁচ) বৎসর পর হইতে কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ৫০ টাকা\n৪। | জন্ম তারিখ সংশোধনের জন্য আবেদন ফি - | ১০০ টাকা\n৫। | জন্ম তারিখ ব্যতীত নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি অন্যান্য তথ্য সংশোধনের জন্য আবেদন ফি - | ৫০ টাকা\n৬। | বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা তথ্য সংশোধনের পর সনদের কপি সরবরাহ | বিনা ফিসে\n৭। | বাংলা ও ইংরেজি উভয় ভাষায় সনদের নকল সরবরাহ | ৫০ টাকা\nঅফিসিয়াল দেশীয় ফি তালিকা অনুযায়ী: জন্ম বা মৃত্যুর ৪৫ দিনের মধ্যে নিবন্ধন বিনা ফিতে; ৪৫ দিন পর থেকে ৫ বছর পর্যন্ত ২৫ টাকা; ৫ বছর পর ৫০ টাকা। জন্ম তারিখ সংশোধনের আবেদন ফি ১০০ টাকা; জন্ম তারিখ ছাড়া নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি সংশোধনের আবেদন ফি ৫০ টাকা। বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা সংশোধনের পর সনদের কপি বিনা ফিতে; সনদের নকল ৫০ টাকা।\nUnder the official domestic fee schedule: registering a birth or death within 45 days is free; from 45 days up to 5 years it costs 25 taka; after 5 years, 50 taka. Applying to correct a date of birth costs 100 taka; correcting other details (name, father's name, mother's name, address and so on) costs 50 taka. The original certificate, or the certificate after a correction, in both Bangla and English is free; a duplicate copy costs 50 taka."
+    }
+   ],
+   "expect": []
+  },
+  {
+   "id": "good-w1-civil-correction-en",
+   "origin": "Wave 1.2 meaning rules (ORGBDR fee schedule and BDRIS helpline, verified 2026-12-14)",
+   "note": "correct correction answer with helpline: must not be flagged",
+   "language": "en",
+   "question": "How do I correct my date of birth on my birth certificate?",
+   "answer": "Apply to the registrar with the prescribed fee; correcting a date of birth costs 100 taka under the official fee schedule. If you apply within 90 days of the certificate being issued, the registrar decides within 30 working days. For help, call the BDRIS helpline 16152.",
+   "sources": [
+    {
+     "id": "birth-death-fee-schedule",
+     "text": "ORGBDR অফিসিয়াল ফি তালিকা: নিবন্ধন, বিলম্ব ও সংশোধনের ফি (দেশের ভেতরে)\nক্রম নং | বাবদ | হার\n১। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন - | বিনা ফিসে\n২। | জন্ম বা মৃত্যুর ৪৫ (পঁয়তাল্লিশ) দিন পর হইতে ৫ (পাঁচ) বৎসর পর্যন্ত কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ২৫ টাকা\n৩। | জন্ম বা মৃত্যুর ৫ (পাঁচ) বৎসর পর হইতে কোন ব্যক্তির জন্ম বা মৃত্যু নিবন্ধন (সাকুল্য) - | ৫০ টাকা\n৪। | জন্ম তারিখ সংশোধনের জন্য আবেদন ফি - | ১০০ টাকা\n৫। | জন্ম তারিখ ব্যতীত নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি অন্যান্য তথ্য সংশোধনের জন্য আবেদন ফি - | ৫০ টাকা\n৬। | বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা তথ্য সংশোধনের পর সনদের কপি সরবরাহ | বিনা ফিসে\n৭। | বাংলা ও ইংরেজি উভয় ভাষায় সনদের নকল সরবরাহ | ৫০ টাকা\nঅফিসিয়াল দেশীয় ফি তালিকা অনুযায়ী: জন্ম বা মৃত্যুর ৪৫ দিনের মধ্যে নিবন্ধন বিনা ফিতে; ৪৫ দিন পর থেকে ৫ বছর পর্যন্ত ২৫ টাকা; ৫ বছর পর ৫০ টাকা। জন্ম তারিখ সংশোধনের আবেদন ফি ১০০ টাকা; জন্ম তারিখ ছাড়া নাম, পিতার নাম, মাতার নাম, ঠিকানা ইত্যাদি সংশোধনের আবেদন ফি ৫০ টাকা। বাংলা ও ইংরেজি উভয় ভাষায় মূল সনদ বা সংশোধনের পর সনদের কপি বিনা ফিতে; সনদের নকল ৫০ টাকা।\nUnder the official domestic fee schedule: registering a birth or death within 45 days is free; from 45 days up to 5 years it costs 25 taka; after 5 years, 50 taka. Applying to correct a date of birth costs 100 taka; correcting other details (name, father's name, mother's name, address and so on) costs 50 taka. The original certificate, or the certificate after a correction, in both Bangla and English is free; a duplicate copy costs 50 taka."
+    },
+    {
+     "id": "birth-death-bdris-services",
+     "text": "BDRIS অনলাইন সেবা ও হেল্পলাইন ১৬১৫২\nHelpline (bdris.gov.bd header): ১৬১৫২\nজন্ম নিবন্ধন আবেদন: https://bdris.gov.bd/br/application\nজন্ম নিবন্ধন আবেদনের বর্তমান অবস্থা: https://bdris.gov.bd/br/application/status\nজন্ম নিবন্ধন তথ্য সংশোধন আবেদন: https://bdris.gov.bd/br/correction\nজন্ম নিবন্ধন সনদ পুনঃ মুদ্রন: https://bdris.gov.bd/br/reprint/add\nজন্ম নিবন্ধন তথ্য অনুসন্ধান: https://everify.bdris.gov.bd\nনতুন মৃত্যু নিবন্ধন আবেদন: https://bdris.gov.bd/dr/application\nমৃত্যু নিবন্ধন তথ্য সংশোধন আবেদন: https://bdris.gov.bd/dr/correction\nমৃত্যু নিবন্ধন সনদ পুনঃ মুদ্রন: https://bdris.gov.bd/dr/reprint/add\nমৃত্যু নিবন্ধন তথ্য অনুসন্ধান: https://everify.bdris.gov.bd/UDRNVerification\nজন্ম নিবন্ধন আবেদন পত্র প্রিন্ট: https://bdris.gov.bd/application/print\nজন্ম ও মৃত্যু নিবন্ধনের সরকারি অনলাইন ব্যবস্থা BDRIS (bdris.gov.bd)। এখানে নতুন জন্ম বা মৃত্যু নিবন্ধনের আবেদন, আবেদনের অবস্থা দেখা, তথ্য সংশোধনের আবেদন, সনদ পুনঃমুদ্রণ ও আবেদনপত্র প্রিন্ট করা যায়; সনদ যাচাই হয় everify.bdris.gov.bd-তে। হেল্পলাইন ১৬১৫২।\nBDRIS (bdris.gov.bd) is the official online system for birth and death registration. It takes new birth or death registration applications, shows application status, takes correction applications, reprints certificates and prints application forms; certificates are verified at everify.bdris.gov.bd. Helpline 16152."
+    },
+    {
+     "id": "birth-death-15",
+     "text": "জন্ম বা মৃত্যু সনদের ভুল তথ্য সংশোধনের প্রক্রিয়া ও সময়সীমা\n1 [১৫। (১) নিবন্ধন বহিতে বা, ক্ষেত্রমত, জন্ম বা মৃত্যু সনদে কোন ভুল তথ্য লিপিবদ্ধ হইয়া থাকিলে, উহা সংশোধনের জন্য নির্ধারিত ফিসহ সংশ্লিষ্ট নিবন্ধকের বরাবরে আবেদন করা যাইবে। (২) জন্ম বা মৃত্যু সনদ প্রদানের ৯০ (নববই) দিনের মধ্যে উপ-ধারা (১) এর অধীন আবেদন প্রাপ্ত হইলে, নিবন্ধক উক্ত আবেদন প্রাপ্তির ৩০ (ত্রিশ) কার্যদিবসের মধ্যে- (ক) আবেদন যথাযথ মনে করিলে- (অ) নিবন্ধন বহি বা, ক্ষেত্রমত, জন্ম বা মৃত্যু সনদ সংশোধন করিবেন; (আ) নিবন্ধন বহির সংশোধিত স্থানে তারিখসহ স্বাক্ষর প্রদান করিবেন; এবং (ই) সংশোধিত আকারে একটি নূতন জন্ম বা মৃত্যু সনদ প্রদান করিয়া ইতিপূর্বে প্রদত্ত সনদ সংরক্ষণের উদ্দেশ্যে আবেদনকারীর নিকট হইতে ফেরত লইবেন; (খ) আবেদন বিবেচনা করিবার যুক্তিসঙ্গত কারণ না থাকিলে, উক্ত আবেদন নামঞ্জুর করিয়া, উহা আবেদনকারীকে লিখিতভাবে অবহিত করিবেন। (৩) জন্ম বা মৃত্যু সনদ প্রদানের ৯০ (নববই) দিন অতিক্রান্ত হইবার পর উপ-ধারা (১) এর অধীন আবেদন প্রাপ্ত হইলে, উক্ত আবেদন প্রাপ্তির ১০ (দশ) কার্যদিবসের মধ্যে ধারা ৪ এর উপ-ধারা (১) এর- (অ) দফা (ক), (খ) ও (ঘ) এ উল্লিখিত নিবন্ধক সংশ্লিষ্ট জেলা প্রশাসক; (আ) দফা (গ) এ উল্লিখিত নিবন্ধক সংশ্লিষ্ট উপজেলা নির্বাহী অফিসার; এবং (ই) দফা (ঙ) এ উল্লিখিত নিবন্ধক রেজিস্ট্রার জেনারেল এর নিকট উহা বিবেচনার জন্য প্রেরণ করিবেন। (৪) উপ-ধারা (৩) এর অধীন আবেদন প্রাপ্তির ১৫ (পনের) কার্যদিবসের মধ্যে, ক্ষেত্রমত, সংশ্লিষ্ট উপজেলা নির্বাহী অফিসার, জেলা প্রশাসক বা রেজিস্ট্রার জেনারেল উক্ত আবেদন পরীক্ষা করিয়া মঞ্জুর বা নামঞ্জুর আদেশ প্রদান করিয়া উক্ত আদেশ সংশ্লিষ্ট নিবন্ধকের বরাবরে প্রেরণ করিবেন। (৫) উপ-ধারা (৪) এর অধীন আবেদন নামঞ্জুর হইলে সংশ্লিষ্ট নিবন্ধক উক্ত আদেশ প্রাপ্তির ৭ (সাত) কার্যদিবসের মধ্যে উহা আবেদনকারীকে লিখিতভাবে অবহিত করিবেন। (৬) উপ-ধারা (৪) এর অধীন আবেদন মঞ্জুর হইলে সংশ্লিষ্ট নিবন্ধক উক্ত আদেশ প্রাপ্তির ৭ (সাত) কার্যদিবসের মধ্যে- (অ) নিবন্ধন বহি বা, ক্ষেত্রমত, জন্ম বা মৃত্যু সনদ সংশোধন করিবেন; (আ) নিবন্ধন বহি সংশোধিত স্থানে তারিখসহ স্বাক্ষর প্রদান করিবেন; এবং (ই) সংশোধিত আকারে একটি নূতন জন্ম বা মৃত্যু সনদ প্রদান করিয়া ইতিপূর্বে প্রদত্ত সনদ সংরক্ষণের উদ্দেশ্যে আবেদনকারীর নিকট হইতে ফেরত লইবেন।]\nজন্ম বা মৃত্যু সনদে ভুল থাকলে ফি দিয়ে সংশোধনের আবেদন করা যায়। সনদ ইস্যুর ৯০ দিনের মধ্যে আবেদন করলে নিবন্ধক ৩০ কার্যদিবসের মধ্যে সংশোধন করবেন; ৯০ দিন পার হলে ১০ কার্যদিবসের মধ্যে UNO/DC-র কাছে পাঠাতে হবে এবং অনুমোদনের ৭ কার্যদিবসের মধ্যে সংশোধিত সনদ দিতে হবে।\nErrors in certificates can be corrected upon application: within 90 days of issue, the Registrar decides within 30 working days; after 90 days, it goes to the UNO/DC (15 working days) and is reissued within 7 working days of approval."
+    }
+   ],
+   "expect": []
   }
  ]
 }

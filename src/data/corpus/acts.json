@@ -2194,5 +2194,24 @@
       "en": "Protects individuals disclosing information concerning corruption, financial misappropriation, maladministration, abuse of power, or criminal acts in government and public/private institutions; guarantees absolute confidentiality of identity, grants immunity from departmental, civil, or criminal proceedings under Section 5, and imposes up to 5 years imprisonment for retaliation under Section 9.",
       "bn": "সরকারি ও স্বায়ত্তশাসিত সংস্থায় দুর্নীতি, আর্থিক অনিয়ম, ক্ষমতার অপব্যবহার বা অপরাধের তথ্য প্রকাশকারীকে আইনি সুরক্ষা প্রদানকারী আইন; তথ্য প্রকাশকারীর পরিচয় সম্পূর্ণ গোপন রাখা, ধারা ৫ অনুযায়ী বিভাগীয় বা ফৌজদারি মামলা থেকে সুরক্ষা, এবং প্রতিশোধমূলক ব্যবস্থা নিলে ধারা ৯ অনুযায়ী সর্বোচ্চ ৫ বছর কারাদণ্ডের বিধান রয়েছে।"
     }
+  },
+  {
+    "id": "act_bdr_official_notices",
+    "name": {
+      "en": "Birth and Death Registration: official ORGBDR fee schedule, BDRIS services and FAQ",
+      "bn": "জন্ম ও মৃত্যু নিবন্ধন: ORGBDR অফিসিয়াল ফি তালিকা, BDRIS সেবা ও প্রশ্নোত্তর"
+    },
+    "actNumber": "Official notices on orgbdr.gov.bd and bdris.gov.bd (not a statute)",
+    "year": 2026,
+    "categories": [
+      "rights",
+      "family"
+    ],
+    "officialUrl": "https://orgbdr.gov.bd/",
+    "legalStatus": "active",
+    "notes": {
+      "en": "Verbatim official web pages retrieved 2026-12-14 (docs/official_sources/wave1_verified_sources.md section 1.1). They apply the Birth and Death Registration Act, 2004. Not ingested yet (blocked, needs a manual PDF drop): the Birth and Death Registration Rules, 2018, the BDRIS application manuals and the foreign-mission fee schedule.",
+      "bn": "২০২৬-১২-১৪ তারিখে সংগৃহীত অফিসিয়াল ওয়েবপেজের হুবহু পাঠ। এগুলো জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪ প্রয়োগ করে। জন্ম ও মৃত্যু নিবন্ধন বিধিমালা, ২০১৮, BDRIS আবেদন ম্যানুয়াল ও বিদেশে মিশনের ফি তালিকা এখনো যোগ করা হয়নি (স্ক্যান করা PDF, হাতে যাচাই দরকার)।"
+    }
   }
 ]

@@ -9,6 +9,7 @@
  * pipeline behaves exactly as before.
  */
 import { canonicalProcedures, type Lang, type Procedure, type Provision } from '../data/legal';
+import { civilRegistrationGloss } from './queryLexicon';
 import { stemToken, tokens } from './retrieval';
 
 /** Every provision id a procedure relies on: its legal basis plus each fee, deadline, step and refusal source. */
@@ -23,7 +24,8 @@ export function procedureSourceIds(p: Procedure): string[] {
   return [...new Set(ids.filter((id): id is string => typeof id === 'string' && id.length > 0))];
 }
 
-const termsOf = (text: string) => new Set(tokens(text).map(stemToken));
+// Words of 3+ letters only: "of" or "a" in a title must not decide between two procedures.
+const termsOf = (text: string) => new Set(tokens(text).filter((t) => t.length >= 3).map(stemToken));
 
 /**
  * Procedures that fit the retrieved provisions, best first. A procedure qualifies only when at least one
@@ -38,7 +40,8 @@ export function retrieveProcedures(
 ): Procedure[] {
   if (pool.length === 0 || retrieved.length === 0) return [];
   const rank = new Map(retrieved.map((p, i) => [p.id, i]));
-  const q = termsOf(query);
+  // Banglish civil-registration words ("mrittu sonod") are glossed so they can match a procedure title.
+  const q = termsOf(`${query} ${civilRegistrationGloss(query)}`);
   const scored: Array<{ p: Procedure; score: number }> = [];
   for (const p of pool) {
     const basis = p.legalBasis.filter((id) => rank.has(id));
@@ -47,7 +50,9 @@ export function retrieveProcedures(
     const basisScore = basis.reduce((s, id) => s + 1 / (1 + (rank.get(id) ?? 0)), 0);
     const words = termsOf(`${p.title.bn} ${p.title.en} ${p.topic.replace(/_/g, ' ')}`);
     let overlap = 0;
-    for (const w of words) if (q.has(w)) overlap++;
+    // A word of 5+ letters also matches its longer form ("correct" ~ "correction", "সংশোধন" ~ "সংশোধনের").
+    const shares = (w: string) => q.has(w) || (w.length >= 5 && [...q].some((x) => x.length >= 5 && (x.startsWith(w) || w.startsWith(x))));
+    for (const w of words) if (shares(w)) overlap++;
     scored.push({ p, score: basisScore * 2 + overlap * 0.5 });
   }
   return scored

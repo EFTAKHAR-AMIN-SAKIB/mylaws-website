@@ -87,6 +87,7 @@ const DRAFTS: Record<string, string[]> = {
   cheque_bounce: ['magistrate_court'],
   ...Object.fromEntries(['land_grabbing', 'boundary_dispute', 'forged_deed', 'partition_suit', 'rent_eviction', 'rent_advance_receipt'].map((i) => [i, ['civil_court']])),
   ...Object.fromEntries(['maintenance_wife', 'dower_unpaid', 'child_custody'].map((i) => [i, ['family_court']])),
+  birth_certificate_correction: ['birth_registration_correction'],
 };
 
 /**

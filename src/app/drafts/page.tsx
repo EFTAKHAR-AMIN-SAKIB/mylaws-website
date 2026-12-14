@@ -56,6 +56,9 @@ export default function DraftsPage() {
     khatianDag: '',
     chequeDetails: '',
     bankMemoDate: '',
+    documentDetails: '',
+    wrongEntry: '',
+    correctEntry: '',
     chronology: '',
     assistance: '',
     attachments: '',
@@ -183,7 +186,7 @@ export default function DraftsPage() {
       icon: Scale,
       titleBn: '৩. ঘটনার বিবরণ ও প্রার্থিত প্রতিকার',
       titleEn: '3. Grievance & Relief',
-      fields: ['amount', 'chronology', 'assistance', 'attachments'].filter(
+      fields: ['documentDetails', 'wrongEntry', 'correctEntry', 'amount', 'chronology', 'assistance', 'attachments'].filter(
         (f) => requiredFields.includes(f) || f === 'attachments'
       ),
     },

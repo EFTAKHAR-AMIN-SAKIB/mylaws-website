@@ -114,5 +114,22 @@ void main() {
       expect(t(DocumentType.board_certificate_correction), isNot(contains("ধারা")));
       expect(t(DocumentType.nid_correction), isNot(contains("ধারা")));
     });
+
+    // Wave 1.2: the fee amounts and time limits of a birth correction are in the corpus
+    // (proc_birth_certificate_correction, ORGBDR fee schedule, s.15); the template names none of them.
+    test("the birth correction names no fee amount or time limit, and numbers its parts in Bangla", () {
+      final text = DraftDocument.createDefault(type: DocumentType.birth_registration_correction).paragraphs.join("\n");
+      expect(text, contains("নির্ধারিত ফি"));
+      expect(text, isNot(matches(RegExp(r'[0-9০-৯]+\s*(টাকা|taka|tk)', caseSensitive: false))));
+      expect(text, isNot(matches(RegExp(r'কার্যদিবস|দিনের\s*মধ্যে|working\s+days'))));
+      for (final type in [
+        DocumentType.board_certificate_correction,
+        DocumentType.birth_registration_correction,
+        DocumentType.nid_correction,
+      ]) {
+        final paras = DraftDocument.createDefault(type: type).paragraphs;
+        expect(paras.where((p) => RegExp(r'^[0-9]\. ').hasMatch(p)), isEmpty, reason: type.name);
+      }
+    });
   });
 }

@@ -1,5 +1,5 @@
 import { provisions, type Category, type Lang, type Provision } from '../data/legal';
-import { isCivilRegistration, isFamilyAttacker, lexiconTerms } from './queryLexicon';
+import { civilRegistrationDetails, isCivilRegistration, isFamilyAttacker, lexiconTerms, noticeAnswersDetails, sectionAnswersDetails } from './queryLexicon';
 
 const stop = new Set(
   'a an the i my me we our you your he his she her it its to for of is are was were be been in on at and or but with from can could would should what how do does did about tell please have has had not law laws bangladesh legal rights know want help need am this that which explain'.split(' ')
@@ -933,8 +933,12 @@ export function searchVariant(text: string): string {
     res += ' registration act 49 17 transfer of property 54';
   }
 
-  // Family, Marriage & Domestic Abuse Expansions
-  if (/\b(talaq|talak|denmohor|mohorana|dower|khorposh|bhoronposhon|maintenance|joutuk|dowry|shami|bou|boubhat|shontan|hefazot|custody|child)\b|তালাক|দেনমোহর|মোহরানা|খোরপোশ|ভরণপোষণ|যৌতুক|সন্তান|হেফাজত|অভিভাবকত্ব|পারিবারিক\s*সুরক্ষা|বসবাসের\s*অধিকার|সুরক্ষা\s*আদেশ/i.test(text)) {
+  // Family, Marriage & Domestic Abuse Expansions. A birth or death registration question names a child
+  // ("register my child's birth") without being a family dispute: there the child alone does not count.
+  const familyChildOnly =
+    isCivilReg &&
+    !/\b(talaq|talak|denmohor|mohorana|dower|khorposh|bhoronposhon|maintenance|joutuk|dowry|hefazot|custody)\b|তালাক|দেনমোহর|মোহরানা|খোরপোশ|ভরণপোষণ|যৌতুক|হেফাজত|অভিভাবকত্ব/i.test(text);
+  if (!familyChildOnly && /\b(talaq|talak|denmohor|mohorana|dower|khorposh|bhoronposhon|maintenance|joutuk|dowry|shami|bou|boubhat|shontan|hefazot|custody|child)\b|তালাক|দেনমোহর|মোহরানা|খোরপোশ|ভরণপোষণ|যৌতুক|সন্তান|হেফাজত|অভিভাবকত্ব|পারিবারিক\s*সুরক্ষা|বসবাসের\s*অধিকার|সুরক্ষা\s*আদেশ/i.test(text)) {
     res += ' family court muslim family domestic violence 14 15 30 dowry 2018 maintenance custody guardians';
     if (/\b(dower|deferred\s*dower|mohorana|denmohor)\b|দেনমোহর|মোহরানা/i.test(text)) {
       res += ' mflo 10 4 5 13 dower family court';
@@ -1394,6 +1398,9 @@ export function retrieve(query: string, limit = 3): Match[] {
   const asksConstitution = /\b(constitution|article|ombudsman|emergency|voter|election\s*commission|administrative\s*tribunal|state\s*religion|state\s*language|ordinance|writ|supremacy|parliament|president)\b|সংবিধান|অনুচ্ছেদ|ন্যায়পাল|জরুরি\s*অবস্থা|ভোটার|নির্বাচন|প্রশাসনিক\s*ট্রাইব্যুনাল|রাষ্ট্রধর্ম|রাষ্ট্রভাষা|ক্ষমতার\s*মালিক|মৌলিক\s*নীতি|সংসদ|রাষ্ট্রপতি|অধ্যাদেশ|রিট/i.test(query);
   const asksEpz = /\b(epz|bepza|export\s*processing)\b|ইপিজেড|বেপজা/i.test(query);
   const asksDhaka = /\b(dhaka|dmp|mirpur|gulshan|uttara|dhanmondi|banani|motijheel|mohammadpur|tejg[a-z]+)\b|ঢাকা|ডিএমপি|মিরপুর|গুলশান|উত্তরা|ধানমন্ডি|বনানী|মতিঝিল|মোহাম্মদপুর/i.test(query);
+  // Wave 1.1: the ORGBDR / BDRIS notices (fees, online service, FAQ) answer practical details; the Birth and
+  // Death Registration Act answers the rest. Without such a detail the notices stay behind the Act.
+  const civilRegDetails = civilRegistrationDetails(query);
 
   const results = docs
     .filter((d) => {
@@ -1443,6 +1450,13 @@ export function retrieve(query: string, limit = 3): Match[] {
       if (p.actId === 'act_epz_labour_2019') {
         if (asksEpz) score += 1.5;
         else score *= 0.52;
+      }
+
+      if (p.actId === 'act_bdr_official_notices' && !noticeAnswersDetails(p.id, civilRegDetails)) {
+        score *= 0.55;
+      }
+      if (sectionAnswersDetails(p.id, civilRegDetails)) {
+        score *= 1.35;
       }
 
       // Keep Dhaka Metropolitan Police Ordinance 1976 scoped so nationwide CrPC rules rank first for non-Dhaka queries

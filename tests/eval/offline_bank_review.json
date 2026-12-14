@@ -792,6 +792,46 @@
     ]
    },
    "answerHash": "7759bc940ed7cb5f"
+  },
+  "birth_registration:bn": {
+   "decision": "keep",
+   "note": "s.5 compulsory, s.8 parents give details within 45 days, s.11 registrar issues the certificate; fees free / 25 / 50 taka and the free original certificate match rows 1-3 and 6 of the ORGBDR fee schedule; BDRIS URLs are in the procedure.",
+   "answerHash": "8e7a49e48bce191f"
+  },
+  "birth_registration:en": {
+   "decision": "keep",
+   "note": "Same facts as the Bangla answer: s.5, s.8 (45 days), s.11, s.13 late registration; fees free / 25 / 50 taka match the ORGBDR fee schedule; the declaration step and everify URL come from proc_birth_registration.",
+   "answerHash": "3ca524a549ed47ef"
+  },
+  "birth_certificate_correction:bn": {
+   "decision": "keep",
+   "note": "s.15: application to the registrar with the prescribed fee; within 90 days decided in 30 working days, after that through UNO / DC (s.15(3) also names the Registrar General for one registrar class: simplified, not wrong). Fees 100 taka (date of birth) and 50 taka (other details) match the fee schedule.",
+   "answerHash": "06fae0a97d833e8e"
+  },
+  "birth_certificate_correction:en": {
+   "decision": "keep",
+   "note": "Regenerated after the first English answer came back with a Bangla summary. s.15 and the 100 / 50 taka fees match the sources; returning the old certificate is s.15(2)(a)(i).",
+   "answerHash": "290ddaeef4c0a5e9"
+  },
+  "death_registration:bn": {
+   "decision": "fix",
+   "note": "s.8(2) (son, daughter or guardian within 45 days) and s.11 are right, but \"free within 45 days\" comes from the ORGBDR fee schedule (row 1), which was not cited: birth-death-fee-schedule added.",
+   "fixed": {
+    "addSourceIds": [
+     "birth-death-fee-schedule"
+    ]
+   },
+   "answerHash": "4812aba26c0f18c3"
+  },
+  "death_registration:en": {
+   "decision": "fix",
+   "note": "s.8 45 days and s.11 are right; the free / 25 / 50 taka fees are rows 1-3 of the ORGBDR fee schedule, which was not cited (the grounding check flagged 25 and 50 taka): birth-death-fee-schedule added.",
+   "fixed": {
+    "addSourceIds": [
+     "birth-death-fee-schedule"
+    ]
+   },
+   "answerHash": "86d16308dba21dbf"
   }
  }
 }

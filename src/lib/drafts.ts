@@ -139,6 +139,21 @@ export const DRAFT_CATALOG: DraftTypeMetadata[] = [
     shortDescBn: 'পরোয়ানা ছাড়া বা ফৌজদারি মামলায় গ্রেফতারকৃত আসামির জরুরি জামিনের জন্য আদালতের আবেদন।',
     shortDescEn: 'Urgent bail application under Sections 496/497 CrPC before Magistrate Court.',
   },
+  {
+    // Wave 1.2. Basis: Births and Deaths Registration Act 2004 s.15 (corpus: birth-death-15) and the
+    // procedure proc_birth_certificate_correction. No fee amount or deadline here: the procedure carries
+    // them from the corpus (ORGBDR fee schedule, s.15).
+    id: 'birth_registration_correction',
+    titleBn: 'জন্ম নিবন্ধন সনদের ভুল তথ্য সংশোধনের আবেদন',
+    titleEn: 'Application to Correct a Birth Registration Certificate',
+    category: 'admin',
+    categoryLabelBn: 'জন্ম নিবন্ধন',
+    categoryLabelEn: 'Birth Registration',
+    recipientDefaultBn: 'নিবন্ধক, জন্ম ও মৃত্যু নিবন্ধন (ইউনিয়ন পরিষদ চেয়ারম্যান / পৌরসভা মেয়র / সিটি কর্পোরেশনের দায়িত্বপ্রাপ্ত কর্মকর্তা)',
+    recipientDefaultEn: 'Registrar of Births and Deaths (Union Parishad Chairman / Pourashava Mayor / City Corporation officer)',
+    shortDescBn: 'জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪-এর ধারা ১৫ অনুযায়ী নিবন্ধকের কাছে জন্ম সনদের ভুল তথ্য সংশোধনের আবেদন।',
+    shortDescEn: 'Application to the registrar to correct a birth certificate under Section 15 of the Births and Deaths Registration Act, 2004.',
+  },
 ];
 
 export const draftFieldLabels: Record<string, string> = {
@@ -158,6 +173,9 @@ export const draftFieldLabels: Record<string, string> = {
   chronology: 'ঘটনা বা বিরোধের পূর্ণ বিবরণ / Detailed Facts & Grievance',
   assistance: 'প্রার্থিত প্রতিকার বা সুরক্ষা আদেশ / Relief or Order Prayed For',
   attachments: 'সংযুক্ত নথিপত্র / List of Attachments',
+  documentDetails: 'জন্ম নিবন্ধনের বিবরণ (১৭ অঙ্কের নিবন্ধন নম্বর, নিবন্ধনের স্থান) / Birth Registration Details',
+  wrongEntry: 'ভুল তথ্য (সনদে যেভাবে লেখা আছে) / Wrong Entry (as written)',
+  correctEntry: 'সঠিক তথ্য (যেভাবে হওয়া উচিত) / Correct Entry',
   applicationDate: 'আবেদনের তারিখ / Application Date',
 };
 
@@ -183,6 +201,8 @@ export function getRequiredFields(type: DocumentType): string[] {
       return [...common, 'role', 'period', 'amount'];
     case 'dncrp':
       return [...common, 'respondent', 'amount'];
+    case 'birth_registration_correction':
+      return ['name', 'contact', 'address', 'recipient', 'documentDetails', 'wrongEntry', 'correctEntry', 'chronology', 'applicationDate'];
     case 'gd':
     default:
       return common;
@@ -205,6 +225,15 @@ export function getDefaultRecipient(type: DocumentType): string {
  */
 export function detectDraftType(stepOrQueryText: string, issueTitle?: string): DocumentType | undefined {
   const text = `${stepOrQueryText} ${issueTitle || ''}`.toLowerCase();
+
+  // 0. Birth registration correction (Births and Deaths Registration Act 2004 s.15): the birth record and a
+  // correction word, as in the app (draft_context.dart).
+  if (
+    /জন্ম\s*নিবন্ধন|জন্মনিবন্ধন|জন্ম\s*সনদ|জন্ম\s*সার্টিফিকেট|বার্থ\s*সার্টিফিকেট|birth\s*(?:certificate|registration)|bdris|jonmo\s*nibondhon/u.test(text) &&
+    /সংশোধন|ভুল|শুদ্ধ|correct|wrong|mistake|error|songshodhon|shongshodhon|vul\b|bhul\b/u.test(text)
+  ) {
+    return 'birth_registration_correction';
+  }
 
   // 1. Domestic Violence Protection & Relief
   if (
@@ -567,6 +596,28 @@ export function prepareDraftDocument(
       `সংযুক্ত নথিপত্র:\n${values['attachments']?.trim() || '১. এজাহার ও প্রাথমিক তদন্ত প্রতিবেদন (এফআইআর), ২. গ্রেফতার ও ফরওয়ার্ডিং কপি, ৩. স্থানীয় জামিনদারের জাতীয় পরিচয়পত্র'}`,
       `তারিখ: ${displayDate}`,
       `দরখাস্তকারীর পক্ষে বিজ্ঞ আইনজীবীর স্বাক্ষর: ____________________`,
+    ];
+  }
+
+  // =====================================================================
+  // 11. BIRTH REGISTRATION CORRECTION (Births and Deaths Registration Act 2004 s.15)
+  // The fee amount and the time limits are left out on purpose: they come from the corpus
+  // (proc_birth_certificate_correction), not from this template.
+  // =====================================================================
+  else if (type === 'birth_registration_correction') {
+    paragraphs = [
+      `বরাবর\n${displayRecipient}`,
+      `বিষয়: জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪-এর ধারা ১৫ অনুযায়ী জন্ম নিবন্ধন সনদের ভুল তথ্য সংশোধনের আবেদন।`,
+      `জনাব,\nবিনীত নিবেদন এই যে, আমার জন্ম নিবন্ধন সনদে নিম্নোক্ত তথ্যটি ভুলভাবে লিপিবদ্ধ হইয়াছে। নির্ধারিত ফিসহ উহা সংশোধনের জন্য আবেদন করিতেছি—`,
+      `১. আবেদনকারীর পরিচয়:\nনাম: ${v('name')}\nবর্তমান ঠিকানা: ${v('address')}\nমোবাইল নম্বর: ${v('contact')}`,
+      `২. জন্ম নিবন্ধনের বিবরণ:\n${v('documentDetails')}`,
+      `৩. ভুল তথ্য (যেভাবে লেখা আছে):\n${v('wrongEntry')}`,
+      `৪. সঠিক তথ্য (যেভাবে হওয়া উচিত):\n${v('correctEntry')}`,
+      `৫. প্রাসঙ্গিক বিবরণ:\n${v('chronology')}`,
+      `অতএব বিনীত প্রার্থনা এই যে, জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪-এর ধারা ১৫ অনুযায়ী নিবন্ধন বহি ও জন্ম সনদের উক্ত তথ্য সংশোধন করিয়া সংশোধিত সনদ প্রদানের জন্য আপনার সদয় মর্জি হয়।`,
+      `সংযুক্ত নথিপত্র:\n${values['attachments']?.trim() || '১. অনলাইন সংশোধন আবেদনের প্রিন্ট কপি (প্রযোজ্য ক্ষেত্রে), ২. বর্তমান জন্ম সনদের অনুলিপি, ৩. সঠিক তথ্যের প্রমাণ (যেমন শিক্ষাগত সনদ, পিতা-মাতার জাতীয় পরিচয়পত্র), ৪. নির্ধারিত ফি জমার রসিদ'}`,
+      `আবেদনের তারিখ: ${displayDate}`,
+      `আবেদনকারীর স্বাক্ষর: ____________________\n(${values['name']?.trim() || 'আবেদনকারী'})`,
     ];
   }
 

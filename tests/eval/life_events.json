@@ -4,19 +4,20 @@
     "Wave 0.6 eval set by life stage (docs/MYLAWS_KNOWLEDGE_EXPANSION_ROADMAP.md Sections 4 & 6): 5 realistic questions per topic across all 69 topics in Stages A–M (345 total), covering Bangla (bn), Banglish (banglish), and English (en) in every topic.",
     "Includes the exact SSC/HSC/JSC parent-name board certificate correction, cross-document mismatch, and birth/death registration & correction scenarios.",
     "Topics with no law in the corpus yet carry expectedIds: [] and a corpusGap note; they score 0/5 today so each wave visibly raises the overall pass rate.",
-    "Every later wave must raise the overall pass rate and never lower any already-passing topic below its recorded baseline."
+    "Every later wave must raise the overall pass rate and never lower any already-passing topic below its recorded baseline.",
+    "Wave 1.1/1.2 (2026-12-14): the ORGBDR fee schedule, BDRIS service list and FAQ notices (act_bdr_official_notices) are in the corpus. A notice is an expected source only where the question asks what it answers (le-a-birth_registration-03 asks for the online BDRIS route); the statute sections stay the expected sources for the rest."
   ],
   "baseline": {
     "measuredOn": "2026-12-14",
     "corpusVersion": "2026.12.06-tier14-official-text-pass5",
-    "overallTop3Hits": 211,
+    "overallTop3Hits": 213,
     "overallTop5Hits": 222,
-    "overallCitedHits": 138,
+    "overallCitedHits": 140,
     "topicTop3Hits": {
       "adoption_guardianship_route": 0,
       "bankruptcy": 0,
       "bar_and_practice": 0,
-      "birth_certificate_correction": 3,
+      "birth_certificate_correction": 5,
       "birth_registration": 5,
       "board_certificate_correction": 0,
       "business_trade_licence_tax_vat": 5,
@@ -125,7 +126,8 @@
         "birth-death-5",
         "birth-death-8",
         "birth-death-11",
-        "birth-death-13"
+        "birth-death-13",
+        "birth-death-bdris-services"
       ]
     },
     {

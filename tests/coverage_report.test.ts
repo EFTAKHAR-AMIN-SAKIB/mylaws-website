@@ -21,7 +21,8 @@ describe('Section 7 coverage report and lifeEvents.json taxonomy', () => {
   });
 
   it('distinguishes active provisions from repealed reference provisions', () => {
-    expect(data.layers.provisions).toBe(1736);
+    // 1736 + the 5 ORGBDR/BDRIS official notices of Wave 1.1 (act_bdr_official_notices).
+    expect(data.layers.provisions).toBe(1741);
     expect(data.layers.activeProvisions + data.layers.repealedProvisions).toBe(data.layers.provisions);
     expect(data.layers.repealedProvisions).toBeGreaterThan(0);
     // Missing topics with 0 active sections must be marked missing (❌)

@@ -46,7 +46,8 @@ export type DocumentType =
   | 'land_crime_complaint'
   | 'possession_recovery'
   | 'cheque_dishonour'
-  | 'bail_petition';
+  | 'bail_petition'
+  | 'birth_registration_correction';
 
 export type ReviewStatus = 'incomplete' | 'needs_review' | 'reviewed';
 

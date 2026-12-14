@@ -17,21 +17,28 @@
             "en": "Birth registration, late registration",
             "bn": "জন্ম নিবন্ধন ও বিলম্বিত নিবন্ধন"
           },
-          "actIds": ["act_birth_death_2004"],
+          "actIds": ["act_birth_death_2004", "act_bdr_official_notices"],
           "provisionIds": [
             "birth-death-5",
             "birth-death-8",
             "birth-death-11",
             "birth-death-13",
-            "birth-death-21"
+            "birth-death-21",
+            "birth-death-fee-schedule",
+            "birth-death-bdris-services",
+            "birth-death-faq-mandatory",
+            "birth-death-faq-17-digit"
           ],
-          "procedureIds": [],
-          "offlineTopicIds": [],
+          "procedureIds": [
+            "proc_birth_registration",
+            "proc_birth_late_registration"
+          ],
+          "offlineTopicIds": ["birth_registration"],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
-          "need": "Birth & Death Registration Rules 2018; BDRIS procedure; offline topic; concepts"
+          "need": "Rules 2018 full text (documents, late-registration rules) and foreign-mission fees are still BLOCKED (manual PDF drop)."
         },
         {
           "id": "birth_certificate_correction",
@@ -39,15 +46,21 @@
             "en": "Birth certificate correction",
             "bn": "জন্ম নিবন্ধন সনদ সংশোধন"
           },
-          "actIds": ["act_birth_death_2004"],
-          "provisionIds": ["birth-death-15"],
-          "procedureIds": [],
-          "offlineTopicIds": [],
-          "draftIds": [],
+          "actIds": ["act_birth_death_2004", "act_bdr_official_notices"],
+          "provisionIds": [
+            "birth-death-15",
+            "birth-death-fee-schedule",
+            "birth-death-bdris-services",
+            "birth-death-faq-english-correction",
+            "birth-death-faq-17-digit"
+          ],
+          "procedureIds": ["proc_birth_certificate_correction"],
+          "offlineTopicIds": ["birth_certificate_correction"],
+          "draftIds": ["birth_registration_correction"],
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
-          "need": "Rules 2018 (documents, fees); procedure; draft"
+          "need": "Rules 2018 rule 15 full text (required documents) is still BLOCKED (manual PDF drop)."
         },
         {
           "id": "citizenship_dual",
@@ -1359,21 +1372,24 @@
             "en": "Death registration",
             "bn": "মৃত্যু নিবন্ধন"
           },
-          "actIds": ["act_birth_death_2004"],
+          "actIds": ["act_birth_death_2004", "act_bdr_official_notices"],
           "provisionIds": [
             "birth-death-5",
             "birth-death-8",
             "birth-death-11",
             "birth-death-13",
-            "birth-death-15"
+            "birth-death-15",
+            "birth-death-fee-schedule",
+            "birth-death-bdris-services",
+            "birth-death-faq-mandatory"
           ],
-          "procedureIds": [],
-          "offlineTopicIds": [],
+          "procedureIds": ["proc_death_registration"],
+          "offlineTopicIds": ["death_registration"],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
-          "need": "Rules 2018; procedure; offline topic"
+          "need": "Rules 2018 full text (documents) is still BLOCKED (manual PDF drop)."
         },
         {
           "id": "warish_certificate",

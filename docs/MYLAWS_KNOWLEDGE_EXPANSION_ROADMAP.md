@@ -198,8 +198,8 @@ topic or no procedure) · **❌ missing** (no law in the corpus).
 
 | Topic | Status | Have | Need |
 |---|---|---|---|
-| Birth registration, late registration | 🟡 | Birth & Death Reg. Act 2004 ss.5, 8, 11, 13 | Birth & Death Registration Rules 2018; BDRIS procedure; offline topic; concepts |
-| Birth certificate correction | 🟡 | s.15 | Rules 2018 (documents, fees); procedure; draft |
+| Birth registration, late registration | ✅ | Birth & Death Reg. Act 2004 ss.5, 8, 11, 13; ORGBDR fee schedule, BDRIS services, FAQs; `proc_birth_registration`, `proc_birth_late_registration`; offline topic; concepts (2026-12-14) | Rules 2018 text (documents) and mission fees: BLOCKED, manual PDF drop |
+| Birth certificate correction | ✅ | s.15; ORGBDR fee schedule (100 / 50 taka), FAQ 4 (English version); `proc_birth_certificate_correction`; offline topic; draft `birth_registration_correction` (web + app) (2026-12-14) | Rules 2018 rule 15 text (documents): BLOCKED, manual PDF drop |
 | Citizenship, dual citizenship | ❌ | — | Citizenship Act 1951; Bangladesh Citizenship (Temporary Provisions) Order 1972; dual-citizenship procedure |
 | NID: new, correction, lost | 🟡 | NID Act 2010 ss.4, 5, 8, 10, 11, 14, 15, 18 | Check which NID law is in force now (a 2023 act was passed); EC correction categories and fees; procedure; offline topic |
 | Passport | 🟡 | Passport Order 1973 (6) | e-Passport procedure, fees, police verification; offline topic |
@@ -319,7 +319,7 @@ topic or no procedure) · **❌ missing** (no law in the corpus).
 
 | Topic | Status | Have | Need |
 |---|---|---|---|
-| Death registration | 🟡 | Birth & Death Reg. Act | Rules 2018; procedure; offline topic |
+| Death registration | ✅ | Birth & Death Reg. Act ss.5, 8, 11, 13; ORGBDR fee schedule; `proc_death_registration`; offline topic (2026-12-14) | Rules 2018 text (documents): BLOCKED, manual PDF drop |
 | Warish (heirship) certificate | ❌ | — | Procedure from UP/Pourashava/City Corp; legal basis |
 | Succession certificate (bank money, shares) | 🟡 | Succession Act 1925 (23) | Sections 370–390 in full; procedure; draft |
 | Muslim inheritance shares | 🟡 | Shariat Act 1937 (2), MFLO s.4 | A faraid calculator with sourced shares (see 10.2) |
@@ -388,9 +388,14 @@ answer after the closest unrelated section (Special Marriage Act s.14).
   land word adds deed-registration terms, and "মৃত্যু" triggers the land-inheritance expansion
   (`retrieval.ts` about 875–887). "certificate" and "সংশোধন/ভুল হয়েছে" are read as follow-up or
   fact-correction words (`followup.ts` about 473 and 765).
-- [ ] **0.5 Offline concepts.** জন্ম নিবন্ধন / birth registration exist only inside the `gov_office`
+- [x] **0.5 Offline concepts.** জন্ম নিবন্ধন / birth registration exist only inside the `gov_office`
   concept, which is `weak`, so the offline matcher can never match on it. Add real concepts in
-  wave 1.
+  wave 1. Done 2026-12-14: `concepts.json` has strong `birth` (জন্ম, নবজাতক, birth, jonmo…),
+  `death` (মৃত্যু, death, mrittu…) and `bdris`, and weak `registration` (নিবন্ধন, nibondhon),
+  `certificate` (সনদ, sonod) and `correction` (সংশোধন, ভুল, vul): a match needs a strong concept,
+  so "registration" or "certificate" alone never decides it. `gov_office` is unchanged. Matcher
+  holdouts: holdout 1 108/109 (unchanged), holdout 2 55/55, new holdout 3 (birth/death, written before
+  the first run) 11/12 at first run with 0 wrong-category and 0 no-answer matches above the threshold.
 - [x] **0.6 Eval set by life stage.** Done 2026-12-14: added `tests/eval/life_events.json` (345
   questions = 5 per topic × 69 topics across Stages A–M, mixing `bn`, `banglish`, and `en` in every
   topic, including JSC/SSC/HSC parent-name certificate correction and birth registration/correction)
@@ -414,8 +419,23 @@ answer after the closest unrelated section (Special Marriage Act s.14).
 - [ ] 1.1 Birth and Death Registration Rules 2018: the rules on documents, fees, correction and
   late registration. Add `procedures.json` with `proc_birth_registration`,
   `proc_birth_late_registration`, `proc_birth_certificate_correction`, `proc_death_registration`.
-- [ ] 1.2 Offline topics and concepts: `birth_registration`, `birth_certificate_correction`,
+  **Partly done 2026-12-14.** Done: the four procedures are in `procedures.json` (`auto_checked`),
+  built on the Act 2004 ss.5, 8, 11, 13, 15 and on five new official notices
+  (`act_bdr_official_notices`, `auto_checked`, verbatim from orgbdr.gov.bd / bdris.gov.bd): the ORGBDR
+  domestic fee schedule (free within 45 days, 25 / 50 taka late, 100 taka date of birth, 50 taka other
+  details, free original), the BDRIS service list with helpline 16152, and FAQs 1, 4 and 6. Still
+  **BLOCKED (manual PDF drop)**, so not in the corpus and not in any procedure: the Rules 2018 text
+  (non-Unicode SutonnyMJ + scans), hence `documents: []` in every procedure and no rule-15 detail
+  beyond FAQ 4; the BDRIS application manual; the foreign-mission fee PDF (the procedures are scoped to
+  domestic registration). Each procedure lists these under `blockedSources`. Tick this item when the
+  Rules 2018 text is in the corpus and the document lists are filled from it.
+- [x] 1.2 Offline topics and concepts: `birth_registration`, `birth_certificate_correction`,
   `death_registration`. Concepts: জন্ম, মৃত্যু, সনদ, নিবন্ধন, সংশোধন, ভুল, BDRIS, jonmo, nibondhon.
+  Done 2026-12-14: the three intents went through the real pipeline (`offline_bank_questions.json` →
+  online generation → developer hand-check → `RUN_BANK_BUILD`): 6 new answers in `bank.json`
+  (bn + en each), none removed or changed; the correction intent offers the
+  `birth_registration_correction` draft. Concepts as in 0.5; meaning rules got a `civil_registration`
+  topic and fee / helpline party rules.
 - [ ] 1.3 NID: confirm which NID law is in force; add the correction categories and fees;
   procedure; offline topics `nid_correction`, `nid_lost`.
 - [ ] 1.4 Passport: e-passport procedure and fees; offline topic.
@@ -431,6 +451,7 @@ answer after the closest unrelated section (Special Marriage Act s.14).
 - [ ] 2.3 Muslim inheritance shares as structured data with sources; Hindu inheritance explanation.
 - [ ] 2.4 Pension, provident fund and bank nominee claims.
 - [ ] 2.5 Offline topics: death registration, warish certificate, succession certificate, pension claim.
+  (Death registration done in wave 1.2, 2026-12-14.)
 
 ### Wave 3: education, health and local services
 
