@@ -35,4 +35,12 @@ describe('web/app corpus parity', () => {
     const ids = new Set(web.map((p) => p.id));
     for (const p of app) for (const r of p.relatedProvisions || []) expect(ids.has(r)).toBe(true);
   });
+
+  it('app ships the same procedures as the web (roadmap 3.1)', () => {
+    const webProcedures = read('src/data/corpus/procedures.json') as any[];
+    const appProcedures = read('flutter-app/assets/corpus/procedures.json') as any[];
+    expect(Array.isArray(webProcedures)).toBe(true);
+    expect(appProcedures).toEqual(webProcedures);
+    expect(webVersion.procedureCount).toBe(webProcedures.length);
+  });
 });

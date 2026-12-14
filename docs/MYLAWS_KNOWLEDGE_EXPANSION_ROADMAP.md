@@ -369,25 +369,45 @@ answer after the closest unrelated section (Special Marriage Act s.14).
 
 - [x] **0.1 Server: no template rights or heading when the model cites nothing.** Done 2026-12-08 in
   `src/app/api/answer/route.ts` (the `metaRes.sourceIds.length === 0` branch clears
-  `userRightsAndOptions` and `heading`). **Not deployed.** Still to do: a route test with the
-  certificate question and a cyber message earlier in the history.
-- [ ] **0.2 Route templates on the current message, not the whole history.** Build the template
-  flags from the current message (history only for a true follow-up), and count "the earlier turns
-  retrieved nothing" as a topic shift for a long self-contained message.
-- [ ] **0.3 Dense ranker is switched off.** `semantic_index.json` holds 1,052 vectors for 1,736
-  provisions (built for corpus `2026.12.05`), under the 90% coverage the loader requires
-  (`hybridRetrieval.ts` about line 216), so only BM25 runs. It has no `birth-death-*` vectors.
-  Rebuild it for the current corpus and after every wave.
-- [ ] **0.4 Banglish and word collisions.** "jonmo nibondhon" gets no category; "নিবন্ধন" next to a
+  `userRightsAndOptions` and `heading`). Implemented and tested in commit `89b8515`
+  (`tests/route_topic_routing.test.ts` covers the certificate question with an earlier cyber turn).
+- [x] **0.2 Route templates on the current message, not the whole history.** Implemented and tested
+  in commit `89b8515` (`src/lib/answerRetrieval.ts` `requestForWorkflow` and topic-shift handling;
+  verified in `tests/route_topic_routing.test.ts` for both model-off routing and non-followup turns).
+- [x] **0.3 Dense ranker is switched off.** Rebuilt `src/data/corpus/semantic_index.json` on
+  2026-12-14 via `node scripts/build_semantic_index.mjs`: now holds **1,736/1,736 vectors (100%
+  coverage, 848.8 KB)** for corpus `2026.12.06-tier14-official-text-pass5`, including all 6
+  `birth-death-*` vectors and top-4 precomputed semantic neighbors. Verified `hybridRetrieval.ts`
+  activates dense ranking (`indexLoaded: true`) in `tests/hybrid_retrieval.test.ts`. Remember to
+  rebuild after every wave.
+- [x] **0.4 Banglish and word collisions.** Done 2026-12-14: shared `CIVIL_REGISTRATION` matcher in
+  `src/lib/queryLexicon.ts` (Bangla, Banglish, English) used by `retrieval.ts` (category, inheritance,
+  deed-registration and expiry-date guards) and `followup.ts` (primary inquiry, record-certificate and
+  record-correction guards). Regression tests: `tests/wave0_banglish_collisions.test.ts`. Evidence in
+  `docs/PROGRESS.md`. Original finding: "jonmo nibondhon" gets no category; "নিবন্ধন" next to a
   land word adds deed-registration terms, and "মৃত্যু" triggers the land-inheritance expansion
   (`retrieval.ts` about 875–887). "certificate" and "সংশোধন/ভুল হয়েছে" are read as follow-up or
   fact-correction words (`followup.ts` about 473 and 765).
 - [ ] **0.5 Offline concepts.** জন্ম নিবন্ধন / birth registration exist only inside the `gov_office`
   concept, which is `weak`, so the offline matcher can never match on it. Add real concepts in
   wave 1.
-- [ ] **0.6 Eval set by life stage.** Add `tests/eval/life_events.json`: 5 real questions per topic
-  in section 4, Bangla, Banglish and English. Record today's pass rate. Every later wave must raise
-  it and never lower another topic's.
+- [x] **0.6 Eval set by life stage.** Done 2026-12-14: added `tests/eval/life_events.json` (345
+  questions = 5 per topic × 69 topics across Stages A–M, mixing `bn`, `banglish`, and `en` in every
+  topic, including JSC/SSC/HSC parent-name certificate correction and birth registration/correction)
+  and `tests/eval/life_events_eval.test.ts` (wired into `npm run eval` and `scripts/coverage_report.mjs`).
+  Baseline recorded 2026-12-14 (`2026.12.06-tier14-official-text-pass5`): **211/345 (61.2%) Top-3**,
+  **222/345 (64.3%) Top-5**, **138/345 (40.0%) cited**, **345/345 (100.0%) language** across all 69
+  topics (21 missing-corpus topics = 0/5); **211/240 (87.9%) Top-3 / 222/240 (92.5%) Top-5** across
+  the 48 in-corpus topics. Per-topic Top-3 non-regression floors locked in `life_events.json`.
+- [x] **0.7 Wire `procedures.json` end to end (prerequisite for wave 1).** Done 2026-12-14. The file
+  ships as `[]`. `scripts/compile_release.mjs` validates it (`scripts/validate_procedures.mjs`: every
+  legal basis, fee, time limit, step and refusal `sourceId` must be a provision id), hashes it, and
+  writes `procedureCount` to `version.json`. The release hash only changes once there are procedures.
+  `scripts/export_app_corpus.mjs` copies it to `flutter-app/assets/corpus/`. Web: `src/lib/procedures.ts`
+  picks procedures whose legal basis was retrieved (`planRetrieval().procedures`). `meta.ts` sends
+  them as `allowedProcedures` and grounds their fees and time limits. App: `ProcedureRecord`,
+  `BundledProcedureCatalog`, `BundledCorpusInfo.procedureCount`. Tests: `tests/procedures_wiring.test.ts`,
+  `tests/corpus_parity.test.ts`, `flutter-app/test/procedure_catalog_test.dart`.
 
 ### Wave 1: identity documents (the screenshot's gap)
 

@@ -7,6 +7,7 @@ import {
 import type { FactValue, FollowUpResponse, ChatHistoryMessage } from '@/types/contracts';
 import { provisions, type Provision } from '@/data/legal';
 import { detectInputLanguage, toBanglaNum, toEnglishNum } from './text';
+import { isCivilRegistration } from './queryLexicon';
 
 export { detectInputLanguage, toBanglaNum, toEnglishNum };
 
@@ -174,6 +175,11 @@ export function isCapabilityQuery(text: string): boolean {
  * If true, it should start the canonical 4-step journey rather than a short follow-up.
  */
 export function isPrimaryLegalInquiry(text: string): boolean {
+  // Wave 0.4: naming a birth or death registration ("jonmo nibondhon", "জন্ম সনদে নাম ভুল হয়েছে") states the
+  // topic in full, even with document or correction words, so it is searched on its own, never mixed with
+  // an earlier topic in the chat.
+  if (isCivilRegistration(text)) return true;
+
   // If explicitly asking follow-up meta questions, it's NOT a primary statement
   if (
     /\b(kagoj|proman|documents?|evidence|sohoj\s+kore|simplify|age\s+kothay|where\s+to\s+go|shasti|punishment|penalty|section|dhara|police\s+jodi|refuse)\b/i.test(text) ||
@@ -493,10 +499,19 @@ const WEAK_BANGLA = nfcList(['কোথায়', 'কীভাবে', 'কি
 /** "না, ৩ মাস না, ৫ মাস" / "no, 12 not 20": correcting something said before. */
 const CORRECTION = /^\s*(?:na|no|না|নয়|nah)\s*[,।.\-]/iu;
 
+/**
+ * A certificate that is itself the subject ("my SSC certificate", "birth certificate"): a new question about
+ * that record. A bare or supporting certificate ("do I need a medical certificate?") is the case's papers.
+ */
+const RECORD_CERTIFICATE =
+  /\b(?:birth|death|ssc|hsc|jsc|jdc|psc|dakhil|alim|academic|school|college|university|board|marriage|nikah|kabin|divorce|succession|warish|warishan|heirship|nationality|citizenship|character|trade|police\s+clearance)\s+certificates?\b/gi;
+
 /** Wording that asks about the case already described: papers, punishment, court, deadline, a refusal, a correction. */
 export function hasStrongFollowUpSignal(query: string): boolean {
   const t = query.trim().normalize('NFC');
-  return STRONG_LATIN.test(t) || STRONG_BANGLA.some((s) => t.includes(s)) || CORRECTION.test(t) || isPoliceRefusalText(t);
+  // Wave 0.4: a named record certificate is a topic, not follow-up wording.
+  const latin = t.replace(RECORD_CERTIFICATE, ' ');
+  return STRONG_LATIN.test(latin) || STRONG_BANGLA.some((s) => t.includes(s)) || CORRECTION.test(t) || isPoliceRefusalText(t);
 }
 
 /** Any follow-up wording, including bare question words. */
@@ -758,11 +773,20 @@ If money is the problem, don't worry: call 16699, or go to the legal aid office 
   }
 
   // 1. FACT CORRECTION (e.g. “না, বেতন ২০ হাজার নয়, ১২ হাজার।”)
+  // Wave 0.4: correcting a record ("জন্ম সনদে নাম ভুল হয়েছে, সংশোধন করব কীভাবে?", "my NID has the wrong name")
+  // is a new question about that record, not a correction of a figure said earlier in the chat. Bangla
+  // words are matched without \b (JS \b is ASCII-only), and only when a figure is being corrected.
+  const namesRecord =
+    isCivilRegistration(query) ||
+    /\b(?:certificate|sonod|shonod|nid|passport|dalil|deed|khatian|porcha)\b|সনদ|সার্টিফিকেট|এনআইডি|পরিচয়পত্র|পাসপোর্ট|দলিল|খতিয়ান|পর্চা/iu.test(query.normalize('NFC'));
+  const correctsFigure = new RegExp('ভুল\\s*হ(?:\u09DF|\u09AF\u09BC)েছে|সংশোধন', 'u').test(q) && /[0-9০-৯]/.test(q);
   const isFactCorrection =
     !isPoliceRefusalText(query) &&
     !/police|thana|পুলিশ|থানা/i.test(q) &&
+    !namesRecord &&
     (    /^\s*(?:na|no|না|নয়)\s*[,।.\-]/i.test(query) ||
-    /\b(?:instead\s+of|actually|correction|wrong\s+amount|vul\s+hoyeche|bhul\s+hoyeche|ভুল\s*হয়েছে|সংশোধন)\b/i.test(q) ||
+    /\b(?:instead\s+of|actually|correction|wrong\s+amount|vul\s+hoyeche|bhul\s+hoyeche)\b/i.test(q) ||
+    correctsFigure ||
     (/\d+/.test(q) && /\b(?:noy|not|পরিবর্তে)\b/i.test(q) && !/police|mamla|gd|bujhlam|bujhini/i.test(q)));
 
   if (isFactCorrection) {

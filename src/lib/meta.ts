@@ -1,4 +1,5 @@
-import { provisions as corpusProvisions, type Provision } from '../data/legal';
+import { provisions as corpusProvisions, type Procedure, type Provision } from '../data/legal';
+import { procedureForModel, procedureGroundingText, proceduresForSources } from './procedures';
 import { toEnglishNum, DEFAULT_SUGGESTED_TOPICS } from './followup';
 import { findUngroundedClaims, provisionGroundingText } from './grounding';
 import { findMeaningProblems, type MeaningProblem } from './meaning';
@@ -797,13 +798,19 @@ export async function generateMetaVerifiedAnswer(
   candidateSources: Provision[],
   language: 'en' | 'bn',
   conversationHistory?: Array<{ role: 'user' | 'assistant'; content: string }>,
-  options?: { useCache?: boolean }
+  options?: { useCache?: boolean; procedures?: Procedure[] }
 ): Promise<MetaAnswerResponse> {
   const isSingleTurn = !conversationHistory || conversationHistory.length === 0;
   const shouldUseCache =
     isSingleTurn &&
     (options?.useCache !== undefined ? options.useCache : process.env.VITEST !== 'true');
-  const cacheKey = shouldUseCache ? buildMetaCacheKey(question, language, candidateSources) : '';
+  // Roadmap 3.1: procedures go to the model only when one of their legal-basis provisions is an allowed
+  // source. With none, the prompt and the payload are exactly what they were before procedures existed.
+  const allowedProcedures = proceduresForSources(options?.procedures, candidateSources);
+  const procedureIds = allowedProcedures.map((pr) => pr.id).join(',');
+  const cacheKey = shouldUseCache
+    ? buildMetaCacheKey(question, language, candidateSources) + (procedureIds ? `::proc:${procedureIds}` : '')
+    : '';
 
   if (shouldUseCache) {
     const cached = metaAnswerCache.get(cacheKey);
@@ -814,6 +821,11 @@ export async function generateMetaVerifiedAnswer(
   }
   const scopedGuidance = buildScopedStatutoryGuidance(question, candidateSources);
   const guidanceBlock = scopedGuidance.length > 0 ? `\n${scopedGuidance.join('\n')}` : '';
+  // Numbers copied from a supplied procedure (a fee, a time limit) are grounded; invented ones are not.
+  const groundingExtras = [...scopedGuidance, ...allowedProcedures.map(procedureGroundingText)];
+  const procedureBlock = allowedProcedures.length > 0
+    ? `\n\nPROCEDURES: "allowedProcedures" lists official step-by-step services that rest on the allowed sources. When one fits the question, base the checklist on its steps, documents, office, fees and time limit, in that order. Each fee, time limit and step carries a "sourceId": cite that id in "sourceIds" when you use it (it is always one of allowedSources). Never add a fee, time limit, office or step that the procedure does not list.`
+    : '';
 
   const replyLanguage = language === 'bn'
     ? 'Bangla (চলিত ভাষা, polite "আপনি"). If the user wrote Banglish (Bangla in Latin letters), still reply in Bangla script.'
@@ -845,7 +857,7 @@ ZERO-HALLUCINATION RULES (these override everything above):
 7. "sourceIds" lists only the supplied IDs that directly support what you wrote.
 8. Safety first: if anyone is in immediate danger (violence, abduction, suicide risk, a child at risk), the first sentence and the first checklist step must be to call 999.
 9. Ask a question ONLY when one missing fact would change the answer (e.g. EPZ or not, the date it happened when a deadline applies, whether they are a government employee). Then end "answer" with ONE short, friendly question and a few words on why it matters (e.g. "আপনার কারখানা কি EPZ-এর ভেতরে? তাহলে অভিযোগের জায়গা আলাদা।"). Never ask about something they already told you, and never ask more than one question.
-10. When the matter may go to court or the person cannot afford a lawyer, mention the free government legal aid helpline 16699.${guidanceBlock ? `\n\nCONTEXT RULES (for disambiguation; still obey rule 3):${guidanceBlock}` : ''}
+10. When the matter may go to court or the person cannot afford a lawyer, mention the free government legal aid helpline 16699.${guidanceBlock ? `\n\nCONTEXT RULES (for disambiguation; still obey rule 3):${guidanceBlock}` : ''}${procedureBlock}
 
 CONVERSATION: If conversationHistory is present, this is a follow-up. Keep the case facts from earlier turns, answer only the new question, and do not repeat the whole earlier explanation.
 
@@ -886,6 +898,9 @@ Give 3-5 checklist steps, in the order the person should do them. The first step
       explanation: s.explanation[language],
       caution: s.caution[language],
     })),
+    allowedProcedures: allowedProcedures.length > 0
+      ? allowedProcedures.map((pr) => procedureForModel(pr, language))
+      : undefined,
   });
 
   const allowedIdSet = new Set(candidateSources.map((s) => s.id));
@@ -922,7 +937,7 @@ Give 3-5 checklist steps, in the order the person should do them. The first step
           ? parsed.checklist.map((c: any) => `${c?.text ?? ''} ${c?.condition ?? ''}`)
           : []),
       ].join('\n');
-      const validation = validateGroundedModelAnswer(visibleText, parsed.sourceIds, candidateSources, scopedGuidance);
+      const validation = validateGroundedModelAnswer(visibleText, parsed.sourceIds, candidateSources, groundingExtras);
       if (!validation.isValid) {
         const reason = validation.reason || 'unknown';
         throw new AnswerRejectedError(rejectionCategory(reason), correctionNote(reason));

@@ -1,0 +1,4500 @@
+{
+  "schema": "mylaws-life-events-eval/1",
+  "notes": [
+    "Wave 0.6 eval set by life stage (docs/MYLAWS_KNOWLEDGE_EXPANSION_ROADMAP.md Sections 4 & 6): 5 realistic questions per topic across all 69 topics in Stages A–M (345 total), covering Bangla (bn), Banglish (banglish), and English (en) in every topic.",
+    "Includes the exact SSC/HSC/JSC parent-name board certificate correction, cross-document mismatch, and birth/death registration & correction scenarios.",
+    "Topics with no law in the corpus yet carry expectedIds: [] and a corpusGap note; they score 0/5 today so each wave visibly raises the overall pass rate.",
+    "Every later wave must raise the overall pass rate and never lower any already-passing topic below its recorded baseline."
+  ],
+  "baseline": {
+    "measuredOn": "2026-12-14",
+    "corpusVersion": "2026.12.06-tier14-official-text-pass5",
+    "overallTop3Hits": 211,
+    "overallTop5Hits": 222,
+    "overallCitedHits": 138,
+    "topicTop3Hits": {
+      "adoption_guardianship_route": 0,
+      "bankruptcy": 0,
+      "bar_and_practice": 0,
+      "birth_certificate_correction": 3,
+      "birth_registration": 5,
+      "board_certificate_correction": 0,
+      "business_trade_licence_tax_vat": 5,
+      "buying_land_registration_stamp": 3,
+      "campus_ragging_harassment": 5,
+      "case_law": 0,
+      "cheque_bounce_loans_banks": 5,
+      "child_labour": 2,
+      "child_marriage": 4,
+      "child_protection_juvenile_justice": 3,
+      "christian_special_marriage": 5,
+      "citizenship_dual": 0,
+      "civil_procedure": 5,
+      "compulsory_primary_education": 0,
+      "consumer_food_drugs_standards": 5,
+      "court_fees": 5,
+      "cross_document_mismatch": 0,
+      "custody_guardianship": 5,
+      "cyber_hacking_blackmail_harassment_data": 5,
+      "death_registration": 5,
+      "disability_social_safety_net": 4,
+      "dowry_domestic_violence": 5,
+      "drugs_arms": 4,
+      "elections_voting": 0,
+      "environment_noise": 4,
+      "evidence_law": 5,
+      "exam_malpractice": 0,
+      "flats_apartments_developers": 4,
+      "fundamental_rights_writs": 5,
+      "gd_fir_arrest_bail_remand_torture": 5,
+      "government_service": 4,
+      "hill_tracts_land": 0,
+      "hindu_inheritance": 5,
+      "hindu_marriage_maintenance": 3,
+      "insurance_claims": 5,
+      "land_mutation_inheritance_disputes": 5,
+      "limitation_law": 3,
+      "local_government_services": 5,
+      "lost_certificate_duplicate": 0,
+      "mental_health": 0,
+      "migrant_workers": 4,
+      "mobile_money_mfs_fraud": 4,
+      "muslim_inheritance_shares": 4,
+      "muslim_marriage_divorce_maintenance": 5,
+      "nid_services": 5,
+      "old_age_allowance": 0,
+      "organ_donation_blood": 0,
+      "parents_maintenance": 4,
+      "passport_services": 5,
+      "pension_nominee_claims": 0,
+      "private_clinics_doctor_misconduct": 5,
+      "private_universities": 0,
+      "probation_first_offenders": 0,
+      "renting_tenancy": 5,
+      "road_accidents": 3,
+      "rti_legal_aid_nhrc_acc": 4,
+      "succession_certificate": 3,
+      "theft_assault_threats_cheating": 5,
+      "tobacco_control": 5,
+      "vested_property_waqf_khas": 0,
+      "wages_termination_workplace_rights": 5,
+      "warish_certificate": 0,
+      "wills_probate": 4,
+      "women_children_repression_acid_trafficking": 5,
+      "workers_welfare_provident_fund": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "le-a-birth_registration-01",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "birth_registration",
+      "lang": "bn",
+      "query": "বাচ্চার জন্মের ৪৫ দিনের মধ্যে জন্ম নিবন্ধন করতে কী কী কাগজ লাগে এবং কোথায় আবেদন করব?",
+      "expectedIds": [
+        "birth-death-5",
+        "birth-death-8",
+        "birth-death-11"
+      ]
+    },
+    {
+      "id": "le-a-birth_registration-02",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "birth_registration",
+      "lang": "bn",
+      "query": "আমার বয়স ২২ বছর, ছোটবেলায় জন্ম নিবন্ধন করা হয়নি—এখন বিলম্বিত জন্ম সনদ কীভাবে করব?",
+      "expectedIds": [
+        "birth-death-13",
+        "birth-death-5",
+        "birth-death-11"
+      ]
+    },
+    {
+      "id": "le-a-birth_registration-03",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "birth_registration",
+      "lang": "banglish",
+      "query": "amar bachar jonmo nibondhon 45 diner moddhe kivabe korbo online bdris theke?",
+      "expectedIds": [
+        "birth-death-5",
+        "birth-death-8",
+        "birth-death-11",
+        "birth-death-13"
+      ]
+    },
+    {
+      "id": "le-a-birth_registration-04",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "birth_registration",
+      "lang": "en",
+      "query": "How many days after a child is born do parents have to report the birth for registration in Bangladesh?",
+      "expectedIds": [
+        "birth-death-8",
+        "birth-death-5"
+      ]
+    },
+    {
+      "id": "le-a-birth_registration-05",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "birth_registration",
+      "lang": "en",
+      "query": "I never got a birth certificate as a child—can I still apply for late birth registration as an adult?",
+      "expectedIds": [
+        "birth-death-13",
+        "birth-death-5",
+        "birth-death-11"
+      ]
+    },
+    {
+      "id": "le-a-birth_certificate_correction-01",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "birth_certificate_correction",
+      "lang": "bn",
+      "query": "আমার জন্ম নিবন্ধন সনদে বাবার নাম ও জন্মতারিখ ভুল হয়েছে, কীভাবে সংশোধন করব?",
+      "expectedIds": [
+        "birth-death-15"
+      ]
+    },
+    {
+      "id": "le-a-birth_certificate_correction-02",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "birth_certificate_correction",
+      "lang": "bn",
+      "query": "জন্ম সনদে নিজের নামের বানান ভুল এসেছে, ইউনিয়ন পরিষদ বা সিটি কর্পোরেশনে সংশোধনের নিয়ম কী?",
+      "expectedIds": [
+        "birth-death-15"
+      ]
+    },
+    {
+      "id": "le-a-birth_certificate_correction-03",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "birth_certificate_correction",
+      "lang": "banglish",
+      "query": "amar jonmo sonode babar nam ar jonmo tarikh bhul hoyeche, kivabe songshodhon korbo?",
+      "expectedIds": [
+        "birth-death-15"
+      ]
+    },
+    {
+      "id": "le-a-birth_certificate_correction-04",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "birth_certificate_correction",
+      "lang": "en",
+      "query": "My father's name is spelled wrong on my birth registration certificate—how can I get it corrected?",
+      "expectedIds": [
+        "birth-death-15"
+      ]
+    },
+    {
+      "id": "le-a-birth_certificate_correction-05",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "birth_certificate_correction",
+      "lang": "en",
+      "query": "How do I apply to fix a wrong date of birth on a Bangladesh birth certificate?",
+      "expectedIds": [
+        "birth-death-15"
+      ]
+    },
+    {
+      "id": "le-a-citizenship_dual-01",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "citizenship_dual",
+      "lang": "bn",
+      "query": "আমি যুক্তরাজ্যের নাগরিকত্ব নিয়েছি, বাংলাদেশের দ্বৈত নাগরিকত্ব সনদের জন্য কীভাবে আবেদন করব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3: Citizenship Act 1951 & Bangladesh Citizenship (Temporary Provisions) Order 1972"
+    },
+    {
+      "id": "le-a-citizenship_dual-02",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "citizenship_dual",
+      "lang": "bn",
+      "query": "বিদেশি নাগরিককে বিয়ে করলে কি বাংলাদেশের নাগরিকত্ব পাওয়া যায়?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3: Citizenship Act 1951 & Bangladesh Citizenship (Temporary Provisions) Order 1972"
+    },
+    {
+      "id": "le-a-citizenship_dual-03",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "citizenship_dual",
+      "lang": "banglish",
+      "query": "ami usa citizen, bangladesher dual citizenship certificate kivabe pabo?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3: Citizenship Act 1951 & Bangladesh Citizenship (Temporary Provisions) Order 1972"
+    },
+    {
+      "id": "le-a-citizenship_dual-04",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "citizenship_dual",
+      "lang": "en",
+      "query": "How does a Bangladeshi by birth who naturalized in Canada apply for a Dual Nationality Certificate?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3: Citizenship Act 1951 & Bangladesh Citizenship (Temporary Provisions) Order 1972"
+    },
+    {
+      "id": "le-a-citizenship_dual-05",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "citizenship_dual",
+      "lang": "en",
+      "query": "Is my child born abroad to Bangladeshi parents automatically a citizen of Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3: Citizenship Act 1951 & Bangladesh Citizenship (Temporary Provisions) Order 1972"
+    },
+    {
+      "id": "le-a-nid_services-01",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "nid_services",
+      "lang": "bn",
+      "query": "আমার জাতীয় পরিচয়পত্রে (NID) নিজের নামের বানান ভুল আছে, নির্বাচন অফিসে কীভাবে সংশোধন করব?",
+      "expectedIds": [
+        "nid-8",
+        "nid-5"
+      ]
+    },
+    {
+      "id": "le-a-nid_services-02",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "nid_services",
+      "lang": "bn",
+      "query": "কেউ যদি ভুল তথ্য দিয়ে দুটি এনআইডি কার্ড করে ফেলে তাহলে আইনে কী শাস্তি হতে পারে?",
+      "expectedIds": [
+        "nid-14",
+        "nid-15",
+        "nid-4"
+      ]
+    },
+    {
+      "id": "le-a-nid_services-03",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "nid_services",
+      "lang": "banglish",
+      "query": "amar nid card e nam bhul print hoyeche, election commission theke kivabe thik korbo?",
+      "expectedIds": [
+        "nid-8",
+        "nid-5"
+      ]
+    },
+    {
+      "id": "le-a-nid_services-04",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "nid_services",
+      "lang": "en",
+      "query": "Do I have to pay a fee to correct my National Identity Card if the Election Commission made the typing mistake?",
+      "expectedIds": [
+        "nid-8"
+      ]
+    },
+    {
+      "id": "le-a-nid_services-05",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "nid_services",
+      "lang": "en",
+      "query": "What is the legal right to get an NID card once I become an eligible Bangladeshi citizen?",
+      "expectedIds": [
+        "nid-5",
+        "nid-4"
+      ]
+    },
+    {
+      "id": "le-a-passport_services-01",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "passport_services",
+      "lang": "bn",
+      "query": "পাসপোর্ট অফিস কোনো কারণ না জানিয়ে আমার পাসপোর্ট আবেদন বাতিল বা আটককে রাখতে পারে কি?",
+      "expectedIds": [
+        "passport-5",
+        "passport-6",
+        "passport-7",
+        "passport-10"
+      ]
+    },
+    {
+      "id": "le-a-passport_services-02",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "passport_services",
+      "lang": "bn",
+      "query": "পাসপোর্ট করতে ভুল তথ্য বা অন্যের পাসপোর্ট ব্যবহার করলে কী শাস্তি হয়?",
+      "expectedIds": [
+        "passport-11",
+        "passport-3"
+      ]
+    },
+    {
+      "id": "le-a-passport_services-03",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "passport_services",
+      "lang": "banglish",
+      "query": "passport office amar e-passport application reject korle kothay appeal korbo?",
+      "expectedIds": [
+        "passport-10",
+        "passport-5",
+        "passport-6"
+      ]
+    },
+    {
+      "id": "le-a-passport_services-04",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "passport_services",
+      "lang": "en",
+      "query": "Can the passport authority impound or revoke my passport without giving written reasons, and can I appeal?",
+      "expectedIds": [
+        "passport-7",
+        "passport-10"
+      ]
+    },
+    {
+      "id": "le-a-passport_services-05",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "passport_services",
+      "lang": "en",
+      "query": "What are the legal grounds on which a Bangladesh passport application can be refused?",
+      "expectedIds": [
+        "passport-6",
+        "passport-5"
+      ]
+    },
+    {
+      "id": "le-a-cross_document_mismatch-01",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "cross_document_mismatch",
+      "lang": "bn",
+      "query": "আমার জন্ম সনদ, এনআইডি আর এসএসসি সার্টিফিকেটে বাবার নাম তিন রকম—কোনটা আগে সংশোধন করতে হবে?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.6: Cross-document correction order procedure (birth cert -> NID -> board certificates -> passport)"
+    },
+    {
+      "id": "le-a-cross_document_mismatch-02",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "cross_document_mismatch",
+      "lang": "bn",
+      "query": "জন্ম নিবন্ধন ও পাসপোর্টে জন্মতারিখ এক কিন্তু এনআইডি ও এইচএসসি সনদে আলাদা, কোন ক্রমে ঠিক করব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.6: Cross-document correction order procedure (birth cert -> NID -> board certificates -> passport)"
+    },
+    {
+      "id": "le-a-cross_document_mismatch-03",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "cross_document_mismatch",
+      "lang": "banglish",
+      "query": "jonmo sonod, nid ar ssc certificate e namer banan mil nai, age konta thik korbo?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.6: Cross-document correction order procedure (birth cert -> NID -> board certificates -> passport)"
+    },
+    {
+      "id": "le-a-cross_document_mismatch-04",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "cross_document_mismatch",
+      "lang": "en",
+      "query": "My name and date of birth differ across my birth certificate, NID, SSC certificate, and passport—which document do I fix first?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.6: Cross-document correction order procedure (birth cert -> NID -> board certificates -> passport)"
+    },
+    {
+      "id": "le-a-cross_document_mismatch-05",
+      "type": "legal",
+      "stage": "A",
+      "lifeStage": "birth_identity",
+      "topic": "cross_document_mismatch",
+      "lang": "en",
+      "query": "My father's name on my NID does not match my JSC, SSC, and HSC certificates—what is the proper sequence to correct them?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.6: Cross-document correction order procedure (birth cert -> NID -> board certificates -> passport)"
+    },
+    {
+      "id": "le-b-child_protection_juvenile_justice-01",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_protection_juvenile_justice",
+      "lang": "bn",
+      "query": "১৫ বছরের এক কিশোরকে পুলিশ গ্রেপ্তার করেছে—তাকে কি বড়দের সাথে জেলে রাখা বা বিচার করা যাবে?",
+      "expectedIds": [
+        "children-2013-*"
+      ]
+    },
+    {
+      "id": "le-b-child_protection_juvenile_justice-02",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_protection_juvenile_justice",
+      "lang": "bn",
+      "query": "থানায় শিশুদের বিষয়ে অভিযোগ বা সহায়তার জন্য কি আলাদা শিশু বিষয়ক পুলিশ ডেস্ক থাকে?",
+      "expectedIds": [
+        "children-2013-13",
+        "children-2013-14",
+        "children-2013-*"
+      ]
+    },
+    {
+      "id": "le-b-child_protection_juvenile_justice-03",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_protection_juvenile_justice",
+      "lang": "banglish",
+      "query": "16 bochorer shishu ke police dhorle shishu adalote jamindite parbe ki?",
+      "expectedIds": [
+        "children-2013-29",
+        "children-2013-16",
+        "children-2013-*"
+      ]
+    },
+    {
+      "id": "le-b-child_protection_juvenile_justice-04",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_protection_juvenile_justice",
+      "lang": "en",
+      "query": "Can a child under 18 be sentenced to death or tried jointly with adults in Bangladesh?",
+      "expectedIds": [
+        "children-2013-33",
+        "children-2013-16",
+        "children-2013-*"
+      ]
+    },
+    {
+      "id": "le-b-child_protection_juvenile_justice-05",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_protection_juvenile_justice",
+      "lang": "en",
+      "query": "Which court tries offences involving children in conflict with the law under the Children Act 2013?",
+      "expectedIds": [
+        "children-2013-16",
+        "children-2013-17",
+        "children-2013-*"
+      ]
+    },
+    {
+      "id": "le-b-child_marriage-01",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_marriage",
+      "lang": "bn",
+      "query": "পাশের বাড়িতে ১৪ বছরের এক স্কুলছাত্রীর জোর করে বিয়ে দেওয়া হচ্ছে, কীভাবে থামাব?",
+      "expectedIds": [
+        "child-marriage-4",
+        "child-marriage-2017-7",
+        "child-marriage-5",
+        "child-marriage-8"
+      ]
+    },
+    {
+      "id": "le-b-child_marriage-02",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_marriage",
+      "lang": "bn",
+      "query": "অপ্রাপ্তবয়স্ক মেয়ের বাল্যবিবাহ দিলে অভিভাবক ও কাজীর কী শাস্তি হতে পারে?",
+      "expectedIds": [
+        "child-marriage-8",
+        "child-marriage-11",
+        "child-marriage-2017-7"
+      ]
+    },
+    {
+      "id": "le-b-child_marriage-03",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_marriage",
+      "lang": "banglish",
+      "query": "15 bochorer meyer balyobibaho bondho korte uno ba police ke janale ki bebostha nibe?",
+      "expectedIds": [
+        "child-marriage-4",
+        "child-marriage-5",
+        "child-marriage-2017-7"
+      ]
+    },
+    {
+      "id": "le-b-child_marriage-04",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_marriage",
+      "lang": "en",
+      "query": "My 15-year-old cousin is being married off tomorrow—who has the legal authority to stop a child marriage immediately?",
+      "expectedIds": [
+        "child-marriage-4",
+        "child-marriage-5",
+        "child-marriage-2017-7"
+      ]
+    },
+    {
+      "id": "le-b-child_marriage-05",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_marriage",
+      "lang": "en",
+      "query": "What is the punishment for parents or adults who arrange or conduct a child marriage in Bangladesh?",
+      "expectedIds": [
+        "child-marriage-2017-7",
+        "child-marriage-8",
+        "child-marriage-11"
+      ]
+    },
+    {
+      "id": "le-b-custody_guardianship-01",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "custody_guardianship",
+      "lang": "bn",
+      "query": "তালাকের পর ৫ বছরের সন্তানের হেফাজত বা কাস্টডি কার কাছে থাকবে এবং কোন আদালতে যাব?",
+      "expectedIds": [
+        "guardians-17",
+        "guardians-25",
+        "family-court-2023-5"
+      ]
+    },
+    {
+      "id": "le-b-custody_guardianship-02",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "custody_guardianship",
+      "lang": "bn",
+      "query": "নাবালক সন্তানের অভিভাবকত্ব মামলার নিষ্পত্তি না হওয়া পর্যন্ত আদালত কি অন্তর্বর্তীকালীন হেফাজতের আদেশ দিতে পারে?",
+      "expectedIds": [
+        "guardians-12",
+        "guardians-17",
+        "guardians-25",
+        "family-court-2023-27"
+      ]
+    },
+    {
+      "id": "le-b-custody_guardianship-03",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "custody_guardianship",
+      "lang": "banglish",
+      "query": "divorce er por bacchar custody pabar jonno kon adalote mamla korte hoy?",
+      "expectedIds": [
+        "guardians-17",
+        "guardians-25",
+        "family-court-2023-5",
+        "family-court-2023-27"
+      ]
+    },
+    {
+      "id": "le-b-custody_guardianship-04",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "custody_guardianship",
+      "lang": "en",
+      "query": "How does the court decide child custody between divorced parents under the Guardians and Wards Act?",
+      "expectedIds": [
+        "guardians-17",
+        "guardians-25",
+        "family-court-2023-27"
+      ]
+    },
+    {
+      "id": "le-b-custody_guardianship-05",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "custody_guardianship",
+      "lang": "en",
+      "query": "My ex-husband forcibly took our young child away—can I ask the court to order the child returned to my custody?",
+      "expectedIds": [
+        "guardians-25",
+        "guardians-12",
+        "guardians-17"
+      ]
+    },
+    {
+      "id": "le-b-child_labour-01",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_labour",
+      "lang": "bn",
+      "query": "১২ বছরের শিশুকে কারখানায় কাজে রাখা কি শ্রম আইনে নিষিদ্ধ?",
+      "expectedIds": [
+        "labour-34"
+      ]
+    },
+    {
+      "id": "le-b-child_labour-02",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_labour",
+      "lang": "bn",
+      "query": "কিশোর শ্রমিককে কারখানায় নিয়োগ দিতে হলে ফিটনেস সনদ বা বয়সের কী নিয়ম মানতে হয়?",
+      "expectedIds": [
+        "labour-34"
+      ]
+    },
+    {
+      "id": "le-b-child_labour-03",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_labour",
+      "lang": "banglish",
+      "query": "karkhanay 13 bochorer shishu ke diye kaj korano ki shrom aine oporadh?",
+      "expectedIds": [
+        "labour-34"
+      ]
+    },
+    {
+      "id": "le-b-child_labour-04",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_labour",
+      "lang": "en",
+      "query": "Is it illegal to employ a child under 14 in a factory or shop under the Bangladesh Labour Act?",
+      "expectedIds": [
+        "labour-34"
+      ]
+    },
+    {
+      "id": "le-b-child_labour-05",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "child_labour",
+      "lang": "en",
+      "query": "Under what conditions can an adolescent between 14 and 18 legally work in an establishment?",
+      "expectedIds": [
+        "labour-34"
+      ]
+    },
+    {
+      "id": "le-b-adoption_guardianship_route-01",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "adoption_guardianship_route",
+      "lang": "bn",
+      "query": "বাংলাদেশে মুসলিম পরিবার কি আইনিভাবে কোনো এতিম শিশুকে দত্তক নিতে পারে, নাকি অভিভাবকত্ব নিতে হয়?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3: Legal guidance and procedure for guardianship in lieu of statutory adoption in Bangladesh"
+    },
+    {
+      "id": "le-b-adoption_guardianship_route-02",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "adoption_guardianship_route",
+      "lang": "bn",
+      "query": "নিঃসন্তান দম্পতি হিসেবে একটি নবজাতক শিশুর বৈধ অভিভাবকত্ব নেওয়ার আদালতের নিয়ম কী?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3: Legal guidance and procedure for guardianship in lieu of statutory adoption in Bangladesh"
+    },
+    {
+      "id": "le-b-adoption_guardianship_route-03",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "adoption_guardianship_route",
+      "lang": "banglish",
+      "query": "bangladeshe baccha adopt ba dottok newar aini niyom ki?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3: Legal guidance and procedure for guardianship in lieu of statutory adoption in Bangladesh"
+    },
+    {
+      "id": "le-b-adoption_guardianship_route-04",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "adoption_guardianship_route",
+      "lang": "en",
+      "query": "How can a couple legally adopt or become court-appointed guardians of an abandoned child in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3: Legal guidance and procedure for guardianship in lieu of statutory adoption in Bangladesh"
+    },
+    {
+      "id": "le-b-adoption_guardianship_route-05",
+      "type": "legal",
+      "stage": "B",
+      "lifeStage": "childhood",
+      "topic": "adoption_guardianship_route",
+      "lang": "en",
+      "query": "Does a child taken under legal guardianship inherit property automatically under Muslim law in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3: Legal guidance and procedure for guardianship in lieu of statutory adoption in Bangladesh"
+    },
+    {
+      "id": "le-c-board_certificate_correction-01",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "board_certificate_correction",
+      "lang": "bn",
+      "query": "আমার এসএসসি সার্টিফিকেটে বাবার নামের বানান ভুল হয়েছে, বোর্ড থেকে কীভাবে সংশোধন করব এবং কী কী কাগজ লাগবে?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.5: Intermediate and Secondary Education Ordinance 1961 & education board certificate correction rules"
+    },
+    {
+      "id": "le-c-board_certificate_correction-02",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "board_certificate_correction",
+      "lang": "bn",
+      "query": "জেএসসি, এসএসসি ও এইচএসসি সনদে মায়ের নাম ও জন্মতারিখ ভুল এসেছে, শিক্ষা বোর্ডে নাম সংশোধনের নিয়ম কী?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.5: Intermediate and Secondary Education Ordinance 1961 & education board certificate correction rules"
+    },
+    {
+      "id": "le-c-board_certificate_correction-03",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "board_certificate_correction",
+      "lang": "banglish",
+      "query": "amar jsc ssc ar hsc certificate e babar nam bhul ache, board theke kivabe thik korbo?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.5: Intermediate and Secondary Education Ordinance 1961 & education board certificate correction rules"
+    },
+    {
+      "id": "le-c-board_certificate_correction-04",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "board_certificate_correction",
+      "lang": "en",
+      "query": "My father's name is spelled wrong on my JSC, SSC, and HSC certificates—how do I apply to the education board to correct it?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.5: Intermediate and Secondary Education Ordinance 1961 & education board certificate correction rules"
+    },
+    {
+      "id": "le-c-board_certificate_correction-05",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "board_certificate_correction",
+      "lang": "en",
+      "query": "How do I correct my mother's name and my date of birth on an HSC board certificate in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.5: Intermediate and Secondary Education Ordinance 1961 & education board certificate correction rules"
+    },
+    {
+      "id": "le-c-lost_certificate_duplicate-01",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "lost_certificate_duplicate",
+      "lang": "bn",
+      "query": "আমার মূল এসএসসি ও এইচএসসি সার্টিফিকেট হারিয়ে গেছে—ডুপ্লিকেট বা দ্বিনকল সনদ তুলতে কী করতে হবে?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.5: Education board duplicate certificate / mark-sheet procedure after GD and newspaper notice"
+    },
+    {
+      "id": "le-c-lost_certificate_duplicate-02",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "lost_certificate_duplicate",
+      "lang": "bn",
+      "query": "আগুনে পুড়ে যাওয়া শিক্ষা বোর্ডের মার্কশিট ও সনদের দ্বিনকল কপি কীভাবে তুলব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.5: Education board duplicate certificate / mark-sheet procedure after GD and newspaper notice"
+    },
+    {
+      "id": "le-c-lost_certificate_duplicate-03",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "lost_certificate_duplicate",
+      "lang": "banglish",
+      "query": "amar ssc original certificate hariye geche, gd kore board theke duplicate kivabe tulbo?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.5: Education board duplicate certificate / mark-sheet procedure after GD and newspaper notice"
+    },
+    {
+      "id": "le-c-lost_certificate_duplicate-04",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "lost_certificate_duplicate",
+      "lang": "en",
+      "query": "I lost my original HSC certificate and mark sheet—what is the procedure to get a duplicate from Dhaka Education Board?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.5: Education board duplicate certificate / mark-sheet procedure after GD and newspaper notice"
+    },
+    {
+      "id": "le-c-lost_certificate_duplicate-05",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "lost_certificate_duplicate",
+      "lang": "en",
+      "query": "Do I need both a police GD and a newspaper advertisement to obtain a duplicate SSC certificate?",
+      "expectedIds": [],
+      "corpusGap": "Wave 1.5: Education board duplicate certificate / mark-sheet procedure after GD and newspaper notice"
+    },
+    {
+      "id": "le-c-compulsory_primary_education-01",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "compulsory_primary_education",
+      "lang": "bn",
+      "query": "সরকারি প্রাথমিক বিদ্যালয়ে বাচ্চাকে ভর্তি না নিলে কোথায় অভিযোগ করা যায়?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Primary Education (Compulsory) Act 1990"
+    },
+    {
+      "id": "le-c-compulsory_primary_education-02",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "compulsory_primary_education",
+      "lang": "bn",
+      "query": "বাধ্যতামূলক প্রাথমিক শিক্ষা আইনে কত বছর বয়সের শিশুদের স্কুলে পাঠানো বাধ্যতামূলক?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Primary Education (Compulsory) Act 1990"
+    },
+    {
+      "id": "le-c-compulsory_primary_education-03",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "compulsory_primary_education",
+      "lang": "banglish",
+      "query": "sorkari primary school e bacha vorti nite oshikriti janale ki korbo?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Primary Education (Compulsory) Act 1990"
+    },
+    {
+      "id": "le-c-compulsory_primary_education-04",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "compulsory_primary_education",
+      "lang": "en",
+      "query": "Can a government primary school refuse admission to a child living in its catchment area in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Primary Education (Compulsory) Act 1990"
+    },
+    {
+      "id": "le-c-compulsory_primary_education-05",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "compulsory_primary_education",
+      "lang": "en",
+      "query": "What does Bangladesh law say about compulsory primary education for children?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Primary Education (Compulsory) Act 1990"
+    },
+    {
+      "id": "le-c-exam_malpractice-01",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "exam_malpractice",
+      "lang": "bn",
+      "query": "পাবলিক পরীক্ষার প্রশ্নপত্র ফাঁস করলে বা অন্যের বদলে প্রক্সি পরীক্ষা দিলে আইনে কী শাস্তি আছে?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Public Examinations (Crimes) Act 1980"
+    },
+    {
+      "id": "le-c-exam_malpractice-02",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "exam_malpractice",
+      "lang": "bn",
+      "query": "বোর্ড পরীক্ষায় নকল সরবরাহ বা ভুয়া প্রবেশপত্র ব্যবহার করলে কোন আইনে বিচার হয়?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Public Examinations (Crimes) Act 1980"
+    },
+    {
+      "id": "le-c-exam_malpractice-03",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "exam_malpractice",
+      "lang": "banglish",
+      "query": "ssc ba hsc porikkhay proshno fash korle koto bochor jel hote pare?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Public Examinations (Crimes) Act 1980"
+    },
+    {
+      "id": "le-c-exam_malpractice-04",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "exam_malpractice",
+      "lang": "en",
+      "query": "What is the criminal penalty for leaking public examination question papers in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Public Examinations (Crimes) Act 1980"
+    },
+    {
+      "id": "le-c-exam_malpractice-05",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "exam_malpractice",
+      "lang": "en",
+      "query": "What happens under the Public Examinations Crimes law if someone impersonates a candidate in a board exam?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Public Examinations (Crimes) Act 1980"
+    },
+    {
+      "id": "le-c-private_universities-01",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "private_universities",
+      "lang": "bn",
+      "query": "বেসরকারি বিশ্ববিদ্যালয় হঠাৎ সেমিস্টার ফি বাড়িয়ে দিলে বা সনদ আটকে রাখলে ইউজিসিতে অভিযোগ করা যায় কি?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Private University Act 2010"
+    },
+    {
+      "id": "le-c-private_universities-02",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "private_universities",
+      "lang": "bn",
+      "query": "অনুমোদনহীন আউটার ক্যাম্পাসে বেসরকারি বিশ্ববিদ্যালয় ভর্তি নিলে তা কি বৈধ?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Private University Act 2010"
+    },
+    {
+      "id": "le-c-private_universities-03",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "private_universities",
+      "lang": "banglish",
+      "query": "private university original certificate dite extra taka chaile ugc te kivabe complain korbo?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Private University Act 2010"
+    },
+    {
+      "id": "le-c-private_universities-04",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "private_universities",
+      "lang": "en",
+      "query": "Are private universities in Bangladesh legally required to reserve tuition waivers for freedom fighters and poor meritorious students?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Private University Act 2010"
+    },
+    {
+      "id": "le-c-private_universities-05",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "private_universities",
+      "lang": "en",
+      "query": "Where can students complain if a private university operates an unapproved program or withholds transcripts?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.1: Private University Act 2010"
+    },
+    {
+      "id": "le-c-campus_ragging_harassment-01",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "campus_ragging_harassment",
+      "lang": "bn",
+      "query": "বিশ্ববিদ্যালয়ে এক শিক্ষক ছাত্রীকে যৌন হয়রানি করছেন—হাইকোর্টের নীতিমালা অনুযায়ী কোথায় অভিযোগ করতে হবে?",
+      "expectedIds": [
+        "hc-harass-edu-2009",
+        "hc-harass-workplace-2009"
+      ]
+    },
+    {
+      "id": "le-c-campus_ragging_harassment-02",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "campus_ragging_harassment",
+      "lang": "bn",
+      "query": "কলেজ ও বিশ্ববিদ্যালয়ে যৌন হয়রানি প্রতিরোধ কমিটি গঠন করা কি বাধ্যতামূলক?",
+      "expectedIds": [
+        "hc-harass-edu-2009",
+        "hc-harass-workplace-2009"
+      ]
+    },
+    {
+      "id": "le-c-campus_ragging_harassment-03",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "campus_ragging_harassment",
+      "lang": "banglish",
+      "query": "university campus e senior ra ba teacher jouno hoyrani korle complaint committee te kivabe janabo?",
+      "expectedIds": [
+        "hc-harass-edu-2009",
+        "hc-harass-workplace-2009"
+      ]
+    },
+    {
+      "id": "le-c-campus_ragging_harassment-04",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "campus_ragging_harassment",
+      "lang": "en",
+      "query": "Are universities and colleges in Bangladesh legally required to maintain a sexual harassment complaint committee?",
+      "expectedIds": [
+        "hc-harass-edu-2009",
+        "hc-harass-workplace-2009"
+      ]
+    },
+    {
+      "id": "le-c-campus_ragging_harassment-05",
+      "type": "legal",
+      "stage": "C",
+      "lifeStage": "education",
+      "topic": "campus_ragging_harassment",
+      "lang": "en",
+      "query": "A student is being sexually harassed on campus—what protection do the 2009 High Court guidelines provide?",
+      "expectedIds": [
+        "hc-harass-edu-2009",
+        "hc-harass-workplace-2009"
+      ]
+    },
+    {
+      "id": "le-d-wages_termination_workplace_rights-01",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "wages_termination_workplace_rights",
+      "lang": "bn",
+      "query": "কারখানার মালিক তিন মাস ধরে আমার বেতন আটকে রেখেছে, কোথায় অভিযোগ করব?",
+      "expectedIds": [
+        "labour-123",
+        "labour-124a",
+        "labour-132"
+      ]
+    },
+    {
+      "id": "le-d-wages_termination_workplace_rights-02",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "wages_termination_workplace_rights",
+      "lang": "bn",
+      "query": "কোনো আগাম নোটিশ ছাড়াই আমাকে চাকরি থেকে ছাঁটাই করেছে—আমার পাওনা ও ক্ষতিপূরণ কী হবে?",
+      "expectedIds": [
+        "labour-26",
+        "labour-33",
+        "labour-30"
+      ]
+    },
+    {
+      "id": "le-d-wages_termination_workplace_rights-03",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "wages_termination_workplace_rights",
+      "lang": "banglish",
+      "query": "amar garment factory protidin 12 ghonta kaj koray kintu overtime er taka dey na",
+      "expectedIds": [
+        "labour-100",
+        "labour-102",
+        "labour-108",
+        "labour-rules-2015-overtime"
+      ]
+    },
+    {
+      "id": "le-d-wages_termination_workplace_rights-04",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "wages_termination_workplace_rights",
+      "lang": "en",
+      "query": "My employer refused to grant paid maternity leave—what are my rights under the Bangladesh Labour Act?",
+      "expectedIds": [
+        "labour-45",
+        "labour-46",
+        "labour-47",
+        "labour-50"
+      ]
+    },
+    {
+      "id": "le-d-wages_termination_workplace_rights-05",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "wages_termination_workplace_rights",
+      "lang": "en",
+      "query": "I was injured by a machine while working at the factory—am I entitled to workplace injury compensation?",
+      "expectedIds": [
+        "labour-150",
+        "labour-151"
+      ]
+    },
+    {
+      "id": "le-d-government_service-01",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "government_service",
+      "lang": "bn",
+      "query": "সরকারি চাকরিতে বিভাগীয় শাস্তির বিরুদ্ধে আপিল করেও প্রতিকার না পেলে প্রশাসনিক ট্রাইব্যুনালে কত দিনের মধ্যে মামলা করতে হয়?",
+      "expectedIds": [
+        "admin-trib-4",
+        "admin-trib-6",
+        "admin-trib-6a",
+        "constitution-117",
+        "psa-31",
+        "psa-34"
+      ]
+    },
+    {
+      "id": "le-d-government_service-02",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "government_service",
+      "lang": "bn",
+      "query": "সরকারি কর্মচারীকে সাময়িক বরখাস্ত করার পর ফৌজদারি মামলায় খালাস পেলে কি বরখাস্ত আদেশ প্রত্যাহার করতে হয়?",
+      "expectedIds": [
+        "psa-39",
+        "psa-41"
+      ]
+    },
+    {
+      "id": "le-d-government_service-03",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "government_service",
+      "lang": "banglish",
+      "query": "sorkari chakrir dismissal order er biruddhe administrative tribunal e mamla korar niyom ki?",
+      "expectedIds": [
+        "admin-trib-4",
+        "admin-trib-6a",
+        "admin-trib-10",
+        "constitution-117",
+        "constitution-135",
+        "psa-32",
+        "psa-34"
+      ]
+    },
+    {
+      "id": "le-d-government_service-04",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "government_service",
+      "lang": "en",
+      "query": "Can a civil servant file a service dispute in an ordinary civil or labour court instead of the Administrative Tribunal?",
+      "expectedIds": [
+        "admin-trib-10",
+        "admin-trib-4"
+      ]
+    },
+    {
+      "id": "le-d-government_service-05",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "government_service",
+      "lang": "en",
+      "query": "Does police need prior permission from the appointing authority to arrest a public servant before charge-sheet in a duty-related case?",
+      "expectedIds": [
+        "psa-41"
+      ]
+    },
+    {
+      "id": "le-d-migrant_workers-01",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "migrant_workers",
+      "lang": "bn",
+      "query": "বিদেশে পাঠানোর কথা বলে দালাল ৫ লাখ টাকা ও পাসপোর্ট নিয়ে পালিয়ে গেছে, কোন আইনে মামলা ও টাকা আদায় করব?",
+      "expectedIds": [
+        "migrants-31",
+        "migrants-43",
+        "migrants-14a",
+        "migrants-15"
+      ]
+    },
+    {
+      "id": "le-d-migrant_workers-02",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "migrant_workers",
+      "lang": "bn",
+      "query": "বিদেশে কাজে যাওয়ার আগে রিক্রুটিং এজেন্সির কি বাংলায় ও ইংরেজিতে লিখিত চাকরির চুক্তিপত্র দেওয়া বাধ্যতামূলক?",
+      "expectedIds": [
+        "migrants-22",
+        "migrants-15"
+      ]
+    },
+    {
+      "id": "le-d-migrant_workers-03",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "migrant_workers",
+      "lang": "banglish",
+      "query": "bideshe pathanor kotha bole agency vuya visa diyeche ar taka ferot dicche na, ki korbo?",
+      "expectedIds": [
+        "migrants-31",
+        "migrants-33",
+        "migrants-43"
+      ]
+    },
+    {
+      "id": "le-d-migrant_workers-04",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "migrant_workers",
+      "lang": "en",
+      "query": "A recruiting agency charged far more than the government-fixed migration cost and kept my passport—what are the penalties?",
+      "expectedIds": [
+        "migrants-21",
+        "migrants-31",
+        "migrants-43"
+      ]
+    },
+    {
+      "id": "le-d-migrant_workers-05",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "migrant_workers",
+      "lang": "en",
+      "query": "Are defrauded migrant workers entitled to free government legal aid and compensation recovery in Bangladesh?",
+      "expectedIds": [
+        "migrants-27",
+        "migrants-28",
+        "migrants-43"
+      ]
+    },
+    {
+      "id": "le-d-workers_welfare_provident_fund-01",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "workers_welfare_provident_fund",
+      "lang": "bn",
+      "query": "শ্রমিক কল্যাণ ফাউন্ডেশন তহবিল থেকে অসুস্থ শ্রমিক বা তার সন্তানের শিক্ষাবৃত্তির আবেদন কীভাবে করতে হয়?",
+      "expectedIds": [],
+      "corpusGap": "Wave 4: Bangladesh Labour Welfare Foundation Act 2006 & provident fund claim procedure"
+    },
+    {
+      "id": "le-d-workers_welfare_provident_fund-02",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "workers_welfare_provident_fund",
+      "lang": "bn",
+      "query": "বেসরকারি চাকরি ছাড়ার পর কোম্পানি আমার প্রভিডেন্ট ফান্ডের (PF) জমানো টাকা আটকে রাখলে কী করব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 4: Bangladesh Labour Welfare Foundation Act 2006 & provident fund claim procedure"
+    },
+    {
+      "id": "le-d-workers_welfare_provident_fund-03",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "workers_welfare_provident_fund",
+      "lang": "banglish",
+      "query": "chakri chere dewar por provident fund er taka company na dile kivabe adai korbo?",
+      "expectedIds": [],
+      "corpusGap": "Wave 4: Bangladesh Labour Welfare Foundation Act 2006 & provident fund claim procedure"
+    },
+    {
+      "id": "le-d-workers_welfare_provident_fund-04",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "workers_welfare_provident_fund",
+      "lang": "en",
+      "query": "How can an injured or deceased worker’s family claim financial grant from the Bangladesh Labour Welfare Foundation Fund?",
+      "expectedIds": [],
+      "corpusGap": "Wave 4: Bangladesh Labour Welfare Foundation Act 2006 & provident fund claim procedure"
+    },
+    {
+      "id": "le-d-workers_welfare_provident_fund-05",
+      "type": "legal",
+      "stage": "D",
+      "lifeStage": "work_livelihood",
+      "topic": "workers_welfare_provident_fund",
+      "lang": "en",
+      "query": "What are the rules governing employer contributions and payout of a private company provident fund in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 4: Bangladesh Labour Welfare Foundation Act 2006 & provident fund claim procedure"
+    },
+    {
+      "id": "le-e-muslim_marriage_divorce_maintenance-01",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "muslim_marriage_divorce_maintenance",
+      "lang": "bn",
+      "query": "স্বামী আমাকে ও সন্তানকে ভরণপোষণ দিচ্ছে না এবং দেনমোহরও পরিশোধ করেনি—কোথায় মামলা করব?",
+      "expectedIds": [
+        "mflo-9",
+        "mflo-10",
+        "family-court-2023-5"
+      ]
+    },
+    {
+      "id": "le-e-muslim_marriage_divorce_maintenance-02",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "muslim_marriage_divorce_maintenance",
+      "lang": "bn",
+      "query": "স্বামী আমার অনুমতি বা সালিশি পরিষদের অনুমতি ছাড়া দ্বিতীয় বিয়ে করেছে, এতে আইনত কী ব্যবস্থা নেওয়া যায়?",
+      "expectedIds": [
+        "mflo-6"
+      ]
+    },
+    {
+      "id": "le-e-muslim_marriage_divorce_maintenance-03",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "muslim_marriage_divorce_maintenance",
+      "lang": "banglish",
+      "query": "shami mukhe tin talak boleche kintu kono notice pathay nai, talak ki hoye geche?",
+      "expectedIds": [
+        "mflo-7"
+      ]
+    },
+    {
+      "id": "le-e-muslim_marriage_divorce_maintenance-04",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "muslim_marriage_divorce_maintenance",
+      "lang": "en",
+      "query": "How many days after serving written talaq notice to the Union Parishad or City Corporation Chairman does a Muslim divorce take effect?",
+      "expectedIds": [
+        "mflo-7"
+      ]
+    },
+    {
+      "id": "le-e-muslim_marriage_divorce_maintenance-05",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "muslim_marriage_divorce_maintenance",
+      "lang": "en",
+      "query": "Is registration of a Muslim marriage mandatory in Bangladesh, and what if it is not registered?",
+      "expectedIds": [
+        "mflo-5",
+        "mmr-3",
+        "mmr-5"
+      ]
+    },
+    {
+      "id": "le-e-hindu_marriage_maintenance-01",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "hindu_marriage_maintenance",
+      "lang": "bn",
+      "query": "বাংলাদেশে হিন্দু বিবাহ নিবন্ধন কীভাবে করতে হয় এবং নিবন্ধন না করলে কি বিয়ে অবৈধ হয়ে যায়?",
+      "expectedIds": [
+        "hindu-marriage-3",
+        "hindu-marriage-6"
+      ]
+    },
+    {
+      "id": "le-e-hindu_marriage_maintenance-02",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "hindu_marriage_maintenance",
+      "lang": "bn",
+      "query": "হিন্দু বিবাহ নিবন্ধন আইনে বর ও কনের সর্বনিম্ন বয়স কত হতে হয় এবং নিবন্ধনের কপি কীভাবে তোলা যায়?",
+      "expectedIds": [
+        "hindu-marriage-5",
+        "hindu-marriage-12"
+      ]
+    },
+    {
+      "id": "le-e-hindu_marriage_maintenance-03",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "hindu_marriage_maintenance",
+      "lang": "banglish",
+      "query": "hindu marriage registration kivabe korbo ar age howa biyer ki registration kora jay?",
+      "expectedIds": [
+        "hindu-marriage-3",
+        "hindu-marriage-6"
+      ]
+    },
+    {
+      "id": "le-e-hindu_marriage_maintenance-04",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "hindu_marriage_maintenance",
+      "lang": "en",
+      "query": "Can an already solemnized Hindu marriage be registered later under the Hindu Marriage Registration Act 2012?",
+      "expectedIds": [
+        "hindu-marriage-6",
+        "hindu-marriage-3"
+      ]
+    },
+    {
+      "id": "le-e-hindu_marriage_maintenance-05",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "hindu_marriage_maintenance",
+      "lang": "en",
+      "query": "Does non-registration invalidate a Hindu marriage in Bangladesh, and how do spouses get a certified registration copy?",
+      "expectedIds": [
+        "hindu-marriage-3",
+        "hindu-marriage-12"
+      ]
+    },
+    {
+      "id": "le-e-christian_special_marriage-01",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "christian_special_marriage",
+      "lang": "bn",
+      "query": "ভিন্ন ধর্মের দুজন প্রাপ্তবয়স্ক মানুষ বাংলাদেশে বিশেষ বিবাহ আইনে (Special Marriage Act) কীভাবে বিয়ে করতে পারেন?",
+      "expectedIds": [
+        "special-marriage-1872-*"
+      ]
+    },
+    {
+      "id": "le-e-christian_special_marriage-02",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "christian_special_marriage",
+      "lang": "bn",
+      "query": "খ্রিষ্টান বিবাহ আইন অনুযায়ী বৈধভাবে বিয়ে সম্পাদন ও সনদ নেওয়ার নিয়ম কী?",
+      "expectedIds": [
+        "christian-marriage-4",
+        "christian-marriage-60"
+      ]
+    },
+    {
+      "id": "le-e-christian_special_marriage-03",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "christian_special_marriage",
+      "lang": "banglish",
+      "query": "special marriage act 1872 onujayi biye korle divorce ba separation kon aine hoy?",
+      "expectedIds": [
+        "special-marriage-1872-17",
+        "divorce-1869-10",
+        "divorce-1869-36",
+        "special-marriage-1872-*"
+      ]
+    },
+    {
+      "id": "le-e-christian_special_marriage-04",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "christian_special_marriage",
+      "lang": "en",
+      "query": "What are the legal conditions and witness declaration requirements for a civil marriage under the Special Marriage Act 1872?",
+      "expectedIds": [
+        "special-marriage-1872-2",
+        "special-marriage-1872-10",
+        "special-marriage-1872-11"
+      ]
+    },
+    {
+      "id": "le-e-christian_special_marriage-05",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "christian_special_marriage",
+      "lang": "en",
+      "query": "How does a Christian spouse file for dissolution of marriage and alimony pending suit under the Divorce Act 1869?",
+      "expectedIds": [
+        "divorce-1869-10",
+        "divorce-1869-36"
+      ]
+    },
+    {
+      "id": "le-e-dowry_domestic_violence-01",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "dowry_domestic_violence",
+      "lang": "bn",
+      "query": "যৌতুকের দাবিতে স্বামী ও শ্বশুরবাড়ির লোকজন আমাকে মারধর করছে—কোন আইনে মামলা ও সুরক্ষা পাব?",
+      "expectedIds": [
+        "dowry-2018-3",
+        "dowry-2018-4",
+        "nari-shishu-11",
+        "nari-shishu-11b",
+        "domestic-11",
+        "domestic-14"
+      ]
+    },
+    {
+      "id": "le-e-dowry_domestic_violence-02",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "dowry_domestic_violence",
+      "lang": "bn",
+      "query": "পারিবারিক সহিংসতার শিকার হলে বাড়ি থেকে বের করে দেওয়া ঠেকাতে আদালত থেকে কীভাবে সুরক্ষা ও বসবাসের আদেশ পাব?",
+      "expectedIds": [
+        "domestic-10",
+        "domestic-11",
+        "domestic-14",
+        "domestic-15"
+      ]
+    },
+    {
+      "id": "le-e-dowry_domestic_violence-03",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "dowry_domestic_violence",
+      "lang": "banglish",
+      "query": "biyer por shami joutuk chaye, sudhu joutuk dabi korlei ki dowry act e mamla kora jay?",
+      "expectedIds": [
+        "dowry-2018-3",
+        "dowry-2018-4"
+      ]
+    },
+    {
+      "id": "le-e-dowry_domestic_violence-04",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "dowry_domestic_violence",
+      "lang": "en",
+      "query": "My husband beats me at home and threatens to throw me out—how can I get a court protection and residence order?",
+      "expectedIds": [
+        "domestic-10",
+        "domestic-11",
+        "domestic-14",
+        "domestic-15"
+      ]
+    },
+    {
+      "id": "le-e-dowry_domestic_violence-05",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "dowry_domestic_violence",
+      "lang": "en",
+      "query": "What is the punishment for demanding or taking dowry under the Dowry Prohibition Act 2018?",
+      "expectedIds": [
+        "dowry-2018-3",
+        "dowry-2018-4"
+      ]
+    },
+    {
+      "id": "le-e-parents_maintenance-01",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "parents_maintenance",
+      "lang": "bn",
+      "query": "আমাদের সামর্থ্যবান ছেলে বৃদ্ধ বাবা-মায়ের ভরণপোষণ দেয় না এবং জোর করে বৃদ্ধাশ্রমে পাঠাতে চায়—কী করব?",
+      "expectedIds": [
+        "parents-care-2013-3",
+        "parents-care-2013-5"
+      ]
+    },
+    {
+      "id": "le-e-parents_maintenance-02",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "parents_maintenance",
+      "lang": "bn",
+      "query": "পিতা-মাতার ভরণপোষণ আইন ২০১৩ অনুযায়ী সন্তান বাবা-মায়ের খোঁজখবর ও খরচ না দিলে কী শাস্তি আছে?",
+      "expectedIds": [
+        "parents-care-2013-3",
+        "parents-care-2013-5",
+        "parents-care-2013-7"
+      ]
+    },
+    {
+      "id": "le-e-parents_maintenance-03",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "parents_maintenance",
+      "lang": "banglish",
+      "query": "chele baba mayer khoroch o bhoronposhon na dile kon adalote mamla kora jay?",
+      "expectedIds": [
+        "parents-care-2013-3",
+        "parents-care-2013-5",
+        "parents-care-2013-7"
+      ]
+    },
+    {
+      "id": "le-e-parents_maintenance-04",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "parents_maintenance",
+      "lang": "en",
+      "query": "Are adult children legally required to support their elderly parents and forbidden from forcing them into old-age homes?",
+      "expectedIds": [
+        "parents-care-2013-3",
+        "parents-care-2013-5"
+      ]
+    },
+    {
+      "id": "le-e-parents_maintenance-05",
+      "type": "legal",
+      "stage": "E",
+      "lifeStage": "marriage_family",
+      "topic": "parents_maintenance",
+      "lang": "en",
+      "query": "Does the Parents Care Act 2013 also require grandchildren to maintain elderly grandparents when the parents have passed away?",
+      "expectedIds": [
+        "parents-care-2013-4",
+        "parents-care-2013-3"
+      ]
+    },
+    {
+      "id": "le-f-land_mutation_inheritance_disputes-01",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "land_mutation_inheritance_disputes",
+      "lang": "bn",
+      "query": "বাবা মারা গেছেন, উত্তরাধিকার সূত্রে পাওয়া জমির নামজারি (মিউটেশন) এসি ল্যান্ড অফিসে কীভাবে করব?",
+      "expectedIds": [
+        "sat-143",
+        "sat-143a",
+        "sat-143b",
+        "sat-143c"
+      ]
+    },
+    {
+      "id": "le-f-land_mutation_inheritance_disputes-02",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "land_mutation_inheritance_disputes",
+      "lang": "bn",
+      "query": "প্রভাবশালী প্রতিবেশী জোর করে আমাদের জমি দখল করে নিয়েছে এবং জাল দলিল বানিয়েছে—কোন আইনে প্রতিকার পাব?",
+      "expectedIds": [
+        "land-crime-*",
+        "sra-8",
+        "sra-9",
+        "sra-39"
+      ]
+    },
+    {
+      "id": "le-f-land_mutation_inheritance_disputes-03",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "land_mutation_inheritance_disputes",
+      "lang": "banglish",
+      "query": "joint jomir sharikra batwara ba vag kore dite na chaile partition suit kivabe korbo?",
+      "expectedIds": [
+        "partition-*",
+        "sat-143b"
+      ]
+    },
+    {
+      "id": "le-f-land_mutation_inheritance_disputes-04",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "land_mutation_inheritance_disputes",
+      "lang": "en",
+      "query": "Someone forcibly dispossessed me from my land last month—can I file a summary suit within 6 months to recover possession?",
+      "expectedIds": [
+        "sra-9",
+        "land-crime-*"
+      ]
+    },
+    {
+      "id": "le-f-land_mutation_inheritance_disputes-05",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "land_mutation_inheritance_disputes",
+      "lang": "en",
+      "query": "People are illegally cutting topsoil from agricultural land next to ours—where can we complain under the Land Crime Prevention Act 2023?",
+      "expectedIds": [
+        "land-crime-*"
+      ]
+    },
+    {
+      "id": "le-f-buying_land_registration_stamp-01",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "buying_land_registration_stamp",
+      "lang": "bn",
+      "query": "জমি কেনার পর দলিল সম্পাদনের কত মাসের মধ্যে সাব-রেজিস্ট্রি অফিসে রেজিস্ট্রেশন করতে হয়?",
+      "expectedIds": [
+        "registration-23",
+        "registration-17",
+        "property-54"
+      ]
+    },
+    {
+      "id": "le-f-buying_land_registration_stamp-02",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "buying_land_registration_stamp",
+      "lang": "bn",
+      "query": "জমি বিক্রির বায়না চুক্তিপত্র (Agreement for Sale) কি রেজিস্ট্রেশন করা বাধ্যতামূলক, না করলে কী হয়?",
+      "expectedIds": [
+        "registration-17",
+        "registration-49",
+        "property-54a",
+        "sra-21a"
+      ]
+    },
+    {
+      "id": "le-f-buying_land_registration_stamp-03",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "buying_land_registration_stamp",
+      "lang": "banglish",
+      "query": "upojukto stamp chara dolil ba chuktipotro korle adalote praman hisebe grohon hobe ki?",
+      "expectedIds": [
+        "stamp-35",
+        "stamp-33",
+        "stamp-17",
+        "stamp-3"
+      ]
+    },
+    {
+      "id": "le-f-buying_land_registration_stamp-04",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "buying_land_registration_stamp",
+      "lang": "en",
+      "query": "Is a gift deed (Heba) or sale of immovable property legally valid without compulsory registration?",
+      "expectedIds": [
+        "registration-17",
+        "registration-49",
+        "property-54",
+        "property-123"
+      ]
+    },
+    {
+      "id": "le-f-buying_land_registration_stamp-05",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "buying_land_registration_stamp",
+      "lang": "en",
+      "query": "What are the legal requirements for executing a valid Power of Attorney for land transactions in Bangladesh?",
+      "expectedIds": [
+        "poa-4",
+        "poa-6",
+        "poa-11",
+        "poa-13"
+      ]
+    },
+    {
+      "id": "le-f-flats_apartments_developers-01",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "flats_apartments_developers",
+      "lang": "bn",
+      "query": "চুক্তির সময় পার হয়ে গেলেও ডেভেলপার কোম্পানি ফ্ল্যাট বুঝিয়ে দিচ্ছে না—রিয়েল এস্টেট আইনে কী প্রতিকার পাব?",
+      "expectedIds": [
+        "real-estate-15",
+        "real-estate-17",
+        "real-estate-*"
+      ]
+    },
+    {
+      "id": "le-f-flats_apartments_developers-02",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "flats_apartments_developers",
+      "lang": "bn",
+      "query": "ডেভেলপার কোম্পানি আমাদের অনুমতি ছাড়া ফ্ল্যাট বা প্রকল্পের জমি ব্যাংকে বন্ধক রাখলে কী শাস্তি আছে?",
+      "expectedIds": [
+        "real-estate-16",
+        "real-estate-23"
+      ]
+    },
+    {
+      "id": "le-f-flats_apartments_developers-03",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "flats_apartments_developers",
+      "lang": "banglish",
+      "query": "developer company flat handover korche na ar pani gas electricity line o dey nai, ki korbo?",
+      "expectedIds": [
+        "real-estate-13",
+        "real-estate-15",
+        "real-estate-21"
+      ]
+    },
+    {
+      "id": "le-f-flats_apartments_developers-04",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "flats_apartments_developers",
+      "lang": "en",
+      "query": "A real estate developer altered the approved layout plan and used substandard materials in my apartment—what are the penalties?",
+      "expectedIds": [
+        "real-estate-20",
+        "real-estate-24",
+        "real-estate-25",
+        "bldg-*"
+      ]
+    },
+    {
+      "id": "le-f-flats_apartments_developers-05",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "flats_apartments_developers",
+      "lang": "en",
+      "query": "If I cancel or the developer fails to deliver my flat, what are the refund rules under the Real Estate Development and Management Act 2010?",
+      "expectedIds": [
+        "real-estate-17",
+        "real-estate-15"
+      ]
+    },
+    {
+      "id": "le-f-renting_tenancy-01",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "renting_tenancy",
+      "lang": "bn",
+      "query": "বাড়িওয়ালা এক মাসের বেশি অগ্রিম ভাড়া চাইছে এবং ভাড়ার রসিদ দিচ্ছে না—এটা কি আইনসম্মত?",
+      "expectedIds": [
+        "premises-rent-10",
+        "premises-rent-27",
+        "rent-control-*"
+      ]
+    },
+    {
+      "id": "le-f-renting_tenancy-02",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "renting_tenancy",
+      "lang": "bn",
+      "query": "বাড়িওয়ালা হঠাৎ কোনো নোটিশ ছাড়াই গ্যাস-পানি বন্ধ করে বাসা ছাড়তে বাধ্য করছে, কী করব?",
+      "expectedIds": [
+        "premises-rent-24",
+        "premises-rent-*",
+        "rent-control-*"
+      ]
+    },
+    {
+      "id": "le-f-renting_tenancy-03",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "renting_tenancy",
+      "lang": "banglish",
+      "query": "bariwala vhara nite oshikriti janale rent controller er kache kivabe vhara joma dibo?",
+      "expectedIds": [
+        "premises-rent-19",
+        "premises-rent-20",
+        "rent-control-*"
+      ]
+    },
+    {
+      "id": "le-f-renting_tenancy-04",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "renting_tenancy",
+      "lang": "en",
+      "query": "Can a landlord legally demand six months advance rent under the Premises Rent Control Act 1991?",
+      "expectedIds": [
+        "premises-rent-10",
+        "rent-control-*"
+      ]
+    },
+    {
+      "id": "le-f-renting_tenancy-05",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "renting_tenancy",
+      "lang": "en",
+      "query": "What penalty applies if a landlord refuses to issue a written rent receipt to a tenant?",
+      "expectedIds": [
+        "premises-rent-27",
+        "rent-control-*"
+      ]
+    },
+    {
+      "id": "le-f-vested_property_waqf_khas-01",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "vested_property_waqf_khas",
+      "lang": "bn",
+      "query": "আমাদের পৈতৃক জমি ভুল করে অর্পিত সম্পত্তি (খ তফসিল/ক তফসিল) তালিকাভুক্ত হয়েছে, অবমুক্তির মামলা কীভাবে করব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Vested Property Return Act 2001, Waqf Ordinance 1962 & khas land settlement rules"
+    },
+    {
+      "id": "le-f-vested_property_waqf_khas-02",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "vested_property_waqf_khas",
+      "lang": "bn",
+      "query": "ওয়াকফ সম্পত্তির মোতাওয়াল্লি অবৈধভাবে ওয়াকফ জমি বিক্রি করে দিলে ওয়াকফ প্রশাসকের কাছে কীভাবে অভিযোগ করব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Vested Property Return Act 2001, Waqf Ordinance 1962 & khas land settlement rules"
+    },
+    {
+      "id": "le-f-vested_property_waqf_khas-03",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "vested_property_waqf_khas",
+      "lang": "banglish",
+      "query": "vumiheen krishok hisebe sorkari khas jomi bondobosto pawar aini niyom ki?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Vested Property Return Act 2001, Waqf Ordinance 1962 & khas land settlement rules"
+    },
+    {
+      "id": "le-f-vested_property_waqf_khas-04",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "vested_property_waqf_khas",
+      "lang": "en",
+      "query": "How do heirs apply to the Vested Property Return Tribunal to recover ancestral land wrongly listed as vested property?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Vested Property Return Act 2001, Waqf Ordinance 1962 & khas land settlement rules"
+    },
+    {
+      "id": "le-f-vested_property_waqf_khas-05",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "vested_property_waqf_khas",
+      "lang": "en",
+      "query": "Can Waqf property in Bangladesh be sold or leased long-term without permission of the Waqf Administrator?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Vested Property Return Act 2001, Waqf Ordinance 1962 & khas land settlement rules"
+    },
+    {
+      "id": "le-f-hill_tracts_land-01",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "hill_tracts_land",
+      "lang": "bn",
+      "query": "রাঙামাটি বা বান্দরবানে পাহাড়ি জমির বিরোধ নিষ্পত্তির জন্য পার্বত্য চট্টগ্রাম ভূমি বিরোধ নিষ্পত্তি কমিশনে কীভাবে আবেদন করব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Chittagong Hill Tracts Land Dispute Resolution Commission Act 2001"
+    },
+    {
+      "id": "le-f-hill_tracts_land-02",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "hill_tracts_land",
+      "lang": "bn",
+      "query": "পার্বত্য চট্টগ্রামে জমি কেনাবেচা বা নামজারিতে হেডম্যান ও জেলা পরিষদের অনুমোদনের নিয়ম কী?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Chittagong Hill Tracts Land Dispute Resolution Commission Act 2001"
+    },
+    {
+      "id": "le-f-hill_tracts_land-03",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "hill_tracts_land",
+      "lang": "banglish",
+      "query": "khagrachari ba rangamati te hill tracts land commission e jomir mamla kivabe kore?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Chittagong Hill Tracts Land Dispute Resolution Commission Act 2001"
+    },
+    {
+      "id": "le-f-hill_tracts_land-04",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "hill_tracts_land",
+      "lang": "en",
+      "query": "How does the Chittagong Hill Tracts Land Dispute Resolution Commission adjudicate customary land disputes?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Chittagong Hill Tracts Land Dispute Resolution Commission Act 2001"
+    },
+    {
+      "id": "le-f-hill_tracts_land-05",
+      "type": "legal",
+      "stage": "F",
+      "lifeStage": "housing_land_property",
+      "topic": "hill_tracts_land",
+      "lang": "en",
+      "query": "Are non-residents allowed to purchase land in Rangamati, Khagrachari, or Bandarban without Hill District Council consent?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Chittagong Hill Tracts Land Dispute Resolution Commission Act 2001"
+    },
+    {
+      "id": "le-g-consumer_food_drugs_standards-01",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "consumer_food_drugs_standards",
+      "lang": "bn",
+      "query": "দোকানদার মেয়াদোত্তীর্ণ ওষুধ ও ভেজাল খাবার বিক্রি করেছে—ভোক্তা অধিকারে কত দিনের মধ্যে অভিযোগ করলে জরিমানার ২৫% পাওয়া যায়?",
+      "expectedIds": [
+        "consumer-51",
+        "consumer-60",
+        "consumer-76",
+        "drugs-2023-*"
+      ]
+    },
+    {
+      "id": "le-g-consumer_food_drugs_standards-02",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "consumer_food_drugs_standards",
+      "lang": "bn",
+      "query": "অনলাইনে অর্ডার করে অগ্রিম টাকা দিয়েছি কিন্তু পণ্য দেয়নি এবং টাকাও ফেরত দিচ্ছে না—কী করব?",
+      "expectedIds": [
+        "ecommerce-delivery-2021",
+        "ecommerce-refund-escrow-2021",
+        "consumer-45",
+        "consumer-60"
+      ]
+    },
+    {
+      "id": "le-g-consumer_food_drugs_standards-03",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "consumer_food_drugs_standards",
+      "lang": "banglish",
+      "query": "dokandar packet er gayer mrp damer cheye beshi taka niyeche, dncrp te kivabe complain korbo?",
+      "expectedIds": [
+        "consumer-40",
+        "consumer-60"
+      ]
+    },
+    {
+      "id": "le-g-consumer_food_drugs_standards-04",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "consumer_food_drugs_standards",
+      "lang": "en",
+      "query": "A company is selling food products with a fake BSTI certification mark—what law applies?",
+      "expectedIds": [
+        "bsti-24",
+        "bsti-29",
+        "bsti-*",
+        "food-safety-*"
+      ]
+    },
+    {
+      "id": "le-g-consumer_food_drugs_standards-05",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "consumer_food_drugs_standards",
+      "lang": "en",
+      "query": "Within how many days must a consumer file a complaint with DNCRP after discovering a defective or short-weight product?",
+      "expectedIds": [
+        "consumer-60",
+        "consumer-46",
+        "consumer-47",
+        "consumer-48"
+      ]
+    },
+    {
+      "id": "le-g-cheque_bounce_loans_banks-01",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "cheque_bounce_loans_banks",
+      "lang": "bn",
+      "query": "পাওনাদারের দেওয়া ব্যাংক চেক অপর্যাপ্ত তহবিলের কারণে ডিজঅনার হয়েছে—কত দিনের নোটিশ দিয়ে মামলা করতে হবে?",
+      "expectedIds": [
+        "ni-138",
+        "ni-141"
+      ]
+    },
+    {
+      "id": "le-g-cheque_bounce_loans_banks-02",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "cheque_bounce_loans_banks",
+      "lang": "bn",
+      "query": "অর্থঋণ আদালতে ব্যাংক ঋণের মামলায় আসলের ওপর সর্বোচ্চ কত শতাংশ সুদ বা মুনাফা দাবি করা যায়?",
+      "expectedIds": [
+        "artharin-47",
+        "artharin-5"
+      ]
+    },
+    {
+      "id": "le-g-cheque_bounce_loans_banks-03",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "cheque_bounce_loans_banks",
+      "lang": "banglish",
+      "query": "cheque bounce mamlar ray er biruddhe appeal korte hole koto percent taka joma dite hoy?",
+      "expectedIds": [
+        "ni-138a",
+        "ni-138"
+      ]
+    },
+    {
+      "id": "le-g-cheque_bounce_loans_banks-04",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "cheque_bounce_loans_banks",
+      "lang": "en",
+      "query": "If a bank fails or is liquidated in Bangladesh, how much of my deposit is protected under the Deposit Protection Act?",
+      "expectedIds": [
+        "dep-protect-*",
+        "bank-74"
+      ]
+    },
+    {
+      "id": "le-g-cheque_bounce_loans_banks-05",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "cheque_bounce_loans_banks",
+      "lang": "en",
+      "query": "Must a bank attempt to auction mortgaged collateral before filing a recovery suit in the Artha Rin Adalat?",
+      "expectedIds": [
+        "artharin-12",
+        "artharin-5"
+      ]
+    },
+    {
+      "id": "le-g-mobile_money_mfs_fraud-01",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "mobile_money_mfs_fraud",
+      "lang": "bn",
+      "query": "বিকাশ ও নগদের কাস্টমার কেয়ার সেজে ওটিপি নিয়ে আমার অ্যাকাউন্ট থেকে টাকা কেটে নিয়েছে—কোন আইনে ব্যবস্থা নেব?",
+      "expectedIds": [
+        "cyber-prot-24",
+        "cyber-prot-22",
+        "cyber-prot-*"
+      ]
+    },
+    {
+      "id": "le-g-mobile_money_mfs_fraud-02",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "mobile_money_mfs_fraud",
+      "lang": "bn",
+      "query": "আমার এনআইডি দিয়ে আমার অজান্তে অতিরিক্ত সিম বা মোবাইল ব্যাংকিং খোলা হয়েছে কিনা কীভাবে যাচাই ও বন্ধ করব?",
+      "expectedIds": [
+        "btrc-sim*",
+        "btrc-*",
+        "cyber-prot-21",
+        "cyber-prot-24"
+      ]
+    },
+    {
+      "id": "le-g-mobile_money_mfs_fraud-03",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "mobile_money_mfs_fraud",
+      "lang": "banglish",
+      "query": "bkash ba nagad theke otp niye amar 50 hajar taka churi koreche, cyber aine ki shasti ache?",
+      "expectedIds": [
+        "cyber-prot-24",
+        "cyber-prot-22",
+        "cyber-prot-30"
+      ]
+    },
+    {
+      "id": "le-g-mobile_money_mfs_fraud-04",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "mobile_money_mfs_fraud",
+      "lang": "en",
+      "query": "Someone made unauthorized mobile financial service (bKash/Nagad) transactions using my OTP—what offence is this under the Cyber Protection Act 2026?",
+      "expectedIds": [
+        "cyber-prot-24",
+        "cyber-prot-22"
+      ]
+    },
+    {
+      "id": "le-g-mobile_money_mfs_fraud-05",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "mobile_money_mfs_fraud",
+      "lang": "en",
+      "query": "Can the Cyber Tribunal order financial compensation to a victim cheated in an online or MFS fraud?",
+      "expectedIds": [
+        "cyber-prot-30",
+        "cyber-prot-24",
+        "cyber-prot-22"
+      ]
+    },
+    {
+      "id": "le-g-business_trade_licence_tax_vat-01",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "business_trade_licence_tax_vat",
+      "lang": "bn",
+      "query": "একা মালিকানায় ওয়ান পারসন কোম্পানি (OPC) বা প্রাইভেট লিমিটেড কোম্পানি খুলতে কোম্পানি আইনে কী নিয়ম আছে?",
+      "expectedIds": [
+        "comp-392b",
+        "comp-5",
+        "comp-24"
+      ]
+    },
+    {
+      "id": "le-g-business_trade_licence_tax_vat-02",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "business_trade_licence_tax_vat",
+      "lang": "bn",
+      "query": "অনিবন্ধিত অংশীদারি ব্যবসা (Unregistered Partnership Firm) কি চুক্তির টাকা আদায়ে দেওয়ানি মামলা করতে পারে?",
+      "expectedIds": [
+        "partner-69",
+        "partner-4"
+      ]
+    },
+    {
+      "id": "le-g-business_trade_licence_tax_vat-03",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "business_trade_licence_tax_vat",
+      "lang": "banglish",
+      "query": "income tax return kader dite hoy ar somoymoto return na dile ki jorimana hoy?",
+      "expectedIds": [
+        "tax-166",
+        "tax-170",
+        "tax-*"
+      ]
+    },
+    {
+      "id": "le-g-business_trade_licence_tax_vat-04",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "business_trade_licence_tax_vat",
+      "lang": "en",
+      "query": "When is a business required to register for Value Added Tax (VAT) under the VAT and Supplementary Duty Act 2012?",
+      "expectedIds": [
+        "vat-4",
+        "vat-*"
+      ]
+    },
+    {
+      "id": "le-g-business_trade_licence_tax_vat-05",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "business_trade_licence_tax_vat",
+      "lang": "en",
+      "query": "Someone copied and sold my original software and book without permission—what remedies exist under the Copyright Act 2023?",
+      "expectedIds": [
+        "copyright-2023-*"
+      ]
+    },
+    {
+      "id": "le-g-insurance_claims-01",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "insurance_claims",
+      "lang": "bn",
+      "query": "বীমা কোম্পানি সব কাগজ জমা নেওয়ার পরও ৯০ দিনের মধ্যে বীমা দাবির টাকা দিচ্ছে না—আইনে কী সুদ ও প্রতিকার পাব?",
+      "expectedIds": [
+        "ins-72",
+        "ins-71",
+        "ins-73"
+      ]
+    },
+    {
+      "id": "le-g-insurance_claims-02",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "insurance_claims",
+      "lang": "bn",
+      "query": "জীবন বীমা পলিসি দুই বছর চালু থাকার পর কোম্পানি কি পুরোনো তথ্যের অজুহাতে দাবি বাতিল করতে পারে?",
+      "expectedIds": [
+        "ins-68",
+        "ins-72"
+      ]
+    },
+    {
+      "id": "le-g-insurance_claims-03",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "insurance_claims",
+      "lang": "banglish",
+      "query": "insurance company amar claim er taka dicche na, idra te kivabe obhijog korbo?",
+      "expectedIds": [
+        "ins-71",
+        "ins-73",
+        "ins-72"
+      ]
+    },
+    {
+      "id": "le-g-insurance_claims-04",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "insurance_claims",
+      "lang": "en",
+      "query": "Within how many days must an insurer pay an approved insurance claim, and what penalty interest applies on delay?",
+      "expectedIds": [
+        "ins-72"
+      ]
+    },
+    {
+      "id": "le-g-insurance_claims-05",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "insurance_claims",
+      "lang": "en",
+      "query": "Can I surrender my life insurance policy for cash surrender value after paying premiums for two years?",
+      "expectedIds": [
+        "ins-89",
+        "ins-85"
+      ]
+    },
+    {
+      "id": "le-g-bankruptcy-01",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "bankruptcy",
+      "lang": "bn",
+      "query": "ব্যবসায় বড় লোকসান হয়ে ঋণ পরিশোধে অক্ষম হলে দেউলিয়া আদালতে নিজেকে দেউলিয়া ঘোষণার আবেদন কীভাবে করতে হয়?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Bankruptcy Act 1997"
+    },
+    {
+      "id": "le-g-bankruptcy-02",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "bankruptcy",
+      "lang": "bn",
+      "query": "কোনো কোম্পানি বা ব্যবসায়ী ঋণ খেলাপি হলে পাওনাদাররা কি দেউলিয়া আইনে মামলা করতে পারেন?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Bankruptcy Act 1997"
+    },
+    {
+      "id": "le-g-bankruptcy-03",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "bankruptcy",
+      "lang": "banglish",
+      "query": "bangladeshe bankruptcy act 1997 onujayi deulia ghoshona hole ki ki aini bidhinishedh thake?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Bankruptcy Act 1997"
+    },
+    {
+      "id": "le-g-bankruptcy-04",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "bankruptcy",
+      "lang": "en",
+      "query": "How does an insolvent debtor or creditor file a bankruptcy petition under the Bankruptcy Act 1997 in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Bankruptcy Act 1997"
+    },
+    {
+      "id": "le-g-bankruptcy-05",
+      "type": "legal",
+      "stage": "G",
+      "lifeStage": "money_business_consumers",
+      "topic": "bankruptcy",
+      "lang": "en",
+      "query": "What assets are exempt from attachment when an individual is declared bankrupt in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Bankruptcy Act 1997"
+    },
+    {
+      "id": "le-h-private_clinics_doctor_misconduct-01",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "private_clinics_doctor_misconduct",
+      "lang": "bn",
+      "query": "একজন ভুয়া ব্যক্তি এমবিবিএস না হয়েও নামের আগে ডাক্তার লিখে চেম্বার খুলেছেন—বিএমডিসি আইনে কী শাস্তি আছে?",
+      "expectedIds": [
+        "bmdc-29",
+        "bmdc-22"
+      ]
+    },
+    {
+      "id": "le-h-private_clinics_doctor_misconduct-02",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "private_clinics_doctor_misconduct",
+      "lang": "bn",
+      "query": "বেসরকারি ক্লিনিক ও ডায়াগনস্টিক সেন্টারে পরীক্ষার ফি-তালিকা টাঙিয়ে রাখা এবং লাইসেন্স থাকা কি বাধ্যতামূলক?",
+      "expectedIds": [
+        "clinic-7",
+        "clinic-8",
+        "clinic-3"
+      ]
+    },
+    {
+      "id": "le-h-private_clinics_doctor_misconduct-03",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "private_clinics_doctor_misconduct",
+      "lang": "banglish",
+      "query": "doctor er bhul chikitsay rogir khoti hole bmdc te registration batiler obhijog kivabe korbo?",
+      "expectedIds": [
+        "bmdc-23",
+        "bmdc-22"
+      ]
+    },
+    {
+      "id": "le-h-private_clinics_doctor_misconduct-04",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "private_clinics_doctor_misconduct",
+      "lang": "en",
+      "query": "Can BMDC cancel a physician’s medical registration for gross professional misconduct or negligence?",
+      "expectedIds": [
+        "bmdc-23"
+      ]
+    },
+    {
+      "id": "le-h-private_clinics_doctor_misconduct-05",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "private_clinics_doctor_misconduct",
+      "lang": "en",
+      "query": "Is it a criminal offence to run a private clinic or laboratory without a valid DGHS license in Bangladesh?",
+      "expectedIds": [
+        "clinic-8",
+        "clinic-3",
+        "clinic-7"
+      ]
+    },
+    {
+      "id": "le-h-mental_health-01",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "mental_health",
+      "lang": "bn",
+      "query": "মানসিক স্বাস্থ্য আইন ২০১৮ অনুযায়ী পরিবারের কেউ সম্পত্তি হাতিয়ে নিতে সুস্থ মানুষকে মানসিক হাসপাতালে ভর্তি করালে কী শাস্তি?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.2: Mental Health Act 2018"
+    },
+    {
+      "id": "le-h-mental_health-02",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "mental_health",
+      "lang": "bn",
+      "query": "মানসিক অসুস্থ ব্যক্তির চিকিৎসা ও সম্পত্তির সুরক্ষার জন্য আদালতের অভিভাবক নিয়োগের নিয়ম কী?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.2: Mental Health Act 2018"
+    },
+    {
+      "id": "le-h-mental_health-03",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "mental_health",
+      "lang": "banglish",
+      "query": "mental health act 2018 e rogir sommotichara mental hospital e vorti korar aini niyom ki?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.2: Mental Health Act 2018"
+    },
+    {
+      "id": "le-h-mental_health-04",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "mental_health",
+      "lang": "en",
+      "query": "What legal safeguards protect patients against involuntary admission and abuse under the Mental Health Act 2018?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.2: Mental Health Act 2018"
+    },
+    {
+      "id": "le-h-mental_health-05",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "mental_health",
+      "lang": "en",
+      "query": "Who manages the property and legal affairs of a person with severe mental illness under Bangladesh law?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.2: Mental Health Act 2018"
+    },
+    {
+      "id": "le-h-organ_donation_blood-01",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "organ_donation_blood",
+      "lang": "bn",
+      "query": "বাংলাদেশে নিকটাত্মীয় ছাড়া অন্য কারো কাছ থেকে কিডনি কেনাবেচা বা প্রতিস্থাপন করা কি আইনত বৈধ?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.2: Transplantation of Human Organs Act 1999 & Safe Blood Transfusion Act 2002"
+    },
+    {
+      "id": "le-h-organ_donation_blood-02",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "organ_donation_blood",
+      "lang": "bn",
+      "query": "হাসপাতালে পরীক্ষা না করে দূষিত রক্ত পরিসঞ্চালন করলে নিরাপদ রক্ত পরিসঞ্চালন আইনে কী শাস্তি আছে?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.2: Transplantation of Human Organs Act 1999 & Safe Blood Transfusion Act 2002"
+    },
+    {
+      "id": "le-h-organ_donation_blood-03",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "organ_donation_blood",
+      "lang": "banglish",
+      "query": "bangladeshe ke ke aini vabe kidney ba liver donate korte pare?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.2: Transplantation of Human Organs Act 1999 & Safe Blood Transfusion Act 2002"
+    },
+    {
+      "id": "le-h-organ_donation_blood-04",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "organ_donation_blood",
+      "lang": "en",
+      "query": "Which relatives are legally allowed to donate a kidney or organ under Bangladesh’s Human Organ Transplantation law?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.2: Transplantation of Human Organs Act 1999 & Safe Blood Transfusion Act 2002"
+    },
+    {
+      "id": "le-h-organ_donation_blood-05",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "organ_donation_blood",
+      "lang": "en",
+      "query": "What are the licensing and screening rules for blood banks under the Safe Blood Transfusion Act 2002?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.2: Transplantation of Human Organs Act 1999 & Safe Blood Transfusion Act 2002"
+    },
+    {
+      "id": "le-h-tobacco_control-01",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "tobacco_control",
+      "lang": "bn",
+      "query": "বাসে বা হাসপাতালের মতো পাবলিক প্লেসে ধূমপান করলে আইনে কত টাকা জরিমানা হয়?",
+      "expectedIds": [
+        "tobacco-4"
+      ]
+    },
+    {
+      "id": "le-h-tobacco_control-02",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "tobacco_control",
+      "lang": "bn",
+      "query": "স্কুল ও হাসপাতালের ১০০ মিটারের মধ্যে বা ১৮ বছরের নিচে অপ্রাপ্তবয়স্কদের কাছে সিগারেট বিক্রি করলে কী শাস্তি?",
+      "expectedIds": [
+        "tobacco-6a",
+        "tobacco-6b"
+      ]
+    },
+    {
+      "id": "le-h-tobacco_control-03",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "tobacco_control",
+      "lang": "banglish",
+      "query": "school er pashe dokane 18 bochorer kom boyoshi cheleder cigarette bikri korle koto jorimana?",
+      "expectedIds": [
+        "tobacco-6a",
+        "tobacco-6b"
+      ]
+    },
+    {
+      "id": "le-h-tobacco_control-04",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "tobacco_control",
+      "lang": "en",
+      "query": "What is the fine for smoking in public transport or a public place under Bangladesh tobacco control law?",
+      "expectedIds": [
+        "tobacco-4"
+      ]
+    },
+    {
+      "id": "le-h-tobacco_control-05",
+      "type": "legal",
+      "stage": "H",
+      "lifeStage": "health",
+      "topic": "tobacco_control",
+      "lang": "en",
+      "query": "Is selling tobacco products to minors under 18 or within 100 meters of a school prohibited in Bangladesh?",
+      "expectedIds": [
+        "tobacco-6a",
+        "tobacco-6b"
+      ]
+    },
+    {
+      "id": "le-i-gd_fir_arrest_bail_remand_torture-01",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "gd_fir_arrest_bail_remand_torture",
+      "lang": "bn",
+      "query": "পুলিশ ওয়ারেন্ট ছাড়া আমার ভাইকে ধরে নিয়ে গেছে—কত ঘণ্টার মধ্যে ম্যাজিস্ট্রেট আদালতে হাজির করতে হবে?",
+      "expectedIds": [
+        "crpc-61",
+        "crpc-54",
+        "constitution-33",
+        "blast-guidelines-arrest-54"
+      ]
+    },
+    {
+      "id": "le-i-gd_fir_arrest_bail_remand_torture-02",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "gd_fir_arrest_bail_remand_torture",
+      "lang": "bn",
+      "query": "থানা আমার এজাহার বা মামলা নিতে অস্বীকৃতি জানালে আদালতে কীভাবে সিআর মামলা করব?",
+      "expectedIds": [
+        "crpc-154",
+        "crpc-155",
+        "crpc-200",
+        "police-44-gd"
+      ]
+    },
+    {
+      "id": "le-i-gd_fir_arrest_bail_remand_torture-03",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "gd_fir_arrest_bail_remand_torture",
+      "lang": "banglish",
+      "query": "police custody te amar bhaike nirjaton korle kon aine mamla o medical porikkha chaibo?",
+      "expectedIds": [
+        "torture-prevention-*",
+        "custodial-torture-*",
+        "crpc-167",
+        "blast-guidelines-remand-167"
+      ]
+    },
+    {
+      "id": "le-i-gd_fir_arrest_bail_remand_torture-04",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "gd_fir_arrest_bail_remand_torture",
+      "lang": "en",
+      "query": "How does bail work in bailable versus non-bailable offences under Sections 496 and 497 of the CrPC?",
+      "expectedIds": [
+        "crpc-496",
+        "crpc-497",
+        "crpc-498"
+      ]
+    },
+    {
+      "id": "le-i-gd_fir_arrest_bail_remand_torture-05",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "gd_fir_arrest_bail_remand_torture",
+      "lang": "en",
+      "query": "What remedies exist under the Enforced Disappearance Prevention and Redress Act 2026 if someone is secretly detained?",
+      "expectedIds": [
+        "disapp-*",
+        "constitution-102-2",
+        "crpc-491"
+      ]
+    },
+    {
+      "id": "le-i-theft_assault_threats_cheating-01",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "theft_assault_threats_cheating",
+      "lang": "bn",
+      "query": "প্রতিবেশী দেশীয় অস্ত্র দিয়ে আমাকে কুপিয়ে জখম করেছে এবং খুন করার হুমকি দিচ্ছে—দণ্ডবিধির কোন ধারায় মামলা হবে?",
+      "expectedIds": [
+        "penal-324",
+        "penal-326",
+        "penal-323",
+        "penal-506",
+        "penal-503"
+      ]
+    },
+    {
+      "id": "le-i-theft_assault_threats_cheating-02",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "theft_assault_threats_cheating",
+      "lang": "bn",
+      "query": "রাতের বেলা দোকানের তালা ভেঙে মালামাল চুরি হয়ে গেছে, থানায় জিডি নাকি এফআইআর করব?",
+      "expectedIds": [
+        "penal-380",
+        "penal-379",
+        "police-44-gd",
+        "crpc-154"
+      ]
+    },
+    {
+      "id": "le-i-theft_assault_threats_cheating-03",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "theft_assault_threats_cheating",
+      "lang": "banglish",
+      "query": "ekjon amake voy dekhiye chada dabi korche ar taka na dile khoti korar humki dicche",
+      "expectedIds": [
+        "penal-384",
+        "penal-385",
+        "penal-503",
+        "penal-506"
+      ]
+    },
+    {
+      "id": "le-i-theft_assault_threats_cheating-04",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "theft_assault_threats_cheating",
+      "lang": "en",
+      "query": "Someone cheated me out of money through false promises and criminal breach of trust—which Penal Code sections apply?",
+      "expectedIds": [
+        "penal-420",
+        "penal-406",
+        "penal-415",
+        "penal-405"
+      ]
+    },
+    {
+      "id": "le-i-theft_assault_threats_cheating-05",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "theft_assault_threats_cheating",
+      "lang": "en",
+      "query": "They locked me inside a room against my will and blocked my path—what offence is wrongful confinement?",
+      "expectedIds": [
+        "penal-342",
+        "penal-341"
+      ]
+    },
+    {
+      "id": "le-i-women_children_repression_acid_trafficking-01",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "women_children_repression_acid_trafficking",
+      "lang": "bn",
+      "query": "নারী বা শিশুর ওপর এসিড নিক্ষেপ করলে এসিড অপরাধ দমন আইন ও নারী ও শিশু নির্যাতন দমন আইনে কী শাস্তি আছে?",
+      "expectedIds": [
+        "acid-4",
+        "acid-*",
+        "nari-shishu-4"
+      ]
+    },
+    {
+      "id": "le-i-women_children_repression_acid_trafficking-02",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "women_children_repression_acid_trafficking",
+      "lang": "bn",
+      "query": "অন্য থানার এলাকার ঘটনা বলে ওসি কি নারী ও শিশু নির্যাতনের মামলা বা মেডিকেল পরীক্ষা ফিরিয়ে দিতে পারেন?",
+      "expectedIds": [
+        "nari-shishu-25a",
+        "nari-shishu-*"
+      ]
+    },
+    {
+      "id": "le-i-women_children_repression_acid_trafficking-03",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "women_children_repression_acid_trafficking",
+      "lang": "banglish",
+      "query": "kajer lobh dekhiye bideshe manob pachar korle human trafficking aine ki shasti hoy?",
+      "expectedIds": [
+        "traffick-*"
+      ]
+    },
+    {
+      "id": "le-i-women_children_repression_acid_trafficking-04",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "women_children_repression_acid_trafficking",
+      "lang": "en",
+      "query": "Is it illegal to publish the name, photo, or identity of a rape or sexual assault survivor in news or social media?",
+      "expectedIds": [
+        "nari-shishu-14"
+      ]
+    },
+    {
+      "id": "le-i-women_children_repression_acid_trafficking-05",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "women_children_repression_acid_trafficking",
+      "lang": "en",
+      "query": "What is the punishment for abducting a child or woman under the Prevention of Women and Children Repression Act 2000?",
+      "expectedIds": [
+        "nari-shishu-7",
+        "nari-shishu-8"
+      ]
+    },
+    {
+      "id": "le-i-road_accidents-01",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "road_accidents",
+      "lang": "bn",
+      "query": "বেপরোয়া বাসের ধাক্কায় আমার বাবা গুরুতর আহত হয়েছেন—সড়ক পরিবহন আইন ২০১৮ অনুযায়ী ক্ষতিপূরণ তহবিল থেকে কীভাবে সহায়তা পাব?",
+      "expectedIds": [
+        "road-52",
+        "road-53",
+        "road-98",
+        "road-105"
+      ]
+    },
+    {
+      "id": "le-i-road_accidents-02",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "road_accidents",
+      "lang": "bn",
+      "query": "সড়ক দুর্ঘটনায় কেউ আহত হলে চালক বা আশপাশের মানুষের তাৎক্ষণিক চিকিৎসা দেওয়ার আইনি দায়িত্ব কী?",
+      "expectedIds": [
+        "road-62",
+        "road-52"
+      ]
+    },
+    {
+      "id": "le-i-road_accidents-03",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "road_accidents",
+      "lang": "banglish",
+      "query": "driving license chara gari chalale ba bus e barati vara nile road transport act e ki jorimana?",
+      "expectedIds": [
+        "road-66",
+        "road-80"
+      ]
+    },
+    {
+      "id": "le-i-road_accidents-04",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "road_accidents",
+      "lang": "en",
+      "query": "What criminal punishment applies for causing death by reckless driving under Section 105 of the Road Transport Act 2018?",
+      "expectedIds": [
+        "road-105",
+        "road-98"
+      ]
+    },
+    {
+      "id": "le-i-road_accidents-05",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "road_accidents",
+      "lang": "en",
+      "query": "How can the family of a road crash victim claim compensation from the Financial Assistance Fund under the Road Transport Act?",
+      "expectedIds": [
+        "road-52",
+        "road-53"
+      ]
+    },
+    {
+      "id": "le-i-drugs_arms-01",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "drugs_arms",
+      "lang": "bn",
+      "query": "মাদকদ্রব্য নিয়ন্ত্রণ আইন ২০১৮ অনুযায়ী ইয়াবা বা হেরোইন বহন ও ব্যবসার শাস্তি এবং জামিনের বিধান কী?",
+      "expectedIds": [
+        "narcotics-2018-36",
+        "narcotics-2018-9",
+        "narcotics-2018-47"
+      ]
+    },
+    {
+      "id": "le-i-drugs_arms-02",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "drugs_arms",
+      "lang": "bn",
+      "query": "লাইসেন্স ছাড়া অবৈধ আগ্নেয়াস্ত্র বা পিস্তল কাছে রাখলে অস্ত্র আইনে সর্বনিম্ন কত বছরের সাজা হয়?",
+      "expectedIds": [
+        "arms-1878-19a",
+        "arms-1878-19",
+        "arms-1878-14"
+      ]
+    },
+    {
+      "id": "le-i-drugs_arms-03",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "drugs_arms",
+      "lang": "banglish",
+      "query": "keu hoyrani korar jonno mithya madok diye fashiye dile officer er biruddhe narcotics act e ki shasti ache?",
+      "expectedIds": [
+        "narcotics-2018-39"
+      ]
+    },
+    {
+      "id": "le-i-drugs_arms-04",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "drugs_arms",
+      "lang": "en",
+      "query": "What is the penalty under the Explosive Substances Act for possessing or exploding bombs or cocktails?",
+      "expectedIds": [
+        "explosive-3",
+        "explosive-4"
+      ]
+    },
+    {
+      "id": "le-i-drugs_arms-05",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "drugs_arms",
+      "lang": "en",
+      "query": "Is promoting or selling narcotics online via social media or crypto an offence under the Narcotics Control Act?",
+      "expectedIds": [
+        "narcotics-2018-36a",
+        "narcotics-2018-36"
+      ]
+    },
+    {
+      "id": "le-i-probation_first_offenders-01",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "probation_first_offenders",
+      "lang": "bn",
+      "query": "প্রথমবার ছোট কোনো অপরাধে দোষী সাব্যস্ত হলে জেলের বদলে প্রবেশন অফিসারের তত্ত্বাবধানে সংশোধনের সুযোগ পাওয়া যায় কি?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Probation of Offenders Ordinance 1960"
+    },
+    {
+      "id": "le-i-probation_first_offenders-02",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "probation_first_offenders",
+      "lang": "bn",
+      "query": "প্রবেশন অব অফেন্ডার্স অধ্যাদেশ ১৯৬০ অনুযায়ী কোন কোন অপরাধে আদালত প্রবেশন আদেশ দিতে পারেন?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Probation of Offenders Ordinance 1960"
+    },
+    {
+      "id": "le-i-probation_first_offenders-03",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "probation_first_offenders",
+      "lang": "banglish",
+      "query": "first time offender hole jail na diye probation e mukti pawar aini niyom ki?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Probation of Offenders Ordinance 1960"
+    },
+    {
+      "id": "le-i-probation_first_offenders-04",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "probation_first_offenders",
+      "lang": "en",
+      "query": "Can a court release a first-time offender on probation of good conduct instead of sending them to prison in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Probation of Offenders Ordinance 1960"
+    },
+    {
+      "id": "le-i-probation_first_offenders-05",
+      "type": "legal",
+      "stage": "I",
+      "lifeStage": "safety_crime_police",
+      "topic": "probation_first_offenders",
+      "lang": "en",
+      "query": "What happens if an offender breaches the conditions of a probation bond under the Probation of Offenders Ordinance 1960?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Probation of Offenders Ordinance 1960"
+    },
+    {
+      "id": "le-j-cyber_hacking_blackmail_harassment_data-01",
+      "type": "legal",
+      "stage": "J",
+      "lifeStage": "digital_life",
+      "topic": "cyber_hacking_blackmail_harassment_data",
+      "lang": "bn",
+      "query": "একজন আমার ব্যক্তিগত ছবি ও এআই ডিপফেক ভিডিও অনলাইনে ছড়িয়ে দেওয়ার হুমকি দিয়ে ব্ল্যাকমেইল করছে—কী করব?",
+      "expectedIds": [
+        "cyber-prot-25",
+        "pornography-8-1",
+        "pornography-8-2",
+        "cyber-pornography-8"
+      ]
+    },
+    {
+      "id": "le-j-cyber_hacking_blackmail_harassment_data-02",
+      "type": "legal",
+      "stage": "J",
+      "lifeStage": "digital_life",
+      "topic": "cyber_hacking_blackmail_harassment_data",
+      "lang": "bn",
+      "query": "আমার ফেসবুক ও ইমেইল আইডি হ্যাক হয়েছে এবং আমার নামে ভুয়া আইডি খুলে প্রতারণা করছে, কোন আইনে মামলা হবে?",
+      "expectedIds": [
+        "cyber-prot-18",
+        "cyber-prot-22",
+        "cyber-prot-*"
+      ]
+    },
+    {
+      "id": "le-j-cyber_hacking_blackmail_harassment_data-03",
+      "type": "legal",
+      "stage": "J",
+      "lifeStage": "digital_life",
+      "topic": "cyber_hacking_blackmail_harassment_data",
+      "lang": "banglish",
+      "query": "ochena number theke bar bar phone kore galigalaj o birokto korle telecom aine ki shasti?",
+      "expectedIds": [
+        "telecom-69",
+        "telecom-70",
+        "btrc-harassment*"
+      ]
+    },
+    {
+      "id": "le-j-cyber_hacking_blackmail_harassment_data-04",
+      "type": "legal",
+      "stage": "J",
+      "lifeStage": "digital_life",
+      "topic": "cyber_hacking_blackmail_harassment_data",
+      "lang": "en",
+      "query": "A company leaked or misused my personal data without my consent—what rights do I have under the Personal Data Protection Act 2026?",
+      "expectedIds": [
+        "dpdp-*"
+      ]
+    },
+    {
+      "id": "le-j-cyber_hacking_blackmail_harassment_data-05",
+      "type": "legal",
+      "stage": "J",
+      "lifeStage": "digital_life",
+      "topic": "cyber_hacking_blackmail_harassment_data",
+      "lang": "en",
+      "query": "Is running or promoting online betting and gambling apps illegal under the Prevention of Gambling Act 2026?",
+      "expectedIds": [
+        "gambling-*"
+      ]
+    },
+    {
+      "id": "le-k-fundamental_rights_writs-01",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "fundamental_rights_writs",
+      "lang": "bn",
+      "query": "কাউকে বেআইনিভাবে আটক রাখলে সংবিধানের ১০২ অনুচ্ছেদে হাইকোর্টে হেবিয়াস কর্পাস রিট কীভাবে করা যায়?",
+      "expectedIds": [
+        "constitution-102-2",
+        "constitution-102-1",
+        "constitution-32",
+        "constitution-33"
+      ]
+    },
+    {
+      "id": "le-k-fundamental_rights_writs-02",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "fundamental_rights_writs",
+      "lang": "bn",
+      "query": "ধর্ম, নারী-পুরুষ বা জন্মস্থানের কারণে সরকারি চাকরিতে বৈষম্য করলে সংবিধানের কোন অনুচ্ছেদে মৌলিক অধিকার লঙ্ঘিত হয়?",
+      "expectedIds": [
+        "constitution-27",
+        "constitution-28",
+        "constitution-29"
+      ]
+    },
+    {
+      "id": "le-k-fundamental_rights_writs-03",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "fundamental_rights_writs",
+      "lang": "banglish",
+      "query": "moulik odhikar longhon hole high court e writ petition korar songbidhanik odhikar konti?",
+      "expectedIds": [
+        "constitution-44",
+        "constitution-102-1",
+        "constitution-102-2",
+        "constitution-26"
+      ]
+    },
+    {
+      "id": "le-k-fundamental_rights_writs-04",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "fundamental_rights_writs",
+      "lang": "en",
+      "query": "Which articles of the Bangladesh Constitution guarantee equality before law and protection of right to life and personal liberty?",
+      "expectedIds": [
+        "constitution-27",
+        "constitution-31",
+        "constitution-32"
+      ]
+    },
+    {
+      "id": "le-k-fundamental_rights_writs-05",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "fundamental_rights_writs",
+      "lang": "en",
+      "query": "Can the High Court Division issue a writ of mandamus or certiorari against an unlawful order of a public authority?",
+      "expectedIds": [
+        "constitution-102-2",
+        "constitution-102-1"
+      ]
+    },
+    {
+      "id": "le-k-rti_legal_aid_nhrc_acc-01",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "rti_legal_aid_nhrc_acc",
+      "lang": "bn",
+      "query": "মামলা চালানোর মতো টাকা নেই—সরকারি খরচে বিনামূল্যে আইনজীবী পেতে কোথায় ও কোন নম্বরে যোগাযোগ করব?",
+      "expectedIds": [
+        "legalaid-16",
+        "legalaid-11",
+        "legalaid-20",
+        "legalaid-*"
+      ]
+    },
+    {
+      "id": "le-k-rti_legal_aid_nhrc_acc-02",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "rti_legal_aid_nhrc_acc",
+      "lang": "bn",
+      "query": "তথ্য অধিকার আইনে সরকারি অফিসে তথ্য চেয়ে না পেলে কত দিনের মধ্যে আপিল ও তথ্য কমিশনে অভিযোগ করা যায়?",
+      "expectedIds": [
+        "rti-8",
+        "rti-9",
+        "rti-24",
+        "rti-25",
+        "rti-4"
+      ]
+    },
+    {
+      "id": "le-k-rti_legal_aid_nhrc_acc-03",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "rti_legal_aid_nhrc_acc",
+      "lang": "banglish",
+      "query": "sorkari office e kajer jonno ghush dabi korle acc dudok e kivabe obhijog korbo?",
+      "expectedIds": [
+        "acc-17",
+        "acc-28b",
+        "acc-28c",
+        "acc-*"
+      ]
+    },
+    {
+      "id": "le-k-rti_legal_aid_nhrc_acc-04",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "rti_legal_aid_nhrc_acc",
+      "lang": "en",
+      "query": "Within how many months of a human rights violation can a citizen file a free complaint with the National Human Rights Commission (NHRC)?",
+      "expectedIds": [
+        "nhrc-14",
+        "nhrc-13",
+        "nhrc-*"
+      ]
+    },
+    {
+      "id": "le-k-rti_legal_aid_nhrc_acc-05",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "rti_legal_aid_nhrc_acc",
+      "lang": "en",
+      "query": "If an employee reports corruption in the public interest, does the Whistleblower Protection Act 2011 protect them from retaliation and dismissal?",
+      "expectedIds": [
+        "whistleblower-*"
+      ]
+    },
+    {
+      "id": "le-k-local_government_services-01",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "local_government_services",
+      "lang": "bn",
+      "query": "সিটি কর্পোরেশন বা পৌরসভা অস্বাভাবিক বেশি হোল্ডিং ট্যাক্স নির্ধারণ করলে কীভাবে লিখিত আপত্তি ও রিভিউ আবেদন করব?",
+      "expectedIds": [
+        "cc-88",
+        "cc-82",
+        "pouro-104",
+        "pouro-98",
+        "up-69"
+      ]
+    },
+    {
+      "id": "le-k-local_government_services-02",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "local_government_services",
+      "lang": "bn",
+      "query": "ইউনিয়ন পরিষদ ও পৌরসভায় নাগরিক সনদ ও সেবার ফি-সময়সীমা কি সিটিজেন চার্টারে প্রকাশ করা বাধ্যতামূলক?",
+      "expectedIds": [
+        "up-49",
+        "up-47",
+        "pouro-53",
+        "cc-44"
+      ]
+    },
+    {
+      "id": "le-k-local_government_services-03",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "local_government_services",
+      "lang": "banglish",
+      "query": "union parishad er holding tax ba trade fee beshi dhorle kothay objection dite hoy?",
+      "expectedIds": [
+        "up-69",
+        "up-65",
+        "pouro-104",
+        "cc-88"
+      ]
+    },
+    {
+      "id": "le-k-local_government_services-04",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "local_government_services",
+      "lang": "en",
+      "query": "Are Union Parishads, Pourashavas, and City Corporations legally required to publish a Citizen Charter showing service fees and timelines?",
+      "expectedIds": [
+        "up-49",
+        "pouro-53",
+        "cc-44"
+      ]
+    },
+    {
+      "id": "le-k-local_government_services-05",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "local_government_services",
+      "lang": "en",
+      "query": "How can a homeowner challenge an excessive holding tax valuation by a City Corporation or Pourashava?",
+      "expectedIds": [
+        "cc-88",
+        "pouro-104",
+        "up-69"
+      ]
+    },
+    {
+      "id": "le-k-disability_social_safety_net-01",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "disability_social_safety_net",
+      "lang": "bn",
+      "query": "প্রতিবন্ধী ব্যক্তির পরিচয়পত্র (সুবর্ণ নাগরিক কার্ড) ও নিবন্ধনের জন্য কোথায় আবেদন করতে হয়?",
+      "expectedIds": [
+        "disability-31",
+        "disability-16"
+      ]
+    },
+    {
+      "id": "le-k-disability_social_safety_net-02",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "disability_social_safety_net",
+      "lang": "bn",
+      "query": "প্রতিবন্ধিতার কারণে স্কুল ভর্তি না নিলে বা পৈতৃক সম্পত্তির অংশ থেকে বঞ্চিত করলে আইনে কী প্রতিকার আছে?",
+      "expectedIds": [
+        "disability-33",
+        "disability-37",
+        "disability-16",
+        "disability-36"
+      ]
+    },
+    {
+      "id": "le-k-disability_social_safety_net-03",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "disability_social_safety_net",
+      "lang": "banglish",
+      "query": "protibondhi kormike chakrite boishommo korle ba public bus e reserved seat na rakhle ki shasti?",
+      "expectedIds": [
+        "disability-35",
+        "disability-32",
+        "disability-36"
+      ]
+    },
+    {
+      "id": "le-k-disability_social_safety_net-04",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "disability_social_safety_net",
+      "lang": "en",
+      "query": "Can a school or employer in Bangladesh refuse admission or employment solely because of a person’s disability?",
+      "expectedIds": [
+        "disability-33",
+        "disability-35",
+        "disability-36"
+      ]
+    },
+    {
+      "id": "le-k-disability_social_safety_net-05",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "disability_social_safety_net",
+      "lang": "en",
+      "query": "What compensation and criminal penalties apply if someone deprives a person with disabilities of their inherited property?",
+      "expectedIds": [
+        "disability-37",
+        "disability-36",
+        "disability-16"
+      ]
+    },
+    {
+      "id": "le-k-elections_voting-01",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "elections_voting",
+      "lang": "bn",
+      "query": "আমার বয়স ১৮ পূর্ণ হয়েছে কিন্তু ভোটার তালিকায় নাম ওঠেনি—নতুন ভোটার হতে কোথায় ও কীভাবে আবেদন করব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Electoral Rolls Act 2009 & Representation of the People Order (RPO) 1972"
+    },
+    {
+      "id": "le-k-elections_voting-02",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "elections_voting",
+      "lang": "bn",
+      "query": "গ্রাম থেকে ঢাকায় স্থায়ীভাবে চলে এসেছি, ভোটার এলাকা স্থানান্তর (মাইগ্রেশন) করার নিয়ম কী?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Electoral Rolls Act 2009 & Representation of the People Order (RPO) 1972"
+    },
+    {
+      "id": "le-k-elections_voting-03",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "elections_voting",
+      "lang": "banglish",
+      "query": "voter list e amar nam kete geche ba voter elaka change korbo kivabe?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Electoral Rolls Act 2009 & Representation of the People Order (RPO) 1972"
+    },
+    {
+      "id": "le-k-elections_voting-04",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "elections_voting",
+      "lang": "en",
+      "query": "How does an eligible citizen enroll on the electoral roll or transfer their voting constituency in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Electoral Rolls Act 2009 & Representation of the People Order (RPO) 1972"
+    },
+    {
+      "id": "le-k-elections_voting-05",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "elections_voting",
+      "lang": "en",
+      "query": "What are the legal disqualifications for contesting parliament elections under the Representation of the People Order 1972?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Electoral Rolls Act 2009 & Representation of the People Order (RPO) 1972"
+    },
+    {
+      "id": "le-k-environment_noise-01",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "environment_noise",
+      "lang": "bn",
+      "query": "পাশের অবৈধ কারখানা পরিবেশ ও খাল দূষণ করছে এবং জলাধার ভরাট করছে—পরিবেশ অধিদপ্তরে কীভাবে অভিযোগ করব?",
+      "expectedIds": [
+        "env-8",
+        "env-6e",
+        "env-12",
+        "env-15",
+        "env-17"
+      ]
+    },
+    {
+      "id": "le-k-environment_noise-02",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "environment_noise",
+      "lang": "bn",
+      "query": "অনুমতি ছাড়া পাহাড় কাটা বা নিষিদ্ধ পলিথিন উৎপাদন করলে পরিবেশ সংরক্ষণ আইনে কী শাস্তি আছে?",
+      "expectedIds": [
+        "env-6b",
+        "env-6a",
+        "env-15"
+      ]
+    },
+    {
+      "id": "le-k-environment_noise-03",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "environment_noise",
+      "lang": "banglish",
+      "query": "factoryr dushone fosoler khoti hole environment court e khotipuron mamla kivabe korbo?",
+      "expectedIds": [
+        "env-17",
+        "env-8",
+        "env-12"
+      ]
+    },
+    {
+      "id": "le-k-environment_noise-04",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "environment_noise",
+      "lang": "en",
+      "query": "Is an Environmental Clearance Certificate mandatory before setting up an industrial factory in Bangladesh?",
+      "expectedIds": [
+        "env-12",
+        "env-15"
+      ]
+    },
+    {
+      "id": "le-k-environment_noise-05",
+      "type": "legal",
+      "stage": "K",
+      "lifeStage": "government_rights_services",
+      "topic": "environment_noise",
+      "lang": "en",
+      "query": "What does the Bangladesh Environment Conservation Act 1995 say about cutting hills or filling up wetlands?",
+      "expectedIds": [
+        "env-6b",
+        "env-6e",
+        "env-15"
+      ]
+    },
+    {
+      "id": "le-l-civil_procedure-01",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "civil_procedure",
+      "lang": "bn",
+      "query": "সরকার বা সরকারি কর্মকর্তার বিরুদ্ধে দেওয়ানি মামলা করার আগে ধারা ৮০ অনুযায়ী কত মাসের লিখিত নোটিশ দিতে হয়?",
+      "expectedIds": [
+        "cpc-80"
+      ]
+    },
+    {
+      "id": "le-l-civil_procedure-02",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "civil_procedure",
+      "lang": "bn",
+      "query": "একই বিষয়ে চূড়ান্ত রায় হয়ে যাওয়ার পর আবার নতুন দেওয়ানি মামলা করা যায় কি (রেস জুডিকাটা)?",
+      "expectedIds": [
+        "cpc-11",
+        "cpc-10"
+      ]
+    },
+    {
+      "id": "le-l-civil_procedure-03",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "civil_procedure",
+      "lang": "banglish",
+      "query": "gram adalote koto taka porjonto birodher bichar hoy ar kivabe abedon korte hoy?",
+      "expectedIds": [
+        "gram-*"
+      ]
+    },
+    {
+      "id": "le-l-civil_procedure-04",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "civil_procedure",
+      "lang": "en",
+      "query": "How does mandatory mediation under Section 89A of the Code of Civil Procedure work, and is the court fee refunded on settlement?",
+      "expectedIds": [
+        "cpc-89a"
+      ]
+    },
+    {
+      "id": "le-l-civil_procedure-05",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "civil_procedure",
+      "lang": "en",
+      "query": "Can a civil court grant interim protection when a contract contains an arbitration clause under the Arbitration Act 2001?",
+      "expectedIds": [
+        "arb-7a",
+        "arb-9",
+        "arb-7",
+        "arb-*"
+      ]
+    },
+    {
+      "id": "le-l-evidence_law-01",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "evidence_law",
+      "lang": "bn",
+      "query": "পুলিশের কাছে বা পুলিশ হেফাজতে দেওয়া দোষ স্বীকারোক্তি কি আদালতে আসামির বিরুদ্ধে প্রমাণ হিসেবে গ্রহণযোগ্য?",
+      "expectedIds": [
+        "evidence-25",
+        "evidence-26",
+        "evidence-24",
+        "evidence-27"
+      ]
+    },
+    {
+      "id": "le-l-evidence_law-02",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "evidence_law",
+      "lang": "bn",
+      "query": "স্ক্রিনশট, কল রেকর্ডিং ও সিসিটিভি ফুটেজ আদালতে ডিজিটাল সাক্ষ্য হিসেবে প্রমাণ করার নিয়ম কী?",
+      "expectedIds": [
+        "evidence-65b",
+        "evidence-65a",
+        "evidence-85a"
+      ]
+    },
+    {
+      "id": "le-l-evidence_law-03",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "evidence_law",
+      "lang": "banglish",
+      "query": "likhito dolil ba chuktir biruddhe mukher kotha ba oral evidence adalote cholbe ki?",
+      "expectedIds": [
+        "evidence-91",
+        "evidence-92"
+      ]
+    },
+    {
+      "id": "le-l-evidence_law-04",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "evidence_law",
+      "lang": "en",
+      "query": "Who bears the burden of proof in a court case under Section 101 of the Evidence Act 1872?",
+      "expectedIds": [
+        "evidence-101"
+      ]
+    },
+    {
+      "id": "le-l-evidence_law-05",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "evidence_law",
+      "lang": "en",
+      "query": "Under what conditions are digital records, CCTV footage, and audio recordings admissible under Section 65B of the Evidence Act?",
+      "expectedIds": [
+        "evidence-65b",
+        "evidence-65a"
+      ]
+    },
+    {
+      "id": "le-l-limitation_law-01",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "limitation_law",
+      "lang": "bn",
+      "query": "তামাদির মেয়াদ শেষ হওয়ার পর আপিল দায়ের করতে দেরি হলে ধারা ৫ অনুযায়ী বিলম্ব মওকুফ পাওয়া যায় কি?",
+      "expectedIds": [
+        "limitation-5",
+        "limitation-3"
+      ]
+    },
+    {
+      "id": "le-l-limitation_law-02",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "limitation_law",
+      "lang": "bn",
+      "query": "প্রতারণার কারণে সময়মতো মামলা করতে না পারলে তামাদির মেয়াদ কবে থেকে গণনা শুরু হয়?",
+      "expectedIds": [
+        "limitation-18"
+      ]
+    },
+    {
+      "id": "le-l-limitation_law-03",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "limitation_law",
+      "lang": "banglish",
+      "query": "bhul adalote sorol bisshase mamla chalale oi somoy ki limitation theke bad jabe?",
+      "expectedIds": [
+        "limitation-14"
+      ]
+    },
+    {
+      "id": "le-l-limitation_law-04",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "limitation_law",
+      "lang": "en",
+      "query": "Does a signed written acknowledgment of debt before expiry restart the limitation period under Section 19 of the Limitation Act?",
+      "expectedIds": [
+        "limitation-19"
+      ]
+    },
+    {
+      "id": "le-l-limitation_law-05",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "limitation_law",
+      "lang": "en",
+      "query": "Must a court dismiss a time-barred suit under Section 3 of the Limitation Act even if the defendant did not raise limitation?",
+      "expectedIds": [
+        "limitation-3",
+        "limitation-28"
+      ]
+    },
+    {
+      "id": "le-l-court_fees-01",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "court_fees",
+      "lang": "bn",
+      "query": "জমি বা বাড়ির দখল পুনরুদ্ধার ও ঘোষণামূলক দেওয়ানি মামলায় কোর্ট ফি কীভাবে হিসাব করা হয়?",
+      "expectedIds": [
+        "courtfees-7-v",
+        "courtfees-7-iv",
+        "courtfees-6"
+      ]
+    },
+    {
+      "id": "le-l-court_fees-02",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "court_fees",
+      "lang": "bn",
+      "query": "আপিলে মামলা রিমান্ডে পাঠালে বা আরজি ভুলভাবে খারিজ হলে প্রদত্ত কোর্ট ফি ফেরত পাওয়া যায় কি?",
+      "expectedIds": [
+        "courtfees-13"
+      ]
+    },
+    {
+      "id": "le-l-court_fees-03",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "court_fees",
+      "lang": "banglish",
+      "query": "nirdharito court fee chara plaint ba appeal file korle adalot ki ta grohon korbe?",
+      "expectedIds": [
+        "courtfees-6",
+        "courtfees-12"
+      ]
+    },
+    {
+      "id": "le-l-court_fees-04",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "court_fees",
+      "lang": "en",
+      "query": "How is ad valorem court fee calculated in a declaratory suit with consequential relief under Section 7(iv) of the Court-fees Act?",
+      "expectedIds": [
+        "courtfees-7-iv",
+        "courtfees-6"
+      ]
+    },
+    {
+      "id": "le-l-court_fees-05",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "court_fees",
+      "lang": "en",
+      "query": "Which petitions and documents are exempt from court fees under Section 19 of the Court-fees Act 1870?",
+      "expectedIds": [
+        "courtfees-19"
+      ]
+    },
+    {
+      "id": "le-l-bar_and_practice-01",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "bar_and_practice",
+      "lang": "bn",
+      "query": "আইনজীবী টাকা ও কাগজপত্র নিয়ে মামলায় হাজিরা না দিলে বা প্রতারণা করলে বাংলাদেশ বার কাউন্সিলে কীভাবে অভিযোগ করব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Bangladesh Legal Practitioners and Bar Council Order 1972"
+    },
+    {
+      "id": "le-l-bar_and_practice-02",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "bar_and_practice",
+      "lang": "bn",
+      "query": "এলএলবি পাসের পর বাংলাদেশ বার কাউন্সিলের অ্যাডভোকেট এনরোলমেন্ট পরীক্ষার যোগ্যতা ও ইন্টিমেশন জমা দেওয়ার নিয়ম কী?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Bangladesh Legal Practitioners and Bar Council Order 1972"
+    },
+    {
+      "id": "le-l-bar_and_practice-03",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "bar_and_practice",
+      "lang": "banglish",
+      "query": "amar advocate mamlar kagoj atke rekheche ar kotha shune na, bar council tribunal e complain korbo kivabe?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Bangladesh Legal Practitioners and Bar Council Order 1972"
+    },
+    {
+      "id": "le-l-bar_and_practice-04",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "bar_and_practice",
+      "lang": "en",
+      "query": "How can a client file a professional misconduct complaint against an advocate before the Bangladesh Bar Council Tribunal?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Bangladesh Legal Practitioners and Bar Council Order 1972"
+    },
+    {
+      "id": "le-l-bar_and_practice-05",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "bar_and_practice",
+      "lang": "en",
+      "query": "What are the statutory steps for enrolment as an Advocate of the District Courts and the High Court Division in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 5: Bangladesh Legal Practitioners and Bar Council Order 1972"
+    },
+    {
+      "id": "le-l-case_law-01",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "case_law",
+      "lang": "bn",
+      "query": "বিনা পরোয়ানায় গ্রেপ্তার ও রিমান্ড বিষয়ে ব্লাস্ট বনাম বাংলাদেশ (৫৫ ডিএলআর ৩৬৩) মামলার প্রধান নির্দেশনাগুলো কী কী?",
+      "expectedIds": [],
+      "corpusGap": "Wave 6: cases.json structured Supreme Court case-law layer (DLR, BLD, BLC, ADC)"
+    },
+    {
+      "id": "le-l-case_law-02",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "case_law",
+      "lang": "bn",
+      "query": "বিচার বিভাগের স্বাধীনতা সংক্রান্ত মাসদার হোসেন মামলার রায়ে সুপ্রিম কোর্ট কী নীতি নির্ধারণ করেছেন?",
+      "expectedIds": [],
+      "corpusGap": "Wave 6: cases.json structured Supreme Court case-law layer (DLR, BLD, BLC, ADC)"
+    },
+    {
+      "id": "le-l-case_law-03",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "case_law",
+      "lang": "banglish",
+      "query": "anwar hossain chowdhury 8th amendment mamlay songbidhaner basic structure doctrine kivabe protisthito hoy?",
+      "expectedIds": [],
+      "corpusGap": "Wave 6: cases.json structured Supreme Court case-law layer (DLR, BLD, BLC, ADC)"
+    },
+    {
+      "id": "le-l-case_law-04",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "case_law",
+      "lang": "en",
+      "query": "What did the Appellate Division hold on public interest litigation and locus standi in Dr. Mohiuddin Farooque v Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 6: cases.json structured Supreme Court case-law layer (DLR, BLD, BLC, ADC)"
+    },
+    {
+      "id": "le-l-case_law-05",
+      "type": "legal",
+      "stage": "L",
+      "lifeStage": "courts_procedure",
+      "topic": "case_law",
+      "lang": "en",
+      "query": "What is the ratio decidendi of Kazi Mukhlesur Rahman v Bangladesh (Berubari case) in Bangladeshi constitutional law?",
+      "expectedIds": [],
+      "corpusGap": "Wave 6: cases.json structured Supreme Court case-law layer (DLR, BLD, BLC, ADC)"
+    },
+    {
+      "id": "le-m-death_registration-01",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "death_registration",
+      "lang": "bn",
+      "query": "বাবা মারা যাওয়ার পর কত দিনের মধ্যে মৃত্যু নিবন্ধন করতে হয় এবং মৃত্যু সনদ কোথায় পাব?",
+      "expectedIds": [
+        "birth-death-8",
+        "birth-death-5",
+        "birth-death-11"
+      ]
+    },
+    {
+      "id": "le-m-death_registration-02",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "death_registration",
+      "lang": "bn",
+      "query": "মৃত্যু নিবন্ধন সনদে মৃত ব্যক্তির নাম বা মৃত্যুর তারিখ ভুল হলে কীভাবে সংশোধন করব?",
+      "expectedIds": [
+        "birth-death-15",
+        "birth-death-13"
+      ]
+    },
+    {
+      "id": "le-m-death_registration-03",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "death_registration",
+      "lang": "banglish",
+      "query": "45 diner moddhe mrittu nibondhon na kora hole ekhon late death certificate kivabe tulbo?",
+      "expectedIds": [
+        "birth-death-13",
+        "birth-death-8",
+        "birth-death-11"
+      ]
+    },
+    {
+      "id": "le-m-death_registration-04",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "death_registration",
+      "lang": "en",
+      "query": "Within how many days must a family report a death to the registrar to obtain a death registration certificate in Bangladesh?",
+      "expectedIds": [
+        "birth-death-8",
+        "birth-death-5",
+        "birth-death-11"
+      ]
+    },
+    {
+      "id": "le-m-death_registration-05",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "death_registration",
+      "lang": "en",
+      "query": "How can we apply for delayed death registration and correct a spelling mistake on a death certificate?",
+      "expectedIds": [
+        "birth-death-13",
+        "birth-death-15"
+      ]
+    },
+    {
+      "id": "le-m-warish_certificate-01",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "warish_certificate",
+      "lang": "bn",
+      "query": "বাবা মারা যাওয়ার পর ইউনিয়ন পরিষদ বা সিটি কর্পোরেশন থেকে ওয়ারিশান সনদ তুলতে কী কী কাগজ লাগে?",
+      "expectedIds": [],
+      "corpusGap": "Wave 2.1: Warish (heirship) certificate procedure & legal basis (UP, Pourashava, City Corporation)"
+    },
+    {
+      "id": "le-m-warish_certificate-02",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "warish_certificate",
+      "lang": "bn",
+      "query": "ওয়ারিশ সনদে কোনো ভাই বা বোনের নাম বাদ দিয়ে ভুয়া ওয়ারিশান সনদ নিলে কীভাবে তা বাতিল ও প্রতিকার করব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 2.1: Warish (heirship) certificate procedure & legal basis (UP, Pourashava, City Corporation)"
+    },
+    {
+      "id": "le-m-warish_certificate-03",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "warish_certificate",
+      "lang": "banglish",
+      "query": "city corporation ba pourashava theke online warish certificate kivabe apply korbo?",
+      "expectedIds": [],
+      "corpusGap": "Wave 2.1: Warish (heirship) certificate procedure & legal basis (UP, Pourashava, City Corporation)"
+    },
+    {
+      "id": "le-m-warish_certificate-04",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "warish_certificate",
+      "lang": "en",
+      "query": "What documents are required to get a Warish (heirship) certificate from a Union Parishad or City Corporation in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 2.1: Warish (heirship) certificate procedure & legal basis (UP, Pourashava, City Corporation)"
+    },
+    {
+      "id": "le-m-warish_certificate-05",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "warish_certificate",
+      "lang": "en",
+      "query": "Is a local government Warish certificate enough to withdraw a deceased parent’s bank balance, or is a court succession certificate also needed?",
+      "expectedIds": [],
+      "corpusGap": "Wave 2.1: Warish (heirship) certificate procedure & legal basis (UP, Pourashava, City Corporation)"
+    },
+    {
+      "id": "le-m-succession_certificate-01",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "succession_certificate",
+      "lang": "bn",
+      "query": "বাবার মৃত্যুর পর ব্যাংকে রাখা টাকা ও সঞ্চয়পত্র তোলার জন্য জেলা জজ আদালত থেকে সাকসেশন সার্টিফিকেট কীভাবে নেব?",
+      "expectedIds": [
+        "succession-1925-372",
+        "succession-1925-371",
+        "succession-1925-370",
+        "succession-1925-214"
+      ]
+    },
+    {
+      "id": "le-m-succession_certificate-02",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "succession_certificate",
+      "lang": "bn",
+      "query": "সাকসেশন সার্টিফিকেট পেতে আদালতে কী কী তথ্য দিয়ে আবেদন করতে হয় এবং কোর্ট ফি কখন জমা দিতে হয়?",
+      "expectedIds": [
+        "succession-1925-372",
+        "succession-1925-373",
+        "succession-1925-379",
+        "succession-1925-371",
+        "succession-1925-370",
+        "succession-1925-214"
+      ]
+    },
+    {
+      "id": "le-m-succession_certificate-03",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "succession_certificate",
+      "lang": "banglish",
+      "query": "keu mithya tothyo diye succession certificate nile adalote kivabe revoke ba batil korbo?",
+      "expectedIds": [
+        "succession-1925-383",
+        "succession-1925-384"
+      ]
+    },
+    {
+      "id": "le-m-succession_certificate-04",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "succession_certificate",
+      "lang": "en",
+      "query": "Which court has jurisdiction to grant a Succession Certificate for recovering a deceased person’s bank deposits and shares?",
+      "expectedIds": [
+        "succession-1925-371",
+        "succession-1925-372",
+        "succession-1925-388"
+      ]
+    },
+    {
+      "id": "le-m-succession_certificate-05",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "succession_certificate",
+      "lang": "en",
+      "query": "Does the person who holds a Succession Certificate own all the money, or are they legally accountable to distribute shares to all heirs?",
+      "expectedIds": [
+        "succession-1925-387",
+        "succession-1925-381"
+      ]
+    },
+    {
+      "id": "le-m-muslim_inheritance_shares-01",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "muslim_inheritance_shares",
+      "lang": "bn",
+      "query": "মুসলিম উত্তরাধিকার বা ফারায়েজ আইন অনুযায়ী বাবার সম্পত্তিতে ছেলে ও মেয়ের অংশ কীভাবে ভাগ হয়?",
+      "expectedIds": [
+        "shariat-2",
+        "mflo-4"
+      ]
+    },
+    {
+      "id": "le-m-muslim_inheritance_shares-02",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "muslim_inheritance_shares",
+      "lang": "bn",
+      "query": "দাদার মৃত্যুর আগেই যদি বাবা মারা যান, তাহলে এতিম নাতি-নাতনিরা কি দাদার সম্পত্তির অংশ পাবে?",
+      "expectedIds": [
+        "mflo-4",
+        "shariat-2"
+      ]
+    },
+    {
+      "id": "le-m-muslim_inheritance_shares-03",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "muslim_inheritance_shares",
+      "lang": "banglish",
+      "query": "baba age mara gele dada mara jawar por nati natnira ki mflo dhara 4 onujayi sompotti pabe?",
+      "expectedIds": [
+        "mflo-4",
+        "shariat-2"
+      ]
+    },
+    {
+      "id": "le-m-muslim_inheritance_shares-04",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "muslim_inheritance_shares",
+      "lang": "en",
+      "query": "Do orphaned grandchildren inherit their predeceased parent’s share in their grandfather’s estate under Section 4 of the MFLO 1961?",
+      "expectedIds": [
+        "mflo-4"
+      ]
+    },
+    {
+      "id": "le-m-muslim_inheritance_shares-05",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "muslim_inheritance_shares",
+      "lang": "en",
+      "query": "Which statute makes Muslim Personal Law (Shariat) applicable to intestate inheritance (faraid) in Bangladesh?",
+      "expectedIds": [
+        "shariat-2",
+        "shariat-3"
+      ]
+    },
+    {
+      "id": "le-m-hindu_inheritance-01",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "hindu_inheritance",
+      "lang": "bn",
+      "query": "বাংলাদেশে হিন্দু বিধবা স্ত্রী স্বামীর মৃত্যুর পর তার সম্পত্তিতে ছেলের সমান কী ধরনের অধিকার পান?",
+      "expectedIds": [
+        "hindu-property-3",
+        "hindu-property-2"
+      ]
+    },
+    {
+      "id": "le-m-hindu_inheritance-02",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "hindu_inheritance",
+      "lang": "bn",
+      "query": "হিন্দু নারীর সম্পত্তির অধিকার আইন ১৯৩৭ অনুযায়ী স্বামীর রেখে যাওয়া বসতবাড়ি ও জমিতে বিধবার অংশ কতটুকু?",
+      "expectedIds": [
+        "hindu-property-3",
+        "hindu-property-2"
+      ]
+    },
+    {
+      "id": "le-m-hindu_inheritance-03",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "hindu_inheritance",
+      "lang": "banglish",
+      "query": "bangladeshe hindu bidhoba stri ki shamir sompottite cheler soman life interest pay?",
+      "expectedIds": [
+        "hindu-property-3",
+        "hindu-property-2"
+      ]
+    },
+    {
+      "id": "le-m-hindu_inheritance-04",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "hindu_inheritance",
+      "lang": "en",
+      "query": "What share does a Hindu widow inherit alongside her sons under the Hindu Women’s Rights to Property Act 1937 in Bangladesh?",
+      "expectedIds": [
+        "hindu-property-3",
+        "hindu-property-2"
+      ]
+    },
+    {
+      "id": "le-m-hindu_inheritance-05",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "hindu_inheritance",
+      "lang": "en",
+      "query": "Can a Hindu widow demand partition of her deceased husband’s share under the 1937 Act?",
+      "expectedIds": [
+        "hindu-property-3",
+        "hindu-property-2"
+      ]
+    },
+    {
+      "id": "le-m-wills_probate-01",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "wills_probate",
+      "lang": "bn",
+      "query": "উইল বা অসিয়তনামা কার্যকর করতে আদালত থেকে প্রবেট (Probate) নেওয়ার আইনি অর্থ ও বিধান কী?",
+      "expectedIds": [
+        "succession-1925-2",
+        "shariat-3"
+      ]
+    },
+    {
+      "id": "le-m-wills_probate-02",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "wills_probate",
+      "lang": "bn",
+      "query": "মুসলিম ব্যক্তিগত আইনে একজন ব্যক্তি তাঁর মোট সম্পত্তির কত অংশ উইল বা অসিয়ত করে যেতে পারেন?",
+      "expectedIds": [
+        "shariat-3",
+        "shariat-2"
+      ]
+    },
+    {
+      "id": "le-m-wills_probate-03",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "wills_probate",
+      "lang": "banglish",
+      "query": "succession act 1925 e will, codicil ar probate bolte ki bujhay?",
+      "expectedIds": [
+        "succession-1925-2",
+        "succession-1925-1"
+      ]
+    },
+    {
+      "id": "le-m-wills_probate-04",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "wills_probate",
+      "lang": "en",
+      "query": "How are Will, Codicil, Executor, and Probate defined under the Succession Act 1925 in Bangladesh?",
+      "expectedIds": [
+        "succession-1925-2"
+      ]
+    },
+    {
+      "id": "le-m-wills_probate-05",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "wills_probate",
+      "lang": "en",
+      "query": "How does the Muslim Personal Law (Shariat) Application Act 1937 govern wills and legacies?",
+      "expectedIds": [
+        "shariat-3",
+        "shariat-2"
+      ]
+    },
+    {
+      "id": "le-m-pension_nominee_claims-01",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "pension_nominee_claims",
+      "lang": "bn",
+      "query": "অবসরপ্রাপ্ত সরকারি কর্মচারী মারা যাওয়ার পর তার বিধবা স্ত্রী ও সন্তানরা পারিবারিক পেনশনের জন্য কীভাবে আবেদন করবেন?",
+      "expectedIds": [],
+      "corpusGap": "Wave 2.4: Public Servants (Retirement) Act 1974, family pension procedure & bank nominee claim rules"
+    },
+    {
+      "id": "le-m-pension_nominee_claims-02",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "pension_nominee_claims",
+      "lang": "bn",
+      "query": "ব্যাংক অ্যাকাউন্ট বা সঞ্চয়পত্রে যাকে নমিনি করা হয়েছে, সেই টাকা কি শুধু নমিনির নাকি সব উত্তরাধিকারীর মধ্যে ভাগ হবে?",
+      "expectedIds": [],
+      "corpusGap": "Wave 2.4: Public Servants (Retirement) Act 1974, family pension procedure & bank nominee claim rules"
+    },
+    {
+      "id": "le-m-pension_nominee_claims-03",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "pension_nominee_claims",
+      "lang": "banglish",
+      "query": "baba sorkari chakri theke retire korar por pension file atke thakle kothay obhijog korbo?",
+      "expectedIds": [],
+      "corpusGap": "Wave 2.4: Public Servants (Retirement) Act 1974, family pension procedure & bank nominee claim rules"
+    },
+    {
+      "id": "le-m-pension_nominee_claims-04",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "pension_nominee_claims",
+      "lang": "en",
+      "query": "How does a surviving spouse claim family pension and gratuity after the death of a retired government employee in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 2.4: Public Servants (Retirement) Act 1974, family pension procedure & bank nominee claim rules"
+    },
+    {
+      "id": "le-m-pension_nominee_claims-05",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "pension_nominee_claims",
+      "lang": "en",
+      "query": "Does a bank deposit nominee become the absolute owner of the money, or do they hold it as trustee for the legal heirs?",
+      "expectedIds": [],
+      "corpusGap": "Wave 2.4: Public Servants (Retirement) Act 1974, family pension procedure & bank nominee claim rules"
+    },
+    {
+      "id": "le-m-old_age_allowance-01",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "old_age_allowance",
+      "lang": "bn",
+      "query": "সরকারি বয়স্ক ভাতার কার্ড পেতে পুরুষ ও নারীর সর্বনিম্ন বয়স কত হতে হয় এবং সমাজসেবা অফিসে কীভাবে আবেদন করব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.4: Social safety-net old-age allowance programme policy & application procedure"
+    },
+    {
+      "id": "le-m-old_age_allowance-02",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "old_age_allowance",
+      "lang": "bn",
+      "query": "বয়স্ক ভাতা বা বিধবা ভাতার তালিকায় নাম তুলতে স্থানীয় জনপ্রতিনিধি টাকা দাবি করলে কোথায় অভিযোগ করব?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.4: Social safety-net old-age allowance programme policy & application procedure"
+    },
+    {
+      "id": "le-m-old_age_allowance-03",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "old_age_allowance",
+      "lang": "banglish",
+      "query": "amar dadi 65 bochor, boyosko vata pawar jonno union somajseba office e kivabe apply korbo?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.4: Social safety-net old-age allowance programme policy & application procedure"
+    },
+    {
+      "id": "le-m-old_age_allowance-04",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "old_age_allowance",
+      "lang": "en",
+      "query": "What are the age and income eligibility criteria to apply for the government Old-Age Allowance in Bangladesh?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.4: Social safety-net old-age allowance programme policy & application procedure"
+    },
+    {
+      "id": "le-m-old_age_allowance-05",
+      "type": "legal",
+      "stage": "M",
+      "lifeStage": "old_age_death_inheritance",
+      "topic": "old_age_allowance",
+      "lang": "en",
+      "query": "My grandfather’s monthly old-age allowance stopped coming to his mobile wallet—how do we resolve it at the Upazila Social Services Office?",
+      "expectedIds": [],
+      "corpusGap": "Wave 3.4: Social safety-net old-age allowance programme policy & application procedure"
+    }
+  ]
+}

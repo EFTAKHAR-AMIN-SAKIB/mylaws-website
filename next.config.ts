@@ -10,7 +10,12 @@ const nextConfig: NextConfig = {
   // index too (src/lib/hybridRetrieval.ts; optional, without it retrieval is BM25 + subword). Ship them
   // with every server function.
   outputFileTracingIncludes: {
-    '/**': ['./src/data/corpus/provisions.json', './src/data/corpus/acts.json', './src/data/corpus/version.json'],
+    '/**': [
+      './src/data/corpus/provisions.json',
+      './src/data/corpus/acts.json',
+      './src/data/corpus/procedures.json',
+      './src/data/corpus/version.json',
+    ],
     '/api/answer': ['./src/data/corpus/semantic_index.json'],
     '/api/translate': ['./src/data/corpus/semantic_index.json'],
   },

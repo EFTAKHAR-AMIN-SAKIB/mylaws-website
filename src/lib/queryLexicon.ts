@@ -23,6 +23,20 @@ interface LexiconRule {
 const FAMILY_ATTACKER =
   /\b(husband|wife|in-?laws?|mother-in-law|father-in-law|shami|swami|shoshur\w*|sasur\w*)\b|স্বামী|শ্বশুর|শাশুড়ি|শাশুড়ি|যৌতুক|\bjoutuk\b/i;
 
+/**
+ * Birth or death registration (a civil-status record), in English, Bangla or Banglish. Its words collide
+ * with other areas: "নিবন্ধন" is also deed registration, "মৃত্যু"/"death" also inheritance, "date" also
+ * an expiry date, "সংশোধন"/"ভুল হয়েছে" also a correction of something said earlier in the chat. Code
+ * that expands or routes on those words checks this first (Wave 0.4).
+ */
+export const CIVIL_REGISTRATION =
+  /\b(?:birth\s*(?:certificate|registration|reg(?:istry)?|record)|death\s*(?:certificate|registration|reg(?:istry)?|record)|date\s+of\s+birth|dob|bdris|(?:jonm|jonom|jnm)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|regi|sonod|shonod|sanad|certificate|tarikh)\w*|(?:mrit|mirtu)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|sonod|shonod|sanad|certificate)\w*)\b|জন্ম\s*(?:নিবন্ধন|সনদ|তারিখ)|জন্মনিবন্ধন|মৃত্যু\s*(?:নিবন্ধন|সনদ)|মৃত্যুনিবন্ধন/i;
+
+/** The query is about a birth or death registration record (see CIVIL_REGISTRATION). */
+export function isCivilRegistration(text: string): boolean {
+  return CIVIL_REGISTRATION.test(text.normalize('NFC'));
+}
+
 // Banglish verbs are written many ways (mere/mere che/marse/marche): the patterns allow the common spellings.
 const RULES: LexiconRule[] = [
   // ---------------------------------------------------------------- work
@@ -313,6 +327,13 @@ const RULES: LexiconRule[] = [
     concept: 'equality and discrimination',
     pattern: /\b(equal(?:ly)?|discriminat\w*)\b|বৈষম্য|সমান\s*অধিকার/i,
     terms: 'equality before law discrimination religion race sex constitution 27 28',
+  },
+  {
+    // Wave 0.4: Banglish spellings ("jonmo nibondhon", "mrittu sonod") reach the Birth and Death
+    // Registration Act like the Bangla and English ones do.
+    concept: 'birth / death registration',
+    pattern: CIVIL_REGISTRATION,
+    terms: 'birth death registration act 2004 registrar certificate correction',
   },
   {
     concept: 'lawyer after arrest',

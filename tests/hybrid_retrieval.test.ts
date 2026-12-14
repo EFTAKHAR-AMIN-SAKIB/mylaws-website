@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fs from 'fs';
 import path from 'path';
-import { retrieveHybrid, getSemanticNeighbors, resetHybridSearchCache } from '../src/lib/hybridRetrieval';
+import { retrieveHybrid, getSemanticNeighbors, getDenseStats, resetHybridSearchCache } from '../src/lib/hybridRetrieval';
 import { HELDOUT_BENCHMARK_CASES } from './heldout_benchmark.test';
 
 const SAVED_ENV = { ...process.env };
@@ -68,6 +68,42 @@ describe('Hybrid Search Engine (BM25 + Subword/Digest Cosine + Optional Dense RR
     const neighbors = getSemanticNeighbors('crpc-46a');
     expect(neighbors.length).toBeGreaterThan(0);
     expect(neighbors).not.toContain('crpc-46a');
+  });
+
+  it('Wave 0.3: loads semantic_index.json at >=90% coverage (including birth-death-*) and activates dense ranking', async () => {
+    const indexPath = path.resolve(process.cwd(), 'src/data/corpus/semantic_index.json');
+    const corpusPath = path.resolve(process.cwd(), 'src/data/corpus/provisions.json');
+    const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+    const corpus = JSON.parse(fs.readFileSync(corpusPath, 'utf8'));
+
+    expect(index.vectors.length).toBe(corpus.length);
+    expect(index.vectors.length / corpus.length).toBeGreaterThanOrEqual(0.9);
+    const ids = new Set(index.vectors.map((v: any) => v.id));
+    expect(ids.has('birth-death-5')).toBe(true);
+    expect(ids.has('birth-death-15')).toBe(true);
+
+    // Decode the stored birth-death-15 vector to simulate an exact-match query embedding (no live network call)
+    const target = index.vectors.find((v: any) => v.id === 'birth-death-15');
+    const buf = Buffer.from(target.vecB64, 'base64');
+    const queryVec = Array.from({ length: index.dim }, (_, i) => buf.readInt8(i) * target.scale);
+
+    process.env.GEMINI_API_KEY = 'fake-key';
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        new Response(JSON.stringify({ embedding: { values: queryVec } }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      )
+    );
+
+    const results = await retrieveHybrid('জন্ম নিবন্ধন সনদে ভুল তথ্য সংশোধন করার উপায়', 5);
+    const stats = getDenseStats();
+    expect(stats.indexLoaded).toBe(true);
+    expect(stats.queries).toBe(1);
+    expect(stats.embedded).toBe(1);
+    expect(results.some((m) => m.provision.id === 'birth-death-15')).toBe(true);
   });
 
   it('enriches Flutter mobile offline compact RAG pack (Qwen 2.5 / Llama 3.2) with semantic neighbors & humanized prompt guide', () => {

@@ -1,5 +1,5 @@
 import { provisions, type Category, type Lang, type Provision } from '../data/legal';
-import { isFamilyAttacker, lexiconTerms } from './queryLexicon';
+import { isCivilRegistration, isFamilyAttacker, lexiconTerms } from './queryLexicon';
 
 const stop = new Set(
   'a an the i my me we our you your he his she her it its to for of is are was were be been in on at and or but with from can could would should what how do does did about tell please have has had not law laws bangladesh legal rights know want help need am this that which explain'.split(' ')
@@ -28,7 +28,7 @@ export function tokens(s: string): string[] {
 export function isBanglish(text: string): boolean {
   return (
     !/[\u0980-\u09ff]/.test(text) &&
-    /\b(amr|amar|ami|kono|beton|betan|deynai|krbo|korbo|nai|tahole|ki|kivabe|jani|dhorse|police|thana|jomi|bari|mrp|dokan|taka|malik|bap|chek|cheque)\b/i.test(
+    /\b(amr|amar|ami|kono|beton|betan|deynai|krbo|korbo|nai|tahole|ki|kivabe|jani|dhorse|police|thana|jomi|bari|mrp|dokan|taka|malik|bap|chek|cheque|jonmo|jonmer|nibondhon|nibandhan|sonod|shonod|mrittu)\b/i.test(
       text
     )
   );
@@ -822,9 +822,12 @@ const categorySignals: Record<Category, string[]> = {
   ],
 };
 
+/** Words that name land or a land title document (not just a house someone lives in). */
+const LAND_TITLE = /\b(jomi|jami|dalil|deed|khatian|porcha|namjari|mutation|land|plot|dag|dokhol|bedokhol|dispossess\w*|possession|ancestral|homestead)\b|জমি|দলিল|খতিয়ান|খতিয়ান|পর্চা|নামজারি|দখল|পৈতৃক|পৈত্রিক/i;
+
 export function intentCategories(query: string): Category[] {
   const q = normalize(query);
-  return (Object.entries(categorySignals) as [Category, string[]][])
+  const cats = (Object.entries(categorySignals) as [Category, string[]][])
     .filter(([, signals]) =>
       signals.some((s) => {
         const n = normalize(s);
@@ -832,6 +835,13 @@ export function intentCategories(query: string): Category[] {
       })
     )
     .map(([category]) => category);
+  // Wave 0.4: a birth or death registration question ("jonmo nibondhon", "জন্ম সনদ") is a citizen-rights
+  // (government service) matter in any spelling, and a house named next to it ("বাড়িতে বসে") is not land.
+  if (isCivilRegistration(query)) {
+    if (!cats.includes('rights')) cats.push('rights');
+    if (!LAND_TITLE.test(query)) return cats.filter((c) => c !== 'land');
+  }
+  return cats;
 }
 
 export function searchVariant(text: string): string {
@@ -844,7 +854,10 @@ export function searchVariant(text: string): string {
   const isOnlineOrder = /\b(ordered|order|online|delivery|delivered|e-?commerce|daraz)\b|অর্ডার|অনলাইন|ডেলিভারি/i.test(text);
   const isTenancy = /\b(landlord|tenant|tenancy|rent|bariwala|bariola|vara|bhara)\b|বাড়িওয়ালা|বাড়িওয়ালা|ভাড়া|ভাড়া/i.test(text);
   const isHouseCrime = /\b(broke\s+into|break(?:ing|s)?\s+into|burglar\w*|thief|stole|stolen|robb\w*)\b|ঘরে\s*ঢুকে|চুরি|ডাকাতি/i.test(text);
-  const namesLandTitle = /\b(jomi|jami|dalil|deed|khatian|porcha|namjari|mutation|land|plot|dag|dokhol|bedokhol|dispossess\w*|possession|ancestral|homestead)\b|জমি|দলিল|খতিয়ান|খতিয়ান|পর্চা|নামজারি|দখল|পৈতৃক|পৈত্রিক/i.test(text);
+  const namesLandTitle = LAND_TITLE.test(text);
+  // Wave 0.4: birth/death registration shares words with deed registration (নিবন্ধন), inheritance
+  // (মৃত্যু, death) and expiry dates (date of birth); those expansions check this first.
+  const isCivilReg = isCivilRegistration(text);
   const isUnpaidClaim =
     /\b(unpaid|arrears?|due|withheld|not\s+paid|pending|salary|wages|chakri|service)\b/i.test(text) ||
     /বকেয়া|বকেয়া|দেয়নি|দেয়নাই|আটক|পায়নি|পাইনি|চাকরি|ছাঁটাই/u.test(text) ||
@@ -871,18 +884,26 @@ export function searchVariant(text: string): string {
     res += ' general diary police act 44 crpc 155';
   }
 
-  // Inheritance, Demise & Succession Expansions (only when demise/heir/mutation context exists)
-  if (/\b(mara\s*geche|mara\s*gese|marageche|death|died|deceased|babar\s*jomi|bap\s*er\s*jomi|warish|warishan|uttoradhikar|uttaradhikar|namjari|mutation|heir|inheritance)\b|মারা\s*গেছেন|মারা\s*গেছে|মৃত্যু|ওয়ারিশ|ওয়ারিশ|উত্তরাধিকার|নামজারি|খারিজ/i.test(text)) {
+  // Inheritance, Demise & Succession Expansions (only when demise/heir/mutation context exists).
+  // An heir/mutation word is enough. A death alone ("মৃত্যু", "died") is an inheritance matter only when
+  // property is named or nothing else explains it: a death certificate or a death threat is not (Wave 0.4).
+  const namesHeirship = /\b(babar\s*jomi|bap\s*er\s*jomi|warish|warishan|uttoradhikar|uttaradhikar|namjari|mutation|heir|inheritance)\b|ওয়ারিশ|ওয়ারিশ|উত্তরাধিকার|নামজারি|খারিজ/i.test(text);
+  const namesDemise = /\b(mara\s*geche|mara\s*gese|marageche|death|died|deceased)\b|মারা\s*গেছেন|মারা\s*গেছে|মৃত্যু/i.test(text);
+  const namesEstate = namesLandTitle || /\b(property|estate|sompotti|sompod|assets?)\b|সম্পত্তি|সম্পদ/i.test(text);
+  const isDeathThreat = /\b(threat\w*|humki)\b|হুমকি/i.test(text);
+  if (namesHeirship || (namesDemise && (namesEstate || !(isCivilReg || isDeathThreat)))) {
     res += ' land mutation succession act 1925 warish inheritance khatian partition deed ac land sra 8';
   }
 
-  // Land & Property Expansions (a tenancy or a break-in alone is not a land title matter)
+  // Land & Property Expansions (a tenancy or a break-in alone is not a land title matter; nor is a birth or
+  // death registration made "at home")
   if (
-    (namesLandTitle || !(isTenancy || isHouseCrime)) &&
+    (namesLandTitle || !(isTenancy || isHouseCrime || isCivilReg)) &&
     /\b(jomi|jami|dalil|namjari|khatian|porcha|kharid|bayna|utched|dokhol|bedokhol|dag|eviction|evict|evicted|kicked\s*out|ancestral|house|homestead|property|land|dispossess|dispossessed|possession|boundary|tenant|landlord)\b|জমি|দলিল|নামজারি|খতিয়ান|পর্চা|বায়না|উচ্ছেদ|দখল|বেদখল|বাড়িওয়ালা|ভাড়াটিয়া|বাড়ি|বাড়ি|বসতবাড়ি|বসতবাড়ি|পৈত্রিক|পৈতৃক|সম্পত্তি/i.test(text)
   ) {
     res += ' land property title specific relief 8 9 39 land crime 2023 land crime 8 executive magistrate';
-    if (/\b(dalil|deed|registry|register)\b|দলিল|রেজিস্ট্রি|নিবন্ধন/i.test(text)) {
+    // "নিবন্ধন"/"register" means deed registration only when it is not a birth/death registration.
+    if (/\b(dalil|deed|registry)\b|দলিল|রেজিস্ট্রি/i.test(text) || (!isCivilReg && /\bregister\b|নিবন্ধন/i.test(text))) {
       res += ' deed registration 17';
     }
   }
@@ -893,7 +914,7 @@ export function searchVariant(text: string): string {
   }
 
   // Consumer Rights Specific Expansions
-  if (/\b(expired|expiry|meyadottirno|date)\b|মেয়াদোত্তীর্ণ|মেয়াদোত্তীর্ণ|তারিখ\s*শেষ/i.test(text)) {
+  if (/\b(expired|expiry|meyadottirno)\b|মেয়াদোত্তীর্ণ|মেয়াদোত্তীর্ণ|তারিখ\s*শেষ/i.test(text) || (!isCivilReg && /\bdate\b/i.test(text))) {
     res += ' consumer act 51 expired goods medicine';
   }
   if (/\b(adulterat|bhezal|vezal)\b|ভেজাল|ভেজালযুক্ত/i.test(text)) {
@@ -952,7 +973,8 @@ export function searchVariant(text: string): string {
   }
 
   // Birth & Death Registration + RTI Expansions
-  if (/\b(birth\s*certificate|death\s*certificate|birth\s*registration|name\s*correction)\b|জন্ম\s*নিবন্ধন|জন্ম\s*সনদ|মৃত্যু\s*সনদ|জন্ম\s*তারিখ\s*ভুল/i.test(text)) {
+  // Wave 0.4: isCivilReg also covers Banglish ("jonmo nibondhon", "mrittu sonod").
+  if (isCivilReg || /\b(name\s*correction)\b|জন্ম\s*নিবন্ধন|জন্ম\s*সনদ|মৃত্যু\s*সনদ|জন্ম\s*তারিখ\s*ভুল/i.test(text)) {
     res += ' birth death act 5 8 11 13 15 21 correction 45 days';
   }
   if (/\b(rti|right\s*to\s*information|information\s*commission)\b|তথ্য\s*অধিকার|তথ্য\s*কমিশন|তথ্য\s*না\s*দিলে/i.test(text)) {

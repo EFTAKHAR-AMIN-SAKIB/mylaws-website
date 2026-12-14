@@ -5,8 +5,9 @@
  */
 import { retrieveHybrid } from './hybridRetrieval';
 import { generateFollowUpResponse, hasFollowUpSignal, hasStrongFollowUpSignal, isFollowUpQuery, isPoliceRefusalText, isPrimaryLegalInquiry } from './followup';
+import { retrieveProcedures } from './procedures';
 import type { AnswerResult } from '../types/contracts';
-import type { Provision } from '../data/legal';
+import type { Procedure, Provision } from '../data/legal';
 
 export type ChatTurn = { role: 'user' | 'assistant'; content: string };
 export type HybridMatches = Awaited<ReturnType<typeof retrieveHybrid>>;
@@ -17,6 +18,8 @@ export interface RetrievalPlan {
   topicShift: boolean;
   searchContext: string;
   matches: HybridMatches;
+  /** procedures (roadmap 3.1) resting on the matched provisions; empty until procedures.json has entries */
+  procedures: Procedure[];
 }
 
 // Built from NFC strings so composed and decomposed Bangla letters (য়) both match; test NFC text.
@@ -185,5 +188,6 @@ export async function planRetrieval(originalMessage: string, history: ChatTurn[]
     }
   }
   if (!matches) matches = await retrieveHybrid(expandSearchQuery(searchContext), 5);
-  return { isFollowUp, topicShift, searchContext, matches };
+  const procedures = retrieveProcedures(searchContext, matches.map((m) => m.provision));
+  return { isFollowUp, topicShift, searchContext, matches, procedures };
 }

@@ -8,7 +8,7 @@ import '../../domain/models/pack_state.dart';
 import '../../domain/repositories/pack_repository.dart';
 
 /// Facts about the law pack that ships inside the app, read from the bundled assets
-/// (assets/corpus/version.json + the provision and act files). Nothing is hard-coded: the version,
+/// (assets/corpus/version.json + the provision, act and procedure files). Nothing is hard-coded: the version,
 /// release hash and counts are exactly what scripts/export_app_corpus.mjs wrote from the website's
 /// corpus.
 class BundledCorpusInfo {
@@ -17,6 +17,9 @@ class BundledCorpusInfo {
   final DateTime? publishedAt;
   final int provisionCount;
   final int actsCount;
+
+  /// Step-by-step procedures (roadmap 3.1) in assets/corpus/procedures.json; 0 until wave 1.
+  final int procedureCount;
   final List<String> categories;
   final int sizeBytes;
 
@@ -26,6 +29,7 @@ class BundledCorpusInfo {
     required this.publishedAt,
     required this.provisionCount,
     required this.actsCount,
+    required this.procedureCount,
     required this.categories,
     required this.sizeBytes,
   });
@@ -47,9 +51,11 @@ class BundledPackRepository implements PackRepository {
     final versionRaw = await _bundle.loadString('assets/corpus/version.json');
     final provRaw = await _bundle.loadString('assets/corpus/provisions.json');
     final actsRaw = await _bundle.loadString('assets/corpus/acts.json');
+    final proceduresRaw = await _bundle.loadString('assets/corpus/procedures.json');
     final version = jsonDecode(versionRaw) as Map<String, dynamic>;
     final provisions = await decodeJsonOffMain(provRaw) as List<dynamic>;
     final acts = jsonDecode(actsRaw) as List<dynamic>;
+    final procedures = jsonDecode(proceduresRaw) as List<dynamic>;
 
     final categories = <String>{};
     for (final p in provisions) {
@@ -59,8 +65,10 @@ class BundledPackRepository implements PackRepository {
 
     final declaredProvisions = (version['provisionCount'] as num?)?.toInt();
     final declaredActs = (version['actsCount'] as num?)?.toInt();
+    final declaredProcedures = (version['procedureCount'] as num?)?.toInt();
     if (declaredProvisions != null && declaredProvisions != provisions.length ||
-        declaredActs != null && declaredActs != acts.length) {
+        declaredActs != null && declaredActs != acts.length ||
+        declaredProcedures != null && declaredProcedures != procedures.length) {
       throw StateError('Bundled corpus does not match its version.json');
     }
 
@@ -70,8 +78,9 @@ class BundledPackRepository implements PackRepository {
       publishedAt: DateTime.tryParse(version['publishedAt'] as String? ?? ''),
       provisionCount: provisions.length,
       actsCount: acts.length,
+      procedureCount: procedures.length,
       categories: categories.toList()..sort(),
-      sizeBytes: utf8.encode(provRaw).length + utf8.encode(actsRaw).length,
+      sizeBytes: utf8.encode(provRaw).length + utf8.encode(actsRaw).length + utf8.encode(proceduresRaw).length,
     );
   }
 

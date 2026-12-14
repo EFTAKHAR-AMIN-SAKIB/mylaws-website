@@ -408,7 +408,9 @@ export async function POST(req: NextRequest) {
           request.originalMessage,
           modelContextProvisions,
           effectiveLanguage,
-          caseHistory
+          caseHistory,
+          // Roadmap 3.1: step-by-step procedures resting on the retrieved law (none until wave 1 adds them).
+          plan.procedures.length > 0 ? { procedures: plan.procedures } : undefined
         );
 
         workflowResult.engineProvenance = 'online_meta';
