@@ -30,8 +30,10 @@ class DraftContext {
       r'(ড্রাইভিং|লাইসেন্স|পাসপোর্ট|বিআরটিএ|\bdriving\b|\blicen[cs]e\b|\bpassport\b|\bbrta\b)');
   static final _lostOrStolen = _re(r'হারিয়ে|হারানো|হারিয়েছ|চুরি|ছিনতাই|\b(lost|stolen|theft|snatch\w*)\b');
 
-  static final _correction =
-      _re(r'ভুল|সংশোধন|শুদ্ধ|পরিবর্তন|মিল নেই|মিলছে না|\b(wrong|mistake\w*|correct\w*|error|mismatch\w*|change)\b');
+  static final _correction = _re(
+      r'ভুল|বানান|সংশোধন|শুদ্ধ|পরিবর্তন|মিল নেই|মিলছে না|একই ব্যক্তি|এক ও অভিন্ন|\b(wrong|mistake\w*|misspel\w*|correct\w*|error|mismatch\w*|same\s+person|change)\b');
+  static final _affidavitFormat = _re(
+      r'(?:হলফনামা|এফিডেভিট|\baffidavit\b)[\s\S]*(?:ফরম্যাট|নমুনা|খসড়া|লিখব|তৈরি|\b(?:format|sample|template|draft|write|prepare)\b)|(?:ফরম্যাট|নমুনা|খসড়া|লিখব|তৈরি|\b(?:format|sample|template|draft|write|prepare)\b)[\s\S]*(?:হলফনামা|এফিডেভিট|\baffidavit\b)');
 
   /// One cue list per type. Every pattern is tested on lower-cased text.
   static final Map<DocumentType, List<RegExp>> _cues = {
@@ -80,18 +82,20 @@ class DraftContext {
   /// The document each correction draft is about. A hit needs this and a correction word.
   static final Map<DocumentType, RegExp> _correctionSubjects = {
     DocumentType.board_certificate_correction: _re(
-        r'এসএসসি|এইচএসসি|জেএসসি|জেডিসি|দাখিল|আলিম|শিক্ষা\s*বোর্ড|মার্কশিট|রেজিস্ট্রেশন\s*কার্ড|পরীক্ষার\s*সনদ|\b(ssc|hsc|jsc|jdc|dakhil|alim|education\s+board|mark\s*sheet|exam\w*\s+certificate|academic\s+certificate)\b'),
+        r'এসএসসি|এইচএসসি|জেএসসি|জেডিসি|দাখিল\s*(?:পরীক্ষা|সনদ|সার্টিফিকেট|মার্কশিট|বোর্ড|ও\s*আলিম)|আলিম\s*(?:পরীক্ষা|সনদ|সার্টিফিকেট|মার্কশিট|বোর্ড)|শিক্ষা\s*বোর্ড|বোর্ড\s*(?:সনদ|সার্টিফিকেট)|মার্কশিট|রেজিস্ট্রেশন\s*কার্ড|অ্যাডমিট\s*কার্ড|এডমিট\s*কার্ড|পরীক্ষার\s*সনদ|\b(ssc|hsc|jsc|jdc|dakhil|alim|bise|education\s+board|board\s+certificate|mark\s*sheet|admit\s+card|exam\w*\s+certificate|academic\s+certificate)\b'),
     DocumentType.birth_registration_correction: _re(
         r'জন্ম\s*নিবন্ধন|জন্মনিবন্ধন|জন্ম\s*সনদ|জন্ম\s*সার্টিফিকেট|বার্থ\s*সার্টিফিকেট|\b(birth\s+(certificate|registration)|bdris|jonmo\s*nibondhon)\b'),
-    DocumentType.nid_correction: _re(
+    DocumentType.nid_correction_statement: _re(
         r'এনআইডি|জাতীয়\s*পরিচয়\s*পত্র|জাতীয়\s*পরিচয়পত্র|ভোটার\s*আইডি|\b(nid|national\s+id\w*|voter\s+id)\b'),
+    DocumentType.affidavit_name_correction: _re(r'হলফনামা|এফিডেভিট|নোটারি|\b(affidavit|notary)\b'),
   };
 
   /// Priority when two types score the same (the more specific first).
   static const _priority = [
     DocumentType.board_certificate_correction,
     DocumentType.birth_registration_correction,
-    DocumentType.nid_correction,
+    DocumentType.nid_correction_statement,
+    DocumentType.affidavit_name_correction,
     DocumentType.cheque_dishonour,
     DocumentType.bail_petition,
     DocumentType.domestic_violence,
@@ -118,8 +122,11 @@ class DraftContext {
     final subject = _correctionSubjects[type];
     if (subject != null) {
       if (!subject.hasMatch(text) || !_correction.hasMatch(text)) return 0;
-      // "Lost my NID" is a GD, not a correction.
-      if (type == DocumentType.nid_correction && _lostOrStolen.hasMatch(text)) return 0;
+      // "Lost my NID" or "lost my SSC certificate" is a GD/duplicate, not a correction.
+      if ((type == DocumentType.nid_correction_statement || type == DocumentType.board_certificate_correction) &&
+          _lostOrStolen.hasMatch(text)) {
+        return 0;
+      }
       return 1;
     }
     final cues = _cues[type]!;
@@ -143,6 +150,11 @@ class DraftContext {
     final own = '$q $i';
 
     if (_distress.hasMatch(own)) return null;
+
+    // An explicit request for a name-correction affidavit format takes precedence over other correction types.
+    if (_affidavitFormat.hasMatch(q) && _correction.hasMatch(q)) {
+      return DocumentType.affidavit_name_correction;
+    }
 
     final suggested = (serverType == null || serverType.trim().isEmpty) ? null : DocumentType.fromString(serverType);
 
@@ -184,10 +196,14 @@ class DraftContext {
   static bool stepFiles(DocumentType type, String stepText) {
     final t = _norm(stepText);
     final files = _re(
-        r'আবেদন|দরখাস্ত|অভিযোগ|নোটিশ|আরজি|দায়ের|দাখিল|জমা দিন|জিডি\s*(বা|ও|করুন)|এজাহার|\b(apply|application|complain\w*|file|lodge|submit|notice|petition|gd|fir)\b');
+        r'আবেদন|দরখাস্ত|অভিযোগ|নোটিশ|আরজি|দায়ের|দাখিল|জমা দিন|সম্পাদন|হলফনামা|এফিডেভিট|জিডি\s*(বা|ও|করুন)|এজাহার|\b(apply|application|complain\w*|file|lodge|submit|notice|petition|affidavit|notarize|gd|fir)\b');
     if (!files.hasMatch(t)) return false;
     final subject = _correctionSubjects[type];
-    if (subject != null) return subject.hasMatch(t) || _re(r'বোর্ড|নিবন্ধক|নির্বাচন|\b(board|registrar|election)\b').hasMatch(t);
+    if (subject != null) {
+      return subject.hasMatch(t) ||
+          _re(r'বোর্ড|নিবন্ধক|নির্বাচন|নোটারি|ম্যাজিস্ট্রেট|\b(board|registrar|election|notary|magistrate)\b')
+              .hasMatch(t);
+    }
     return _cues[type]!.any((c) => c.hasMatch(t)) ||
         switch (type) {
           DocumentType.gd => _re(r'থানা|\bpolice\b').hasMatch(t),

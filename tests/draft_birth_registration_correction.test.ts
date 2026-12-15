@@ -1,6 +1,6 @@
 /**
  * Wave 1.2 draft: birth_registration_correction (roadmap section 11). The same draft exists in the app
- * (flutter-app/lib/domain/models/draft_document.dart). Its basis is the Births and Deaths Registration
+ * (flutter-app/lib/domain/models/draft_document.dart). Its basis is the Birth and Death Registration
  * Act 2004 s.15; the fee amounts and time limits stay in the corpus (proc_birth_certificate_correction),
  * never in the template.
  */

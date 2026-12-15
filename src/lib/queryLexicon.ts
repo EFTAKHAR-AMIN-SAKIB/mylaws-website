@@ -34,10 +34,101 @@ const FAMILY_ATTACKER =
 export const CIVIL_REGISTRATION =
   /\b(?:birth\s*(?:certificate|registration|reg(?:istry)?|record)|death\s*(?:certificate|registration|reg(?:istry)?|record)|regist\w*\s+(?:(?:of|my|our|a|the|his|her|their|new)\s+){0,2}(?:(?:child|baby|son|daughter|newborn|kid|father|mother)['’]?s?['’]?\s+)?(?:birth|death)|(?:birth|death)\s+(?:for|of\s+\w+)\s+regist\w*|date\s+of\s+birth|dob|bdris|(?:jonm|jonom|jnm)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|regi|sonod|shonod|sanad|certificate|tarikh)\w*|(?:mrit|mirtu)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|sonod|shonod|sanad|certificate)\w*)\b|জন্ম\s*(?:নিবন্ধন|সনদ|তারিখ)|জন্মনিবন্ধন|মৃত্যু\s*(?:নিবন্ধন|সনদ)|মৃত্যুনিবন্ধন/i;
 
+const EXPLICIT_CIVIL_RECORD =
+  /\b(?:birth\s*(?:certificate|registration|reg(?:istry)?|record)|death\s*(?:certificate|registration|reg(?:istry)?|record)|bdris|(?:jonm|jonom|jnm)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|regi|sonod|shonod|sanad|certificate)|(?:mrit|mirtu)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|sonod|shonod|sanad|certificate))\b|জন্ম\s*(?:নিবন্ধন|সনদ)|জন্মনিবন্ধন|মৃত্যু\s*(?:নিবন্ধন|সনদ)|মৃত্যুনিবন্ধন/i;
+
+/**
+ * Wave 1.5: queries about Bangladesh Education Board certificates (JSC/JDC/SSC/HSC/marksheet/admit card).
+ */
+export const EDUCATION_BOARD_QUERY =
+  /\b(?:jsc|jdc|ssc|hsc|dakhil|alim|bise|education\s*boards?|board\s*(?:certificates?|exam\w*|results?|mark\s*sheets?|admit\s*cards?|registration\s*cards?)|mark\s*sheets?|admit\s*cards?)\b|জেএসসি|জেডিসি|এসএসসি|এইচএসসি|দাখিল\s*(?:পরীক্ষা|সনদ|সার্টিফিকেট|মার্কশিট|বোর্ড|ও\s*আলিম)|আলিম\s*(?:পরীক্ষা|সনদ|সার্টিফিকেট|মার্কশিট|বোর্ড)|শিক্ষা\s*বোর্ড|বোর্ড\s*(?:সনদ|সার্টিফিকেট|পরীক্ষা|মার্কশিট|অ্যাডমিট|এডমিট)|মার্কশিট|অ্যাডমিট\s*কার্ড|এডমিট\s*কার্ড/i;
+
+const EXAM_MALPRACTICE_EXCLUSION = /প্রশ্ন\s*ফাঁস|নকল\s*করা|\b(?:question\s*leak|proshno\s*fash|cheating\s+in\s+exam)\b/i;
+
+/** The query is about Education Board certificates/records (not exam-leak offences). */
+export function isEducationBoardQuery(text: string): boolean {
+  const nfc = text.normalize('NFC');
+  return EDUCATION_BOARD_QUERY.test(nfc) && !EXAM_MALPRACTICE_EXCLUSION.test(nfc);
+}
+
 /** The query is about a birth or death registration record (see CIVIL_REGISTRATION). */
 export function isCivilRegistration(text: string): boolean {
-  return CIVIL_REGISTRATION.test(text.normalize('NFC'));
+  const nfc = text.normalize('NFC');
+  if (!CIVIL_REGISTRATION.test(nfc)) return false;
+  // "date of birth" / "জন্মতারিখ" on an SSC/HSC board certificate without naming a birth/death record
+  // is an Education Board question, not a BDRIS civil-registration question (Wave 1.5).
+  if (isEducationBoardQuery(nfc) && !EXPLICIT_CIVIL_RECORD.test(nfc)) return false;
+  return true;
 }
+
+/**
+ * Wave 1.3: queries about Bangladesh National Identity Card (NID) services (excluding BTRC SIM-per-NID limits).
+ */
+export const NID_QUERY =
+  /\b(?:nid|nidw|national\s*id(?:entity)?(?:\s*card)?|voter\s*id|smart\s*card)\b|এনআইডি|জাতী(?:য়|য়)\s*পরিচ(?:য়|য়)\s*পত্র|জাতী(?:য়|য়)\s*পরিচ(?:য়|য়)পত্র|ভোটার\s*আইডি|স্মার্ট\s*কার্ড/i;
+
+const NID_SIM_EXCLUSION = /সিম|\bsim\b|16001|১৬০০১|btrc|বিটিআরসি/i;
+
+/** The query is about NID services (not BTRC SIM-card limits). */
+export function isNidQuery(text: string): boolean {
+  const nfc = text.normalize('NFC');
+  return NID_QUERY.test(nfc) && !NID_SIM_EXCLUSION.test(nfc);
+}
+
+/**
+ * Wave 1.4: queries about Bangladesh e-Passport / DIP services (excluding bribery/corruption complaints).
+ */
+export const PASSPORT_QUERY = /\b(?:e-?passports?|passports?|dip|mrp)\b|ই-?পাসপোর্ট|পাসপোর্ট/i;
+
+const PASSPORT_BRIBE_EXCLUSION = /ঘুষ|দুর্নীতি|\b(?:bribes?|bribery|corrupt\w*|ghush|durniti)\b/i;
+
+/** The query is about passport / e-Passport services (not bribery complaints). */
+export function isPassportQuery(text: string): boolean {
+  const nfc = text.normalize('NFC');
+  return PASSPORT_QUERY.test(nfc) && !PASSPORT_BRIBE_EXCLUSION.test(nfc);
+}
+
+/**
+ * Wave 1.6: the same person's name, parents' names or date of birth differ across two or more identity
+ * documents (birth registration certificate, NID, JSC/SSC/HSC certificate, passport). Generic words such
+ * as "আলাদা", "ভিন্ন", "different" or "এক না" count only next to a name / date-of-birth word AND either two
+ * named documents or an explicit "several documents" phrase, so they never fire on their own.
+ * Patterns are NFC-normalised (য় is decomposed in NFC) and tested against NFC text.
+ */
+const nfcPattern = (re: RegExp) => new RegExp(re.source.normalize('NFC'), re.flags);
+const CROSS_DOC_BIRTH_RECORD = nfcPattern(
+  /\b(?:birth\s*(?:certificate|registration|reg(?:istry)?|record)|brc|bdris|(?:jonm|jonom|jnm)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|regi|sonod|shonod|sanad|certificate))\b|জন্ম\s*(?:নিবন্ধন|সনদ)|জন্মনিবন্ধন/i
+);
+const CROSS_DOC_KINDS: RegExp[] = [CROSS_DOC_BIRTH_RECORD, NID_QUERY, EDUCATION_BOARD_QUERY, PASSPORT_QUERY];
+const CROSS_DOC_FIELD = nfcPattern(
+  /নাম|বানান|জন্ম\s*তারিখ|জন্মতারিখ|বয়স|\b(?:names?|spell\w*|dob|date\s+of\s+birth|birth\s*date|age|father\w*|mother\w*|parents?\w*|nam|namer|naam|banan|boyosh|boyos|boyes|tarikh)\b/i
+);
+const CROSS_DOC_MISMATCH = nfcPattern(
+  /অমিল|মিল\s*(?:নেই|নাই|হচ্ছে\s*না|হয়\s*না)|মিলছে\s*না|মিলে\s*না|এক\s*(?:না|নয়|নেই)|আলাদা|ভিন্ন|(?:দুই|দু|তিন|বিভিন্ন)\s*(?:রকম|রকমের|ধরনের)|দুই\s*(?:নাম|বানান|তারিখ)|\b(?:mis-?match\w*|differ\w*|different|inconsisten\w*|(?:does\s*not|doesn['’]?t|do\s*not|don['’]?t|not)\s+match\w*|mil\s*(?:nai|nei|nay|hoy\s*na|hocche\s*na)|milche\s*na|mile\s*na|ek\s*na|alada|vinno|bhinno|dui\s*rokom|tin\s*rokom)\b/i
+);
+const CROSS_DOC_SEVERAL = nfcPattern(
+  /(?:দুই|দু|বিভিন্ন|সব|সকল|একাধিক)\s*(?:কাগজ|কাগজপত্র|দলিল|ডকুমেন্ট|সনদ|সার্টিফিকেট)|\b(?:(?:two|several|different|all|multiple|my)\s+(?:documents|papers|certificates|records)|across\s+(?:my\s+)?(?:documents|papers|certificates|records)|(?:dui|bivinno|bibhinno|shob|sob)\s*(?:kagoj\w*|dolil\w*|document\w*|sonod|certificate\w*))\b/i
+);
+const CROSS_DOC_STRONG = nfcPattern(
+  /অমিল|মিল\s*(?:নেই|নাই)|মিলছে\s*না|\b(?:mis-?match\w*|(?:does\s*not|doesn['’]?t|not)\s+match\w*|mil\s*(?:nai|nei)|milche\s*na)\b/i
+);
+const CROSS_DOC_ORDER = nfcPattern(
+  /কোনটা\s*আগে|কোনটি\s*আগে|আগে\s*কোন|কোন\s*ক্রমে|\b(?:which\s+(?:one|document|first)|fix\s+first|correct\s+first|sequence|konta\s*(?:age|agey|aage)|age\s*konta)\b/i
+);
+// Land records also carry "নাম" (নামজারি) and "দলিল": a land question is never an identity-document mismatch.
+const CROSS_DOC_LAND = nfcPattern(/নামজারি|খতিয়ান|পর্চা|জমি|\b(?:namjari|khatian|porcha|mutation|land|jomi|jami|deed)\b/i);
+
+/** The query is about a name / parents' name / date-of-birth mismatch across identity documents (Wave 1.6). */
+export function isCrossDocumentMismatch(text: string): boolean {
+  const nfc = text.normalize('NFC');
+  if (!CROSS_DOC_FIELD.test(nfc) || CROSS_DOC_LAND.test(nfc)) return false;
+  const kinds = CROSS_DOC_KINDS.filter((re) => re.test(nfc)).length;
+  if (kinds >= 2) return CROSS_DOC_MISMATCH.test(nfc) || CROSS_DOC_ORDER.test(nfc);
+  if (CROSS_DOC_SEVERAL.test(nfc)) return CROSS_DOC_MISMATCH.test(nfc);
+  return kinds === 1 && CROSS_DOC_STRONG.test(nfc);
+}
+
+const CROSS_DOC_CONCEPT = 'cross-document name / date-of-birth mismatch';
 
 // Banglish verbs are written many ways (mere/mere che/marse/marche): the patterns allow the common spellings.
 const RULES: LexiconRule[] = [
@@ -380,6 +471,91 @@ const RULES: LexiconRule[] = [
     requires: CIVIL_REGISTRATION,
     terms: 'birth registration compulsory certificate required school passport national identity',
   },
+  // Wave 1.3: details of a National Identity Card (NID) question. Scoped by NID_QUERY and excluding SIM limits.
+  {
+    concept: 'NID information correction',
+    pattern: /\b(?:correct\w*|wrong|mistakes?|misspel\w*|spelt|spelled|fix|update|edit|change|songshodh\w*|shongshodh\w*|sangshodh\w*|vul|bhul)\b|সংশোধন|ভুল|বানান|হালনাগাদ|ঠিক\s*কর/i,
+    requires: NID_QUERY,
+    unless: NID_SIM_EXCLUSION,
+    terms: 'nid correction section 8 election commission free fee mistake',
+  },
+  {
+    concept: 'NID correction required documents',
+    pattern: /\b(?:documents?|papers?|proof|attest\w*|affidavit|ssc|kagoj\w*|dolil\w*|how\s*many\s*times|kotobar)\b|কাগজপত্র|দলিলাদি|প্রমাণপত্র|সত্যায়িত|সত্যায়িত|হলফনামা|কতবার/i,
+    requires: NID_QUERY,
+    unless: NID_SIM_EXCLUSION,
+    terms: 'nid correction documents attestation ssc affidavit one time faq',
+  },
+  {
+    concept: 'NID lost or damaged reissue',
+    pattern: /\b(?:lost|misplaced|damaged?|broken|reissue|reprint|replacement|download|hariye\w*|harano|nosto)\b|হারিয়ে|হারিয়ে|হারানো|নষ্ট|রিইস্যু|পুনঃ\s*মুদ্রণ|পুনরায়\s*মুদ্রণ|নতুন\s*কার্ড/i,
+    requires: NID_QUERY,
+    unless: NID_SIM_EXCLUSION,
+    terms: 'lost damaged nid reissue section 9 new card download faq',
+  },
+  {
+    concept: 'NID online portal / helpline / fee',
+    pattern: /\b(?:online|nidw|helpline|hotline|105|website|portal|fees?|costs?|how\s+much|koto\s*taka|calculator)\b|অনলাইন|পোর্টাল|হেল্পলাইন|১০৫|ফি(?:\s|$|[,।?])|কত\s*টাকা/i,
+    requires: NID_QUERY,
+    unless: NID_SIM_EXCLUSION,
+    terms: 'nidw portal online services helpline 105 fee calculator election commission',
+  },
+  // Wave 1.4: details of an e-Passport / DIP question (scoped by PASSPORT_QUERY, excluding bribery complaints).
+  {
+    concept: 'e-Passport fee or delivery timeline',
+    pattern: /\b(?:fees?|costs?|charges?|how\s+much|koto\s*taka|khoroch|taka|48\s*pages?|64\s*pages?|5\s*years?|10\s*years?|regular|express|super\s*express|urgent|bank|a-?challan|delivery)\b|ফি(?:\s|$|[,।?])|খরচ|কত\s*টাকা|৪৮\s*পৃষ্ঠা|৬৪\s*পৃষ্ঠা|৫\s*বছর|১০\s*বছর|জরুরি|অতি\s*জরুরি|ব্যাংক|এ-?চালান/i,
+    requires: PASSPORT_QUERY,
+    unless: PASSPORT_BRIBE_EXCLUSION,
+    terms: 'epassport fee schedule 48 pages 64 pages regular express super express achallan bank delivery days',
+  },
+  {
+    concept: 'e-Passport application documents or reissue',
+    pattern: /\b(?:apply|application|online|how\s+to\s+(?:get|make|apply|renew)|documents?|papers?|requirements?|re-?issue|renew\w*|lost|minor|child|baby|kid|noc|go|3r|photo|kagoj\w*|kivabe\s*(?:korbo|pabo|banabo))\b|আবেদন|অনলাইন|কীভাবে\s*(?:করব|পাব|বানাব)|কিভাবে\s*(?:করব|পাব|বানাব)|কাগজপত্র|কী\s*লাগে|কি\s*লাগে|রি-?ইস্যু|রিনিউ|নবায়ন|হারানো|হারিয়ে|শিশু|বাচ্চা|অনাপত্তিসনদ/i,
+    requires: PASSPORT_QUERY,
+    unless: PASSPORT_BRIBE_EXCLUSION,
+    terms: 'epassport application required documents citizens charter nid brc achallan noc reissue lost gd',
+  },
+  {
+    concept: 'e-Passport helpline or grievance redress',
+    pattern: /\b(?:helpline|hotline|call\s*cent(?:er|re)|16445|grs|complain\w*|delay\w*)\b|হেল্পলাইন|হটলাইন|কল\s*সেন্টার|১৬৪৪৫|অভিযোগ|অনিক|বিলম্ব/i,
+    requires: PASSPORT_QUERY,
+    unless: PASSPORT_BRIBE_EXCLUSION,
+    terms: 'epassport helpline 16445 dip complaint grs focal point working days',
+  },
+  // Wave 1.5: Education Board certificates (JSC/JDC/SSC/HSC/marksheet/admit card), excluding exam-leak offences.
+  {
+    concept: 'education board certificate',
+    pattern: EDUCATION_BOARD_QUERY,
+    unless: EXAM_MALPRACTICE_EXCLUSION,
+    terms: 'intermediate secondary education ordinance 1961 board certificate section 18 39 regulations',
+  },
+  {
+    concept: 'education board certificate correction',
+    pattern: /\b(?:correct\w*|wrong|mistakes?|misspel\w*|spelt|spelled|fix|change|name|father|mother|date\s+of\s+birth|dob|songshodh\w*|shongshodh\w*|sangshodh\w*|vul|bhul|thik)\b|সংশোধন|ভুল|বানান|বাবার\s*নাম|মা(?:য়ে|য়ে)র\s*নাম|পিতার\s*নাম|মাতার\s*নাম|জন্ম\s*তারিখ|ঠিক\s*কর/i,
+    requires: EDUCATION_BOARD_QUERY,
+    unless: EXAM_MALPRACTICE_EXCLUSION,
+    terms: 'education board certificate correction regulations fees section 18 39 grant withdraw',
+  },
+  {
+    concept: 'education board duplicate or lost certificate',
+    pattern: /\b(?:duplicate|lost|burn\w*|burnt|damaged?|reissue|hariye\w*|harano|gd)\b|হারিয়ে|হারিয়ে|হারানো|দ্বিনকল|ডুপ্লিকেট|পুড়ে|নষ্ট|জিডি/i,
+    requires: EDUCATION_BOARD_QUERY,
+    unless: EXAM_MALPRACTICE_EXCLUSION,
+    terms: 'education board duplicate certificate grant regulations fees section 18 39',
+  },
+  {
+    concept: 'education board pandemic assessment 2021',
+    pattern: /\b(?:pandemic|epidemic|covid|auto\s*pass|without\s+exam\w*)\b|মহামারি|অতিমারি|পরীক্ষা\s*ছাড়াই|অটোপাস/i,
+    requires: EDUCATION_BOARD_QUERY,
+    terms: 'intermediate secondary education amendment act 2021 section 18 2a assessment certificate pandemic',
+  },
+  // Wave 1.6: name / date-of-birth mismatch across documents (decided by isCrossDocumentMismatch in applicable()).
+  {
+    concept: CROSS_DOC_CONCEPT,
+    pattern: CROSS_DOC_FIELD,
+    terms:
+      'different documents name age voter registration correction one time nid birth registration correction section 15 passport brc বিভিন্ন দলিলে বয়স নাম ভোটার রেজিস্ট্রেশন সংশোধন',
+  },
   {
     concept: 'lawyer after arrest',
     pattern: /\bright\s+to\s+(?:a\s+)?lawyer\b|আইনজীবীর\s*সাথে\s*দেখা/i,
@@ -395,11 +571,14 @@ export function lexiconTerms(text: string): string {
 }
 
 function applicable(text: string): LexiconRule[] {
+  const isPureEduBoard = isEducationBoardQuery(text) && !EXPLICIT_CIVIL_RECORD.test(text.normalize('NFC'));
   return RULES.filter((r) => {
+    if (isPureEduBoard && (r.pattern === CIVIL_REGISTRATION || r.requires === CIVIL_REGISTRATION)) return false;
     if (!r.pattern.test(text)) return false;
     if (r.unless?.test(text)) return false;
     if (r.requires && !r.requires.test(text)) return false;
     if (r.concept === 'violence by husband or in-laws') return FAMILY_ATTACKER.test(text);
+    if (r.concept === CROSS_DOC_CONCEPT) return isCrossDocumentMismatch(text);
     return true;
   });
 }
@@ -446,7 +625,7 @@ export function noticeAnswersDetails(provisionId: string, details: string[]): bo
 }
 
 /**
- * The section of the Births and Deaths Registration Act 2004 that answers a detail: s.15 is the correction
+ * The section of the Birth and Death Registration Act 2004 that answers a detail: s.15 is the correction
  * of a certificate, s.13 registration after the time limit. The generic civil-registration expansion names
  * every section (5, 8, 11, 13, 15, 21), so a correction question would otherwise rank s.15 level with them.
  */
@@ -479,6 +658,139 @@ export function civilRegistrationGloss(text: string): string {
   return CIVIL_GLOSS.filter(([re]) => re.test(text))
     .map(([, w]) => w)
     .join(' ');
+}
+
+/**
+ * Wave 1.3: practical details of an NID question (correction, required documents, lost/damaged reissue,
+ * online portal / helpline / fee). Official EC notices (act_nid_official_notices) answer those; Act 2010
+ * answers the rest.
+ */
+const NID_DETAIL: Record<string, string> = {
+  'NID information correction': 'correction',
+  'NID correction required documents': 'documents',
+  'NID lost or damaged reissue': 'lost',
+  'NID online portal / helpline / fee': 'online',
+  [CROSS_DOC_CONCEPT]: 'mismatch',
+};
+
+const NID_NOTICE_ANSWERS: Record<string, string[]> = {
+  // FAQ 9 in this notice says which document decides when names or ages differ (Wave 1.6).
+  'nid-ec-correction-documents': ['correction', 'documents', 'mismatch'],
+  'nid-ec-lost-reissue-faq': ['lost'],
+  'nid-ec-portal-services': ['online'],
+};
+
+const NID_SECTION_ANSWERS: Record<string, string[]> = {
+  'nid-8': ['correction'],
+  'nid-9': ['lost'],
+};
+
+/** The practical NID details the query asks about (empty when none). */
+export function nidDetails(text: string): string[] {
+  return applicable(text)
+    .map((r) => NID_DETAIL[r.concept])
+    .filter((d): d is string => Boolean(d));
+}
+
+/** Whether the official EC NID notice `provisionId` answers one of `details` (from nidDetails). */
+export function nidNoticeAnswersDetails(provisionId: string, details: string[]): boolean {
+  const answers = NID_NOTICE_ANSWERS[provisionId];
+  return !!answers && answers.some((d) => details.includes(d));
+}
+
+/** Whether an Act 2010 section (s.8 correction, s.9 lost/damaged reissue) directly answers one of `details`. */
+export function nidSectionAnswersDetails(provisionId: string, details: string[]): boolean {
+  const answers = NID_SECTION_ANSWERS[provisionId];
+  return !!answers && answers.some((d) => details.includes(d));
+}
+
+const NID_GLOSS: Array<[RegExp, string]> = [
+  [/\b(?:nid|nidw|voter\s*id|smart\s*card)\b/i, 'nid national identity এনআইডি'],
+  [/\b(?:songshodh|shongshodh|sangshodh)\w*|\b(?:vul|bhul|thik)\b/i, 'correction সংশোধন'],
+  [/\b(?:hariye|harano|nosto|lost|damaged|reissue|reprint)\w*\b|হারিয়ে|হারিয়ে|হারানো|নষ্ট|রিইস্যু/i, 'lost damaged reissue হারানো নষ্ট পুনঃমুদ্রণ'],
+];
+
+/** English/Bangla gloss for Banglish NID questions so procedure titles match cleanly. */
+export function nidGloss(text: string): string {
+  if (!isNidQuery(text)) return '';
+  const nfc = text.normalize('NFC');
+  return NID_GLOSS.filter(([re]) => re.test(nfc))
+    .map(([, w]) => w)
+    .join(' ');
+}
+
+/**
+ * Wave 1.4: practical details of an e-Passport / DIP question (fees/delivery, documents/reissue,
+ * helpline/GRS). Official DIP notices (act_dip_official_notices) answer those; Passport Order 1973
+ * answers statutory refusal, impounding, appeal, and offence questions.
+ */
+const PASSPORT_DETAIL: Record<string, string> = {
+  'e-Passport fee or delivery timeline': 'fee',
+  'e-Passport application documents or reissue': 'documents',
+  'e-Passport helpline or grievance redress': 'helpline',
+};
+
+const PASSPORT_NOTICE_ANSWERS: Record<string, string[]> = {
+  'passport-dip-fee-schedule': ['fee', 'documents'],
+  'passport-dip-citizens-charter': ['documents'],
+  'passport-dip-helpline-grs': ['helpline'],
+};
+
+const PASSPORT_SECTION_ANSWERS: Record<string, string[]> = {
+  'passport-5': ['documents'],
+};
+
+/** The practical e-Passport / DIP details the query asks about (empty when none). */
+export function passportDetails(text: string): string[] {
+  return applicable(text)
+    .map((r) => PASSPORT_DETAIL[r.concept])
+    .filter((d): d is string => Boolean(d));
+}
+
+/** Whether the official DIP notice `provisionId` answers one of `details` (from passportDetails). */
+export function passportNoticeAnswersDetails(provisionId: string, details: string[]): boolean {
+  const answers = PASSPORT_NOTICE_ANSWERS[provisionId];
+  return !!answers && answers.some((d) => details.includes(d));
+}
+
+/** Whether a Passport Order 1973 article directly answers one of `details`. */
+export function passportSectionAnswersDetails(provisionId: string, details: string[]): boolean {
+  const answers = PASSPORT_SECTION_ANSWERS[provisionId];
+  return !!answers && answers.some((d) => details.includes(d));
+}
+
+const PASSPORT_GLOSS: Array<[RegExp, string]> = [
+  [/\b(?:e-?passports?|passports?|dip)\b|ই-?পাসপোর্ট|পাসপোর্ট/i, 'epassport passport application ই-পাসপোর্ট আবেদন'],
+  [/\b(?:re-?issue|renew\w*|hariye|harano|lost)\b|রি-?ইস্যু|রিনিউ|নবায়ন|হারানো|হারিয়ে/i, 're-issue রি-ইস্যু'],
+];
+
+/** English/Bangla gloss for Banglish e-Passport questions so procedure titles match cleanly. */
+export function passportGloss(text: string): string {
+  if (!isPassportQuery(text)) return '';
+  const nfc = text.normalize('NFC');
+  return PASSPORT_GLOSS.filter(([re]) => re.test(nfc))
+    .map(([, w]) => w)
+    .join(' ');
+}
+
+const EDUCATION_BOARD_GLOSS: Array<[RegExp, string]> = [
+  [/\b(?:jsc|jdc|ssc|hsc|bise|board|mark\s*sheet|admit\s*card)\b|জেএসসি|এসএসসি|এইচএসসি|বোর্ড|মার্কশিট/i, 'education board certificate শিক্ষা বোর্ড সনদ'],
+  [/\b(?:songshodh|shongshodh|sangshodh|vul|bhul|thik|correct\w*|wrong|mistake|misspel\w*|name|father|mother|dob)\b|সংশোধন|ভুল|বানান|নাম|জন্মতারিখ/i, 'correction name date birth সংশোধন নাম জন্মতারিখ'],
+];
+
+/** English/Bangla gloss for Banglish Education Board questions so procedure titles match cleanly. */
+export function educationBoardGloss(text: string): string {
+  if (!isEducationBoardQuery(text)) return '';
+  const nfc = text.normalize('NFC');
+  return EDUCATION_BOARD_GLOSS.filter(([re]) => re.test(nfc))
+    .map(([, w]) => w)
+    .join(' ');
+}
+
+/** English/Bangla gloss for a cross-document mismatch question so the Wave 1.6 procedure title matches cleanly. */
+export function crossDocumentGloss(text: string): string {
+  if (!isCrossDocumentMismatch(text)) return '';
+  return 'mismatch document correct first অমিল কাগজ আগে সংশোধন name date birth নাম জন্মতারিখ';
 }
 
 /** For tests and review: which concepts a query triggers. */

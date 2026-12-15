@@ -1,0 +1,19 @@
+{
+  "schema": "mylaws-offline-bank-holdout/1",
+  "notes": [
+    "Sixth held-out set (Wave 1.5, 2026-12-14): rewordings for board_certificate_correction, written before running the matcher on them. They are never indexed.",
+    "The null cases are look-alike questions with no bank answer yet (university honours degree transcript spelling fix, trade licence renewal, warish heirship certificate): the matcher must stay below its threshold on them.",
+    "Same rules as holdouts 1–5."
+  ],
+  "cases": [
+    { "lang": "bn", "query": "এইচএসসি সনদে আমার জন্মতারিখ ভুল এসেছে, শিক্ষা বোর্ডে কীভাবে আবেদন করব", "intent": "board_certificate_correction" },
+    { "lang": "bn", "query": "জেএসসি অ্যাডমিট কার্ড ও বোর্ড সার্টিফিকেটে বাবার নাম সংশোধন করতে চাই", "intent": "board_certificate_correction" },
+    { "lang": "banglish", "query": "amar hsc board sonod e nijer namer banan vul ase thik korbo kivabe", "intent": "board_certificate_correction" },
+    { "lang": "banglish", "query": "jsc marksheet e babar nam vul dhaka board e songshodhon korar niyom ki", "intent": "board_certificate_correction" },
+    { "lang": "en", "query": "how can I fix my father's misspelled name on my SSC board certificate", "intent": "board_certificate_correction" },
+    { "lang": "en", "query": "wrong date of birth on my JSC and HSC marksheets, how to apply to the education board", "intent": "board_certificate_correction" },
+    { "lang": "en", "query": "my university honours degree transcript has a typo, how do I get a replacement from the registrar", "intent": null },
+    { "lang": "bn", "query": "সিটি কর্পোরেশন থেকে ট্রেড লাইসেন্স নবায়ন করতে কী কী লাগে", "intent": null },
+    { "lang": "en", "query": "how do I obtain a warish heirship certificate from my union parishad", "intent": null }
+  ]
+}

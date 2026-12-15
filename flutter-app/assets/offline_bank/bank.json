@@ -1,7 +1,7 @@
 {
  "schema": "mylaws-offline-bank/1",
  "corpusVersion": "2026.12.06-tier14-official-text-pass5",
- "corpusHash": "4483bdcc9ad46144a1294c8bfa4a45636da8f3c04f369557d75f8bc3bac08e99",
+ "corpusHash": "d1e7fe249859026781576f117ee82fcca982d875007094bffa1328c74916e651",
  "reviewStatus": "pending human review",
  "notes": [
   "Verified offline answers written by the online pipeline (model + every validator, or its rule-based fallback), rechecked against the corpus with the grounding and meaning checks, partly hand-checked by the developer. Not reviewed by a lawyer: docs/offline_bank_review.csv is the list for that review.",
@@ -3010,6 +3010,7 @@
     "durniti r ovijog kothay",
     "jonmo nibondhon korte ghush chay",
     "Officials demand bribes for my passport",
+    "A government official wants a bribe for my application",
     "Where do I report corruption?",
     "The land office will not work without a bribe",
     "The union office wants a bribe for a birth certificate"
@@ -3241,6 +3242,330 @@
       "birth-death-11",
       "birth-death-13",
       "birth-death-fee-schedule"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "nid_correction",
+   "category": "rights",
+   "titles": {
+    "bn": "জাতীয় পরিচয়পত্রে (এনআইডি) নাম বা জন্ম তারিখ ভুল, কীভাবে সংশোধন করব?",
+    "en": "My NID card has a wrong name or date of birth. How do I correct it?"
+   },
+   "drafts": [
+    "nid_correction_statement"
+   ],
+   "phrases": [
+    "জাতীয় পরিচয়পত্রে (এনআইডি) নাম বা জন্ম তারিখ ভুল, কীভাবে সংশোধন করব?",
+    "My NID card has a wrong name or date of birth. How do I correct it?",
+    "এনআইডি কার্ডে বাবার নাম ভুল, কী কাগজপত্র লাগবে",
+    "ভোটার আইডিতে জন্ম তারিখ সংশোধন করতে চাই",
+    "নির্বাচন কমিশনের ভুলে এনআইডিতে ভুল হলে কি ফি লাগে?",
+    "এনআইডি সংশোধনের জন্য অনলাইন আবেদন ও হেল্পলাইন ১০৫",
+    "nid card e nam vul kivabe songshodhon korbo",
+    "voter id te babar nam bhul ki kagoj lagbe",
+    "nid te jonmo tarikh thik korbo kivabe",
+    "nid songshodhon online abedon",
+    "My name is misspelled on my national ID card",
+    "What documents do I need to correct my father's name on my NID?",
+    "Do I have to pay a fee if the Election Commission made a mistake on my NID?"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "আপনার এনআইডিতে নাম বা জন্ম তারিখ ভুল এসেছে, এটা ঠিক করতে চান।",
+     "answer": "আপনি অনলাইনে বা উপজেলা/থানা নির্বাচন অফিসে সংশোধনের আবেদন করতে পারবেন। জাতীয় পরিচয় নিবন্ধন আইন, 2010-এর ধারা 8 বলছে, আপনার প্রয়োজনে সংশোধনে নির্ধারিত ফি লাগবে, কিন্তু নির্বাচন কমিশনের ভুলে ভুল উঠলে বিনা ফিতে সংশোধন পাবেন। মনে রাখুন, একই তথ্য কেবল একবার যুক্তিযুক্ত কারণে সংশোধন করা যায়, তাই এসএসসি সনদ বা জন্ম সনদের মতো প্রমাণ নিয়ে আবেদন করুন। অসম্পূর্ণ আবেদন বাতিল হয়, তাই আবেদনের আগে সব কাগজ মিলিয়ে নিন।",
+     "checklist": [
+      "মিলিয়ে নিন কোন তথ্য ভুল ও সঠিক তথ্য কী হবে, কারণ একই তথ্য কেবল একবার সংশোধন করা যায়",
+      "সংগ্রহ করুন প্রমাণপত্রের সত্যায়িত কপি — এসএসসি সনদ থাকলে সেটি, না থাকলে পাসপোর্ট/জন্ম সনদ/ড্রাইভিং লাইসেন্স, আমূল নাম পরিবর্তন হলে ম্যাজিস্ট্রেট হলফনামা ও জাতীয় দৈনিকের বিজ্ঞপ্তি",
+      "সত্যায়ন করান সংসদ সদস্য, নির্বাচিত জনপ্রতিনিধি, গেজেটেড কর্মকর্তা বা স্কুল-কলেজ প্রধানের মাধ্যমে",
+      "আবেদন করুন services.nidw.gov.bd পোর্টালে সঠিক ধরনে, কমিশনের ভুল হলে বিনা ফিতে, নিজের প্রয়োজনে নির্ধারিত ফি দিয়ে"
+     ],
+     "sourceIds": [
+      "nid-8",
+      "nid-ec-correction-documents"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "You want to correct a wrong name or date of birth on your NID card.",
+     "answer": "You can apply online through the official Election Commission portal to fix mistakes on your card. Section 8 of the National Identity Registration Act, 2010 says that if the Election Commission made a typing or printing error, it must be corrected completely free of fee, while other data changes require a prescribed fee. Make sure to check all details carefully, as each piece of information can only be corrected once.",
+     "checklist": [
+      "Gather your supporting documents like your SSC certificate, birth registration, or passport and have copies attested by a gazetted officer, MP, or local representative.",
+      "Check the prescribed fee on the official portal services.nidw.gov.bd/nid-pub/fees if the error was not made by the Election Commission.",
+      "Submit your application online on the official portal services.nidw.gov.bd/nid-pub/ under the relevant correction type.",
+      "Keep your current NID photocopy, attested documents, and application receipt safely for any field inquiry or follow-up."
+     ],
+     "sourceIds": [
+      "nid-8",
+      "nid-ec-correction-documents",
+      "nid-ec-portal-services"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "nid_lost",
+   "category": "rights",
+   "titles": {
+    "bn": "জাতীয় পরিচয়পত্র (এনআইডি) হারিয়ে বা নষ্ট হয়ে গেছে, নতুন কার্ড (রিইস্যু) কীভাবে পাব?",
+    "en": "My NID card is lost or damaged. How do I get a reissued card?"
+   },
+   "drafts": [],
+   "phrases": [
+    "জাতীয় পরিচয়পত্র (এনআইডি) হারিয়ে বা নষ্ট হয়ে গেছে, নতুন কার্ড (রিইস্যু) কীভাবে পাব?",
+    "My NID card is lost or damaged. How do I get a reissued card?",
+    "এনআইডি কার্ড হারিয়ে গেছে, অনলাইনে রিইস্যু করব কীভাবে",
+    "স্মার্ট কার্ড নষ্ট হয়ে গেছে, পুনঃমুদ্রণের আবেদন কীভাবে করব",
+    "হারানো ভোটার আইডি কার্ড আবার তুলতে চাই",
+    "হারানো এনআইডি ও তথ্য সংশোধন কি একসাথে করা যায়?",
+    "nid card hariye gese notun card kivabe pabo",
+    "voter id hariye gese reissue korbo kivabe",
+    "nid nosto hoye gese online e download korbo kivabe",
+    "harano nid ar songshodhon ki eksathe kora jay",
+    "How do I apply online to reissue a lost NID card?",
+    "My national ID card is broken, how do I get it reissued?",
+    "Can I apply for a lost NID reissue and data correction at the same time?"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "আপনার জাতীয় পরিচয়পত্রটি হারিয়ে বা নষ্ট হয়ে গেছে এবং আপনি নতুন কার্ড পাওয়ার উপায় জানতে চাচ্ছেন।",
+     "answer": "জাতীয় পরিচয় নিবন্ধন আইন, 2010-এর ধারা 9 অনুযায়ী, এনআইডি হারিয়ে বা নষ্ট হয়ে গেলে নির্ধারিত পদ্ধতি ও ফি দিয়ে নতুন কার্ডের (রিইস্যু) জন্য আবেদন করা যায়। আবেদন অনুমোদিত হলে নির্বাচন কমিশন নতুন কার্ড বা এর ডিজিটাল কপি প্রদান করবে। তবে মনে রাখবেন, হারানো কার্ড তোলা এবং তথ্য সংশোধন একসাথে করা যায় না—আগে হারানো কার্ড তুলতে হবে, পরে সংশোধনের আবেদন করতে হবে।",
+     "checklist": [
+      "নির্বাচন কমিশনের অফিসিয়াল পোর্টাল services.nidw.gov.bd-এ প্রবেশ করে পুনরায় মুদ্রণের (রিইস্যু) জন্য অনলাইনে আবেদন করুন",
+      "জাতীয় পরিচয় নিবন্ধন আইন, 2010-এর ধারা 9 অনুযায়ী নির্ধারিত ফি জমা দিন; বর্তমান ফি জানতে ওয়েবসাইটে দেখে নিন",
+      "আবেদন অনুমোদিত হওয়ার পর মোবাইল বা ই-মেইলে আসা বার্তার পর অনলাইন থেকে এনআইডি কার্ডের কপি ডাউনলোড করে নিন",
+      "তথ্য সংশোধনের প্রয়োজন থাকলে হারানো কার্ড তোলার পরে আলাদাভাবে সংশোধনের জন্য আবেদন করুন",
+      "ভবিষ্যতের জন্য আবেদনের রসিদ ও ডাউনলোড করা কপিটি সংগ্রহে রাখুন"
+     ],
+     "sourceIds": [
+      "nid-9",
+      "nid-ec-lost-reissue-faq"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "Your National Identity Card is lost or damaged and you need a replacement.",
+     "answer": "You can get a reissued NID card by applying online through the Election Commission portal. Section 9 of the National Identity Registration Act, 2010 says that if an NID card is lost or damaged, you may apply for a new card by paying the prescribed fee. Please note that lost reissue and data correction cannot be done at the same time; you must recover the lost card first before applying for any corrections.",
+     "checklist": [
+      "Go to the official Election Commission portal at https://services.nidw.gov.bd/nid-pub/ to apply online for a reprint or reissue.",
+      "Pay the prescribed fee as required under Section 9 of the National Identity Registration Act, 2010, checking the current amount on the portal.",
+      "Wait for the application approval message to arrive on your mobile phone or email.",
+      "Download the copy of your NID card directly from the online portal after approval.",
+      "Apply separately for any data correction later, as lost reissue and corrections cannot be combined."
+     ],
+     "sourceIds": [
+      "nid-9",
+      "nid-ec-lost-reissue-faq"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "epassport",
+   "category": "rights",
+   "titles": {
+    "bn": "ই-পাসপোর্ট করার নিয়ম, প্রয়োজনীয় কাগজপত্র ও ফি কত?",
+    "en": "How do I apply for an e-Passport in Bangladesh, what documents are needed, and what is the fee?"
+   },
+   "drafts": [],
+   "phrases": [
+    "ই-পাসপোর্ট করার নিয়ম, প্রয়োজনীয় কাগজপত্র ও ফি কত?",
+    "How do I apply for an e-Passport in Bangladesh, what documents are needed, and what is the fee?",
+    "ই-পাসপোর্ট করতে কী কী কাগজপত্র লাগে",
+    "৪৮ পৃষ্ঠা ও ৬৪ পৃষ্ঠা ই-পাসপোর্টের ফি কত",
+    "পাসপোর্ট রিনিউ বা রি-ইস্যু করার নিয়ম কী",
+    "শিশুর ই-পাসপোর্ট করতে কী লাগে ও হেল্পলাইন ১৬৪৪৫",
+    "epassport korte ki ki kagoj lage",
+    "passport er fee koto 5 bochor 10 bochor",
+    "passport renew ba reissue kivabe korbo",
+    "bacchar e-passport korte ki lage",
+    "What documents are required for a new e-Passport?",
+    "What is the fee for a 48-page or 64-page e-Passport?",
+    "How do I renew or reissue my Bangladesh passport?"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "আপনি নতুন ই-পাসপোর্ট করতে কী নিয়ম, কী কাগজ আর কত ফি লাগবে জানতে চাইছেন।",
+     "answer": "অনলাইনে বা PDF ফরম পূরণ করে আপনার বসবাসের এলাকার পাসপোর্ট অফিসে জমা দিতে হয়, হাতে লেখা আবেদন নেওয়া হয় না। বাংলাদেশ পাসপোর্ট আদেশ, 1973-এর অনুচ্ছেদ 5 বলছে নির্ধারিত ফরম ও ফি দিয়ে আবেদন করতে হবে। 20 বছরের বেশি হলে NID, 18 বছরের কম হলে ডিজিটাল জন্ম সনদ ও বাবা/মায়ের NID এবং ফির এ-চালান কপি লাগে। ফি যেমন 48 পৃষ্ঠা 5 বছর সাধারণ 4025 টাকা 21 দিনে, জরুরি 6325 টাকা 10 দিনে।",
+     "checklist": [
+      "epassport.gov.bd থেকে অনলাইনে বা PDF-এ আবেদন ফরম পূরণ করে 1 কপি প্রিন্ট নিন",
+      "48 বা 64 পৃষ্ঠা, 5 বা 10 বছর ও সাধারণ/জরুরি বেছে অনলাইনে বা 6টি নির্ধারিত ব্যাংকে ফি দিয়ে এ-চালান কপি নিন",
+      "মূল NID বা BRC, 6 বছরের নিচে হলে 3R ছবি, সরকারি চাকরিজীবী হলে ওয়েবসাইটে আপলোড করা NOC/GO তৈরি রাখুন",
+      "বিভাগীয় বা আঞ্চলিক পাসপোর্ট অফিসে মূল NID/BRC দেখিয়ে আবেদন জমা দিয়ে ডেলিভারি স্লিপ সংরক্ষণ করুন"
+     ],
+     "sourceIds": [
+      "passport-dip-citizens-charter",
+      "passport-dip-fee-schedule",
+      "passport-5"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "Sorting out a first e-Passport with the right papers and fee can feel confusing.",
+     "answer": "You apply online or as a filled PDF form, handwritten forms are not accepted, then submit at the passport office for your living area. Article 5 of the Bangladesh Passport Order, 1973 says an application needs the set form and fee, then the authority issues it after inquiry. Bring your NID original if over 20, digital birth certificate plus parents NID if under 18, or either if 18 to 20, plus payment receipt. For a common 48-page 5-year passport the fee is 4025 for Regular within 21 days, 6325 for Express within 10 days, and 8625 for Super Express within 2 days.",
+     "checklist": [
+      "Fill the e-Passport form online at epassport.gov.bd or offline as PDF, handwritten is not accepted",
+      "Pay the auto-calculated fee online or at One, Premier, Sonali, Trust, Bank Asia or Dhaka Bank and keep the A-Challan receipt",
+      "Prepare original NID or digital birth certificate for checking, plus NOC uploaded on office website if you are government staff",
+      "Submit at your Divisional Passport and Visa Office or Regional Passport Office and keep copies of application and delivery slip"
+     ],
+     "sourceIds": [
+      "passport-dip-citizens-charter",
+      "passport-dip-fee-schedule",
+      "passport-5"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "board_certificate_correction",
+   "category": "rights",
+   "titles": {
+    "bn": "আমার এসএসসি সার্টিফিকেটে বাবার নামের বানান ভুল হয়েছে, বোর্ড থেকে কীভাবে সংশোধন করব এবং কী কী কাগজ লাগবে?",
+    "en": "My father's name is spelled wrong on my JSC, SSC, or HSC board certificate—how do I apply to the education board to correct it?"
+   },
+   "drafts": [
+    "board_certificate_correction"
+   ],
+   "phrases": [
+    "আমার এসএসসি সার্টিফিকেটে বাবার নামের বানান ভুল হয়েছে, বোর্ড থেকে কীভাবে সংশোধন করব এবং কী কী কাগজ লাগবে?",
+    "My father's name is spelled wrong on my JSC, SSC, or HSC board certificate—how do I apply to the education board to correct it?",
+    "জেএসসি এসএসসি বা এইচএসসি সনদে বাবার বা মায়ের নাম ভুল এসেছে কীভাবে সংশোধন করব",
+    "শিক্ষা বোর্ডের সার্টিফিকেটে নিজের নাম ও জন্মতারিখ সংশোধনের নিয়ম কী",
+    "এসএসসি মার্কশিট ও অ্যাডমিট কার্ডে নামের বানান ভুল ঠিক করব কীভাবে",
+    "ঢাকা শিক্ষা বোর্ড থেকে সনদ সংশোধনের আবেদন করার আইনি ভিত্তি কী",
+    "amar jsc ssc ar hsc certificate e babar nam bhul ache board theke kivabe thik korbo",
+    "ssc hsc marksheet e mayer nam vul songshodhon korbo kivabe",
+    "education board certificate e date of birth vul ase ki korbo",
+    "admit card ar board sonod e namer banan vul",
+    "How do I correct my mother's name or date of birth on an HSC board certificate in Bangladesh?",
+    "My name is misspelled on my SSC certificate and marksheet—how do I fix it with the education board?",
+    "How do I correct an error on my JSC or SSC admit card and board certificate?"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "আপনার এসএসসি সার্টিফিকেটে বাবার নামের বানান ভুল হওয়ায় নিশ্চয়ই দুশ্চিন্তা হচ্ছে।",
+     "answer": "আপনাকে সনদটি যে বোর্ড দিয়েছে, সংশোধনের আবেদন সেই বোর্ডেই করতে হবে, সাধারণত নিজ স্কুলের প্রধানের মাধ্যমে। ইন্টারমিডিয়েট অ্যান্ড সেকেন্ডারি এডুকেশন অর্ডিন্যান্স, 1961-এর ধারা 18 বলছে পরীক্ষা, ফল ও সনদ দেওয়া বা প্রত্যাহারের ক্ষমতা বোর্ডের, আর ধারা 3 ও 39 বলছে প্রতিটি বোর্ড নিজ এলাকার জন্য প্রবিধান করে নিয়ম ও ফি ঠিক করে। তাই সঠিক কাগজপত্র ও ফির তালিকা অনুমান না করে সংশ্লিষ্ট বোর্ডের অফিসিয়াল পোর্টাল বা স্কুল থেকে জেনে নিন।",
+     "checklist": [
+      "চিহ্নিত করুন সনদটি কোন বোর্ড দিয়েছে — ঢাকা, রাজশাহী, কুমিল্লা বা অন্য কোন বোর্ড",
+      "লিখে রাখুন পরীক্ষার নাম, পাসের সন, রোল ও রেজিস্ট্রেশন নম্বর, ভুল বানান ও সঠিক বানান",
+      "যান নিজ স্কুলের প্রধানের কাছে এবং বোর্ডের বর্তমান আবেদন মাধ্যম ও কাগজপত্রের তালিকা জেনে নিন",
+      "দেখুন সংশ্লিষ্ট বোর্ডের অফিসিয়াল পোর্টালের সংশোধন সংক্রান্ত প্রবিধান ও নির্দেশনা",
+      "জমা দিন আবেদন নির্ধারিত মাধ্যমে এবং সব রসিদ ও ফটোকপি যত্নে রাখুন"
+     ],
+     "sourceIds": [
+      "edu-board-1961-3-3a",
+      "edu-board-1961-18",
+      "edu-board-1961-39"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "You want to know how to correct your father's name on your JSC, SSC, or HSC board certificate.",
+     "answer": "To correct your father's name, you must apply directly to the specific Education Board that issued your certificate. Section 18 of the Intermediate and Secondary Education Ordinance, 1961 gives the issuing Education Board the statutory power to grant and withdraw certificates. Furthermore, Section 39 of the Ordinance allows each Board to set its own regulations, required documents, and fees with government approval. Always confirm the exact process, required papers, and fees directly with your issuing Board or your school office before applying.",
+     "checklist": [
+      "Identify the specific regional Education Board that issued your certificate, as each Board manages its own jurisdiction under Sections 3 and 3A of the 1961 Ordinance.",
+      "Check the issuing Board's current regulations, required documents, time limits, and fee schedule via the Board's portal or through your school or college head, as permitted under Section 39.",
+      "Prepare a written statement showing your exam name, passing year, roll and registration numbers, the wrong name entry, and the correct name you want.",
+      "Confirm the submission channel and fee payment method with your school head or the Board's Controller of Examinations office, and keep all photocopies and receipts safe."
+     ],
+     "sourceIds": [
+      "edu-board-1961-3-3a",
+      "edu-board-1961-18",
+      "edu-board-1961-39"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "cross_document_mismatch",
+   "category": "rights",
+   "titles": {
+    "bn": "আমার জন্ম সনদ, এসএসসি সনদ, এনআইডি ও পাসপোর্টে নাম বা জন্মতারিখ আলাদা, কোন কাগজ আগে সংশোধন করব?",
+    "en": "My name or date of birth is different on my birth certificate, SSC certificate, NID and passport—which document should I correct first?"
+   },
+   "drafts": [
+    "board_certificate_correction",
+    "birth_registration_correction",
+    "nid_correction_statement"
+   ],
+   "phrases": [
+    "আমার জন্ম সনদ, এসএসসি সনদ, এনআইডি ও পাসপোর্টে নাম বা জন্মতারিখ আলাদা, কোন কাগজ আগে সংশোধন করব?",
+    "My name or date of birth is different on my birth certificate, SSC certificate, NID and passport—which document should I correct first?",
+    "এনআইডি আর এসএসসি সার্টিফিকেটে নামের বানান অমিল, কোনটা আগে ঠিক করব",
+    "জন্ম নিবন্ধন ও এনআইডিতে জন্মতারিখ এক না, কোনটা সংশোধন করতে হবে",
+    "বিভিন্ন কাগজে বাবার নাম ভিন্ন ভিন্ন লেখা, কোন ক্রমে সংশোধন করব",
+    "দুই কাগজে দুই নাম, পাসপোর্ট করার আগে কী করব",
+    "nid ar ssc certificate e namer banan mil nai konta age thik korbo",
+    "jonmo sonod ar nid te date of birth alada, ki korbo",
+    "passport ar nid e babar nam vinno, kon document age songshodhon korbo",
+    "shob kagoje amar nam ek na, kivabe thik korbo",
+    "name mismatch between my NID and SSC certificate, which one do I fix first",
+    "my date of birth is different on my birth certificate and NID, what should I do",
+    "my father's name doesn't match across my passport, NID and board certificates"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "আপনার জন্ম সনদ, এসএসসি সনদ, এনআইডি ও পাসপোর্টে নাম বা জন্মতারিখ মিলছে না বলে আপনি দুশ্চিন্তায় আছেন।",
+     "answer": "সব কাগজ একসাথে নয়, প্রমাণের ক্রমে সংশোধন করুন। নির্বাচন কমিশন নাম ও জন্মতারিখ সংশোধনে এসএসসি বা সমমান সনদকেই প্রধান প্রমাণ ধরে, তাই এসএসসি সনদেই ভুল থাকলে আগে ইস্যুকারী শিক্ষা বোর্ডে তা ঠিক করুন। এসএসসি সনদ না থাকলে আগে জন্ম সনদ ঠিক করুন: জন্ম ও মৃত্যু নিবন্ধন আইন, 2004-এর ধারা 15 অনুযায়ী সনদ পাওয়ার 90 দিনের মধ্যে আবেদন করলে নিবন্ধক 30 কার্যদিবসের মধ্যে নিষ্পত্তি করবেন। প্রমাণের কাগজ চূড়ান্ত হলে তবেই এনআইডি সংশোধন করুন, কারণ এক তথ্য শুধু একবার সংশোধন করা যায়। পাসপোর্ট সবশেষে করুন।",
+     "checklist": [
+      "সব কাগজ পাশাপাশি রেখে লিখুন প্রতিটিতে নাম, পিতা-মাতার নাম ও জন্মতারিখ কী আছে এবং কোনটি সঠিক",
+      "এসএসসি সনদে ভুল থাকলে আগে সেই বোর্ডে ও স্কুল বা কলেজ প্রধানের মাধ্যমে সংশোধনের নিয়ম জেনে আবেদন করুন",
+      "জন্ম সনদে ভুল থাকলে ফিসহ নিবন্ধকের কাছে আবেদন করুন, জন্মতারিখের জন্য 100 টাকা, অন্য তথ্যের জন্য 50 টাকা",
+      "প্রমাণের কাগজ চূড়ান্ত হলে হুবহু সেই বানানে এনআইডি সংশোধন করুন, কমিশনের ভুল হলে বিনা ফিতে হবে",
+      "এনআইডি বা জন্ম সনদ ঠিক হওয়ার পর পরিবর্তিত তথ্য দিয়ে পাসপোর্ট রি-ইস্যুর জন্য পাসপোর্ট অফিসে যান"
+     ],
+     "sourceIds": [
+      "nid-ec-correction-documents",
+      "nid-8",
+      "birth-death-15",
+      "birth-death-fee-schedule",
+      "edu-board-1961-3-3a"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "You have different name spellings or birth dates on your birth certificate, SSC certificate, NID and passport.",
+     "answer": "Fix them in proof order, not all at once. The SSC certificate is the main proof for your NID name and birth date, so if the SSC itself is wrong, correct it first at the Board that issued it. If you have no SSC, correct the birth certificate first, because you will use it as proof. Section 15 of the Birth and Death Registration Act 2004 lets the Registrar correct errors. Correct the NID only after that proof is final, because each item can be corrected only once. Section 8 of the National Identity Registration Act 2010 covers this correction. Do the passport last, because it is made from your final NID or birth certificate.",
+     "checklist": [
+      "Lay all four documents together and write down exactly how each shows your name, parents names and birth date, then decide which version is correct.",
+      "If the SSC certificate is wrong, apply to the Education Board that issued it, through your school head, before touching NID.",
+      "If the birth certificate is wrong, apply to the Registrar at Union, Paurashava or City Corporation with fee and proof.",
+      "Apply for NID correction with the final SSC or birth certificate, using exactly the same spelling and date.",
+      "Apply for passport re-issue last, showing the original corrected NID or birth certificate and previous passport."
+     ],
+     "sourceIds": [
+      "nid-ec-correction-documents",
+      "nid-8",
+      "birth-death-15",
+      "edu-board-1961-3-3a",
+      "passport-dip-citizens-charter"
      ],
      "origin": "online_meta",
      "handChecked": true,

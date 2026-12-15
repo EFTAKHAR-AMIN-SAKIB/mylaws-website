@@ -37,8 +37,23 @@ void main() {
   // visa/abroad then became a weak concept. Both sets are therefore seen now; PROGRESS.md reports the first runs.
   // offline_bank_holdout3.json (Wave 1.2: birth/death registration) was written before the matcher ran on it. Its
   // first run: 11/12 top-1, no wrong category, no no-answer question above the threshold; the miss (a late birth
-  // registration question matched birth_certificate_correction) was left as it is, untuned.
-  for (final file in ['offline_bank_holdout.json', 'offline_bank_holdout2.json', 'offline_bank_holdout3.json']) {
+  // registration question matched birth_certificate_correction) was left as it is, untuned. In Wave 1.3 its
+  // NID correction case moved from null to nid_correction.
+  // offline_bank_holdout4.json (Wave 1.3: NID correction & lost reissue) was written before the matcher ran on it.
+  // In Wave 1.4 its e-passport fee case moved from null to epassport.
+  // offline_bank_holdout5.json (Wave 1.4: e-Passport procedure & fees) was written before the matcher ran on it.
+  // In Wave 1.5 the SSC/HSC board-certificate cases in holdouts 3–5 moved from null to board_certificate_correction.
+  // offline_bank_holdout6.json (Wave 1.5: Education Board certificate correction) was written before running the matcher.
+  // offline_bank_holdout7.json (Wave 1.6: name / date-of-birth mismatch across documents) was written before running the matcher.
+  for (final file in [
+    'offline_bank_holdout.json',
+    'offline_bank_holdout2.json',
+    'offline_bank_holdout3.json',
+    'offline_bank_holdout4.json',
+    'offline_bank_holdout5.json',
+    'offline_bank_holdout6.json',
+    'offline_bank_holdout7.json',
+  ]) {
     final holdout = cases(file);
     test('$file: top-1 >= 85%, no wrong-category match above the threshold', () {
       var withIntent = 0, top1 = 0, answered = 0, wrongCatAbove = 0, nullAbove = 0;

@@ -122,7 +122,8 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
     const corrections = {
       DocumentType.board_certificate_correction,
       DocumentType.birth_registration_correction,
-      DocumentType.nid_correction,
+      DocumentType.nid_correction_statement,
+      DocumentType.affidavit_name_correction,
     };
     if (corrections.contains(type)) {
       return key == 'attachments' || type.requiredFieldKeys.contains(key);

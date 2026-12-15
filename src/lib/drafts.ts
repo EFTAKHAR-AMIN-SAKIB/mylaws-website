@@ -140,7 +140,7 @@ export const DRAFT_CATALOG: DraftTypeMetadata[] = [
     shortDescEn: 'Urgent bail application under Sections 496/497 CrPC before Magistrate Court.',
   },
   {
-    // Wave 1.2. Basis: Births and Deaths Registration Act 2004 s.15 (corpus: birth-death-15) and the
+    // Wave 1.2. Basis: Birth and Death Registration Act 2004 s.15 (corpus: birth-death-15) and the
     // procedure proc_birth_certificate_correction. No fee amount or deadline here: the procedure carries
     // them from the corpus (ORGBDR fee schedule, s.15).
     id: 'birth_registration_correction',
@@ -150,9 +150,53 @@ export const DRAFT_CATALOG: DraftTypeMetadata[] = [
     categoryLabelBn: 'জন্ম নিবন্ধন',
     categoryLabelEn: 'Birth Registration',
     recipientDefaultBn: 'নিবন্ধক, জন্ম ও মৃত্যু নিবন্ধন (ইউনিয়ন পরিষদ চেয়ারম্যান / পৌরসভা মেয়র / সিটি কর্পোরেশনের দায়িত্বপ্রাপ্ত কর্মকর্তা)',
-    recipientDefaultEn: 'Registrar of Births and Deaths (Union Parishad Chairman / Pourashava Mayor / City Corporation officer)',
+    recipientDefaultEn: 'Registrar, Birth and Death Registration (Union Parishad Chairman / Pourashava Mayor / City Corporation officer)',
     shortDescBn: 'জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪-এর ধারা ১৫ অনুযায়ী নিবন্ধকের কাছে জন্ম সনদের ভুল তথ্য সংশোধনের আবেদন।',
-    shortDescEn: 'Application to the registrar to correct a birth certificate under Section 15 of the Births and Deaths Registration Act, 2004.',
+    shortDescEn: 'Application to the registrar to correct a birth certificate under Section 15 of the Birth and Death Registration Act, 2004.',
+  },
+  {
+    // Wave 1.3. Basis: National Identity Registration Act 2010 s.8 (corpus: nid-8) and proc_nid_correction.
+    // No fee amount or deadline is hardcoded here (EC fee schedule is checked on services.nidw.gov.bd/nid-pub/fees;
+    // Commission recording errors are free under s.8(খ)).
+    id: 'nid_correction_statement',
+    titleBn: 'জাতীয় পরিচয়পত্রের (এনআইডি) তথ্য সংশোধনের আবেদন',
+    titleEn: 'Application to Correct National ID (NID) Information',
+    category: 'admin',
+    categoryLabelBn: 'নির্বাচন কমিশন',
+    categoryLabelEn: 'Election Commission',
+    recipientDefaultBn: 'উপজেলা / থানা নির্বাচন কর্মকর্তা, [উপজেলা বা থানার নাম]',
+    recipientDefaultEn: 'Upazila / Thana Election Officer, [upazila or thana]',
+    shortDescBn: 'জাতীয় পরিচয় নিবন্ধন আইন, ২০১০-এর ধারা ৮ অনুযায়ী নির্বাচন কর্মকর্তার কাছে এনআইডির ভুল তথ্য সংশোধনের আবেদন।',
+    shortDescEn: 'Application to the Election Officer to correct National ID (NID) information under Section 8 of the National Identity Registration Act, 2010.',
+  },
+  {
+    // Wave 1.5. Basis: Intermediate and Secondary Education Ordinance 1961 ss.18 & 39 (corpus: edu-board-1961-18,
+    // edu-board-1961-39) and proc_board_certificate_correction. No unsourced fee amount, document rule, or
+    // deadline is hardcoded here (board regulations and Sonali Sheba fees are checked on the issuing board portal).
+    id: 'board_certificate_correction',
+    titleBn: 'পরীক্ষার সনদ ও রেজিস্ট্রেশন কার্ডে ভুল তথ্য সংশোধনের আবেদন',
+    titleEn: 'Application to Correct an Exam Certificate / Registration Card',
+    category: 'admin',
+    categoryLabelBn: 'শিক্ষা বোর্ড',
+    categoryLabelEn: 'Education Board',
+    recipientDefaultBn: 'পরীক্ষা নিয়ন্ত্রক, মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, [বোর্ডের নাম] (নিজ স্কুল/কলেজ প্রধানের মাধ্যমে)',
+    recipientDefaultEn: 'Controller of Examinations, [name] Education Board (through Head of School/College)',
+    shortDescBn: 'ইন্টারমিডিয়েট অ্যান্ড সেকেন্ডারি এডুকেশন অর্ডিন্যান্স, ১৯৬১-এর ধারা ১৮ ও ৩৯ এবং সংশ্লিষ্ট বোর্ডের প্রবিধান অনুযায়ী নাম, পিতা-মাতার নাম বা জন্মতারিখ সংশোধনের আবেদন। বোর্ডের ওয়েবসাইটে বর্তমান ফরম ও ফি দেখে নিন।',
+    shortDescEn: "Application through your school or college head to the Controller of Examinations under ss. 18 & 39 of the Intermediate and Secondary Education Ordinance, 1961 to correct a name, parent's name, or date of birth. Check your issuing board's portal for current forms and fees.",
+  },
+  {
+    // Wave 1.5. Practice-based sample format ONLY (Notary Public / First Class Magistrate).
+    // Explicitly marked as format only; ZERO hardcoded stamp values, fees, or deadlines.
+    id: 'affidavit_name_correction',
+    titleBn: 'নাম বা তথ্যের বানান সংশোধনের হলফনামা (কেবল নমুনা ফরম্যাট)',
+    titleEn: 'Affidavit for Name / Entry Correction (Format Only)',
+    category: 'admin',
+    categoryLabelBn: 'হলফনামা (নমুনা ফরম্যাট)',
+    categoryLabelEn: 'Affidavit (Format Only)',
+    recipientDefaultBn: 'নোটারি পাবলিক / প্রথম শ্রেণির ম্যাজিস্ট্রেট, [জেলা/আদালতের নাম] (কেবল নমুনা ফরম্যাট)',
+    recipientDefaultEn: 'Notary Public / First Class Magistrate, [District / Court] (Format Only)',
+    shortDescBn: 'কেবল প্রচলিত চর্চাভিত্তিক নমুনা ফরম্যাট (সংবিধিবদ্ধ আইনি ধারা নয়)। কোনো স্ট্যাম্প মূল্য, ফি বা সময়সীমা এখানে নির্ধারিত নেই—সম্পাদনের আগে নোটারি পাবলিক, ম্যাজিস্ট্রেট আদালত বা সংশ্লিষ্ট দপ্তরে প্রযোজ্য শর্ত যাচাই করুন।',
+    shortDescEn: 'Practice-based sample format only (not a statutory form). No stamp duty, fee, or deadline is hardcoded—verify current execution and acceptance rules with a Notary Public, First Class Magistrate, or the receiving office.',
   },
 ];
 
@@ -173,7 +217,8 @@ export const draftFieldLabels: Record<string, string> = {
   chronology: 'ঘটনা বা বিরোধের পূর্ণ বিবরণ / Detailed Facts & Grievance',
   assistance: 'প্রার্থিত প্রতিকার বা সুরক্ষা আদেশ / Relief or Order Prayed For',
   attachments: 'সংযুক্ত নথিপত্র / List of Attachments',
-  documentDetails: 'জন্ম নিবন্ধনের বিবরণ (১৭ অঙ্কের নিবন্ধন নম্বর, নিবন্ধনের স্থান) / Birth Registration Details',
+  institution: 'শিক্ষাপ্রতিষ্ঠানের নাম ও ঠিকানা / School or College Name & Address',
+  documentDetails: 'নথির বিবরণ (পরীক্ষা, সাল, বোর্ড, রোল/রেজিস্ট্রেশন বা নিবন্ধন / এনআইডি নম্বর) / Document Details (Exam, Year, Board, Roll/Reg or Registration/NID No.)',
   wrongEntry: 'ভুল তথ্য (সনদে যেভাবে লেখা আছে) / Wrong Entry (as written)',
   correctEntry: 'সঠিক তথ্য (যেভাবে হওয়া উচিত) / Correct Entry',
   applicationDate: 'আবেদনের তারিখ / Application Date',
@@ -201,7 +246,11 @@ export function getRequiredFields(type: DocumentType): string[] {
       return [...common, 'role', 'period', 'amount'];
     case 'dncrp':
       return [...common, 'respondent', 'amount'];
+    case 'board_certificate_correction':
+      return ['name', 'contact', 'address', 'recipient', 'institution', 'documentDetails', 'wrongEntry', 'correctEntry', 'chronology', 'applicationDate'];
     case 'birth_registration_correction':
+    case 'nid_correction_statement':
+    case 'affidavit_name_correction':
       return ['name', 'contact', 'address', 'recipient', 'documentDetails', 'wrongEntry', 'correctEntry', 'chronology', 'applicationDate'];
     case 'gd':
     default:
@@ -225,14 +274,55 @@ export function getDefaultRecipient(type: DocumentType): string {
  */
 export function detectDraftType(stepOrQueryText: string, issueTitle?: string): DocumentType | undefined {
   const text = `${stepOrQueryText} ${issueTitle || ''}`.toLowerCase();
+  const nfcText = text.normalize('NFC');
+  const correctionWord =
+    /সংশোধন|ভুল|বানান|শুদ্ধ|হালনাগাদ|পরিবর্তন|মিল\s*নেই|একই\s*ব্যক্তি|এক\s*ও\s*অভিন্ন|\b(?:correct\w*|wrong|mistake\w*|error|mismatch\w*|misspel\w*|spelt|spelled|same\s+person|fix|songshodh\w*|shongshodh\w*|sangshodh\w*|vul|bhul|thik)\b/u;
+  const lostOrStolen = /হারিয়ে|হারানো|চুরি|ছিনতাই|দ্বিনকল|ডুপ্লিকেট|\b(?:lost|stolen|theft|snatch\w*|duplicate|hariye\w*|harano)\b/u;
 
-  // 0. Birth registration correction (Births and Deaths Registration Act 2004 s.15): the birth record and a
+  // 00. Explicit request for a name-correction affidavit format (Notary Public / First Class Magistrate)
+  if (
+    /হলফনামা|এফিডেভিট|\baffidavit\b/u.test(nfcText) &&
+    correctionWord.test(nfcText) &&
+    /ফরম্যাট|নমুনা|খসড়া|খসড়া|লিখব|তৈরি|বানা|\b(?:format|sample|template|draft|write|prepare)\b/u.test(nfcText)
+  ) {
+    return 'affidavit_name_correction';
+  }
+
+  // 0a. Education Board certificate correction (Ordinance 1961 ss. 18 & 39): JSC/JDC/SSC/HSC/marksheet/admit card
+  // plus a correction word (excluding lost/duplicate requests).
+  if (
+    /এসএসসি|এইচএসসি|জেএসসি|জেডিসি|দাখিল\s*(?:পরীক্ষা|সনদ|সার্টিফিকেট|মার্কশিট|বোর্ড|ও\s*আলিম)|আলিম\s*(?:পরীক্ষা|সনদ|সার্টিফিকেট|মার্কশিট|বোর্ড)|শিক্ষা\s*বোর্ড|বোর্ড\s*(?:সনদ|সার্টিফিকেট)|মার্কশিট|রেজিস্ট্রেশন\s*কার্ড|অ্যাডমিট\s*কার্ড|এডমিট\s*কার্ড|পরীক্ষার\s*সনদ|\b(?:ssc|hsc|jsc|jdc|dakhil|alim|bise|education\s+board|board\s+certificate|mark\s*sheet|admit\s+card|exam\w*\s+certificate|academic\s+certificate)\b/u.test(nfcText) &&
+    correctionWord.test(nfcText) &&
+    !lostOrStolen.test(nfcText)
+  ) {
+    return 'board_certificate_correction';
+  }
+
+  // 0. Birth registration correction (Birth and Death Registration Act 2004 s.15): the birth record and a
   // correction word, as in the app (draft_context.dart).
   if (
-    /জন্ম\s*নিবন্ধন|জন্মনিবন্ধন|জন্ম\s*সনদ|জন্ম\s*সার্টিফিকেট|বার্থ\s*সার্টিফিকেট|birth\s*(?:certificate|registration)|bdris|jonmo\s*nibondhon/u.test(text) &&
-    /সংশোধন|ভুল|শুদ্ধ|correct|wrong|mistake|error|songshodhon|shongshodhon|vul\b|bhul\b/u.test(text)
+    /জন্ম\s*নিবন্ধন|জন্মনিবন্ধন|জন্ম\s*সনদ|জন্ম\s*সার্টিফিকেট|বার্থ\s*সার্টিফিকেট|birth\s*(?:certificate|registration)|bdris|jonmo\s*nibondhon/u.test(nfcText) &&
+    /সংশোধন|ভুল|শুদ্ধ|correct|wrong|mistake|error|songshodhon|shongshodhon|vul\b|bhul\b/u.test(nfcText)
   ) {
     return 'birth_registration_correction';
+  }
+
+  // 0b. NID correction statement (National Identity Registration Act 2010 s.8): an NID subject and a
+  // correction word, excluding lost/stolen card queries (which belong to police GD / online reissue).
+  if (
+    /এনআইডি|জাতীয়\s*পরিচয়\s*পত্র|জাতীয়\s*পরিচয়পত্র|ভোটার\s*আইডি|স্মার্ট\s*কার্ড|\b(?:nid|nidw|national\s+id\w*|voter\s+id|smart\s+card)\b/u.test(nfcText) &&
+    /সংশোধন|ভুল|শুদ্ধ|হালনাগাদ|পরিবর্তন|মিল\s*নেই|\b(?:correct\w*|wrong|mistake\w*|error|mismatch\w*|misspel\w*|songshodh\w*|shongshodh\w*|vul|bhul)\b/u.test(nfcText) &&
+    !/হারিয়ে|হারানো|চুরি|ছিনতাই|\b(?:lost|stolen|theft|snatch\w*|hariye\w*|harano)\b/u.test(nfcText)
+  ) {
+    return 'nid_correction_statement';
+  }
+
+  // 0c. Name-correction affidavit (Notary Public / First Class Magistrate — format only).
+  if (
+    /হলফনামা|এফিডেভিট|নোটারি|\b(?:affidavit|notary)\b/u.test(nfcText) &&
+    correctionWord.test(nfcText)
+  ) {
+    return 'affidavit_name_correction';
   }
 
   // 1. Domestic Violence Protection & Relief
@@ -600,7 +690,7 @@ export function prepareDraftDocument(
   }
 
   // =====================================================================
-  // 11. BIRTH REGISTRATION CORRECTION (Births and Deaths Registration Act 2004 s.15)
+  // 11. BIRTH REGISTRATION CORRECTION (Birth and Death Registration Act 2004 s.15)
   // The fee amount and the time limits are left out on purpose: they come from the corpus
   // (proc_birth_certificate_correction), not from this template.
   // =====================================================================
@@ -618,6 +708,76 @@ export function prepareDraftDocument(
       `সংযুক্ত নথিপত্র:\n${values['attachments']?.trim() || '১. অনলাইন সংশোধন আবেদনের প্রিন্ট কপি (প্রযোজ্য ক্ষেত্রে), ২. বর্তমান জন্ম সনদের অনুলিপি, ৩. সঠিক তথ্যের প্রমাণ (যেমন শিক্ষাগত সনদ, পিতা-মাতার জাতীয় পরিচয়পত্র), ৪. নির্ধারিত ফি জমার রসিদ'}`,
       `আবেদনের তারিখ: ${displayDate}`,
       `আবেদনকারীর স্বাক্ষর: ____________________\n(${values['name']?.trim() || 'আবেদনকারী'})`,
+    ];
+  }
+
+  // =====================================================================
+  // 12. NID CORRECTION STATEMENT (National Identity Registration Act 2010 s.8)
+  // No fee amount or processing deadline is hardcoded here: EC fee schedule is checked
+  // at services.nidw.gov.bd/nid-pub/fees, and Commission recording errors are free under s.8(খ).
+  // =====================================================================
+  else if (type === 'nid_correction_statement') {
+    paragraphs = [
+      `বরাবর\n${displayRecipient}`,
+      `বিষয়: জাতীয় পরিচয় নিবন্ধন আইন, ২০১০-এর ধারা ৮ অনুযায়ী জাতীয় পরিচয়পত্রের (এনআইডি) তথ্য সংশোধনের আবেদন।`,
+      `জনাব,\nবিনীত নিবেদন এই যে, আমার জাতীয় পরিচয়পত্রে নিম্নোক্ত তথ্যটি ভুলভাবে লিপিবদ্ধ হইয়াছে। প্রমাণপত্রসহ উহা সংশোধনের জন্য আবেদন করিতেছি—`,
+      `১. আবেদনকারীর পরিচয়:\nনাম: ${v('name')}\nবর্তমান ঠিকানা: ${v('address')}\nমোবাইল নম্বর: ${v('contact')}`,
+      `২. জাতীয় পরিচয়পত্রের বিবরণ:\n${v('documentDetails')}`,
+      `৩. ভুল তথ্য (যেভাবে লেখা আছে):\n${v('wrongEntry')}`,
+      `৪. সঠিক তথ্য (যেভাবে হওয়া উচিত):\n${v('correctEntry')}`,
+      `৫. প্রাসঙ্গিক বিবরণ:\n${v('chronology')}`,
+      `অতএব বিনীত প্রার্থনা এই যে, জাতীয় পরিচয় নিবন্ধন আইন, ২০১০-এর ধারা ৮ অনুযায়ী সংযুক্ত প্রমাণপত্র যাচাইপূর্বক আমার জাতীয় পরিচয়পত্রের উক্ত তথ্য সংশোধনের (কমিশনের ভুলে লিপিবদ্ধ হইলে বিনা ফিতে এবং অন্যান্য ক্ষেত্রে নির্ধারিত ফি সাপেক্ষে) প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য আপনার সদয় মর্জি হয়।`,
+      `সংযুক্ত নথিপত্র:\n${values['attachments']?.trim() || '১. বর্তমান জাতীয় পরিচয়পত্রের অনুলিপি, ২. সঠিক তথ্যের সত্যায়িত প্রমাণপত্র (যেমন এসএসসি/সমমান সনদ, পাসপোর্ট বা জন্ম নিবন্ধন সনদ; পিতা/মাতার নামের ক্ষেত্রে পিতা-মাতা-ভাই-বোনের এনআইডি), ৩. অনলাইন আবেদন ও নির্ধারিত ফি জমার রসিদ (প্রযোজ্য ক্ষেত্রে)'}`,
+      `আবেদনের তারিখ: ${displayDate}`,
+      `আবেদনকারীর স্বাক্ষর: ____________________\n(${values['name']?.trim() || 'আবেদনকারী'})`,
+    ];
+  }
+
+  // =====================================================================
+  // 13. EDUCATION BOARD CERTIFICATE CORRECTION (Ordinance 1961 ss. 18 & 39)
+  // No fee amount, document rule, or time limit is hardcoded here: check the issuing
+  // Education Board's official regulations and current fee schedule before filing.
+  // =====================================================================
+  else if (type === 'board_certificate_correction') {
+    paragraphs = [
+      `বরাবর\n${displayRecipient}`,
+      `মাধ্যম: প্রধান শিক্ষক / অধ্যক্ষ, ${v('institution')}`,
+      `বিষয়: ইন্টারমিডিয়েট অ্যান্ড সেকেন্ডারি এডুকেশন অর্ডিন্যান্স, ১৯৬১-এর ধারা ১৮ ও ৩৯ এবং বোর্ডের প্রবিধান অনুযায়ী পরীক্ষার সনদ ও রেজিস্ট্রেশন কার্ডে ভুল তথ্য সংশোধনের আবেদন।`,
+      `জনাব,\nবিনীত নিবেদন এই যে, আমি নিম্নস্বাক্ষরকারী আপনার বোর্ডের অধীনে নিম্নবর্ণিত পরীক্ষায় অংশগ্রহণ করিয়াছি। আমার সনদ ও সংশ্লিষ্ট রেকর্ডে নিম্নোক্ত তথ্যটি ভুলভাবে লিপিবদ্ধ হইয়াছে—`,
+      `১. আবেদনকারীর পরিচয়:\nনাম: ${v('name')}\nবর্তমান ঠিকানা: ${v('address')}\nমোবাইল নম্বর: ${v('contact')}`,
+      `২. পরীক্ষা ও সনদের বিবরণ:\n${v('documentDetails')}`,
+      `৩. ভুল তথ্য (যেভাবে লেখা আছে):\n${v('wrongEntry')}`,
+      `৪. সঠিক তথ্য (যেভাবে হওয়া উচিত):\n${v('correctEntry')}`,
+      `৫. প্রাসঙ্গিক বিবরণ:\n${v('chronology')}`,
+      `অতএব বিনীত প্রার্থনা এই যে, ইন্টারমিডিয়েট অ্যান্ড সেকেন্ডারি এডুকেশন অর্ডিন্যান্স, ১৯৬১-এর ধারা ১৮ ও ৩৯ এবং বোর্ডের প্রযোজ্য প্রবিধান অনুযায়ী সংযুক্ত প্রমাণপত্র যাচাইপূর্বক আমার সনদ ও সংশ্লিষ্ট রেকর্ডে উল্লিখিত তথ্যটি সংশোধন করিয়া সংশোধিত সনদ প্রদানের জন্য আপনার সদয় মর্জি হয়।`,
+      `সংযুক্ত নথিপত্র:\n${values['attachments']?.trim() || '১. সংশ্লিষ্ট শিক্ষা বোর্ডের বর্তমান প্রবিধান অনুযায়ী প্রয়োজনীয় প্রমাণপত্র (যেমন মূল সনদ ও রেজিস্ট্রেশন কার্ডের অনুলিপি, সঠিক তথ্যের প্রমাণ, শিক্ষাপ্রতিষ্ঠান প্রধানের সুপারিশ ও বোর্ডের নির্ধারিত ফি জমার রসিদ — জমা দেওয়ার আগে নিজ বোর্ডের বর্তমান তালিকা যাচাই করুন)'}`,
+      `আবেদনের তারিখ: ${displayDate}`,
+      `আবেদনকারীর স্বাক্ষর: ____________________\n(${values['name']?.trim() || 'আবেদনকারী'})`,
+      `শিক্ষাপ্রতিষ্ঠান প্রধানের সুপারিশ, সিল ও স্বাক্ষর: ____________________`,
+    ];
+  }
+
+  // =====================================================================
+  // 14. NAME CORRECTION AFFIDAVIT (Notary Public / First Class Magistrate — FORMAT ONLY)
+  // Practice-based sample format only; NO hardcoded stamp value, fee, or deadline.
+  // =====================================================================
+  else if (type === 'affidavit_name_correction') {
+    paragraphs = [
+      `[সতর্কতা — কেবল নমুনা ফরম্যাট / Format Only: এটি প্রচলিত চর্চাভিত্তিক একটি সাধারণ নমুনা হলফনামা কাঠামো, কোনো সংবিধিবদ্ধ ফরম বা নির্ধারিত স্ট্যাম্প/ফি-র নিশ্চয়তা নয়। সম্পাদনের আগে সংশ্লিষ্ট নোটারি পাবলিক, প্রথম শ্রেণির ম্যাজিস্ট্রেট আদালত এবং যে দপ্তরে দাখিল করবেন সেখানকার বর্তমান নিয়ম ও প্রযোজ্য স্ট্যাম্প শুল্ক যাচাই করে নিন।]`,
+      `মোকাম: ${displayRecipient}`,
+      `বিষয়: নাম বা তথ্যের বানান সংশোধনের হলফনামা (নমুনা ফরম্যাট)।`,
+      `আমি, ${v('name')}, বর্তমান ঠিকানা: ${v('address')}, মোবাইল নম্বর: ${v('contact')}, সজ্ঞানে ও স্বেচ্ছায় এই মর্মে শপথপূর্বক ঘোষণা করিতেছি যে—`,
+      `১. আমার নিম্নোক্ত নথি/সনদপত্রে ভুলভাবে নাম বা তথ্য লিপিবদ্ধ হইয়াছে:\n${v('documentDetails')}`,
+      `২. নথিতে মুদ্রিত ভুল তথ্য (যেভাবে লেখা আছে):\n${v('wrongEntry')}`,
+      `৩. প্রকৃত ও সঠিক তথ্য (যেভাবে হওয়া উচিত):\n${v('correctEntry')}`,
+      `৪. ঘটনার প্রাসঙ্গিক বিবরণ ও একই ব্যক্তি/তথ্য সংক্রান্ত ঘোষণা:\n${v('chronology')}`,
+      `৫. এই হলফনামায় উল্লিখিত ভুল ও সঠিক উভয় তথ্যই একই ব্যক্তি/বিষয়কে নির্দেশ করে এবং প্রাসঙ্গিক দাপ্তরিক রেকর্ডে সঠিক তথ্যটি সংশোধনপূর্বক সংরক্ষণ করার উদ্দেশ্যে এই হলফনামা সম্পাদন করিলাম।`,
+      `৬. উপরে বর্ণিত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সম্পূর্ণ সত্য এবং ইহার কোনো অংশ গোপন বা অসত্য নহে।`,
+      `সংযুক্ত নথিপত্র (প্রযোজ্য ক্ষেত্রে):\n${values['attachments']?.trim() || '১. সংশ্লিষ্ট নথি/সনদের অনুলিপি, ২. সঠিক তথ্যের সমর্থনে প্রযোজ্য সরকারি প্রমাণপত্র (সংশ্লিষ্ট দপ্তরের চাহিদা অনুযায়ী)'}`,
+      `হলফনামা সম্পাদনের তারিখ: ${displayDate}`,
+      `হলফকারীর স্বাক্ষর: ____________________\n(${values['name']?.trim() || 'হলফকারী'})`,
+      `শনাক্তকারী আইনজীবীর নাম, সনদ নম্বর ও স্বাক্ষর: ____________________`,
+      `নোটারি পাবলিক / প্রথম শ্রেণির ম্যাজিস্ট্রেটের সিল ও স্বাক্ষর: ____________________`,
     ];
   }
 

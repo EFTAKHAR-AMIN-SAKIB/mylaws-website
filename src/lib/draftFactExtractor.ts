@@ -27,7 +27,13 @@ export type DraftFacts = Partial<
   >
 >;
 
-const CORRECTION_TYPES = new Set(['board_certificate_correction', 'birth_registration_correction', 'nid_correction']);
+const CORRECTION_TYPES = new Set([
+  'board_certificate_correction',
+  'affidavit_name_correction',
+  'birth_registration_correction',
+  'nid_correction',
+  'nid_correction_statement',
+]);
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
 function asciiDigits(s: string): string {

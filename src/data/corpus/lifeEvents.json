@@ -17,7 +17,10 @@
             "en": "Birth registration, late registration",
             "bn": "জন্ম নিবন্ধন ও বিলম্বিত নিবন্ধন"
           },
-          "actIds": ["act_birth_death_2004", "act_bdr_official_notices"],
+          "actIds": [
+            "act_birth_death_2004",
+            "act_bdr_official_notices"
+          ],
           "provisionIds": [
             "birth-death-5",
             "birth-death-8",
@@ -33,7 +36,9 @@
             "proc_birth_registration",
             "proc_birth_late_registration"
           ],
-          "offlineTopicIds": ["birth_registration"],
+          "offlineTopicIds": [
+            "birth_registration"
+          ],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": true,
@@ -46,7 +51,10 @@
             "en": "Birth certificate correction",
             "bn": "জন্ম নিবন্ধন সনদ সংশোধন"
           },
-          "actIds": ["act_birth_death_2004", "act_bdr_official_notices"],
+          "actIds": [
+            "act_birth_death_2004",
+            "act_bdr_official_notices"
+          ],
           "provisionIds": [
             "birth-death-15",
             "birth-death-fee-schedule",
@@ -54,9 +62,15 @@
             "birth-death-faq-english-correction",
             "birth-death-faq-17-digit"
           ],
-          "procedureIds": ["proc_birth_certificate_correction"],
-          "offlineTopicIds": ["birth_certificate_correction"],
-          "draftIds": ["birth_registration_correction"],
+          "procedureIds": [
+            "proc_birth_certificate_correction"
+          ],
+          "offlineTopicIds": [
+            "birth_certificate_correction"
+          ],
+          "draftIds": [
+            "birth_registration_correction"
+          ],
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
@@ -83,14 +97,39 @@
             "en": "NID: new, correction, lost",
             "bn": "জাতীয় পরিচয়পত্র (এনআইডি): নতুন, সংশোধন ও হারানো"
           },
-          "actIds": ["act_nid_2010"],
-          "procedureIds": [],
-          "offlineTopicIds": [],
-          "draftIds": [],
+          "actIds": [
+            "act_nid_2010",
+            "act_nid_official_notices"
+          ],
+          "procedureIds": [
+            "proc_nid_correction",
+            "proc_nid_lost"
+          ],
+          "offlineTopicIds": [
+            "nid_correction",
+            "nid_lost"
+          ],
+          "draftIds": [
+            "nid_correction_statement"
+          ],
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
-          "need": "Check which NID law is in force now (a 2023 act was passed); EC correction categories and fees; procedure; offline topic"
+          "need": "EC NID fee schedule (/nid-pub/fees requires NID + CAPTCHA), ক/খ/গ/ঘ correction categories SOP, NIDW PDF forms, and any 2025/2026 BG Press repeal gazette are still BLOCKED (manual PDF drop).",
+          "provisionIds": [
+            "nid-4",
+            "nid-5",
+            "nid-8",
+            "nid-9",
+            "nid-10",
+            "nid-11",
+            "nid-14",
+            "nid-15",
+            "nid-18",
+            "nid-ec-portal-services",
+            "nid-ec-correction-documents",
+            "nid-ec-lost-reissue-faq"
+          ]
         },
         {
           "id": "passport_services",
@@ -98,14 +137,32 @@
             "en": "Passport",
             "bn": "পাসপোর্ট"
           },
-          "actIds": ["act_passport_1973"],
-          "procedureIds": [],
-          "offlineTopicIds": [],
+          "actIds": [
+            "act_passport_1973",
+            "act_dip_official_notices"
+          ],
+          "procedureIds": [
+            "proc_epassport_application"
+          ],
+          "offlineTopicIds": [
+            "epassport"
+          ],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
-          "need": "e-Passport procedure, fees, police verification; offline topic"
+          "need": "epassport.gov.bd 5-step & fee pages (HTTP 403), Home Ministry 18 Feb 2025 police-verification circular, and 13 Dec 2022 correction circular are still BLOCKED (manual PDF drop).",
+          "provisionIds": [
+            "passport-3",
+            "passport-5",
+            "passport-6",
+            "passport-7",
+            "passport-10",
+            "passport-11",
+            "passport-dip-fee-schedule",
+            "passport-dip-citizens-charter",
+            "passport-dip-helpline-grs"
+          ]
         },
         {
           "id": "cross_document_mismatch",
@@ -113,14 +170,43 @@
             "en": "Name or date-of-birth mismatch across documents",
             "bn": "বিভিন্ন কাগজপত্রে নাম বা জন্ম তারিখের অমিল"
           },
-          "actIds": [],
-          "procedureIds": [],
-          "offlineTopicIds": [],
-          "draftIds": [],
+          "actIds": [
+            "act_birth_death_2004",
+            "act_bdr_official_notices",
+            "act_nid_2010",
+            "act_nid_official_notices",
+            "act_intermediate_secondary_edu_1961",
+            "act_dip_official_notices"
+          ],
+          "procedureIds": [
+            "proc_cross_document_mismatch",
+            "proc_birth_certificate_correction",
+            "proc_nid_correction",
+            "proc_board_certificate_correction",
+            "proc_epassport_application"
+          ],
+          "offlineTopicIds": [
+            "cross_document_mismatch"
+          ],
+          "draftIds": [
+            "birth_registration_correction",
+            "nid_correction_statement",
+            "board_certificate_correction"
+          ],
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
-          "need": "A cross-document procedure (birth cert -> NID -> certificates -> passport order of correction)"
+          "need": "The ordering rests on EC NID FAQ 9/22, BDR Act s.15, Ordinance 1961 s.18 and the DIP Citizen’s Charter. Still BLOCKED (manual PDF drop): Rules 2018 text, EC ক/খ/গ/ঘ SOP and fee schedule, Dhaka Board correction regulations, Home Ministry passport correction circulars (13 Dec 2022, 18 Feb 2025).",
+          "provisionIds": [
+            "birth-death-15",
+            "birth-death-fee-schedule",
+            "nid-8",
+            "nid-ec-correction-documents",
+            "nid-ec-portal-services",
+            "edu-board-1961-18",
+            "edu-board-1961-39",
+            "passport-dip-citizens-charter"
+          ]
         }
       ]
     },
@@ -138,7 +224,9 @@
             "en": "Child protection, juvenile justice",
             "bn": "শিশু সুরক্ষা ও কিশোর বিচার"
           },
-          "actIds": ["act_children_2013"],
+          "actIds": [
+            "act_children_2013"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -153,11 +241,18 @@
             "en": "Child marriage",
             "bn": "বাল্যবিবাহ"
           },
-          "actIds": ["act_child_marriage_2017"],
+          "actIds": [
+            "act_child_marriage_2017"
+          ],
           "procedureIds": [],
-          "offlineTopicIds": ["child_marriage"],
+          "offlineTopicIds": [
+            "child_marriage"
+          ],
           "draftIds": [],
-          "evalCaseIds": ["fam-15", "fam-16"],
+          "evalCaseIds": [
+            "fam-15",
+            "fam-16"
+          ],
           "needsProcedure": false,
           "targetWave": 3,
           "need": "Rules 2018"
@@ -168,11 +263,17 @@
             "en": "Custody and guardianship",
             "bn": "শিশুর হেফাজত ও অভিভাবকত্ব"
           },
-          "actIds": ["act_guardians_1890"],
+          "actIds": [
+            "act_guardians_1890"
+          ],
           "procedureIds": [],
-          "offlineTopicIds": ["child_custody"],
+          "offlineTopicIds": [
+            "child_custody"
+          ],
           "draftIds": [],
-          "evalCaseIds": ["fam-17"],
+          "evalCaseIds": [
+            "fam-17"
+          ],
           "needsProcedure": false,
           "targetWave": 5,
           "need": "More sections (7, 17, 25); offline topic exists"
@@ -183,8 +284,12 @@
             "en": "Child labour",
             "bn": "শিশুশ্রম"
           },
-          "actIds": ["act_labour_2006"],
-          "provisionIds": ["labour-34"],
+          "actIds": [
+            "act_labour_2006"
+          ],
+          "provisionIds": [
+            "labour-34"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -224,14 +329,31 @@
             "en": "Board certificate correction (name, parents' names, date of birth)",
             "bn": "শিক্ষা বোর্ডের সনদ সংশোধন (নাম, পিতা-মাতার নাম, জন্ম তারিখ)"
           },
-          "actIds": [],
-          "procedureIds": [],
-          "offlineTopicIds": [],
-          "draftIds": [],
+          "actIds": [
+            "act_intermediate_secondary_edu_1961",
+            "act_intermediate_secondary_edu_amendment_2021"
+          ],
+          "procedureIds": [
+            "proc_board_certificate_correction"
+          ],
+          "offlineTopicIds": [
+            "board_certificate_correction"
+          ],
+          "draftIds": [
+            "board_certificate_correction",
+            "affidavit_name_correction"
+          ],
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
-          "need": "Intermediate and Secondary Education Ordinance 1961; each board's correction regulations and fees; procedure; draft"
+          "need": "Dhaka Education Board Name & Age Correction official notice/regulations (documents, EIIN filing, affidavit/newspaper rules, DOB time limit) and Sonali Sheba Fee Schedule are still BLOCKED (manual PDF drop); other general/Madrasah/Technical boards may differ.",
+          "provisionIds": [
+            "edu-board-1961-1-2",
+            "edu-board-1961-3-3a",
+            "edu-board-1961-18",
+            "edu-board-1961-39",
+            "edu-board-2021-2"
+          ]
         },
         {
           "id": "lost_certificate_duplicate",
@@ -239,14 +361,20 @@
             "en": "Lost certificate / duplicate",
             "bn": "হারানো সনদ ও দ্বিনকল (ডুপ্লিকেট) উত্তোলন"
           },
-          "actIds": [],
+          "actIds": [
+            "act_intermediate_secondary_edu_1961"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
-          "need": "Board procedure; GD link"
+          "need": "Board duplicate certificate regulations (GD, newspaper notice, fees) and proc_board_certificate_duplicate are still BLOCKED (manual PDF drop from dhakaeducationboard.gov.bd).",
+          "provisionIds": [
+            "edu-board-1961-18",
+            "edu-board-1961-39"
+          ]
         },
         {
           "id": "compulsory_primary_education",
@@ -299,7 +427,9 @@
             "en": "Ragging, harassment on campus",
             "bn": "শিক্ষাপ্রতিষ্ঠানে র‍্যাগিং ও যৌন হয়রানি"
           },
-          "actIds": ["act_sexual_harassment_guidelines_2009"],
+          "actIds": [
+            "act_sexual_harassment_guidelines_2009"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -342,7 +472,9 @@
             "workplace_harassment",
             "minimum_wage"
           ],
-          "draftIds": ["dife"],
+          "draftIds": [
+            "dife"
+          ],
           "evalCaseIds": [
             "work-01",
             "work-02",
@@ -378,7 +510,10 @@
             "en": "Government service",
             "bn": "সরকারি চাকরি"
           },
-          "actIds": ["act_public_service_2018", "act_admin_tribunal_1980"],
+          "actIds": [
+            "act_public_service_2018",
+            "act_admin_tribunal_1980"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -393,11 +528,18 @@
             "en": "Migrant workers",
             "bn": "অভিবাসী শ্রমিক ও বিদেশযাত্রা"
           },
-          "actIds": ["act_overseas_employment_2013"],
+          "actIds": [
+            "act_overseas_employment_2013"
+          ],
           "procedureIds": [],
-          "offlineTopicIds": ["job_fraud"],
+          "offlineTopicIds": [
+            "job_fraud"
+          ],
           "draftIds": [],
-          "evalCaseIds": ["crime-11", "crime-12"],
+          "evalCaseIds": [
+            "crime-11",
+            "crime-12"
+          ],
           "needsProcedure": true,
           "targetWave": 4,
           "need": "Wage Earners' Welfare Board Act 2018; procedure for complaints at BMET"
@@ -446,7 +588,9 @@
             "second_marriage",
             "talaq_process"
           ],
-          "draftIds": ["family_maintenance"],
+          "draftIds": [
+            "family_maintenance"
+          ],
           "evalCaseIds": [
             "fam-01",
             "fam-02",
@@ -470,7 +614,9 @@
             "en": "Hindu marriage and maintenance",
             "bn": "হিন্দু বিয়ে ও ভরণপোষণ"
           },
-          "actIds": ["act_hindu_marriage_2012"],
+          "actIds": [
+            "act_hindu_marriage_2012"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -510,8 +656,13 @@
             "act_nari_o_shishu_2000"
           ],
           "procedureIds": [],
-          "offlineTopicIds": ["dowry_violence", "domestic_protection"],
-          "draftIds": ["domestic_violence"],
+          "offlineTopicIds": [
+            "dowry_violence",
+            "domestic_protection"
+          ],
+          "draftIds": [
+            "domestic_violence"
+          ],
           "evalCaseIds": [
             "fam-10",
             "fam-11",
@@ -531,11 +682,18 @@
             "en": "Parents' maintenance",
             "bn": "পিতা-মাতার ভরণপোষণ"
           },
-          "actIds": ["act_parents_care_2013"],
+          "actIds": [
+            "act_parents_care_2013"
+          ],
           "procedureIds": [],
-          "offlineTopicIds": ["parents_maintenance"],
+          "offlineTopicIds": [
+            "parents_maintenance"
+          ],
           "draftIds": [],
-          "evalCaseIds": ["fam-18", "fam-19"],
+          "evalCaseIds": [
+            "fam-18",
+            "fam-19"
+          ],
           "needsProcedure": false,
           "targetWave": null,
           "need": ""
@@ -624,7 +782,10 @@
             "en": "Flats, apartments, developers",
             "bn": "ফ্ল্যাট, অ্যাপার্টমেন্ট ও ডেভেলপার"
           },
-          "actIds": ["act_real_estate_2010", "act_building_construction_1952"],
+          "actIds": [
+            "act_real_estate_2010",
+            "act_building_construction_1952"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -639,9 +800,14 @@
             "en": "Renting",
             "bn": "বাড়ি ভাড়া"
           },
-          "actIds": ["act_premises_rent_1991"],
+          "actIds": [
+            "act_premises_rent_1991"
+          ],
           "procedureIds": [],
-          "offlineTopicIds": ["rent_eviction", "rent_advance_receipt"],
+          "offlineTopicIds": [
+            "rent_eviction",
+            "rent_advance_receipt"
+          ],
           "draftIds": [],
           "evalCaseIds": [
             "land-01",
@@ -723,7 +889,9 @@
             "adulterated_food",
             "consumer_reward"
           ],
-          "draftIds": ["dncrp"],
+          "draftIds": [
+            "dncrp"
+          ],
           "evalCaseIds": [
             "cons-01",
             "cons-02",
@@ -770,8 +938,13 @@
             "act_fera_1947"
           ],
           "procedureIds": [],
-          "offlineTopicIds": ["cheque_bounce", "loan_not_returned"],
-          "draftIds": ["cheque_dishonour"],
+          "offlineTopicIds": [
+            "cheque_bounce",
+            "loan_not_returned"
+          ],
+          "draftIds": [
+            "cheque_dishonour"
+          ],
           "evalCaseIds": [],
           "needsProcedure": false,
           "targetWave": 4,
@@ -788,9 +961,16 @@
             "act_btrc_directives"
           ],
           "procedureIds": [],
-          "offlineTopicIds": ["bkash_fraud"],
-          "draftIds": ["gd"],
-          "evalCaseIds": ["dig-09", "dig-10"],
+          "offlineTopicIds": [
+            "bkash_fraud"
+          ],
+          "draftIds": [
+            "gd"
+          ],
+          "evalCaseIds": [
+            "dig-09",
+            "dig-10"
+          ],
           "needsProcedure": true,
           "targetWave": 4,
           "need": "Bangladesh Bank MFS regulations; Payment and Settlement Systems Act; complaint procedure"
@@ -824,7 +1004,9 @@
             "en": "Insurance claims",
             "bn": "বীমা দাবি"
           },
-          "actIds": ["act_insurance_2010"],
+          "actIds": [
+            "act_insurance_2010"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -864,7 +1046,10 @@
             "en": "Private clinics, doctor misconduct",
             "bn": "বেসরকারি ক্লিনিক ও চিকিৎসকের অবহেলা"
           },
-          "actIds": ["act_private_clinics_1982", "act_bmdc_2010"],
+          "actIds": [
+            "act_private_clinics_1982",
+            "act_bmdc_2010"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -909,7 +1094,9 @@
             "en": "Tobacco",
             "bn": "ধূমপান ও তামাকজাত দ্রব্য নিয়ন্ত্রণ"
           },
-          "actIds": ["act_tobacco_control_2005"],
+          "actIds": [
+            "act_tobacco_control_2005"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -949,7 +1136,10 @@
             "custodial_torture",
             "lost_phone_nid_gd"
           ],
-          "draftIds": ["gd", "bail_petition"],
+          "draftIds": [
+            "gd",
+            "bail_petition"
+          ],
           "evalCaseIds": [
             "rights-01",
             "rights-02",
@@ -991,7 +1181,9 @@
             "death_threat",
             "eve_teasing"
           ],
-          "draftIds": ["gd"],
+          "draftIds": [
+            "gd"
+          ],
           "evalCaseIds": [
             "crime-01",
             "crime-02",
@@ -1029,9 +1221,16 @@
             "act_human_trafficking_2026"
           ],
           "procedureIds": [],
-          "offlineTopicIds": ["dowry_violence"],
+          "offlineTopicIds": [
+            "dowry_violence"
+          ],
           "draftIds": [],
-          "evalCaseIds": ["crime-14", "crime-15", "emg-06", "emg-07"],
+          "evalCaseIds": [
+            "crime-14",
+            "crime-15",
+            "emg-06",
+            "emg-07"
+          ],
           "needsProcedure": false,
           "targetWave": 3,
           "need": "Victim compensation route"
@@ -1042,7 +1241,9 @@
             "en": "Road accidents",
             "bn": "সড়ক দুর্ঘটনা ও পরিবহন"
           },
-          "actIds": ["act_road_transport_2018"],
+          "actIds": [
+            "act_road_transport_2018"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -1120,7 +1321,9 @@
             "fake_profile",
             "harassing_calls"
           ],
-          "draftIds": ["gd"],
+          "draftIds": [
+            "gd"
+          ],
           "evalCaseIds": [
             "dig-01",
             "dig-02",
@@ -1157,11 +1360,18 @@
             "en": "Fundamental rights, writs",
             "bn": "মৌলিক অধিকার ও রিট"
           },
-          "actIds": ["act_constitution_1972"],
+          "actIds": [
+            "act_constitution_1972"
+          ],
           "procedureIds": [],
-          "offlineTopicIds": ["arrest_no_warrant"],
+          "offlineTopicIds": [
+            "arrest_no_warrant"
+          ],
           "draftIds": [],
-          "evalCaseIds": ["rights-16", "rights-17"],
+          "evalCaseIds": [
+            "rights-16",
+            "rights-17"
+          ],
           "needsProcedure": false,
           "targetWave": null,
           "need": ""
@@ -1186,7 +1396,12 @@
             "bribe_government_service"
           ],
           "draftIds": [],
-          "evalCaseIds": ["rights-05", "rights-06", "rights-14", "rights-15"],
+          "evalCaseIds": [
+            "rights-05",
+            "rights-06",
+            "rights-14",
+            "rights-15"
+          ],
           "needsProcedure": false,
           "targetWave": 3,
           "need": "Legal Aid Regulations 2015 (who is eligible); RTI and legal aid drafts"
@@ -1216,7 +1431,9 @@
             "en": "Disability, social safety net",
             "bn": "প্রতিবন্ধী অধিকার ও সামাজিক নিরাপত্তা বেষ্টনী"
           },
-          "actIds": ["act_disability_rights_2013"],
+          "actIds": [
+            "act_disability_rights_2013"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -1246,7 +1463,9 @@
             "en": "Environment, noise",
             "bn": "পরিবেশ ও শব্দদূষণ"
           },
-          "actIds": ["act_environment_1995"],
+          "actIds": [
+            "act_environment_1995"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -1271,7 +1490,11 @@
             "en": "Civil procedure",
             "bn": "দেওয়ানি কার্যবিধি"
           },
-          "actIds": ["act_cpc_1908", "act_arbitration_2001", "act_village_courts_2006"],
+          "actIds": [
+            "act_cpc_1908",
+            "act_arbitration_2001",
+            "act_village_courts_2006"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -1286,7 +1509,9 @@
             "en": "Evidence",
             "bn": "সাক্ষ্য আইন"
           },
-          "actIds": ["act_evidence_1872"],
+          "actIds": [
+            "act_evidence_1872"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -1301,7 +1526,9 @@
             "en": "Limitation",
             "bn": "তামাদি আইন"
           },
-          "actIds": ["act_limitation_1908"],
+          "actIds": [
+            "act_limitation_1908"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -1316,7 +1543,9 @@
             "en": "Court fees",
             "bn": "কোর্ট ফি আইন"
           },
-          "actIds": ["act_court_fees_1870"],
+          "actIds": [
+            "act_court_fees_1870"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
@@ -1372,7 +1601,10 @@
             "en": "Death registration",
             "bn": "মৃত্যু নিবন্ধন"
           },
-          "actIds": ["act_birth_death_2004", "act_bdr_official_notices"],
+          "actIds": [
+            "act_birth_death_2004",
+            "act_bdr_official_notices"
+          ],
           "provisionIds": [
             "birth-death-5",
             "birth-death-8",
@@ -1383,8 +1615,12 @@
             "birth-death-bdris-services",
             "birth-death-faq-mandatory"
           ],
-          "procedureIds": ["proc_death_registration"],
-          "offlineTopicIds": ["death_registration"],
+          "procedureIds": [
+            "proc_death_registration"
+          ],
+          "offlineTopicIds": [
+            "death_registration"
+          ],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": true,
@@ -1412,7 +1648,9 @@
             "en": "Succession certificate (bank money, shares)",
             "bn": "সাকসেশন সার্টিফিকেট (ব্যাংকের টাকা ও শেয়ার)"
           },
-          "actIds": ["act_succession_1925"],
+          "actIds": [
+            "act_succession_1925"
+          ],
           "provisionIds": [
             "succession-1925-214",
             "succession-1925-370",
@@ -1450,12 +1688,24 @@
             "en": "Muslim inheritance shares",
             "bn": "মুসলিম উত্তরাধিকার ও ফারায়েজ"
           },
-          "actIds": ["act_shariat_1937", "act_mflo_1961"],
-          "provisionIds": ["shariat-2", "shariat-3", "mflo-4"],
+          "actIds": [
+            "act_shariat_1937",
+            "act_mflo_1961"
+          ],
+          "provisionIds": [
+            "shariat-2",
+            "shariat-3",
+            "mflo-4"
+          ],
           "procedureIds": [],
-          "offlineTopicIds": ["inheritance_share"],
+          "offlineTopicIds": [
+            "inheritance_share"
+          ],
           "draftIds": [],
-          "evalCaseIds": ["land-14", "land-15"],
+          "evalCaseIds": [
+            "land-14",
+            "land-15"
+          ],
           "needsProcedure": true,
           "targetWave": 2,
           "need": "A faraid calculator with sourced shares (Section 10.2)"
@@ -1466,11 +1716,15 @@
             "en": "Hindu inheritance",
             "bn": "হিন্দু উত্তরাধিকার আইন"
           },
-          "actIds": ["act_hindu_women_property_1937"],
+          "actIds": [
+            "act_hindu_women_property_1937"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
-          "evalCaseIds": ["land-18"],
+          "evalCaseIds": [
+            "land-18"
+          ],
           "needsProcedure": false,
           "targetWave": 2,
           "need": "Explain Dayabhaga position with sources; offline topic"
@@ -1481,8 +1735,13 @@
             "en": "Wills",
             "bn": "উইল ও প্রবেট"
           },
-          "actIds": ["act_succession_1925"],
-          "provisionIds": ["succession-1925-1", "succession-1925-2"],
+          "actIds": [
+            "act_succession_1925"
+          ],
+          "provisionIds": [
+            "succession-1925-1",
+            "succession-1925-2"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],

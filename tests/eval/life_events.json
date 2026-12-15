@@ -5,21 +5,25 @@
     "Includes the exact SSC/HSC/JSC parent-name board certificate correction, cross-document mismatch, and birth/death registration & correction scenarios.",
     "Topics with no law in the corpus yet carry expectedIds: [] and a corpusGap note; they score 0/5 today so each wave visibly raises the overall pass rate.",
     "Every later wave must raise the overall pass rate and never lower any already-passing topic below its recorded baseline.",
-    "Wave 1.1/1.2 (2026-12-14): the ORGBDR fee schedule, BDRIS service list and FAQ notices (act_bdr_official_notices) are in the corpus. A notice is an expected source only where the question asks what it answers (le-a-birth_registration-03 asks for the online BDRIS route); the statute sections stay the expected sources for the rest."
+    "Wave 1.1/1.2 (2026-12-14): the ORGBDR fee schedule, BDRIS service list and FAQ notices (act_bdr_official_notices) are in the corpus. A notice is an expected source only where the question asks what it answers (le-a-birth_registration-03 asks for the online BDRIS route); the statute sections stay the expected sources for the rest.",
+    "Wave 1.3 (2026-12-14): NID Act 2010 s.9 (nid-9) and three official EC portal FAQ notices (act_nid_official_notices) are in the corpus; nid_services holds 5/5 Top-3 with zero regressions across all 69 topics.",
+    "Wave 1.4 (2026-12-14): three official DIP static-page notices (act_dip_official_notices: fee schedule Last updated 19 Jan 2020, Citizen's Charter, helpline 16445 & GRS) and proc_epassport_application are in the corpus; passport_services holds 5/5 Top-3 and migrant_workers rises 4/5 -> 5/5 Top-3 (overall Top-3 213 -> 214, Top-5 222 -> 223, cited 140 -> 141) with zero regressions.",
+    "Wave 1.5 (2026-12-14): Intermediate and Secondary Education Ordinance 1961 (ss.1-2, 3-3A, 18, 39), 2021 Amendment Act (s.2 / s.18(2A)), and proc_board_certificate_correction are in the corpus; board_certificate_correction rises 0/5 -> 5/5 Top-3 (overall Top-3 214 -> 219, Top-5 223 -> 228, cited 141 -> 146) with zero regressions.",
+    "Wave 1.6 (2026-12-14): proc_cross_document_mismatch (no new provisions; legal basis nid-ec-correction-documents FAQ 9/22, nid-8, birth-death-15, edu-board-1961-18, passport-dip-citizens-charter) and the cross-document mismatch lexicon are in place; cross_document_mismatch rises 0/5 -> 5/5 Top-3 (overall Top-3 219 -> 224, Top-5 228 -> 233, cited 146 -> 151) with zero regressions across all 69 topics."
   ],
   "baseline": {
     "measuredOn": "2026-12-14",
     "corpusVersion": "2026.12.06-tier14-official-text-pass5",
-    "overallTop3Hits": 213,
-    "overallTop5Hits": 222,
-    "overallCitedHits": 140,
+    "overallTop3Hits": 224,
+    "overallTop5Hits": 233,
+    "overallCitedHits": 151,
     "topicTop3Hits": {
       "adoption_guardianship_route": 0,
       "bankruptcy": 0,
       "bar_and_practice": 0,
       "birth_certificate_correction": 5,
       "birth_registration": 5,
-      "board_certificate_correction": 0,
+      "board_certificate_correction": 5,
       "business_trade_licence_tax_vat": 5,
       "buying_land_registration_stamp": 3,
       "campus_ragging_harassment": 5,
@@ -34,7 +38,7 @@
       "compulsory_primary_education": 0,
       "consumer_food_drugs_standards": 5,
       "court_fees": 5,
-      "cross_document_mismatch": 0,
+      "cross_document_mismatch": 5,
       "custody_guardianship": 5,
       "cyber_hacking_blackmail_harassment_data": 5,
       "death_registration": 5,
@@ -58,7 +62,7 @@
       "local_government_services": 5,
       "lost_certificate_duplicate": 0,
       "mental_health": 0,
-      "migrant_workers": 4,
+      "migrant_workers": 5,
       "mobile_money_mfs_fraud": 4,
       "muslim_inheritance_shares": 4,
       "muslim_marriage_divorce_maintenance": 5,
@@ -413,8 +417,12 @@
       "topic": "cross_document_mismatch",
       "lang": "bn",
       "query": "আমার জন্ম সনদ, এনআইডি আর এসএসসি সার্টিফিকেটে বাবার নাম তিন রকম—কোনটা আগে সংশোধন করতে হবে?",
-      "expectedIds": [],
-      "corpusGap": "Wave 1.6: Cross-document correction order procedure (birth cert -> NID -> board certificates -> passport)"
+      "expectedIds": [
+        "nid-ec-correction-documents",
+        "nid-8",
+        "birth-death-15",
+        "edu-board-1961-18"
+      ]
     },
     {
       "id": "le-a-cross_document_mismatch-02",
@@ -424,8 +432,12 @@
       "topic": "cross_document_mismatch",
       "lang": "bn",
       "query": "জন্ম নিবন্ধন ও পাসপোর্টে জন্মতারিখ এক কিন্তু এনআইডি ও এইচএসসি সনদে আলাদা, কোন ক্রমে ঠিক করব?",
-      "expectedIds": [],
-      "corpusGap": "Wave 1.6: Cross-document correction order procedure (birth cert -> NID -> board certificates -> passport)"
+      "expectedIds": [
+        "nid-ec-correction-documents",
+        "nid-8",
+        "birth-death-15",
+        "edu-board-1961-18"
+      ]
     },
     {
       "id": "le-a-cross_document_mismatch-03",
@@ -435,8 +447,12 @@
       "topic": "cross_document_mismatch",
       "lang": "banglish",
       "query": "jonmo sonod, nid ar ssc certificate e namer banan mil nai, age konta thik korbo?",
-      "expectedIds": [],
-      "corpusGap": "Wave 1.6: Cross-document correction order procedure (birth cert -> NID -> board certificates -> passport)"
+      "expectedIds": [
+        "nid-ec-correction-documents",
+        "nid-8",
+        "birth-death-15",
+        "edu-board-1961-18"
+      ]
     },
     {
       "id": "le-a-cross_document_mismatch-04",
@@ -446,8 +462,13 @@
       "topic": "cross_document_mismatch",
       "lang": "en",
       "query": "My name and date of birth differ across my birth certificate, NID, SSC certificate, and passport—which document do I fix first?",
-      "expectedIds": [],
-      "corpusGap": "Wave 1.6: Cross-document correction order procedure (birth cert -> NID -> board certificates -> passport)"
+      "expectedIds": [
+        "nid-ec-correction-documents",
+        "nid-8",
+        "birth-death-15",
+        "edu-board-1961-18",
+        "passport-dip-citizens-charter"
+      ]
     },
     {
       "id": "le-a-cross_document_mismatch-05",
@@ -457,8 +478,11 @@
       "topic": "cross_document_mismatch",
       "lang": "en",
       "query": "My father's name on my NID does not match my JSC, SSC, and HSC certificates—what is the proper sequence to correct them?",
-      "expectedIds": [],
-      "corpusGap": "Wave 1.6: Cross-document correction order procedure (birth cert -> NID -> board certificates -> passport)"
+      "expectedIds": [
+        "nid-ec-correction-documents",
+        "nid-8",
+        "edu-board-1961-18"
+      ]
     },
     {
       "id": "le-b-child_protection_juvenile_justice-01",
@@ -794,8 +818,10 @@
       "topic": "board_certificate_correction",
       "lang": "bn",
       "query": "আমার এসএসসি সার্টিফিকেটে বাবার নামের বানান ভুল হয়েছে, বোর্ড থেকে কীভাবে সংশোধন করব এবং কী কী কাগজ লাগবে?",
-      "expectedIds": [],
-      "corpusGap": "Wave 1.5: Intermediate and Secondary Education Ordinance 1961 & education board certificate correction rules"
+      "expectedIds": [
+        "edu-board-1961-18",
+        "edu-board-1961-39"
+      ]
     },
     {
       "id": "le-c-board_certificate_correction-02",
@@ -805,8 +831,10 @@
       "topic": "board_certificate_correction",
       "lang": "bn",
       "query": "জেএসসি, এসএসসি ও এইচএসসি সনদে মায়ের নাম ও জন্মতারিখ ভুল এসেছে, শিক্ষা বোর্ডে নাম সংশোধনের নিয়ম কী?",
-      "expectedIds": [],
-      "corpusGap": "Wave 1.5: Intermediate and Secondary Education Ordinance 1961 & education board certificate correction rules"
+      "expectedIds": [
+        "edu-board-1961-18",
+        "edu-board-1961-39"
+      ]
     },
     {
       "id": "le-c-board_certificate_correction-03",
@@ -816,8 +844,10 @@
       "topic": "board_certificate_correction",
       "lang": "banglish",
       "query": "amar jsc ssc ar hsc certificate e babar nam bhul ache, board theke kivabe thik korbo?",
-      "expectedIds": [],
-      "corpusGap": "Wave 1.5: Intermediate and Secondary Education Ordinance 1961 & education board certificate correction rules"
+      "expectedIds": [
+        "edu-board-1961-18",
+        "edu-board-1961-39"
+      ]
     },
     {
       "id": "le-c-board_certificate_correction-04",
@@ -827,8 +857,10 @@
       "topic": "board_certificate_correction",
       "lang": "en",
       "query": "My father's name is spelled wrong on my JSC, SSC, and HSC certificates—how do I apply to the education board to correct it?",
-      "expectedIds": [],
-      "corpusGap": "Wave 1.5: Intermediate and Secondary Education Ordinance 1961 & education board certificate correction rules"
+      "expectedIds": [
+        "edu-board-1961-18",
+        "edu-board-1961-39"
+      ]
     },
     {
       "id": "le-c-board_certificate_correction-05",
@@ -838,8 +870,10 @@
       "topic": "board_certificate_correction",
       "lang": "en",
       "query": "How do I correct my mother's name and my date of birth on an HSC board certificate in Bangladesh?",
-      "expectedIds": [],
-      "corpusGap": "Wave 1.5: Intermediate and Secondary Education Ordinance 1961 & education board certificate correction rules"
+      "expectedIds": [
+        "edu-board-1961-18",
+        "edu-board-1961-39"
+      ]
     },
     {
       "id": "le-c-lost_certificate_duplicate-01",

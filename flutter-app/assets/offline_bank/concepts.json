@@ -5,7 +5,8 @@
     "bn entries are stems: a Bangla word matches when it starts with the stem (বেতন matches বেতনের). latin entries cover Banglish and English and are compared after the matcher's spelling key (a/o, sh/s, bh/v/b, ph/f, z/j, w/o, y/i, double letters merged); a word matches when it starts with the keyed entry and the entry has 4+ letters, or equals it.",
     "Only meaning is encoded here: no law, section, deadline or office.",
     "weak: true marks a concept that names a thing or a person rather than a problem (a car, a husband, the police). A match needs at least one shared concept that is not weak.",
-    "papers, duration and cost are the follow-up questions asked inside a guided flow; follow-up matching does not require a non-weak concept."
+    "papers, duration and cost are the follow-up questions asked inside a guided flow; follow-up matching does not require a non-weak concept.",
+    "Wave 1.6: mismatch (অমিল, মিল নেই, mismatch, mil nai) is strong because it names the problem; differ (আলাদা, ভিন্ন, different, alada) is weak because those words are ordinary elsewhere, so \"different\" alone never decides a match."
   ],
   "stopwords": {
     "bn": [
@@ -554,7 +555,8 @@
         "different item",
         "different from the picture",
         "damaged",
-        "replace",
+        "replace it",
+        "replace korche",
         "vul product",
         "vul jinis",
         "size"
@@ -1737,6 +1739,44 @@
       ]
     },
     {
+      "id": "nid",
+      "bn": [
+        "এনআইডি",
+        "জাতীয় পরিচয়পত্র",
+        "জাতীয় পরিচয় পত্র",
+        "ভোটার আইডি",
+        "স্মার্ট কার্ড",
+        "১০৫"
+      ],
+      "latin": [
+        "nid",
+        "nidw",
+        "national id",
+        "national identity",
+        "national identity card",
+        "voter id",
+        "smart card",
+        "105"
+      ]
+    },
+    {
+      "id": "passport",
+      "bn": [
+        "পাসপোর্ট",
+        "ই-পাসপোর্ট",
+        "ই পাসপোর্ট",
+        "ডিআইপি",
+        "১৬৪৪৫"
+      ],
+      "latin": [
+        "passport",
+        "epassport",
+        "e passport",
+        "dip",
+        "16445"
+      ]
+    },
+    {
       "id": "registration",
       "bn": [
         "নিবন্ধন"
@@ -1848,6 +1888,78 @@
         "for free",
         "taka chara",
         "charge"
+      ],
+      "weak": true
+    },
+    {
+      "id": "education_board",
+      "bn": [
+        "জেএসসি",
+        "জেডিসি",
+        "এসএসসি",
+        "এইচএসসি",
+        "শিক্ষা বোর্ড",
+        "বোর্ড সনদ",
+        "বোর্ড সার্টিফিকেট",
+        "মার্কশিট",
+        "অ্যাডমিট কার্ড",
+        "এডমিট কার্ড"
+      ],
+      "latin": [
+        "jsc",
+        "jdc",
+        "ssc",
+        "hsc",
+        "education board",
+        "board certificate",
+        "marksheet",
+        "mark sheet",
+        "admit card",
+        "bise",
+        "dhaka board"
+      ]
+    },
+    {
+      "id": "mismatch",
+      "bn": [
+        "অমিল",
+        "মিল নেই",
+        "মিল নাই",
+        "মিলছে না",
+        "মিলে না",
+        "দুই নাম",
+        "দুই রকম",
+        "তিন রকম"
+      ],
+      "latin": [
+        "mismatch",
+        "mis match",
+        "not match",
+        "doesnt match",
+        "does not match",
+        "dont match",
+        "mil nai",
+        "mil nei",
+        "milche na",
+        "mile na"
+      ]
+    },
+    {
+      "id": "differ",
+      "bn": [
+        "আলাদা",
+        "ভিন্ন",
+        "এক না",
+        "এক নয়"
+      ],
+      "latin": [
+        "differ",
+        "differs",
+        "different",
+        "alada",
+        "vinno",
+        "bhinno",
+        "ek na"
       ],
       "weak": true
     }

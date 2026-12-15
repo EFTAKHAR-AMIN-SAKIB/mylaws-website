@@ -17,6 +17,7 @@ import {
 } from '@/lib/followup';
 import { rankLawyersForContext } from '@/data/lawyers';
 import { officeForStepText } from '@/data/offices';
+import { DRAFT_CATALOG } from '@/lib/drafts';
 import {
   isMetaConfigured,
   generateMetaVerifiedAnswer,
@@ -547,6 +548,31 @@ export async function POST(req: NextRequest) {
 
     // A model-written checklist replaces the workflow's: keep "call 999" first for immediate danger.
     withEmergencyStep(workflowResult, request.originalMessage, effectiveLanguage);
+
+    // Roadmap 3.1 + 11: when retrieval matched a procedure with a canonical draftType and grounded
+    // provisions remain attached, surface that draft offer if the workflow did not already pick one.
+    if (
+      !workflowResult.draftOffer &&
+      workflowResult.allowedDraftOptions.length === 0 &&
+      (workflowResult.relevantProvisions?.length || 0) > 0 &&
+      plan.procedures.length > 0
+    ) {
+      const procDraftId = plan.procedures.find((p) => p.draftType)?.draftType;
+      const meta = procDraftId ? DRAFT_CATALOG.find((d) => d.id === procDraftId) : undefined;
+      if (meta) {
+        workflowResult.allowedDraftOptions = [meta.id];
+        workflowResult.draftOffer = {
+          documentType: meta.id,
+          documentTitle: effectiveLanguage === 'bn' ? meta.titleBn : meta.titleEn,
+          description: effectiveLanguage === 'bn' ? meta.shortDescBn : meta.shortDescEn,
+          prompt:
+            effectiveLanguage === 'bn'
+              ? 'আপনি কি এই বিষয়ে একটি আনুষ্ঠানিক খসড়া আবেদন প্রস্তুত করতে চান?'
+              : 'Would you like to prepare a formal draft application for this matter?',
+          missingDetails: [],
+        };
+      }
+    }
 
     // 4. The slot was taken in step 2; store the question in the history.
     await recordQuery({

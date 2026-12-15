@@ -442,7 +442,8 @@ class _AnswerCardState extends State<AnswerCard> {
     const fromCitizen = {
       DocumentType.board_certificate_correction,
       DocumentType.birth_registration_correction,
-      DocumentType.nid_correction,
+      DocumentType.nid_correction_statement,
+      DocumentType.affidavit_name_correction,
     };
     final serverOffered = widget.response.allowedDraftOptions.isNotEmpty || widget.response.draftOffer != null;
     return (fromCitizen.contains(type) || serverOffered) ? type : null;
@@ -459,7 +460,8 @@ class _AnswerCardState extends State<AnswerCard> {
     switch (type) {
       case DocumentType.board_certificate_correction:
       case DocumentType.birth_registration_correction:
-      case DocumentType.nid_correction:
+      case DocumentType.nid_correction_statement:
+      case DocumentType.affidavit_name_correction:
         return isBangla ? type.shortDescBn : type.shortDescEn;
       case DocumentType.cheque_dishonour:
         return isBangla

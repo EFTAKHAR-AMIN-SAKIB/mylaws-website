@@ -21,17 +21,21 @@ describe('Section 7 coverage report and lifeEvents.json taxonomy', () => {
   });
 
   it('distinguishes active provisions from repealed reference provisions', () => {
-    // 1736 + the 5 ORGBDR/BDRIS official notices of Wave 1.1 (act_bdr_official_notices).
-    expect(data.layers.provisions).toBe(1741);
+    // 1736 + 5 ORGBDR/BDRIS (Wave 1.1) + 4 NID (Wave 1.3) + 3 DIP e-Passport (Wave 1.4) + 5 Education Board (Wave 1.5).
+    expect(data.layers.provisions).toBe(1753);
     expect(data.layers.activeProvisions + data.layers.repealedProvisions).toBe(data.layers.provisions);
     expect(data.layers.repealedProvisions).toBeGreaterThan(0);
-    // Missing topics with 0 active sections must be marked missing (❌)
+    // Wave 1.5: board_certificate_correction is now covered; missing topics with 0 active sections remain ❌.
     const stageC = data.stages.find((s: { code: string }) => s.code === 'C');
     expect(stageC).toBeDefined();
     const boardCert = stageC?.rows.find((r: { id: string }) => r.id === 'board_certificate_correction');
     expect(boardCert).toBeDefined();
-    expect(boardCert?.statusKey).toBe('missing');
-    expect(boardCert?.statusEmoji).toBe('❌');
+    expect(boardCert?.statusKey).toBe('good');
+    expect(boardCert?.statusEmoji).toBe('✅');
+    const primaryEdu = stageC?.rows.find((r: { id: string }) => r.id === 'compulsory_primary_education');
+    expect(primaryEdu).toBeDefined();
+    expect(primaryEdu?.statusKey).toBe('missing');
+    expect(primaryEdu?.statusEmoji).toBe('❌');
   });
 
   it('renders docs/coverage/COVERAGE.md with every stage and summary table', () => {

@@ -9,7 +9,14 @@
  * pipeline behaves exactly as before.
  */
 import { canonicalProcedures, type Lang, type Procedure, type Provision } from '../data/legal';
-import { civilRegistrationGloss } from './queryLexicon';
+import {
+  civilRegistrationGloss,
+  crossDocumentGloss,
+  educationBoardGloss,
+  isCrossDocumentMismatch,
+  nidGloss,
+  passportGloss,
+} from './queryLexicon';
 import { stemToken, tokens } from './retrieval';
 
 /** Every provision id a procedure relies on: its legal basis plus each fee, deadline, step and refusal source. */
@@ -40,10 +47,16 @@ export function retrieveProcedures(
 ): Procedure[] {
   if (pool.length === 0 || retrieved.length === 0) return [];
   const rank = new Map(retrieved.map((p, i) => [p.id, i]));
-  // Banglish civil-registration words ("mrittu sonod") are glossed so they can match a procedure title.
-  const q = termsOf(`${query} ${civilRegistrationGloss(query)}`);
+  // Banglish civil-registration, NID, e-Passport, and Education Board words are glossed so they match procedure titles.
+  const q = termsOf(
+    `${query} ${civilRegistrationGloss(query)} ${nidGloss(query)} ${passportGloss(query)} ${educationBoardGloss(query)} ${crossDocumentGloss(query)}`
+  );
+  // Wave 1.6: the cross-document procedure rests on the same provisions as the single-document ones, so it is
+  // offered only for a mismatch question (and then first); a plain NID or birth-certificate correction keeps its own.
+  const mismatch = isCrossDocumentMismatch(query);
   const scored: Array<{ p: Procedure; score: number }> = [];
   for (const p of pool) {
+    if (p.topic === 'cross_document_mismatch' && !mismatch) continue;
     const basis = p.legalBasis.filter((id) => rank.has(id));
     if (basis.length === 0) continue;
     // Higher-ranked provisions weigh more (rank 0 -> 1, rank 4 -> 0.2).
@@ -53,7 +66,8 @@ export function retrieveProcedures(
     // A word of 5+ letters also matches its longer form ("correct" ~ "correction", "সংশোধন" ~ "সংশোধনের").
     const shares = (w: string) => q.has(w) || (w.length >= 5 && [...q].some((x) => x.length >= 5 && (x.startsWith(w) || w.startsWith(x))));
     for (const w of words) if (shares(w)) overlap++;
-    scored.push({ p, score: basisScore * 2 + overlap * 0.5 });
+    const mismatchBoost = mismatch && p.topic === 'cross_document_mismatch' ? 3 : 0;
+    scored.push({ p, score: basisScore * 2 + overlap * 0.5 + mismatchBoost });
   }
   return scored
     .sort((a, b) => b.score - a.score || a.p.id.localeCompare(b.p.id))

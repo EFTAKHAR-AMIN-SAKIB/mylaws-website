@@ -28,8 +28,19 @@ void main() {
     });
 
     test('NID correction, but a lost NID is a GD', () {
-      expect(r('আমার এনআইডিতে নামের বানান ভুল'), DocumentType.nid_correction);
+      expect(r('আমার এনআইডিতে নামের বানান ভুল'), DocumentType.nid_correction_statement);
       expect(r('আমার এনআইডি কার্ড হারিয়ে গেছে', server: 'gd'), DocumentType.gd);
+    });
+
+    test('affidavit for name correction is detected when asking for an affidavit format', () {
+      expect(
+        r('নাম সংশোধনের জন্য এফিডেভিট বা হলফনামা ফরম্যাট লিখব কীভাবে?'),
+        DocumentType.affidavit_name_correction,
+      );
+      expect(
+        r("I need a sample affidavit format to correct my father's name spelling"),
+        DocumentType.affidavit_name_correction,
+      );
     });
 
     test('asking how to get a birth certificate (no mistake) is not a correction draft', () {
@@ -96,7 +107,8 @@ void main() {
     for (final type in [
       DocumentType.board_certificate_correction,
       DocumentType.birth_registration_correction,
-      DocumentType.nid_correction,
+      DocumentType.nid_correction_statement,
+      DocumentType.affidavit_name_correction,
     ]) {
       test("${type.name} asks for the document, the wrong and the correct entry", () {
         final d = DraftDocument.createDefault(type: type);
@@ -108,27 +120,43 @@ void main() {
       });
     }
 
-    test("only the birth correction cites a section (s.15, which the corpus holds)", () {
+    test("statutory bases match Wave 1 corpus; affidavit_name_correction is explicitly marked format-only", () {
       String t(DocumentType x) => DraftDocument.createDefault(type: x).paragraphs.join(" ");
       expect(t(DocumentType.birth_registration_correction), contains("ধারা ১৫"));
-      expect(t(DocumentType.board_certificate_correction), isNot(contains("ধারা")));
-      expect(t(DocumentType.nid_correction), isNot(contains("ধারা")));
+      expect(t(DocumentType.nid_correction_statement), contains("ধারা ৮"));
+      expect(t(DocumentType.board_certificate_correction), contains("ধারা ১৮ ও ৩৯"));
+      expect(t(DocumentType.affidavit_name_correction), contains("কেবল নমুনা ফরম্যাট"));
+      expect(t(DocumentType.affidavit_name_correction), contains("Format Only"));
+      expect(t(DocumentType.affidavit_name_correction), isNot(contains("ধারা")));
+      // Legacy saved wire name still resolves to nid_correction_statement.
+      expect(DocumentType.fromString('nid_correction'), DocumentType.nid_correction_statement);
+      expect(DocumentType.fromString('nid_correction_statement'), DocumentType.nid_correction_statement);
+      expect(DocumentType.fromString('affidavit_name_correction'), DocumentType.affidavit_name_correction);
     });
 
-    // Wave 1.2: the fee amounts and time limits of a birth correction are in the corpus
-    // (proc_birth_certificate_correction, ORGBDR fee schedule, s.15); the template names none of them.
-    test("the birth correction names no fee amount or time limit, and numbers its parts in Bangla", () {
-      final text = DraftDocument.createDefault(type: DocumentType.birth_registration_correction).paragraphs.join("\n");
-      expect(text, contains("নির্ধারিত ফি"));
-      expect(text, isNot(matches(RegExp(r'[0-9০-৯]+\s*(টাকা|taka|tk)', caseSensitive: false))));
-      expect(text, isNot(matches(RegExp(r'কার্যদিবস|দিনের\s*মধ্যে|working\s+days'))));
+    // Wave 1.2 / 1.3 / 1.5: fee amounts and time limits come from the corpus, never hardcoded in templates.
+    test("Wave 1 correction and affidavit drafts name no hardcoded fee amount or time limit, and number parts in Bangla", () {
       for (final type in [
         DocumentType.board_certificate_correction,
         DocumentType.birth_registration_correction,
-        DocumentType.nid_correction,
+        DocumentType.nid_correction_statement,
+        DocumentType.affidavit_name_correction,
       ]) {
+        final text = DraftDocument.createDefault(type: type).paragraphs.join("\n");
+        expect(text, isNot(matches(RegExp(r'[0-9০-৯]+\s*(টাকা|taka|tk|স্ট্যাম্প|stamp)', caseSensitive: false))),
+            reason: type.name);
+        expect(text, isNot(matches(RegExp(r'কার্যদিবস|দিনের\s*মধ্যে|বছরের\s*মধ্যে|working\s+days|within\s+\d+\s+(?:days|years)'))),
+            reason: type.name);
         final paras = DraftDocument.createDefault(type: type).paragraphs;
         expect(paras.where((p) => RegExp(r'^[0-9]\. ').hasMatch(p)), isEmpty, reason: type.name);
+      }
+      for (final type in [
+        DocumentType.board_certificate_correction,
+        DocumentType.birth_registration_correction,
+        DocumentType.nid_correction_statement,
+      ]) {
+        final text = DraftDocument.createDefault(type: type).paragraphs.join("\n");
+        expect(text, contains("নির্ধারিত ফি"), reason: type.name);
       }
     });
   });

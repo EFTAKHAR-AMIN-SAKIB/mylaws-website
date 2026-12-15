@@ -62,7 +62,7 @@ void main() {
     });
 
     test(
-        'DraftDocument supports all 13 canonical document types with verbatim templates',
+        'DraftDocument supports all 14 canonical document types with verbatim templates',
         () {
       final types = [
         DocumentType.domestic_violence,
@@ -77,10 +77,11 @@ void main() {
         DocumentType.bail_petition,
         DocumentType.board_certificate_correction,
         DocumentType.birth_registration_correction,
-        DocumentType.nid_correction,
+        DocumentType.nid_correction_statement,
+        DocumentType.affidavit_name_correction,
       ];
 
-      expect(DocumentType.values.length, 13);
+      expect(DocumentType.values.length, 14);
 
       for (final type in types) {
         expect(type.titleBn.isNotEmpty, true);
@@ -98,6 +99,7 @@ void main() {
         expect(
             template.contains('প্রার্থনা') ||
                 template.contains('প্রার্থিত প্রতিকার') ||
+                template.contains('শপথপূর্বক ঘোষণা') ||
                 template.contains('আলটিমেটাম') ||
                 template.contains('আল্টিমেটাম'),
             true);

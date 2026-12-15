@@ -201,8 +201,8 @@ topic or no procedure) · **❌ missing** (no law in the corpus).
 | Birth registration, late registration | ✅ | Birth & Death Reg. Act 2004 ss.5, 8, 11, 13; ORGBDR fee schedule, BDRIS services, FAQs; `proc_birth_registration`, `proc_birth_late_registration`; offline topic; concepts (2026-12-14) | Rules 2018 text (documents) and mission fees: BLOCKED, manual PDF drop |
 | Birth certificate correction | ✅ | s.15; ORGBDR fee schedule (100 / 50 taka), FAQ 4 (English version); `proc_birth_certificate_correction`; offline topic; draft `birth_registration_correction` (web + app) (2026-12-14) | Rules 2018 rule 15 text (documents): BLOCKED, manual PDF drop |
 | Citizenship, dual citizenship | ❌ | — | Citizenship Act 1951; Bangladesh Citizenship (Temporary Provisions) Order 1972; dual-citizenship procedure |
-| NID: new, correction, lost | 🟡 | NID Act 2010 ss.4, 5, 8, 10, 11, 14, 15, 18 | Check which NID law is in force now (a 2023 act was passed); EC correction categories and fees; procedure; offline topic |
-| Passport | 🟡 | Passport Order 1973 (6) | e-Passport procedure, fees, police verification; offline topic |
+| NID: new, correction, lost | ✅ | NID Act 2010 ss.4, 5, 8, 9, 10, 11, 14, 15, 18 (verified active operating law; Act 40 of 2023 deferred commencement s.1(2) & EC saving clause s.30(3)(খ)); EC portal FAQ/docs/helpline 105 (`act_nid_official_notices`); `proc_nid_correction`, `proc_nid_lost`; offline topics `nid_correction`, `nid_lost`; draft `nid_correction_statement` (web + app) (2026-12-14) | EC fee schedule (`/nid-pub/fees` requires NID + CAPTCHA), `ক/খ/গ/ঘ` correction categories SOP, NIDW PDF forms, and any 2025/2026 BG Press repeal gazette: BLOCKED, manual PDF drop |
+| Passport | ✅ | Passport Order 1973 (6); DIP fee schedule (`Last updated: 19 জানুয়ারী 2020`), Citizen's Charter, helpline 16445 & GRS (`act_dip_official_notices`); `proc_epassport_application`; offline topic `epassport`; concepts (2026-12-14) | `epassport.gov.bd` 5-step & fee pages (HTTP 403), Home Ministry 18 Feb 2025 police-verification circular, 13 Dec 2022 correction circular, and Oct 2026 DIP Charter PDF: BLOCKED, manual PDF drop |
 | Name or date-of-birth mismatch across documents | ❌ | — | A cross-document procedure (birth cert → NID → certificates → passport order of correction) |
 
 ### B. Childhood and children's rights
@@ -219,8 +219,8 @@ topic or no procedure) · **❌ missing** (no law in the corpus).
 
 | Topic | Status | Have | Need |
 |---|---|---|---|
-| **Board certificate correction (name, parents' names, date of birth)** | ❌ | — | Intermediate and Secondary Education Ordinance 1961; each board's correction regulations and fees; procedure; **draft** |
-| Lost certificate / duplicate | ❌ | — | Board procedure; GD link |
+| **Board certificate correction (name, parents' names, date of birth)** | ✅ | Intermediate and Secondary Education Ordinance 1961 (ss.1–2, 3–3A, 18, 39) + 2021 Amendment Act (s.18(2A)); `proc_board_certificate_correction` (statutory basis); offline topic `board_certificate_correction`; drafts `board_certificate_correction` & `affidavit_name_correction` (web + app); screenshot regression test (2026-12-14) | Dhaka Education Board Name & Age Correction rules/notice (documents, EIIN filing, affidavit/newspaper rules, DOB time limit) and Sonali Sheba Fee Schedule: BLOCKED, manual PDF drop; other general/Madrasah/Technical boards may differ |
+| Lost certificate / duplicate | 🟡 | Intermediate and Secondary Education Ordinance 1961 (ss.18, 39) statutory authority (2026-12-14) | Board duplicate certificate regulations (GD, newspaper notice, Sonali Sheba fees) and `proc_board_certificate_duplicate`: BLOCKED, manual PDF drop |
 | Compulsory primary education, admission | ❌ | — | Primary Education (Compulsory) Act 1990 |
 | Exam malpractice | ❌ | — | Public Examinations (Crimes) Act 1980 |
 | Private universities, fees | ❌ | — | Private University Act 2010 |
@@ -438,11 +438,85 @@ answer after the closest unrelated section (Special Marriage Act s.14).
   topic and fee / helpline party rules.
 - [ ] 1.3 NID: confirm which NID law is in force; add the correction categories and fees;
   procedure; offline topics `nid_correction`, `nid_lost`.
-- [ ] 1.4 Passport: e-passport procedure and fees; offline topic.
+  **Partly done 2026-12-14.** Done: statutory status verified (`জাতীয় পরিচয় নিবন্ধন আইন, ২০১০`,
+  `act-1030.html`, remains active on `bdlaws` with no `[রহিত]` tag and governs Election Commission NID
+  services; Act 40 of 2023, `act-1458.html`, has deferred commencement under `s.1(2)` and an EC
+  transitional saving clause under `s.30(3)(খ)`). Added `nid-9` (Act 2010 s.9 lost/damaged reissue,
+  `auto_checked`), `act_nid_official_notices` with 3 verbatim EC portal notices (`nid-ec-portal-services`
+  helpline 105 / `services.nidw.gov.bd`, `nid-ec-correction-documents` rules 1–8/10/11 & FAQ 22/9,
+  `nid-ec-lost-reissue-faq` FAQ 1 & 3, all `auto_checked`), `proc_nid_correction` and `proc_nid_lost`
+  (no unsourced BDT fees: `amountBdt: 0` for EC error under s.8(খ) and `amountBdt: null` pointing to
+  `services.nidw.gov.bd/nid-pub/fees`), offline bank topics `nid_correction` and `nid_lost` (4 hand-checked
+  answers in `bank.json`, strong `nid` concept, holdout4 8/8 = 100%), meaning rules (helpline `105`,
+  s.8(খ) free EC error, FAQ 3 no simultaneous lost+correction, `nid_service` topic), and draft
+  `nid_correction_statement` on Web and Flutter (`nid-8` basis, no unsourced fees/deadlines). Still
+  **BLOCKED (manual PDF drop)** and therefore NOT ingested (listed under `blockedSources` in both
+  procedures): EC NID fee schedule (`/nid-pub/fees` requires NID + CAPTCHA; `ecs.gov.bd` Cloudflare 403;
+  `nidw.gov.bd` `ECONNRESET`), EC correction categories SOP (`ক/খ/গ/ঘ`), NIDW PDF forms
+  (`New_Correction_Form.pdf`, `New_Lost_Form.pdf`), and any 2025/2026 BG Press Gazette repeal ordinance
+  of Act 40 of 2023. Tick this item when the fee schedule and correction-category SOP are dropped and
+  ingested.
+- [ ] 1.4 Passport: e-passport procedure and fees; offline topic. **Partly done 2026-12-14.** Ingested via
+  `scripts/ingest_wave1_epassport.mjs`: `act_dip_official_notices` with 3 verbatim DIP static-page notices
+  (`passport-dip-fee-schedule` with verbatim `Last updated: 19 জানুয়ারী 2020`, `passport-dip-citizens-charter`
+  on form/NID/BRC/A-Challan/NOC/reissue/lost GD rules, and `passport-dip-helpline-grs` on call center `16445`
+  & 3-tier GRS, all `auto_checked`), `proc_epassport_application` (12 domestic VAT-inclusive fee rows each
+  carrying the `19 January 2020` DIP update date, 21/10/2 working-day delivery tiers, A-Challan & 6 designated
+  banks, GRS recourse), offline bank topic `epassport` (2 hand-checked answers in `bank.json`, strong `passport`
+  concept, holdout5 6/6 = 100%), and meaning rules (`16445`, no handwritten forms, 48p 5y Regular `4,025` BDT,
+  `passport_service` topic). Still **BLOCKED (manual PDF drop)** and therefore NOT ingested (listed under
+  `blockedSources` in `proc_epassport_application`; `proc_epassport_correction` deferred): `epassport.gov.bd`
+  5-step & fee pages (HTTP 403), Home Ministry 18 Feb 2025 police-verification relaxation circular, 13 Dec 2022
+  passport correction circular, and Oct 2026 DIP Citizen's Charter PDF. Tick this item when those circulars
+  are dropped and ingested.
 - [ ] 1.5 **Education board certificates**: Intermediate and Secondary Education Ordinance 1961 and
   the boards' correction rules; procedure for name / parent's name / date-of-birth correction;
-  offline topic `board_certificate_correction`; draft (wave 1 drafts below).
-- [ ] 1.6 Cross-document mismatch procedure (which document to fix first, and why).
+  offline topic `board_certificate_correction`; draft (wave 1 drafts below). **Partly done 2026-12-14.**
+  Ingested via `scripts/ingest_wave1_education_board.mjs`: `act_intermediate_secondary_edu_1961`
+  (`act-318.html`: `edu-board-1961-1-2`, `edu-board-1961-3-3a`, `edu-board-1961-18`, `edu-board-1961-39`)
+  and `act_intermediate_secondary_edu_amendment_2021` (`act-1366.html`: `edu-board-2021-2` inserting s.18(2A)),
+  all `auto_checked`; `proc_board_certificate_correction` strictly scoped to verified 1961 Ordinance authority
+  (`documents: []`, `fees: []`, `timeLimit: null`); offline bank topic `board_certificate_correction` (2
+  hand-checked answers in `bank.json`, strong `education_board` concept, holdout6 6/6 = 100%); meaning rules
+  (`education_certificate` `allow: ["edu-board-"]`, `edu_board_wrong_forum`); BOTH Wave 1 drafts
+  `board_certificate_correction` (citing Ordinance 1961 ss.18 & 39) and `affidavit_name_correction` (explicitly
+  format-only, zero hardcoded stamp/fee/deadline) on Web and Flutter; and `tests/screenshot_board_certificate_regression.test.ts`
+  verifying the exact screenshot query (fresh and after a cyber turn) retrieves `edu-board-1961-*` +
+  `proc_board_certificate_correction`, offers `board_certificate_correction`, and returns zero cyber or Special
+  Marriage Act citations. Still **BLOCKED (manual PDF drop)** and therefore NOT ingested (listed under
+  `blockedSources`; `proc_board_certificate_duplicate` deferred): Dhaka Education Board Name & Age Correction
+  official notice/regulations (documents, EIIN filing, affidavit/newspaper rules, DOB time limit), Dhaka Board
+  Sonali Sheba Fee Schedule, other general/Madrasah/Technical board rules, and duplicate certificate rules. Tick
+  this item when the Dhaka Board correction notice and Sonali Sheba fee list are dropped and ingested.
+- [x] 1.6 Cross-document mismatch procedure (which document to fix first, and why). **Done 2026-12-14** via
+  `scripts/ingest_wave1_cross_document.mjs` (idempotent; **no new provision**): `proc_cross_document_mismatch`
+  (`auto_checked`) rests only on existing Wave 1.1–1.5 provisions (`nid-ec-correction-documents`, `nid-8`,
+  `birth-death-15`, `edu-board-1961-18`, `passport-dip-citizens-charter`; fees from `birth-death-fee-schedule`,
+  `nid-8`, `nid-ec-portal-services`). The order is the Election Commission's own rule (NIDW FAQ 9: where documents
+  differ, the SSC/equivalent name and age decide; without SSC, birth certificate / passport / driving licence) plus
+  FAQ 22 (each item corrected once), s.15 (birth registration), s.18 (Board) and the DIP Citizen's Charter (passport
+  built on NID/BRC): fix the SSC at the Board only if the SSC itself is wrong; without SSC fix the birth certificate
+  first; NID only once the proof is final; passport last. Two neutral steps (make a side-by-side list; keep copies,
+  never apply with different spellings at once) carry `sourceId: null`. `blockedSources`: Rules 2018, EC ক/খ/গ/ঘ SOP
+  and fee schedule, Dhaka Board correction regulations and Sonali Sheba fees, Home Ministry passport circulars of
+  13 Dec 2022 and 18 Feb 2025. Retrieval: `isCrossDocumentMismatch` in `queryLexicon.ts` (generic আলাদা / ভিন্ন /
+  different count only next to a name/DOB word and two named documents or a "several documents" phrase; land
+  records excluded), `intentCategories` → `rights` only, procedure offered first only for a mismatch question
+  (`procedures.ts`). Offline topic `cross_document_mismatch` through the real pipeline (bn `fix`: the model wrote
+  "Act 2006", corrected to 2004; en `keep`), strong `mismatch` / weak `differ` concepts, holdout 7 **6/6** at first
+  run. Stage A topic ✅: **5/5 Top-3** (overall Top-3 219 → 224, Top-5 228 → 233, cited 146 → 151, zero regressions).
+  Tests: `tests/wave1_cross_document_mismatch.test.ts` (36).
+
+**Wave 1 audit (2026-12-14, after 1.6).** All 17 provisions added since `84ea3a3` are verbatim, first-party
+`https://…gov.bd`, dated, `auto_checked`; no pre-existing provision's `reviewStatus` changed; no 2023 NID Act, unenacted
+bill or blocked circular is in the corpus; all 9 procedures pass `validate_procedures.mjs` and every fee matches its
+source text. Fixed: (1) meaning topic `passport_service` and rules `dip_helpline` / `epassport_*` only matched
+"e-passport", never plain English "passport" (`e-?passports?` → `(?:e-?)?passports?`), so off-topic checks were silent
+on English passport answers since Wave 1.4; (2) `edu_board_wrong_forum` no longer fires when the question also names
+an NID, passport or birth certificate (a cross-document answer rightly names the Election Commission); (3) the English
+draft text "Births and Deaths Registration Act" → official "Birth and Death Registration Act, 2004" (Web + Flutter).
+Regression cases `w16-*` in `tests/eval/meaning_errors.json`. Still open (not Wave 1 data): the rule-based rights
+template adds `constitution-27/31` citations to every identity-topic answer when the model is off.
 
 ### Wave 2: death, inheritance and old age
 

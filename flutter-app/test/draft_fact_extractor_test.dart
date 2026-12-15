@@ -41,7 +41,7 @@ void main() {
 
   test('reads an English NID correction', () {
     final f = DraftFactExtractor.extract(
-        ['My NID no 1234567890 has my name written as "Mst Rina" instead of "Rina Akter".'], DocumentType.nid_correction);
+        ['My NID no 1234567890 has my name written as "Mst Rina" instead of "Rina Akter".'], DocumentType.nid_correction_statement);
     expect(f['documentDetails'], 'NID 1234567890');
     expect(f['wrongEntry'], 'Mst Rina');
     expect(f['correctEntry'], 'Rina Akter');

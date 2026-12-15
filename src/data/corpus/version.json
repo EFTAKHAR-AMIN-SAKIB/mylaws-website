@@ -1,8 +1,8 @@
 {
   "corpusVersion": "2026.12.06-tier14-official-text-pass5",
-  "publishedAt": "2026-12-14T11:29:37.842Z",
-  "contentHash": "4483bdcc9ad46144a1294c8bfa4a45636da8f3c04f369557d75f8bc3bac08e99",
-  "provisionCount": 1741,
-  "actsCount": 116,
-  "procedureCount": 4
+  "publishedAt": "2026-12-14T15:41:05.792Z",
+  "contentHash": "d1e7fe249859026781576f117ee82fcca982d875007094bffa1328c74916e651",
+  "provisionCount": 1753,
+  "actsCount": 120,
+  "procedureCount": 9
 }

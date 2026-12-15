@@ -1,5 +1,20 @@
 import { provisions, type Category, type Lang, type Provision } from '../data/legal';
-import { civilRegistrationDetails, isCivilRegistration, isFamilyAttacker, lexiconTerms, noticeAnswersDetails, sectionAnswersDetails } from './queryLexicon';
+import {
+  civilRegistrationDetails,
+  isCivilRegistration,
+  isCrossDocumentMismatch,
+  isEducationBoardQuery,
+  isFamilyAttacker,
+  lexiconTerms,
+  nidDetails,
+  nidNoticeAnswersDetails,
+  nidSectionAnswersDetails,
+  noticeAnswersDetails,
+  passportDetails,
+  passportNoticeAnswersDetails,
+  passportSectionAnswersDetails,
+  sectionAnswersDetails,
+} from './queryLexicon';
 
 const stop = new Set(
   'a an the i my me we our you your he his she her it its to for of is are was were be been in on at and or but with from can could would should what how do does did about tell please have has had not law laws bangladesh legal rights know want help need am this that which explain'.split(' ')
@@ -835,11 +850,22 @@ export function intentCategories(query: string): Category[] {
       })
     )
     .map(([category]) => category);
+  // Wave 1.6: a name / date-of-birth mismatch across identity documents (birth certificate, NID, SSC/HSC,
+  // passport) is a citizen-rights (government service) matter; "বাবার নাম" or "certificate" must not pull in
+  // family, marriage or cyber statutes.
+  if (isCrossDocumentMismatch(query)) return ['rights'];
   // Wave 0.4: a birth or death registration question ("jonmo nibondhon", "জন্ম সনদ") is a citizen-rights
   // (government service) matter in any spelling, and a house named next to it ("বাড়িতে বসে") is not land.
   if (isCivilRegistration(query)) {
     if (!cats.includes('rights')) cats.push('rights');
     if (!LAND_TITLE.test(query)) return cats.filter((c) => c !== 'land');
+  }
+  // Wave 1.5: Education Board certificate queries (JSC/SSC/HSC/marksheet/admit card) belong to rights/admin;
+  // parent names ("বাবার নাম", "মায়ের নাম") or "certificate" must not pull in family/marriage/cyber statutes.
+  if (isEducationBoardQuery(query)) {
+    if (!cats.includes('rights')) cats.push('rights');
+    const asksLossOrGd = /হারিয়ে|হারিয়ে|হারানো|জিডি|\b(?:lost|gd|general\s+diary)\b/i.test(query);
+    return cats.filter((c) => c === 'rights' || (asksLossOrGd && c === 'threats'));
   }
   return cats;
 }
@@ -1186,11 +1212,11 @@ export function searchVariant(text: string): string {
   }
   if (
     !/সিম|\bsim\b|16001|১৬০০১|btrc|বিটিআরসি/i.test(text) &&
-    /এনআইডি|জাতীয়\s*পরিচয়পত্র|ডাবল\s*এনআইডি|\b(nid|national\s*identity\s*card|dual\s*nid|fake\s*nid)\b/i.test(text)
+    /এনআইডি|জাতী(?:য়|য়)\s*পরিচ(?:য়|য়)\s*পত্র|ভোটার\s*আইডি|স্মার্ট\s*কার্ড|ডাবল\s*এনআইডি|\b(nid|nidw|national\s*id(?:entity)?(?:\s*card)?|voter\s*id|smart\s*card|dual\s*nid|fake\s*nid)\b/i.test(text)
   ) {
-    res += ' nid national identity registration 2010 election commission 4 5 8 14 15 18';
+    res += ' nid national identity registration 2010 election commission 4 5 8 9 14 15 18';
   }
-  if (/পাসপোর্ট|\bpassport\b/i.test(text)) {
+  if (/ই-?পাসপোর্ট|পাসপোর্ট|\be-?passports?\b/i.test(text)) {
     res += ' passport order 1973 3 5 6 7 10 11 impound refuse appeal';
   }
   if (/সালিস|রোয়েদাদ|আর্বিট্রেশন|\b(arbitration|arbitral\s*award|arbitrator)\b/i.test(text)) {
@@ -1401,6 +1427,12 @@ export function retrieve(query: string, limit = 3): Match[] {
   // Wave 1.1: the ORGBDR / BDRIS notices (fees, online service, FAQ) answer practical details; the Birth and
   // Death Registration Act answers the rest. Without such a detail the notices stay behind the Act.
   const civilRegDetails = civilRegistrationDetails(query);
+  // Wave 1.3: official EC NID portal notices (documents, lost reissue, helpline) stay behind Act 2010
+  // sections unless the query asks a practical detail they answer.
+  const nidDets = nidDetails(query);
+  // Wave 1.4: official DIP e-Passport notices (fee schedule, Citizen's Charter, helpline/GRS) stay behind
+  // Passport Order 1973 articles unless the query asks a practical detail they answer.
+  const passportDets = passportDetails(query);
 
   const results = docs
     .filter((d) => {
@@ -1456,6 +1488,20 @@ export function retrieve(query: string, limit = 3): Match[] {
         score *= 0.55;
       }
       if (sectionAnswersDetails(p.id, civilRegDetails)) {
+        score *= 1.35;
+      }
+
+      if (p.actId === 'act_nid_official_notices' && !nidNoticeAnswersDetails(p.id, nidDets)) {
+        score *= 0.55;
+      }
+      if (nidSectionAnswersDetails(p.id, nidDets)) {
+        score *= 1.35;
+      }
+
+      if (p.actId === 'act_dip_official_notices' && !passportNoticeAnswersDetails(p.id, passportDets)) {
+        score *= 0.55;
+      }
+      if (passportSectionAnswersDetails(p.id, passportDets)) {
         score *= 1.35;
       }
 

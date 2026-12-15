@@ -1,0 +1,50 @@
+{
+  "schema": "mylaws-offline-bank-holdout/1",
+  "notes": [
+    "Seventh held-out set (Wave 1.6, 2026-12-14): rewordings for cross_document_mismatch (name / parents' name / date of birth differing across birth certificate, SSC/HSC certificate, NID and passport), written before running the matcher on them. They are never indexed.",
+    "The null cases are look-alike \"two documents disagree\" questions with no bank answer yet (trade licence vs TIN certificate business name, driving licence vs vehicle registration address): the matcher must stay below its threshold on them.",
+    "Same rules as holdouts 1–6."
+  ],
+  "cases": [
+    {
+      "lang": "bn",
+      "query": "এসএসসি সনদ আর জাতীয় পরিচয়পত্রে আমার নাম দুই রকম, আগে কোনটা ঠিক করাব",
+      "intent": "cross_document_mismatch"
+    },
+    {
+      "lang": "bn",
+      "query": "পাসপোর্ট ও জন্ম সনদে মায়ের নামের অমিল, কী করণীয়",
+      "intent": "cross_document_mismatch"
+    },
+    {
+      "lang": "banglish",
+      "query": "birth certificate ar passport e amar boyosh alada, kon ta age songshodhon",
+      "intent": "cross_document_mismatch"
+    },
+    {
+      "lang": "banglish",
+      "query": "hsc sonod ar nid card e nam mile na ki korbo",
+      "intent": "cross_document_mismatch"
+    },
+    {
+      "lang": "en",
+      "query": "the spelling of my name differs between my HSC certificate and passport, where do I start",
+      "intent": "cross_document_mismatch"
+    },
+    {
+      "lang": "en",
+      "query": "dob on my NID doesn't match my SSC certificate, which should be corrected first",
+      "intent": "cross_document_mismatch"
+    },
+    {
+      "lang": "bn",
+      "query": "ট্রেড লাইসেন্স আর টিআইএন সনদে প্রতিষ্ঠানের নাম আলাদা, কী করব",
+      "intent": null
+    },
+    {
+      "lang": "en",
+      "query": "my driving licence and vehicle registration show different addresses, how do I update them",
+      "intent": null
+    }
+  ]
+}

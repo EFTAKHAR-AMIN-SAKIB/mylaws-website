@@ -3,7 +3,17 @@ import path from 'path';
 import { provisions, type Provision } from '../data/legal';
 import { intentCategories, normalize, retrieve, searchVariant, tokens, type Match } from './retrieval';
 import { logEvent, errorFields } from './log';
-import { civilRegistrationDetails, noticeAnswersDetails, sectionAnswersDetails } from './queryLexicon';
+import {
+  civilRegistrationDetails,
+  nidDetails,
+  nidNoticeAnswersDetails,
+  nidSectionAnswersDetails,
+  noticeAnswersDetails,
+  passportDetails,
+  passportNoticeAnswersDetails,
+  passportSectionAnswersDetails,
+  sectionAnswersDetails,
+} from './queryLexicon';
 
 interface SemanticIndexEntry {
   id: string;
@@ -136,6 +146,10 @@ function searchSubwordSemantic(
     asksDhaka: boolean;
     /** Wave 1.1: the question asks a fee / online / correction detail that the ORGBDR notices answer */
     civilRegDetails?: string[];
+    /** Wave 1.3: the question asks a correction / documents / lost-reissue / portal detail that the EC NID notices answer */
+    nidDetails?: string[];
+    /** Wave 1.4: the question asks a fee / documents / helpline detail that the DIP e-Passport notices answer */
+    passportDetails?: string[];
     intents: string[];
   },
   topK: number
@@ -186,6 +200,18 @@ function searchSubwordSemantic(
       cos *= 0.7;
     }
     if (sectionAnswersDetails(p.id, guards.civilRegDetails || [])) {
+      cos *= 1.15;
+    }
+    if (p.actId === 'act_nid_official_notices' && !nidNoticeAnswersDetails(p.id, guards.nidDetails || [])) {
+      cos *= 0.7;
+    }
+    if (nidSectionAnswersDetails(p.id, guards.nidDetails || [])) {
+      cos *= 1.15;
+    }
+    if (p.actId === 'act_dip_official_notices' && !passportNoticeAnswersDetails(p.id, guards.passportDetails || [])) {
+      cos *= 0.7;
+    }
+    if (passportSectionAnswersDetails(p.id, guards.passportDetails || [])) {
       cos *= 1.15;
     }
 
@@ -302,6 +328,8 @@ export function getSemanticNeighbors(provisionId: string): string[] {
       asksEpz: p.actId === 'act_epz_labour_2019',
       asksDhaka: p.actId === 'act_dmp_1976',
       civilRegDetails: p.actId === 'act_bdr_official_notices' ? ['fee', 'late', 'correction', 'online', 'english', 'digits', 'required'] : [],
+      nidDetails: p.actId === 'act_nid_official_notices' ? ['correction', 'documents', 'lost', 'online'] : [],
+      passportDetails: p.actId === 'act_dip_official_notices' ? ['fee', 'documents', 'helpline'] : [],
       intents: [],
     },
     6
@@ -393,6 +421,8 @@ export async function retrieveHybrid(query: string, limit = 5): Promise<Match[]>
     asksEpz: /\b(epz|bepza|export\s*processing)\b|ইপিজেড|বেপজা/i.test(query),
     asksDhaka: /\b(dhaka|dmp|mirpur|gulshan|uttara|dhanmondi|banani|motijheel|mohammadpur|tejg[a-z]+)\b|ঢাকা|ডিএমপি|মিরপুর|গুলশান|উত্তরা|ধানমন্ডি|বনানী|মতিঝিল|মোহাম্মদপুর/i.test(query),
     civilRegDetails: civilRegistrationDetails(query),
+    nidDetails: nidDetails(query),
+    passportDetails: passportDetails(query),
     intents: intentCategories(expanded),
   };
 
@@ -426,6 +456,8 @@ export async function retrieveHybrid(query: string, limit = 5): Promise<Match[]>
         if (p.actId === 'act_epz_labour_2019') cos *= guards.asksEpz ? 1.1 : 0.65;
         if (p.actId === 'act_dmp_1976') cos *= guards.asksDhaka ? 1.06 : 0.72;
         if (p.actId === 'act_bdr_official_notices' && !noticeAnswersDetails(p.id, guards.civilRegDetails || [])) cos *= 0.8;
+        if (p.actId === 'act_nid_official_notices' && !nidNoticeAnswersDetails(p.id, guards.nidDetails || [])) cos *= 0.8;
+        if (p.actId === 'act_dip_official_notices' && !passportNoticeAnswersDetails(p.id, guards.passportDetails || [])) cos *= 0.8;
         if (cos >= 0.56) scored.push({ provision: p, cos });
       }
       scored.sort((a, b) => b.cos - a.cos);

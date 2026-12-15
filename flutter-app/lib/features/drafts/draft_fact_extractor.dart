@@ -13,7 +13,8 @@ class DraftFactExtractor {
   static const _correctionTypes = {
     DocumentType.board_certificate_correction,
     DocumentType.birth_registration_correction,
-    DocumentType.nid_correction,
+    DocumentType.nid_correction_statement,
+    DocumentType.affidavit_name_correction,
   };
 
   static final Set<String> _stop = <String>{

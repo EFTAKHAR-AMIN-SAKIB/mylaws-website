@@ -103,6 +103,101 @@ describe('procedures.json (Wave 1.1: birth and death registration)', () => {
   });
 });
 
+describe('procedures.json (Wave 1.3: NID correction and lost/damaged reissue)', () => {
+  const WAVE1_NID = ['proc_nid_correction', 'proc_nid_lost'];
+
+  it('ships proc_nid_correction and proc_nid_lost as auto_checked with no invented BDT fees', () => {
+    const nidProcs = canonicalProcedures.filter((p) => WAVE1_NID.includes(p.id));
+    expect(nidProcs.map((p) => p.id).sort()).toEqual(WAVE1_NID);
+    for (const p of nidProcs) {
+      expect(p.reviewStatus).toBe('auto_checked');
+      expect(p.timeLimit).toBeNull();
+      for (const f of p.fees) {
+        expect([0, null]).toContain(f.amountBdt);
+      }
+    }
+    const corr = nidProcs.find((p) => p.id === 'proc_nid_correction')!;
+    expect(corr.draftType).toBe('nid_correction_statement');
+    expect(corr.documents.length).toBeGreaterThan(0);
+    const lost = nidProcs.find((p) => p.id === 'proc_nid_lost')!;
+    expect(lost.draftType).toBeNull();
+  });
+
+  it('NID correction and lost-card questions carry the matching procedure', async () => {
+    const cases: Array<[string, string]> = [
+      ['আমার এনআইডি কার্ডে নামের বানান ভুল, কীভাবে সংশোধন করব?', 'proc_nid_correction'],
+      ['What documents do I need to correct my father\'s name on my NID card?', 'proc_nid_correction'],
+      ['আমার এনআইডি কার্ড হারিয়ে গেছে, নতুন কার্ড (রিইস্যু) কীভাবে তুলব?', 'proc_nid_lost'],
+      ['amar voter id card hariye gese reissue korbo kivabe', 'proc_nid_lost'],
+      ['My NID card is damaged, how do I get a reissued card?', 'proc_nid_lost'],
+    ];
+    for (const [q, id] of cases) {
+      const plan = await planRetrieval(q, []);
+      expect(plan.procedures.map((p) => p.id), q).toContain(id);
+    }
+  });
+});
+
+describe('procedures.json (Wave 1.4: e-Passport application and fees)', () => {
+  it('ships proc_epassport_application (and defers proc_epassport_correction) with official update date on every fee row', () => {
+    const proc = canonicalProcedures.find((p) => p.id === 'proc_epassport_application');
+    expect(proc).toBeDefined();
+    expect(canonicalProcedures.find((p) => p.id === 'proc_epassport_correction')).toBeUndefined();
+    expect(proc!.reviewStatus).toBe('auto_checked');
+    expect(proc!.fees.length).toBe(12);
+    const schedule = byId('passport-dip-fee-schedule').quote;
+    expect(schedule).toContain('19 জানুয়ারী 2020');
+    for (const f of proc!.fees) {
+      expect(f.sourceId).toBe('passport-dip-fee-schedule');
+      expect(f.condition.bn).toContain('১৯ জানুয়ারি ২০২০');
+      expect(f.condition.en).toContain('19 January 2020');
+      expect([4025, 5750, 6325, 8050, 8625, 10350, 12075, 13800]).toContain(f.amountBdt);
+    }
+  });
+
+  it('e-Passport application, fee, and reissue questions carry proc_epassport_application', async () => {
+    const cases = [
+      'ই-পাসপোর্ট করতে কী কী কাগজপত্র লাগে ও ফি কত?',
+      'What is the fee and procedure for a 48-page 5-year e-Passport in Bangladesh?',
+      'epassport korte ki ki kagoj lage',
+      'How do I reissue or renew my Bangladesh passport?',
+    ];
+    for (const q of cases) {
+      const plan = await planRetrieval(q, []);
+      expect(plan.procedures.map((p) => p.id), q).toContain('proc_epassport_application');
+    }
+  });
+
+  it('includes the Wave 1.5 Education Board certificate correction procedure strictly scoped to verified statutes', () => {
+    const proc = canonicalProcedures.find((p) => p.id === 'proc_board_certificate_correction');
+    expect(proc).toBeDefined();
+    expect(proc!.reviewStatus).toBe('auto_checked');
+    expect(proc!.legalBasis).toContain('edu-board-1961-18');
+    expect(proc!.legalBasis).toContain('edu-board-1961-39');
+    expect(proc!.draftType).toBe('board_certificate_correction');
+    // Blocked Dhaka Board rules/fees/time limits must NEVER be invented from memory
+    expect(proc!.documents).toEqual([]);
+    expect(proc!.fees).toEqual([]);
+    expect(proc!.timeLimit).toBeNull();
+    expect((proc as any).blockedSources?.length).toBeGreaterThanOrEqual(3);
+    // Duplicate board procedure stays deferred while Board duplicate regulations/fees are blocked
+    expect(canonicalProcedures.find((p) => p.id === 'proc_board_certificate_duplicate')).toBeUndefined();
+  });
+
+  it('retrieves proc_board_certificate_correction for JSC/SSC/HSC correction questions in Bangla, Banglish and English', async () => {
+    const cases = [
+      'আমার এসএসসি সার্টিফিকেটে বাবার নামের বানান ভুল হয়েছে, বোর্ড থেকে কীভাবে সংশোধন করব এবং কী কী কাগজ লাগবে?',
+      'জেএসসি, এসএসসি ও এইচএসসি সনদে মায়ের নাম ও জন্মতারিখ ভুল এসেছে, শিক্ষা বোর্ডে নাম সংশোধনের নিয়ম কী?',
+      'amar jsc ssc ar hsc certificate e babar nam bhul ache, board theke kivabe thik korbo?',
+      "My father's name is spelled wrong on my JSC, SSC, and HSC certificates—how do I apply to the education board to correct it?",
+    ];
+    for (const q of cases) {
+      const plan = await planRetrieval(q, []);
+      expect(plan.procedures.map((p) => p.id), q).toContain('proc_board_certificate_correction');
+    }
+  });
+});
+
 describe('procedure validator (roadmap 3.1 + section 9 gates)', () => {
   const ids = new Set(provisions.map((p) => p.id));
 

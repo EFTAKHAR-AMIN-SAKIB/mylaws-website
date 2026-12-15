@@ -73,8 +73,10 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
         return Icons.school_outlined;
       case DocumentType.birth_registration_correction:
         return Icons.child_care_outlined;
-      case DocumentType.nid_correction:
+      case DocumentType.nid_correction_statement:
         return Icons.badge_outlined;
+      case DocumentType.affidavit_name_correction:
+        return Icons.fact_check_outlined;
     }
   }
 
@@ -126,7 +128,8 @@ class _SavedDraftsScreenState extends ConsumerState<SavedDraftsScreen>
         return [
           DocumentType.board_certificate_correction,
           DocumentType.birth_registration_correction,
-          DocumentType.nid_correction,
+          DocumentType.nid_correction_statement,
+          DocumentType.affidavit_name_correction,
         ];
       default:
         return DocumentType.values;

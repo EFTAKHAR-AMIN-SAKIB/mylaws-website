@@ -47,7 +47,10 @@ export type DocumentType =
   | 'possession_recovery'
   | 'cheque_dishonour'
   | 'bail_petition'
-  | 'birth_registration_correction';
+  | 'birth_registration_correction'
+  | 'nid_correction_statement'
+  | 'board_certificate_correction'
+  | 'affidavit_name_correction';
 
 export type ReviewStatus = 'incomplete' | 'needs_review' | 'reviewed';
 

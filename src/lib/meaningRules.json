@@ -941,14 +941,8 @@
     {
       "id": "government_service",
       "patterns": [
-        "জাতীয় পরিচয়পত্র",
-        "এনআইডি",
-        "পাসপোর্ট",
         "ঘুষ",
         "দুর্নীতি",
-        "\\bNID\\b",
-        "\\bnational id\\b",
-        "\\bpassport\\b",
         "\\bbribe",
         "\\bcorruption\\b"
       ],
@@ -964,6 +958,45 @@
         "psa-",
         "up-",
         "pouro-"
+      ]
+    },
+    {
+      "id": "passport_service",
+      "patterns": [
+        "ই-?পাসপোর্ট",
+        "পাসপোর্ট",
+        "\\b(?:e-?)?passports?\\b",
+        "\\bDIP\\b"
+      ],
+      "allow": [
+        "passport-",
+        "nid-",
+        "birth-death-",
+        "crpc-",
+        "police-",
+        "constitution-"
+      ]
+    },
+    {
+      "id": "nid_service",
+      "patterns": [
+        "জাতীয় ?পরিচয় ?পত্র",
+        "জাতীয় ?পরিচয়পত্র",
+        "এনআইডি",
+        "ভোটার ?আইডি",
+        "স্মার্ট ?কার্ড",
+        "\\bNID\\b",
+        "\\bNIDW\\b",
+        "\\bnational id(?:entity)?(?: card)?\\b",
+        "\\bvoter id\\b",
+        "\\bsmart card\\b"
+      ],
+      "allow": [
+        "nid-",
+        "crpc-",
+        "police-",
+        "constitution-",
+        "btrc-"
       ]
     },
     {
@@ -1014,7 +1047,11 @@
         "জেএসসি",
         "জেডিসি",
         "শিক্ষা বোর্ড",
+        "বোর্ড সনদ",
+        "বোর্ড সার্টিফিকেট",
         "মার্কশিট",
+        "অ্যাডমিট কার্ড",
+        "এডমিট কার্ড",
         "পরীক্ষার সনদ",
         "একাডেমিক সনদ",
         "\\bssc\\b",
@@ -1022,11 +1059,15 @@
         "\\bjsc\\b",
         "\\bjdc\\b",
         "\\beducation board\\b",
+        "\\bboard certificate\\b",
         "\\bmark ?sheet\\b",
+        "\\badmit card\\b",
         "\\bacademic certificate\\b",
         "\\bexam(?:ination)? certificate\\b"
       ],
-      "allow": []
+      "allow": [
+        "edu-board-"
+      ]
     }
   ],
   "selfLiabilityQuestion": [
@@ -1267,6 +1308,92 @@
         "16152"
       ],
       "message": "the BDRIS birth and death registration helpline is 16152"
+    },
+    {
+      "id": "nid_helpline",
+      "all": [
+        "(?:এনআইডি|NIDW?)(?:-এর|'s)? ?(?:হেল্পলাইন|হটলাইন|\\bhelpline\\b|\\bhotline\\b)|(?:হেল্পলাইন|হটলাইন|\\bhelpline\\b|\\bhotline\\b)[^।.]{0,25}(?:এনআইডি|NIDW?)|নির্বাচন কমিশনের (?:এনআইডি )?(?:হেল্পলাইন|হটলাইন)|\\bElection Commission(?: NID)? (?:helpline|hotline)\\b",
+        "\\b\\d{3,5}\\b"
+      ],
+      "none": [
+        "105",
+        "01708"
+      ],
+      "message": "the Election Commission NID helpline is 105"
+    },
+    {
+      "id": "nid_ec_error_free",
+      "all": [
+        "কমিশনের ভুলে|কমিশন(?:ের)? ভুল|নির্বাচন কমিশন ভুল|\\bElection Commission(?:'s)? (?:error|mistake|fault)|\\bCommission(?:'s)? (?:error|mistake)",
+        "ফি দিতে হবে|ফি লাগবে|টাকা দিতে হবে|\\bmust pay (?:a |the )?fee\\b|\\bhave to pay (?:a |the )?fee\\b|\\bfee is required\\b"
+      ],
+      "none": [
+        "বিনা ফিতে|ফি ছাড়াই|কোনো ফি|কোন রকম ফি|ফি লাগে না|ফি লাগবে না|\\bfree\\b|\\bno fee\\b|\\bwithout (?:a |any )?fee\\b|\\bdo not (?:have to )?pay\\b"
+      ],
+      "ifQuestion": "এনআইডি|জাতীয় ?পরিচয়পত্র|ভোটার ?আইডি|\\bNID\\b|\\bnational id",
+      "message": "under Section 8(b) of the National Identity Registration Act 2010, correcting a recording error by the Election Commission is free of fee"
+    },
+    {
+      "id": "nid_lost_correction_together",
+      "all": [
+        "হারানো[^।.]{0,35}সংশোধন|সংশোধন[^।.]{0,35}হারানো|\\blost[^.]{0,35}correction|\\bcorrection[^.]{0,35}lost",
+        "একসাথে(?:ই)? (?:করা যায়|সম্ভব|করতে পারবেন|আবেদন করতে পারবেন)|একই সাথে (?:করা যায়|সম্ভব|করতে পারবেন)|\\b(?:together|at the same time|simultaneously)\\b"
+      ],
+      "none": [
+        "নয়|না|সম্ভব নয়|যাবে না|যায় না|আগে হারানো|প্রথমে হারানো|\\bnot\\b|\\bcannot\\b|\\bcan't\\b|\\bno\\b|\\bfirst\\b"
+      ],
+      "ifQuestion": "এনআইডি|জাতীয় ?পরিচয়পত্র|ভোটার ?আইডি|\\bNID\\b|\\bnational id",
+      "message": "under Election Commission FAQ 3, lost NID reissue and data correction cannot be done at the same time; recover the lost card first"
+    },
+    {
+      "id": "dip_helpline",
+      "all": [
+        "(?:ই-?পাসপোর্ট|পাসপোর্ট|DIP|(?:e-?)?Passport)(?:-এর|'s)? ?(?:হেল্পলাইন|হটলাইন|কল ?সেন্টার|\\bhelpline\\b|\\bhotline\\b|\\bcall cent(?:er|re)\\b)|(?:হেল্পলাইন|হটলাইন|কল ?সেন্টার|\\bhelpline\\b|\\bhotline\\b)[^।.]{0,25}(?:ই-?পাসপোর্ট|পাসপোর্ট|DIP|(?:e-?)?Passport)",
+        "\\b\\d{3,5}\\b"
+      ],
+      "none": [
+        "16445",
+        "09666"
+      ],
+      "message": "the DIP e-Passport helpline is 16445 (or +8809666716445 / +8809666716446 from abroad)"
+    },
+    {
+      "id": "epassport_handwritten_form",
+      "all": [
+        "হাতে লেখা ?(?:আবেদন|ফরম)|\\bhandwritten ?(?:application|form)s?\\b",
+        "গ্রহণযোগ্য|জমা দেওয়া যায়|জমা দিতে পারবেন|\\b(?:is |are )?accepted\\b|\\bacceptable\\b|\\bcan (?:submit|file)\\b"
+      ],
+      "none": [
+        "নয়|না|গ্রহণযোগ্য নয়|যাবে না|যায় না|\\bnot\\b|\\bunacceptable\\b|\\brejected\\b|\\bcannot\\b"
+      ],
+      "ifQuestion": "ই-?পাসপোর্ট|পাসপোর্ট|\\b(?:e-?)?passports?\\b|\\bDIP\\b",
+      "message": "under the DIP Citizen's Charter, handwritten passport application forms are not accepted (must be filled online or as a PDF)"
+    },
+    {
+      "id": "epassport_48p_5y_regular_fee",
+      "all": [
+        "48 ?(?:পৃষ্ঠা|\\bpages?\\b|-page)",
+        "5 ?(?:বছর|বৎসর|\\byears?\\b|-year)",
+        "সাধারণ|21 ?(?:দিন|\\bdays?\\b)|\\bregular\\b",
+        "\\b(?:5750|6325|8050|8625|10350|12075|13800) ?(?:টাকা|taka|tk\\b|bdt\\b)|\\b(?:tk|bdt)\\.? ?(?:5750|6325|8050|8625|10350|12075|13800)\\b"
+      ],
+      "none": [
+        "\\b4025\\b"
+      ],
+      "ifQuestion": "ই-?পাসপোর্ট|পাসপোর্ট|\\b(?:e-?)?passports?\\b|\\bDIP\\b",
+      "message": "under the DIP fee schedule (Last updated 19 Jan 2020), a 48-page 5-year Regular delivery e-Passport costs TK 4,025"
+    },
+    {
+      "id": "edu_board_wrong_forum",
+      "all": [
+        "এসএসসি|এইচএসসি|জেএসসি|বোর্ড সনদ|বোর্ড সার্টিফিকেট|\\bssc\\b|\\bhsc\\b|\\bjsc\\b|\\bboard certificate\\b",
+        "নির্বাচন কমিশন|উপজেলা নির্বাচন|জন্ম নিবন্ধন অফিস|ইউনিয়ন পরিষদ|পাসপোর্ট অফিস|\\belection commission\\b|\\bbirth registrar\\b|\\bpassport office\\b"
+      ],
+      "none": [
+        "শিক্ষা বোর্ড|বোর্ডে|বোর্ডের|পরীক্ষা নিয়ন্ত্রক|স্কুল|কলেজ|\\beducation board\\b|\\bcontroller of examinations\\b|\\bschool\\b|\\bcollege\\b"
+      ],
+      "ifQuestion": "^(?![\\s\\S]*(?:এনআইডি|জাতীয় ?পরিচয় ?পত্র|ভোটার ?আইডি|\\bNID\\b|\\bnational id(?:entity)?\\b|পাসপোর্ট|\\b(?:e-?)?passports?\\b|জন্ম ?(?:নিবন্ধন|সনদ)|\\bbirth (?:certificate|registration)\\b|\\bjonmo? ?(?:nibondhon|sonod)\\b))(?=[\\s\\S]*(?:এসএসসি|এইচএসসি|জেএসসি|জেডিসি|শিক্ষা বোর্ড|বোর্ড সনদ|বোর্ড সার্টিফিকেট|মার্কশিট|\\bssc\\b|\\bhsc\\b|\\bjsc\\b|\\beducation board\\b|\\bboard certificate\\b))",
+      "message": "Education Board certificate corrections are handled by the issuing Education Board under the Intermediate and Secondary Education Ordinance, 1961 (ss. 18 & 39), not the Election Commission, Birth Registrar, or Passport Office (not applied when the question also names an NID, passport or birth certificate: a cross-document mismatch answer rightly names each office)"
     }
   ],
   "quantityUnits": [

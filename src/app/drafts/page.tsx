@@ -56,6 +56,7 @@ export default function DraftsPage() {
     khatianDag: '',
     chequeDetails: '',
     bankMemoDate: '',
+    institution: '',
     documentDetails: '',
     wrongEntry: '',
     correctEntry: '',
@@ -171,6 +172,7 @@ export default function DraftsPage() {
       titleEn: '2. Location & Authority',
       fields: [
         'recipient',
+        'institution',
         'place',
         'date',
         'role',
@@ -365,7 +367,7 @@ export default function DraftsPage() {
               <div className="border-t border-border-light/80 p-3.5 sm:p-5 bg-surface-light/60 space-y-3.5 animate-in slide-in-from-top-2 duration-200">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-secondary-light font-cinzel">
-                    {t('১০টি প্রমিত আইনি ফরম্যাট থেকে বেছে নিন', 'AVAILABLE LEGAL TEMPLATES')}
+                    {t('প্রমিত আইনি ফরম্যাট থেকে বেছে নিন', 'AVAILABLE LEGAL TEMPLATES')}
                   </span>
 
                   {/* Category Filter Pills */}

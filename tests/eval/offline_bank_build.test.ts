@@ -88,6 +88,10 @@ const DRAFTS: Record<string, string[]> = {
   ...Object.fromEntries(['land_grabbing', 'boundary_dispute', 'forged_deed', 'partition_suit', 'rent_eviction', 'rent_advance_receipt'].map((i) => [i, ['civil_court']])),
   ...Object.fromEntries(['maintenance_wife', 'dower_unpaid', 'child_custody'].map((i) => [i, ['family_court']])),
   birth_certificate_correction: ['birth_registration_correction'],
+  nid_correction: ['nid_correction_statement'],
+  board_certificate_correction: ['board_certificate_correction'],
+  // Wave 1.6: a mismatch is fixed document by document, so each correction draft is offered.
+  cross_document_mismatch: ['board_certificate_correction', 'birth_registration_correction', 'nid_correction_statement'],
 };
 
 /**

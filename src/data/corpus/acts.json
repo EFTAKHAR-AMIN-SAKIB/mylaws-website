@@ -1501,8 +1501,8 @@
     "officialUrl": "https://bdlaws.minlaw.gov.bd/act-1030.html",
     "legalStatus": "active",
     "notes": {
-      "en": "Operative NID framework under the Election Commission: grants every voter/citizen entitlement to a single NID (s.4–5), empowers correction free of fee if EC misrecorded data (s.8), and penalizes false info, duplicate NIDs, and NID forgery (up to 7 years + 1 lakh BDT fine, s.14–18). Note: the 2023 Act never entered into force by Gazette notification and was moved for repeal to keep NID under the EC.",
-      "bn": "নির্বাচন কমিশনের অধীনে সক্রিয় এনআইডি আইন: এক নাগরিকের জন্য একটি এনআইডি (৪–৫), ভুল তথ্য সংশোধন (৮), এবং মিথ্যা তথ্য, একাধিক এনআইডি ও এনআইডি জালিয়াতির শাস্তি (১৮ ধারায় ৭ বছর জেল ও ১ লাখ টাকা জরিমানা)। ২০২৩ সালের আইন গেজেটে কার্যকর না হয়ে বাতিলের সিদ্ধান্ত হওয়ায় নির্বাচন কমিশনই কর্তৃপক্ষ।"
+      "en": "Active operating NID statute under the Bangladesh Election Commission (checked 2026-12-14 on bdlaws.minlaw.gov.bd: act-1030.html has no [রহিত] tag). Grants one NID per citizen (ss.4–5), correction free of fee if the Commission recorded data wrongly (s.8), reissue of lost/damaged NID on application and prescribed fee (s.9), and penalties for false info, duplicate NIDs, and forgery (ss.14–18). National Identity Registration Act, 2023 (act-1458.html, Act 40 of 2023) has deferred commencement by Government Gazette notification (s.1(2)) and an EC transitional saving clause (s.30(3)(খ)); any separate 2025/2026 BG Press repeal ordinance is not indexed on bdlaws through act-1760 (BLOCKED — manual PDF drop).",
+      "bn": "বাংলাদেশ নির্বাচন কমিশনের অধীনে সক্রিয় এনআইডি আইন (২০২৬-১২-১৪ তারিখে bdlaws.minlaw.gov.bd-এ যাচাইকৃত: act-1030.html-এ [রহিত] ট্যাগ নেই)। এক নাগরিকের জন্য একটি এনআইডি (ধারা ৪–৫), কমিশনের ভুলে বিনা ফিতে সংশোধন (ধারা ৮), হারানো বা নষ্ট এনআইডি পুনঃপ্রদান (ধারা ৯), এবং মিথ্যা তথ্য, একাধিক এনআইডি ও জালিয়াতির দণ্ড (ধারা ১৪–১৮)। জাতীয় পরিচয় নিবন্ধন আইন, ২০২৩ (act-1458.html, ২০২৩ সনের ৪০ নং আইন)-এ সরকারি গেজেটে প্রজ্ঞাপন দ্বারা কার্যকর হওয়ার শর্ত (ধারা ১(২)) এবং নির্বাচন কমিশনের অন্তর্বর্তীকালীন হেফাজত বিধান (ধারা ৩০(৩)(খ)) রয়েছে; ২০২৫/২০২৬ সালের কোনো পৃথক রহিতকরণ অধ্যাদেশের গেজেট bdlaws-এ act-1760 পর্যন্ত তালিকাভুক্ত নেই (হাতে PDF যাচাই বাকি)।"
     }
   },
   {
@@ -2212,6 +2212,79 @@
     "notes": {
       "en": "Verbatim official web pages retrieved 2026-12-14 (docs/official_sources/wave1_verified_sources.md section 1.1). They apply the Birth and Death Registration Act, 2004. Not ingested yet (blocked, needs a manual PDF drop): the Birth and Death Registration Rules, 2018, the BDRIS application manuals and the foreign-mission fee schedule.",
       "bn": "২০২৬-১২-১৪ তারিখে সংগৃহীত অফিসিয়াল ওয়েবপেজের হুবহু পাঠ। এগুলো জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪ প্রয়োগ করে। জন্ম ও মৃত্যু নিবন্ধন বিধিমালা, ২০১৮, BDRIS আবেদন ম্যানুয়াল ও বিদেশে মিশনের ফি তালিকা এখনো যোগ করা হয়নি (স্ক্যান করা PDF, হাতে যাচাই দরকার)।"
+    }
+  },
+  {
+    "id": "act_nid_official_notices",
+    "name": {
+      "en": "National Identity (NID): official Election Commission portal FAQ, documents and helpline",
+      "bn": "জাতীয় পরিচয়পত্র (এনআইডি): নির্বাচন কমিশনের অফিসিয়াল পোর্টাল প্রশ্নোত্তর, কাগজপত্র ও হেল্পলাইন"
+    },
+    "actNumber": "Official notices on services.nidw.gov.bd (not a statute)",
+    "year": 2026,
+    "categories": [
+      "rights",
+      "digital"
+    ],
+    "officialUrl": "https://services.nidw.gov.bd/nid-pub/",
+    "legalStatus": "active",
+    "notes": {
+      "en": "Verbatim official Election Commission NID portal pages retrieved 2026-12-14 (docs/official_sources/wave1_verified_sources.md section 2.2). They operate under the National Identity Registration Act, 2010 (act-1030.html); Act 40 of 2023 (act-1458.html) has deferred commencement (s.1(2)) and an EC saving clause (s.30(3)(খ)). Not ingested yet (blocked, needs a manual PDF drop): the EC fee schedule (/nid-pub/fees requires NID + CAPTCHA), the ক/খ/গ/ঘ correction categories SOP, the NIDW PDF forms, and any 2025/2026 BG Press Gazette repeal ordinance.",
+      "bn": "২০২৬-১২-১৪ তারিখে সংগৃহীত নির্বাচন কমিশনের অফিসিয়াল এনআইডি পোর্টাল ওয়েবপেজের হুবহু পাঠ (docs/official_sources/wave1_verified_sources.md অধ্যায় ২.২)। এগুলো জাতীয় পরিচয় নিবন্ধন আইন, ২০১০ (act-1030.html)-এর অধীনে পরিচালিত; ২০২৩ সনের ৪০ নং আইনে (act-1458.html) প্রজ্ঞাপন-সাপেক্ষ প্রবর্তন (ধারা ১(২)) ও নির্বাচন কমিশনের হেফাজত বিধান (ধারা ৩০(৩)(খ)) রয়েছে। এখনো যোগ করা হয়নি (হাতে PDF যাচাই বাকি): ফি তালিকা, ক/খ/গ/ঘ সংশোধন ক্যাটাগরি SOP, NIDW PDF ফরম ও ২০২৫/২০২৬ সালের কোনো বিজি প্রেস রহিতকরণ গেজেট।"
+    }
+  },
+  {
+    "id": "act_dip_official_notices",
+    "name": {
+      "en": "e-Passport: official DIP fee schedule, Citizen's Charter, helpline and grievance redress",
+      "bn": "ই-পাসপোর্ট: ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তরের (DIP) অফিসিয়াল ফি তালিকা, সেবা প্রদান প্রতিশ্রুতি, হেল্পলাইন ও অভিযোগ প্রতিকার"
+    },
+    "actNumber": "Official notices on dip.gov.bd (not a statute)",
+    "year": 2026,
+    "categories": [
+      "rights"
+    ],
+    "officialUrl": "https://dip.gov.bd/",
+    "legalStatus": "active",
+    "notes": {
+      "en": "Verbatim official Department of Immigration & Passports (DIP) web pages retrieved 2026-12-14 (docs/official_sources/wave1_verified_sources.md section 3.1), operating under The Bangladesh Passport Order, 1973 (act-445.html). Note: the static DIP fee schedule page displays 'Last updated: 19 জানুয়ারী 2020'. Still blocked (needs manual PDF drop): epassport.gov.bd instruction/fee pages (HTTP 403), Home Ministry 18 Feb 2025 police-verification circular (scanned PDF), Home Ministry 13 Dec 2022 passport correction circular (scanned PDF), and Oct 2026 DIP Charter PDF.",
+      "bn": "২০২৬-১২-১৪ তারিখে সংগৃহীত ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তরের (DIP) অফিসিয়াল ওয়েবপেজের হুবহু পাঠ (docs/official_sources/wave1_verified_sources.md অধ্যায় ৩.১), যা বাংলাদেশ পাসপোর্ট আদেশ, ১৯৭৩ (act-445.html)-এর অধীনে পরিচালিত। উল্লেখ্য, DIP-এর স্থির ফি পাতায় \"Last updated: 19 জানুয়ারী 2020\" লেখা আছে। এখনো যোগ করা হয়নি (হাতে PDF যাচাই বাকি): epassport.gov.bd-এর নির্দেশনা ও ফি পাতা (HTTP 403), পুলিশ ভেরিফিকেশন শিথিল সংক্রান্ত ১৮ ফেব্রুয়ারি ২০২৫-এর স্বরাষ্ট্র মন্ত্রণালয়ের পরিপত্র (স্ক্যান করা PDF), তথ্য সংশোধন সংক্রান্ত ১৩ ডিসেম্বর ২০২২-এর পরিপত্র (স্ক্যান করা PDF), এবং অক্টোবর ২০২৬-এর সিটিজেন চার্টার PDF।"
+    }
+  },
+  {
+    "id": "act_intermediate_secondary_edu_1961",
+    "name": {
+      "en": "The Intermediate and Secondary Education Ordinance, 1961",
+      "bn": "ইন্টারমিডিয়েট অ্যান্ড সেকেন্ডারি এডুকেশন অর্ডিন্যান্স, ১৯৬১ (মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা অধ্যাদেশ, ১৯৬১)"
+    },
+    "actNumber": "East Pakistan Ordinance No. XXXIII of 1961",
+    "year": 1961,
+    "categories": [
+      "rights"
+    ],
+    "officialUrl": "https://bdlaws.minlaw.gov.bd/act-318.html",
+    "legalStatus": "active",
+    "notes": {
+      "en": "Establishes the Board of Intermediate and Secondary Education, Dhaka (s.3) and authorizes the Government to establish other regional Boards by Gazette notification (s.3A). Confers Board powers to conduct examinations, publish results, and grant or withdraw certificates (s.18, amended in 2021 by s.18(2A)), and to make Government-approved regulations on grant/withholding of certificates and fees (s.39). Note: other general boards, Madrasah Education Board, and Technical Education Board may have separate rules/statutes. Dhaka Education Board detailed correction regulations and Sonali Sheba fee list remain BLOCKED (manual PDF drop needed).",
+      "bn": "এই অধ্যাদেশে ঢাকা মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা বোর্ড প্রতিষ্ঠা (ধারা ৩) এবং সরকারি গেজেট প্রজ্ঞাপনের মাধ্যমে অন্যান্য আঞ্চলিক শিক্ষা বোর্ড প্রতিষ্ঠার ক্ষমতা (ধারা ৩এ) দেওয়া হয়েছে। ধারা ১৮-তে পরীক্ষা গ্রহণ, ফল প্রকাশ ও সনদ প্রদান/প্রত্যাহারের ক্ষমতা (২০২১ সালে ধারা ১৮(২এ) সংযোজিত) এবং ধারা ৩৯-এ সরকারের পূর্বানুমোদনে সনদ প্রদান/স্থগিত ও ফি নির্ধারণের প্রবিধান প্রণয়নের ক্ষমতা দেওয়া হয়েছে। উল্লেখ্য, অন্যান্য সাধারণ শিক্ষা বোর্ড, মাদ্রাসা শিক্ষা বোর্ড ও কারিগরি শিক্ষা বোর্ডের নিয়ম ভিন্ন হতে পারে। ঢাকা শিক্ষা বোর্ডের বিস্তারিত নাম/বয়স সংশোধন নীতিমালা ও সোনালী সেবা ফি তালিকা এখনো হাতে PDF যাচাই বাকি (BLOCKED)।"
+    }
+  },
+  {
+    "id": "act_intermediate_secondary_edu_amendment_2021",
+    "name": {
+      "en": "Intermediate and Secondary Education (Amendment) Act, 2021",
+      "bn": "ইন্টারমিডিয়েট অ্যান্ড সেকেন্ডারি এডুকেশন (সংশোধন) আইন, ২০২১"
+    },
+    "actNumber": "Act No. 1 of 2021 (২০২১ সনের ০১ নং আইন)",
+    "year": 2021,
+    "categories": [
+      "rights"
+    ],
+    "officialUrl": "https://bdlaws.minlaw.gov.bd/act-1366.html",
+    "legalStatus": "active",
+    "notes": {
+      "en": "Enacted 25 January 2021. Inserts sub-section (2A) into section 18 of the Intermediate and Secondary Education Ordinance, 1961, empowering the Government by Gazette order to issue instructions for assessment and grant of certificates without holding examinations during a pandemic, epidemic, Act of God, or other inevitable circumstances.",
+      "bn": "২৫ জানুয়ারি ২০২১ তারিখে প্রণীত। ইন্টারমিডিয়েট অ্যান্ড সেকেন্ডারি এডুকেশন অর্ডিন্যান্স, ১৯৬১-এর ধারা ১৮-এর উপধারা (২)-এর পর উপধারা (২এ) সংযোজন করে মহামারি, অতিমারি, দৈব-দুর্বিপাক বা অনিবার্য পরিস্থিতিতে পরীক্ষা গ্রহণ ছাড়াই মূল্যায়ন ও সনদ প্রদানের বিষয়ে সরকারি গেজেট আদেশ জারির ক্ষমতা দেয়।"
     }
   }
 ]
