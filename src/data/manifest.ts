@@ -39,32 +39,32 @@ export const legalPackManifest: PackState = {
 
 /**
  * The APK offered on /download. Built with the release upload keystore and distributed as a direct
- * download from GitHub Releases (tag release-1.2.1) ahead of the Play Store release.
+ * download from GitHub Releases (tag release-1.2.2) ahead of the Play Store release.
  * The file is a GitHub Release asset, not part of the Vercel build, so a Git-triggered deployment
  * serves the same download as a CLI one. fileSizeBytes and sha256Checksum are checked against the
  * local build in release/<file> by tests/audit_regression.test.ts when it is present, and against
  * the downloaded asset by scripts/smoke_deployment.mjs.
  */
 export const androidReleaseManifest: AndroidReleaseManifest = {
-  version: '1.2.1',
-  versionCode: 5,
-  releaseDate: '2026-12-09',
+  version: '1.2.2',
+  versionCode: 6,
+  releaseDate: '2026-12-15',
   status: 'available',
   signing: 'release',
   distribution: 'direct_download_preview',
-  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.1/MyLaws-1.2.1-release.apk',
-  fileSizeBytes: 102639244,
-  sha256Checksum: '79a1ca435e65bb167b28f22c7a6d34dadcacf892dee15a95b02e79d3ad3fa0cd',
+  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.2/MyLaws-1.2.2-release.apk',
+  fileSizeBytes: 72487049,
+  sha256Checksum: '3f1c4f0c522a8f737e48defe7f87c640576670a70d18441a5b76531426dd5976',
   minimumAndroidVersion: 'Android 8.0 (API level 26)',
   recommendedRam: 'Not yet measured on low-RAM phones',
-  // Only devices this exact build was actually run on. None yet: automated tests only.
-  testedDevices: [],
+  // Only devices this exact build was actually run on.
+  testedDevices: ['Xiaomi 24116RACCG, Android 16 (arm64): installed as an update over 1.2.1'],
   changeLog: [
-    'Signed release build (1.2.1, versionCode 5): if you have an older 1.2.0 debug preview installed, uninstall it first before installing this update.',
-    'Beta on-device AI model (Gemma 4 E2B) enabled for capable phones (6 GB+ RAM, arm64, Android 11+); every answer is checked against the bundled law pack before it is shown.',
-    'Draft auto-fill: names, phone numbers, dates, locations, amounts, cheque/case numbers, and certificate correction details mentioned in chat now pre-fill into drafts.',
-    'Three new document-correction drafts: board certificate correction, birth registration correction, and NID correction.',
-    'Topic-routing fix (Wave 0.2): previous unrelated chat turns no longer pull a new question into the wrong legal template.',
-    'Bundled law pack: 2026.12.06-tier14-official-text-pass5 (115 Acts, 1,736 provisions), matching the website.',
+    'Smaller download: 69 MB instead of 98 MB, one file for every Android phone (ARM64 and ARMv7). Nothing removed: the on-device AI (Gemma 4 E2B Beta) still works offline.',
+    'Installs as an update over 1.2.1 and keeps your conversations, sign-in and downloaded AI model.',
+    'Law updates over the air: new law packs download in the background, are signature-checked, and the law pack bundled with the app stays as the fallback.',
+    'Calmer home screen and a softer chat box with a gentle focus glow.',
+    'New guidance and drafts: NID, e-passport, board certificate and mismatched details across documents.',
+    'Bundled law pack: 2026.12.06-tier14-official-text-pass5 (120 Acts, 1,753 provisions), matching the website.',
   ],
 };
