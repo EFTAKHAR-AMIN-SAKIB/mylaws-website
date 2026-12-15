@@ -18,7 +18,7 @@ class LawPackConfig {
 
   /// This app's version (pubspec.yaml `version:` without the build number); test/law_pack_test.dart
   /// fails when they differ. A pack whose minAppVersion is newer is ignored.
-  static const String appVersion = '1.2.1';
+  static const String appVersion = '1.2.2';
 
   /// Kill switch for the once-a-day background check and its notification:
   /// --dart-define=LAW_PACK_BACKGROUND=false leaves only check-on-launch/resume and the home banner.

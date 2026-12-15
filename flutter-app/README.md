@@ -3,7 +3,7 @@
 MyLaws (`আমার অধিকার ও আইন`) is a citizen-first legal guide for Bangladesh, built to live in your pocket and work even when your internet connection does not. It explains everyday rights in plain, polite Bangla (`আপনি`) and English, cites the exact statutory provisions from the Bangladesh Code, walks you through what to do next, and helps you prepare printable A4 legal drafts.
 
 - **Website:** [www.mylaws.app](https://www.mylaws.app)
-- **Version:** `1.2.1+5`
+- **Version:** `1.2.2+6`
 - **Stack:** Flutter 3.27+, Dart 3.6+, Riverpod, GoRouter, LiteRT-LM (`flutter_edge_ai_litertlm`)
 - **Targets:** Android 8.0+ (API 26+, target API 36) and Flutter Web
 
@@ -111,11 +111,13 @@ flutter run -d chrome -t lib/main_live.dart --web-port 8080
 
 ### Android APK
 ```bash
-flutter build apk --flavor prod --release --dart-define=FIREBASE_WEB_API_KEY=<your-firebase-web-api-key>
+# from the repository root: reads FIREBASE_WEB_API_KEY from .env without printing it
+node scripts/build_release_apk.mjs
 ```
 The built APK is written to `build/app/outputs/flutter-apk/app-prod-release.apk`.
 
-- **Architecture:** Universal (ARM64, ARMv7, x86_64)
+- **Architecture:** one APK for every phone: ARM64 and ARMv7 (x86_64, used only by emulators and Chromebooks, is left out: 98.1 MB → 69.1 MB in 1.2.2)
+- **Debug symbols:** kept in `release-symbols/<version>/` (git-ignored); `flutter symbolize` turns a stack trace from a phone back into names
 - **Android support:** Min API 26 (Android 8.0), Target API 36
 - **Release signing:** Reads `android/key.properties` when present (never committed to Git); falls back to debug signing for local preview builds. See [`../docs/PLAY_STORE_RELEASE.md`](../docs/PLAY_STORE_RELEASE.md) for Play Store signing setup.
 

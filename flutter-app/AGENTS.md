@@ -40,7 +40,11 @@ MyLaws is a Bangladesh legal-information and document-preparation app. It explai
 - Format and analyze: `dart format .` and `flutter analyze`
 - Tests: `flutter test` and `flutter test integration_test`
 - Debug build: `flutter run --flavor dev -t lib/main_dev.dart`
-- Release build: `flutter build apk --flavor prod --release --android-skip-build-dependency-validation`
-  - Output APK: `build/app/outputs/flutter-apk/app-prod-release.apk`
-  - SHA-256: `53667B4063A633A6464CFFF815B6D8730CB37BA91E03129F0854D6B0A54ABF40`
-  - Size: 73.5 MB (77,110,284 bytes)
+- Release build: `node scripts/build_release_apk.mjs` (from the repository root). It runs
+  `flutter build apk --flavor prod --release --android-skip-build-dependency-validation --target-platform android-arm,android-arm64`
+  with `FIREBASE_WEB_API_KEY` from `.env` (never printed; without it sign-in is off) and `--split-debug-info=release-symbols/<version>`.
+  It refuses to build without `android/key.properties` (upload key). Do not add `--obfuscate`: `grounded_offline_composer.dart`
+  reads an exception's type name.
+  - Output APK: `build/app/outputs/flutter-apk/app-prod-release.apk`: one APK for every phone (arm64-v8a + armeabi-v7a; no x86_64)
+  - 1.2.2+6: 69.1 MB (72,487,049 bytes), SHA-256 `3F1C4F0C522A8F737E48DEFE7F87C640576670A70D18441A5B76531426DD5976`
+    (1.2.1 universal with x86_64: 98.1 MB). Keep `release-symbols/1.2.2+6/` with the release.

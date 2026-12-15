@@ -105,3 +105,6 @@ public/screenshots/mobile_en.png
 
 # law-pack dry-run output (signed with the real key)
 .law-pack-out/
+
+# Dart debug symbols of each release APK (scripts/build_release_apk.mjs); keep them, never commit
+release-symbols/

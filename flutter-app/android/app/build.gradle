@@ -97,6 +97,19 @@ android {
             debuggable true
         }
     }
+
+    // A build for phone CPUs only (scripts/build_release_apk.mjs passes --target-platform android-arm,android-arm64)
+    // must not keep the x86_64 copies of plugin libraries: they would make Android install the APK on an x86_64
+    // Chromebook or emulator, where Flutter's own library is missing and the app would crash on start.
+    // Builds that include android-x64 (debug runs on an emulator, the default universal build) are unchanged.
+    def targetPlatforms = project.findProperty('target-platform')?.toString()
+    if (targetPlatforms != null && !targetPlatforms.contains('android-x64')) {
+        packagingOptions {
+            jniLibs {
+                excludes += ['lib/x86_64/**', 'lib/x86/**']
+            }
+        }
+    }
 }
 
 flutter {

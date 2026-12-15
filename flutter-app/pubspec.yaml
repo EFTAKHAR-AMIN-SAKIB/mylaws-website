@@ -1,7 +1,7 @@
 name: mylaws
 description: "MyLaws - Bangladesh Legal Information and Document Preparation Assistant"
 publish_to: "none"
-version: 1.2.1+5
+version: 1.2.2+6
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -64,7 +64,17 @@ flutter:
   generate: true
 
   assets:
-    - assets/images/
+    # Only the images the app shows (lib/ references them by path). The other brand files in
+    # assets/images/ (SVG sources, store icons, wordmarks, the 866 KB full logo) stay in the repo for the
+    # website and stores but are not packed into the APK.
+    - assets/images/google_logo.png
+    - assets/images/mylaws_brand_logo.png
+    - assets/images/mylaws_brand_logo_dark.png
+    - assets/images/mylaws_brand_logo_transparent.png
+    - assets/images/mylaws_emblem_gold.png
+    - assets/images/mylaws_emblem_light.png
+    - assets/images/mylaws-symbol-reversed.png
+    - assets/images/mylaws-symbol-transparent.png
     - assets/licenses/
     - assets/corpus/
     - assets/offline_bank/

@@ -78,7 +78,9 @@ Written 2026-12-06 for app version 1.2.0 (versionCode 4).
    cd flutter-app
    E:\flutter\bin\flutter.bat build appbundle --flavor prod --release --dart-define=FIREBASE_WEB_API_KEY=$env:FIREBASE_WEB_API_KEY
    ```
-   The output is `build/app/outputs/bundle/prodRelease/app-prod-release.aab`.
+   The output is `build/app/outputs/bundle/prodRelease/app-prod-release.aab`. Play then sends each phone only the part for its CPU
+   (about 50 MB on 64-bit phones, about 28 MB on 32-bit ones). The APK on the website is built with
+   `node scripts/build_release_apk.mjs` instead: one 69 MB file for every phone.
 
 5. **Play Console:**
    - Create the app with package `bd.mylaws.frontend` and enrol in **Play App Signing**. Google keeps the app-signing key; you upload with the upload key.
