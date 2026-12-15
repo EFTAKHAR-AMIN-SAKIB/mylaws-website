@@ -102,3 +102,6 @@ public/screenshots/desktop_bn.png
 public/screenshots/desktop_en.png
 public/screenshots/mobile_bn.png
 public/screenshots/mobile_en.png
+
+# law-pack dry-run output (signed with the real key)
+.law-pack-out/

@@ -43,6 +43,10 @@ dependencies:
   # LiteRT-LM: Android 11+ arm64 only; the app (minSdk 26) loads it only after OnDeviceModelGate.
   flutter_edge_ai: ^2.8.0
   flutter_edge_ai_litertlm: ^1.23.0
+  archive: ">=4.6.0 <5.0.0" # already used by printing/image; pinned to the locked 4.6.0
+  cryptography: ^2.9.0 # Ed25519 check of the signed law-pack manifest (OTA law packs)
+  workmanager: ^0.10.10 # once-a-day background law-pack check (kill switch: LAW_PACK_BACKGROUND=false)
+  flutter_local_notifications: ^22.3.3 # one "new law data" notification (23.x needs Android SDK 37)
 
 dev_dependencies:
   flutter_test:

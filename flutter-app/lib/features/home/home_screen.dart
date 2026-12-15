@@ -14,6 +14,9 @@ import '../conversation/composer.dart';
 import '../conversation/quick_starter_chips.dart';
 import '../conversation/thread_view.dart';
 import '../drawer/drawer_shell.dart';
+import '../law_pack/law_pack_banner.dart';
+import '../law_pack/law_pack_sheet.dart';
+import '../../core/services/law_pack/law_pack_background.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -26,8 +29,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final TextEditingController _composerController = TextEditingController();
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
+  int _sheetRequestsSeen = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // A tap on the "new law data" notification opens the update sheet here.
+    LawPackNotifications.openRequests.addListener(_openLawPackSheet);
+    if (LawPackNotifications.openRequests.value > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openLawPackSheet());
+    }
+  }
+
+  void _openLawPackSheet() {
+    final n = LawPackNotifications.openRequests.value;
+    if (!mounted || n == _sheetRequestsSeen) return;
+    _sheetRequestsSeen = n;
+    showLawPackSheet(context);
+  }
+
   @override
   void dispose() {
+    LawPackNotifications.openRequests.removeListener(_openLawPackSheet);
     _composerController.dispose();
     super.dispose();
   }
@@ -111,6 +134,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   message: convState.errorMessage!,
                 ),
               ),
+
+            // New law data available (over-the-air law pack): only on the landing view, never mid-conversation.
+            if (convState.messages.isEmpty) const LawPackHomeBanner(),
 
             // Main body
             Expanded(

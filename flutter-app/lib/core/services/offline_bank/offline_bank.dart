@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 
 import '../../logging/app_logger.dart';
+import '../law_pack/law_pack_files.dart';
 import '../../../domain/models/guided_prompt.dart';
 import 'offline_bank_matcher.dart';
 
@@ -148,13 +148,15 @@ class OfflineBank {
     return b;
   }
 
-  /// Loads the bundled bank; keeps none if it is missing, unreadable or built for another corpus version.
+  /// Loads the bank of the law pack in use (LawPackFiles: a downloaded pack or the bundled assets); keeps
+  /// none if it is missing, unreadable or built for another corpus version.
   static Future<OfflineBank?> load({required String expectedCorpusVersion}) async {
     try {
-      final bank = jsonDecode(await rootBundle.loadString('assets/offline_bank/bank.json')) as Map<String, dynamic>;
+      final files = LawPackFiles.instance;
+      final bank = jsonDecode(await files.loadString('assets/offline_bank/bank.json')) as Map<String, dynamic>;
       final concepts =
-          jsonDecode(await rootBundle.loadString('assets/offline_bank/concepts.json')) as Map<String, dynamic>;
-      final flows = jsonDecode(await rootBundle.loadString('assets/offline_bank/flows.json')) as Map<String, dynamic>;
+          jsonDecode(await files.loadString('assets/offline_bank/concepts.json')) as Map<String, dynamic>;
+      final flows = jsonDecode(await files.loadString('assets/offline_bank/flows.json')) as Map<String, dynamic>;
       final b = OfflineBank.fromJson(bank, concepts, flows: flows);
       if (expectedCorpusVersion.isEmpty || b.corpusVersion != expectedCorpusVersion) {
         AppLogger.w('Offline bank not used: built for corpus ${b.corpusVersion}, law pack is $expectedCorpusVersion');

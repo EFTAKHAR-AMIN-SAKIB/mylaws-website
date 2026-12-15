@@ -1,26 +1,30 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+import 'package:flutter/services.dart' show AssetBundle;
 
+import '../../core/services/law_pack/law_pack_files.dart';
 import '../../domain/models/procedure_record.dart';
 
-/// The procedures bundled with the app (assets/corpus/procedures.json, roadmap 3.1).
+/// The procedures of the law pack in use (assets/corpus/procedures.json or a downloaded pack's copy,
+/// through LawPackFiles; roadmap 3.1).
 ///
 /// Same rule as the website (src/lib/procedures.ts): a procedure is offered only when one of the
 /// provisions it rests on was already matched, so it can never pull an answer away from the law
 /// that was found. The file ships as `[]` until wave 1 adds procedures; then nothing here changes.
 class BundledProcedureCatalog {
-  final AssetBundle _bundle;
+  /// Null: read through LawPackFiles. A bundle given here (tests) is read directly.
+  final AssetBundle? _bundle;
   Future<List<ProcedureRecord>>? _all;
 
-  BundledProcedureCatalog({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
+  BundledProcedureCatalog({AssetBundle? bundle}) : _bundle = bundle;
 
   static const assetPath = 'assets/corpus/procedures.json';
 
   Future<List<ProcedureRecord>> all() => _all ??= _load();
 
   Future<List<ProcedureRecord>> _load() async {
-    final raw = await _bundle.loadString(assetPath);
+    final bundle = _bundle;
+    final raw = bundle != null ? await bundle.loadString(assetPath) : await LawPackFiles.instance.loadString(assetPath);
     final list = jsonDecode(raw) as List<dynamic>;
     return List.unmodifiable(list.map((e) => ProcedureRecord.fromJson(e as Map<String, dynamic>)));
   }

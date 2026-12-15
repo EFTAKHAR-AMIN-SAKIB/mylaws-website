@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'dart:async';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -14,6 +13,7 @@ import '../config/on_device_models.dart';
 import '../data/legal_provisions_catalog.dart';
 import '../logging/app_logger.dart';
 import 'emergency_detector.dart';
+import 'law_pack/law_pack_files.dart';
 import 'offline_bank/offline_bank.dart';
 import 'offline_llm/grounded_offline_composer.dart';
 import 'offline_llm/offline_meaning_validator.dart';
@@ -86,10 +86,31 @@ class OfflineLegalInferenceEngine {
 
   static String _corpusVersion = '';
 
-  /// The bundled corpus version (assets/corpus/version.json), shown as the answer's source pack.
+  /// The corpus version of the law pack in use, shown as the answer's source pack.
+  static String get corpusVersion => _corpusVersion;
+
+  /// Reloads every copy of the legal data after a law-pack switch, without an app restart: the
+  /// provisions catalog, the corpus version, the offline bank and the meaning rules. True when all of
+  /// it loaded from the pack now in use (the caller falls back to the bundled pack otherwise).
+  static Future<bool> reloadLawData() async {
+    final catalogOk = await LegalProvisionsCatalog.reload();
+    await _loadCorpusVersion();
+    final bank = await OfflineBank.load(expectedCorpusVersion: _corpusVersion);
+    var rulesOk = true;
+    try {
+      OfflineMeaningValidator.useRules(await LawPackFiles.instance.loadMeaningRules());
+    } catch (e) {
+      rulesOk = false;
+      OfflineMeaningValidator.useRules(null);
+      AppLogger.w('Meaning rules from the law pack refused: $e');
+    }
+    return catalogOk && _corpusVersion.isNotEmpty && bank != null && rulesOk;
+  }
+
+  /// The corpus version of the law pack in use (assets/corpus/version.json or the downloaded copy).
   static Future<void> _loadCorpusVersion() async {
     try {
-      final raw = await rootBundle.loadString('assets/corpus/version.json');
+      final raw = await LawPackFiles.instance.loadString('assets/corpus/version.json');
       _corpusVersion = (jsonDecode(raw) as Map<String, dynamic>)['corpusVersion'] as String? ?? '';
     } catch (_) {
       _corpusVersion = '';

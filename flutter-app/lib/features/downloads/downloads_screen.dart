@@ -9,11 +9,14 @@ import '../../domain/models/pack_state.dart';
 import '../../core/config/on_device_models.dart';
 import '../../core/services/device_capability.dart';
 import '../../l10n/app_localizations.dart';
+import '../law_pack/law_pack_center_card.dart';
+import '../law_pack/law_pack_controller.dart';
 import 'local_model_provider.dart';
 
-/// Counts and version of the law pack that ships inside the app (null when the pack repository
-/// is not the bundled one, e.g. in a test override).
+/// Counts and version of the law pack in use, bundled or downloaded (null when the pack repository
+/// is not the bundled one, e.g. in a test override). Recomputed after an over-the-air switch.
 final bundledCorpusInfoProvider = FutureProvider<BundledCorpusInfo?>((ref) async {
+  ref.watch(lawPackControllerProvider.select((s) => s.activeVersion));
   final repo = ref.watch(packRepositoryProvider);
   if (repo is BundledPackRepository) return repo.info();
   return null;
@@ -36,26 +39,6 @@ class DownloadsScreen extends ConsumerStatefulWidget {
 }
 
 class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
-  bool _isCheckingUpdate = false;
-
-  Future<void> _checkForUpdates(bool isBn) async {
-    setState(() => _isCheckingUpdate = true);
-    try {
-      await ref.read(packRepositoryProvider).checkForUpdates();
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(isBn
-                ? 'আইন প্যাকেজটি অ্যাপের সাথে আসে। নতুন সংস্করণ অ্যাপ হালনাগাদের মাধ্যমে আসবে।'
-                : 'The law pack ships with the app. New versions arrive with app updates.'),
-          ),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _isCheckingUpdate = false);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -133,181 +116,10 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            _buildCard(
-              context: context,
-              ext: ext,
-              theme: theme,
-              title: isBn ? 'বাংলাদেশ আইনি প্যাকেজ' : 'Bangladesh Legal Pack',
-              subtitle: packSubtitle,
-              sizeLabel: pack == null || pack.sizeBytes == 0 ? '—' : _formatMb(pack.sizeBytes, isBn),
-              versionLabel: (isBn ? 'সংস্করণ ' : 'Version ') + (pack?.legalVersion ?? '—'),
-              badgeText: isBn ? 'অ্যাপের সাথে যুক্ত' : 'Included with app',
-              isInstalled: isLegalPackReady,
-              isDownloading: false,
-              downloadProgress: 0,
-              onInstall: null,
-            ),
+            // The law pack in use, over-the-air updates and rollback (docs/OTA_LAW_PACK.md).
+            LawPackCenterCard(info: info, subtitle: packSubtitle, ready: isLegalPackReady),
             const SizedBox(height: 16),
             if (OnDeviceModels.offered != null) _OnDeviceModelCard(isBn: isBn) else _ComingSoonModelCard(isBn: isBn),
-            const SizedBox(height: 20),
-            OutlinedButton.icon(
-              icon: _isCheckingUpdate
-                  ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.sync),
-              label: Text(isBn ? 'হালনাগাদ যাচাই করুন' : 'Check for updates'),
-              onPressed: _isCheckingUpdate ? null : () => _checkForUpdates(isBn),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCard({
-    required BuildContext context,
-    required AppThemeExtension ext,
-    required ThemeData theme,
-    required String title,
-    required String subtitle,
-    required String sizeLabel,
-    required String versionLabel,
-    required bool isInstalled,
-    required bool isDownloading,
-    required double downloadProgress,
-    String? badgeText,
-    VoidCallback? onInstall,
-    VoidCallback? onRemove,
-  }) {
-    final settings = ref.watch(settingsProvider);
-    final isBn = settings.appLanguage == 'bn';
-
-    return Card(
-      elevation: 0,
-      color: ext.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: ext.outlineVariant),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: ext.onSurface,
-                    ),
-                  ),
-                ),
-                if (badgeText != null)
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: ext.surfaceContainer,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      badgeText,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: ext.secondary,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              subtitle,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: ext.onSurfaceVariant,
-                height: 1.4,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 16,
-              runSpacing: 6,
-              children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.storage_outlined, size: 14, color: ext.onSurfaceVariant),
-                    const SizedBox(width: 4),
-                    Text(
-                      sizeLabel,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: ext.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.tag, size: 14, color: ext.onSurfaceVariant),
-                    const SizedBox(width: 4),
-                    Flexible(
-                      child: Text(
-                        versionLabel,
-                        style: theme.textTheme.labelSmall?.copyWith(color: ext.onSurfaceVariant),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            if (isDownloading) ...[
-              const SizedBox(height: 12),
-              LinearProgressIndicator(
-                value: downloadProgress > 0 ? downloadProgress : null,
-                backgroundColor: ext.surfaceContainer,
-                valueColor: AlwaysStoppedAnimation(ext.primary),
-              ),
-            ],
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                if (!isInstalled && !isDownloading)
-                  FilledButton.icon(
-                    icon: const Icon(Icons.download, size: 18),
-                    label: Text(isBn ? 'ডাউনলোড করুন' : 'Download'),
-                    onPressed: onInstall,
-                  ),
-                if (isInstalled)
-                  OutlinedButton.icon(
-                    icon: Icon(Icons.check, size: 18, color: ext.verified),
-                    label: Text(
-                      isBn ? 'ইনস্টল সম্পন্ন' : 'Installed',
-                      style: TextStyle(color: ext.verified),
-                    ),
-                    onPressed: null,
-                  ),
-                if (isInstalled && onRemove != null) ...[
-                  const SizedBox(width: 10),
-                  TextButton.icon(
-                    icon: Icon(Icons.delete_outline,
-                        size: 18, color: ext.critical),
-                    label: Text(
-                      isBn ? 'অপসারণ' : 'Remove',
-                      style: TextStyle(color: ext.critical),
-                    ),
-                    onPressed: onRemove,
-                  ),
-                ],
-              ],
-            ),
           ],
         ),
       ),

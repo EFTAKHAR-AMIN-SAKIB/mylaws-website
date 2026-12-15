@@ -229,7 +229,18 @@ class _Rules {
 }
 
 class OfflineMeaningValidator {
-  static final _Rules _r = _Rules(jsonDecode(meaningRulesJson) as Map<String, dynamic>);
+  static _Rules _r = _Rules(jsonDecode(meaningRulesJson) as Map<String, dynamic>);
+
+  /// Uses the rules of a downloaded law pack ([json]), or the generated constant when [json] is null.
+  /// Throws (and keeps the current rules) when [json] is not a valid rule set.
+  static void useRules(String? json) {
+    _r = _Rules(jsonDecode(json ?? meaningRulesJson) as Map<String, dynamic>);
+  }
+
+  /// Throws when [json] is not a rule set this validator can use (every pattern must compile).
+  static void validateRules(String json) {
+    _Rules(jsonDecode(json) as Map<String, dynamic>);
+  }
 
   static final RegExp _tokenSplit = RegExp(r'''[\s,;:।!?"'“”‘’()\[\]{}—–\-./]+''', unicode: true);
   static final RegExp _boundaryBefore = RegExp(r'''[\s,;:।!?"'(]''', unicode: true);

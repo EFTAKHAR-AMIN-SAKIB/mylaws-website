@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
-import 'package:flutter/services.dart';
 import '../../domain/models/source_record.dart';
+import '../services/law_pack/law_pack_files.dart';
 import '../utils/json_isolate.dart';
 
 /// Comprehensive authoritative catalog of Bangladesh statutory provisions
@@ -1914,16 +1914,37 @@ class LegalProvisionsCatalog {
     ),
   };
 
+  /// The hand-written entries above, before any corpus was merged in (kept so a law-pack switch can
+  /// rebuild the catalog from scratch: see [reload]).
+  static Map<String, SourceRecord>? _builtIns;
+
+  /// Rebuilds the catalog from the law pack now in use (LawPackFiles: a downloaded pack or the bundled
+  /// assets). The old entries stay in place until the new files are read and decoded; the swap itself
+  /// is synchronous, so an answer being built never sees half a catalog. True when the corpus loaded.
+  static Future<bool> reload() async {
+    _initialized = false;
+    await initialize();
+    return _initialized;
+  }
+
   /// Initializes and enriches provisions dynamically from corpus assets if available.
   static Future<void> initialize() async {
     if (_initialized) return;
     try {
-      final actsRaw = await rootBundle.loadString('assets/corpus/acts.json');
-      final provRaw =
-          await rootBundle.loadString('assets/corpus/provisions.json');
+      final actsRaw = await LawPackFiles.instance.loadString('assets/corpus/acts.json');
+      final provRaw = await LawPackFiles.instance.loadString('assets/corpus/provisions.json');
 
       final List<dynamic> actsList = jsonDecode(actsRaw);
       final List<dynamic> provList = await decodeJsonOffMain(provRaw) as List<dynamic>;
+
+      // From here on everything is synchronous: start again from the built-in entries.
+      if (_builtIns == null) {
+        _builtIns = Map.of(_entries);
+      } else {
+        _entries
+          ..clear()
+          ..addAll(_builtIns!);
+      }
 
       final actMap = <String, Map<String, String>>{};
       for (final a in actsList) {
@@ -2015,6 +2036,7 @@ class LegalProvisionsCatalog {
         );
       }
       _indexedCount = 0; // Trigger lazy IDF build for loaded 115-act corpus
+      _idfCache.clear();
       _initialized = true;
     } catch (_) {
       // Proceed seamlessly with rich built-in catalog
