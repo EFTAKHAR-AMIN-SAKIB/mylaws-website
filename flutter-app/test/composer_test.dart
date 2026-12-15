@@ -157,17 +157,20 @@ void main() {
 
       // Focus the text field to verify gold focus ring
       await tester.tap(find.byType(TextField));
-      await tester.pump();
+      await tester.pumpAndSettle(); // the ring and glow ease in (220 ms)
 
       final Container focusedContainer =
           tester.widget<Container>(containerFinder);
       final focusedDecoration = focusedContainer.decoration as BoxDecoration;
       final border = focusedDecoration.border as Border;
-      expect(border.top.width, 1.6);
+      expect(border.top.width, 1.5);
       expect(
         border.top.color,
-        const Color(0xFF231F1C),
+        const Color(0xFF8C6735).withValues(alpha: 0.6),
       );
+      // The glow under the box turns gold while typing.
+      expect(focusedDecoration.boxShadow!.first.color,
+          const Color(0xFF8C6735).withValues(alpha: 0.16));
     });
   });
 

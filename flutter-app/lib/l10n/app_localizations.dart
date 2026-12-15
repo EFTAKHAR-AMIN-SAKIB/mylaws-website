@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeSupporting.
   ///
   /// In en, this message translates to:
-  /// **'Describe the situation in your own words. We\'ll help you understand the next steps in simple terms.'**
+  /// **'Describe the situation in your own words.\nWe\'ll help you understand the next steps in simple terms.'**
   String get homeSupporting;
 
   /// No description provided for @composerHint.

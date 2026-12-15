@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme.dart';
 import '../../domain/models/user_quota.dart';
 
 class Composer extends StatefulWidget {
@@ -79,16 +79,23 @@ class _ComposerState extends State<Composer> {
     // An exhausted online quota never blocks the citizen: the answer then comes from the offline
     // law pack, and the hint says so. The limit shown is the server's, never a hard-coded number.
     final hasQuota = widget.quota == null || !widget.quota!.isExhausted;
-    final canSend = text.trim().isNotEmpty &&
-        !widget.isWorking &&
-        text.length <= maxChars;
+    final canSend =
+        text.trim().isNotEmpty && !widget.isWorking && text.length <= maxChars;
     final showCounter = text.length > 2500;
 
     final warmSurface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
+    // The app's gold accent (as on the drafts and law-pack cards), used for the focus ring and glow.
+    final gold = isDark ? const Color(0xFFD8AE6A) : const Color(0xFF8C6735);
+    // Warm brown instead of grey, so the shadow sits naturally on the paper-coloured background.
+    const shadowInk = Color(0xFF4A3520);
+    final still = MediaQuery.of(context).disableAnimations;
+    final ease = still ? Duration.zero : const Duration(milliseconds: 220);
 
     return SafeArea(
       top: false,
-      child: Container(
+      child: AnimatedContainer(
+        duration: ease,
+        curve: Curves.easeOutCubic,
         margin: const EdgeInsets.fromLTRB(16, 6, 16, 16),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
         constraints: const BoxConstraints(minHeight: 56),
@@ -97,23 +104,25 @@ class _ComposerState extends State<Composer> {
           borderRadius: BorderRadius.circular(32),
           border: Border.all(
             color: _isFocused
-                ? (isDark ? const Color(0xFFD8AE6A) : const Color(0xFF231F1C))
+                ? gold.withValues(alpha: isDark ? 0.85 : 0.6)
                 : (isDark ? AppColors.darkOutline : AppColors.subtleGridBorder),
-            width: _isFocused ? 1.6 : 1.2,
+            width: _isFocused ? 1.5 : 1.2,
           ),
           boxShadow: [
-            if (_isFocused)
-              BoxShadow(
-                color: (isDark ? const Color(0xFFD8AE6A) : Colors.black)
-                    .withValues(alpha: isDark ? 0.2 : 0.08),
-                blurRadius: 12,
-                spreadRadius: 1,
-                offset: const Offset(0, 2),
-              ),
+            // A soft glow while typing; the same two layers at rest, so the change animates smoothly.
             BoxShadow(
-              color: Colors.black.withValues(alpha: isDark ? 0.28 : 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 2),
+              color: (_isFocused ? gold : shadowInk).withValues(
+                  alpha: _isFocused
+                      ? (isDark ? 0.22 : 0.16)
+                      : (isDark ? 0.3 : 0.07)),
+              blurRadius: _isFocused ? 22 : 18,
+              offset: const Offset(0, 6),
+            ),
+            BoxShadow(
+              color: (isDark ? Colors.black : shadowInk)
+                  .withValues(alpha: isDark ? 0.25 : 0.05),
+              blurRadius: 4,
+              offset: const Offset(0, 1),
             ),
           ],
         ),
@@ -161,8 +170,10 @@ class _ComposerState extends State<Composer> {
                         decoration: BoxDecoration(
                           color: widget.isWorking
                               ? (isDark
-                                  ? const Color(0xFF26211C).withValues(alpha: 0.4)
-                                  : const Color(0xFFEFEAE1).withValues(alpha: 0.4))
+                                  ? const Color(0xFF26211C)
+                                      .withValues(alpha: 0.4)
+                                  : const Color(0xFFEFEAE1)
+                                      .withValues(alpha: 0.4))
                               : (isDark
                                   ? const Color(0xFF26211C)
                                   : const Color(0xFFEFEAE1)),
@@ -199,7 +210,9 @@ class _ComposerState extends State<Composer> {
                         setState(() {});
                         widget.onChanged?.call(val);
                       },
-                      style: GoogleFonts.hindSiliguri(
+                      style: TextStyle(
+                        fontFamily: 'Hind',
+                        fontFamilyFallback: AppTheme.fontFallbacks,
                         fontSize: 16.0,
                         fontWeight: FontWeight.w500,
                         height: 1.45,
@@ -218,7 +231,9 @@ class _ComposerState extends State<Composer> {
                             : (widget.isBangla
                                 ? 'কী সাহায্য চান? এখানে লিখুন...'
                                 : 'Type or describe your situation...'),
-                        hintStyle: GoogleFonts.hindSiliguri(
+                        hintStyle: TextStyle(
+                          fontFamily: 'Hind',
+                          fontFamilyFallback: AppTheme.fontFallbacks,
                           fontSize: 15.0,
                           fontWeight: FontWeight.w400,
                           color: !hasQuota
@@ -246,8 +261,9 @@ class _ComposerState extends State<Composer> {
                 if (widget.isWorking)
                   IconButton.filled(
                     style: IconButton.styleFrom(
-                      backgroundColor:
-                          isDark ? const Color(0xFF991B1B) : const Color(0xFFDC2626),
+                      backgroundColor: isDark
+                          ? const Color(0xFF991B1B)
+                          : const Color(0xFFDC2626),
                       foregroundColor: Colors.white,
                       minimumSize: const Size(42, 42),
                       padding: EdgeInsets.zero,
@@ -260,53 +276,61 @@ class _ComposerState extends State<Composer> {
                     icon: const Icon(Icons.stop_rounded, size: 22),
                   )
                 else
-                  Container(
-                    width: 42,
-                    height: 42,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      boxShadow: canSend
-                          ? [
-                              BoxShadow(
-                                color: (isDark ? Colors.white : Colors.black)
-                                    .withValues(alpha: isDark ? 0.2 : 0.16),
-                                blurRadius: 6,
-                                offset: const Offset(0, 2),
-                              ),
-                            ]
-                          : null,
-                    ),
-                    child: IconButton.filled(
-                      style: IconButton.styleFrom(
-                        backgroundColor: canSend
-                            ? (isDark
-                                ? const Color(0xFFF1EDE1)
-                                : const Color(0xFF1E1A17))
-                            : (isDark
-                                ? const Color(0xFF26211C)
-                                : const Color(0xFFEFEAE1)),
-                        foregroundColor: canSend
-                            ? (isDark
-                                ? const Color(0xFF141210)
-                                : Colors.white)
-                            : (isDark
-                                ? const Color(0xFF6B6258)
-                                : const Color(0xFFA59A8B)),
-                        minimumSize: const Size(48, 48),
-                        padding: EdgeInsets.zero,
+                  // Grows a little into place when there is something to send.
+                  AnimatedScale(
+                    scale: canSend ? 1.0 : 0.9,
+                    duration: still
+                        ? Duration.zero
+                        : const Duration(milliseconds: 200),
+                    curve: Curves.easeOutBack,
+                    child: Container(
+                      width: 42,
+                      height: 42,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: canSend
+                            ? [
+                                BoxShadow(
+                                  color: (isDark ? Colors.white : Colors.black)
+                                      .withValues(alpha: isDark ? 0.2 : 0.16),
+                                  blurRadius: 6,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ]
+                            : null,
                       ),
-                      tooltip: !hasQuota
-                          ? (widget.isBangla
+                      child: IconButton.filled(
+                        style: IconButton.styleFrom(
+                          backgroundColor: canSend
+                              ? (isDark
+                                  ? const Color(0xFFF1EDE1)
+                                  : const Color(0xFF1E1A17))
+                              : (isDark
+                                  ? const Color(0xFF26211C)
+                                  : const Color(0xFFEFEAE1)),
+                          foregroundColor: canSend
+                              ? (isDark
+                                  ? const Color(0xFF141210)
+                                  : Colors.white)
+                              : (isDark
+                                  ? const Color(0xFF6B6258)
+                                  : const Color(0xFFA59A8B)),
+                          minimumSize: const Size(48, 48),
+                          padding: EdgeInsets.zero,
+                        ),
+                        tooltip: !hasQuota
+                            ? (widget.isBangla
                                 ? 'অফলাইন উত্তরের জন্য পাঠান'
                                 : 'Send for an offline answer')
-                          : (widget.isBangla ? 'পাঠান' : 'Send'),
-                      onPressed: canSend
-                          ? () {
-                              HapticFeedback.lightImpact();
-                              widget.onSend();
-                            }
-                          : null,
-                      icon: const Icon(Icons.arrow_upward_rounded, size: 21),
+                            : (widget.isBangla ? 'পাঠান' : 'Send'),
+                        onPressed: canSend
+                            ? () {
+                                HapticFeedback.lightImpact();
+                                widget.onSend();
+                              }
+                            : null,
+                        icon: const Icon(Icons.arrow_upward_rounded, size: 21),
+                      ),
                     ),
                   ),
               ],
@@ -358,4 +382,3 @@ class _NewChatIcon extends StatelessWidget {
     );
   }
 }
-

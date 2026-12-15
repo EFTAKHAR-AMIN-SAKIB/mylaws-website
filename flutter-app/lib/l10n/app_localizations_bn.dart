@@ -20,7 +20,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get homeSupporting =>
-      'আপনার কথায় ঘটনাটা লিখুন। সহজ ভাষায় পরের ধাপ বুঝতে সাহায্য করব।';
+      'আপনার কথায় ঘটনাটা লিখুন।\nসহজ ভাষায় পরের ধাপ বুঝতে সাহায্য করব।';
 
   @override
   String get composerHint => 'আপনার আইনি প্রশ্ন বা সমস্যা এখানে লিখুন...';

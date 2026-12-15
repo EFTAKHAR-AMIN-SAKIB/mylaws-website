@@ -20,7 +20,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSupporting =>
-      'Describe the situation in your own words. We\'ll help you understand the next steps in simple terms.';
+      'Describe the situation in your own words.\nWe\'ll help you understand the next steps in simple terms.';
 
   @override
   String get composerHint => 'Write your legal question or situation here...';

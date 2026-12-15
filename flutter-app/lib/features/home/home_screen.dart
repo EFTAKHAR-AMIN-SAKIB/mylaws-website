@@ -3,15 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_extension.dart';
 import '../../core/widgets/app_bar_shell.dart';
 import '../../core/widgets/language_capsule.dart';
 import '../../core/widgets/profile_quota_pill.dart';
 import '../../core/widgets/state_banner.dart';
-import '../../core/widgets/typewriter_text.dart';
 import '../../l10n/app_localizations.dart';
 import '../conversation/composer.dart';
-import '../conversation/quick_starter_chips.dart';
 import '../conversation/thread_view.dart';
 import '../drawer/drawer_shell.dart';
 import '../law_pack/law_pack_banner.dart';
@@ -152,9 +151,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       isWorking: convState.isWorking,
                       isBangla: isBn,
                       onStop: _stopGeneration,
-                      onQuickReply: (text) => ref.read(conversationProvider.notifier).sendNarrative(text, language: lang),
-                      onEditMessage: (id, text) =>
-                          ref.read(conversationProvider.notifier).editAndResend(id, text, language: lang),
+                      onQuickReply: (text) => ref
+                          .read(conversationProvider.notifier)
+                          .sendNarrative(text, language: lang),
+                      onEditMessage: (id, text) => ref
+                          .read(conversationProvider.notifier)
+                          .editAndResend(id, text, language: lang),
                       onChecklistToggled: (stepId) {
                         ref
                             .read(conversationProvider.notifier)
@@ -248,7 +250,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (isBn) {
       return 'স্বাগতম!';
     }
-    return 'Welcome Back';
+    return 'Welcome back';
   }
 
   Widget _buildEmptyState(
@@ -291,38 +293,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
             const SizedBox(height: 20),
 
-            // 2. Polished Welcoming Animated Typewriter Greeting
-            TypewriterText(
-              text: greeting,
-              animate: true,
-              charDuration: const Duration(milliseconds: 32),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: isBn ? 'Anek Bangla' : 'Newsreader',
-                fontSize: 30,
-                fontWeight: FontWeight.w600,
-                height: 1.28,
-                letterSpacing: -0.3,
-                color: ext.onSurface,
-              ),
-            ),
-            const SizedBox(height: 10),
+            // 2. Greeting and one supporting line. Bundled fonts only (AnekBangla, Hind Siliguri,
+            // Newsreader), so the landing view looks the same offline on first launch.
+            _WelcomeHeading(
+                text: greeting, isBangla: isBn, color: ext.onSurface),
+            const SizedBox(height: 14),
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 360),
+              constraints: const BoxConstraints(maxWidth: 340),
               child: Text(
-                lookupAppLocalizations(Locale(isBn ? 'bn' : 'en')).homeSupporting,
+                lookupAppLocalizations(Locale(isBn ? 'bn' : 'en'))
+                    .homeSupporting,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14.5, height: 1.5, color: ext.onSurface.withValues(alpha: 0.68)),
+                style: TextStyle(
+                  fontFamily: 'Hind',
+                  fontFamilyFallback: AppTheme.fontFallbacks,
+                  fontSize: isBn ? 15.5 : 15,
+                  fontWeight: FontWeight.w400,
+                  height: isBn ? 1.7 : 1.6,
+                  color: ext.onSurface.withValues(alpha: isDark ? 0.7 : 0.64),
+                ),
               ),
-            ),
-            const SizedBox(height: 28),
-            _StarterGrid(
-              isBangla: isBn,
-              onSelected: (text) {
-                // Fills the composer; the citizen decides whether to send (never auto-sent).
-                _composerController.text = text;
-                _composerController.selection = TextSelection.collapsed(offset: text.length);
-              },
             ),
           ],
         ),
@@ -331,80 +321,44 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
-/// Four example problems as cards; a tap fills the composer.
-class _StarterGrid extends StatelessWidget {
+/// The landing greeting. It fades and rises into place once; with reduced motion it simply appears.
+/// (Not typed letter by letter: Bangla conjuncts such as স্ব would flash half-formed.)
+class _WelcomeHeading extends StatelessWidget {
+  final String text;
   final bool isBangla;
-  final ValueChanged<String> onSelected;
+  final Color color;
 
-  const _StarterGrid({required this.isBangla, required this.onSelected});
+  const _WelcomeHeading(
+      {required this.text, required this.isBangla, required this.color});
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final ext = context.appTheme;
-    final accent = isDark ? const Color(0xFFD8AE6A) : const Color(0xFF8C6735);
-    const starters = QuickStarterChips.starters;
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 420),
-      child: GridView.count(
-        crossAxisCount: 2,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
-        childAspectRatio: 1.9,
-        children: [
-          for (var i = 0; i < starters.length; i++)
-            TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: 1),
-              duration: Duration(milliseconds: 380 + i * 90),
-              curve: Curves.easeOutCubic,
-              builder: (context, v, child) => Opacity(
-                opacity: v,
-                child: Transform.translate(offset: Offset(0, (1 - v) * 12), child: child),
-              ),
-              child: Material(
-                color: isDark ? const Color(0xFF221D19) : Colors.white.withValues(alpha: 0.72),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  side: BorderSide(color: accent.withValues(alpha: isDark ? 0.28 : 0.22)),
-                ),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(16),
-                  onTap: () => onSelected(isBangla ? starters[i].textBn : starters[i].textEn),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: accent.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(9),
-                          ),
-                          child: Icon(starters[i].icon, size: 16, color: accent),
-                        ),
-                        Text(
-                          isBangla ? starters[i].labelBn : starters[i].labelEn,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13,
-                            height: 1.25,
-                            fontWeight: FontWeight.w600,
-                            color: ext.onSurface,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
+    final still = MediaQuery.of(context).disableAnimations;
+    final heading = Text(
+      text,
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontFamily: isBangla ? 'AnekBangla' : 'Newsreader',
+        fontFamilyFallback: AppTheme.fontFallbacks,
+        fontSize: 34,
+        fontWeight: FontWeight.w600,
+        height: isBangla ? 1.25 : 1.15,
+        // Bangla conjuncts need their natural spacing; the serif can sit a little tighter.
+        letterSpacing: isBangla ? 0 : -0.4,
+        color: color,
       ),
+    );
+    if (still) return heading;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 560),
+      curve: Curves.easeOutCubic,
+      builder: (context, v, child) => Opacity(
+        opacity: v,
+        child:
+            Transform.translate(offset: Offset(0, (1 - v) * 10), child: child),
+      ),
+      child: heading,
     );
   }
 }
