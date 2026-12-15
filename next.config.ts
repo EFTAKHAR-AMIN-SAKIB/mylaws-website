@@ -1,5 +1,18 @@
 import type { NextConfig } from "next";
 import { CSP_REPORT_ONLY } from "./src/lib/csp";
+import { androidReleaseManifest } from "./src/data/manifest";
+
+// Every APK file name the site has ever linked under /downloads, plus the current one.
+const apkUrl = androidReleaseManifest.apkUrl;
+const currentApkFile = apkUrl?.split("/").pop() ?? "";
+const downloadFiles = [
+  "MyLaws-1.1.0-preview-debug.apk",
+  "MyLaws-1.1.1-preview-debug.apk",
+  "MyLaws-1.2.0-preview-debug.apk",
+  "MyLaws-1.2.1-release.apk",
+  ...(currentApkFile.endsWith(".apk") ? [currentApkFile] : []),
+].filter((f, i, all) => all.indexOf(f) === i);
+// No published APK (apkUrl null): no download redirects rather than a broken one.
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -25,22 +38,12 @@ const nextConfig: NextConfig = {
       destination: "/download",
       permanent: true,
     },
-    {
-      // The APK is a GitHub Release asset; old /downloads links go to the current build.
-      source: "/downloads/MyLaws-1.1.0-preview-debug.apk",
-      destination: "https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.0/MyLaws-1.2.0-preview-debug.apk",
+    // The APK is a GitHub Release asset; old /downloads links go to the current build (from the manifest).
+    ...(apkUrl ? downloadFiles : []).map((file) => ({
+      source: `/downloads/${file}`,
+      destination: apkUrl!,
       permanent: false,
-    },
-    {
-      source: "/downloads/MyLaws-1.1.1-preview-debug.apk",
-      destination: "https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.0/MyLaws-1.2.0-preview-debug.apk",
-      permanent: false,
-    },
-    {
-      source: "/downloads/MyLaws-1.2.0-preview-debug.apk",
-      destination: "https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.0/MyLaws-1.2.0-preview-debug.apk",
-      permanent: false,
-    },
+    })),
   ],
   headers: async () => [
     {
