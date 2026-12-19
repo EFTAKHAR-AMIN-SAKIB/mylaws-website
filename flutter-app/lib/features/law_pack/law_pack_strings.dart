@@ -126,13 +126,13 @@ class LawPackStrings {
   static String notificationTitle(bool bn) => bn ? 'MyLaws: নতুন আইনি তথ্য আপডেট এসেছে' : 'MyLaws: new legal data is available';
 
   // ---- Downloads & Offline Center ----
-  String get packTitle => bn ? 'বাংলাদেশ আইনি প্যাকেজ' : 'Bangladesh Legal Pack';
+  String get packTitle => bn ? 'বাংলাদেশের আইন' : 'Laws of Bangladesh';
   String get badgeBundled => bn ? 'অ্যাপের সাথে যুক্ত' : 'Included with app';
   String get badgeUpdated => bn ? 'হালনাগাদ করা' : 'Updated';
   String get labelVersion => bn ? 'সংস্করণ' : 'Version';
   String get labelDate => bn ? 'তথ্যের তারিখ' : 'Data date';
   String get labelLastChecked => bn ? 'সর্বশেষ যাচাই' : 'Last checked';
-  String get checkForUpdates => bn ? 'হালনাগাদ যাচাই করুন' : 'Check for updates';
+  String get checkForUpdates => bn ? 'আপডেট আছে কি না দেখুন' : 'Check for updates';
   String get upToDate => bn ? 'আপনার আইনি তথ্য সর্বশেষ সংস্করণে আছে।' : 'Your legal data is up to date.';
   String get updateAvailable => bn ? 'নতুন হালনাগাদ আছে' : 'An update is available';
   String updateButton(int bytes) => bn ? 'আপডেট করুন (${size(bytes)})' : 'Update (${size(bytes)})';

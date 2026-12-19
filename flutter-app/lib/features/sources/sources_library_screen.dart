@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/data/legal_provisions_catalog.dart';
 import '../../core/theme/theme_extension.dart';
+import '../../core/utils/l10n.dart';
 import '../../core/widgets/app_bar_shell.dart';
+import '../../core/widgets/grouped_list.dart';
 import '../../core/widgets/source_sheet.dart';
 import '../../domain/models/source_record.dart';
 
@@ -98,21 +100,20 @@ class _SourcesLibraryScreenState extends ConsumerState<SourcesLibraryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final ext = context.appTheme;
-    final settings = ref.watch(settingsProvider);
-    final isBn = settings.appLanguage == 'bn';
+    final isBn = ref.watch(settingsProvider).appLanguage == 'bn';
+    final t = l10nFor(isBn);
+    final searching = _searchQuery.trim().isNotEmpty;
 
-    final categories = [
-      {'key': 'all', 'label': isBn ? 'সকল আইন (১১৫)' : 'All Laws (115)'},
-      {'key': 'work', 'label': isBn ? 'শ্রম' : 'Labour'},
-      {'key': 'threats', 'label': isBn ? 'ফৌজদারি' : 'Criminal'},
-      {'key': 'consumer', 'label': isBn ? 'ভোক্তা' : 'Consumer'},
-      {'key': 'digital', 'label': isBn ? 'ডিজিটাল/সাইবার' : 'Digital & Cyber'},
-      {'key': 'land', 'label': isBn ? 'ভূমি' : 'Land & Property'},
-      {'key': 'family', 'label': isBn ? 'পারিবারিক' : 'Family'},
-      {'key': 'rights', 'label': isBn ? 'সংবিধান ও অধিকার' : 'Rights'},
-    ];
+    final categories = {
+      'all': t.lawsAll,
+      'work': t.lawsWork,
+      'threats': t.lawsCriminal,
+      'consumer': t.lawsConsumer,
+      'digital': t.lawsCyber,
+      'land': t.lawsLand,
+      'family': t.lawsFamily,
+      'rights': t.lawsRights,
+    };
 
     final allCatalog = LegalProvisionsCatalog.getAllProvisions();
     final basePool = allCatalog.length > _corpusSources.length
@@ -120,7 +121,7 @@ class _SourcesLibraryScreenState extends ConsumerState<SourcesLibraryScreen> {
         : _corpusSources;
 
     List<SourceRecord> filtered;
-    if (_searchQuery.trim().isNotEmpty) {
+    if (searching) {
       final catArg = _selectedCategory == 'all' ? null : _selectedCategory;
       final ranked = LegalProvisionsCatalog.searchProvisions(
         _searchQuery,
@@ -151,178 +152,119 @@ class _SourcesLibraryScreenState extends ConsumerState<SourcesLibraryScreen> {
               (_selectedCategory == 'work' && s.categories.contains('labour')) ||
               (_selectedCategory == 'threats' && s.categories.contains('penal')) ||
               (_selectedCategory == 'digital' && s.categories.contains('cyber')))
-          .take(80)
           .toList();
     }
 
     return Scaffold(
-      appBar: AppBarShell(
-        title: isBn ? 'আইন ও ধারা সংগ্রহশালা' : 'Statutory Sources & Acts',
-        showBack: true,
-      ),
+      appBar: AppBarShell(title: t.navLaws, showBack: true),
       body: SafeArea(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Search Input
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: TextField(
+              padding:
+                  const EdgeInsets.fromLTRB(kScreenMargin, 8, kScreenMargin, 8),
+              child: AppSearchField(
                 controller: _searchController,
-                decoration: InputDecoration(
-                  hintText: isBn
-                      ? 'ধারা, আইনের নাম বা বিষয় খুঁজুন...'
-                      : 'Search section, act or topic...',
-                  prefixIcon: const Icon(Icons.search),
-                  suffixIcon: _searchQuery.isNotEmpty
-                      ? IconButton(
-                          icon: const Icon(Icons.clear),
-                          onPressed: () {
-                            _searchController.clear();
-                            setState(() => _searchQuery = '');
-                          },
-                        )
-                      : null,
-                  filled: true,
-                  fillColor: ext.surfaceContainerLow,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: ext.outlineVariant),
-                  ),
-                ),
+                hint: t.lawsSearch,
+                clearLabel: t.clearSearch,
                 onChanged: (val) => setState(() => _searchQuery = val),
               ),
             ),
-
-            // Category Filter Chips
-            SizedBox(
-              height: 44,
-              child: ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                scrollDirection: Axis.horizontal,
-                itemCount: categories.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
-                itemBuilder: (context, idx) {
-                  final cat = categories[idx];
-                  final isSelected = _selectedCategory == cat['key'];
-                  return ChoiceChip(
-                    label: Text(cat['label']!),
-                    selected: isSelected,
-                    onSelected: (_) =>
-                        setState(() => _selectedCategory = cat['key']!),
-                    selectedColor: ext.primary.withValues(alpha: 0.18),
-                    labelStyle: TextStyle(
-                      color: isSelected ? ext.primary : ext.onSurfaceVariant,
-                      fontWeight:
-                          isSelected ? FontWeight.bold : FontWeight.normal,
-                    ),
-                  );
-                },
-              ),
+            FilterBar(
+              options: categories,
+              selected: _selectedCategory,
+              onSelected: (key) => setState(() => _selectedCategory = key),
             ),
-            const SizedBox(height: 8),
-
-            // Provisions List
             Expanded(
               child: filtered.isEmpty
-                  ? Center(
-                      child: Text(
-                        isBn
-                            ? 'কোনো আইন বা ধারা পাওয়া যায়নি'
-                            : 'No sections found',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: ext.onSurfaceVariant,
-                        ),
-                      ),
+                  ? EmptyState(
+                      icon: Icons.search_off_rounded,
+                      title: t.lawsEmptyTitle,
+                      body: t.lawsEmptyBody,
                     )
                   : ListView.separated(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: filtered.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 12),
+                      // A new search or topic starts from its first result.
+                      key: ValueKey('$_selectedCategory|$_searchQuery'),
+                      padding: const EdgeInsets.fromLTRB(
+                          kScreenMargin, 4, kScreenMargin, 24),
+                      // The header row counts what a search or topic found. The full list has no count: it also holds
+                      // a few built-in entries, so it would not match the pack's own number in About.
+                      itemCount: filtered.length + 1,
+                      separatorBuilder: (_, i) =>
+                          SizedBox(height: i == 0 ? 8 : 12),
                       itemBuilder: (context, index) {
-                        final source = filtered[index];
-                        return Card(
-                          elevation: 0,
-                          color: ext.surfaceContainerLow,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: ext.outlineVariant),
-                          ),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(14),
-                            onTap: () => SourceSheet.show(
-                              context,
-                              sourceRecord: source,
-                              isBangla: isBn,
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 8, vertical: 3),
-                                        decoration: BoxDecoration(
-                                          color: ext.primary.withValues(alpha: 0.12),
-                                          borderRadius:
-                                              BorderRadius.circular(6),
-                                        ),
-                                        child: Text(
-                                          source.id.toUpperCase(),
-                                          style: theme.textTheme.labelSmall
-                                              ?.copyWith(
-                                            color: ext.primary,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: Text(
-                                          '${source.getActName(isBn)} • ${source.getSection(isBn)}',
-                                          style: theme.textTheme.labelMedium
-                                              ?.copyWith(
-                                            color: ext.secondary,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                      Icon(Icons.arrow_forward_ios,
-                                          size: 14, color: ext.outlineVariant),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    source.getTitle(isBn),
-                                    style: theme.textTheme.titleSmall?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      color: ext.onSurface,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 6),
-                                  Text(
-                                    isBn && source.plainExplanation != null
-                                        ? source.plainExplanation!
-                                        : source.originalText,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.bodySmall?.copyWith(
-                                      color: ext.onSurfaceVariant,
-                                      height: 1.4,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                        if (index > 0) {
+                          return _SectionCard(
+                              source: filtered[index - 1], isBangla: isBn);
+                        }
+                        if (!searching && _selectedCategory == 'all') {
+                          return const SizedBox.shrink();
+                        }
+                        final count = uiCount(filtered.length, isBn);
+                        return Text(
+                          searching ? t.lawsBestMatches(count) : t.lawsResults(count),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(fontSize: 13.5),
                         );
                       },
                     ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One section of law: which Act and section, what it is about, and the first lines in the reader's
+/// own language where the pack has them.
+class _SectionCard extends StatelessWidget {
+  final SourceRecord source;
+  final bool isBangla;
+  const _SectionCard({required this.source, required this.isBangla});
+
+  @override
+  Widget build(BuildContext context) {
+    final ext = context.appTheme;
+    final text = Theme.of(context).textTheme;
+    final plain = source.getPlainExplanation(isBangla).trim();
+    final section = isBangla
+        ? uiDigits(source.getSection(true), true)
+        : source.getSection(false);
+    return Card(
+      child: InkWell(
+        onTap: () => SourceSheet.show(context,
+            sourceRecord: source, isBangla: isBangla),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                source.getTitle(isBangla),
+                style: text.titleMedium?.copyWith(fontSize: 16),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                section.isEmpty
+                    ? source.getActName(isBangla)
+                    : '${source.getActName(isBangla)}, $section',
+                style: text.labelLarge
+                    ?.copyWith(fontWeight: FontWeight.w500, color: ext.primary),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                plain.isNotEmpty ? plain : source.originalText,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: text.bodyMedium
+                    ?.copyWith(height: 1.5, color: ext.onSurfaceVariant),
+              ),
+            ],
+          ),
         ),
       ),
     );

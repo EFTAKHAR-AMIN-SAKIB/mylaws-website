@@ -88,6 +88,22 @@ class LawPackFiles {
     }
   }
 
+  /// Draft templates from the active pack (drafts/templates.json); null = the bundled constant
+  /// (draft_templates.g.dart). Packs made before templates were added do not list the file.
+  Future<String?> loadDraftTemplates() async {
+    await ensureReady();
+    final a = _active;
+    final store = _store;
+    if (a == null || store == null || a.manifest.file(kDraftTemplatesPath) == null) return null;
+    try {
+      return await store.readText(a.version, kDraftTemplatesPath);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static const kDraftTemplatesPath = 'drafts/templates.json';
+
   Future<BundledLawData> readBundled() async {
     final j = jsonDecode(await _bundle.loadString('assets/corpus/version.json')) as Map<String, dynamic>;
     return BundledLawData(

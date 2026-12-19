@@ -40,6 +40,17 @@ class MyLawsApp extends ConsumerWidget {
       themeMode: themeMode,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
+      builder: (context, child) {
+        if (!settings.largerText) return child!;
+        // On top of the phone's own text size, never instead of it.
+        final media = MediaQuery.of(context);
+        return MediaQuery(
+          data: media.copyWith(
+            textScaler: TextScaler.linear(media.textScaler.scale(16) / 16 * 1.15),
+          ),
+          child: child!,
+        );
+      },
       locale: Locale(settings.appLanguage),
       supportedLocales: const [
         Locale('en', 'US'),

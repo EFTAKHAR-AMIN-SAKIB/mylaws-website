@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/theme_extension.dart';
+import '../utils/l10n.dart';
 
 class ConfirmSheet extends StatelessWidget {
   final String title;
@@ -14,7 +15,7 @@ class ConfirmSheet extends StatelessWidget {
     required this.title,
     required this.message,
     required this.confirmLabel,
-    this.cancelLabel = 'বাতিল / Cancel',
+    required this.cancelLabel,
     this.isDestructive = false,
     required this.onConfirm,
   });
@@ -29,7 +30,8 @@ class ConfirmSheet extends StatelessWidget {
     bool isDestructive = false,
   }) async {
     final effectiveMessage = message ?? description ?? '';
-    final effectiveCancel = cancelLabel ?? 'বাতিল / Cancel';
+    final effectiveCancel = cancelLabel ??
+        l10nFor(Localizations.localeOf(context).languageCode == 'bn').cancel;
 
     final res = await showModalBottomSheet<bool>(
       context: context,

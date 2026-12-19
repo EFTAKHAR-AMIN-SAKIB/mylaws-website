@@ -2,28 +2,24 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // Light Palette - Warm Aged Parchment
-  static const Color lightBackground =
-      Color(0xFFF1EDE1); // Canvas Background (warm parchment)
-  static const Color lightSurface = Color(0xFFFAF7F0); // Surface / Card
-  static const Color lightSurfaceElevated =
-      Color(0xFFFDFBFA); // Card Surface Elevated
-  static const Color lightSurfaceVariant = Color(0xFFFAF7F0);
-  static const Color lightText =
-      Color(0xFF231F1C); // Primary Ink Text (rich slate-black)
-  static const Color lightSecondaryText =
-      Color(0xFF5A534A); // Secondary Muted Text
-  static const Color antiqueGold = Color(0xFF9A6F32); // Antique Gold Accent
-  static const Color warmBronze = Color(0xFFB68B4C); // Warm Bronze Accent
-  static const Color subtleGridBorder =
-      Color(0xFFDDD3C1); // Subtle Grid / Border
+  // Light palette (docs/handoff/UI_UX_DESIGN_SPEC.md section 3): ivory paper, white cards, the logo's navy
+  // ink for text and main buttons, bronze for links and accents.
+  static const Color lightBackground = Color(0xFFFBF9F3);
+  static const Color lightSurface = Color(0xFFFFFFFF);
+  static const Color lightSurfaceElevated = Color(0xFFFFFFFF);
+  static const Color lightSurfaceVariant = Color(0xFFF4F1E9);
+  static const Color lightText = Color(0xFF102332); // Brand ink
+  static const Color lightSecondaryText = Color(0xFF4E6072);
+  static const Color antiqueGold = Color(0xFF825A23);
+  static const Color warmBronze = Color(0xFFB68B4C); // Decoration only: too light for text
+  static const Color subtleGridBorder = Color(0xFFE2DCCE); // Card edges and separators
   static const Color lightOutline = subtleGridBorder;
   static const Color lightOutlineVariant = subtleGridBorder;
-  static const Color lightPrimary = Color(
-      0xFF966C2E); // Deep Antique Gold (WCAG AA compliant >= 4.5:1 against white)
+  static const Color lightControlOutline = Color(0xFF807568); // Input and switch edges, 3:1 or more
+  static const Color lightPrimary = Color(0xFF825A23); // Same bronze as the website accent
   static const Color lightOnPrimary = Color(0xFFFFFFFF);
-  static const Color lightPrimaryContainer = Color(0xFFFAF7F0);
-  static const Color lightOnPrimaryContainer = Color(0xFF231F1C);
+  static const Color lightPrimaryContainer = Color(0xFFF4ECE0);
+  static const Color lightOnPrimaryContainer = lightText;
   static const Color lightError = Color(0xFFBA1A1A);
   static const Color lightOnError = Color(0xFFFFFFFF);
   static const Color lightErrorContainer = Color(0xFFFFDAD6);
@@ -44,6 +40,7 @@ class AppColors {
   static const Color darkPrimaryContainer = Color(0xFF28231E);
   static const Color darkOnPrimaryContainer = Color(0xFFF1EDE1);
   static const Color darkOutline = Color(0xFF38312B);
+  static const Color darkControlOutline = Color(0xFF8A7E71); // Input and switch edges, 3:1 or more
   static const Color darkOutlineVariant = Color(0xFF2A241F);
   static const Color darkError = Color(0xFFFFB4AB);
   static const Color darkOnError = Color(0xFF690005);
@@ -58,7 +55,7 @@ class AppColors {
   static const Color darkVerified = Color(0xFF4ADE80);
 
   // Brand Accents
-  static const Color calloutAccentLight = warmBronze;
+  static const Color calloutAccentLight = lightPrimary;
   static const Color calloutAccentDark = darkGold;
 
   static ColorScheme get lightScheme => const ColorScheme(
@@ -73,9 +70,9 @@ class AppColors {
         onSecondaryContainer: lightText,
         surface: lightSurface,
         onSurface: lightText,
-        surfaceContainerHighest: lightSurfaceElevated,
+        surfaceContainerHighest: lightSurfaceVariant,
         onSurfaceVariant: lightSecondaryText,
-        outline: lightOutline,
+        outline: lightControlOutline,
         outlineVariant: lightOutlineVariant,
         error: lightError,
         onError: lightOnError,
@@ -97,8 +94,8 @@ class AppColors {
         onSurface: darkText,
         surfaceContainerHighest: darkSurfaceElevated,
         onSurfaceVariant: darkSecondaryText,
-        outline: darkOutline,
-        outlineVariant: darkOutlineVariant,
+        outline: darkControlOutline,
+        outlineVariant: darkOutline,
         error: darkError,
         onError: darkOnError,
         errorContainer: darkErrorContainer,

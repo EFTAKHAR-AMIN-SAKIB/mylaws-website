@@ -70,6 +70,26 @@ void main() {
       expect(saved.turnCount, 2);
     });
 
+    test('deleteAll removes every conversation from storage', () async {
+      for (final id in ['a', 'b']) {
+        await SavedConversationService.saveConversation(
+            _conversation(id, 'Question $id', 'Answer $id'));
+      }
+      await SavedConversationService.deleteAll();
+      SavedConversationService.resetCacheForTest();
+      expect(await SavedConversationService.getConversations(), isEmpty);
+    });
+
+    test('a long question is cut at a word, never inside one', () async {
+      final question = List.filled(40, 'নামজারি').join(' ');
+      await SavedConversationService.saveConversation(
+          _conversation('long', question, 'Answer'));
+      final title =
+          (await SavedConversationService.getConversations()).single.title;
+      expect(title, endsWith('নামজারি...'));
+      expect(title.length, lessThanOrEqualTo(123));
+    });
+
     test('deletes a conversation by id', () async {
       await SavedConversationService.saveConversation(
         _conversation('a', 'Question A about wages', 'Answer A'),
@@ -92,7 +112,7 @@ void main() {
       await tester.pumpWidget(_app());
       await tester.pumpAndSettle();
 
-      expect(find.text('Saved Conversations'), findsOneWidget);
+      expect(find.text('Saved conversations'), findsOneWidget);
       expect(
           find.byKey(const Key('saved_conversations_empty')), findsOneWidget);
       expect(find.text('No saved conversations yet'), findsOneWidget);
@@ -126,8 +146,8 @@ void main() {
       expect(find.byType(Card), findsNWidgets(2));
       expect(
           find.text('আমার মোবাইল হারিয়েছে, জিডি করব কীভাবে?'), findsOneWidget);
-      expect(find.text('4 turns'), findsOneWidget);
-      expect(find.text('2 turns'), findsOneWidget);
+      expect(find.text('4 messages'), findsOneWidget);
+      expect(find.text('2 messages'), findsOneWidget);
     });
 
     testWidgets('live search filters conversations and can be cleared',

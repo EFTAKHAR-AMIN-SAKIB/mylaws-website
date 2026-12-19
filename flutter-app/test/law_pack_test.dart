@@ -15,6 +15,9 @@ import 'package:mylaws/core/services/offline_bank/offline_bank.dart';
 import 'package:mylaws/core/services/offline_legal_inference_engine.dart';
 import 'package:mylaws/core/services/offline_llm/meaning_rules.g.dart';
 import 'package:mylaws/core/services/offline_llm/offline_meaning_validator.dart';
+import 'package:mylaws/domain/drafts/draft_template_catalog.dart';
+import 'package:mylaws/domain/drafts/draft_templates.g.dart';
+import 'package:mylaws/domain/models/draft_document.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'law_pack_fixtures.dart';
@@ -315,6 +318,23 @@ void main() {
       expect(files.active, isNull);
     });
 
+    test('broken draft templates fail the parse test; templates of an unknown schema are left alone', () async {
+      final (files, updater, server) = await setup();
+      final bad = Map.of(newer('X'))
+        ..['drafts/templates.json'] = '{"schema":"mylaws-draft-templates/1","templatesVersion":"9.0.0","fields":{},"templates":[{"id":"gd"}]}';
+      server.publish(await buildPack(keys, version: '2026.12.10.0900', files: bad));
+      await expectLater(updater.install((await updater.check(force: true)).manifest!),
+          throwsA(isA<LawPackException>().having((e) => e.code, 'code', LawPackError.corrupt)));
+      expect(files.active, isNull);
+
+      final future = Map.of(newer('Y', day: 11))..['drafts/templates.json'] = '{"schema":"mylaws-draft-templates/2"}';
+      server.publish(await buildPack(keys, version: '2026.12.11.0900', files: future));
+      await updater.install((await updater.check(force: true)).manifest!);
+      expect(files.active!.version, '2026.12.11.0900');
+      expect(DraftTemplateCatalog.usePackJson(await files.loadDraftTemplates()), isFalse);
+      expect(DraftTemplateCatalog.instance, same(DraftTemplateCatalog.bundled));
+    });
+
     test('broken meaning rules fail the parse test', () async {
       final (files, updater, server) = await setup();
       final bad = Map.of(newer('X'))..['meaning/meaning_rules.json'] = '{"schema":"mylaws-meaning-rules/1"}';
@@ -488,6 +508,76 @@ void main() {
       await updater.rollback();
       expect(OfflineLegalInferenceEngine.corpusVersion, 'bundled-1');
       expect(LegalProvisionsCatalog.getBundledById(firstId)!.originalText, isNot(contains('OTA-LIVE')));
+    });
+  });
+
+  group('draft templates from the pack', () {
+    /// The bundled templates with one correction and one new template, as a later pack would carry them.
+    String corrected({String version = '3.1.0', bool dropGd = false}) {
+      final j = jsonDecode(draftTemplatesJson) as Map<String, dynamic>;
+      j['templatesVersion'] = version;
+      final templates = (j['templates'] as List).cast<Map<String, dynamic>>();
+      final gd = templates.firstWhere((t) => t['id'] == 'gd');
+      gd['titleBn'] = 'সংশোধিত জিডি শিরোনাম';
+      final added = Map<String, dynamic>.from(jsonDecode(jsonEncode(gd)) as Map)
+        ..['id'] = 'tenant_notice'
+        ..['titleBn'] = 'ভাড়াটিয়ার নোটিশ'
+        ..['groups'] = ['notice'];
+      templates.add(added);
+      if (dropGd) templates.removeWhere((t) => t['id'] == 'gd');
+      return jsonEncode(j);
+    }
+
+    tearDown(() => DraftTemplateCatalog.usePackJson(null));
+
+    test('a pack corrects a template and adds one; rollback brings the bundled ones back', () async {
+      final previous = LawPackFiles.instance;
+      addTearDown(() async {
+        LawPackFiles.instance = previous;
+        await OfflineLegalInferenceEngine.reloadLawData();
+      });
+      final files = await newFiles(root, bundle, keys);
+      LawPackFiles.instance = files;
+      final server = FakeServer();
+      final updater = LawPackUpdater(
+          files: files, reloader: OfflineLegalInferenceEngine.reloadLawData, httpClient: server.client);
+      await OfflineLegalInferenceEngine.reloadLawData();
+      expect(DocumentType.gd.titleBn, isNot('সংশোধিত জিডি শিরোনাম'));
+      expect(DocumentType.values.map((t) => t.name), isNot(contains('tenant_notice')));
+
+      final withTemplates = Map.of(newer('T', day: 10))..['drafts/templates.json'] = corrected();
+      server.publish(await buildPack(keys, version: '2026.12.10.0900', files: withTemplates));
+      await updater.install((await updater.check(force: true)).manifest!);
+      expect(DraftDocument.templatesVersion, '3.1.0');
+      expect(DocumentType.gd.titleBn, 'সংশোধিত জিডি শিরোনাম');
+      final added = DocumentType.fromString('tenant_notice');
+      expect(added.name, 'tenant_notice');
+      expect(DocumentType.values, contains(added));
+      expect(added.groups, ['notice']);
+      expect(DraftDocument.createDefault(type: added).paragraphs, isNotEmpty);
+
+      await updater.rollback();
+      expect(DraftDocument.templatesVersion, DraftTemplateCatalog.bundled.templatesVersion);
+      expect(DocumentType.gd.titleBn, isNot('সংশোধিত জিডি শিরোনাম'));
+      expect(DocumentType.values.map((t) => t.name), isNot(contains('tenant_notice')));
+    });
+
+    test('older templates, or templates missing a built-in type, never replace the bundled ones', () {
+      expect(DraftTemplateCatalog.usePackJson(corrected(version: '2.9.9')), isFalse);
+      expect(DraftTemplateCatalog.usePackJson(corrected(dropGd: true)), isFalse);
+      expect(DraftTemplateCatalog.usePackJson('not json'), isFalse);
+      expect(DraftTemplateCatalog.instance, same(DraftTemplateCatalog.bundled));
+      expect(DraftTemplateCatalog.usePackJson(corrected()), isTrue);
+    });
+
+    test('a pack whose only change is the templates is offered; the same templates are not', () async {
+      final (_, updater, server) = await setup();
+      final same = Map.of(bundledPack)..['drafts/templates.json'] = draftTemplatesJson.replaceAll('\r\n', '\n');
+      server.publish(await buildPack(keys, version: '2026.12.10.0900', files: same));
+      expect((await updater.check(force: true)).status, LawPackCheckStatus.upToDate);
+      final changed = Map.of(bundledPack)..['drafts/templates.json'] = corrected();
+      server.publish(await buildPack(keys, version: '2026.12.10.0901', files: changed));
+      expect((await updater.check(force: true)).status, LawPackCheckStatus.available);
     });
   });
 

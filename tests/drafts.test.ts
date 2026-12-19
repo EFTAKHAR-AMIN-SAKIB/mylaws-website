@@ -33,7 +33,8 @@ describe('Bangla Complaint & GD Draft Generator', () => {
 
     // Placeholders must be visible in paragraphs
     const combined = doc.paragraphs.join('\n');
-    expect(combined).toContain('[বর্তমান ঠিকানা / Address লিখুন]');
+    // Placeholders are Bangla only and read the same in the app (one template file for both).
+    expect(combined).toContain('[বর্তমান ঠিকানা লিখুন]');
     expect(combined).toContain('মো: রফিকুল ইসলাম');
   });
 

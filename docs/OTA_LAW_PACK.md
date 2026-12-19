@@ -1,6 +1,6 @@
 # Over-the-air law packs
 
-MyLaws can update its offline legal data on an installed phone with one tap, without a new APK. A **law pack** is data only: the corpus (acts, provisions, procedures), the offline answer bank, concepts, guided flows, meaning rules and life events. It never contains code.
+MyLaws can update its offline legal data on an installed phone with one tap, without a new APK. A **law pack** is data only: the corpus (acts, provisions, procedures), the offline answer bank, concepts, guided flows, meaning rules, draft templates and life events. It never contains code.
 
 **The bundled pack is always the default and the guaranteed fallback.** The app uses the bundled assets exactly as before whenever a downloaded pack is missing, wrong, incompatible, revoked, older than the bundled data, or fails to load.
 
@@ -49,8 +49,9 @@ scripts/publish_law_pack.mjs  --API-->  R2 bucket mylaws-law-packs  <--  Worker 
    - Every provision and procedure must parse with the app's own models.
    - The offline bank must load and match the corpus version.
    - The meaning rules must compile.
+   - The draft templates (`drafts/templates.json`, optional) must parse and every template must render. A templates file of a schema the app does not read is left alone; see [DRAFT_TEMPLATES.md](DRAFT_TEMPLATES.md).
 7. An atomic switch: the staging folder is renamed into `packs/<v>/`, and `state.json` is written through a temp file plus rename. The old pack stays as the one-step rollback.
-8. An in-place reload of the catalog, corpus version, offline bank and meaning rules, with no restart. If the reload does not end up on the new pack, the app restores the old pack, marks the new one bad, and reports a friendly error.
+8. An in-place reload of the catalog, corpus version, offline bank, meaning rules and draft templates, with no restart. If the reload does not end up on the new pack, the app restores the old pack, marks the new one bad, and reports a friendly error.
 
 **Which data wins.** These rules are in `LawPackPolicy.packWinsOverBundled`:
 - If the pack's `corpusPublishedAt` is newer than the bundled `version.json`, the pack wins.
@@ -101,7 +102,7 @@ Checked from outside: allowed keys return 404 while the bucket is empty, other k
 
 ## 3. Publish a new pack
 
-1. Update the data the usual way (corpus scripts, `scripts/gen_meaning_rules.mjs`, the offline bank), so that `flutter-app/assets/…` and `src/lib/meaningRules.json` hold the new data. `corpus/version.json` must carry a newer `publishedAt`.
+1. Update the data the usual way (corpus scripts, `scripts/gen_meaning_rules.mjs`, `scripts/gen_draft_templates.mjs`, the offline bank), so that `flutter-app/assets/…`, `src/lib/meaningRules.json` and `src/data/drafts/templates.json` hold the new data. `corpus/version.json` must carry a newer `publishedAt`.
 2. Validate only, without signing or uploading:
    ```
    node scripts/publish_law_pack.mjs --validate-only

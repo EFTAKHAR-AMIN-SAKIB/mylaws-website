@@ -80,7 +80,7 @@ describe('birth_registration_correction draft (web)', () => {
   it('matches the app draft: same subject line and recipient', () => {
     // Both files write য় sometimes as one code point and sometimes as য + nukta: compare in NFC.
     const nfc = (x: string) => x.normalize('NFC');
-    const dart = nfc(fs.readFileSync(path.join(__dirname, '..', 'flutter-app', 'lib', 'domain', 'models', 'draft_document.dart'), 'utf8'));
+    const dart = nfc(fs.readFileSync(path.join(__dirname, '..', 'flutter-app', 'lib', 'domain', 'drafts', 'draft_templates.g.dart'), 'utf8'));
     const subject = prepareDraftDocument(TYPE, { fields: [] } as any, 'brc-3').paragraphs.find((x) => x.startsWith('বিষ'))!;
     expect(nfc(subject)).toContain('ধারা ১৫');
     expect(dart).toContain(nfc(subject));

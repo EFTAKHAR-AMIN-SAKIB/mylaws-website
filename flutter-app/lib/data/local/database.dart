@@ -164,10 +164,7 @@ class AppDatabase extends _$AppDatabase {
             .toList();
       } catch (_) {}
 
-      final docType = DocumentType.values.firstWhere(
-        (e) => e.name == r.type,
-        orElse: () => DocumentType.gd,
-      );
+      final docType = DocumentType.fromString(r.type);
 
       final status = DraftStatus.values.firstWhere(
         (e) => e.name == r.status,

@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../config/law_pack_config.dart';
 import '../../logging/app_logger.dart';
+import '../../../domain/drafts/draft_templates.g.dart';
 import '../offline_llm/meaning_rules.g.dart';
 import 'law_pack_files.dart';
 import 'law_pack_manifest.dart';
@@ -192,6 +193,8 @@ class LawPackUpdater {
       if (f.path == 'meaning/meaning_rules.json') {
         // The pack ships the constant's text with LF line ends (a CRLF checkout must not look "new").
         sha = crypto.sha256.convert(utf8.encode(meaningRulesJson.replaceAll('\r\n', '\n'))).toString();
+      } else if (f.path == 'drafts/templates.json') {
+        sha = crypto.sha256.convert(utf8.encode(draftTemplatesJson.replaceAll('\r\n', '\n'))).toString();
       } else {
         try {
           final data = await files.bundle.load('assets/${f.path}');

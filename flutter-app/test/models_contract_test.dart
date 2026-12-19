@@ -100,8 +100,7 @@ void main() {
             template.contains('প্রার্থনা') ||
                 template.contains('প্রার্থিত প্রতিকার') ||
                 template.contains('শপথপূর্বক ঘোষণা') ||
-                template.contains('আলটিমেটাম') ||
-                template.contains('আল্টিমেটাম'),
+                template.contains('পরিশোধ করিবার জন্য আপনাকে অনুরোধ'),
             true);
 
         final doc = DraftDocument.createDefault(type: type);
@@ -115,7 +114,8 @@ void main() {
           DraftDocument.getTemplateText(DocumentType.domestic_violence);
       expect(dvText.contains('মোকাম:'), true);
       expect(dvText.contains('পারিবারিক সহিংসতা'), true);
-      expect(dvText.contains('হলফনামা / সত্যপাঠ:'), true);
+      expect(dvText.contains('সত্যপাঠ:'), true);
+      expect(dvText.contains('ধারা ১৩'), true); // interim protection order
 
       final fmText =
           DraftDocument.getTemplateText(DocumentType.family_maintenance);
@@ -125,12 +125,13 @@ void main() {
 
       final lmText = DraftDocument.getTemplateText(DocumentType.land_mutation);
       expect(lmText.contains('বরাবর'), true);
-      expect(lmText.contains('ই-নামজারি'), true);
+      expect(lmText.contains('রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০-এর ধারা ১৪৩'), true);
 
       final lcText =
           DraftDocument.getTemplateText(DocumentType.land_crime_complaint);
       expect(lcText.contains('ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩'), true);
-      expect(lcText.contains('টপসয়েল'), true);
+      expect(lcText.contains('ধারা ১৩'), true);
+      expect(lcText.contains('জামিন-অযোগ্য'), false); // s.19: these offences are bailable
 
       final prText =
           DraftDocument.getTemplateText(DocumentType.possession_recovery);
@@ -140,13 +141,14 @@ void main() {
       final cdText =
           DraftDocument.getTemplateText(DocumentType.cheque_dishonour);
       expect(cdText.contains('ধারা ১৩৮'), true);
-      expect(cdText.contains('৩০ (ত্রিশ) দিনের আইনি নোটিশ'), true);
+      expect(cdText.contains('শর্তাংশ (গ)'), true); // payment within 30 days of the notice: s.138(1)(c)
       expect(cdText.contains('Negotiable Instruments Act'), true);
 
       final bpText = DraftDocument.getTemplateText(DocumentType.bail_petition);
       expect(bpText.contains('মোকাম:'), true);
-      expect(bpText.contains('ধারা ৪৯৬ ও ৪৯৭'), true);
-      expect(bpText.contains('জামিন মঞ্জুরের'), true);
+      expect(bpText.contains('ধারা ৪৯৬'), true);
+      expect(bpText.contains('ধারা ৪৯৭'), true);
+      expect(bpText.contains('জামিন মঞ্জুর'), true);
     });
   });
 

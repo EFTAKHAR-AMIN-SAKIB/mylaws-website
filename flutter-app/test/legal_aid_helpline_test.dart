@@ -1,15 +1,23 @@
-// The national legal aid helpline is 16699 (bangladesh.gov.bd emergency hotline page, checked 2026-12-06;
-// "16430" there is only the tail of the long code +880 9612 316430). The app must not show 16430 as the number.
+// Helpline numbers live in one file, checked against the offices' own pages (sources in helplines.dart).
+// Legal aid is 16699; "16430" is only the tail of the long code +880 9612 316430. The DIFE helpline is 16357;
+// the About screen once showed 16358.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mylaws/core/data/helplines.dart';
 
 void main() {
-  test('screens show 16699 as the legal aid helpline, never 16430', () {
-    for (final path in ['lib/features/about/about_screen.dart', 'lib/features/home/home_screen.dart']) {
-      final src = File(path).readAsStringSync();
-      expect(src.contains('16430'), isFalse, reason: path);
+  test('the helplines are the official numbers', () {
+    expect(Helplines.emergency.number, '999');
+    expect(Helplines.legalAid.number, '16699');
+    expect(Helplines.labour.number, '16357');
+    expect(Helplines.consumer.number, '16121');
+  });
+
+  test('no screen shows a wrong number', () {
+    for (final file in Directory('lib/features').listSync(recursive: true).whereType<File>()) {
+      final src = file.readAsStringSync();
+      expect(src.contains('16430') || src.contains('16358'), isFalse, reason: file.path);
     }
-    expect(File('lib/features/about/about_screen.dart').readAsStringSync(), contains("number: '16699'"));
   });
 }

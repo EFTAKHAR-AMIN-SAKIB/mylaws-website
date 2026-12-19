@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/utils/l10n.dart';
 import '../../core/widgets/confirm_sheet.dart';
+import '../../domain/drafts/draft_template_catalog.dart';
 import '../../domain/models/draft_document.dart';
 import '../../domain/models/fact.dart';
 import 'draft_preview_page.dart';
@@ -35,132 +37,17 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
   DraftDocument? _currentDoc;
   bool _isLoading = true;
 
-  static const Map<String, (String bn, String en, bool required)> fieldDefs = {
-    'name': ('আবেদনকারী / বাদীর নাম', 'Applicant / Plaintiff name', true),
-    'contact': ('মোবাইল নম্বর', 'Phone / Contact', true),
-    'address': ('বর্তমান ঠিকানা', 'Current address', true),
-    'recipient': (
-      'প্রাপক ও অধিক্ষেত্র (যাচাই করুন)',
-      'Recipient authority & jurisdiction',
-      true
-    ),
-    'respondent': (
-      'প্রতিপক্ষ / বিবাদীর নাম ও ঠিকানা',
-      'Respondent / Defendant details',
-      false
-    ),
-    'place': (
-      'ঘটনা / কর্মস্থল / নালিশি সম্পত্তির অবস্থান',
-      'Place of incident / property',
-      true
-    ),
-    'date': ('ঘটনার তারিখ ও সময়', 'Incident date & time', true),
-    'khatianDag': (
-      'খতিয়ান, দাগ, মৌজা ও ভূমির পরিমাণ',
-      'Khatian, Dag, Mouza & area',
-      false
-    ),
-    'chequeNo': (
-      'চেকের নম্বর, তারিখ ও ব্যাংক (NI Act 138)',
-      'Cheque number, date & bank',
-      true
-    ),
-    'dishonourDate': (
-      'চেক ডিজঅনারের তারিখ (NI Act 138)',
-      'Date of bank dishonour memo',
-      true
-    ),
-    'caseNo': (
-      'মামলা / জিআর / এফআইআর নং (CrPC)',
-      'Case / GR / FIR number',
-      true
-    ),
-    'sections': (
-      'অভিযোগের পেনাল ধারা (CrPC)',
-      'Charged penal code sections',
-      true
-    ),
-    'role': (
-      'পদবী ও চাকরির সময়কাল (DIFE)',
-      'Designation & employment period',
-      false
-    ),
-    'period': (
-      'বকেয়া মজুরির সময়কাল (DIFE)',
-      'Period of unpaid salary',
-      false
-    ),
-    'amount': (
-      'দাবিকৃত / বকেয়া টাকার পরিমাণ',
-      'Claimed / unpaid amount (BDT)',
-      false
-    ),
-    'chronology': ('ঘটনার বিস্তারিত বিবরণ', 'Factual chronology', true),
-    'assistance': (
-      'কী সহায়তা / প্রতিকার চান',
-      'Relief / assistance requested',
-      true
-    ),
-    'attachments': (
-      'সংযুক্ত প্রমাণাদি (যদি থাকে)',
-      'List of attachments',
-      false
-    ),
-    'applicationDate': ('আবেদনের তারিখ', 'Application date', true),
-    'institution': ('শিক্ষাপ্রতিষ্ঠানের নাম ও ঠিকানা', 'School / college name and address', true),
-    'documentDetails': (
-      'সনদ / নিবন্ধনের বিবরণ (সাল, বোর্ড, রোল, রেজিস্ট্রেশন বা নিবন্ধন / এনআইডি নম্বর)',
-      'Document details (year, board, roll, registration, or birth registration / NID number)',
-      true
-    ),
-    'wrongEntry': ('ভুল তথ্য (যেভাবে লেখা আছে)', 'Wrong entry (as written now)', true),
-    'correctEntry': ('সঠিক তথ্য (যেভাবে হওয়া উচিত)', 'Correct entry (as it should be)', true),
-  };
-
-  bool _isFieldApplicable(String key, DocumentType type) {
-    // Correction applications ask only for their own fields (no incident date, place or respondent).
-    const corrections = {
-      DocumentType.board_certificate_correction,
-      DocumentType.birth_registration_correction,
-      DocumentType.nid_correction_statement,
-      DocumentType.affidavit_name_correction,
-    };
-    if (corrections.contains(type)) {
-      return key == 'attachments' || type.requiredFieldKeys.contains(key);
-    }
-    const correctionOnly = {'institution', 'documentDetails', 'wrongEntry', 'correctEntry'};
-    if (correctionOnly.contains(key)) return false;
-    switch (key) {
-      case 'chequeNo':
-      case 'dishonourDate':
-        return type == DocumentType.cheque_dishonour;
-      case 'caseNo':
-      case 'sections':
-        return type == DocumentType.bail_petition;
-      case 'role':
-      case 'period':
-        return type == DocumentType.dife;
-      case 'khatianDag':
-        return type == DocumentType.land_mutation ||
-            type == DocumentType.land_crime_complaint ||
-            type == DocumentType.possession_recovery;
-      case 'respondent':
-        return type != DocumentType.land_mutation;
-      case 'amount':
-        return type == DocumentType.domestic_violence ||
-            type == DocumentType.family_maintenance ||
-            type == DocumentType.dife ||
-            type == DocumentType.dncrp ||
-            type == DocumentType.cheque_dishonour;
-      default:
-        return true;
-    }
-  }
+  /// The form: the fields of this draft's template, in its order (from the law pack's templates).
+  List<DraftFieldSpec> get _fields => widget.type.fields;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
+    // The preview shows what the form holds now, however the reader reaches it (tab, swipe or button).
+    _tabController.addListener(() {
+      if (_tabController.index == 1 && !_isLoading) _refreshDocument();
+    });
     _loadInitialDraft();
   }
 
@@ -179,19 +66,27 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
       _currentDoc = doc;
 
       // Populate text controllers
-      for (final entry in fieldDefs.entries) {
-        final fact = doc.facts.firstOrNullWhere((f) => f.fieldId == entry.key);
-        var initialText = fact?.value?.toString() ?? '';
-        if (initialText.isEmpty && entry.key == 'recipient') {
-          initialText = doc.recipient.isNotEmpty
+      for (final spec in _fields) {
+        // A saved draft may hold the value under an older field id (e.g. chequeDetails for chequeNo).
+        String initialText = '';
+        for (final id in [spec.key, ...spec.aliases]) {
+          final v = doc.facts.firstOrNullWhere((f) => f.fieldId == id)?.value?.toString().trim() ?? '';
+          if (v.isNotEmpty && !v.startsWith('[')) {
+            initialText = v;
+            break;
+          }
+        }
+        if (initialText.isEmpty && spec.key == 'recipient') {
+          initialText = doc.recipient.isNotEmpty && !doc.recipient.startsWith('[')
               ? doc.recipient
               : widget.type.recipientDefaultBn;
         }
-        _controllers[entry.key] = TextEditingController(text: initialText);
+        if (initialText.isEmpty && spec.defaultValue != null) initialText = spec.defaultValue!.join(',');
+        _controllers[spec.key] = TextEditingController(text: initialText);
       }
 
       // Default application date to today if empty
-      if (_controllers['applicationDate']!.text.isEmpty) {
+      if (_controllers['applicationDate']?.text.isEmpty ?? false) {
         final now = DateTime.now();
         _controllers['applicationDate']!.text =
             '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
@@ -251,14 +146,12 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
               ))
           .copyWith(
         facts: factsList,
-        recipient: (recipientInput != null && recipientInput.isNotEmpty)
-            ? recipientInput
-            : widget.type.recipientDefaultBn,
+        recipient: DraftDocument.recipientOf(widget.type, {...factsMap, if (recipientInput != null && recipientInput.isNotEmpty) 'recipient': recipientInput}),
         paragraphs: paragraphs,
         unresolvedPlaceholders: unresolved,
         reviewStatus: _isReviewed ? 'reviewed' : 'incomplete',
         body: paragraphs.join('\n\n'),
-        subject: paragraphs.length > 5 ? paragraphs[5] : widget.type.titleBn,
+        subject: DraftDocument.subjectOf(widget.type, paragraphs),
         applicantName: _controllers['name']?.text.trim(),
         applicantPhone: _controllers['contact']?.text.trim(),
         applicantAddress: _controllers['address']?.text.trim(),
@@ -312,14 +205,12 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
 
     return current.copyWith(
       facts: factsList,
-      recipient: (recipientInput != null && recipientInput.isNotEmpty)
-          ? recipientInput
-          : widget.type.recipientDefaultBn,
+      recipient: DraftDocument.recipientOf(widget.type, {...factsMap, if (recipientInput != null && recipientInput.isNotEmpty) 'recipient': recipientInput}),
       paragraphs: paragraphs,
       unresolvedPlaceholders: unresolved,
       reviewStatus: _isReviewed ? 'reviewed' : 'incomplete',
       body: paragraphs.join('\n\n'),
-      subject: paragraphs.length > 5 ? paragraphs[5] : widget.type.titleBn,
+      subject: DraftDocument.subjectOf(widget.type, paragraphs),
       applicantName: _controllers['name']?.text.trim(),
       applicantPhone: _controllers['contact']?.text.trim(),
       applicantAddress: _controllers['address']?.text.trim(),
@@ -329,12 +220,13 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
 
   Future<bool> _onWillPop() async {
     if (!_isDirty) return true;
+    final l10n = l10nFor(ref.read(settingsProvider).appLanguage == 'bn');
     final discard = await ConfirmSheet.show(
       context,
-      title: 'খসড়া পরিবর্তন বাতিল করবেন?',
-      message: 'আপনার পরিবর্তনগুলো সংরক্ষণ না করে ফিরে গেলে তা হারিয়ে যাবে।',
-      confirmLabel: 'পরিবর্তন বাতিল',
-      cancelLabel: 'সম্পাদনা চালিয়ে যান',
+      title: l10n.draftDiscardTitle,
+      message: l10n.draftDiscardBody,
+      confirmLabel: l10n.draftDiscardConfirm,
+      cancelLabel: l10n.draftDiscardCancel,
       isDestructive: true,
     );
     return discard;
@@ -435,6 +327,10 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
     );
   }
 
+  /// A choice field's selected option ids (stored as "a,b").
+  List<String> _choiceIds(TextEditingController c) =>
+      c.text.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+
   Widget _buildFactsEditor(bool isDark, bool isBangla) {
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -450,16 +346,18 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
           ),
         ),
         const SizedBox(height: 16),
-        ...fieldDefs.entries.map((entry) {
-          final key = entry.key;
-          if (!_isFieldApplicable(key, widget.type)) {
-            return const SizedBox.shrink();
-          }
-
-          final (labelBn, labelEn, _) = entry.value;
-          final isRequired = widget.type.requiredFieldKeys.contains(key);
-          final label = isBangla ? labelBn : labelEn;
+        ..._fields.map((spec) {
+          final key = spec.key;
+          final isRequired = spec.required;
+          final label = spec.label(isBangla);
           final ctrl = _controllers[key]!;
+
+          void edited() {
+            setState(() {
+              _isDirty = true;
+              _isReviewed = false; // Reset review checkbox on edit per Prompt 01 S10
+            });
+          }
 
           return Padding(
             padding: const EdgeInsets.only(bottom: 14.0),
@@ -468,13 +366,14 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
               children: [
                 Row(
                   children: [
-                    Text(
-                      label,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color:
-                            isDark ? AppColors.darkText : AppColors.lightText,
+                    Flexible(
+                      child: Text(
+                        label,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: isDark ? AppColors.darkText : AppColors.lightText,
+                        ),
                       ),
                     ),
                     if (isRequired)
@@ -485,21 +384,43 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
                   ],
                 ),
                 const SizedBox(height: 6),
-                TextField(
-                  controller: ctrl,
-                  maxLines: key == 'chronology' ? 4 : 1,
-                  onChanged: (val) {
-                    setState(() {
-                      _isDirty = true;
-                      _isReviewed =
-                          false; // Reset review checkbox on edit per Prompt 01 S10
-                    });
-                  },
-                  decoration: InputDecoration(
-                    hintText: isBangla ? '$label লিখুন...' : 'Enter $label...',
-                    isDense: true,
+                if (spec.isChoice)
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      for (final o in spec.options)
+                        FilterChip(
+                          label: Text(isBangla ? o.bn : o.en),
+                          selected: _choiceIds(ctrl).contains(o.id),
+                          showCheckmark: spec.kind == DraftFieldKind.multichoice,
+                          onSelected: (on) {
+                            final ids = _choiceIds(ctrl);
+                            if (spec.kind == DraftFieldKind.multichoice) {
+                              on ? ids.add(o.id) : ids.remove(o.id);
+                            } else {
+                              ids
+                                ..clear()
+                                ..addAll(on ? [o.id] : const []);
+                            }
+                            // With nothing picked the draft uses the template default, so show that too.
+                            ctrl.text = ids.isEmpty && spec.defaultValue != null ? spec.defaultValue!.join(',') : ids.join(',');
+                            edited();
+                          },
+                        ),
+                    ],
+                  )
+                else
+                  TextField(
+                    controller: ctrl,
+                    minLines: 1,
+                    maxLines: key == 'chronology' || spec.multiline ? 4 : 1,
+                    onChanged: (_) => edited(),
+                    decoration: InputDecoration(
+                      hintText: isBangla ? '$label লিখুন...' : 'Enter $label...',
+                      isDense: true,
+                    ),
                   ),
-                ),
               ],
             ),
           );

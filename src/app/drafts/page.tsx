@@ -7,8 +7,9 @@ import { Footer } from '@/components/Footer';
 import {
   prepareDraftDocument,
   assembleDraftPlainText,
-  draftFieldLabels,
+  getDraftFields,
   getRequiredFields,
+  canonicalDraftFieldKey,
   getDraftTitle,
   getDefaultRecipient,
   DRAFT_CATALOG,
@@ -54,8 +55,6 @@ export default function DraftsPage() {
     period: '',
     amount: '',
     khatianDag: '',
-    chequeDetails: '',
-    bankMemoDate: '',
     institution: '',
     documentDetails: '',
     wrongEntry: '',
@@ -94,13 +93,14 @@ export default function DraftsPage() {
             const updated: Record<string, string> = { ...prev };
             parsed.facts.forEach((f: FactValue) => {
               if (f.fieldId && f.value) {
-                updated[f.fieldId] = f.value;
+                updated[canonicalDraftFieldKey(f.fieldId)] = f.value;
               }
             });
             // Facts the citizen wrote in the chat fill only fields that are still empty.
             if (parsed.extracted && typeof parsed.extracted === 'object') {
               for (const [k, v] of Object.entries(parsed.extracted as Record<string, unknown>)) {
-                if (typeof v === 'string' && v.trim() && !updated[k]) updated[k] = v.trim();
+                const key = canonicalDraftFieldKey(k);
+                if (typeof v === 'string' && v.trim() && !updated[key]) updated[key] = v.trim();
               }
             }
             if (parsed.query && !updated.chronology) {
@@ -142,10 +142,12 @@ export default function DraftsPage() {
 
   const doc: DraftDocument = prepareDraftDocument(docType, currentFacts);
   const requiredFields = getRequiredFields(docType);
+  const draftFields = getDraftFields(docType);
+  const fieldSpec = new Map(draftFields.map((f) => [f.key, f]));
   const isComplete = doc.unresolvedPlaceholders.length === 0;
 
   const filledCount = requiredFields.filter(
-    (f) => formData[f] && formData[f].trim().length > 0 && !formData[f].startsWith('[')
+    (f) => !doc.unresolvedPlaceholders.includes(f)
   ).length;
   const progressPercent = Math.min(100, Math.round((filledCount / requiredFields.length) * 100));
 
@@ -156,43 +158,50 @@ export default function DraftsPage() {
     return d.category === selectedCategory;
   });
 
-  // Group fields into 3 clear, user-friendly steps
+  // Group this template's fields into 3 clear, user-friendly steps (in the template's own order).
+  const PARTY_FIELDS = new Set(['name', 'contact', 'address', 'respondent', 'respondentAddress', 'filer']);
+  const PLACE_FIELDS = new Set([
+    'recipient', 'institution', 'place', 'date', 'arrestDate', 'caseNo', 'sections', 'role', 'period', 'khatianDag',
+    'valuation', 'chequeNo', 'presentDate', 'dishonourDate', 'applicationDate',
+  ]);
+  const keys = draftFields.map((f) => f.key);
   const fieldGroups = [
     {
       id: 'parties',
       icon: User,
-      titleBn: '১. পক্ষগণের পরিচয় ও বিবরণ',
+      titleBn: '১. পক্ষগণের পরিচয় ও বিবরণ',
       titleEn: '1. Parties & Identity',
-      fields: ['name', 'contact', 'address', 'respondent'].filter((f) => requiredFields.includes(f)),
+      fields: keys.filter((k) => PARTY_FIELDS.has(k)),
     },
     {
       id: 'jurisdiction',
       icon: MapPin,
       titleBn: '২. স্থান, তারিখ ও অধিক্ষেত্র',
       titleEn: '2. Location & Authority',
-      fields: [
-        'recipient',
-        'institution',
-        'place',
-        'date',
-        'role',
-        'period',
-        'khatianDag',
-        'chequeDetails',
-        'bankMemoDate',
-        'applicationDate',
-      ].filter((f) => requiredFields.includes(f)),
+      fields: keys.filter((k) => PLACE_FIELDS.has(k)),
     },
     {
       id: 'facts',
       icon: Scale,
       titleBn: '৩. ঘটনার বিবরণ ও প্রার্থিত প্রতিকার',
       titleEn: '3. Grievance & Relief',
-      fields: ['documentDetails', 'wrongEntry', 'correctEntry', 'amount', 'chronology', 'assistance', 'attachments'].filter(
-        (f) => requiredFields.includes(f) || f === 'attachments'
-      ),
+      fields: keys.filter((k) => !PARTY_FIELDS.has(k) && !PLACE_FIELDS.has(k)),
     },
   ].filter((g) => g.fields.length > 0);
+
+  /** A choice field's selected option ids; a field left untouched shows its template default (as the draft does). */
+  const choiceIds = (fieldKey: string): string[] => {
+    const raw = formData[fieldKey]?.trim() || [fieldSpec.get(fieldKey)?.default ?? []].flat().join(',');
+    return raw.split(',').map((x) => x.trim()).filter(Boolean);
+  };
+
+  const toggleChoice = (fieldKey: string, optionId: string, multi: boolean) => {
+    const current = choiceIds(fieldKey);
+    let next: string[];
+    if (multi) next = current.includes(optionId) ? current.filter((x) => x !== optionId) : [...current, optionId];
+    else next = current.includes(optionId) ? [] : [optionId];
+    handleInputChange(fieldKey, next.join(','));
+  };
 
   const handleCopyText = async () => {
     // Copy the clean petition body directly so it can be pasted directly into documents or email
@@ -499,17 +508,45 @@ export default function DraftsPage() {
                             htmlFor={`field-${fieldKey}`}
                             className="block text-xs font-medium text-secondary-light font-hind"
                           >
-                            {draftFieldLabels[fieldKey] || fieldKey}
+                            {fieldSpec.get(fieldKey) ? t(fieldSpec.get(fieldKey)!.bn, fieldSpec.get(fieldKey)!.en) : fieldKey}
                             {requiredFields.includes(fieldKey) && (
                               <span className="text-accent-light font-bold ml-1">*</span>
                             )}
                           </label>
 
-                          {fieldKey === 'chronology' || fieldKey === 'assistance' ? (
+                          {fieldSpec.get(fieldKey)?.kind === 'choice' || fieldSpec.get(fieldKey)?.kind === 'multichoice' ? (
+                            <div
+                              id={`field-${fieldKey}`}
+                              role="group"
+                              aria-label={t(fieldSpec.get(fieldKey)!.bn, fieldSpec.get(fieldKey)!.en)}
+                              className="flex flex-wrap gap-2"
+                            >
+                              {fieldSpec.get(fieldKey)!.options.map((o) => {
+                                const multi = fieldSpec.get(fieldKey)!.kind === 'multichoice';
+                                const selected = choiceIds(fieldKey).includes(o.id);
+                                return (
+                                  <button
+                                    key={o.id}
+                                    type="button"
+                                    role={multi ? 'checkbox' : 'radio'}
+                                    aria-checked={selected}
+                                    onClick={() => toggleChoice(fieldKey, o.id, multi)}
+                                    className={`text-xs rounded-xl border px-3 py-2 text-left transition-all cursor-pointer ${
+                                      selected
+                                        ? 'border-accent-light bg-accent-light/10 text-primary-light font-semibold'
+                                        : 'border-border-light bg-surface-light text-secondary-light hover:border-accent-light/50'
+                                    }`}
+                                  >
+                                    {t(o.bn, o.en)}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          ) : fieldKey === 'chronology' || fieldKey === 'assistance' || fieldSpec.get(fieldKey)?.multiline ? (
                             <textarea
                               id={`field-${fieldKey}`}
                               rows={fieldKey === 'chronology' ? 4 : 3}
-                              value={formData[fieldKey]}
+                              value={formData[fieldKey] ?? ''}
                               onChange={(e) => handleInputChange(fieldKey, e.target.value)}
                               placeholder={t('এখানে বিস্তারিত লিখুন...', 'Type details here...')}
                               className="w-full text-xs rounded-xl border border-border-light bg-surface-light p-3 text-primary-light focus:bg-surface-cardLight focus:border-accent-light focus:ring-1 focus:ring-accent-light/30 transition-all leading-relaxed outline-none"
@@ -518,7 +555,7 @@ export default function DraftsPage() {
                             <input
                               id={`field-${fieldKey}`}
                               type="text"
-                              value={formData[fieldKey]}
+                              value={formData[fieldKey] ?? ''}
                               onChange={(e) => handleInputChange(fieldKey, e.target.value)}
                               placeholder={
                                 fieldKey === 'date'

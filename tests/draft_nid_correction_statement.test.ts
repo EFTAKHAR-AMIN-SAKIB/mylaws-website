@@ -56,7 +56,7 @@ describe('nid_correction_statement draft (web)', () => {
 
   it('cites National Identity Registration Act 2010 s.8 and hardcodes NO unsourced fee amount or deadline', () => {
     const text = assembleDraftPlainText(prepareDraftDocument(TYPE, { fields: [] } as any, 'nid-1'), false);
-    expect(text).toContain('জাতীয় পরিচয় নিবন্ধন আইন, ২০১০-এর ধারা ৮');
+    expect(text).toContain('জাতীয় পরিচয় নিবন্ধন আইন, ২০১০-এর ধারা ৮');
     expect(text).toContain('বিনা ফিতে');
     expect(text).toContain('নির্ধারিত ফি');
     expect(text).not.toMatch(/(?:[0-9০-৯]+)\s*(?:টাকা|taka|tk|ভ্যাট|vat)/i);
@@ -95,7 +95,7 @@ describe('nid_correction_statement draft (web)', () => {
   it('matches the app draft: same subject line and recipient', () => {
     const nfc = (x: string) => x.normalize('NFC');
     const dart = nfc(
-      fs.readFileSync(path.join(__dirname, '..', 'flutter-app', 'lib', 'domain', 'models', 'draft_document.dart'), 'utf8')
+      fs.readFileSync(path.join(__dirname, '..', 'flutter-app', 'lib', 'domain', 'drafts', 'draft_templates.g.dart'), 'utf8')
     );
     const subject = prepareDraftDocument(TYPE, { fields: [] } as any, 'nid-3').paragraphs.find((x) => x.startsWith('বিষ'))!;
     expect(nfc(subject)).toContain('ধারা ৮');

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'dart:async';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../domain/drafts/draft_template_catalog.dart';
 import '../../domain/models/answer_request.dart';
 import '../../domain/models/answer_response.dart';
 import '../../domain/models/checklist_step.dart';
@@ -62,6 +63,7 @@ class OfflineLegalInferenceEngine {
       await LegalProvisionsCatalog.initialize();
       await _loadCorpusVersion();
       await OfflineBank.load(expectedCorpusVersion: _corpusVersion);
+      await _loadDraftTemplates();
       final prefs = await SharedPreferences.getInstance();
       _isModelInstalled = prefs.getBool(_prefModelInstalledKey) ?? false;
       AppLogger.i(
@@ -104,7 +106,19 @@ class OfflineLegalInferenceEngine {
       OfflineMeaningValidator.useRules(null);
       AppLogger.w('Meaning rules from the law pack refused: $e');
     }
+    // Templates never fail a switch: a pack without usable ones keeps the bundled templates.
+    await _loadDraftTemplates();
     return catalogOk && _corpusVersion.isNotEmpty && bank != null && rulesOk;
+  }
+
+  /// Draft templates of the law pack in use, else the bundled ones (DraftTemplateCatalog).
+  static Future<void> _loadDraftTemplates() async {
+    try {
+      DraftTemplateCatalog.usePackJson(await LawPackFiles.instance.loadDraftTemplates());
+    } catch (e) {
+      DraftTemplateCatalog.usePackJson(null);
+      AppLogger.w('Draft templates from the law pack not used: $e');
+    }
   }
 
   /// The corpus version of the law pack in use (assets/corpus/version.json or the downloaded copy).

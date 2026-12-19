@@ -13,12 +13,11 @@ function readJsonIfExists(relPath, fallback = null) {
 }
 
 function readDraftCatalogIds(rootDir) {
-  const draftsPath = path.join(rootDir, 'src/lib/drafts.ts');
+  // The draft templates (one file for the website, the app and the law pack: docs/DRAFT_TEMPLATES.md).
+  const draftsPath = path.join(rootDir, 'src/data/drafts/templates.json');
   if (!fs.existsSync(draftsPath)) return new Set();
-  const src = fs.readFileSync(draftsPath, 'utf8');
-  const catalogMatch = src.match(/export const DRAFT_CATALOG[\s\S]*?\n\];/);
-  const block = catalogMatch ? catalogMatch[0] : src;
-  return new Set([...block.matchAll(/\bid:\s*'([^']+)'/g)].map((m) => m[1]));
+  const catalog = JSON.parse(fs.readFileSync(draftsPath, 'utf8'));
+  return new Set((catalog.templates || []).map((t) => t.id));
 }
 
 function formatPct(hit, total) {

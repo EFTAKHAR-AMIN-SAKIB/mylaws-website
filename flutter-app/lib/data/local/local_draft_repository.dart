@@ -75,6 +75,15 @@ class LocalDraftRepository implements DraftRepository {
     await _persist();
   }
 
+  @override
+  Future<void> deleteAllDrafts() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!await prefs.remove(_storageKey)) {
+      throw StateError('Saved drafts could not be removed');
+    }
+    _cache = <DraftDocument>[];
+  }
+
   Future<void> _persist() async {
     try {
       final prefs = await SharedPreferences.getInstance();

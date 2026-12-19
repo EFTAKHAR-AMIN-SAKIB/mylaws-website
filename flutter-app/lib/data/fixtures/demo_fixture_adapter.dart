@@ -225,6 +225,9 @@ class DemoFixtureAdapter
     _savedDrafts.removeWhere((d) => d.id == id);
   }
 
+  @override
+  Future<void> deleteAllDrafts() async => _savedDrafts.clear();
+
   // --- PackRepository ---
   @override
   Stream<PackState> watchPackState() => _packStateController.stream;

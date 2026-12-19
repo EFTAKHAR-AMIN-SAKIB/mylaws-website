@@ -5,6 +5,7 @@ import '../../app/providers.dart';
 import '../../core/services/law_pack/law_pack_background.dart';
 import '../../core/services/law_pack/law_pack_updater.dart';
 import '../../core/theme/theme_extension.dart';
+import '../../core/widgets/grouped_list.dart';
 import '../../data/local/bundled_pack_repository.dart';
 import 'law_pack_controller.dart';
 import 'law_pack_sheet.dart';
@@ -71,6 +72,9 @@ class _LawPackCenterCardState extends ConsumerState<LawPackCenterCard> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(ok ? s.rollbackDone : s.error(null))));
   }
 
+  /// "2026.12.06-tier14-official-text-pass5" -> "2026.12.06": the rest is a build label for us.
+  static String _shortVersion(String v) => RegExp(r'^\d{4}\.\d{2}\.\d{2}(?=-)').stringMatch(v) ?? v;
+
   @override
   Widget build(BuildContext context) {
     final ext = context.appTheme;
@@ -85,27 +89,29 @@ class _LawPackCenterCardState extends ConsumerState<LawPackCenterCard> {
     final m = st.available;
     final checking = st.phase == LawPackPhase.checking;
 
-    Widget row(IconData icon, String label, String value) => Padding(
-          padding: const EdgeInsets.only(top: 6),
+    Widget row(String label, String value) => Padding(
+          padding: const EdgeInsets.only(top: 8),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(icon, size: 15, color: ext.onSurfaceVariant),
-            const SizedBox(width: 6),
-            Text('$label: ', style: theme.textTheme.labelMedium?.copyWith(color: ext.onSurfaceVariant)),
             Expanded(
-              child: Text(value,
-                  style: theme.textTheme.labelMedium?.copyWith(color: ext.onSurface, fontWeight: FontWeight.w600)),
+              flex: 2,
+              child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: ext.onSurfaceVariant)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              flex: 3,
+              child: Text(value, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
             ),
           ]),
         );
 
     return Card(
       key: const Key('law_pack_center_card'),
-      elevation: 0,
-      color: ext.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: m != null ? ext.primary.withValues(alpha: 0.45) : ext.outlineVariant),
-      ),
+      shape: m == null
+          ? null
+          : RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+              side: BorderSide(color: ext.primary),
+            ),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -114,30 +120,20 @@ class _LawPackCenterCardState extends ConsumerState<LawPackCenterCard> {
             Row(children: [
               Expanded(
                 child: Text(s.packTitle,
-                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: ext.onSurface)),
+                    style: theme.textTheme.titleMedium?.copyWith(fontSize: 16)),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: downloaded ? ext.verified.withValues(alpha: 0.12) : ext.surfaceContainer,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  downloaded ? s.badgeUpdated : s.badgeBundled,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: downloaded ? ext.verified : ext.secondary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+              StatusTag(
+                label: downloaded ? s.badgeUpdated : s.badgeBundled,
+                color: downloaded ? ext.verified : null,
               ),
             ]),
             const SizedBox(height: 8),
             Text(widget.subtitle,
-                style: theme.textTheme.bodySmall?.copyWith(color: ext.onSurfaceVariant, height: 1.4)),
+                style: theme.textTheme.bodyMedium?.copyWith(color: ext.onSurfaceVariant, height: 1.5)),
             const SizedBox(height: 6),
-            if (version != null) row(Icons.tag, s.labelVersion, s.digits(version)),
-            if (date != null) row(Icons.event_outlined, s.labelDate, s.date(date)),
-            row(Icons.schedule_rounded, s.labelLastChecked, s.lastChecked(st.lastChecked, DateTime.now())),
+            if (version != null) row(s.labelVersion, s.digits(_shortVersion(version))),
+            if (date != null) row(s.labelDate, s.date(date)),
+            row(s.labelLastChecked, s.lastChecked(st.lastChecked, DateTime.now())),
             if (st.revokedNotice) ...[
               const SizedBox(height: 10),
               Text(s.revokedNotice, style: theme.textTheme.bodySmall?.copyWith(color: ext.onSurface)),
@@ -148,7 +144,7 @@ class _LawPackCenterCardState extends ConsumerState<LawPackCenterCard> {
                 key: const Key('law_pack_center_available'),
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Color.alphaBlend(ext.primary.withValues(alpha: 0.08), ext.surface),
+                  color: ext.parchmentTint,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -182,7 +178,7 @@ class _LawPackCenterCardState extends ConsumerState<LawPackCenterCard> {
               label: Text(s.checkForUpdates),
               onPressed: checking || st.busy ? null : () => _check(s),
               style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(46),
+                minimumSize: const Size.fromHeight(48),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
             ),

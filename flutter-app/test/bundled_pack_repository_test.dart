@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:mylaws/core/utils/l10n.dart';
 import 'package:mylaws/app/providers.dart';
 import 'package:mylaws/core/config/on_device_models.dart';
 import 'package:mylaws/core/theme/app_theme.dart';
@@ -46,7 +47,7 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pump();
 
-    expect(find.textContaining('${info!.provisionCount}'), findsWidgets);
+    expect(find.textContaining(uiCount(info!.provisionCount, false)), findsWidgets);
     expect(find.textContaining('${info.actsCount}'), findsWidgets);
     if (OnDeviceModels.betaPreview) {
       // 1.2.1: the Beta model is offered, always with its Beta notice.

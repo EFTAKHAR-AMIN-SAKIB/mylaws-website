@@ -87,7 +87,7 @@ void main() {
       // Advance to 1.6s -> Stage 2 (1.5s – 3.2s)
       await tester.pump(const Duration(milliseconds: 1600));
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('বাংলাদেশ কোড ও ১২০০+ গেজেট বিধান অনুসন্ধান'),
+      expect(find.text('বাংলাদেশ কোডের ধারা অনুসন্ধান'),
           findsOneWidget);
       expect(find.byIcon(Icons.menu_book_rounded), findsOneWidget);
       expect(find.text('ধাপ ২/৪'), findsOneWidget);

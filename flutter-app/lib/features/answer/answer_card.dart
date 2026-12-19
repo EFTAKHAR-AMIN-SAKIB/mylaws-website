@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/services/legal_translation_service.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/utils/digits.dart';
 import '../../core/widgets/source_chip.dart';
 import '../../data/remote/answer_regenerator.dart';
@@ -255,8 +255,10 @@ class _AnswerCardState extends State<AnswerCard> {
       _altMeaning = meaning;
       _altUnderstanding = server?.understanding ?? known(rawUnderstanding);
       _altWhatToDoNext = server?.whatToDoNext ?? known(rawWhat);
-      _altDraftTitle = server?.draftTitle ?? known(widget.response.draftOffer?.documentTitle);
-      _altDraftDesc = server?.draftDescription ?? known(widget.response.draftOffer?.description);
+      _altDraftTitle = server?.draftTitle ??
+          known(widget.response.draftOffer?.documentTitle);
+      _altDraftDesc = server?.draftDescription ??
+          known(widget.response.draftOffer?.description);
       // Translated steps (faithful translation, or the offline pack's rebuilt steps) when the count matches.
       final serverSteps = server?.checklist;
       _altChecklist = rawChecklist.isEmpty
@@ -420,7 +422,7 @@ class _AnswerCardState extends State<AnswerCard> {
       buffer.writeln('${bn ? 'খসড়া প্রস্তুত' : 'Legal Draft'}: $draftTitle');
     }
 
-    buffer.writeln('\n-- MyLaws · verified statutory guidance');
+    buffer.writeln('\n-- MyLaws · legal information, not legal advice');
 
     Clipboard.setData(ClipboardData(text: buffer.toString()));
     ScaffoldMessenger.of(context).showSnackBar(
@@ -435,7 +437,8 @@ class _AnswerCardState extends State<AnswerCard> {
 
   /// The draft that fits this answer and the citizen's question, or null (see [DraftContext]).
   DocumentType? _contextDraftType() {
-    final type = DraftContext.forAnswer(widget.response, question: widget.question);
+    final type =
+        DraftContext.forAnswer(widget.response, question: widget.question);
     if (type == null) return null;
     // The correction drafts come from the citizen's own words; the older types also need the server to
     // have offered a draft for this answer.
@@ -445,7 +448,8 @@ class _AnswerCardState extends State<AnswerCard> {
       DocumentType.nid_correction_statement,
       DocumentType.affidavit_name_correction,
     };
-    final serverOffered = widget.response.allowedDraftOptions.isNotEmpty || widget.response.draftOffer != null;
+    final serverOffered = widget.response.allowedDraftOptions.isNotEmpty ||
+        widget.response.draftOffer != null;
     return (fromCitizen.contains(type) || serverOffered) ? type : null;
   }
 
@@ -453,58 +457,14 @@ class _AnswerCardState extends State<AnswerCard> {
   /// the draft this card offers.
   bool _serverOfferMatches(DocumentType type) {
     final offer = widget.response.draftOffer?.documentType;
-    return offer != null && offer.trim().isNotEmpty && DocumentType.fromString(offer) == type;
+    return offer != null &&
+        offer.trim().isNotEmpty &&
+        DocumentType.fromString(offer) == type;
   }
 
-  String _getContextualDraftDescription(DocumentType type, bool isBangla) {
-    switch (type) {
-      case DocumentType.board_certificate_correction:
-      case DocumentType.birth_registration_correction:
-      case DocumentType.nid_correction_statement:
-      case DocumentType.affidavit_name_correction:
-        return isBangla ? type.shortDescBn : type.shortDescEn;
-      case DocumentType.cheque_dishonour:
-        return isBangla
-            ? 'ব্যাংক চেক বাউন্স বা তহবিলের অপর্যাপ্ততার কারণে এনআই অ্যাক্টের ১৩৮ ধারা অনুযায়ী ৩০ দিনের মধ্যে টাকা পরিশোধের সংবিধিবদ্ধ আইনি নোটিশ।'
-            : 'Statutory 30-day legal demand notice served under Section 138 of the Negotiable Instruments Act 1881 for dishonoured cheque.';
-      case DocumentType.bail_petition:
-        return isBangla
-            ? 'বিজ্ঞ ম্যাজিস্ট্রেট আদালতে ফৌজদারি কার্যবিধির ৪৯৬/৪৯৭ ধারা অনুযায়ী গ্রেপ্তারকৃত আসামির নিয়মিত জামিনের আবেদন।'
-            : 'Petition for criminal regular or urgent bail under Section 496/497 CrPC for an accused remanded to judicial custody.';
-      case DocumentType.possession_recovery:
-        return isBangla
-            ? 'জমির বৈধ দলিল ও পূর্ববর্তী দখল প্রমাণসহ দেওয়ানি আদালতে সুনির্দিষ্ট প্রতিকার আইনের ৯ ধারা অনুযায়ী দখল পুনরুদ্ধারের আনুষ্ঠানিক আরজি প্রস্তুত করুন।'
-            : 'Prepare a formal summary plaint for recovery of dispossessed land under Section 9 of the Specific Relief Act 1877.';
-      case DocumentType.land_mutation:
-        return isBangla
-            ? 'সহকারী কমিশনার (ভূমি) ও উপজেলা ভূমি অফিসে উত্তরাধিকার বা ক্রয়সূত্রে ই-নামজারি ও জমাভাগ আবেদনের পূর্ণাঙ্গ খসড়া।'
-            : 'Complete application draft for inheritance land mutation and separate khatiyan at the Upazila Land Office.';
-      case DocumentType.land_crime_complaint:
-        return isBangla
-            ? 'কৃষিজমির ক্ষতিসাধন বা অবৈধ মাটি কাটা বন্ধে ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন ২০২৩ অনুযায়ী ইউএনও/এসি ল্যান্ড বরাবর লিখিত অভিযোগ।'
-            : 'Formal complaint to AC Land/UNO against illegal topsoil removal under Land Crime Prevention and Redress Act 2023.';
-      case DocumentType.dncrp:
-        return isBangla
-            ? 'জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে পণ্য বা সেবা সংক্রান্ত প্রতারণার প্রতিকার ও ২৫% পুরস্কার আদায়ের লিখিত অভিযোগ খসড়া।'
-            : 'Official written complaint to DNCRP for consumer redress and 25% statutory penalty reward.';
-      case DocumentType.dife:
-        return isBangla
-            ? 'বাংলাদেশ শ্রম আইন ২০০৬ অনুযায়ী বকেয়া বেতন ও ক্ষতিপূরণ আদায়ে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) বরাবর আনুষ্ঠানিক অভিযোগ।'
-            : 'Formal legal complaint to DIFE for unpaid wages and statutory delayed payment compensation.';
-      case DocumentType.gd:
-        return isBangla
-            ? 'নিকটস্থ মডেল থানায় হারানো বা সাধারণ আইনি নিরাপত্তার জন্য ডিজিটাল জিডি বা আনুষ্ঠানিক সাধারণ ডায়েরি আবেদন।'
-            : 'Formal application for Police General Diary (GD) entry at the local police station.';
-      case DocumentType.domestic_violence:
-        return isBangla
-            ? 'পারিবারিক সহিংসতা প্রতিরোধ ও সুরক্ষা আইন অনুযায়ী জুডিশিয়াল ম্যাজিস্ট্রেট আদালতে জরুরি সুরক্ষা আদেশ ও ক্ষতিপূরণের দরখাস্ত।'
-            : 'Urgent court application for protection order and maintenance under Domestic Violence Act 2010.';
-      case DocumentType.family_maintenance:
-        return isBangla
-            ? 'পারিবারিক আদালত আইন ২০২৩ অনুযায়ী দেনমোহর ও স্ত্রী-সন্তানের নিয়মিত খোরপোশ আদায়ের জন্য প্রস্তুতকৃত আরজি।'
-            : 'Plaint for prompt/deferred dower and past/future spousal maintenance in Family Court.';
-    }
-  }
+  /// The one-line offer text comes from the draft's template (law pack), not from code.
+  String _getContextualDraftDescription(DocumentType type, bool isBangla) =>
+      isBangla ? type.offerBn : type.offerEn;
 
   DraftDocument _buildPrefilledDraft(DocumentType type) {
     final values = <String, String>{};
@@ -566,13 +526,16 @@ class _AnswerCardState extends State<AnswerCard> {
     // section number in the answer can never land in the draft. Missing fields stay empty.
     final userMessages = [
       ...widget.userMessages,
-      if ((widget.question ?? '').trim().isNotEmpty && (widget.userMessages.isEmpty || widget.userMessages.last != widget.question))
+      if ((widget.question ?? '').trim().isNotEmpty &&
+          (widget.userMessages.isEmpty ||
+              widget.userMessages.last != widget.question))
         widget.question!,
     ];
     DraftFactExtractor.extract(userMessages, type).forEach((k, v) {
       if ((values[k] ?? '').trim().isEmpty) values[k] = v;
     });
-    if ((values['chronology'] ?? '').trim().isEmpty && userMessages.isNotEmpty) {
+    if ((values['chronology'] ?? '').trim().isEmpty &&
+        userMessages.isNotEmpty) {
       values['chronology'] = userMessages.join('\n');
     }
 
@@ -1004,19 +967,23 @@ class _AnswerCardState extends State<AnswerCard> {
                       0, _displayedChars.clamp(0, displayMeaning.length)),
               showCursor: !_isTypingComplete,
               cursorColor: bronzePrimary,
-              baseStyle: GoogleFonts.hindSiliguri(
+              baseStyle: TextStyle(
+                fontFamily: 'Hind',
+                fontFamilyFallback: AppTheme.fontFallbacks,
                 fontSize: _isBangla ? 16.0 : 15.5,
                 fontWeight: FontWeight.w500,
                 height: 1.68,
-                letterSpacing: 0.1,
+                letterSpacing: 0,
                 color:
                     isDark ? const Color(0xFFF7F5F0) : const Color(0xFF1E1A17),
               ),
-              boldStyle: GoogleFonts.hindSiliguri(
+              boldStyle: TextStyle(
+                fontFamily: 'Hind',
+                fontFamilyFallback: AppTheme.fontFallbacks,
                 fontSize: _isBangla ? 16.0 : 15.5,
                 height: 1.68,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.1,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0,
                 color:
                     isDark ? const Color(0xFFE8C280) : const Color(0xFF8C5E24),
               ),
@@ -1211,8 +1178,10 @@ class _AnswerCardState extends State<AnswerCard> {
                                     fontWeight: FontWeight.w700,
                                     color: (_completedStepIds.length ==
                                             displayChecklist.length)
-                                        ? const Color(0xFF2E7D32)
-                                        : const Color(0xFF9A6F32),
+                                        ? (isDark
+                                            ? const Color(0xFF81C784)
+                                            : const Color(0xFF2E7D32))
+                                        : bronzePrimary,
                                   ),
                                 ),
                               ),
@@ -1275,7 +1244,8 @@ class _AnswerCardState extends State<AnswerCard> {
                               DocumentType? stepDraftType;
                               if (contextDraft != null &&
                                   !draftStepAssigned &&
-                                  DraftContext.stepFiles(contextDraft, step.text)) {
+                                  DraftContext.stepFiles(
+                                      contextDraft, step.text)) {
                                 stepDraftType = contextDraft;
                                 draftStepAssigned = true;
                               }
@@ -1308,16 +1278,19 @@ class _AnswerCardState extends State<AnswerCard> {
                     Builder(
                       builder: (context) {
                         final primaryDraftType = _contextDraftType()!;
-                        final offerMatches = _serverOfferMatches(primaryDraftType);
-                        final effectiveDraftTitle = offerMatches && displayDraftTitle.isNotEmpty
-                            ? displayDraftTitle
-                            : (_isBangla
-                                ? primaryDraftType.titleBn
-                                : primaryDraftType.titleEn);
-                        final effectiveDraftDesc = offerMatches && displayDraftDesc.isNotEmpty
-                            ? displayDraftDesc
-                            : _getContextualDraftDescription(
-                                primaryDraftType, _isBangla);
+                        final offerMatches =
+                            _serverOfferMatches(primaryDraftType);
+                        final effectiveDraftTitle =
+                            offerMatches && displayDraftTitle.isNotEmpty
+                                ? displayDraftTitle
+                                : (_isBangla
+                                    ? primaryDraftType.titleBn
+                                    : primaryDraftType.titleEn);
+                        final effectiveDraftDesc =
+                            offerMatches && displayDraftDesc.isNotEmpty
+                                ? displayDraftDesc
+                                : _getContextualDraftDescription(
+                                    primaryDraftType, _isBangla);
 
                         return Padding(
                           padding: const EdgeInsets.only(top: 14),
@@ -1442,24 +1415,24 @@ class _AnswerCardState extends State<AnswerCard> {
                     widget.response.engineProvenance ==
                             ProcessingEngine.offlineModel
                         ? (_isBangla
-                            ? '— MyLaws · অফলাইনে, ফোনে থাকা যাচাই-করা আইনের ধারা থেকে প্রস্তুত'
-                            : '— MyLaws · Prepared offline from verified law sections stored on your phone')
+                            ? 'অফলাইনে, এই ফোনে রাখা আইনের ধারা থেকে তৈরি। এটি আইনি পরামর্শ নয়।'
+                            : 'Prepared offline from the law sections stored on your phone. Not legal advice.')
                         : widget.response.engineProvenance ==
                                 ProcessingEngine.offlineGuided
                             ? (_isBangla
-                                ? '— MyLaws · অফলাইন সংবিধিবদ্ধ আইনি ধারা দ্বারা যাচাইকৃত'
-                                : '— MyLaws · Verified by offline statutory pack')
+                                ? 'অফলাইনে, এই ফোনে রাখা আইনের ধারা থেকে তৈরি। এটি আইনি পরামর্শ নয়।'
+                                : 'Prepared offline from the law sections stored on your phone. Not legal advice.')
                             : widget.response.isGeneralGuidance
                                 ? (_isBangla
-                                    ? '— MyLaws · সাধারণ দিকনির্দেশনা; এ বিষয়ে নির্দিষ্ট আইনের ধারা মেলেনি'
-                                    : '— MyLaws · General guidance; no specific law section matched this question')
+                                    ? 'সাধারণ দিকনির্দেশনা। এ বিষয়ে নির্দিষ্ট আইনের ধারা মেলেনি।'
+                                    : 'General guidance. No specific law section matched this question.')
                                 : (_isBangla
-                                    ? '— MyLaws · ১২০০+ গেজেট ও সংবিধিবদ্ধ ধারা দ্বারা যাচাইকৃত'
-                                    : '— MyLaws · Verified against Bangladesh Code statutory provisions'),
+                                    ? 'উপরের আইনের ধারাগুলোর ভিত্তিতে তৈরি। এটি আইনি পরামর্শ নয়।'
+                                    : 'Based on the law sections listed above. Not legal advice.'),
                     style: TextStyle(
-                      fontSize: 11,
-                      fontStyle: FontStyle.italic,
-                      color: secondaryTextColor.withValues(alpha: 0.8),
+                      fontSize: 12,
+                      height: 1.45,
+                      color: secondaryTextColor,
                     ),
                   ),
                 ],
@@ -1543,15 +1516,17 @@ class _AnswerCardState extends State<AnswerCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                'MyLaws',
-                style: TextStyle(
-                  fontSize: 16.5,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.3,
-                  color: textColor,
-                ),
-              ),
+              FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'MyLaws',
+                    style: TextStyle(
+                      fontSize: 16.5,
+                      fontWeight: FontWeight.w600,
+                      color: textColor,
+                    ),
+                  )),
               const SizedBox(height: 2),
               Wrap(
                 crossAxisAlignment: WrapCrossAlignment.center,
@@ -1567,12 +1542,16 @@ class _AnswerCardState extends State<AnswerCard> {
                         color: secondaryTextColor,
                       ),
                       const SizedBox(width: 3.5),
-                      Text(
-                        _formattedTimestamp,
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: secondaryTextColor,
-                          fontWeight: FontWeight.w600,
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(_formattedTimestamp,
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                color: secondaryTextColor,
+                                fontWeight: FontWeight.w600,
+                              )),
                         ),
                       ),
                     ],
@@ -1595,12 +1574,17 @@ class _AnswerCardState extends State<AnswerCard> {
                               color: bronzePrimary,
                             ),
                             const SizedBox(width: 3),
-                            Text(
-                              _isBangla ? 'ফোনের এআই' : 'On-phone AI',
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: bronzePrimary,
-                                fontWeight: FontWeight.w700,
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                    _isBangla ? 'ফোনের এআই' : 'On-phone AI',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: bronzePrimary,
+                                      fontWeight: FontWeight.w700,
+                                    )),
                               ),
                             ),
                           ],
@@ -1617,12 +1601,19 @@ class _AnswerCardState extends State<AnswerCard> {
                               color: bronzePrimary,
                             ),
                             const SizedBox(width: 3),
-                            Text(
-                              _isBangla ? 'অফলাইন ডেটাবেজ' : 'Offline Database',
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: bronzePrimary,
-                                fontWeight: FontWeight.w700,
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                    _isBangla
+                                        ? 'অফলাইন ডেটাবেজ'
+                                        : 'Offline Database',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: bronzePrimary,
+                                      fontWeight: FontWeight.w700,
+                                    )),
                               ),
                             ),
                           ],
@@ -1637,14 +1628,19 @@ class _AnswerCardState extends State<AnswerCard> {
                             Icon(Icons.info_outline_rounded,
                                 size: 12, color: secondaryTextColor),
                             const SizedBox(width: 3),
-                            Text(
-                              _isBangla
-                                  ? 'সাধারণ নির্দেশনা'
-                                  : 'General guidance',
-                              style: TextStyle(
-                                  fontSize: 11,
-                                  color: secondaryTextColor,
-                                  fontWeight: FontWeight.w600),
+                            Flexible(
+                              child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    _isBangla
+                                        ? 'সাধারণ নির্দেশনা'
+                                        : 'General guidance',
+                                    style: TextStyle(
+                                        fontSize: 11,
+                                        color: secondaryTextColor,
+                                        fontWeight: FontWeight.w600),
+                                  )),
                             ),
                           ],
                         );
@@ -1659,12 +1655,16 @@ class _AnswerCardState extends State<AnswerCard> {
                             color: bronzePrimary,
                           ),
                           const SizedBox(width: 3),
-                          Text(
-                            _isBangla ? 'যাচাইকৃত' : 'Verified',
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: secondaryTextColor,
-                              fontWeight: FontWeight.w600,
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(_isBangla ? 'যাচাইকৃত' : 'Verified',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: secondaryTextColor,
+                                    fontWeight: FontWeight.w600,
+                                  )),
                             ),
                           ),
                         ],
@@ -1677,6 +1677,7 @@ class _AnswerCardState extends State<AnswerCard> {
           ),
         ),
 
+        const SizedBox(width: 8),
         // Action Buttons Row (Unified Height and Symmetrical Midline Alignment)
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -1742,17 +1743,23 @@ class _AnswerCardState extends State<AnswerCard> {
                                 isDark ? const Color(0xFF18181B) : Colors.white,
                           ),
                         const SizedBox(width: 5),
-                        Text(
-                          _isTranslating
-                              ? (_isBangla ? 'অনুবাদ...' : 'English...')
-                              : (_isBangla ? 'English' : 'বাংলা'),
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.2,
-                            color:
-                                isDark ? const Color(0xFF18181B) : Colors.white,
-                          ),
+                        Flexible(
+                          child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                _isTranslating
+                                    ? (_isBangla ? 'অনুবাদ...' : 'English...')
+                                    : (_isBangla ? 'English' : 'বাংলা'),
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 0,
+                                  color: isDark
+                                      ? const Color(0xFF18181B)
+                                      : Colors.white,
+                                ),
+                              )),
                         ),
                       ],
                     ),

@@ -3,7 +3,7 @@
 MyLaws (`আমার অধিকার ও আইন`) is a citizen-first legal guide for Bangladesh, built to live in your pocket and work even when your internet connection does not. It explains everyday rights in plain, polite Bangla (`আপনি`) and English, cites the exact statutory provisions from the Bangladesh Code, walks you through what to do next, and helps you prepare printable A4 legal drafts.
 
 - **Website:** [www.mylaws.app](https://www.mylaws.app)
-- **Version:** `1.2.2+6`
+- **Version:** `1.2.3+7`
 - **Stack:** Flutter 3.27+, Dart 3.6+, Riverpod, GoRouter, LiteRT-LM (`flutter_edge_ai_litertlm`)
 - **Targets:** Android 8.0+ (API 26+, target API 36) and Flutter Web
 
@@ -24,7 +24,7 @@ MyLaws is not a lawyer and never submits anything on your behalf. It gives you g
 ## How it works
 
 ### Works offline first, online when you want
-- **Offline (Guest mode or no internet):** The app ships with **1,736 verified provisions across 115 Bangladesh Acts** and a curated offline answer bank right inside the APK. You can search laws, ask everyday questions, follow checklists, and export A4 PDFs with zero network calls.
+- **Offline (Guest mode or no internet):** The app ships with **1,753 sections from 120 Bangladesh Acts** and a curated offline answer bank right inside the APK. You can search laws, ask everyday questions, follow checklists, and export A4 PDFs with zero network calls.
 - **Optional on-device AI (Preview):** On supported phones (Android 11+, ARM64), you can optionally download the **Gemma 4 E2B** model (`~2.59 GB`, SHA-256 verified, Wi-Fi by default) directly from Hugging Face so AI synthesis runs locally on your phone.
 - **Online (Optional sign-in):** Signing in with Google or email/password connects to the same RAG-grounded answer service as [www.mylaws.app](https://www.mylaws.app), with strict citation checking and automatic fallback to the offline engine if you lose signal.
 

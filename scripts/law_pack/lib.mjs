@@ -3,13 +3,15 @@
  * them, build one deterministic .tar.gz, sign the manifest with Ed25519, and read/write the pack store
  * (a local folder for --dry-run, or the R2 bucket through the Cloudflare API).
  *
- * A pack carries DATA ONLY (corpus, procedures, offline bank, concepts, flows, meaning rules, life events),
+ * A pack carries DATA ONLY (corpus, procedures, offline bank, concepts, flows, meaning rules, draft templates,
+ * life events),
  * never code. The app checks every byte against the signed manifest before it uses anything.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'node:crypto';
+import { validateCatalog as validateDraftTemplates } from '../../src/lib/draftTemplateEngine.mjs';
 
 export const MANIFEST_FORMAT = 'mylaws-law-pack-manifest/1';
 /** Bump only when the app must refuse older/newer pack layouts. The app accepts exactly this value. */
@@ -31,6 +33,9 @@ export const PACK_FILES = [
   // Same bytes as the Dart constant in meaning_rules.g.dart: LF line ends, trimmed, one final newline
   // (scripts/gen_meaning_rules.mjs writes the trimmed JSON and a newline before the closing quotes).
   { path: 'meaning/meaning_rules.json', from: 'src/lib/meaningRules.json', required: true, asDartConstant: true },
+  // Draft templates (docs/DRAFT_TEMPLATES.md). Optional, so packs stay valid for apps before 1.2.3, which
+  // accept a listed file they do not read. Same bytes as the constant in draft_templates.g.dart.
+  { path: 'drafts/templates.json', from: 'src/data/drafts/templates.json', required: false, asDartConstant: true },
   // Carried for the life-stage browser (roadmap 10.1); the app does not read it yet.
   { path: 'life_events/life_events.json', from: 'src/data/corpus/lifeEvents.json', required: false },
 ];
@@ -177,6 +182,25 @@ export function validateFiles(files, { root } = {}) {
       }
     }
   }
+  const drafts = parsed['drafts/templates.json'];
+  if (drafts !== undefined) {
+    // Every template must render, and every section it cites must be a provision of THIS pack's corpus.
+    const ids = Array.isArray(provisions) ? new Set(provisions.map((p) => p?.id)) : undefined;
+    const r = validateDraftTemplates(drafts, { provisionIds: ids });
+    for (const e of r.errors) errors.push(`drafts/templates.json: ${e}`);
+    for (const w of r.warnings) warnings.push(`drafts/templates.json: ${w}`);
+    if (root) {
+      const g = path.join(root, 'flutter-app/lib/domain/drafts/draft_templates.g.dart');
+      if (fs.existsSync(g)) {
+        const lf = fs.readFileSync(g, 'utf8').replace(/\r\n/g, '\n');
+        const inner = lf.slice(lf.indexOf("r'''\n") + 5, lf.lastIndexOf("'''"));
+        const packDrafts = byPath.get('drafts/templates.json')?.bytes.toString('utf8');
+        if (packDrafts !== undefined && inner !== packDrafts) {
+          warnings.push('draft templates differ from draft_templates.g.dart (run node scripts/gen_draft_templates.mjs)');
+        }
+      }
+    }
+  }
   if (lifeEvents !== undefined && !Array.isArray(lifeEvents) && typeof lifeEvents !== 'object') {
     errors.push('life_events/life_events.json: not JSON data');
   }
@@ -185,6 +209,7 @@ export function validateFiles(files, { root } = {}) {
     acts: Array.isArray(acts) ? acts.length : 0,
     procedures: Array.isArray(procedures) ? procedures.length : 0,
     bankIntents: Array.isArray(bank?.intents) ? bank.intents.length : 0,
+    draftTemplates: Array.isArray(drafts?.templates) ? drafts.templates.length : 0,
   };
   return { errors, warnings, counts, version };
 }

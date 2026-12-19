@@ -9,6 +9,14 @@ class AppConfig {
     defaultValue: defaultApiBaseUrl,
   );
 
+  /// The public website, for every page the app opens for the reader. Separate from [apiBaseUrl], which is a
+  /// service address and may point at a preview.
+  static const String websiteUrl = 'https://www.mylaws.app';
+
+  /// A website page in the reader's language, e.g. `/privacy`.
+  static String websitePage(String path, {required bool isBangla}) =>
+      '$websiteUrl$path?lang=${isBangla ? 'bn' : 'en'}';
+
   /// Firebase Web API key of the shared Firebase project, used only for the Firebase Auth REST
   /// endpoints (sign-in, token refresh). It is a public project identifier (the website ships the
   /// same value in its browser bundle), but it is still injected at build time and never committed:
@@ -21,7 +29,8 @@ class AppConfig {
 
   /// Deprecated standalone Worker backend (scripts/worker_api). Not used by any entrypoint:
   /// it had no auth on /api/v1/answer, a fake quota and a fake account deletion.
-  @Deprecated('Use apiBaseUrl (website backend). Kept only for the migration note.')
+  @Deprecated(
+      'Use apiBaseUrl (website backend). Kept only for the migration note.')
   static const String deprecatedWorkerApiBaseUrl =
       'https://mylaws-api.fork-x-master.workers.dev';
 

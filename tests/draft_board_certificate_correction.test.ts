@@ -23,7 +23,7 @@ const nfc = (x: string) => x.normalize('NFC');
 const readDart = () =>
   nfc(
     fs.readFileSync(
-      path.join(__dirname, '..', 'flutter-app', 'lib', 'domain', 'models', 'draft_document.dart'),
+      path.join(__dirname, '..', 'flutter-app', 'lib', 'domain', 'drafts', 'draft_templates.g.dart'),
       'utf8'
     )
   );
@@ -35,7 +35,7 @@ describe('board_certificate_correction draft (web)', () => {
     const meta = DRAFT_CATALOG.find((d) => d.id === TYPE);
     expect(meta).toBeDefined();
     expect(meta!.category).toBe('admin');
-    expect(getDefaultRecipient(TYPE)).toContain('পরীক্ষা নিয়ন্ত্রক');
+    expect(getDefaultRecipient(TYPE)).toContain('পরীক্ষা নিয়ন্ত্রক');
     expect(getDefaultRecipient(TYPE)).toContain('শিক্ষা বোর্ড');
     expect(getDefaultRecipient(TYPE)).toContain('স্কুল/কলেজ প্রধানের মাধ্যমে');
   });
@@ -77,7 +77,7 @@ describe('board_certificate_correction draft (web)', () => {
 
   it('cites Ordinance 1961 ss. 18 & 39 and hardcodes NO unsourced fee amount or deadline', () => {
     const text = assembleDraftPlainText(prepareDraftDocument(TYPE, { fields: [] } as any, 'edu-1'), false);
-    expect(text).toContain('ইন্টারমিডিয়েট অ্যান্ড সেকেন্ডারি এডুকেশন অর্ডিন্যান্স, ১৯৬১-এর ধারা ১৮ ও ৩৯');
+    expect(text).toContain('ইন্টারমিডিয়েট অ্যান্ড সেকেন্ডারি এডুকেশন অর্ডিন্যান্স, ১৯৬১-এর ধারা ১৮ ও ৩৯');
     expect(text).toContain('নির্ধারিত ফি');
     expect(text).not.toMatch(/(?:[0-9০-৯]+)\s*(?:টাকা|taka|tk|ভ্যাট|vat)/i);
     expect(text).not.toMatch(/কার্যদিবস|দিনের\s*মধ্যে|বছরের\s*মধ্যে|working\s+days|within\s+\d+\s+(?:days|years)/i);

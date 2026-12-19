@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../../../domain/drafts/draft_template_catalog.dart';
 import '../../../domain/models/procedure_record.dart';
 import '../../../domain/models/source_record.dart';
 import '../offline_bank/offline_bank.dart';
@@ -77,6 +78,17 @@ class LawPackContentCheck {
       OfflineMeaningValidator.validateRules(texts['meaning/meaning_rules.json'] ?? '');
     } catch (e) {
       throw LawPackException(LawPackError.corrupt, 'meaning rules: $e');
+    }
+
+    // Draft templates are optional. A file of a schema this app does not read is left alone (the app keeps
+    // its bundled templates); a broken one of its own schema makes the pack corrupt.
+    final drafts = texts['drafts/templates.json'];
+    if (drafts != null) {
+      try {
+        DraftTemplateCatalog.validatePackJson(drafts);
+      } catch (e) {
+        throw LawPackException(LawPackError.corrupt, 'draft templates: $e');
+      }
     }
   }
 }

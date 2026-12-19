@@ -204,7 +204,7 @@ class DraftContext {
           _re(r'বোর্ড|নিবন্ধক|নির্বাচন|নোটারি|ম্যাজিস্ট্রেট|\b(board|registrar|election|notary|magistrate)\b')
               .hasMatch(t);
     }
-    return _cues[type]!.any((c) => c.hasMatch(t)) ||
+    return (_cues[type] ?? const <RegExp>[]).any((c) => c.hasMatch(t)) ||
         switch (type) {
           DocumentType.gd => _re(r'থানা|\bpolice\b').hasMatch(t),
           DocumentType.dife => _re(r'ডিআইএফই|কলকারখানা|শ্রম|\bdife\b').hasMatch(t),

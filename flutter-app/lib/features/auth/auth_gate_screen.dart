@@ -274,7 +274,9 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                           ? Colors.white12
                           : Colors.black.withValues(alpha: 0.04),
                       child: Container(
-                        height: 52,
+                        constraints: const BoxConstraints(minHeight: 52),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 10),
                         decoration: BoxDecoration(
                           color:
                               isDark ? const Color(0xFF1E252D) : Colors.white,
@@ -295,6 +297,7 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                           ],
                         ),
                         child: Center(
+                          heightFactor: 1,
                           child: _isLoading
                               ? const SizedBox(
                                   width: 22,
@@ -316,7 +319,8 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                                       ),
                                     ),
                                     const SizedBox(width: 12),
-                                    Text(
+                                    Flexible(
+                                        child: Text(
                                       _isSignUp
                                           ? (isBangla
                                               ? 'Google দিয়ে অ্যাকাউন্ট খুলুন'
@@ -327,12 +331,12 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                                       style: TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.w600,
-                                        letterSpacing: 0.2,
+                                        letterSpacing: 0,
                                         color: isDark
                                             ? Colors.white
                                             : const Color(0xFF1F2937),
                                       ),
-                                    ),
+                                    )),
                                   ],
                                 ),
                         ),
@@ -450,8 +454,8 @@ class _AuthGateScreenState extends ConsumerState<AuthGateScreen> {
                       Flexible(
                         child: Text(
                           isBangla
-                              ? 'আপনার অ্যাকাউন্ট ও তথ্যের পূর্ণ নিরাপত্তা বজায় রাখা হয়।'
-                              : 'Your account and data are securely protected.',
+                              ? 'আপনার পাসওয়ার্ড এই ফোনে রাখা হয় না।'
+                              : 'Your password is not stored on this phone.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 12,

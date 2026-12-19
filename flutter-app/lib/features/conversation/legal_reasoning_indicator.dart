@@ -53,7 +53,7 @@ class LegalReasoningIndicator extends StatefulWidget {
     // Stage 2 (1.5s – 3.2s)
     ReasoningStage(
       icon: Icons.menu_book_rounded,
-      titleBn: 'বাংলাদেশ কোড ও ১২০০+ গেজেট বিধান অনুসন্ধান',
+      titleBn: 'বাংলাদেশ কোডের ধারা অনুসন্ধান',
       titleEn: 'Scanning Bangladesh Code Corpus',
       descBn:
           'শ্রম আইন, দণ্ডবিধি, দেওয়ানি ও বিশেষ আইনের সংবিধিবদ্ধ ধারার সাথে মেলানো হচ্ছে...',

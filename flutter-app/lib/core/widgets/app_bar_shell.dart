@@ -1,6 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../theme/app_theme.dart';
 import '../theme/theme_extension.dart';
+
+/// Screen titles: the serif of the MyLaws wordmark in English, Anek Bangla in Bangla.
+TextStyle screenTitleStyle(BuildContext context, {required double size}) {
+  final isBangla = Localizations.localeOf(context).languageCode == 'bn';
+  return TextStyle(
+    fontFamily: isBangla ? 'AnekBangla' : 'Newsreader',
+    fontFamilyFallback: AppTheme.fontFallbacks,
+    fontSize: size,
+    fontWeight: FontWeight.w600,
+    height: 1.35,
+    letterSpacing: 0,
+    color: context.appTheme.onSurface,
+  );
+}
 
 class AppBarShell extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -30,7 +45,6 @@ class AppBarShell extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final ext = context.appTheme;
 
     Widget? resolvedLeading = leading;
     if (resolvedLeading == null && showBack) {
@@ -55,10 +69,7 @@ class AppBarShell extends StatelessWidget implements PreferredSizeWidget {
       titleWidget = Text(
         title,
         overflow: TextOverflow.ellipsis,
-        style: theme.textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.bold,
-          color: ext.onSurface,
-        ),
+        style: screenTitleStyle(context, size: 20),
       );
     }
 
@@ -67,7 +78,7 @@ class AppBarShell extends StatelessWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: showBack && resolvedLeading == null,
       elevation: 0,
       scrolledUnderElevation: 0,
-      backgroundColor: backgroundColor ?? ext.surface,
+      backgroundColor: backgroundColor ?? theme.scaffoldBackgroundColor,
       surfaceTintColor: Colors.transparent,
       titleSpacing: showBack ? 0 : 16,
       title: titleWidget,

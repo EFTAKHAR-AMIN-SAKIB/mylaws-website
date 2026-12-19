@@ -156,7 +156,7 @@ describe('Audit Regression & Acceptance Suite (Section 12 Verification)', () => 
     expect(res.status).toBe(200);
     const data = await res.json();
     expect(data.document.type).toBe('dncrp');
-    expect(data.document.paragraphs.some((p: string) => p.includes('ভোক্তা অধিকার'))).toBe(true);
+    expect(data.document.paragraphs.some((p: string) => p.includes('ভোক্তা-অধিকার সংরক্ষণ আইন, ২০০৯'))).toBe(true);
   });
 
   // 10. Placeholder preservation: unresolved recipient & applicationDate are marked

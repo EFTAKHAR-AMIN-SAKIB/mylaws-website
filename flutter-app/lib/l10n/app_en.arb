@@ -212,5 +212,195 @@
   "messageEditNote": "The answers after this question will be replaced.",
   "@messageEditNote": {
     "description": "Chat message action"
-  }
+  },
+  "dateToday": "Today",
+  "dateYesterday": "Yesterday",
+  "cancel": "Cancel",
+  "navNewConversation": "New conversation",
+  "navSavedConversations": "Saved conversations",
+  "navDrafts": "Drafts & applications",
+  "navLaws": "Laws & sections",
+  "navOffline": "Offline & updates",
+  "navSettings": "Settings",
+  "navAbout": "About MyLaws",
+  "urgentHelp": "Need help right now?",
+  "callLabel": "Call {name}, {number}",
+  "@callLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "dialFailed": "The phone app could not be opened. Please dial {number} yourself.",
+  "@dialFailed": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "linkFailed": "The page could not be opened: {url}",
+  "@linkFailed": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutIntro": "Write what happened. MyLaws finds the law that fits, explains the next steps and helps you write the application.",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutHelplines": "Helplines",
+  "aboutLawCounts": "{sections} sections from {acts} Acts, from bdlaws.minlaw.gov.bd",
+  "@aboutLawCounts": {
+    "placeholders": {
+      "sections": {
+        "type": "String"
+      },
+      "acts": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutMore": "On the website",
+  "aboutWebsite": "MyLaws website",
+  "aboutPrivacyPolicy": "Privacy policy",
+  "aboutTerms": "Terms of use",
+  "aboutLicenses": "Licences",
+  "settingsAccount": "Account",
+  "settingsGuest": "Using MyLaws as a guest",
+  "settingsGuestBody": "Sign in to get online answers.",
+  "settingsSignIn": "Sign in",
+  "settingsSignOut": "Sign out",
+  "settingsSignOutTitle": "Sign out?",
+  "settingsSignOutBody": "Conversations and drafts saved on this phone stay here.",
+  "settingsAppearance": "Appearance",
+  "settingsTheme": "Theme",
+  "settingsThemeSystem": "Phone",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsLargerText": "Larger text",
+  "settingsLargerTextBody": "Makes all text in the app bigger",
+  "settingsLanguage": "Language",
+  "settingsAppLanguage": "App language",
+  "settingsBanglaDigits": "Bangla digits in Bangla answers",
+  "settingsBanglaDigitsBody": "Shows ১২৩ instead of 123",
+  "settingsOffline": "Offline",
+  "settingsPreferOffline": "Always answer offline",
+  "settingsPreferOfflineBody": "Uses only the law on this phone, even when you have internet",
+  "settingsOfflineLink": "Offline & updates",
+  "settingsOfflineLinkBody": "Law data updates and the on-phone AI",
+  "settingsPrivacy": "Privacy and data",
+  "settingsCloudHistory": "Keep my questions in my account",
+  "settingsCloudHistoryBody": "Deleted after 90 days. When off, questions count toward the daily limit but are not stored.",
+  "settingsDeleteConversations": "Delete saved conversations",
+  "settingsDeleteConversationsConfirm": "Saved conversations on this phone: {count}. They will be deleted, and this cannot be undone.",
+  "@settingsDeleteConversationsConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDeleteConversationsTitle": "Delete saved conversations?",
+  "settingsConversationsDeleted": "Saved conversations deleted",
+  "settingsNoConversations": "There are no saved conversations on this phone.",
+  "settingsDeleteDrafts": "Delete saved drafts",
+  "settingsDeleteDraftsTitle": "Delete saved drafts?",
+  "settingsDeleteDraftsConfirm": "Saved drafts on this phone: {count}. They will be deleted, and this cannot be undone.",
+  "@settingsDeleteDraftsConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDraftsDeleted": "Saved drafts deleted",
+  "settingsNoDrafts": "There are no saved drafts on this phone.",
+  "settingsDeleteFailed": "Could not delete. Please try again.",
+  "settingsDelete": "Delete",
+  "settingsDeleteAccount": "Delete account",
+  "settingsDeleteAccountBody": "Your account, its history and everything saved on this phone",
+  "conversationsSearch": "Search conversations...",
+  "conversationsMessages": "{count} messages",
+  "@conversationsMessages": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "clearSearch": "Clear search",
+  "draftsTemplates": "Templates",
+  "draftsSaved": "Saved",
+  "draftsIntro": "Choose one, fill in your details, then save or print it as an A4 PDF.",
+  "draftsAll": "All",
+  "draftsCourt": "Court",
+  "draftsLand": "Land",
+  "draftsNotice": "Legal notice",
+  "draftsWorkConsumer": "Work & consumer",
+  "draftsPolice": "Police",
+  "draftsIdentity": "Certificates & ID",
+  "draftsGoesTo": "Goes to: {office}",
+  "@draftsGoesTo": {
+    "placeholders": {
+      "office": {
+        "type": "String"
+      }
+    }
+  },
+  "draftsEmptyTitle": "No saved drafts yet",
+  "draftsEmptyBody": "Drafts you save are kept on this phone. Start from a template.",
+  "draftsBrowse": "Choose a template",
+  "draftsLoadFailed": "Your drafts could not be opened. Please try again.",
+  "draftsReviewed": "Reviewed",
+  "draftsInProgress": "In progress",
+  "lawsSearch": "Search a section, Act or topic...",
+  "lawsResults": "{count} sections",
+  "@lawsResults": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lawsBestMatches": "{count} best matches",
+  "@lawsBestMatches": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lawsAll": "All",
+  "lawsWork": "Work",
+  "lawsCriminal": "Criminal",
+  "lawsConsumer": "Consumer",
+  "lawsCyber": "Cyber",
+  "lawsLand": "Land",
+  "lawsFamily": "Family",
+  "lawsRights": "Rights",
+  "lawsEmptyTitle": "No sections found",
+  "lawsEmptyBody": "Try a simpler word, or choose another topic.",
+  "offlineReady": "Ready to use without internet",
+  "offlineReading": "Reading the law data...",
+  "offlineProblem": "The law data could not be read",
+  "offlineReadyBody": "You can read laws, get basic answers and write drafts offline.",
+  "offlineProblemBody": "Please install the app again.",
+  "aboutDisclaimer": "This is not a lawyer's advice or a government service. Talk to a lawyer before you take legal action.",
+  "aboutLegalHelp": "Lawyers and legal help",
+  "draftDiscardTitle": "Discard changes to this draft?",
+  "draftDiscardBody": "If you go back without saving, your changes will be lost.",
+  "draftDiscardConfirm": "Discard changes",
+  "draftDiscardCancel": "Keep editing"
 }

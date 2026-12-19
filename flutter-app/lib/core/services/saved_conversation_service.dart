@@ -99,6 +99,13 @@ class SavedConversationService {
     return _memoryCache!;
   }
 
+  /// Cut at a space, so a word (or a Bangla conjunct) is never split. The screen limits the lines shown.
+  static String _shorten(String text, int max) {
+    if (text.length <= max) return text;
+    final space = text.lastIndexOf(RegExp(r'\s'), max);
+    return '${text.substring(0, space > 0 ? space : max).trimRight()}...';
+  }
+
   /// Automatically saves or updates the active conversation state
   static Future<void> saveConversation(ConversationState state) async {
     if (state.messages.isEmpty) return;
@@ -109,18 +116,14 @@ class SavedConversationService {
     final firstUserMsg =
         state.messages.where((m) => m.role == 'user').firstOrNull?.text ?? '';
     final title = firstUserMsg.isNotEmpty
-        ? (firstUserMsg.length > 40
-            ? '${firstUserMsg.substring(0, 40)}...'
-            : firstUserMsg)
+        ? _shorten(firstUserMsg, 120)
         : 'আইনি পরামর্শ অধিবেশন';
 
     // Derive snippet from the latest assistant response meaning
     final lastAssistant =
         state.messages.where((m) => m.role == 'assistant').lastOrNull;
     final snippet = lastAssistant?.text.isNotEmpty == true
-        ? (lastAssistant!.text.length > 70
-            ? '${lastAssistant.text.substring(0, 70)}...'
-            : lastAssistant.text)
+        ? _shorten(lastAssistant!.text, 160)
         : firstUserMsg;
 
     final existingIndex = list.indexWhere((c) => c.id == state.caseId);
@@ -154,6 +157,15 @@ class SavedConversationService {
     list.removeWhere((c) => c.id == id);
     _memoryCache = list;
     await _persist();
+  }
+
+  /// Deletes every saved conversation from this phone. Throws when storage refuses.
+  static Future<void> deleteAll() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!await prefs.remove(_storageKey)) {
+      throw StateError('Saved conversations could not be removed');
+    }
+    _memoryCache = <SavedConversation>[];
   }
 
   static Future<void> _persist() async {

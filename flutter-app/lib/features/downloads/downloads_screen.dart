@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/theme/theme_extension.dart';
+import '../../core/utils/l10n.dart';
 import '../../core/widgets/app_bar_shell.dart';
+import '../../core/widgets/grouped_list.dart';
 import '../../data/local/bundled_pack_repository.dart';
 import '../../domain/models/pack_state.dart';
 import '../../core/config/on_device_models.dart';
@@ -28,8 +30,10 @@ String _localDigits(String s, bool isBn) {
   return s.replaceAllMapped(RegExp(r'[0-9]'), (m) => bn[int.parse(m[0]!)]);
 }
 
-String _formatMb(int bytes, bool isBn) =>
-    _localDigits('${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB', isBn);
+String _formatMb(int bytes, bool isBn) {
+  final mb = bytes / (1024 * 1024);
+  return _localDigits(mb >= 1000 ? '${(mb / 1024).toStringAsFixed(1)} GB' : '${mb.toStringAsFixed(1)} MB', isBn);
+}
 
 class DownloadsScreen extends ConsumerStatefulWidget {
   const DownloadsScreen({super.key});
@@ -44,6 +48,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
     final theme = Theme.of(context);
     final ext = context.appTheme;
     final isBn = ref.watch(settingsProvider).appLanguage == 'bn';
+    final t = l10nFor(isBn);
     final pack = ref.watch(packStateProvider).value;
     final info = ref.watch(bundledCorpusInfoProvider).value;
     final isLegalPackReady = pack?.status == InstallStatus.ready;
@@ -51,71 +56,62 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
     final String packSubtitle;
     if (info != null) {
       packSubtitle = isBn
-          ? '${_localDigits('${info.actsCount}', true)}টি আইনের ${_localDigits('${info.provisionCount}', true)}টি যাচাইকৃত ধারা, bdlaws.minlaw.gov.bd থেকে নেওয়া। ইন্টারনেট ছাড়াই কাজ করে।'
-          : '${info.provisionCount} verified provisions from ${info.actsCount} Acts, taken from bdlaws.minlaw.gov.bd. Works without internet.';
+          ? '${uiCount(info.actsCount, true)}টি আইনের ${uiCount(info.provisionCount, true)}টি ধারা, bdlaws.minlaw.gov.bd থেকে নেওয়া।'
+          : '${uiCount(info.provisionCount, false)} sections from ${info.actsCount} Acts, taken from bdlaws.minlaw.gov.bd.';
     } else {
       packSubtitle = isBn
-          ? 'যাচাইকৃত আইনের ধারা, bdlaws.minlaw.gov.bd থেকে নেওয়া।'
-          : 'Verified law provisions from bdlaws.minlaw.gov.bd.';
+          ? 'আইনের ধারা, bdlaws.minlaw.gov.bd থেকে নেওয়া।'
+          : 'Sections of law from bdlaws.minlaw.gov.bd.';
     }
 
     return Scaffold(
       appBar: AppBarShell(
-        title: isBn ? 'ডাউনলোড ও অফলাইন সেন্টার' : 'Downloads & Offline Center',
+        title: t.navOffline,
         showBack: true,
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(kScreenMargin, 12, kScreenMargin, 24),
           children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: ext.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: isLegalPackReady ? ext.verified.withValues(alpha: 0.4) : ext.outlineVariant,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  isLegalPackReady
+                      ? Icons.check_circle_outline
+                      : pack == null
+                          ? Icons.hourglass_empty_rounded
+                          : Icons.error_outline,
+                  size: 26,
+                  color: isLegalPackReady || pack == null ? ext.verified : ext.critical,
                 ),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    isLegalPackReady ? Icons.offline_pin : Icons.error_outline,
-                    color: isLegalPackReady ? ext.verified : ext.secondary,
-                    size: 32,
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          isBn ? 'অফলাইন প্রস্তুতি' : 'Offline readiness',
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: ext.onSurface,
-                          ),
-                        ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        pack == null
+                            ? t.offlineReading
+                            : isLegalPackReady
+                                ? t.offlineReady
+                                : t.offlineProblem,
+                        style: theme.textTheme.titleLarge,
+                      ),
+                      if (pack != null) ...[
                         const SizedBox(height: 4),
                         Text(
-                          pack == null
-                              ? (isBn ? 'আইন প্যাকেজ পড়া হচ্ছে…' : 'Reading the law pack…')
-                              : isLegalPackReady
-                                  ? (isBn
-                                      ? 'আইনি ডেটাবেজ ফোনেই আছে। ইন্টারনেট না থাকলেও ধারা দেখা ও প্রাথমিক উত্তর পাওয়া যাবে।'
-                                      : 'The legal database is on your phone. Sections and basic answers work without internet.')
-                                  : (isBn
-                                      ? 'অ্যাপের আইন প্যাকেজ পড়া যায়নি। অ্যাপটি আবার ইনস্টল করুন।'
-                                      : "The app's law pack could not be read. Please reinstall the app."),
-                          style: theme.textTheme.bodySmall?.copyWith(color: ext.onSurfaceVariant),
+                          isLegalPackReady ? t.offlineReadyBody : t.offlineProblemBody,
+                          style: theme.textTheme.bodyMedium
+                              ?.copyWith(fontSize: 15, color: ext.onSurfaceVariant),
                         ),
                       ],
-                    ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             // The law pack in use, over-the-air updates and rollback (docs/OTA_LAW_PACK.md).
             LawPackCenterCard(info: info, subtitle: packSubtitle, ready: isLegalPackReady),
             const SizedBox(height: 16),
@@ -141,12 +137,6 @@ class _ComingSoonModelCard extends ConsumerWidget {
     final leftover = model.diskSizeBytes > 0 || model.status == InstallStatus.ready;
     return Card(
       key: const Key('local_model_coming_soon'),
-      elevation: 0,
-      color: ext.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: ext.outlineVariant),
-      ),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -157,17 +147,10 @@ class _ComingSoonModelCard extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     isBn ? 'ফোনে চলা এআই সহকারী' : 'On-phone AI assistant',
-                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: ext.onSurface),
+                    style: theme.textTheme.titleMedium?.copyWith(fontSize: 16),
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(color: ext.surfaceContainer, borderRadius: BorderRadius.circular(6)),
-                  child: Text(
-                    isBn ? 'শীঘ্রই আসছে' : 'Coming soon',
-                    style: theme.textTheme.labelSmall?.copyWith(color: ext.secondary, fontWeight: FontWeight.bold),
-                  ),
-                ),
+                StatusTag(label: isBn ? 'শীঘ্রই আসছে' : 'Coming soon'),
               ],
             ),
             const SizedBox(height: 8),
@@ -175,7 +158,7 @@ class _ComingSoonModelCard extends ConsumerWidget {
               isBn
                   ? 'ইন্টারনেট ছাড়া স্বাভাবিক ভাষায় কথোপকথনের সুবিধা এখনো তৈরি হচ্ছে। এখন অফলাইনে উত্তর আসে ফোনে থাকা যাচাইকৃত আইনি প্যাকেজ থেকে।'
                   : 'Free-form offline conversation is still being built. Offline answers now come from the verified law pack on your phone.',
-              style: theme.textTheme.bodySmall?.copyWith(color: ext.onSurfaceVariant, height: 1.4),
+              style: theme.textTheme.bodyMedium?.copyWith(color: ext.onSurfaceVariant, height: 1.5),
             ),
             if (leftover) ...[
               const SizedBox(height: 12),
@@ -251,12 +234,6 @@ class _OnDeviceModelCard extends ConsumerWidget {
 
     return Card(
       key: const Key('local_model_card'),
-      elevation: 0,
-      color: ext.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: ext.outlineVariant),
-      ),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -264,27 +241,27 @@ class _OnDeviceModelCard extends ConsumerWidget {
           children: [
             Text(
               isBn ? 'ফোনে চলা এআই সহকারী (${m.modelName})' : 'On-phone AI assistant (${m.modelName})',
-              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: ext.onSurface),
+              style: theme.textTheme.titleMedium?.copyWith(fontSize: 16),
             ),
             const SizedBox(height: 8),
             Text(
               isBn
                   ? 'ইন্টারনেট ছাড়া উত্তরের ব্যাখ্যা সহজ ভাষায় লিখে দেয়, শুধু আপনার ফোনে রাখা আইন ভাণ্ডারের ধারা থেকে। প্রতিটি সংখ্যা ভাণ্ডারের সাথে মেলানো হয়; না মিললে আগের নিয়মভিত্তিক উত্তর দেখানো হয়। আকার ${_formatMb(m.spec.sizeBytes, true)}।'
                   : 'Writes the offline explanation in plain words, only from the provisions in the law pack on your phone. Every number is checked against the pack; if a check fails, the rule-based answer is shown instead. Size ${_formatMb(m.spec.sizeBytes, false)}.',
-              style: theme.textTheme.bodySmall?.copyWith(color: ext.onSurfaceVariant, height: 1.4),
+              style: theme.textTheme.bodyMedium?.copyWith(color: ext.onSurfaceVariant, height: 1.5),
             ),
             if (OnDeviceModels.isTesterPreview) ...[
               const SizedBox(height: 10),
               Container(
                 key: const Key('local_model_tester_preview'),
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: ext.outlineVariant),
+                  color: ext.surfaceContainer,
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   lookupAppLocalizations(Locale(isBn ? 'bn' : 'en')).modelTesterPreviewNotice,
-                  style: theme.textTheme.bodySmall?.copyWith(color: ext.onSurface, height: 1.4),
+                  style: theme.textTheme.bodySmall?.copyWith(fontSize: 13, color: ext.onSurface, height: 1.5),
                 ),
               ),
             ],
@@ -317,7 +294,7 @@ class _OnDeviceModelCard extends ConsumerWidget {
                 value: m.allowMobileData,
                 onChanged: (v) => n.setAllowMobileData(v),
                 title: Text(isBn ? 'মোবাইল ডেটাতেও ডাউনলোড করুন' : 'Also download on mobile data',
-                    style: theme.textTheme.bodySmall),
+                    style: theme.textTheme.bodyMedium),
               ),
             if (ready)
               Text(

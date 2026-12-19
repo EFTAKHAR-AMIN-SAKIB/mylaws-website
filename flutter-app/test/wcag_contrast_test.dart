@@ -4,6 +4,20 @@ import 'package:mylaws/core/theme/app_colors.dart';
 
 void main() {
   group('WCAG Contrast & Color Palette Verification Tests', () {
+    test('secondary text, accents and control edges are readable on the page and on cards', () {
+      const c = AppColors.contrastRatio;
+      for (final bg in [AppColors.lightBackground, AppColors.lightSurface, AppColors.lightSurfaceVariant]) {
+        expect(c(AppColors.lightSecondaryText, bg), greaterThanOrEqualTo(4.5));
+        expect(c(AppColors.lightPrimary, bg), greaterThanOrEqualTo(4.5));
+        expect(c(AppColors.lightControlOutline, bg), greaterThanOrEqualTo(3));
+      }
+      for (final bg in [AppColors.darkBackground, AppColors.darkSurface]) {
+        expect(c(AppColors.darkSecondaryText, bg), greaterThanOrEqualTo(4.5));
+        expect(c(AppColors.darkPrimary, bg), greaterThanOrEqualTo(4.5));
+        expect(c(AppColors.darkControlOutline, bg), greaterThanOrEqualTo(3));
+      }
+    });
+
     test('Light theme text on surface meets WCAG AA (>= 4.5:1)', () {
       final ratio = AppColors.contrastRatio(
         AppColors.lightOnSurface,

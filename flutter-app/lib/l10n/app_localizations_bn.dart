@@ -371,4 +371,356 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get messageEditNote =>
       'এই প্রশ্নের পরের উত্তরগুলো নতুন উত্তরে বদলে যাবে।';
+
+  @override
+  String get dateToday => 'আজ';
+
+  @override
+  String get dateYesterday => 'গতকাল';
+
+  @override
+  String get cancel => 'বাতিল';
+
+  @override
+  String get navNewConversation => 'নতুন আলাপ';
+
+  @override
+  String get navSavedConversations => 'সংরক্ষিত আলাপ';
+
+  @override
+  String get navDrafts => 'খসড়া ও আবেদন';
+
+  @override
+  String get navLaws => 'আইন ও ধারা';
+
+  @override
+  String get navOffline => 'অফলাইন ও আপডেট';
+
+  @override
+  String get navSettings => 'সেটিংস';
+
+  @override
+  String get navAbout => 'MyLaws সম্পর্কে';
+
+  @override
+  String get urgentHelp => 'এখনই সাহায্য দরকার?';
+
+  @override
+  String callLabel(String name, String number) {
+    return '$name, $number নম্বরে কল করুন';
+  }
+
+  @override
+  String dialFailed(String number) {
+    return 'ফোন অ্যাপ খোলা যায়নি। নিজে $number নম্বরে কল করুন।';
+  }
+
+  @override
+  String linkFailed(String url) {
+    return 'পেজটি খোলা যায়নি: $url';
+  }
+
+  @override
+  String get aboutIntro =>
+      'কী হয়েছে লিখুন। MyLaws মানানসই আইন খুঁজে দেয়, পরের ধাপ বুঝিয়ে বলে আর আবেদন লিখতে সাহায্য করে।';
+
+  @override
+  String aboutVersion(String version) {
+    return 'সংস্করণ $version';
+  }
+
+  @override
+  String get aboutHelplines => 'হেল্পলাইন';
+
+  @override
+  String aboutLawCounts(String sections, String acts) {
+    return '$actsটি আইনের $sectionsটি ধারা, উৎস bdlaws.minlaw.gov.bd';
+  }
+
+  @override
+  String get aboutMore => 'ওয়েবসাইটে দেখুন';
+
+  @override
+  String get aboutWebsite => 'MyLaws ওয়েবসাইট';
+
+  @override
+  String get aboutPrivacyPolicy => 'গোপনীয়তা নীতি';
+
+  @override
+  String get aboutTerms => 'ব্যবহারের শর্ত';
+
+  @override
+  String get aboutLicenses => 'লাইসেন্স';
+
+  @override
+  String get settingsAccount => 'অ্যাকাউন্ট';
+
+  @override
+  String get settingsGuest => 'অতিথি হিসেবে ব্যবহার করছেন';
+
+  @override
+  String get settingsGuestBody => 'অনলাইন উত্তর পেতে সাইন ইন করুন।';
+
+  @override
+  String get settingsSignIn => 'সাইন ইন';
+
+  @override
+  String get settingsSignOut => 'সাইন আউট';
+
+  @override
+  String get settingsSignOutTitle => 'সাইন আউট করবেন?';
+
+  @override
+  String get settingsSignOutBody => 'এই ফোনে সংরক্ষিত আলাপ ও খসড়া থেকে যাবে।';
+
+  @override
+  String get settingsAppearance => 'চেহারা';
+
+  @override
+  String get settingsTheme => 'থিম';
+
+  @override
+  String get settingsThemeSystem => 'ফোনের মতো';
+
+  @override
+  String get settingsThemeLight => 'লাইট';
+
+  @override
+  String get settingsThemeDark => 'ডার্ক';
+
+  @override
+  String get settingsLargerText => 'বড় লেখা';
+
+  @override
+  String get settingsLargerTextBody => 'অ্যাপের সব লেখা বড় দেখাবে';
+
+  @override
+  String get settingsLanguage => 'ভাষা';
+
+  @override
+  String get settingsAppLanguage => 'অ্যাপের ভাষা';
+
+  @override
+  String get settingsBanglaDigits => 'বাংলা উত্তরে বাংলা সংখ্যা';
+
+  @override
+  String get settingsBanglaDigitsBody => '123-এর বদলে ১২৩ দেখাবে';
+
+  @override
+  String get settingsOffline => 'অফলাইন';
+
+  @override
+  String get settingsPreferOffline => 'সব সময় অফলাইনে উত্তর';
+
+  @override
+  String get settingsPreferOfflineBody =>
+      'ইন্টারনেট থাকলেও শুধু এই ফোনের আইনি তথ্য থেকে উত্তর দেবে';
+
+  @override
+  String get settingsOfflineLink => 'অফলাইন ও আপডেট';
+
+  @override
+  String get settingsOfflineLinkBody => 'আইনি তথ্যের আপডেট ও ফোনে চলা এআই';
+
+  @override
+  String get settingsPrivacy => 'গোপনীয়তা ও তথ্য';
+
+  @override
+  String get settingsCloudHistory => 'প্রশ্ন অ্যাকাউন্টে রাখুন';
+
+  @override
+  String get settingsCloudHistoryBody =>
+      '৯০ দিন পর মুছে যায়। বন্ধ থাকলে প্রশ্ন শুধু দৈনিক সীমায় গোনা হয়, রাখা হয় না।';
+
+  @override
+  String get settingsDeleteConversations => 'সংরক্ষিত আলাপ মুছুন';
+
+  @override
+  String settingsDeleteConversationsConfirm(String count) {
+    return 'এই ফোন থেকে $countটি সংরক্ষিত আলাপ মুছে যাবে। আর ফেরানো যাবে না।';
+  }
+
+  @override
+  String get settingsDeleteConversationsTitle => 'সংরক্ষিত আলাপ মুছবেন?';
+
+  @override
+  String get settingsConversationsDeleted => 'সংরক্ষিত আলাপ মুছে ফেলা হয়েছে';
+
+  @override
+  String get settingsNoConversations => 'এই ফোনে কোনো সংরক্ষিত আলাপ নেই।';
+
+  @override
+  String get settingsDeleteDrafts => 'সংরক্ষিত খসড়া মুছুন';
+
+  @override
+  String get settingsDeleteDraftsTitle => 'সংরক্ষিত খসড়া মুছবেন?';
+
+  @override
+  String settingsDeleteDraftsConfirm(String count) {
+    return 'এই ফোন থেকে $countটি সংরক্ষিত খসড়া মুছে যাবে। আর ফেরানো যাবে না।';
+  }
+
+  @override
+  String get settingsDraftsDeleted => 'সংরক্ষিত খসড়া মুছে ফেলা হয়েছে';
+
+  @override
+  String get settingsNoDrafts => 'এই ফোনে কোনো সংরক্ষিত খসড়া নেই।';
+
+  @override
+  String get settingsDeleteFailed => 'মোছা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get settingsDelete => 'মুছে ফেলুন';
+
+  @override
+  String get settingsDeleteAccount => 'অ্যাকাউন্ট মুছুন';
+
+  @override
+  String get settingsDeleteAccountBody =>
+      'অ্যাকাউন্ট, এর ইতিহাস ও এই ফোনে সংরক্ষিত সবকিছু';
+
+  @override
+  String get conversationsSearch => 'আলাপ খুঁজুন...';
+
+  @override
+  String conversationsMessages(String count) {
+    return '$countটি বার্তা';
+  }
+
+  @override
+  String get clearSearch => 'খোঁজা মুছুন';
+
+  @override
+  String get draftsTemplates => 'টেমপ্লেট';
+
+  @override
+  String get draftsSaved => 'সংরক্ষিত';
+
+  @override
+  String get draftsIntro =>
+      'একটি বেছে নিন, আপনার তথ্য লিখুন, তারপর A4 PDF হিসেবে সেভ বা প্রিন্ট করুন।';
+
+  @override
+  String get draftsAll => 'সব';
+
+  @override
+  String get draftsCourt => 'আদালত';
+
+  @override
+  String get draftsLand => 'জমি';
+
+  @override
+  String get draftsNotice => 'আইনি নোটিশ';
+
+  @override
+  String get draftsWorkConsumer => 'শ্রম ও ভোক্তা';
+
+  @override
+  String get draftsPolice => 'থানা';
+
+  @override
+  String get draftsIdentity => 'সনদ ও পরিচয়পত্র';
+
+  @override
+  String draftsGoesTo(String office) {
+    return 'যেখানে দেবেন: $office';
+  }
+
+  @override
+  String get draftsEmptyTitle => 'এখনো কোনো সংরক্ষিত খসড়া নেই';
+
+  @override
+  String get draftsEmptyBody =>
+      'আপনার সেভ করা খসড়া এই ফোনেই থাকবে। একটি টেমপ্লেট দিয়ে শুরু করুন।';
+
+  @override
+  String get draftsBrowse => 'টেমপ্লেট বেছে নিন';
+
+  @override
+  String get draftsLoadFailed => 'আপনার খসড়া খোলা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get draftsReviewed => 'দেখে নেওয়া হয়েছে';
+
+  @override
+  String get draftsInProgress => 'কাজ চলছে';
+
+  @override
+  String get lawsSearch => 'ধারা, আইন বা বিষয় খুঁজুন...';
+
+  @override
+  String lawsResults(String count) {
+    return '$countটি ধারা';
+  }
+
+  @override
+  String lawsBestMatches(String count) {
+    return 'সবচেয়ে মানানসই $countটি ধারা';
+  }
+
+  @override
+  String get lawsAll => 'সব';
+
+  @override
+  String get lawsWork => 'শ্রম';
+
+  @override
+  String get lawsCriminal => 'ফৌজদারি';
+
+  @override
+  String get lawsConsumer => 'ভোক্তা';
+
+  @override
+  String get lawsCyber => 'সাইবার';
+
+  @override
+  String get lawsLand => 'জমি';
+
+  @override
+  String get lawsFamily => 'পারিবারিক';
+
+  @override
+  String get lawsRights => 'সংবিধান ও অধিকার';
+
+  @override
+  String get lawsEmptyTitle => 'কোনো ধারা পাওয়া যায়নি';
+
+  @override
+  String get lawsEmptyBody => 'আরও সহজ শব্দ লিখুন, বা অন্য বিষয় বেছে নিন।';
+
+  @override
+  String get offlineReady => 'ইন্টারনেট ছাড়াই ব্যবহারের জন্য প্রস্তুত';
+
+  @override
+  String get offlineReading => 'আইনি তথ্য পড়া হচ্ছে...';
+
+  @override
+  String get offlineProblem => 'আইনি তথ্য পড়া যায়নি';
+
+  @override
+  String get offlineReadyBody =>
+      'ইন্টারনেট ছাড়াও আইন পড়তে, প্রাথমিক উত্তর পেতে ও খসড়া লিখতে পারবেন।';
+
+  @override
+  String get offlineProblemBody => 'অ্যাপটি আবার ইনস্টল করুন।';
+
+  @override
+  String get aboutDisclaimer =>
+      'এটি আইনজীবীর পরামর্শ বা সরকারি সেবা নয়। আইনি পদক্ষেপ নেওয়ার আগে আইনজীবীর সাথে কথা বলুন।';
+
+  @override
+  String get aboutLegalHelp => 'আইনজীবী ও আইনি সাহায্য';
+
+  @override
+  String get draftDiscardTitle => 'খসড়া পরিবর্তন বাতিল করবেন?';
+
+  @override
+  String get draftDiscardBody =>
+      'আপনার পরিবর্তনগুলো সংরক্ষণ না করে ফিরে গেলে তা হারিয়ে যাবে।';
+
+  @override
+  String get draftDiscardConfirm => 'পরিবর্তন বাতিল';
+
+  @override
+  String get draftDiscardCancel => 'সম্পাদনা চালিয়ে যান';
 }

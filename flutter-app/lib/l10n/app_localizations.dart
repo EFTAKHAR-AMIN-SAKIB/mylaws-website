@@ -757,6 +757,648 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The answers after this question will be replaced.'**
   String get messageEditNote;
+
+  /// No description provided for @dateToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dateToday;
+
+  /// No description provided for @dateYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get dateYesterday;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @navNewConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'New conversation'**
+  String get navNewConversation;
+
+  /// No description provided for @navSavedConversations.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved conversations'**
+  String get navSavedConversations;
+
+  /// No description provided for @navDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts & applications'**
+  String get navDrafts;
+
+  /// No description provided for @navLaws.
+  ///
+  /// In en, this message translates to:
+  /// **'Laws & sections'**
+  String get navLaws;
+
+  /// No description provided for @navOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline & updates'**
+  String get navOffline;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @navAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About MyLaws'**
+  String get navAbout;
+
+  /// No description provided for @urgentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Need help right now?'**
+  String get urgentHelp;
+
+  /// No description provided for @callLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}, {number}'**
+  String callLabel(String name, String number);
+
+  /// No description provided for @dialFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone app could not be opened. Please dial {number} yourself.'**
+  String dialFailed(String number);
+
+  /// No description provided for @linkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The page could not be opened: {url}'**
+  String linkFailed(String url);
+
+  /// No description provided for @aboutIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what happened. MyLaws finds the law that fits, explains the next steps and helps you write the application.'**
+  String get aboutIntro;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @aboutHelplines.
+  ///
+  /// In en, this message translates to:
+  /// **'Helplines'**
+  String get aboutHelplines;
+
+  /// No description provided for @aboutLawCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{sections} sections from {acts} Acts, from bdlaws.minlaw.gov.bd'**
+  String aboutLawCounts(String sections, String acts);
+
+  /// No description provided for @aboutMore.
+  ///
+  /// In en, this message translates to:
+  /// **'On the website'**
+  String get aboutMore;
+
+  /// No description provided for @aboutWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'MyLaws website'**
+  String get aboutWebsite;
+
+  /// No description provided for @aboutPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get aboutPrivacyPolicy;
+
+  /// No description provided for @aboutTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get aboutTerms;
+
+  /// No description provided for @aboutLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get aboutLicenses;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Using MyLaws as a guest'**
+  String get settingsGuest;
+
+  /// No description provided for @settingsGuestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to get online answers.'**
+  String get settingsGuestBody;
+
+  /// No description provided for @settingsSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get settingsSignIn;
+
+  /// No description provided for @settingsSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get settingsSignOut;
+
+  /// No description provided for @settingsSignOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get settingsSignOutTitle;
+
+  /// No description provided for @settingsSignOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversations and drafts saved on this phone stay here.'**
+  String get settingsSignOutBody;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsLargerText.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text'**
+  String get settingsLargerText;
+
+  /// No description provided for @settingsLargerTextBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Makes all text in the app bigger'**
+  String get settingsLargerTextBody;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsAppLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get settingsAppLanguage;
+
+  /// No description provided for @settingsBanglaDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangla digits in Bangla answers'**
+  String get settingsBanglaDigits;
+
+  /// No description provided for @settingsBanglaDigitsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows ১২৩ instead of 123'**
+  String get settingsBanglaDigitsBody;
+
+  /// No description provided for @settingsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get settingsOffline;
+
+  /// No description provided for @settingsPreferOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Always answer offline'**
+  String get settingsPreferOffline;
+
+  /// No description provided for @settingsPreferOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses only the law on this phone, even when you have internet'**
+  String get settingsPreferOfflineBody;
+
+  /// No description provided for @settingsOfflineLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline & updates'**
+  String get settingsOfflineLink;
+
+  /// No description provided for @settingsOfflineLinkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Law data updates and the on-phone AI'**
+  String get settingsOfflineLinkBody;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and data'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsCloudHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my questions in my account'**
+  String get settingsCloudHistory;
+
+  /// No description provided for @settingsCloudHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted after 90 days. When off, questions count toward the daily limit but are not stored.'**
+  String get settingsCloudHistoryBody;
+
+  /// No description provided for @settingsDeleteConversations.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved conversations'**
+  String get settingsDeleteConversations;
+
+  /// No description provided for @settingsDeleteConversationsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved conversations on this phone: {count}. They will be deleted, and this cannot be undone.'**
+  String settingsDeleteConversationsConfirm(String count);
+
+  /// No description provided for @settingsDeleteConversationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved conversations?'**
+  String get settingsDeleteConversationsTitle;
+
+  /// No description provided for @settingsConversationsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved conversations deleted'**
+  String get settingsConversationsDeleted;
+
+  /// No description provided for @settingsNoConversations.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no saved conversations on this phone.'**
+  String get settingsNoConversations;
+
+  /// No description provided for @settingsDeleteDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved drafts'**
+  String get settingsDeleteDrafts;
+
+  /// No description provided for @settingsDeleteDraftsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved drafts?'**
+  String get settingsDeleteDraftsTitle;
+
+  /// No description provided for @settingsDeleteDraftsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved drafts on this phone: {count}. They will be deleted, and this cannot be undone.'**
+  String settingsDeleteDraftsConfirm(String count);
+
+  /// No description provided for @settingsDraftsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved drafts deleted'**
+  String get settingsDraftsDeleted;
+
+  /// No description provided for @settingsNoDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no saved drafts on this phone.'**
+  String get settingsNoDrafts;
+
+  /// No description provided for @settingsDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete. Please try again.'**
+  String get settingsDeleteFailed;
+
+  /// No description provided for @settingsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get settingsDelete;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @settingsDeleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account, its history and everything saved on this phone'**
+  String get settingsDeleteAccountBody;
+
+  /// No description provided for @conversationsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search conversations...'**
+  String get conversationsSearch;
+
+  /// No description provided for @conversationsMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} messages'**
+  String conversationsMessages(String count);
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @draftsTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get draftsTemplates;
+
+  /// No description provided for @draftsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get draftsSaved;
+
+  /// No description provided for @draftsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one, fill in your details, then save or print it as an A4 PDF.'**
+  String get draftsIntro;
+
+  /// No description provided for @draftsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get draftsAll;
+
+  /// No description provided for @draftsCourt.
+  ///
+  /// In en, this message translates to:
+  /// **'Court'**
+  String get draftsCourt;
+
+  /// No description provided for @draftsLand.
+  ///
+  /// In en, this message translates to:
+  /// **'Land'**
+  String get draftsLand;
+
+  /// No description provided for @draftsNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal notice'**
+  String get draftsNotice;
+
+  /// No description provided for @draftsWorkConsumer.
+  ///
+  /// In en, this message translates to:
+  /// **'Work & consumer'**
+  String get draftsWorkConsumer;
+
+  /// No description provided for @draftsPolice.
+  ///
+  /// In en, this message translates to:
+  /// **'Police'**
+  String get draftsPolice;
+
+  /// No description provided for @draftsIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificates & ID'**
+  String get draftsIdentity;
+
+  /// No description provided for @draftsGoesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to: {office}'**
+  String draftsGoesTo(String office);
+
+  /// No description provided for @draftsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved drafts yet'**
+  String get draftsEmptyTitle;
+
+  /// No description provided for @draftsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts you save are kept on this phone. Start from a template.'**
+  String get draftsEmptyBody;
+
+  /// No description provided for @draftsBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a template'**
+  String get draftsBrowse;
+
+  /// No description provided for @draftsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your drafts could not be opened. Please try again.'**
+  String get draftsLoadFailed;
+
+  /// No description provided for @draftsReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get draftsReviewed;
+
+  /// No description provided for @draftsInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get draftsInProgress;
+
+  /// No description provided for @lawsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a section, Act or topic...'**
+  String get lawsSearch;
+
+  /// No description provided for @lawsResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sections'**
+  String lawsResults(String count);
+
+  /// No description provided for @lawsBestMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} best matches'**
+  String lawsBestMatches(String count);
+
+  /// No description provided for @lawsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get lawsAll;
+
+  /// No description provided for @lawsWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get lawsWork;
+
+  /// No description provided for @lawsCriminal.
+  ///
+  /// In en, this message translates to:
+  /// **'Criminal'**
+  String get lawsCriminal;
+
+  /// No description provided for @lawsConsumer.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumer'**
+  String get lawsConsumer;
+
+  /// No description provided for @lawsCyber.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyber'**
+  String get lawsCyber;
+
+  /// No description provided for @lawsLand.
+  ///
+  /// In en, this message translates to:
+  /// **'Land'**
+  String get lawsLand;
+
+  /// No description provided for @lawsFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get lawsFamily;
+
+  /// No description provided for @lawsRights.
+  ///
+  /// In en, this message translates to:
+  /// **'Rights'**
+  String get lawsRights;
+
+  /// No description provided for @lawsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No sections found'**
+  String get lawsEmptyTitle;
+
+  /// No description provided for @lawsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a simpler word, or choose another topic.'**
+  String get lawsEmptyBody;
+
+  /// No description provided for @offlineReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to use without internet'**
+  String get offlineReady;
+
+  /// No description provided for @offlineReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the law data...'**
+  String get offlineReading;
+
+  /// No description provided for @offlineProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'The law data could not be read'**
+  String get offlineProblem;
+
+  /// No description provided for @offlineReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can read laws, get basic answers and write drafts offline.'**
+  String get offlineReadyBody;
+
+  /// No description provided for @offlineProblemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please install the app again.'**
+  String get offlineProblemBody;
+
+  /// No description provided for @aboutDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a lawyer\'s advice or a government service. Talk to a lawyer before you take legal action.'**
+  String get aboutDisclaimer;
+
+  /// No description provided for @aboutLegalHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Lawyers and legal help'**
+  String get aboutLegalHelp;
+
+  /// No description provided for @draftDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes to this draft?'**
+  String get draftDiscardTitle;
+
+  /// No description provided for @draftDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you go back without saving, your changes will be lost.'**
+  String get draftDiscardBody;
+
+  /// No description provided for @draftDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes'**
+  String get draftDiscardConfirm;
+
+  /// No description provided for @draftDiscardCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get draftDiscardCancel;
 }
 
 class _AppLocalizationsDelegate
