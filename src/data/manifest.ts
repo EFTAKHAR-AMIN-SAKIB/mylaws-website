@@ -39,32 +39,33 @@ export const legalPackManifest: PackState = {
 
 /**
  * The APK offered on /download. Built with the release upload keystore and distributed as a direct
- * download from GitHub Releases (tag release-1.2.2) ahead of the Play Store release.
+ * download from GitHub Releases (tag release-1.2.3) ahead of the Play Store release.
  * The file is a GitHub Release asset, not part of the Vercel build, so a Git-triggered deployment
  * serves the same download as a CLI one. fileSizeBytes and sha256Checksum are checked against the
  * local build in release/<file> by tests/audit_regression.test.ts when it is present, and against
  * the downloaded asset by scripts/smoke_deployment.mjs.
  */
 export const androidReleaseManifest: AndroidReleaseManifest = {
-  version: '1.2.2',
-  versionCode: 6,
-  releaseDate: '2026-12-15',
+  version: '1.2.3',
+  versionCode: 7,
+  releaseDate: '2026-12-19',
   status: 'available',
   signing: 'release',
   distribution: 'direct_download_preview',
-  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.2/MyLaws-1.2.2-release.apk',
-  fileSizeBytes: 72487049,
-  sha256Checksum: '3f1c4f0c522a8f737e48defe7f87c640576670a70d18441a5b76531426dd5976',
+  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.3/MyLaws-1.2.3-release.apk',
+  fileSizeBytes: 72579820,
+  sha256Checksum: 'fa9898602a8efa1b67ac5ac6e6ec8a967ab6b4d10d39811945b55f23fba25d6b',
   minimumAndroidVersion: 'Android 8.0 (API level 26)',
   recommendedRam: 'Not yet measured on low-RAM phones',
   // Only devices this exact build was actually run on.
-  testedDevices: ['Xiaomi 24116RACCG, Android 16 (arm64): installed as an update over 1.2.1'],
+  testedDevices: ['Xiaomi 24116RACCG, Android 16 (arm64), Robi 4G: installed as an update over earlier builds; online answers, translation and drafts checked'],
   changeLog: [
-    'Smaller download: 69 MB instead of 98 MB, one file for every Android phone (ARM64 and ARMv7). Nothing removed: the on-device AI (Gemma 4 E2B Beta) still works offline.',
-    'Installs as an update over 1.2.1 and keeps your conversations, sign-in and downloaded AI model.',
-    'Law updates over the air: new law packs download in the background, are signature-checked, and the law pack bundled with the app stays as the fallback.',
-    'Calmer home screen and a softer chat box with a gentle focus glow.',
-    'New guidance and drafts: NID, e-passport, board certificate and mismatched details across documents.',
-    'Bundled law pack: 2026.12.06-tier14-official-text-pass5 (120 Acts, 1,753 provisions), matching the website.',
+    'Online answers work on mobile data again: the app now talks to www.mylaws.app. On some networks the old address never answered, so every question fell back to the offline answer after 35 seconds.',
+    'Show in Bangla / English translates the answer you are reading, in simpler everyday Bangla, instead of writing a new offline answer.',
+    'Without internet, greetings and "what can you do" get a short welcome instead of an unrelated law.',
+    'Drafts: 14 templates from one checked catalog (the same as the website), updated with the law pack; selected options are now readable and the preview always shows what you typed.',
+    'Saved conversations show when each answer came, with the date for older ones, instead of the current time.',
+    'A cleaner, calmer design across the app, settings and the drawer.',
+    'Installs as an update over 1.2.2 and keeps your conversations, sign-in and downloaded AI model.',
   ],
 };

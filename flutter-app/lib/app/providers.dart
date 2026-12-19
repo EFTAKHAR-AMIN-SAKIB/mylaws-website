@@ -172,7 +172,9 @@ class ChatMessage {
         'text': text,
         if (response != null) 'response': response!.toJson(),
         'isSuperseded': isSuperseded,
-        'timestamp': timestamp.toIso8601String(),
+        // UTC ("...Z"), so the saved time stays right if the phone's time zone changes. Older saves
+        // without the Z are read back as local time, as they were written.
+        'timestamp': timestamp.toUtc().toIso8601String(),
       };
 
   factory ChatMessage.fromJson(Map<String, dynamic> json) {

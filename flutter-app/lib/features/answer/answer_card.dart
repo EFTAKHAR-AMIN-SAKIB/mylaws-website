@@ -46,6 +46,10 @@ class AnswerCard extends StatefulWidget {
   /// The citizen's earlier messages in this conversation, oldest first; drafts are pre-filled from them.
   final List<String> userMessages;
 
+  /// When this answer arrived (saved with the conversation). Null only for a card that has no message
+  /// behind it; then it shows the current time.
+  final DateTime? timestamp;
+
   const AnswerCard({
     super.key,
     required this.response,
@@ -57,7 +61,44 @@ class AnswerCard extends StatefulWidget {
     this.onRegenerate,
     this.question,
     this.userMessages = const [],
+    this.timestamp,
   });
+
+  static const _monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  static const _monthsBn = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+
+  /// The time an answer arrived, in Bangladesh time (UTC+6) like the rest of the app: "4:09 PM" today,
+  /// "17 Dec, 4:09 PM" on another day, with the year when it is not this year. Bangla: "বিকাল 4:09".
+  static String formatTimestamp(DateTime at, {required bool bangla, DateTime? now}) {
+    const bd = Duration(hours: 6);
+    final t = at.toUtc().add(bd);
+    final today = (now ?? DateTime.now()).toUtc().add(bd);
+    final hour = t.hour;
+    final minute = t.minute.toString().padLeft(2, '0');
+    final displayHour = hour == 0 ? 12 : (hour > 12 ? hour - 12 : hour);
+    final String time;
+    if (bangla) {
+      final period = (hour >= 20 || hour < 4)
+          ? 'রাত'
+          : hour < 6
+              ? 'ভোর'
+              : hour < 12
+                  ? 'সকাল'
+                  : hour < 15
+                      ? 'দুপুর'
+                      : hour < 18
+                          ? 'বিকাল'
+                          : 'সন্ধ্যা';
+      time = '$period $displayHour:$minute';
+    } else {
+      time = '$displayHour:$minute ${hour >= 12 ? 'PM' : 'AM'}';
+    }
+    final sameDay = t.year == today.year && t.month == today.month && t.day == today.day;
+    if (sameDay) return time;
+    final month = (bangla ? _monthsBn : _monthsEn)[t.month - 1];
+    final year = t.year == today.year ? '' : ' ${t.year}';
+    return '${t.day} $month$year, $time';
+  }
 
   @override
   State<AnswerCard> createState() => _AnswerCardState();
@@ -271,33 +312,11 @@ class _AnswerCardState extends State<AnswerCard> {
 
   static String _toBanglaDigit(int num) => '$num';
 
-  String get _formattedTimestamp {
-    final now = DateTime.now().toUtc().add(const Duration(hours: 6));
-    final hour = now.hour;
-    final minute = now.minute.toString().padLeft(2, '0');
-    final isPm = hour >= 12;
-    final displayHour = hour == 0 ? 12 : (hour > 12 ? hour - 12 : hour);
-    if (_isBangla) {
-      String bnPeriod;
-      if (hour >= 20 || hour < 4) {
-        bnPeriod = 'রাত';
-      } else if (hour >= 4 && hour < 6) {
-        bnPeriod = 'ভোর';
-      } else if (hour >= 6 && hour < 12) {
-        bnPeriod = 'সকাল';
-      } else if (hour >= 12 && hour < 15) {
-        bnPeriod = 'দুপুর';
-      } else if (hour >= 15 && hour < 18) {
-        bnPeriod = 'বিকাল';
-      } else {
-        bnPeriod = 'সন্ধ্যা';
-      }
-      return '$bnPeriod $displayHour:$minute';
-    } else {
-      final period = isPm ? 'PM' : 'AM';
-      return '$displayHour:$minute $period';
-    }
-  }
+  String get _formattedTimestamp => formatDigits(
+        AnswerCard.formatTimestamp(widget.timestamp ?? DateTime.now(), bangla: _isBangla),
+        isBanglaText: _isBangla,
+        banglaNumerals: widget.banglaNumerals,
+      );
 
   String _cleanBrandName(String text) {
     return formatDigits(

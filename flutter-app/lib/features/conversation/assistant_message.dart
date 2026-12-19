@@ -46,6 +46,7 @@ class AssistantMessage extends ConsumerWidget {
         banglaNumerals: banglaNumerals,
         question: question,
         userMessages: [for (final t in history) if (t.role == 'user') t.content],
+        timestamp: message.timestamp,
         onRegenerate: (question ?? '').trim().isEmpty
             ? null
             : (toBangla) => ref.read(answerRegeneratorProvider).regenerate(
