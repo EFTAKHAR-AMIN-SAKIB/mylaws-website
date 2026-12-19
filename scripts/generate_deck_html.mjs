@@ -951,7 +951,7 @@ body {
       <div style="width: 1px; height: 44px; background: #E2DAC7;"></div>
       <div class="cover-meta-item">
         <div class="cover-meta-label">Live Web App</div>
-        <div class="cover-meta-val" style="color: #2563EB;">mylaws-bd.vercel.app</div>
+        <div class="cover-meta-val" style="color: #2563EB;">www.mylaws.app</div>
       </div>
     </div>
   </div>
@@ -1347,7 +1347,7 @@ body {
     <div class="traction-box">
       <div>
         <h3>Web App Is Live <span class="badge-live">Production</span></h3>
-        <div class="link-highlight">https://mylaws-bd.vercel.app</div>
+        <div class="link-highlight">https://www.mylaws.app</div>
         <ul class="traction-list">
           <li>Fully responsive bilingual legal consultation engine</li>
           <li>Live statutory library with search across 49 Acts</li>
@@ -1417,7 +1417,7 @@ body {
       <div style="width: 1px; height: 46px; background: rgba(159, 226, 157, 0.3);"></div>
       <div class="dark-item">
         <div class="dark-label">Live Web App</div>
-        <div class="dark-val" style="color: #9FE29D;">mylaws-bd.vercel.app</div>
+        <div class="dark-val" style="color: #9FE29D;">www.mylaws.app</div>
       </div>
     </div>
   </div>

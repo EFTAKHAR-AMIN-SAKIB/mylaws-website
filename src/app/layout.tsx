@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Anek_Bangla, Cinzel, Hind_Siliguri, Inter, Noto_Sans_Bengali, Noto_Serif_Bengali } from 'next/font/google';
 import React, { Suspense } from 'react';
 import './globals.css';
+import { SITE_URL } from '@/lib/siteUrl';
 import { AppProvider } from '@/components/AppContext';
 import { AuthProvider } from '@/components/AuthContext';
 import { AuthModal } from '@/components/AuthModal';
@@ -31,6 +32,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  // Every page names www.mylaws.app as its address, whichever host served it (canonical per route).
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: './' },
   title: 'MyLaws — Intelligent Legal Assistance for Every Citizen of Bangladesh',
   description:
     'Understand your rights, view verified statutory grounding, get clear action checklists, and prepare print-ready complaints and General Diary drafts.',

@@ -6,7 +6,7 @@ info:
     Canonical shared API contract for MyLaws Bangladesh legal-information and
     document-preparation assistant, serving both the website and Flutter mobile app.
 servers:
-  - url: https://mylaws-bd.vercel.app/api/v1
+  - url: https://www.mylaws.app/api/v1
     description: Production Backend
   - url: http://localhost:3000/api/v1
     description: Local Development Backend

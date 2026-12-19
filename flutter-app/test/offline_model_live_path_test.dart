@@ -108,6 +108,26 @@ void main() {
     expect(OfflineLegalInferenceEngine.isSmallTalk('hello my wallet was stolen yesterday at the bus stand'), false);
   });
 
+  test('chat the server treats as greeting or "what can you do" is small talk offline too', () {
+    // Seen on a phone (2026-12-19): these got the Arms Act and the Real Estate Act.
+    for (final q in [
+      'hello there', 'what can you do', 'i see, so what are you doing', 'Hi, how are you doing?',
+      'good morning', 'help', 'who are you?', 'আপনি কী করতে পারেন?', 'শুভ সকাল', 'apni ki korte paren',
+    ]) {
+      expect(OfflineLegalInferenceEngine.isSmallTalk(q), true, reason: q);
+    }
+    for (final q in [
+      'hello, my employer has not paid my salary for 3 months',
+      'my husband beats me every night and takes my money, what can you do for me',
+      'please help me, my landlord kept my advance money',
+      'what are your rights if the police arrest you',
+      'আমার জমি দখল করেছে, আপনি কী করতে পারেন?',
+      'হাই, আমার বেতন দিচ্ছে না',
+    ]) {
+      expect(OfflineLegalInferenceEngine.isSmallTalk(q), false, reason: q);
+    }
+  });
+
   test('a short follow-up is read with the previous question', () async {
     const first = 'আমার বাবা তার জমির কিছু অংশ আমাকে দিবে';
     const follow = 'কিন্তু আমার চাচা নিয়ে নিতে চাচ্ছে';

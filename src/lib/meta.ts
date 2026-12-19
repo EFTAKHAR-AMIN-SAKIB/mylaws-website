@@ -1,4 +1,5 @@
 import { provisions as corpusProvisions, type Procedure, type Provision } from '../data/legal';
+import { SITE_URL } from './siteUrl';
 import { procedureForModel, procedureGroundingText, proceduresForSources } from './procedures';
 import { toEnglishNum, DEFAULT_SUGGESTED_TOPICS } from './followup';
 import { findUngroundedClaims, provisionGroundingText } from './grounding';
@@ -176,7 +177,7 @@ function resolveProviderConfigs(): ProviderConfig[] {
           supportsJsonObjectFormat: false,
           supportsReasoningEffort: () => false,
           extraHeaders: {
-            'HTTP-Referer': 'https://mylaws-bd.vercel.app',
+            'HTTP-Referer': SITE_URL,
             'X-Title': 'MyLaws Bangladesh',
           },
         }

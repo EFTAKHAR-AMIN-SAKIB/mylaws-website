@@ -274,8 +274,42 @@ class OfflineLegalInferenceEngine {
 
   static bool isSmallTalk(String message) {
     final t = message.trim().replaceAll(RegExp(r'[?!.,।]+'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
-    return t.isNotEmpty && t.length <= 40 && _smallTalk.hasMatch(t);
+    if (t.isEmpty) return false;
+    if (t.length <= 40 && _smallTalk.hasMatch(t)) return true;
+    // The server's greeting and "what can you do" rules (src/lib/followup.ts), so the phone does not
+    // answer "hello there" or "what can you do" with an unrelated law.
+    final lower = t.toLowerCase();
+    if (_legalTerms.hasMatch(lower)) return false;
+    return _isGreeting(lower) || _isCapability(lower);
   }
+
+  /// Words that make a message a legal question even when it opens with "hi" (followup.ts).
+  static final RegExp _legalTerms = RegExp(
+      r'\b(?:lawyer|advocate|court|legal\s*aid|16699|arrest|bail|remand|wage\w*|salary|salaries|beton|land|jomi|'
+      r'stolen|theft|churi|cori|fraud|consumer|police|thana|gd|fir|murder|threat\w*|humki|assault|beating|'
+      r'bhoronposhon|denmohor|talaq)\b|'
+      r'আইনজীবী|উকিল|আদালত|লিগ্যাল এইড|১৬৬৯৯|গ্রেফতার|জামিন|রিমান্ড|বেতন|মজুরি|চাকরি|জমি|দখল|মারধর|হুমকি|চুরি|'
+      r'ছিনতাই|ওষুধ|ভোক্তা|খোরপোষ|দেনমোহর|তালাক|পুলিশ|থানা|জিডি|এজাহার|মামলা');
+
+  static final RegExp _greetingStart =
+      RegExp(r'^(?:hi|hello|hey|hiya|yo|salam|assalamu\s*alaikum|halo|হ্যালো|হাই|সালাম)(?:\s|$)');
+  static final RegExp _howAreYou = RegExp(
+      r'\b(?:how\s+are\s+(?:you|u)|how\s+do\s+you\s+do|how\s+is\s+it\s+going|hows\s+it\s+going|whats\s+up|'
+      r'good\s+(?:morning|afternoon|evening|night)|kemon\s+(?:achen|acho|achos|asen|aso)|ki\s+(?:khobor|obostha))\b|'
+      r'কেমন\s+(?:আছেন|আছো|আছিস)|কি\s+(?:খবর|অবস্থা)|কী\s+(?:খবর|অবস্থা)|শুভ\s+(?:সকাল|দুপুর|সন্ধ্যা|রাত্রি)');
+
+  static bool _isGreeting(String t) =>
+      _howAreYou.hasMatch(t) || (_greetingStart.hasMatch(t) && t.split(' ').length <= 7);
+
+  static final RegExp _capability = RegExp(
+      r'\b(?:what\s+can\s+you\s+(?:do|provide)|what\s+do\s+you\s+do|what\s+are\s+you|who\s+are\s+you|'
+      r'how\s+can\s+you\s+help|what\s+is\s+mylaws|tell\s+me\s+about\s+yourself|^help(?:\s+me)?$|'
+      r'what\s+are\s+your\s+(?:services|features|capabilities)|ki\s+korte\s+par(?:o|en)|ki\s+sahajjo|kaj\s+ki|apni\s+ke|tumi\s+ke)\b|'
+      r'^(?:সাহায্য|সহায়তা|সহায়তা)$|কী\s*করতে\s*পার|কি\s*করতে\s*পার|কীভাবে\s*সাহায্য|কিভাবে\s*সাহায্য|'
+      r'কাজ\s*(?:কী|কি)|তুমি\s+কে|আপনি\s+কে');
+
+  /// Short messages only: "my husband beats me, what can you do" is a legal question.
+  static bool _isCapability(String t) => t.split(' ').length <= 10 && _capability.hasMatch(t);
 
   static AnswerResponse _smallTalkAnswer(AnswerRequest request, bool isBangla) {
     final meaning = isBangla

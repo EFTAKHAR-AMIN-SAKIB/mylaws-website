@@ -96,6 +96,16 @@ function instructions(target: 'en' | 'bn'): string {
     'Translate faithfully: the same meaning, the same advice, the same order. Do not add, remove, explain or soften anything.',
     'Keep every number exactly as a number in digits: deadlines, amounts, section numbers, years and phone numbers (999, 16699, 16430...). Bangla digits are fine in Bangla.',
     'Keep the names of laws, offices and websites recognisable; use the official Bangla or English name where one exists.',
+    ...(target === 'bn'
+      ? [
+          // Seen 2026-12-19: faithful but stiff Bangla ("আঞ্চলিক এখতিয়ার", "আইনগত পরিশোধের সময়সীমা") and an
+          // English act name left inside a Bangla sentence.
+          'Write the Bangla a villager or a garment worker would say and understand: short sentences and everyday words, not word-for-word or office Bangla. Translate the meaning, not the English sentence structure.',
+          'Prefer common words: "মালিক" over "নিয়োগকর্তা", "জমা দিন" over "দাখিল করুন" or "উপস্থাপন করুন", "মামলা/অভিযোগ করুন" over "দায়ের করুন", "সময়সীমা" only with what it is for. Keep a legal term only when no everyday word says the same thing, and then you may add the everyday word in brackets.',
+          'Inside Bangla text write the law\'s Bangla name (for example "হস্তান্তরযোগ্য দলিল আইন, ১৮৮১" for the Negotiable Instruments Act 1881, "বাংলাদেশ শ্রম আইন, ২০০৬", "বাড়ি ভাড়া নিয়ন্ত্রণ আইন, ১৯৯১"), not the English name.',
+          'Simpler words must not change the meaning: keep every condition, deadline, amount, office and step, and do not leave out "only if", "within" or "up to".',
+        ]
+      : ['Use short, plain sentences a non-lawyer understands, with the same facts and conditions.']),
     'Keep markdown such as **bold** where it is.',
     'Reply with one JSON object that has exactly the same keys as the input. Lists must keep the same number of items in the same order.',
   ].join('\n');

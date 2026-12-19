@@ -106,12 +106,26 @@ export function isGdQuestion(text: string): boolean {
   );
 }
 
+// A landlord, tenant or rent: "টাকা ফেরত দিচ্ছে না" there is a rent-advance question, not a shop refund
+// (2026-12-19: "আমার বাড়িওয়ালা অগ্রিম টাকা ফেরত দিচ্ছে না" got the consumer checklist with medicine photos).
+const TENANCY_RE = new RegExp(
+  '\\b(?:landlord|landlady|tenant|tenancy|rent|rented|renting|advance\\s+rent|security\\s+deposit|bariwala|bariola|barioala|vara|bhara)\\b|বাড়িওয়ালা|বাড়িওয়ালী|বাড়ির\\s*মালিক|বাসার\\s*মালিক|বাড়ি\\s*ভাড়া|বাসা\\s*ভাড়া|ঘর\\s*ভাড়া|দোকান\\s*ভাড়া|ভাড়াটিয়া|ভাড়াটে|অগ্রিম\\s*ভাড়া|ভাড়ার\\s*অগ্রিম|জামানত'.normalize('NFC'),
+  'iu'
+);
+// Words that keep it a consumer matter even next to a rent word (a product, a shop, a delivery).
+const STRONG_CONSUMER_RE = new RegExp(
+  '\\b(?:consumer|mrp|overcharge\\w*|expired|expiry|fake|delivery|online\\s+shop|dncrp|underweight|short\\s*weight|short\\s*measure|products?)\\b|মেয়াদ\\s*(?:নেই|শেষ|পার)|ভোক্তা|অতিরিক্ত\\s*দাম|মেয়াদোত্তীর্ণ|ডেলিভারি|নকল|ভেজাল|ওজনে\\s*কম|পণ্য'.normalize('NFC'),
+  'iu'
+);
+
 export function isConsumerQuestion(text: string): boolean {
-  return (
+  const consumerWords =
     /\b(consumer|mrp|overcharge|expired|fake|refund|delivery|online\s+shop|fraud|cheating|dncrp|expiry|underweight|short\s*weight|short\s*measure)\b/i.test(text) ||
     /\bpast\s+(?:its|the)\s+(?:expiry\s+)?date\b|\bless\b[\w\s]{0,20}\bthan\s+(?:i|we)\s+paid\b/i.test(text) ||
-    /মে(?:য়|য়)াদ\s*(?:নেই|শেষ|পার)|ভোক্তা|অতিরিক্ত\s*দাম|মেয়াদোত্তীর্ণ|মেয়াদোত্তীর্ণ|ডেলিভারি|টাকা\s*ফেরত|নকল|ভেজাল|ওজনে\s*কম|পণ্য|প্রতারণা/u.test(text)
-  );
+    /মে(?:য়|য়)াদ\s*(?:নেই|শেষ|পার)|ভোক্তা|অতিরিক্ত\s*দাম|মেয়াদোত্তীর্ণ|মেয়াদোত্তীর্ণ|ডেলিভারি|টাকা\s*ফেরত|নকল|ভেজাল|ওজনে\s*কম|পণ্য|প্রতারণা/u.test(text);
+  if (!consumerWords) return false;
+  const t = text.normalize('NFC');
+  return !(TENANCY_RE.test(t) && !STRONG_CONSUMER_RE.test(t));
 }
 
 export function isAmbiguousOrVagueQuery(text: string): boolean {

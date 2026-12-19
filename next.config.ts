@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { CSP_REPORT_ONLY } from "./src/lib/csp";
 import { androidReleaseManifest } from "./src/data/manifest";
+import { LEGACY_HOSTS, SITE_URL } from "./src/lib/siteUrl";
 
 // Every APK file name the site has ever linked under /downloads, plus the current one.
 const apkUrl = androidReleaseManifest.apkUrl;
@@ -33,6 +34,14 @@ const nextConfig: NextConfig = {
     '/api/translate': ['./src/data/corpus/semantic_index.json'],
   },
   redirects: async () => [
+    // Pages on the old *.vercel.app alias go to www.mylaws.app. /api stays: app versions up to 1.2.2
+    // call it there, and the app's HTTP client does not follow a redirect for a POST.
+    ...LEGACY_HOSTS.map((host) => ({
+      source: "/:path((?!api(?:/|$)).*)",
+      has: [{ type: "host" as const, value: host }],
+      destination: `${SITE_URL}/:path`,
+      permanent: true,
+    })),
     {
       source: "/application",
       destination: "/download",

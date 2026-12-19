@@ -3,7 +3,12 @@ class AppConfig {
   /// The app uses the SAME backend as the website (one service for web and app):
   /// /api/answer, /api/user/sync, /api/user/history, /api/user/account, /api/sources.
   /// Override per build with --dart-define=API_BASE_URL=https://<preview>.vercel.app
-  static const String defaultApiBaseUrl = 'https://mylaws-bd.vercel.app';
+  ///
+  /// The production domain, not the *.vercel.app alias: on a Bangladeshi mobile network (Robi, 2026-12-19)
+  /// every request from the app to mylaws-bd.vercel.app hung for 40 s while the same deployment answered in
+  /// 0.5 s at www.mylaws.app, so every online question fell back to the offline pack. Use www: the apex
+  /// redirects (308), and a redirected POST costs a round trip.
+  static const String defaultApiBaseUrl = 'https://www.mylaws.app';
   static const String apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue: defaultApiBaseUrl,
