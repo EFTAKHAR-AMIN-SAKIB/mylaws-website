@@ -134,16 +134,16 @@ export interface ApplicationPageContent {
 
 export const applicationPageContent: ApplicationPageContent = {
   meta: {
-    statusPillBn: 'অ্যান্ড্রয়েড অ্যাপ · প্রিভিউ বিল্ড (ডিবাগ-স্বাক্ষরিত)',
-    statusPillEn: 'Android app · Preview build (debug-signed)',
+    statusPillBn: 'অ্যান্ড্রয়েড অ্যাপ · বেটা সংস্করণ (প্লে স্টোরে আসছে)',
+    statusPillEn: 'Android app · Beta build (Google Play coming soon)',
     headlineBn: 'আপনার আইনি অধিকার, এবার আপনার ফোনে।',
     headlineEn: 'Your legal rights, on your phone.',
     descriptionBn:
-      'অ্যাপের ভেতরেই ১১৫টি আইনের ১,৭৩৬টি বিধান আছে, তাই ইন্টারনেট ছাড়াও আইন খুঁজতে ও করণীয় জানতে পারবেন। ইন্টারনেট ও সাইন-ইন থাকলে উত্তর আসে ওয়েবসাইটের একই যাচাই করা সেবা থেকে। এটি পরীক্ষার জন্য প্রিভিউ বিল্ড, প্লে স্টোর রিলিজ নয়।',
+      'অ্যান্ড্রয়েডে অফলাইনেই ১১৫টি আইন ও ১,৭৩৬টি বিধান। গুগল প্লেতে চূড়ান্ত সংস্করণ আসার আগে আজই বেটা ব্যবহার করুন।',
     descriptionEn:
-      'The app carries 1,736 provisions from 115 Acts, so you can search the law and see next steps without internet. Online and signed in, answers come from the same checked service as this website. This is a preview build for testing, not a Play Store release.',
-    availabilityNoteBn: 'ওয়েবসাইট চালু আছে। অ্যান্ড্রয়েড অ্যাপের প্রিভিউ বিল্ড সরাসরি ডাউনলোড করা যায়।',
-    availabilityNoteEn: 'The website is live. A preview build of the Android app can be downloaded directly.',
+      '115 Acts and 1,736 provisions offline on Android. Try the beta now while the final release prepares for Google Play.',
+    availabilityNoteBn: 'ওয়েবসাইট চালু আছে। অ্যান্ড্রয়েড বেটা এখনই সরাসরি ডাউনলোড করা যায়, আর চূড়ান্ত সংস্করণ গুগল প্লে স্টোরে আসছে।',
+    availabilityNoteEn: 'The website is live. The Android beta is available for direct download now, with the final version coming soon on Google Play.',
     primaryCtaBn: 'অনলাইন সহকারী ব্যবহার করুন',
     primaryCtaEn: 'Use Online Assistant',
     secondaryCtaBn: 'উন্নয়ন অগ্রগতি ও ফিচারসমূহ',
@@ -156,7 +156,7 @@ export const applicationPageContent: ApplicationPageContent = {
       'লক্ষ্য: কম দামের ফোনে, দুর্বল নেটওয়ার্কেও যেন যে কেউ যাচাই করা আইনি তথ্য পান। কী তৈরি হয়েছে আর কী বাকি, নিচে সৎভাবে দেওয়া হলো।',
     subheadingEn:
       'The goal: anyone can get checked legal information on an everyday phone, even with a weak connection. Below is what is built and what is still left.',
-    estimatedPercentage: 75,
+    estimatedPercentage: 80,
     estimateNoteBn:
       'অফলাইন আইন খোঁজা ও নির্দেশিকা, অনলাইন উত্তর এবং খসড়া তৈরি কাজ করে। প্লে স্টোর রিলিজ, বাস্তব ফোনে পরীক্ষা এবং ফোনের ভেতরে এআই এখনো বাকি।',
     estimateNoteEn:
@@ -203,8 +203,8 @@ export const applicationPageContent: ApplicationPageContent = {
         id: 'play_store',
         titleBn: 'প্লে স্টোর রিলিজ',
         titleEn: 'Play Store release',
-        descriptionBn: 'রিলিজ কী (keystore) দিয়ে স্বাক্ষর করে গুগল প্লেতে প্রকাশ। এখনো হয়নি।',
-        descriptionEn: 'Signing with a release key and publishing on Google Play. Not done yet.',
+        descriptionBn: 'চূড়ান্ত পরিমার্জন ও পরীক্ষা শেষে গুগল প্লে স্টোরে প্রকাশ করা হবে। শীঘ্রই আসছে।',
+        descriptionEn: 'Final polish and testing before publishing on Google Play. Coming soon.',
         status: 'planned',
       },
     ],
@@ -339,9 +339,9 @@ export const applicationPageContent: ApplicationPageContent = {
         questionBn: 'এটি কি প্লে স্টোরের অ্যাপ? নিরাপদ কি?',
         questionEn: 'Is this the Play Store app? Is it safe to install?',
         answerBn:
-          'না। এটি পরীক্ষার জন্য প্রিভিউ বিল্ড, ডেভেলপমেন্ট (ডিবাগ) কী দিয়ে স্বাক্ষরিত, গুগল প্লেতে প্রকাশিত নয়। শুধু এই পেজ থেকে ডাউনলোড করুন এবং নিচের SHA-256 চেকসাম মিলিয়ে নিন। প্লে স্টোর রিলিজ এলে আলাদা করে জানানো হবে।',
+          'এটি গুগল প্লে স্টোরে চূড়ান্ত প্রকাশের আগে সরাসরি ডাউনলোডের জন্য একটি রিলিজ-স্বাক্ষরিত বেটা সংস্করণ। শুধু এই পেজ থেকে ডাউনলোড করুন এবং নিচের SHA-256 চেকসাম মিলিয়ে নিন। সম্পূর্ণ সংস্করণ শীঘ্রই গুগল প্লে স্টোরে আসছে।',
         answerEn:
-          'No. It is a preview build for testing, signed with a development (debug) key and not published on Google Play. Download it only from this page and compare the SHA-256 checksum below. A Play Store release will be announced separately.',
+          'This is a release-signed beta build offered for direct download ahead of our Google Play Store launch. Download it only from this page and compare the SHA-256 checksum below. The final version is coming soon on Google Play.',
       },
       {
         id: 'supported_phones',

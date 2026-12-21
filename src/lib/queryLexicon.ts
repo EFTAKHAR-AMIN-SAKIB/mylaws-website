@@ -323,7 +323,7 @@ const RULES: LexiconRule[] = [
   {
     concept: 'house-breaking',
     pattern: /\b(broke\s+into|break(?:ing|s)?\s+into|burglar\w*|housebreak\w*)\b|ঘরে\s*ঢুকে|সিঁধ|ghore\s*dhuk/i,
-    terms: 'house trespass house breaking theft dwelling penal code 447 448 380',
+    terms: 'house trespass house breaking theft dwelling penal code 447 448 457 380',
   },
   {
     concept: 'snatching / robbery',

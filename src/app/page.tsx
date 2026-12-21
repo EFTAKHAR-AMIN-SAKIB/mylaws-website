@@ -343,7 +343,7 @@ export default function HomePage() {
                     <span className="text-secondary-light/40">•</span>
                     <div className="flex items-center gap-1">
                       <CheckCircle2 className="h-3.5 w-3.5 text-accent-light shrink-0" />
-                      <span>{t('লগইন ছাড়া ব্যবহার্য', 'No Sign-up Needed')}</span>
+                      <span>{t('ফ্রি সাইন-ইন · ৩০ প্রশ্ন/দিন', 'Free · 30 Questions/Day')}</span>
                     </div>
                     <span className="text-secondary-light/40">•</span>
                     <Link href="/lawyers" className="flex items-center gap-1 text-accent-light hover:underline font-semibold">
@@ -881,8 +881,8 @@ export default function HomePage() {
 
             <p className="text-xs sm:text-sm md:text-base text-secondary-light font-hind max-w-2xl mx-auto leading-relaxed">
               {t(
-                'বাংলাদেশ কোডের ১,৭৩৬টি যাচাইকৃত ধারা এবং সরকারি ফরম্যাট অনুযায়ী প্রস্তুত খসড়া—সম্পূর্ণ বিনামূল্যে ও ১০০% ব্যক্তিগত গোপনীয়তায়। কোনো সাইন-আপ ছাড়াই শুরু করুন।',
-                'Verified against 1,736 Bangladesh Code sections with formal draft generation. Completely free, confidential, and instant without sign-up.'
+                'বাংলাদেশ কোডের ১,৭৩৬টি যাচাইকৃত ধারা এবং সরকারি ফরম্যাট অনুযায়ী প্রস্তুত খসড়া—সম্পূর্ণ বিনামূল্যে ও ব্যক্তিগত গোপনীয়তায়। ফ্রি সাইন-ইনে প্রতিদিন ৩০টি প্রশ্ন করুন।',
+                'Verified against 1,736 Bangladesh Code sections with formal draft generation. Free, private, and up to 30 AI questions a day with quick sign-in.'
               )}
             </p>
 
@@ -915,7 +915,7 @@ export default function HomePage() {
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-accent-light" />
-                {t('লগইন ছাড়া ব্যবহার্য', 'No Registration Needed')}
+                {t('বিনামূল্যে দিনে ৩০টি প্রশ্ন', '30 Free Questions Daily')}
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-accent-light" />

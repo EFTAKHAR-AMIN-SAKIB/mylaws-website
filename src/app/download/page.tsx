@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useApp } from '@/components/AppContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -11,9 +12,9 @@ import {
   MilestoneStatus,
 } from '@/data/applicationContent';
 import {
-  Smartphone,
   Sparkles,
   ArrowRight,
+  ArrowDown,
   ChevronDown,
   CheckCircle2,
   Clock,
@@ -26,15 +27,39 @@ import {
   Info,
   Download,
   Cpu,
-  AlertTriangle,
   Layers,
   Copy,
   Check,
   BookOpen,
-  Scale,
-  Zap,
 } from 'lucide-react';
-import { scrollBehavior } from '@/lib/motion';
+
+function GooglePlayMark({ className = 'h-6 w-6' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fill="#4285F4"
+        d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 0 1-.61-1.434V3.248c0-.55.224-1.064.609-1.434z"
+      />
+      <path
+        fill="#34A853"
+        d="M17.206 8.586L13.792 12l3.414 3.414 3.854-2.185c.78-.443.78-1.584 0-2.027l-3.854-2.616z"
+      />
+      <path
+        fill="#FBBC04"
+        d="M13.792 12L3.609 1.814c.49-.33 1.132-.396 1.71-.069l11.887 6.841L13.792 12z"
+      />
+      <path
+        fill="#EA4335"
+        d="M13.792 12l3.414 3.414-11.887 6.841c-.578.327-1.22.261-1.71-.069L13.792 12z"
+      />
+    </svg>
+  );
+}
 
 export default function ApplicationPage() {
   const { lang, t } = useApp();
@@ -77,14 +102,6 @@ export default function ApplicationPage() {
       setTimeout(() => setCopiedChecksum(false), 2200);
     } catch {
       // ignore
-    }
-  };
-
-  const scrollToProgress = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const el = document.getElementById('progress');
-    if (el) {
-      el.scrollIntoView({ behavior: scrollBehavior() });
     }
   };
 
@@ -173,154 +190,290 @@ export default function ApplicationPage() {
       <main className="flex-1 py-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-16 sm:space-y-20">
         
         {/* ========================================================================= */}
-        {/* SECTION 1: CENTERPIECE BETA APK DOWNLOAD & MOBILE SHOWCASE HERO           */}
+        {/* SECTION 1: CENTERPIECE BETA APK DOWNLOAD & PLAY STORE COMING SOON HERO    */}
         {/* ========================================================================= */}
-        <section aria-labelledby="hero-heading" className="relative max-w-3xl mx-auto space-y-8 pt-4 sm:pt-6 text-center">
-          
-          {/* Main Headline & Intro (Clean, confident, no small title above) */}
-          <div className="space-y-4 max-w-2xl mx-auto">
+        <section aria-labelledby="hero-heading" className="relative max-w-4xl mx-auto space-y-6 pt-4 sm:pt-6 text-center">
+
+          {/* Main Headline & Intro */}
+          <div className="space-y-4 max-w-[680px] mx-auto">
             <h1
               id="hero-heading"
-              className="font-anek font-extrabold text-3xl sm:text-5xl lg:text-6xl text-primary-light tracking-tight leading-[1.16]"
+              className={`font-anek font-bold text-4xl sm:text-5xl tracking-tight leading-tight text-balance ${
+                lang === 'bn'
+                  ? 'text-primary-light'
+                  : 'bg-gradient-to-r from-[#000000] to-[#574D42] bg-clip-text text-transparent pb-1'
+              }`}
             >
               {lang === 'bn' ? 'মাই লজ অ্যান্ড্রয়েড অ্যাপ' : 'MyLaws for Android'}
             </h1>
 
-            <p className="font-hind text-base sm:text-lg text-secondary-light leading-relaxed">
+            <p className="font-hind text-base sm:text-lg text-secondary-light leading-relaxed text-pretty">
               {lang === 'bn' ? content.meta.descriptionBn : content.meta.descriptionEn}
             </p>
           </div>
 
           {/* ========================================================================= */}
-          {/* CENTERPIECE BETA DOWNLOAD CARD (Clean, refined luxury legal vibe)         */}
+          {/* CENTERPIECE TWO-TRACK DOWNLOAD CARD                                       */}
           {/* ========================================================================= */}
-          <div className="relative rounded-3xl border border-accent-light/35 bg-surface-light p-6 sm:p-9 shadow-lg backdrop-blur-md space-y-6 transition-all duration-300">
-            {/* Subtle background warm ambient glow */}
-            <div className="absolute -top-20 -right-20 w-44 h-44 bg-accent-light/8 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-20 -left-20 w-44 h-44 bg-accent-gold/8 rounded-full blur-3xl pointer-events-none" />
+          <div className="rounded-3xl border border-[#DDD3C1] bg-surface-cardLight p-4 sm:p-8 shadow-[0_14px_40px_-14px_rgba(22,20,18,0.10),0_2px_6px_rgba(22,20,18,0.04)] text-left space-y-5 sm:space-y-6">
 
-            {/* App Identity Row */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 relative z-10">
-              <div className="h-11 w-11 rounded-2xl bg-accent-light/10 border border-accent-light/25 flex items-center justify-center text-accent-light shadow-2xs shrink-0">
-                <Smartphone className="h-5 w-5" />
+            {/* App Identity Header Row */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-border-light/80">
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-[#FAF7F1] border border-[#D8CBB5] shadow-sm p-2 flex items-center justify-center shrink-0">
+                  <Image
+                    src="/images/logo-icon.png"
+                    alt="MyLaws logo"
+                    width={48}
+                    height={48}
+                    className="h-full w-full object-contain"
+                    priority
+                  />
+                </div>
+                <div className="min-w-0 space-y-0.5">
+                  <h2 className="font-anek text-xl sm:text-2xl font-bold text-primary-light leading-snug">
+                    {t('মাই লজ অ্যান্ড্রয়েড অ্যাপ', 'MyLaws for Android')}
+                  </h2>
+                  <p className="font-hind text-sm text-secondary-light">
+                    {t('বাংলাদেশ আইনি সহকারী · অফলাইন ও অনলাইন', 'Bangladesh legal assistant · Offline and online')}
+                  </p>
+                </div>
               </div>
-              <div className="flex items-center gap-2 flex-wrap justify-center">
-                <h2 className="font-anek text-xl sm:text-2xl font-bold text-primary-light">
-                  {t('মাই লজ অ্যান্ড্রয়েড অ্যাপ', 'MyLaws for Android')}
-                </h2>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <span
                   data-testid="apk-channel-badge"
-                  className="rounded-full bg-amber-500/15 border border-amber-600/35 px-2.5 py-0.5 text-xs font-bold font-mono text-amber-900 uppercase tracking-wide"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F4EFE4] border border-[#D8C7A6] px-3 py-1 text-xs font-semibold font-mono text-[#5C4319]"
                 >
-                  {isDebugSigned
-                    ? t(`প্রিভিউ v${bnDigits(apk.version)} · ডিবাগ-স্বাক্ষরিত`, `Preview v${apk.version} · debug-signed`)
-                    : isDirectDownload
-                      ? t(`v${bnDigits(apk.version)} · রিলিজ-স্বাক্ষরিত`, `v${apk.version} · release-signed`)
-                      : `v${apk.version}`}
+                  <span className="h-2 w-2 rounded-full bg-[#2F7A4B] shrink-0" aria-hidden="true" />
+                  <span>
+                    {isDebugSigned
+                      ? t(`প্রিভিউ v${bnDigits(apk.version)} · ডিবাগ স্বাক্ষরিত`, `Preview v${apk.version} · Debug signed`)
+                      : isDirectDownload
+                        ? t(`বেটা v${bnDigits(apk.version)} · রিলিজ স্বাক্ষরিত`, `Beta v${apk.version} · Release signed`)
+                        : `v${apk.version}`}
+                  </span>
+                </span>
+                <span className="rounded-full bg-[#FBF9F5] border border-border-light px-3 py-1 text-xs font-medium text-secondary-light font-hind">
+                  {t('অ্যান্ড্রয়েড ৮.০+ · বিনামূল্যে', 'Android 8.0+ · Free')}
                 </span>
               </div>
             </div>
 
-            {/* What this build is, stated plainly */}
-            {(isDebugSigned || isDirectDownload) && (
-              <p
-                data-testid="apk-preview-notice"
-                className="font-hind text-xs sm:text-sm text-amber-950 bg-amber-50/80 border border-amber-300/80 rounded-xl px-4 py-3 leading-relaxed max-w-lg mx-auto relative z-10 text-left"
-              >
-                {isDebugSigned
-                  ? t(
-                      'এটি পরীক্ষার জন্য প্রিভিউ বিল্ড, ডেভেলপমেন্ট (ডিবাগ) কী দিয়ে স্বাক্ষরিত। এটি প্লে স্টোর রিলিজ নয়। ইনস্টলের সময় অ্যান্ড্রয়েড ব্রাউজার থেকে ইনস্টলের অনুমতি চাইবে। শুধু এই পেজ থেকে ডাউনলোড করুন এবং নিচের SHA-256 মিলিয়ে নিন।',
-                      'This is a preview build for testing, signed with a development (debug) key. It is not a Play Store release. Android will ask you to allow installs from your browser. Download it only from this page and compare the SHA-256 below.'
-                    )
-                  : t(
-                      'এটি রিলিজ কী দিয়ে স্বাক্ষরিত সরাসরি ডাউনলোড বিল্ড (প্লে স্টোরে প্রকাশের আগে)। আপনার ফোনে আগে থেকে ১.২.০ বা পুরোনো ডিবাগ প্রিভিউ ইনস্টল করা থাকলে, নতুনটি ইনস্টল করার আগে আগেরটি Uninstall করে নিন। শুধু এই পেজ থেকে ডাউনলোড করুন এবং নিচের SHA-256 মিলিয়ে নিন।',
-                      'This is a release-signed direct-download build (ahead of Play Store release). If you previously installed an older 1.2.0 debug preview, uninstall it first before installing this update. Download only from this page and verify the SHA-256 below.'
+            {/* Two-Track Release Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+              {/* Left Track: Available Now (Beta Direct APK) */}
+              <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#D4C3A3] bg-[#FAF7F1] p-4 sm:p-6">
+                <div className="space-y-2">
+                  <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#245B38] font-hind">
+                    <span className="h-2 w-2 rounded-full bg-[#2F7A4B] shrink-0" aria-hidden="true" />
+                    <span>{t('এখনই পাওয়া যাচ্ছে · বেটা এপিকে', 'Available now · Beta APK')}</span>
+                  </div>
+                  <h3 className="font-anek text-lg font-bold text-primary-light">
+                    {t('বেটা সংস্করণ ডাউনলোড করুন', 'Download the beta build')}
+                  </h3>
+                  <p className="font-hind text-sm text-secondary-light leading-relaxed text-pretty">
+                    {t(
+                      'সরাসরি এপিকে ডাউনলোড করে এখনই অফলাইন আইন খোঁজা, করণীয় চেকলিস্ট এবং অনলাইন আইনি সহায়তা ব্যবহার করুন।',
+                      'Get early access to the offline law library, guided checklists, and online answers through our direct APK build.'
                     )}
-              </p>
-            )}
+                  </p>
+                </div>
 
-            {/* Main Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1 relative z-10">
-              <a
-                href={apk.apkUrl || '#'}
-                download={apkFileName}
-                data-testid="apk-download"
-                className="glassy-action-btn bracket-btn group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-bold tracking-wider text-center shadow-lg hover:shadow-accent-light/20 transition-all cursor-pointer whitespace-nowrap w-full sm:w-auto"
-                title={isDebugSigned ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK') : t('অ্যান্ড্রয়েড এপিকে ডাউনলোড করুন', 'Download the Android APK')}
-              >
-                <Download className="h-4 sm:h-5 w-4 sm:w-5 text-accent-light group-hover:translate-y-0.5 transition-transform shrink-0" />
-                <span>{isDebugSigned ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK') : t('অ্যান্ড্রয়েড এপিকে ডাউনলোড করুন', 'Download Android APK')}</span>
-                {sizeLabel && (
-                  <span className="text-xs font-mono opacity-80 border-l border-white/20 pl-2 ml-1 shrink-0 hidden sm:inline">
-                    {sizeLabel}
-                  </span>
-                )}
-              </a>
+                <div className="space-y-3 pt-1">
+                  <a
+                    href={apk.apkUrl || '#'}
+                    download={apkFileName}
+                    data-testid="apk-download"
+                    className="group w-full flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-1 rounded-xl bg-[#161412] hover:bg-[#2C2722] active:scale-[0.98] text-[#FBF9F5] px-3.5 sm:px-4 py-3 text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light cursor-pointer"
+                    title={isDebugSigned ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK') : t('বেটা এপিকে ডাউনলোড করুন', 'Download Beta APK')}
+                  >
+                    <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                      <Download className="h-4 w-4 text-[#E8CF9C] group-hover:translate-y-0.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0" />
+                      <span>
+                        {isDebugSigned
+                          ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK')
+                          : t('বেটা এপিকে ডাউনলোড করুন', 'Download Beta APK')}
+                      </span>
+                    </span>
+                    {sizeLabel && (
+                      <span className="rounded-md bg-white/10 px-2 py-0.5 text-xs font-mono text-[#FBF9F5] shrink-0 whitespace-nowrap">
+                        {sizeLabel}
+                      </span>
+                    )}
+                  </a>
 
-              <Link
-                href="/ask"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-4 rounded-xl border border-border-light bg-surface-cardLight hover:bg-bg-light hover:border-accent-light text-secondary-light hover:text-primary-light text-xs sm:text-sm font-semibold transition-all shadow-2xs w-full sm:w-auto"
-              >
-                <span>{t('ওয়েব সহকারী চালু করুন', 'Try Web Assistant')}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+                  <div className="flex items-center justify-between gap-2 text-xs font-hind text-secondary-light">
+                    <span>{t('সরাসরি .apk · বিনামূল্যে', 'Direct .apk · Free')}</span>
+                    <a
+                      href="#about-build"
+                      className="inline-flex items-center gap-1 font-semibold text-accent-light hover:underline whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light rounded"
+                    >
+                      <span>{t('SHA-256 যাচাই', 'Verify SHA-256')}</span>
+                      <ArrowDown className="h-3 w-3 shrink-0" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Track: Coming Soon (Google Play Store) */}
+              <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border-light bg-surface-cardLight p-4 sm:p-6">
+                <div className="space-y-2">
+                  <div className="inline-flex items-center gap-2 text-xs font-semibold text-accent-light font-hind">
+                    <Clock className="h-3.5 w-3.5 shrink-0" />
+                    <span>{t('শীঘ্রই আসছে · চূড়ান্ত সংস্করণ', 'Coming soon · Final version')}</span>
+                  </div>
+                  <h3 className="font-anek text-lg font-bold text-primary-light">
+                    {t('গুগল প্লে স্টোর', 'Google Play Store')}
+                  </h3>
+                  <p className="font-hind text-sm text-secondary-light leading-relaxed text-pretty">
+                    {t(
+                      'চূড়ান্ত পরিমার্জন ও পরীক্ষা শেষে অটো আপডেটসহ সম্পূর্ণ সংস্করণটি গুগল প্লে স্টোরে প্রকাশ করা হবে।',
+                      'We are completing final polish and testing before launching the full version on Google Play with automatic updates.'
+                    )}
+                  </p>
+                </div>
+
+                <div className="space-y-3 pt-1">
+                  <div
+                    role="status"
+                    aria-label={t('গুগল প্লে স্টোরে শীঘ্রই আসছে', 'Coming soon on Google Play')}
+                    className="flex items-center justify-between gap-3 w-full px-4 py-2.5 rounded-xl border border-dashed border-[#D3C7B5] bg-[#FAF8F5] select-none"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <GooglePlayMark className="h-6 w-6 shrink-0" />
+                      <div className="min-w-0 leading-tight">
+                        <span className="block text-xs font-hind text-secondary-light">
+                          {t('শীঘ্রই আসছে', 'Coming soon on')}
+                        </span>
+                        <span className="block text-sm font-semibold text-primary-light font-anek">
+                          {t('গুগল প্লে স্টোরে', 'Google Play')}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="rounded-full bg-[#F4EFE4] border border-[#D8C7A6] px-2.5 py-0.5 text-xs font-semibold text-[#5C4319] shrink-0">
+                      {t('শীঘ্রই', 'Soon')}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 text-xs font-hind text-secondary-light">
+                    <span>{t('ইনস্টল ছাড়া ব্যবহার করতে চান?', 'Prefer no install?')}</span>
+                    <Link
+                      href="/ask"
+                      className="inline-flex items-center gap-1 font-semibold text-accent-light hover:underline whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light rounded"
+                    >
+                      <span>{t('ওয়েব সহকারী', 'Try Web Assistant')}</span>
+                      <ArrowRight className="h-3 w-3 shrink-0" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
             </div>
 
-            {/* Metadata Fine-Print */}
-            <p className="text-xs text-secondary-light/80 font-hind relative z-10">
-              {t('সরাসরি .apk · অ্যান্ড্রয়েড ৮.০+ · গুগল প্লে থেকে নয় · বিনামূল্যে', 'Direct .apk · Android 8.0+ · Not from Google Play · Free')}
-            </p>
+            {/* Calm Editorial Release & Upgrade Notice */}
+            {(isDebugSigned || isDirectDownload) && (
+              <div
+                data-testid="apk-preview-notice"
+                className="flex items-start gap-3 rounded-xl bg-[#FBF6EB] border border-[#E5D4B3] px-4 py-3 text-left"
+              >
+                <Info className="h-4 w-4 text-accent-light shrink-0 mt-0.5" />
+                <p className="font-hind text-xs sm:text-sm text-[#4A3B22] leading-relaxed text-pretty">
+                  {isDebugSigned
+                    ? t(
+                        'এটি পরীক্ষার জন্য প্রিভিউ বিল্ড, ডেভেলপমেন্ট (ডিবাগ) কী দিয়ে স্বাক্ষরিত। এটি প্লে স্টোর রিলিজ নয়। ইনস্টলের সময় অ্যান্ড্রয়েড ব্রাউজার থেকে ইনস্টলের অনুমতি চাইবে। শুধু এই পেজ থেকে ডাউনলোড করুন এবং নিচের SHA-256 মিলিয়ে নিন।',
+                        'This is a preview build for testing, signed with a development (debug) key. It is not a Play Store release. Android will ask you to allow installs from your browser. Download it only from this page and compare the SHA-256 below.'
+                      )
+                    : t(
+                        'এটি রিলিজ কী দিয়ে স্বাক্ষরিত সরাসরি ডাউনলোড বেটা বিল্ড (প্লে স্টোরে প্রকাশের আগে)। আপনার ফোনে আগে থেকে ১.২.০ বা পুরোনো ডিবাগ প্রিভিউ ইনস্টল করা থাকলে, নতুনটি ইনস্টল করার আগে আগেরটি Uninstall করে নিন। শুধু এই পেজ থেকে ডাউনলোড করুন এবং নিচের SHA-256 মিলিয়ে নিন।',
+                        'This is a release-signed direct download beta build ahead of our Play Store release. If you previously installed an older 1.2.0 debug preview, uninstall it first before installing this update. Download only from this page and verify the SHA-256 below.'
+                      )}
+                </p>
+              </div>
+            )}
 
-            {/* Feature pills: only what this build does */}
-            <div className="pt-2 border-t border-border-light/60 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs text-secondary-light font-hind relative z-10">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-cardLight border border-border-light/80">
-                <HardDrive className="h-3.5 w-3.5 text-accent-light shrink-0" />
-                <span className="font-medium text-primary-light">{t('অফলাইনে আইন খোঁজা', 'Offline law search')}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-cardLight border border-border-light/80">
-                <BookOpen className="h-3.5 w-3.5 text-accent-light shrink-0" />
-                <span className="font-medium text-primary-light">{t('১১৫টি আইন ও ১,৭৩৬ ধারা', '115 Acts & 1,736 sections')}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-cardLight border border-border-light/80">
-                <ShieldCheck className="h-3.5 w-3.5 text-accent-light shrink-0" />
-                <span className="font-medium text-primary-light">{t('উত্তর উৎস আইনের সাথে মেলানো', 'Answers checked against the law')}</span>
-              </span>
+            {/* Included Capabilities Strip */}
+            <div className="pt-4 border-t border-border-light/80 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-hind">
+              <div className="flex items-center gap-2.5 text-secondary-light">
+                <span className="h-8 w-8 rounded-lg bg-[#FAF7F1] border border-border-light flex items-center justify-center shrink-0">
+                  <HardDrive className="h-4 w-4 text-accent-light" />
+                </span>
+                <span className="font-medium text-primary-light">
+                  {t('অফলাইনে আইন খোঁজা', 'Offline law search')}
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5 text-secondary-light">
+                <span className="h-8 w-8 rounded-lg bg-[#FAF7F1] border border-border-light flex items-center justify-center shrink-0">
+                  <BookOpen className="h-4 w-4 text-accent-light" />
+                </span>
+                <span className="font-medium text-primary-light">
+                  {t('১১৫টি আইন ও ১,৭৩৬ ধারা', '115 Acts & 1,736 sections')}
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5 text-secondary-light">
+                <span className="h-8 w-8 rounded-lg bg-[#FAF7F1] border border-border-light flex items-center justify-center shrink-0">
+                  <ShieldCheck className="h-4 w-4 text-accent-light" />
+                </span>
+                <span className="font-medium text-primary-light">
+                  {t('উত্তর উৎস আইনের সাথে মেলানো', 'Answers checked against the law')}
+                </span>
+              </div>
             </div>
 
           </div>
 
-          {/* Quick Install Helper (Collapsible & Unobtrusive) */}
-          <details className="group max-w-2xl mx-auto rounded-2xl border border-border-light/80 bg-surface-light p-4 transition-all open:bg-surface-cardLight text-left shadow-2xs">
-            <summary className="flex items-center justify-between cursor-pointer list-none text-xs font-semibold text-secondary-light hover:text-primary-light select-none">
-              <span className="flex items-center gap-2">
-                <HelpCircle className="h-4 w-4 text-accent-light" />
-                <span>{t('কীভাবে এপিকে ইনস্টল করবেন? (সহজ ৩ ধাপ)', 'How to install the APK? (3 simple steps)')}</span>
+          {/* Quick Install Helper (Collapsible & Refined) */}
+          <details className="group max-w-4xl mx-auto rounded-2xl border border-[#DDD3C1] bg-surface-cardLight p-4 sm:p-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] text-left shadow-xs">
+            <summary className="flex items-center justify-between cursor-pointer list-none text-xs sm:text-sm font-semibold text-primary-light hover:text-accent-light transition-colors select-none">
+              <span className="flex items-center gap-2.5">
+                <HelpCircle className="h-4 w-4 text-accent-light shrink-0" />
+                <span>{t('কীভাবে বেটা এপিকে ইনস্টল করবেন? (সহজ ৩ ধাপ)', 'How to install the beta APK? (3 simple steps)')}</span>
               </span>
-              <ChevronDown className="h-4 w-4 text-secondary-light group-open:rotate-180 transition-transform shrink-0" />
+              <ChevronDown className="h-4 w-4 text-secondary-light group-open:rotate-180 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0" />
             </summary>
-            <div className="pt-3 mt-3 border-t border-border-light/50 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-secondary-light font-hind">
-              <div className="space-y-1">
-                <span className="font-bold text-primary-light block">
-                  {t('১. ডাউনলোড', '1. Download')}
+            <div className="pt-4 mt-4 border-t border-border-light/70 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-secondary-light font-hind">
+              <div className="flex items-start gap-3">
+                <span className="h-6 w-6 rounded-full bg-[#F4EFE4] border border-[#D8C7A6] text-[#5C4319] font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
+                  {t('১', '1')}
                 </span>
-                <p>
-                  {t(
-                    `উপরের বাটনে চাপলে প্রিভিউ এপিকে ফাইলটি${sizeLabel ? ` (${sizeLabel})` : ''} ডাউনলোড হবে।`,
-                    `Tap download above (preview APK${sizeLabel ? `, ${sizeLabel}` : ''}).`
-                  )}
-                </p>
+                <div className="space-y-1">
+                  <span className="font-semibold text-primary-light block">
+                    {t('ডাউনলোড', 'Download')}
+                  </span>
+                  <p className="text-xs leading-relaxed">
+                    {t(
+                      `উপরের বাটনে চাপলে বেটা এপিকে ফাইলটি${sizeLabel ? ` (${sizeLabel})` : ''} ডাউনলোড হবে।`,
+                      `Tap the button above to download the beta APK${sizeLabel ? ` (${sizeLabel})` : ''}.`
+                    )}
+                  </p>
+                </div>
               </div>
-              <div className="space-y-1">
-                <span className="font-bold text-primary-light block">
-                  {t('২. ফাইল খুলুন', '2. Open File')}
+              <div className="flex items-start gap-3">
+                <span className="h-6 w-6 rounded-full bg-[#F4EFE4] border border-[#D8C7A6] text-[#5C4319] font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
+                  {t('২', '2')}
                 </span>
-                <p>{t('নোটিফিকেশন বার বা Downloads ফোল্ডার থেকে ফাইলে চাপুন।', 'Open APK from notification or Downloads.')}</p>
+                <div className="space-y-1">
+                  <span className="font-semibold text-primary-light block">
+                    {t('ফাইল খুলুন', 'Open file')}
+                  </span>
+                  <p className="text-xs leading-relaxed">
+                    {t('নোটিফিকেশন বার বা Downloads ফোল্ডার থেকে ফাইলে চাপুন।', 'Open the APK from your notification bar or Downloads folder.')}
+                  </p>
+                </div>
               </div>
-              <div className="space-y-1">
-                <span className="font-bold text-primary-light block">
-                  {t('৩. ইন্সটল ও রান', '3. Install & Launch')}
+              <div className="flex items-start gap-3">
+                <span className="h-6 w-6 rounded-full bg-[#F4EFE4] border border-[#D8C7A6] text-[#5C4319] font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
+                  {t('৩', '3')}
                 </span>
-                <p>{t('ব্রাউজারের "Allow from this source" অন করে Install চাপুন।', 'Allow install if prompted, then launch offline!')}</p>
+                <div className="space-y-1">
+                  <span className="font-semibold text-primary-light block">
+                    {t('ইনস্টল ও চালু করুন', 'Install and launch')}
+                  </span>
+                  <p className="text-xs leading-relaxed">
+                    {t('ব্রাউজারের "Allow from this source" চালু করে Install চাপুন।', 'Allow installs from your browser if prompted, then launch MyLaws.')}
+                  </p>
+                </div>
               </div>
             </div>
           </details>
@@ -580,15 +733,21 @@ export default function ApplicationPage() {
         {/* SECTION 6: THIS BUILD — what it is, what was checked, how to verify it    */}
         {/* ========================================================================= */}
         {content.experimentalRelease.enabled && (
-          <section aria-labelledby="tech-details-heading" className="pt-4">
+          <section id="about-build" aria-labelledby="tech-details-heading" className="scroll-mt-24 pt-4">
             <details
               className="group border border-border-light/90 rounded-3xl bg-surface-light/80 p-5 sm:p-7 transition-all open:bg-surface-light open:shadow-sm"
               open
             >
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none select-none">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <div className="h-8 w-8 rounded-lg bg-accent-light/10 border border-accent-light/20 flex items-center justify-center text-accent-light shrink-0">
-                    <Smartphone className="h-4 w-4" />
+                  <div className="h-8 w-8 rounded-lg bg-[#FAF7F1] border border-[#D8CBB5] flex items-center justify-center shrink-0 p-1">
+                    <Image
+                      src="/images/logo-icon.png"
+                      alt="MyLaws"
+                      width={20}
+                      height={20}
+                      className="h-5 w-5 object-contain"
+                    />
                   </div>
                   <span
                     id="tech-details-heading"

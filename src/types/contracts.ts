@@ -92,6 +92,7 @@ export interface AnswerRequest {
   date?: string | null;
   requestedMode?: ExecutionMode;
   sourceVersion?: string;
+  isClarificationSubmission?: boolean;
 }
 
 export interface ChecklistStep {

@@ -5,6 +5,7 @@ import { useApp } from './AppContext';
 import type { ChecklistStep, DocumentType } from '@/types/contracts';
 import { toEnglishNum } from '@/lib/followup';
 import { detectDraftType } from '@/lib/drafts';
+import { SourceChipLabel } from './SourceChipLabel';
 import {
   CheckCircle2,
   Shield,
@@ -111,10 +112,10 @@ export function Checklist({
                         key={srcId}
                         type="button"
                         onClick={() => onOpenSource(srcId)}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-accent-light/10 text-accent-light border border-accent-light/20 hover:bg-accent-light hover:text-white transition-all font-cinzel font-medium tracking-wide cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-accent-light/10 text-accent-light border border-accent-light/20 hover:bg-accent-light hover:text-white transition-all font-hind font-semibold cursor-pointer"
                       >
-                        <Shield className="h-3 w-3" />
-                        <span>{srcId}</span>
+                        <Shield className="h-3 w-3 shrink-0" />
+                        <SourceChipLabel sid={srcId} lang={lang} />
                       </button>
                     ))}
 
@@ -294,11 +295,12 @@ export function Checklist({
                     {step.sourceIds?.map((srcId) => (
                       <button
                         key={srcId}
+                        type="button"
                         onClick={() => onOpenSource(srcId)}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-accent-light/10 dark:bg-accent-dark/15 text-accent-light dark:text-accent-dark border border-accent-light/20 dark:border-accent-dark/30 hover:underline font-cinzel font-medium tracking-wide cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-accent-light/10 dark:bg-accent-dark/15 text-accent-light dark:text-accent-dark border border-accent-light/20 dark:border-accent-dark/30 hover:underline font-hind font-semibold cursor-pointer"
                       >
-                        <Shield className="h-3 w-3" />
-                        <span>{srcId}</span>
+                        <Shield className="h-3 w-3 shrink-0" />
+                        <SourceChipLabel sid={srcId} lang={lang} />
                       </button>
                     ))}
 

@@ -166,6 +166,7 @@ export async function POST(req: NextRequest) {
       conversationHistory = [],
       location = null,
       date = null,
+      isClarificationSubmission = false,
     } = body as Partial<AnswerRequest>;
     const requestId = safeRequestId(rawRequestId);
 
@@ -367,7 +368,10 @@ export async function POST(req: NextRequest) {
     };
 
     // 1. Follow-up or new inquiry, topic-shift guard and retrieval (shared with the offline eval).
-    const plan = await planRetrieval(request.originalMessage, sanitizedHistory);
+    const isClarificationReply =
+      Boolean(isClarificationSubmission) ||
+      /^(?:Additional confirmed details:|অতিরিক্ত নিশ্চিত তথ্য:)/i.test(request.originalMessage);
+    const plan = await planRetrieval(request.originalMessage, sanitizedHistory, { isClarificationReply });
     const isFollowUp = plan.isFollowUp;
     const matches = plan.matches;
     const candidateProvisions = matches.map((m) => m.provision);
@@ -406,7 +410,7 @@ export async function POST(req: NextRequest) {
         ).slice(0, 7);
 
         const metaRes = await generateMetaVerifiedAnswer(
-          request.originalMessage,
+          plan.isClarificationReply ? plan.searchContext : request.originalMessage,
           modelContextProvisions,
           effectiveLanguage,
           caseHistory,

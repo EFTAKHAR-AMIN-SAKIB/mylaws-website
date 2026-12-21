@@ -900,9 +900,15 @@ export function searchVariant(text: string): string {
     res += ' theft stolen penal code 379 380 police';
   }
 
-  // Threats & Intimidation
-  if (/\b(threat|threatened|intimidation|extortion|chandabaji|humki|voy|marbe|murder|kill|assault|beating|mob|gang|riot)\b|হুমকি|ভীতি|চাঁদাবাজি|মেরে ফেলা|মারধর|দাঙ্গা|বেআইনি সমাবেশ/i.test(text)) {
-    res += ' intimidation threat extortion penal code 506 384 383 141 143';
+  // Threats & Intimidation (split so a plain threat retrieves s.506 instead of unrelated extortion/riot sections)
+  if (/\b(threat\w*|intimidation|humki|voy|marbe|murder|kill|assault|beating)\b|হুমকি|ভীতি|মেরে ফেলা|মারধর/i.test(text)) {
+    res += ' criminal intimidation threat penal code 506';
+  }
+  if (/\b(extortion|chandabaji)\b|চাঁদাবাজি/i.test(text)) {
+    res += ' extortion penal code 384 383';
+  }
+  if (/\b(mob|gang|riot)\b|দাঙ্গা|বেআইনি সমাবেশ/i.test(text)) {
+    res += ' unlawful assembly riot penal code 141 143';
   }
 
   // Police General Diary

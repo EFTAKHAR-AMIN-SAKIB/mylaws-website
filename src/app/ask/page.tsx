@@ -9,7 +9,8 @@ import { useAuth } from '@/components/AuthContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Checklist } from '@/components/Checklist';
-import { SourceDrawer, findProvision } from '@/components/SourceDrawer';
+import { SourceDrawer } from '@/components/SourceDrawer';
+import { SourceChipLabel } from '@/components/SourceChipLabel';
 import { OfficeModal } from '@/components/OfficeModal';
 import { QuotaExceededModal } from '@/components/QuotaExceededModal';
 import type {
@@ -23,7 +24,7 @@ import type {
 import type { SavedUserQuery } from '@/lib/userDb';
 import { detectInputLanguage } from '@/lib/text';
 import { detectDraftType, DRAFT_CATALOG } from '@/lib/drafts';
-import { fetchProvision, registerProvisions } from '@/lib/provisionClientCache';
+import { registerProvisions } from '@/lib/provisionClientCache';
 import { FormattedMessageText } from '@/components/FormattedMessageText';
 import { TypewriterText } from '@/components/TypewriterText';
 import { LegalReasoningIndicator } from '@/components/LegalReasoningIndicator';
@@ -83,46 +84,6 @@ import {
 } from 'lucide-react';
 import { scrollBehavior } from '@/lib/motion';
 import { extractDraftFacts } from '@/lib/draftFactExtractor';
-
-function getSourceLabel(sid: string, currentLang: 'en' | 'bn'): string {
-  const prov = findProvision(sid);
-  if (prov) {
-    const actName = currentLang === 'bn' ? prov.act.bn : prov.act.en;
-    const shortAct = actName.split(',')[0].split('(')[0].trim();
-    // "Section 379" reads as "ধারা 379" in Bangla (likewise article, rule, clause), shown after a dot.
-    const section =
-      currentLang === 'bn' && prov.section
-        ? prov.section
-            .replace(/^section\s*/i, 'ধারা ')
-            .replace(/^article\s*/i, 'অনুচ্ছেদ ')
-            .replace(/^rule\s*/i, 'বিধি ')
-            .replace(/^clause\s*/i, 'দফা ')
-        : prov.section;
-    return section ? `${shortAct} · ${section}` : shortAct;
-  }
-  return sid;
-}
-
-/**
- * A source chip's label: the act and section name, never the internal id ("penal-379"). When the section
- * did not arrive with the answer (saved chats, the demo answer) it is fetched from /api/sources; until then
- * the chip just says "law section".
- */
-function SourceChipLabel({ sid, lang }: { sid: string; lang: 'en' | 'bn' }) {
-  const known = Boolean(findProvision(sid));
-  const [, setLoaded] = useState(0);
-  useEffect(() => {
-    if (known) return;
-    let live = true;
-    fetchProvision(sid).then((p) => {
-      if (live && p) setLoaded((n) => n + 1);
-    });
-    return () => {
-      live = false;
-    };
-  }, [sid, known]);
-  return <span>{known ? getSourceLabel(sid, lang) : lang === 'bn' ? 'আইনি ধারা' : 'Law section'}</span>;
-}
 
 export interface ChatTurn {
   id: string;
@@ -678,7 +639,8 @@ function AskContent() {
   const handleAsk = async (
     customMessage?: string,
     additionalFacts: FactValue[] = [],
-    overrideLang?: 'bn' | 'en'
+    overrideLang?: 'bn' | 'en',
+    options?: { isClarificationSubmission?: boolean }
   ) => {
     const questionToAsk = customMessage || input;
     if (!questionToAsk.trim()) return;
@@ -758,6 +720,7 @@ function AskContent() {
         language: targetLang,
         facts: payloadFacts,
         conversationHistory: historyPayload,
+        ...(options?.isClarificationSubmission ? { isClarificationSubmission: true } : {}),
       };
 
       const res = await fetch('/api/answer', {
@@ -897,11 +860,22 @@ function AskContent() {
 
     if (answeredFacts.length === 0) return;
 
-    // Build human-friendly follow up clarification message
-    const answeredSummary = answeredFacts.map((f) => `${f.fieldId}: ${f.value}`).join(', ');
+    // Build human-friendly follow up clarification message using localized option labels
+    const questionByField = new Map(
+      (lastResult.clarificationQuestions || []).map((q) => [q.fieldId, q])
+    );
+    const answeredSummary = answeredFacts
+      .map((f) => {
+        const q = questionByField.get(f.fieldId);
+        const opt = q?.options?.find((o) => o.value === f.value);
+        if (opt) return t(opt.label.bn, opt.label.en);
+        return f.value;
+      })
+      .join(', ');
     const followUpMessage = `${t('অতিরিক্ত নিশ্চিত তথ্য: ', 'Additional confirmed details: ')}${answeredSummary}`;
 
-    handleAsk(followUpMessage, answeredFacts, lang);
+    setClarificationAnswers({});
+    handleAsk(followUpMessage, answeredFacts, lang, { isClarificationSubmission: true });
   };
 
   const handleGoToDraft = (docType: string, turnResult?: AnswerResult, stepContext?: string) => {

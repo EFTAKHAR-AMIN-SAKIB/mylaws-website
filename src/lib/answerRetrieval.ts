@@ -14,12 +14,20 @@ export type HybridMatches = Awaited<ReturnType<typeof retrieveHybrid>>;
 
 export interface RetrievalPlan {
   isFollowUp: boolean;
+  /** true when this message answers a clarifying question from the previous assistant turn */
+  isClarificationReply: boolean;
   /** true when a follow-up-looking message was judged to be a new legal area */
   topicShift: boolean;
   searchContext: string;
   matches: HybridMatches;
   /** procedures (roadmap 3.1) resting on the matched provisions; empty until procedures.json has entries */
   procedures: Procedure[];
+}
+
+const CLARIFICATION_MESSAGE_RE = /^(?:Additional confirmed details:|অতিরিক্ত নিশ্চিত তথ্য:)/iu;
+
+export function isClarificationMessage(message: string): boolean {
+  return CLARIFICATION_MESSAGE_RE.test(message.trim().normalize('NFC'));
 }
 
 // Built from NFC strings so composed and decomposed Bangla letters (য়) both match; test NFC text.
@@ -80,10 +88,10 @@ export function requestForPlan<T extends { conversationHistory?: ChatTurn[]; fac
  */
 export function requestForWorkflow<T extends { conversationHistory?: ChatTurn[]; facts?: unknown[] }>(
   request: T,
-  plan: Pick<RetrievalPlan, 'topicShift' | 'isFollowUp'>
+  plan: Pick<RetrievalPlan, 'topicShift' | 'isFollowUp'> & { isClarificationReply?: boolean }
 ): T {
   const base = requestForPlan(request, plan);
-  return plan.isFollowUp ? base : { ...base, conversationHistory: [] };
+  return plan.isFollowUp || plan.isClarificationReply ? base : { ...base, conversationHistory: [] };
 }
 
 /**
@@ -136,8 +144,33 @@ export function expandSearchQuery(text: string): string {
   return isPoliceRefusalText(text) ? `${text} ${POLICE_REFUSAL_EXPANSION}` : text;
 }
 
-export async function planRetrieval(originalMessage: string, history: ChatTurn[]): Promise<RetrievalPlan> {
+export async function planRetrieval(
+  originalMessage: string,
+  history: ChatTurn[],
+  options?: { isClarificationReply?: boolean }
+): Promise<RetrievalPlan> {
   const message = originalMessage.trim();
+  const isClarificationReply =
+    history.length > 0 && (Boolean(options?.isClarificationReply) || isClarificationMessage(message));
+  if (isClarificationReply) {
+    const prevQueries = history
+      .filter((m) => m.role === 'user')
+      .map((m) => m.content)
+      .slice(-2)
+      .join(' ');
+    const searchContext = prevQueries ? `${prevQueries} ${message}` : message;
+    const matches = await retrieveHybrid(expandSearchQuery(searchContext), 5);
+    const procedures = retrieveProcedures(searchContext, matches.map((m) => m.provision));
+    return {
+      isFollowUp: false,
+      isClarificationReply: true,
+      topicShift: false,
+      searchContext,
+      matches,
+      procedures,
+    };
+  }
+
   const isPrimary = isPrimaryLegalInquiry(message);
   let isFollowUp = !isPrimary && isFollowUpQuery(message, history.length);
   let topicShift = false;
@@ -189,5 +222,5 @@ export async function planRetrieval(originalMessage: string, history: ChatTurn[]
   }
   if (!matches) matches = await retrieveHybrid(expandSearchQuery(searchContext), 5);
   const procedures = retrieveProcedures(searchContext, matches.map((m) => m.provision));
-  return { isFollowUp, topicShift, searchContext, matches, procedures };
+  return { isFollowUp, isClarificationReply: false, topicShift, searchContext, matches, procedures };
 }
