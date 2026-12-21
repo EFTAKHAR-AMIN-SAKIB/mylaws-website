@@ -1,7 +1,7 @@
 import type { OfficeRecord } from '@/types/contracts';
 
 export interface OfficeDetail extends OfficeRecord {
-  category: 'legal_aid' | 'labour' | 'police' | 'consumer';
+  category: 'legal_aid' | 'labour' | 'police' | 'consumer' | 'women_children';
   portalUrl?: string;
   notes: { en: string; bn: string };
 }
@@ -78,11 +78,30 @@ export const dncrpOffice: OfficeDetail = {
   },
 };
 
+export const womenChildHelpline: OfficeDetail = {
+  id: 'bd-women-child-helpline',
+  name: 'নারী ও শিশু নির্যাতন প্রতিরোধে ন্যাশনাল হেল্পলাইন সেন্টার / National Helpline Centre for Violence Against Women and Children',
+  category: 'women_children',
+  phone: '109',
+  address: 'মহিলা ও শিশু বিষয়ক মন্ত্রণালয় (Ministry of Women and Children Affairs), ঢাকা',
+  territory: 'Bangladesh (nationwide, toll-free)',
+  issueScope: 'Domestic violence, dowry violence, abuse of women and children: counselling and referral to police, shelter, medical and legal help',
+  portalUrl: 'https://mowca.gov.bd/',
+  sourceIds: [],
+  verificationDate: '2026-12-21',
+  status: 'authoritative',
+  notes: {
+    en: 'Toll-free helpline for violence against women and children: 109 (Ministry of Women and Children Affairs). It gives counselling and connects callers to police, shelter, medical and legal help.',
+    bn: 'নারী ও শিশু নির্যাতন প্রতিরোধে টোল-ফ্রি হেল্পলাইন: ১০৯ (মহিলা ও শিশু বিষয়ক মন্ত্রণালয়)। পরামর্শ দেয় এবং পুলিশ, আশ্রয়, চিকিৎসা ও আইনি সহায়তার সাথে যোগাযোগ করিয়ে দেয়।',
+  },
+};
+
 export const verifiedOffices: OfficeDetail[] = [
   nationalLegalAid,
   difeOffice,
   policeGdOffice,
   dncrpOffice,
+  womenChildHelpline,
 ];
 
 export function findOffice(id: string): OfficeDetail | undefined {
@@ -95,6 +114,7 @@ const OFFICE_FORUM_WORDS: Record<string, RegExp> = {
   [difeOffice.id]: /\bDIFE\b|কলকারখানা|পরিদর্শন অধিদপ্তর|labou?r inspector|শ্রম পরিদর্শক/iu,
   [policeGdOffice.id]: /থানা|পুলিশ|জিডি|এজাহার|\bpolice\b|\bGD\b|\bFIR\b|\bOC\b/iu,
   [dncrpOffice.id]: /\bDNCRP\b|ভোক্তা|consumer protection|consumer rights/iu,
+  [womenChildHelpline.id]: /\b109\b|১০৯|নারী ও শিশু নির্যাতন প্রতিরোধ|violence against women/iu,
 };
 
 /**

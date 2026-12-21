@@ -40,14 +40,15 @@ import {
 export default function DraftsPage() {
   const { lang, t } = useApp();
 
-  const [docType, setDocType] = useState<DocumentType>('domestic_violence');
+  // A first visit opens on the template list (the general diary underneath), not on one sensitive form.
+  const [docType, setDocType] = useState<DocumentType>('gd');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [isTemplateSelectorOpen, setIsTemplateSelectorOpen] = useState(false);
+  const [isTemplateSelectorOpen, setIsTemplateSelectorOpen] = useState(true);
   const [formData, setFormData] = useState<Record<string, string>>({
     name: '',
     contact: '',
     address: '',
-    recipient: getDefaultRecipient('domestic_violence'),
+    recipient: getDefaultRecipient('gd'),
     respondent: '',
     place: '',
     date: '',
@@ -83,6 +84,7 @@ export default function DraftsPage() {
         const parsed = JSON.parse(stored);
         if (parsed.type && DRAFT_CATALOG.some((d) => d.id === parsed.type)) {
           setDocType(parsed.type);
+          setIsTemplateSelectorOpen(false);
           setFormData((prev) => ({
             ...prev,
             recipient: getDefaultRecipient(parsed.type),

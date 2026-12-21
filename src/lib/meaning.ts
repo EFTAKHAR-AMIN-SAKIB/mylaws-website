@@ -19,7 +19,8 @@ export type MeaningProblemKind =
   | 'off_topic_source'
   | 'number_misuse'
   | 'repetition'
-  | 'wrong_language';
+  | 'wrong_language'
+  | 'inheritance_share';
 
 export interface MeaningProblem {
   kind: MeaningProblemKind;
@@ -443,6 +444,31 @@ function checkLanguage(text: string, language: 'en' | 'bn'): MeaningProblem[] {
   return [];
 }
 
+// An inheritance question, and a sentence that gives one heir's share against another's.
+const INHERITANCE_Q = /\b(?:inherit\w*|heirs?|succession|faraid|faraiz|estate|warish\w*|uttoradhikar)\b|উত্তরাধিকার|ওয়ারিশ|ফারায়েজ|ফারাইজ|সম্পত্তি\s*(?:ভাগ|বণ্টন|বন্টন)|মিরাস/iu;
+const HEIR_WORD = /\b(?:sons?|daughters?|brothers?|sisters?|wife|wives|husband|widow\w*|mother|father|heirs?)\b|ছেলে|মেয়ে|পুত্র|কন্যা|ভাই|বোন|স্ত্রী|স্বামী|বিধবা|মা\b|বাবা|পিতা|মাতা/iu;
+const SHARE_WORD = /\b(?:equal(?:ly)?|twice|double|half|one[-\s](?:third|quarter|eighth|sixth)|a\s+(?:third|quarter|sixth|eighth)|\d+\s*\/\s*\d+)\b|সমান|দ্বিগুণ|দুই\s*গুণ|অর্ধেক|এক[-\s]?তৃতীয়াংশ|চতুর্থাংশ|অষ্টমাংশ|ষষ্ঠাংশ|দুই\s*ভাগের\s*এক|ভাগের\s*এক/iu;
+
+/**
+ * Shares between heirs are worked out from the whole family and from personal law; the corpus states no
+ * share table. A sentence that sets one heir's share against another's is rejected unless a cited source
+ * says the same (audit 2026-12-21: an answer said a sister gets as much as two brothers, the reverse of
+ * the rule).
+ */
+function checkInheritanceShares(sentences: string[], question: string, history: string[], sources: MeaningSource[]): MeaningProblem[] {
+  if (![question, ...history].some((t) => INHERITANCE_Q.test(t))) return [];
+  const sourceText = sources.map((s) => normalizeMeaningText(s.text)).join(' ');
+  const out: MeaningProblem[] = [];
+  for (const sentence of sentences) {
+    if (!HEIR_WORD.test(sentence)) continue;
+    const share = sentence.match(SHARE_WORD);
+    if (!share) continue;
+    if (sourceText.toLowerCase().includes(share[0].toLowerCase())) continue;
+    out.push({ kind: 'inheritance_share', detail: sentence.trim().slice(0, 160) });
+  }
+  return out;
+}
+
 /**
  * Every meaning problem found in `answer`. An empty list means none of the rule checks objected; it is
  * not proof that the answer is right (online, a second model call judges it as well).
@@ -464,6 +490,7 @@ export function findMeaningProblems(input: MeaningInput): MeaningProblem[] {
       detail: `${id} is about a different problem`,
     })),
     ...checkNumbers(answer, input.sources, [question, ...history]),
+    ...checkInheritanceShares(sentences, question, history, input.sources),
   ];
   return problems;
 }

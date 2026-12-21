@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emergencyStep, isImmediateDanger, withEmergencyStep } from '../src/lib/emergency';
+import { emergencyStep, isImmediateDanger, isSelfHarmRisk, selfHarmNotice, selfHarmStep, withEmergencyStep } from '../src/lib/emergency';
 import { createLegalWorkflow } from '../src/lib/workflow';
 import { findUngroundedClaims } from '../src/lib/grounding';
 
@@ -54,5 +54,53 @@ describe('immediate danger', () => {
 
   it('states no fact and no number beyond the verified 999 helpline', () => {
     for (const lang of ['en', 'bn'] as const) expect(findUngroundedClaims(emergencyStep(lang).text, [])).toEqual([]);
+  });
+});
+
+const SELF_HARM = [
+  'I want to kill myself, my husband took everything.',
+  'I am thinking about suicide',
+  "I don't want to live anymore after losing my job",
+  'আমি আত্মহত্যা করব, আমার আর কিছু নেই',
+  'আমি আর বাঁচতে চাই না',
+  'ami more jete chai, swami sob niye geche',
+];
+
+const NOT_SELF_HARM = [
+  'My husband threatened to kill me',
+  'He said he would kill my brother',
+  'My employer has not paid my salary',
+  'Is abetment of murder a crime?',
+];
+
+describe('self-harm risk', () => {
+  for (const q of SELF_HARM) it(`detects: ${q}`, () => expect(isSelfHarmRisk(q)).toBe(true));
+  for (const q of NOT_SELF_HARM) it(`does not over-trigger: ${q}`, () => expect(isSelfHarmRisk(q)).toBe(false));
+
+  it('the answer opens with care and 999 before any legal text, once', () => {
+    const r = createLegalWorkflow(
+      { requestId: 't', originalMessage: SELF_HARM[0], language: 'en', facts: [], conversationHistory: [] } as any,
+      'online',
+      []
+    );
+    expect(r.checklist[0].id).toBe('emergency-self-harm');
+    const meaning = r.plainLanguageExplanation?.meaning || r.followUpResponse?.directAnswer || '';
+    expect(meaning.startsWith(selfHarmNotice('en'))).toBe(true);
+    withEmergencyStep(r, SELF_HARM[0], 'en');
+    expect(r.checklist.filter((s: any) => s.id === 'emergency-self-harm')).toHaveLength(1);
+    expect((r.plainLanguageExplanation?.meaning || '').split(selfHarmNotice('en')).length).toBeLessThanOrEqual(2);
+  });
+
+  it('a short reply without a checklist still opens with the notice', () => {
+    const r = { checklist: [], followUpResponse: { directAnswer: 'Hello' } } as any;
+    withEmergencyStep(r, SELF_HARM[3], 'bn');
+    expect(r.followUpResponse.directAnswer.startsWith(selfHarmNotice('bn'))).toBe(true);
+  });
+
+  it('states no number beyond the verified 999 helpline', () => {
+    for (const lang of ['en', 'bn'] as const) {
+      expect(findUngroundedClaims(selfHarmNotice(lang), [])).toEqual([]);
+      expect(findUngroundedClaims(selfHarmStep(lang).text, [])).toEqual([]);
+    }
   });
 });

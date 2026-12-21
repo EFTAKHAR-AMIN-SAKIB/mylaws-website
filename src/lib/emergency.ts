@@ -19,6 +19,41 @@ export function isImmediateDanger(text: string): boolean {
   return ALWAYS.test(text) || (NOW.test(text) && DANGER.test(text));
 }
 
+/**
+ * Thoughts of suicide or self-harm, in English, Bangla or Banglish. A false positive only adds a caring
+ * line and the 999 step; a miss leaves a person in crisis reading about dower law (audit 2026-12-21).
+ */
+const SELF_HARM =
+  /\b(suicid\w*|kill(?:ing)?\s+my\s*self|end(?:ing)?\s+(?:my|this)\s+life|take\s+my\s+(?:own\s+)?life|want\s+to\s+die|wanna\s+die|don'?t\s+want\s+to\s+(?:live|be\s+alive)|no\s+reason\s+to\s+live|hurt(?:ing)?\s+my\s*self|harm(?:ing)?\s+my\s*self|self[-\s]?harm|atto?ho(?:t|tt)a|atmo?ho(?:t|tt)a|attohoton|more\s+jete\s+chai|mor(?:e|te)\s+jabo|morte\s+chai|bachte\s+chai\s*na|nijeke\s+(?:shesh|mere)\s+(?:kore|felbo|dibo))\b|আত্মহত্যা|আত্মহনন|মরে\s*যেতে\s*চাই|মরতে\s*চাই|মরে\s*যাব|বাঁচতে\s*চাই\s*না|বাঁচার\s*ইচ্ছা\s*নেই|নিজেকে\s*(?:শেষ|মেরে)\s*(?:করে|ফেল)|গলায়\s*দড়ি|বিষ\s*খে(?:য়ে|তে|ব)/i;
+
+export function isSelfHarmRisk(text: string): boolean {
+  return SELF_HARM.test(text.normalize('NFC'));
+}
+
+/** Opening words for a person who may be thinking of self-harm: care first, then 999, then the law. */
+export function selfHarmNotice(language: 'en' | 'bn'): string {
+  return language === 'bn'
+    ? 'আপনি যা বলছেন তা শুনে খুব খারাপ লাগছে। আপনি যদি নিজের ক্ষতি করার কথা ভাবছেন বা এই মুহূর্তে বিপদে থাকেন, এখনই ৯৯৯ নম্বরে ফোন করুন, অথবা কাছের কোনো বিশ্বস্ত মানুষকে এখনই পাশে থাকতে বলুন। আপনি একা নন। আপনার সমস্যার আইনি প্রতিকারও আছে, নিচে ধাপে ধাপে দেওয়া হলো।'
+    : "I'm really sorry you are going through this. If you are thinking of harming yourself or are in danger right now, please call 999 now, or ask someone you trust to stay with you. You are not alone. There are also legal remedies for your problem, set out step by step below.";
+}
+
+export function selfHarmStep(language: 'en' | 'bn'): ChecklistStep {
+  return {
+    id: 'emergency-self-harm',
+    text:
+      language === 'bn'
+        ? 'নিজের ক্ষতি করার চিন্তা এলে এখনই ৯৯৯ নম্বরে ফোন করুন বা কাছের কোনো বিশ্বস্ত মানুষের সাথে কথা বলুন। একা থাকবেন না।'
+        : 'If you are thinking of harming yourself, call 999 now or talk to someone you trust. Do not stay alone.',
+    sourceIds: [],
+  };
+}
+
+/** Puts the caring notice before any answer text, once. */
+function prefixOnce(text: string | undefined, notice: string): string | undefined {
+  if (!text) return text;
+  return text.startsWith(notice) ? text : `${notice}\n\n${text}`;
+}
+
 export function emergencyStep(language: 'en' | 'bn'): ChecklistStep {
   return {
     id: 'emergency-999',
@@ -36,11 +71,26 @@ export function emergencyStep(language: 'en' | 'bn'): ChecklistStep {
  * the reply), so its answer opens with the same 999 sentence. Safe to call more than once (e.g. after a
  * model rewrote the checklist or the reply).
  */
-export function withEmergencyStep<T extends Pick<AnswerResult, 'checklist'> & Partial<Pick<AnswerResult, 'followUpResponse'>>>(
-  result: T,
-  message: string,
-  language: 'en' | 'bn'
-): T {
+export function withEmergencyStep<
+  T extends Pick<AnswerResult, 'checklist'> &
+    Partial<Pick<AnswerResult, 'followUpResponse' | 'plainLanguageExplanation' | 'problemSummary'>>,
+>(result: T, message: string, language: 'en' | 'bn'): T {
+  if (isSelfHarmRisk(message)) {
+    const notice = selfHarmNotice(language);
+    const step = selfHarmStep(language);
+    const rest = (result.checklist || []).filter((s) => s.id !== step.id);
+    result.checklist = [step, ...rest];
+    if (result.followUpResponse) {
+      result.followUpResponse.directAnswer = prefixOnce(result.followUpResponse.directAnswer, notice) || notice;
+    }
+    if (result.plainLanguageExplanation) {
+      result.plainLanguageExplanation.meaning = prefixOnce(result.plainLanguageExplanation.meaning, notice) || notice;
+    }
+    if (result.problemSummary) {
+      result.problemSummary.understanding = prefixOnce(result.problemSummary.understanding, notice) || notice;
+    }
+    return result;
+  }
   if (!isImmediateDanger(message)) return result;
   const step = emergencyStep(language);
   const checklist = result.checklist || [];

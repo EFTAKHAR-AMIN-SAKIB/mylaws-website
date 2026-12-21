@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useApp } from './AppContext';
 import { BrandLogo } from './BrandLogo';
 import { Scale, ShieldCheck, ExternalLink, AlertTriangle } from 'lucide-react';
+import { CORPUS } from '@/data/corpusStats';
 
 export function Footer() {
   const { t } = useApp();
@@ -26,8 +27,8 @@ export function Footer() {
               <ShieldCheck className="h-3.5 w-3.5" />
               <span className="font-hind">
                 {t(
-                  'উৎস নিরীক্ষা: ডিসেম্বর ২০২৬ · ১১৫টি আইনের ১,৭৩৬টি যাচাইকৃত বিধান ও ১০টি প্রমিত খসড়া',
-                  'Corpus verified: December 2026 · 1,736 provisions across 115 statutes & 10 statutory drafts'
+                  'উৎস নিরীক্ষা: ডিসেম্বর ২০২৬ · ' + CORPUS.actsBn + 'টি আইনের ' + CORPUS.provisionsBn + 'টি যাচাইকৃত বিধান এবং খসড়া টেমপ্লেট',
+                  'Corpus verified: December 2026 · ' + CORPUS.provisionsEn + ' provisions across ' + CORPUS.actsEn + ' statutes, plus draft templates'
                 )}
               </span>
             </div>

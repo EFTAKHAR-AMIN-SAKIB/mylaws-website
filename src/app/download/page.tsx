@@ -32,6 +32,7 @@ import {
   Check,
   BookOpen,
 } from 'lucide-react';
+import { CORPUS } from '@/data/corpusStats';
 
 function GooglePlayMark({ className = 'h-6 w-6' }: { className?: string }) {
   return (
@@ -408,7 +409,7 @@ export default function ApplicationPage() {
                   <BookOpen className="h-4 w-4 text-accent-light" />
                 </span>
                 <span className="font-medium text-primary-light">
-                  {t('১১৫টি আইন ও ১,৭৩৬ ধারা', '115 Acts & 1,736 sections')}
+                  {t(CORPUS.actsBn + 'টি আইন ও ' + CORPUS.provisionsBn + ' ধারা', CORPUS.actsEn + ' Acts & ' + CORPUS.provisionsEn + ' sections')}
                 </span>
               </div>
               <div className="flex items-center gap-2.5 text-secondary-light">
@@ -769,8 +770,8 @@ export default function ApplicationPage() {
                     </span>
                     <p className="text-secondary-light leading-relaxed text-xs">
                       {t(
-                        'ওয়েবসাইটের একই তথ্যভাণ্ডার: ১১৫টি আইনের ১,৭৩৬টি বিধান, প্রতিটির সাথে bdlaws.minlaw.gov.bd-এর লিংক। অ্যাপের Downloads পাতায় সংস্করণ ও হ্যাশ দেখা যায়।',
-                        'The same corpus as the website: 1,736 provisions from 115 Acts, each linked to bdlaws.minlaw.gov.bd. The Downloads screen in the app shows its version and hash.'
+                        'ওয়েবসাইটের একই তথ্যভাণ্ডার: ' + CORPUS.actsBn + 'টি আইনের ' + CORPUS.provisionsBn + 'টি বিধান, প্রতিটির সাথে bdlaws.minlaw.gov.bd-এর লিংক। অ্যাপের Downloads পাতায় সংস্করণ ও হ্যাশ দেখা যায়।',
+                        'The same corpus as the website: ' + CORPUS.provisionsEn + ' provisions from ' + CORPUS.actsEn + ' Acts, each linked to bdlaws.minlaw.gov.bd. The Downloads screen in the app shows its version and hash.'
                       )}
                     </p>
                   </div>
@@ -783,8 +784,8 @@ export default function ApplicationPage() {
                     </span>
                     <p className="text-secondary-light leading-relaxed text-xs">
                       {t(
-                        'ইন্টারনেট ছাড়া: ফোনের তথ্যভাণ্ডার থেকে আইন খোঁজা, নির্দেশিকা ও চেকলিস্ট। অনলাইনে সাইন-ইন করলে: ওয়েবসাইটের একই সেবা থেকে উত্তর। ফোনের ভেতরে কোনো এআই মডেল চলে না।',
-                        'Without internet: search, guidance and checklists from the law pack on the phone. Online and signed in: answers from the same service as the website. No AI model runs on the phone.'
+                        'ইন্টারনেট ছাড়া: ফোনের তথ্যভাণ্ডার থেকে আইন খোঁজা, নির্দেশিকা ও চেকলিস্ট। অনলাইনে সাইন-ইন করলে: ওয়েবসাইটের একই সেবা থেকে উত্তর। চাইলে অ্যাপ থেকে একটি এআই মডেল (প্রায় ২.৬ জিবি, পরীক্ষামূলক) নামিয়ে নিতে পারেন; তখন সেটি ইন্টারনেট ছাড়াই ফোনে চলে।',
+                        'Without internet: search, guidance and checklists from the law pack on the phone. Online and signed in: answers from the same service as the website. You can also download an optional AI model in the app (about 2.6 GB, a preview); it then runs on the phone without internet.'
                       )}
                     </p>
                   </div>

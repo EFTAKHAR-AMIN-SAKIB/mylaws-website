@@ -1,5 +1,6 @@
 import type { AndroidReleaseManifest, PackState } from '@/types/contracts';
 import corpusVersion from './corpus/version.json';
+import { CORPUS } from './corpusStats';
 
 export const legalPackManifest: PackState = {
   id: `bd-release-${corpusVersion.corpusVersion}`,
@@ -11,7 +12,7 @@ export const legalPackManifest: PackState = {
   status: 'ready',
   compatible: true,
   coverage: [
-    '1,736 statutory & Supreme Court provisions across 7 core categories from 115 Bangladesh statutes',
+    CORPUS.provisionsEn + ' statutory & Supreme Court provisions across 7 core categories from ' + CORPUS.actsEn + ' Bangladesh statutes',
     'Threats & Criminal Reforms (Tier 14): CrPC 2026 Amendment (act-1640: arrest memo, 24h family/12h lawyer access s.46A, digital arrest boards ss.46B–C, medical exam s.46E, necessity-based s.54/54A, 15d remand medical exam s.167(2A), shown-arrest hearing s.167A, interim discharge s.173A, 60-wd investigation s.173B), Nari o Shishu 2026 (s.24A/26A/32B), Narcotics 2026 (s.36A/39), Acid Crime 2002, Speedy Trial Acts 2002 (act-888 & act-896), Anti-Terrorism 2009/2026, Mobile Court 2009 (2-yr cap), Special Powers 1974, Explosive Substances 1908, Fire Prevention 2003 & Food Hoarding 2023',
     'Digital Expansion (Tier 13): Consolidated Telecom Regulation Act 2001/2026 (act-1680: Online Complaint s.59A, AI voice cloning s.70(3), SIM/device surveillance s.71(2), CDR protection s.72A, s.66A, bail s.77, lawful interception safeguards ss.97A–97B), ICT Act 2006 e-contracts & digital signatures (ss.5–9, 13–17, 64–65, Cyber Tribunal s.68, safe harbor s.79; repealed ss.54/56/57 flagged), Cyber Protection Act 2026 procedure/blocking/search/bail (ss.8, 19, 23, 26, 31–46), & BTRC 10-SIM limit + NEIR (*16161#/16002)',
     'Land Reforms 2023 (60 bigha, benami ban, tebhaga/borga), Agricultural Land Protection 2026, Enforced Disappearance 2026, Human Trafficking 2026, BMDC 2010 & Clinics 1982, Tobacco 2026 (100m buffer), Labour WPPF 5% (80:10:10) & Trade Union 196A, and 2009 Supreme Court Sexual Harassment Guidelines',

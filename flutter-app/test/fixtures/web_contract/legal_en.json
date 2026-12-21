@@ -9,91 +9,82 @@
     "userFacts": [
       {
         "fieldId": "issue_type",
-        "value": "land_dispossession_recovery",
-        "status": "user_confirmed",
+        "value": "tenant_eviction",
+        "status": "inferred",
         "provenance": "intent_classification"
       }
     ],
     "checklist": [
       {
-        "id": "step-land-disp-1",
-        "text": "Safeguard documentary proof of prior peaceful possession (utility bills, tax receipts, rent rolls, photos).",
+        "id": "step-evict-rent",
+        "text": "Keep paying the rent on time and take receipts. If the landlord refuses it, send it by postal money order by the 15th of the next month; if it comes back, deposit it with the Rent Controller, so there is no unpaid rent to evict you for.",
         "sourceIds": [
-          "sra-9"
-        ],
-        "condition": "Proof of prior possession required"
-      },
-      {
-        "id": "step-land-disp-2",
-        "text": "Lodge an urgent petition before the Executive Magistrate Court under Section 145 CrPC to maintain public peace.",
-        "sourceIds": [
-          "crpc-145",
-          "land-crime-8"
+          "rent-control-18",
+          "premises-rent-19"
         ]
       },
       {
-        "id": "step-land-disp-3",
-        "text": "Institute a summary suit for recovery of possession under Section 9 of the Specific Relief Act 1877 within 6 months.",
-        "sourceIds": [
-          "sra-9",
-          "sra-8"
-        ],
-        "condition": "6-month statutory limit under Section 9"
+        "id": "step-evict-record",
+        "text": "Keep the landlord’s notice, messages or threats in writing or as screenshots, together with the rent agreement and receipts.",
+        "sourceIds": []
       },
       {
-        "id": "step-land-disp-4",
-        "text": "Contact National Legal Aid (16699) to obtain free legal assistance and panel counsel.",
+        "id": "step-evict-utilities",
+        "text": "If water, gas or electricity is cut off to force you out, complain to the Rent Controller and tell the police: it is an offence under Section 24.",
         "sourceIds": [
-          "legalaid-16"
+          "premises-rent-24",
+          "premises-rent-28"
+        ],
+        "officeId": "bd-police-gd"
+      },
+      {
+        "id": "step-evict-mediation",
+        "text": "For a house-rent dispute you can apply for pre-case mediation at the legal aid office of the district judge court; call 16699 for free advice and a government lawyer.",
+        "sourceIds": [
+          "legalaid-21b"
         ],
         "officeId": "bd-national-legal-aid"
       }
     ],
     "explanation": [
       {
-        "text": "Under Section 9 of the Specific Relief Act 1877, any person dispossessed of immovable property without consent and otherwise than in due course of law may recover possession within 6 months based purely on prior peaceful possession, without needing to establish title.",
+        "text": "Under Section 18 of the Premises Rent Control Act 1991, a tenant who keeps paying the rent generally cannot be evicted; the landlord can seek an eviction decree only on the grounds the Act allows, such as a genuine own need or a breach of the tenancy terms.",
         "sourceIds": [
-          "sra-9",
-          "sra-8"
+          "rent-control-18"
         ]
       },
       {
-        "text": "Under Section 8 of the Land Crime Prevention and Redress Act 2023, forcibly dispossessing anyone from their home or land without due process of law constitutes a punishable statutory offense.",
+        "text": "Under Section 24, cutting off or withholding water, gas, electricity or sewerage to force a tenant out is an offence, punishable with up to 6 months in prison, a fine, or both.",
         "sourceIds": [
-          "land-crime-8"
-        ]
-      },
-      {
-        "text": "Under Section 145 of the CrPC, Executive Magistrates possess statutory authority to maintain peace and preserve possession pending adjudication by civil courts.",
-        "sourceIds": [
-          "crpc-145"
+          "premises-rent-24"
         ]
       }
     ],
     "limitations": [
-      "Suits under Section 9 of the Specific Relief Act must be filed strictly within 6 months of dispossession; otherwise, regular title-based suits under Section 8 are required."
+      "This Act does not apply to premises of the Government, RAJUK, CDA or a Cantonment Board.",
+      "This is information to help you prepare, not a lawyer’s advice or a court order."
     ],
     "sourcePackVersion": "2026.12.06-tier14-official-text-pass5",
     "allowedDraftOptions": [],
     "problemSummary": {
-      "identifiedIssue": "Unlawful Dispossession & Recovery of Possession",
-      "understanding": "You described a dispute over possession of land or a house. If someone is put out of their property without their consent and not through due legal process, the law gives ways to recover possession.",
+      "identifiedIssue": "Landlord wants to evict you",
+      "understanding": "Your landlord wants you out. If you keep paying the rent, the law protects you, and cutting off services to force you out is an offence.",
       "additionalInfoNeeded": []
     },
     "plainLanguageExplanation": {
-      "heading": "Specific Relief Act 1877 (Sections 8 & 9) and Land Crime Prevention and Redress Act 2023 (Section 8)",
-      "meaning": "In plain language, kicking anyone out of their peaceful home without a court decree is illegal. Under Section 9 of the Specific Relief Act, you can sue in civil court within 6 months to recover possession based on prior occupation alone, without having to prove title deeds first. You can also petition the Executive Magistrate under Section 145 CrPC.",
+      "heading": "Premises Rent Control Act 1991 (Sections 18, 19, 24)",
+      "meaning": "If you keep paying the rent, you cannot be evicted except on the grounds the Act allows (Section 18). Cutting water, gas or electricity to push you out is an offence (Section 24). Keep paying and keep the proof.",
       "userRightsAndOptions": [
-        "Statutory right to recover possession within 6 months under Section 9.",
-        "Emergency petition before Executive Magistrate under Section 145 CrPC.",
-        "Criminal redress under Section 8 of the Land Crime Prevention and Redress Act 2023."
+        "Protection from eviction while you pay the rent.",
+        "A complaint to the Rent Controller and police if services are cut.",
+        "Mediation at the legal aid office (16699)."
       ],
-      "whatToDoNext": "Safeguard proof of possession (utility bills, receipts) and seek prompt counsel through a civil advocate or National Legal Aid (16699) to file under Section 145 CrPC and Section 9 SRA."
+      "whatToDoNext": "Keep paying the rent on time and take receipts. If the landlord refuses it, send it by postal money order by the 15th of the next month; if it comes back, deposit it with the Rent Controller, so there is no unpaid rent to evict you for."
     },
     "engineProvenance": "online_guided_fallback",
     "relevantProvisions": [
       {
-        "id": "rent-control-13",
+        "id": "rent-control-18",
         "category": "land",
         "primaryCategory": "land",
         "categories": [
@@ -105,59 +96,55 @@
           "en": "Premises Rent Control Act, 1991",
           "bn": "বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১"
         },
-        "section": "Section 13",
+        "section": "Section 18",
         "title": {
-          "bn": "ভাড়া আদায়ের লিখিত রসিদ প্রদান (ধারা 13)",
-          "en": "Landlord Obligation to Provide Signed Written Rent Receipt (Section 13)"
+          "bn": "অনুমোদনযোগ্য ভাড়া প্রদান করা হইলে সাধারণতঃ উচ্ছেদের আদেশ নিষিদ্ধ (ধারা 18)",
+          "en": "Protection of Tenant Against Eviction as Long as Standard Rent is Paid (Section 18)"
         },
-        "quote": "১৩৷ (১) ভাড়াটিয়া কর্তৃক ভাড়া পরিশোধ করা হইলে বাড়ী-মালিক তত্ক্ষণাত্ ভাড়া প্রাপ্তির একটি রশিদ বিধি দ্বারা নির্ধারিত ফরমে স্বাক্ষর করিয়া ভাড়াটিয়াকে প্রদান করিবেন৷ \n(২) বাড়ী-মালিক ভাড়ার রশিদের একটি চেকমুড়ি সংরক্ষণ করিবেন৷",
+        "quote": "১৮৷ (১) Transfer of Property Act, 1882 (IV of 1882) অথবা Contract Act, 1872 (IX of 1872) এ যাহা কিছুই থাকুক না কেন, কোন ভাড়াটিয়া এই আইনের অধীন অনুমোদনযোগ্য ভাড়া যতদিন পর্যন্ত পূর্ণমাত্রায় আদায় করিবেন এবং ভাড়ার শর্তাদি পূরণ করিবেন ততদিন পর্যন্ত বাড়ী-মালিকের অনুকূলে বাড়ীর দখল পুনরুদ্ধারের জন্য কোন আদেশ বা ডিক্রি প্রদান করা যাইবে না : \nতবে শর্ত থাকে যে, যে ক্ষেত্রে- \n(ক) ভাড়াটিয়া Transfer of Property Act, 1882 (IV of 1882) এর section 108 এর clause (m), clause (c) বা clause (p) এর বিধানের পরিপন্থী কোন কাজ করেন; বা \n(খ) ভিন্নরূপ কোন চুক্তির অবর্তমানে, ভাড়াটিয়া, বাড়ী-মালিকের লিখিত সম্মতি ব্যতিরেকে, বাড়ী বা বাড়ীর কোন অংশ উপ-ভাড়া দেন; বা \n(গ) ভাড়াটিয়া এমন আচরণের জন্য দোষী যাহা সংলগ্ন বা পার্শ্ববর্তী বাড়ীর দখলকারীগণের নিকট উত্পাত বা বিরক্তি স্বরূপ; বা \n(ঘ) ভাড়াটিয়া, বাড়ীর কোন অংশ অর্থনৈতিক উদ্দেশ্যে ব্যবহার করেন বা ব্যবহার করিতে অনুমতি দেন; বা \n(ঙ) বাড়ীর নির্মাণ বা পুনঃনির্মাণের জন্য অথবা নিজ দখলের জন্য অথবা যাহার উপকারার্থে বাড়ীটি রাখা হইয়াছে তাহার দখলের জন্য বাড়ীটি বাড়ী-মালিকের প্রকৃতই প্রয়োজন হয় অথবা বাড়ী-মালিক এমন কোন কারণ দর্শাইতে পারেন যাহা আদালতের নিকট সন্তোষজনক বলিয়া গণ্য হয়; \nসেক্ষেত্রে এই উপ-ধারার কিছুই প্রযোজ্য হইবে না৷ \n(২) ভাড়ার মেয়াদ শেষ হইয়াছে কিংবা বাড়ী-মালিকের স্বার্থ হস্তান্তরিত হইয়াছে কেবলমাত্র ইহাই উপ-ধারা (১)(ঙ) তে উল্লিখিত সন্তোষজনক কারণ বলিয়া গণ্য হইবে না যদি ভাড়াটিয়া এই আইনের অনুমোদনযোগ্য পূর্ণ ভাড়া প্রদানের প্রস্তুত এবং ইচ্ছুক থাকেন৷ \n(৩) যেক্ষেত্রে- \n(ক) কোন ভাড়াটিয়া বাড়ী-মালিকের সম্মতিক্রমে, বা উপ-ভাড়া দেওয়ার সুস্পষ্ট অনুমতি সম্বলিত ভাড়া চুক্তি অনুসারে, কোন বাড়ী বা উহার কোন অংশ ভাড়া দিয়া থাকেন, অথবা \n(খ) কোন ভাড়াটিয়া বাণিজ্য বা শিল্পের জন্য তত্কর্তৃক ব্যবহৃত বা প্রধানতঃ ব্যবহৃত কোন বাড়ী বা উহার কোন অংশ উপ-ভাড়া দিয়া থাকেন এবং উক্ত বাণিজ্য বা শিল্প প্রতিষ্ঠানটি উক্ত বাড়ী বা বাড়ীর অংশসহ হস্তান্তর করেন; \nসেক্ষেত্রে উপ-ধারা (১)(ঙ) তে উল্লিখিত কোন কারণে বাড়ী-মালিক কর্তৃক প্রাপ্ত আদালতের ডিক্রি বা আদেশ ব্যতীত অন্য কারণে উক্ত বাড়ী বা উহার কোন অংশে ভাড়াটিয়ার স্বার্থের আইনানুগ অবসান হইলে, উপ-ভাড়াটিয়া উক্ত বাড়ী বা উহার অংশের ভাড়াটিয়া বলিয়া গণ্য হইবেন এবং উপরিউক্তভাবে ভাড়াটিয়ার স্বার্থের অবসান না হইলে তিনি যে শর্তাধীনে তাহার অধীন ভাড়াটিয়া থাকিতেন সেই শর্তাধীনে তিনি বাড়ী-মালিকের অধীন সরাসরি ভাড়াটিয়া থাকিবেন : \nতবে শর্ত থাকে যে, বাড়ী-মালিক বা এই ধারার অধীন ভাড়াটিয়া বলিয়া গণ্য কোন ব্যক্তি উক্ত বাড়ী বা উহার অংশ সম্পর্কে মানসম্মত ভাড়া নির্ধারণের জন্য ধারা ১৫ এর অধীন নিয়ন্ত্রকের নিকট দরখাস্ত করিতে পারিবেন এবং অনুরূপ দরখাস্তের ভিত্তিতে নিয়ন্ত্রক কর্তৃক মানসম্মত ভাড়া নির্ধারিত না হওয়া পর্যন্ত উক্ত ব্যক্তি ভাড়াটিয়াকে তাহার স্বার্থ অবসানের পূর্বে যে ভাড়া দিতে বাধ্য ছিলেন সেই ভাড়া বাড়ী-মালিককে দিতে বাধ্য থাকিবেন; \n(৪) যেক্ষেত্রে নির্মাণ বা পুনঃনির্মাণ বা নিজ দখল বা যাঁহার উপকারার্থে বাড়ীটি রাখা হইয়াছে তাহার দখলের জন্য প্রকৃতই প্রয়োজন হওয়ায় বাড়ী-মালিক বাড়ীর দখল পাইয়াছেন কিন্তু বাড়ীর প্রাক্তন ভাড়াটিয়া কর্তৃক বাড়ী খালি করার তারিখ হইতে দুই মাসের মধ্যে উহার নির্মাণ বা পুনঃনির্মাণ শুরু করা হয় নাই বা বাড়ী-মালিক বা উক্ত যে ব্যক্তির উপকারার্থে বাড়ী রাখা হইয়াছে সেই ব্যক্তি কর্তৃক উহার ভোগ দখল করা হয় নাই বা বাড়ীটির দখল নেওয়ার পর দখল নেওয়ার তারিখ হইতে ছয় মাসের মধ্যে প্রাক্তন ভাড়াটিয়া বাড়ীতে অন্য কোন ব্যক্তির নিকট বাড়ীটি ভাড়া দেওয়া হইয়াছে সেক্ষেত্রে নিয়ন্ত্রক, প্রাক্তন ভাড়াটিয়া কর্তৃক বাড়ী খালি করার সাত মাসের মধ্যে তত্কর্তৃক পেশকৃত দরখাস্তের ভিত্তিতে বাড়ীটি প্রাক্তন ভাড়াটিয়ার দখলে নেওয়ার জন্য অথবা তত্কর্তৃক নির্দ্ধারিত ক্ষতিপূরণ উক্ত ভাড়াটিয়াকে দেওয়ার জন্য অথবা দখল বা ক্ষতিপূরণ উভয় দেওয়ার জন্য বাড়ী-মালিককে নির্দেশ দিতে পারিবেন৷ \n(৫) কোন ভাড়াটিয়া কোন বাড়ী সম্পর্কে এই ধারায় কোন সুবিধা পাইবার অধিকারী হইবেন না যদি- \n(ক) তিনি ভাড়া চুক্তিতে নির্দিষ্ট তারিখের মধ্যে অথবা অনুরূপ কোন চুক্তির অবর্তমানে ভাড়া মাসের পরবর্তী মাসের পনর দিনের মধ্যে, এই আইনের অধীন অনুমোদনযোগ্য তত্কর্তৃক প্রদেয় পূর্ণ ভাড়া পরিশোধ না করেন; অথবা \n(খ) ধারা ১৯ এ বিধৃত ক্ষেত্রে, তিনি উক্ত ধারায় উল্লিখিত সময়ের মধ্যে উহার বিধান মোতাবেক ভাড়া জমা না করেন এবং উক্ত ধারার উপ-ধারা (১)(খ) এ বর্ণিত ক্ষেত্রে উক্ত উপ-ধারায় উল্লিখিত ভাড়া প্রেরণ খরচসহ জমা না করেন; \n(৬) এই ধারার উদ্দেশ্য পূরণকল্পে, কোন বাড়ীর ক্ষেত্রে এই আইনের অধীন অনুমোদনযোগ্য ভাড়া অর্থ- \n(ক) যেক্ষেত্রে উক্ত বাড়ী সম্পর্কে ধারা ১৫ এর অধীন নিয়ন্ত্রক কর্তৃক মানসম্মত ভাড়া নির্ধারণ করা হইয়াছে, নির্ধারিত মানসম্মত ভাড়া; \n(খ) যেক্ষেত্রে অনুরূপ মানসম্মত ভাড়া নির্ধারণ করা হয় নাই, বাড়ী-মালিক এবং ভাড়াটিয়ার মধ্যে চুক্তিকৃত ভাড়া৷",
         "sourceLanguage": "bn",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30643.html",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30648.html",
         "checkedOn": "2026-11-01",
         "effectiveDate": "1991-03-23",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "177f21b42acc4fac0f928aed626f3a5a513ed85ee9c6b5a932f26b4ec8af5596",
+        "contentHash": "2cbecaef0ba5068c98758ebf152ed8d41b469c39913b37a296985477f7f7a6c2",
         "explanation": {
-          "bn": "ভাড়া পরিশোধ করার সাথে সাথে বাড়িওয়ালা স্বাক্ষরিত লিখিত ভাড়ার রসিদ দিতে আইনত বাধ্য, যাতে টাকার অঙ্ক ও মাসের উল্লেখ থাকবে।",
-          "en": "Mandates that the landlord must immediately issue a signed written rent receipt upon receiving rent payment, specifying period and amount."
+          "bn": "ভাড়াটিয়া নিয়মিত মানসম্মত ভাড়া পরিশোধ করলে তাকে সাধারণতঃ উচ্ছেদ করা যাবে না; বাড়িওয়ালা কেবল যুক্তিযুক্ত নিজস্ব প্রয়োজন বা শর্তভঙ্গে উচ্ছেদের ডিক্রি চাইতে পারেন।",
+          "en": "Protects tenants from eviction: as long as tenant pays standard rent to full legal extent, no order or decree for recovery of possession can be passed, subject to specific narrow statutory exceptions."
         },
         "caution": {
-          "bn": "রসিদ না দেওয়া ধারা ২৭ অনুযায়ী দণ্ডনীয় অপরাধ (দ্বিগুণ জরিমানা)। প্রমাণ ছাড়া নগদ টাকা পরিশোধ করবেন না; ব্যাংক বা এমএফএস ব্যবহার করুন।",
-          "en": "Failure to issue receipt is punishable under Section 27 with fine up to double rent. Always preserve written receipts or bank/MFS transfers."
+          "bn": "বাড়িওয়ালা ভাড়া নিতে অস্বীকৃতি জানালে খেলাপ এড়াতে ধারা ১৯ অনুযায়ী পরবর্তী মাসের ১৫ তারিখের মধ্যে মানি অর্ডার এবং প্রত্যাখ্যাত হলে ১৫ দিনের মধ্যে কন্ট্রোলারের নিকট ভাড়া জমা দিতে হবে।",
+          "en": "Tenant is protected from eviction if rent is tendered on time. If landlord refuses rent, tenant must remit by postal money order by 15th of next month and deposit with Controller under Section 19."
         },
         "modelDigest": {
-          "coreRuleBn": "ভাড়া পরিশোধ করার সাথে সাথে বাড়িওয়ালা স্বাক্ষরিত লিখিত ভাড়ার রসিদ দিতে আইনত বাধ্য, যাতে টাকার অঙ্ক ও মাসের উল্লেখ থাকবে।",
-          "coreRuleEn": "Mandates that the landlord must immediately issue a signed written rent receipt upon receiving rent payment, specifying period and amount.",
+          "coreRuleBn": "ভাড়াটিয়া নিয়মিত মানসম্মত ভাড়া পরিশোধ করলে তাকে সাধারণতঃ উচ্ছেদ করা যাবে না; বাড়িওয়ালা কেবল যুক্তিযুক্ত নিজস্ব প্রয়োজন বা শর্তভঙ্গে উচ্ছেদের ডিক্রি চাইতে পারেন।",
+          "coreRuleEn": "Protects tenants from eviction: as long as tenant pays standard rent to full legal extent, no order or decree for recovery of possession can be passed, subject to specific narrow statutory exceptions.",
           "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
         },
         "keywords": [
-          "rent receipt mandatory",
-          "written rent receipt",
-          "bhara roshid",
-          "ভাড়ার রসিদ",
-          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ১৩",
-          "rent-control-13",
-          "বাড়িওয়ালা প্রতি মাসে ভাড়া নিচ্ছে কিন্তু কোনো লিখিত রসিদ দেয় না",
-          "কোনো লিখিত রসিদ দেয় না",
-          "ভাড়া রসিদ দেয় না",
-          "রসিদ প্রদানের বাধ্যবাধকতা",
-          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 13",
-          "premises rent act 13",
-          "rent control 13",
-          "বাড়িভাড়া ধারা 13",
+          "protection against eviction",
+          "standard rent payment eviction bar",
+          "tenant eviction decree bar",
+          "উচ্ছেদ নিষেধ",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ১৮",
+          "rent-control-18",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 18",
+          "premises rent act 18",
+          "rent control 18",
+          "বাড়িভাড়া ধারা 18",
           "বাড়িভাড়া নিয়ন্ত্রণ আইন",
           "tenant rights bangladesh",
           "landlord tenant dispute",
           "বাড়িভাড়া আইন"
         ],
         "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30643.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30643.html; স্থিতি: active."
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30648.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30648.html; স্থিতি: active."
         }
       },
       {
-        "id": "premises-rent-15",
+        "id": "premises-rent-24",
         "category": "land",
         "primaryCategory": "land",
         "categories": [
@@ -169,54 +156,55 @@
           "en": "Premises Rent Control Act, 1991",
           "bn": "বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১"
         },
-        "section": "Section 15",
+        "section": "Section 24",
         "title": {
-          "bn": "নিয়ন্ত্রকের ক্ষমতা ও দায়িত্ব (মানসম্মত ভাড়া নির্ধারণ) (ধারা 15)",
-          "en": "Powers and Duties of Rent Controller in Fixing Standard Rent (Section 15)"
+          "bn": "সুখাধিকার ও ইউটিলিটিতে বাধা প্রদানের দণ্ড (ধারা 24)",
+          "en": "Penalty for Disturbing Easements, Utilities, and Essential Services (Section 24)"
         },
-        "quote": "১৫৷ নিয়ন্ত্রক, বাড়ী-মালিক বা ভাড়াটিয়ার আবেদনের ভিত্তিতে, কোন বাড়ীর মানসম্মত ভাড়া নির্ধারণ করিবেন এবং এমনভাবে উহা নির্ধারণ করিবেন যেন উহার বাত্সরিক পরিমাণ বিধি দ্বারা নির্ধারিত পদ্ধতিতে স্থিরকৃত উক্ত বাড়ীর বাজার মূল্যের ১৫% শতাংশের সমান হয় :\nতবে শর্ত থাকে যে, যেক্ষেত্রে মানসম্মত ভাড়ার পরিমাণ Premises Rent Control Ordinance, 1986 (XXII of 1986) এর অধীন নির্ধারণ করা হইয়াছে সেক্ষেত্রে অনুরূপভাবে নির্ধারিত মানসম্মত ভাড়া, নিয়ন্ত্রক কর্তৃক সংশোধন বা পরিবর্তন না করা পর্যন্ত, এই ধারার অধীন নির্ধারিত মানসম্মত ভাড়া হিসাবে গণ্য হইবে৷",
+        "quote": "২৪৷ যেক্ষেত্রে ধারা ১৮ এর অধীন কোন বাড়ীর দখল উদ্ধারের জন্য কোন আদেশ বা ডিক্রি প্রদান নিষিদ্ধ সেক্ষেত্রে যদি কোন ব্যক্তি, বাড়ী মেরামত করার বা পৌর কর্তৃপক্ষের নির্দেশ পালনের প্রয়োজন ব্যতীত অন্য কোন কারণে, ইচ্ছাকৃতভাবে বাড়ীর সহিত সংযুক্ত কোন সুখাধিকারে বিঘ্ন ঘটান অথবা উহার সহিত স্থায়ীভাবে ব্যবহারযোগ্য কোন জিনিস অপসারণ, ধ্বংস বা অব্যবহারযোগ্য করেন বা ভাড়ার শর্তাধীন কোন সরবরাহ বা সুবিধা বন্ধ করিয়া দেন তাহা হইলে তিনি সংক্ষুব্ধ পক্ষের অভিযোগের ভিত্তিতে প্রথমবারের অপরাধের জন্য পাঁচশত টাকা পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন এবং পরবর্তী প্রত্যেক বারের অপরাধের জন্য এক হাজার টাকা পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন৷",
         "sourceLanguage": "bn",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30645.html",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30654.html",
         "checkedOn": "2026-11-01",
         "effectiveDate": "1991-03-23",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "daab3f7098f508501478961bc9d874a54c850a8edf0942f52487b661c777d7e6",
+        "contentHash": "0a12de56c1985c3846d7147864548470f1fddcc6a779806cec6ab0cc04f07a77",
         "explanation": {
-          "bn": "বাড়িওয়ালা বা ভাড়াটিয়ার আবেদনের প্রেক্ষিতে কন্ট্রোলার জমির মূল্য ও নির্মাণ ব্যয়ের সর্বোচ্চ ১৫% বার্ষিক হারে মানসম্মত ভাড়া নির্ধারণ করেন।",
-          "en": "Empowers the Controller, on application by landlord or tenant, to fix the standard rent of premises based on 15% per annum of market value plus taxes."
+          "bn": "উচ্ছেদের উদ্দেশ্যে গ্যাস, বিদ্যুৎ, পানি বা পয়ঃনিষ্কাশন ইউটিলিটি সংযোগ বিচ্ছিন্ন বা বাধা দেওয়া ফৌজদারি অপরাধ; সাজা অনধিক ৬ মাস কারাদণ্ড বা অর্থদণ্ড বা উভয় দণ্ড।",
+          "en": "Criminalizes landlord disconnecting, cutting off, or withholding essential utility supplies (water, gas, electricity, sewerage, toilet) to force eviction, punishable with imprisonment up to 6 months or fine or both."
         },
         "caution": {
-          "bn": "মানসম্মত ভাড়া নির্ধারণের জন্য কন্ট্রোলার আদালতে আরজি দাখিল করতে হয়। আবেদন বিচারাধীন থাকা অবস্থায় উচ্ছেদ করা যায় না।",
-          "en": "Application must be formally filed before Rent Controller. Standard rent determination stays arbitrary eviction."
+          "bn": "ইউটিলিটি বিচ্ছিন্ন করলে তাৎক্ষণিক থানায় জিডি/অভিযোগ এবং ভাড়া নিয়ন্ত্রণ আদালতে সংযোগ পুনর্বহালের জরুরি দরখাস্ত করা যায়।",
+          "en": "Cutting off water/power/gas is a punishable criminal offense. File immediate complaint before Rent Controller and local Police Thana."
         },
         "modelDigest": {
-          "coreRuleBn": "বাড়িওয়ালা বা ভাড়াটিয়ার আবেদনের প্রেক্ষিতে কন্ট্রোলার জমির মূল্য ও নির্মাণ ব্যয়ের সর্বোচ্চ ১৫% বার্ষিক হারে মানসম্মত ভাড়া নির্ধারণ করেন।",
-          "coreRuleEn": "Empowers the Controller, on application by landlord or tenant, to fix the standard rent of premises based on 15% per annum of market value plus taxes.",
+          "coreRuleBn": "উচ্ছেদের উদ্দেশ্যে গ্যাস, বিদ্যুৎ, পানি বা পয়ঃনিষ্কাশন ইউটিলিটি সংযোগ বিচ্ছিন্ন বা বাধা দেওয়া ফৌজদারি অপরাধ; সাজা অনধিক ৬ মাস কারাদণ্ড বা অর্থদণ্ড বা উভয় দণ্ড।",
+          "coreRuleEn": "Criminalizes landlord disconnecting, cutting off, or withholding essential utility supplies (water, gas, electricity, sewerage, toilet) to force eviction, punishable with imprisonment up to 6 months or fine or both.",
           "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
         },
         "keywords": [
-          "fixing standard rent controller",
-          "15 percent market value rent",
-          "manshommoto bhara nirdharon",
-          "মানসম্মত ভাড়া নির্ধারণ",
-          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ১৫",
-          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 15",
-          "premises rent act 15",
-          "rent control 15",
-          "বাড়িভাড়া ধারা 15",
+          "penalty cutting off utilities",
+          "disconnection water electricity gas",
+          "utility bondho dondo",
+          "ইউটিলিটি বিচ্ছিন্ন দণ্ড",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ২৪",
+          "পানি বিদ্যুৎ গ্যাস কর্তন",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 24",
+          "premises rent act 24",
+          "rent control 24",
+          "বাড়িভাড়া ধারা 24",
           "বাড়িভাড়া নিয়ন্ত্রণ আইন",
           "tenant rights bangladesh",
           "landlord tenant dispute",
           "বাড়িভাড়া আইন"
         ],
         "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30645.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30645.html; স্থিতি: active."
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30654.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30654.html; স্থিতি: active."
         }
       },
       {
-        "id": "premises-rent-27",
+        "id": "premises-rent-19",
         "category": "land",
         "primaryCategory": "land",
         "categories": [
@@ -228,180 +216,164 @@
           "en": "Premises Rent Control Act, 1991",
           "bn": "বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১"
         },
-        "section": "Section 27",
+        "section": "Section 19",
         "title": {
-          "bn": "রশিদ প্রদানে ব্যর্থতার দণ্ড (ধারা 27)",
-          "en": "Penalty for Failure to Issue Rent Receipt (Section 27)"
+          "bn": "কতিপয় পরিস্থিতিতে ভাড়াটিয়া কর্তৃক ভাড়া জমা (ধারা 19)",
+          "en": "Deposit of Rent by Tenant with Rent Controller (Section 19)"
         },
-        "quote": "২৭৷ যদি কোন বাড়ী-মালিক ধারা ১৩ এর বিধান অনুসারে ভাড়াটিয়াকে ভাড়া গ্রহণের লিখিত রশিদ প্রদানে অস্বীকার করেন বা ব্যর্থ হন, তাহা হইলে তিনি ভাড়াটিয়ার অভিযোগের ভিত্তিতে, আদায়কৃত টাকার দ্বিগুণ অর্থদণ্ডে দণ্ডনীয় হইবেন৷",
+        "quote": "১৯৷ (১) যেক্ষেত্রে কোন বাড়ী-মালিক ভাড়াটিয়া কর্তৃক ডাক মনি অর্ডার যোগে প্রেরিত ধারা ১৮ এ উল্লিখিত কোন ভাড়া গ্রহণ করিতে অস্বীকার করেন, সেক্ষেত্রে- \n(ক) ডাক কর্তৃপক্ষ কর্তৃক অবিলিকৃত বলিয়া উক্ত ভাড়া যে তারিখে ভাড়াটিয়ার নিকট ফেরত্ দেওয়া হয় সেই তারিখ হইতে পনর দিনের মধ্যে ভাড়াটিয়া উহা জমা দিতে পারিবেন; এবং \n(খ) বাড়ীর পরবর্তী সময়ের প্রাপ্য ভাড়া গ্রহণ করার ইচ্ছা ব্যক্ত করিয়া বাড়ী-মালিক লিখিত নোটিশ দ্বারা তাহাকে অবহিত না করিলে, ভাড়াটিয়া পরবর্তী সময়ের ভাড়াও উহা প্রদেয় হইবার তারিখের পনের দিনের মধ্যে বা ধারা ১৮(৫) এর অধীন যে তারিখে উহা প্রদেয় হয় সেই তারিখ অতিবাহিত হইবার পনর দিনের মধ্যে, ডাক মনি অর্ডার যোগে উহা প্রেরণ খরচসহ, জমা দিতে পারিবেন৷ \n(২) যেক্ষেত্রে ধারা ১৮ এ উল্লিখিত ভাড়া গ্রহণ করার অধিকারী ব্যক্তি সম্বন্ধে কোন প্রকৃত সন্দেহ বা বিবাদ দেখা দেয় সেক্ষেত্রে ভাড়া প্রদেয় হইবার তারিখের পনর দিনের মধ্যে বা ধারা ১৮(৫) এর অধীন যে তারিখে উহা প্রদেয় হয় সেই তারিখ অতিবাহিত হইবার পনর দিনের মধ্যে ভাড়াটিয়া- \n(ক) উক্ত ভাড়া জমা দিতে পারিবেন; এবং \n(খ) আদালতের সিদ্ধান্ত বা পক্ষগণের মধ্যে আপোষের দ্বারা উক্ত সন্দেহ দূর বা বিবাদ মীমাংসা না হওয়া পর্যন্ত বাড়ীর পরবর্তী সময়ের ভাড়াও জমা দিয়া যাইতে পারিবেন৷ \n(৩) যেক্ষেত্রে বাড়ী-মালিক তাহার সচরাচর বসবাসের স্থান ত্যাগ করেন এবং তাহার ঠিকানা ও অবস্থান ভাড়াটিয়ার জানা না থাকে এবং ভাড়াটিয়ার জামানত ধারা ১৮তে উল্লিখিত ভাড়া গ্রহণ করার জন্য বাড়ী-মালিকের কোন প্রতিনিধি নাই সেক্ষেত্রে উক্ত ভাড়া প্রদেয় হইবার তারিখের পনর দিনের মধ্যে বা ধারা ১৮(৫) এর অধীন যে তারিখে উহা প্রদেয় হয় সেই তারিখ অতিবাহিত হইবার পনর দিনের মধ্যে ভাড়াটিয়া- \n(ক) উক্ত ভাড়া জমা দিতে পারিবেন; এবং \n(খ) বাড়ী-মালিকের ঠিকানা ও অবস্থান ভাড়াটিয়ার জানা না হওয়া পর্যন্ত বাড়ীর পরবর্তী সময়ের ভাড়া ও জমা দিয়া যাইতে পারিবেন : \nতবে শর্ত থাকে যে, উক্তরূপ জমা সম্পর্কে প্রথম জমা দিবার সাত দিনের মধ্যে ভাড়াটিয়ার খরচে নিয়ন্ত্রক কর্তৃক বাড়ী-মালিককে তাহার সর্বশেষ জানা ঠিকানায় রেজিষ্ট্রিকৃত ডাকযোগে নোটিশ দিতে হইবে৷ \n(৪) যেক্ষেত্রে কোন বাড়ী-মালিককে কোন টাকা প্রদান করা বা তাহার নামে টাকা জমা করা Foreign Exchange Regulation Act, 1947 (VII of 1947) এর বিধান অনুযায়ী নিষিদ্ধ সেক্ষেত্রে উক্ত ভাড়া প্রদেয় হইবার তারিখের পনর দিনের মধ্যে বা ধারা ১৮(৫) এর অধীন যে তারিখে উহা প্রদেয় হয় সেই তারিখ অতিবাহিত হইবার পনর দিনের মধ্যে ভাড়াটিয়া- \n(ক) ধারা ১৮ এ উল্লিখিত ভাড়া জমা দিতে পারিবেন; এবং \n(খ) বাড়ীর পরবর্তী সময়ের প্রদেয় ভাড়াও জমা দিয়া যাইতে পারিবেন : \nতবে শর্ত থাকে যে, উক্তরূপ জমা সম্পর্কে প্রথম জমা দিবার সাত দিনের মধ্যে ভাড়াটিয়ার খরচে নিয়ন্ত্রক কর্তৃক বাড়ী-মালিককে তাহার বর্তমান ঠিকানায় বা উহা জানা না থাকিলে তাহার সর্বশেষ জানা ঠিকানায় রেজিষ্ট্রিকৃত ডাকযোগে নোটিশ দিতে হইবে৷ \n(৫) উপ-ধারা (১), (২), (৩) বা (৪) এর অধীন প্রত্যেক জমা নিয়ন্ত্রকের নিকট দিতে হইবে এবং উহার সহিত একটি দরখাস্ত পেশ করিতে হইবে যাহাতে নিম্নবর্ণিত বিষয়গুলি উল্লেখ থাকিবে, যথা :- \n(ক) যে বাড়ীর ভাড়া জমা দেওয়া হইয়াছে উহা সনাক্ত করার মত পর্যাপ্ত বিবরণ; \n(খ) যে সময়ের জন্য ভাড়া জমা দেওয়া হইয়াছে উহার বিবরণ; \n(গ) ভাড়া জমা দেওয়ার কারণ ও পরিস্থিতি; \n(ঘ) উপ-ধারা (১) বা (৪) এর অধীন জমারক্ষেত্রে, বাড়ী-মালিকের নাম ও ঠিকানা; \n(ঙ) উপ-ধারা (২) এর অধীন জমারক্ষেত্রে, ভাড়াটিয়ার জ্ঞান ও বিশ্বাস মতে যে বাড়ী-মালিক ভাড়া পাইবার অধিকারী তাহার নাম ও ঠিকানা; \n(চ) উপ-ধারা (৩) এর অধীন জমারক্ষেত্রে, বাড়ী-মালিকের নাম ও সর্বশেষ জানা ঠিকানা৷ \n(৬) উপ-ধারা (১) এর অধীন কোন টাকা জমা দেওয়া হইলে নিয়ন্ত্রক উক্তরূপ জমার তারিখ হইতে পনর দিনের মধ্যে ডাক মনি-অর্ডার যোগে জমাকৃত টাকা বাড়ী-মালিকের ঠিকানায় পাঠাইয়া দিবেন এবং উক্ত টাকা পাঠাইবার সময় নিয়ন্ত্রক উহা হইতে মনি-অর্ডার খরচের টাকা কর্তন করিয়া রাখিবেন৷ \n(৭) উপ-ধারা (২) এর অধীন কোন টাকা জমা দেওয়া হইলে উহা নিয়ন্ত্রকের নিকট রক্ষিত থাকিবে যতক্ষণ পর্যন্ত না উহা গ্রহণ করার অধিকারী ব্যক্তি সম্পর্কিত সন্দেহ বা বিবাদ আদালতের সিদ্ধান্ত ও পক্ষগণের মধ্যে আপোষের দ্বারা দূর বা মীমাংসা হয় এবং উক্ত জমাকৃত টাকা আদালতের সিদ্ধান্ত বা পক্ষগণের মধ্যে আপোষ অনুযায়ী যিনি পাওয়ার অধিকারী তিনি বিধি দ্বারা নির্ধারিত পদ্ধতিতে উহা উঠাইতে পারিবেন৷ \n(৮) উপ-ধারা (৩) এর অধীন কোন টাকা জমা দেওয়া হইলে উহা নিয়ন্ত্রকের নিকট রক্ষিত থাকিবে যতক্ষণ পর্যন্ত না বাড়ী-মালিক নিয়ন্ত্রকের নিকট হাজির হইয়া তাহার পরিচয়, অবস্থান এবং বর্তমান ঠিকানা নিয়ন্ত্রকের সন্তুষ্টিমত প্রমাণ করিয়া জমাকৃত টাকা উঠাইয়া নেন৷ \n(৯) উপ-ধারা (৪) এর অধীন কোন টাকা জমা দেওয়া হইলে বাড়ী-মালিক বাংলাদেশ ব্যাংকের অনুমতিক্রমে Foreign Exchange Regulation Act, 1974 (VII of 1974) এর বিধান অনুযায়ী উক্ত জমাকৃত টাকা উঠাইয়া লইতে পারিবেন৷ \n(১০) উপ-ধারা (৬) এর অধীন ডাক মনি-অর্ডারযোগে প্রেরিত টাকা অবিলিকৃত বলিয়া ফেরত্ আসিলে নিয়ন্ত্রক, উহা আসার পনর দিনের মধ্যে, উহা জমা সম্পর্কে একটি নোটিশ বিধি দ্বারা নির্ধারিত পদ্ধতিতে বাড়ী-মালিকের উপর জারী করিবেন এবং জমা টাকা বাড়ী-মালিক বিধি দ্বারা নির্ধারিত পদ্ধতিতে উঠাইতে পারিবেন৷ \n(১১) উপ-ধারা (৭), (৮), (৯) বা (১০) এ উল্লিখিত টাকা জমা হইবার তারিখ হইতে তিন বত্সর অতিবাহিত হইবার পূর্বে উঠানো না হইলে উহা আদালতের আদেশ সাপেক্ষে, সরকারে বাজেয়াপ্ত হইবে এবং অন্য কোন আইন বা চুক্তিতে যাহা কিছুই থাকুক না কেন, বাড়ী-মালিক উক্ত টাকা মামলার মাধ্যমে বা অন্য কোন প্রকারে সংশ্লিষ্ট বাড়ী সম্পর্কিত তাহার কোন দাবী হিসাবে ভাড়াটিয়ার নিকট হইতে আদায় করার অধিকারী হইবেন না : \nতবে শর্ত থাকে যে, উক্ত তিন বত্সর গণনায় উপ-ধারা (৭) এ উল্লিখিত সন্দেহ দূর বা পক্ষগণের মধ্যে বিবাদ মীমাংসা করার জন্য আপীলসহ আদালতে নিষ্পন্নাধীন যে কোন আইনগত কার্যধারায় ব্যয়িত সময় বা উপ-ধারা (৯) এ উল্লিখিত বাংলাদেশ ব্যাংকের অনুমতির জন্য পেশকৃত দরখাস্ত নিষ্পন্নাধীন থাকার সময় বাদ যাইবে৷ \n(১২) এই ধারার অধীন জমা গ্রহণকারী নিয়ন্ত্রক কর্তৃক সরল বিশ্বাসে কৃত কোন কাজের জন্য সরকার বা সরকারের কোন কর্মকর্তার বিরূদ্ধে কোন মামলা দায়ের বা অন্য কোন আইনগত কার্যধারা গ্রহণ করা যাইবে না, কিন্তু এই ধারার কোন কিছুই উহার অধীন জমাকৃত কোন টাকা পাওয়ার অধিকারী কোন ব্যক্তি কর্তৃক উহা এই ধারার অধীন যে ব্যক্তিকে প্রদান করা হইয়াছে তাহার নিকট হইতে আদায় করা নিবৃত্ত করিবে না৷",
         "sourceLanguage": "bn",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30657.html",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30649.html",
         "checkedOn": "2026-11-01",
         "effectiveDate": "1991-03-23",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "61a6969cc7832fa600738e4c2a511e98714d3ef69d56f93a157847174333588b",
+        "contentHash": "3d7806bc1aa99acb1f252de88a77a90f65849f56909cadfebdfec76c1c0ff6e2",
         "explanation": {
-          "bn": "ধারা ১৩ অনুযায়ী ভাড়া গ্রহণের লিখিত রসিদ দিতে অস্বীকৃতি বা ব্যর্থ হলে বাড়িওয়ালাকে গৃহীত ভাড়ার দ্বিগুণ পর্যন্ত অর্থদণ্ডে দণ্ডিত করা যাবে।",
-          "en": "Punishes a landlord who fails or refuses to issue a signed written rent receipt under Section 13, with fine up to double the amount received."
+          "bn": "বাড়িওয়ালা ভাড়া নিতে না চাইলে পরবর্তী মাসের ১৫ তারিখের মধ্যে মানি অর্ডার পাঠাতে হবে; ফেরত আসলে ১৫ দিনের মধ্যে কন্ট্রোলার কার্যালয়ে চালানের মাধ্যমে ভাড়া জমা দিলে উচ্ছেদ থেকে সুরক্ষা মেলে।",
+          "en": "Authorizes tenant to tender rent by registered postal money order by the 15th of the following month if landlord refuses; if returned unaccepted, tenant deposits rent with the Rent Controller within 15 days of postal return."
         },
         "caution": {
-          "bn": "ধারা ২৯ অনুযায়ী রসিদ না দেওয়ার ৬ মাসের মধ্যে কন্ট্রোলারের নিকট লিখিত অভিযোগ দাখিল করতে হবে।",
-          "en": "Statutory limitation: file complaint before Rent Controller within 6 months of refusal under Section 29."
+          "bn": "১৫ দিনের সময়সীমা অতিক্রম করলে ভাড়াটিয়া ডিফল্টার (Default) হিসেবে গণ্য হতে পারে। ডাক রসিদ ও কুপন সতর্কতার সাথে সংরক্ষণ করুন।",
+          "en": "Strict limitation: deposit with Controller within 15 days of money order return. Keep postal coupon and Treasury Chalan receipts."
         },
         "modelDigest": {
-          "coreRuleBn": "ধারা ১৩ অনুযায়ী ভাড়া গ্রহণের লিখিত রসিদ দিতে অস্বীকৃতি বা ব্যর্থ হলে বাড়িওয়ালাকে গৃহীত ভাড়ার দ্বিগুণ পর্যন্ত অর্থদণ্ডে দণ্ডিত করা যাবে।",
-          "coreRuleEn": "Punishes a landlord who fails or refuses to issue a signed written rent receipt under Section 13, with fine up to double the amount received.",
-          "deadline": "6 months",
+          "coreRuleBn": "বাড়িওয়ালা ভাড়া নিতে না চাইলে পরবর্তী মাসের ১৫ তারিখের মধ্যে মানি অর্ডার পাঠাতে হবে; ফেরত আসলে ১৫ দিনের মধ্যে কন্ট্রোলার কার্যালয়ে চালানের মাধ্যমে ভাড়া জমা দিলে উচ্ছেদ থেকে সুরক্ষা মেলে।",
+          "coreRuleEn": "Authorizes tenant to tender rent by registered postal money order by the 15th of the following month if landlord refuses; if returned unaccepted, tenant deposits rent with the Rent Controller within 15 days of postal return.",
+          "deadline": "15 days",
           "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
         },
         "keywords": [
-          "penalty failure issue receipt",
-          "rent receipt refusal fine",
-          "roshid na deyar dondo",
-          "রসিদ না দেওয়ার দণ্ড",
-          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ২৭",
-          "ভাড়া রসিদ জরিমানা",
-          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 27",
-          "premises rent act 27",
-          "rent control 27",
-          "বাড়িভাড়া ধারা 27",
+          "deposit rent controller",
+          "money order rent deposit",
+          "controller kache bhara joma",
+          "কন্ট্রোলারে ভাড়া জমা",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ১৯",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 19",
+          "premises rent act 19",
+          "rent control 19",
+          "বাড়িভাড়া ধারা 19",
           "বাড়িভাড়া নিয়ন্ত্রণ আইন",
           "tenant rights bangladesh",
           "landlord tenant dispute",
           "বাড়িভাড়া আইন"
         ],
         "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30657.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30657.html; স্থিতি: active."
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30649.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30649.html; স্থিতি: active."
         }
       },
       {
-        "id": "sra-9",
+        "id": "premises-rent-28",
         "category": "land",
         "primaryCategory": "land",
         "categories": [
-          "land",
-          "rights"
+          "land"
         ],
         "applicableScope": "private_dispute",
-        "disambiguationGroup": "land_possession_vs_topsoil",
-        "actId": "act_specific_relief_1877",
+        "actId": "act_premises_rent_1991",
         "act": {
-          "en": "Specific Relief Act, 1877",
-          "bn": "সুনির্দিষ্ট প্রতিকার আইন, ১৮৭৭"
+          "en": "Premises Rent Control Act, 1991",
+          "bn": "বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১"
         },
-        "section": "Section 9",
+        "section": "Section 28",
         "title": {
-          "bn": "স্থাবর সম্পত্তি থেকে অবৈধভাবে বেদখল ব্যক্তির দখল পুনরুদ্ধারের মামলা (ধারা 9)",
-          "en": "Suit by Person Dispossessed of Immoveable Property Without Consent (Section 9)"
+          "bn": "অভিযোগ দায়ের ইত্যাদি (ধারা 28)",
+          "en": "Procedure for Filing Complaints for Offenses (Section 28)"
         },
-        "quote": "9. If any person is dispossessed without his consent of immoveable property otherwise than in due course of law, he or any person claiming through him may, by suit recover possession thereof, notwithstanding any other title that may be set up in such suit.\nNothing in this section shall bar any person from suing to establish his title to such property and to recover possession thereof.\nNo suit under this section shall be brought against the Government.\nNo appeal shall lie from any order or decree passed in any suit instituted under this section, nor shall any review of any such order or decree be allowed.",
-        "sourceLanguage": "en",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-36/section-24720.html",
+        "quote": "২৮৷ (১) ধারা ২৩, ২৪, ২৫, ২৬ ও ২৭ এর অধীন প্রত্যেক অভিযোগ নিয়ন্ত্রকের নিকট লিখিতভাবে দায়ের করিতে হইবে৷ \n(২) নিয়ন্ত্রক উপ-ধারা (১) এর অধীন তাহার নিকট দায়েরকৃত প্রত্যেক অভিযোগ তদন্ত করিয়া উক্ত ধারাগুলিতে উল্লেখিত দণ্ড আরোপ করিতে পারিবেন৷ \n(৩) উক্ত ধারাগুলির অধীন আরোপিত অর্থদণ্ড দণ্ডপ্রাপ্ত ব্যক্তি বিধি দ্বারা নির্ধারিত পদ্ধতিতে দণ্ডাদেশের তারিখ হইতে ত্রিশ দিনের মধ্যে আদায় করিবেন এবং তিনি যদি উক্ত সময়ের মধ্যে উহা আদায়ে ব্যর্থ হন তাহা হইলে উহা Public Demands Recovery Act, 1913 (Bengal Act III of 1913) এর অধীন সরকারী দাবী হিসাবে আদায়যোগ্য হইবে : \nতবে শর্ত থাকে যে, নিয়ন্ত্রক বিশেষ কারণে, যাহা লিপিবদ্ধ করিতে হইবে, উক্ত আদায়ের সময় বর্দ্ধিত করিতে পারিবেন৷",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-748/section-30658.html",
         "checkedOn": "2026-11-01",
-        "effectiveDate": "1877-05-01",
+        "effectiveDate": "1991-03-23",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "e16c1ef689e3d1b773f0f83fe674e325408236119d5f69d0585c2fdc6d141718",
+        "contentHash": "35222299813a3b3e799da1cc7745721a44a3ee1d31dc4f9b71d885e4e95a0226",
         "explanation": {
-          "bn": "আইনবহির্ভূতভাবে বা বিনা সম্মতিতে জোরপূর্বক বেদখলকৃত ব্যক্তি মালিকানা প্রমাণ না করেই কেবল পূর্ববর্তী দখল প্রমাণের মাধ্যমে দখল ফিরে পাওয়ার সংক্ষিপ্ত মামলা করতে পারেন।",
-          "en": "Provides a summary civil remedy allowing any person dispossessed without consent otherwise than in due course of law to recover possession without proving title."
+          "bn": "ইউটিলিটি কর্তন, রসিদ না দেওয়া বা অতিরিক্ত ভাড়া আদায়ের অপরাধের বিরুদ্ধে ভাড়া নিয়ন্ত্রণ আদালতে আনুষ্ঠানিক অভিযোগ দায়েরের বিধান।",
+          "en": "Specifies that complaints under Sections 23, 24, 25, 26, and 27 must be filed before the Rent Controller with necessary court fees."
         },
         "caution": {
-          "bn": "বেদখল হওয়ার তারিখ থেকে অনধিক ৬ মাসের মধ্যে মামলা করতে হবে (তামাদি আইনের ৩ অনুচ্ছেদ)। সরকারের বিরুদ্ধে এই ধারায় মামলা চলে না। আদেশের বিরুদ্ধে আপিল বা রিভিউ নেই, কেবল সিভিল রিভিশন (Section 115 CPC) চলে।",
-          "en": "Limitation is strictly 6 months from dispossession under Article 3 of the Limitation Act, 1908. Court fee is half of ad valorem. No suit lies against Government; no appeal or review lies from order/decree."
+          "bn": "কন্ট্রোলার অভিযোগ তদন্ত সাপেক্ষে জরিমানা আরোপ বা বিচারিক আদালতে প্রেরণের নির্দেশ দেন।",
+          "en": "Controller conducts summary inquiry into statutory penal offenses and imposes fines."
         },
         "modelDigest": {
-          "coreRuleBn": "আইনবহির্ভূতভাবে বা বিনা সম্মতিতে জোরপূর্বক বেদখলকৃত ব্যক্তি মালিকানা প্রমাণ না করেই কেবল পূর্ববর্তী দখল প্রমাণের মাধ্যমে দখল ফিরে পাওয়ার সংক্ষিপ্ত মামলা করতে পারেন।",
-          "coreRuleEn": "Provides a summary civil remedy allowing any person dispossessed without consent otherwise than in due course of law to recover possession without proving title.",
-          "appliesWhen": "বৈধ সম্মতি ছাড়া বেদখল হওয়ার ৬ মাসের মধ্যে মালিকানা প্রমাণ ছাড়াই দ্রুত দখল ফেরত পেতে।",
-          "forum": "দেওয়ানি আদালত (তামাদি মাত্র ৬ মাস)",
-          "deadline": "6 months",
-          "doesNotApplyWhen": "বেদখল হওয়ার ৬ মাস পেরিয়ে গেলে (তখন ধারা ৮ এসআরএ-তে স্বত্ব প্রমাণের ১২ বছরের মামলা করতে হবে) বা সরকারের বিরুদ্ধে মামলায়।"
+          "coreRuleBn": "ইউটিলিটি কর্তন, রসিদ না দেওয়া বা অতিরিক্ত ভাড়া আদায়ের অপরাধের বিরুদ্ধে ভাড়া নিয়ন্ত্রণ আদালতে আনুষ্ঠানিক অভিযোগ দায়েরের বিধান।",
+          "coreRuleEn": "Specifies that complaints under Sections 23, 24, 25, 26, and 27 must be filed before the Rent Controller with necessary court fees.",
+          "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
         },
         "keywords": [
-          "summary possession suit",
-          "section 9 sra",
-          "6 months dispossession",
-          "bedokhol mamla 6 mash",
-          "নির্দিষ্ট প্রতিকার আইন ধারা ৯",
-          "বেদখল ৬ মাস",
-          "নির্দিষ্ট প্রতিকার আইন ধারা 9",
-          "specific relief act 9",
-          "sra 9",
-          "specific relief section 9",
-          "সুনির্দিষ্ট প্রতিকার",
-          "specific relief act 1877",
-          "civil court remedy"
+          "filing complaints rent offenses",
+          "complaint procedure rent",
+          "obhijog dayer bebostha",
+          "অভিযোগ দায়ের",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা ২৮",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন ধারা 28",
+          "premises rent act 28",
+          "rent control 28",
+          "বাড়িভাড়া ধারা 28",
+          "বাড়িভাড়া নিয়ন্ত্রণ আইন",
+          "tenant rights bangladesh",
+          "landlord tenant dispute",
+          "বাড়িভাড়া আইন"
         ],
         "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-36/section-24720.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-36/section-24720.html; স্থিতি: active."
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-748/section-30658.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-748/section-30658.html; স্থিতি: active."
         }
       },
       {
-        "id": "sra-8",
-        "category": "land",
-        "primaryCategory": "land",
+        "id": "legalaid-21b",
+        "category": "rights",
+        "primaryCategory": "rights",
         "categories": [
-          "land",
-          "rights"
+          "rights",
+          "family",
+          "land"
         ],
-        "applicableScope": "private_dispute",
-        "disambiguationGroup": "land_possession_vs_topsoil",
-        "actId": "act_specific_relief_1877",
+        "applicableScope": "administrative_complaint",
+        "actId": "act_legal_aid_2000",
         "act": {
-          "en": "Specific Relief Act, 1877",
-          "bn": "সুনির্দিষ্ট প্রতিকার আইন, ১৮৭৭"
+          "en": "Legal Aid Services Act, 2000",
+          "bn": "আইনগত সহায়তা প্রদান আইন, ২০০০"
         },
-        "section": "Section 8",
+        "section": "Section 21B",
         "title": {
-          "bn": "স্বত্বসহ সুনির্দিষ্ট স্থাবর সম্পত্তির দখল পুনরুদ্ধার (ধারা 8)",
-          "en": "Recovery of Specific Immoveable Property Based on Title (Section 8)"
+          "en": "Mandatory Pre-Case Mediation at Legal Aid Office Before Filing Scheduled Suits",
+          "bn": "তফসিলভুক্ত বিরোধে মামলার আগে লিগ্যাল এইড অফিসে বাধ্যতামূলক মামলাপূর্ব মধ্যস্থতা (Pre-case Mediation)"
         },
-        "quote": "8. A person entitled to the possession of specific immoveable property may recover it in the manner prescribed by the Code of Civil Procedure.",
-        "sourceLanguage": "en",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-36/section-24719.html",
-        "checkedOn": "2026-11-01",
-        "effectiveDate": "1877-05-01",
+        "quote": "[[২১খ। (১) আপাতত বলবৎ অন্য কোন আইনে ভিন্নতর যাহা কিছুই থাকুক না কেন, মামলাপূর্ব মধ্যস্থতা বিষয়ে এই আইনের বিধানাবলি কার্যকর হইবে। (২) এই আইনের তফসিলে বর্ণিত বিরোধ নিষ্পত্তির ক্ষেত্রে, সংক্ষুব্ধ পক্ষকে আবশ্যিকভাবে উক্ত বিরোধ প্রথমে লিগ্যাল এইড অফিসে মধ্যস্থতার মাধ্যমে নিষ্পত্তির উদ্দেশ্যে আবেদন করিতে হইবে, এবং মধ্যস্থতা প্রক্রিয়া ব্যর্থ হইলে বিরোধের কোন পক্ষ প্রয়োজনে উপযুক্ত আদালতে মামলা দায়ের করিতে পারিবে। (৩) উপ-ধারা (২) অনুসারে মামলা দায়েরের ক্ষেত্রে মামলা দায়েরকারীকে বিধি দ্বারা নির্ধারিত পদ্ধতিতে প্রস্তুতকৃত প্রতিবেদন সংশ্লিষ্ট আদালতে বাধ্যতামূলকভাবে দাখিল করিতে হইবে। (৪) উপ-ধারা (২) অনুসারে মামলা দায়েরের ক্ষেত্রে মামলাপূর্ব মধ্যস্থতা প্রক্রিয়ায় ব্যয়িত সময় তামাদির মেয়াদ গণনার ক্ষেত্রে বাদ যাইবে। (৫) এই আইনের অধীন মধ্যস্থতা কার্যক্রম গ্রহণের ক্ষেত্রে চীফ লিগ্যাল এইড অফিসার, লিগ্যাল এইড অফিসার বা ক্ষেত্রমত, স্পেশাল মেডিয়েটর এর অধিক্ষেত্র সমগ্র জেলা ব্যাপী নির্ধারিত হইবে।]",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-834/section-54928.html",
+        "checkedOn": "2026-12-03",
+        "effectiveDate": "2026-07-01",
         "legalStatus": "active",
         "reviewStatus": "verified",
-        "contentHash": "9f62bac2823e8adee48b8e459743f759676c65db9d4d2634b1f264c91566e2cd",
+        "contentHash": "2e61959c0668cf9f3f35decfc51781f793153a09b35b70099e62ff09c0d8d2e7",
         "explanation": {
-          "bn": "মালিকানা স্বত্বের অধিকারী ব্যক্তি সিপিসির বিধান অনুযায়ী উপযুক্ত দেওয়ানি আদালতে স্বত্ব সাব্যস্তপূর্বক জমির দখল পুনরুদ্ধারের মামলা করতে পারেন।",
-          "en": "Authorizes a person entitled to the possession of specific immovable property to recover it in the manner prescribed by the Code of Civil Procedure (CPC) based on title."
+          "en": "Introduced by the 2026 Legal Aid reforms: for disputes listed in the Schedule (family, maintenance, dower, house rent, small civil/bargadar disputes), the aggrieved party MUST first apply for Pre-case Mediation at the Legal Aid Office; only if mediation fails can a suit be filed in court along with the mandatory mediation failure report.",
+          "bn": "২০২৬ সংশোধনীর ধারা ২১খ অনুযায়ী তফসিলভুক্ত বিরোধের (যেমন নির্দিষ্ট পারিবারিক, দেনমোহর/ভরণপোষণ বা বাড়িভাড়া বিরোধ) ক্ষেত্রে সরাসরি আদালতে না গিয়ে প্রথমে বাধ্যতামূলকভাবে লিগ্যাল এইড অফিসে মামলাপূর্ব মধ্যস্থতার আবেদন করতে হবে। মধ্যস্থতা ব্যর্থ হলে সেই প্রতিবেদনসহ আদালতে মামলা দায়ের করা যাবে।"
         },
         "caution": {
-          "bn": "তামাদি আইন ১৯০৮-এর ১৪২ ও ১৪৪ অনুচ্ছেদ অনুযায়ী মামলা দায়েরের তামাদির মেয়াদ ১২ বছর। সম্পত্তির মূল্যের ওপর অ্যাডভ্যালোরেম কোর্ট ফি পরিশোধ বাধ্যতামূলক।",
-          "en": "Limitation is strictly 12 years under Articles 142 and 144 of the Limitation Act, 1908. Requires payment of ad valorem court fees based on valuation."
+          "en": "Filing a covered scheduled suit without the mandatory pre-case mediation report can lead to return/rejection of the plaint.",
+          "bn": "তফসিলভুক্ত মামলায় মামলাপূর্ব মধ্যস্থতার প্রতিবেদন ছাড়া মামলা দায়ের করলে আদালত তা গ্রহণে আপত্তি করতে পারে।"
         },
         "modelDigest": {
-          "coreRuleBn": "মালিকানা স্বত্বের অধিকারী ব্যক্তি সিপিসির বিধান অনুযায়ী উপযুক্ত দেওয়ানি আদালতে স্বত্ব সাব্যস্তপূর্বক জমির দখল পুনরুদ্ধারের মামলা করতে পারেন।",
-          "coreRuleEn": "Authorizes a person entitled to the possession of specific immovable property to recover it in the manner prescribed by the Code of Civil Procedure (CPC) based on title.",
-          "appliesWhen": "বৈধ মালিকানা (স্বত্ব) প্রমাণ করে বেদখল স্থাবর সম্পত্তির স্থায়ী দখল পুনরুদ্ধারের মামলা করতে (তামাদি ১২ বছর)।",
-          "forum": "দেওয়ানি আদালত (সহকারী জজ / যুগ্ম জেলা জজ)",
-          "deadline": "12 years",
-          "doesNotApplyWhen": "স্বত্ব ছাড়া কেবল ৬ মাসের মধ্যে দ্রুত দখল পুনরুদ্ধার (সেখানে ধারা ৯ এসআরএ প্রযোজ্য) বা ফৌজদারি জবরদখল (ভূমি অপরাধ আইন ধারা ৮)।"
+          "coreRuleBn": "আইনগত সহায়তা আইন ধারা ২১খ: তফসিলভুক্ত বিরোধে আদালতে মামলার আগে লিগ্যাল এইড অফিসে মামলাপূর্ব মধ্যস্থতা বাধ্যতামূলক; ব্যর্থ হলে প্রতিবেদনসহ মামলা করতে হবে।",
+          "coreRuleEn": "Legal Aid Act s.21B: Scheduled disputes require mandatory pre-case mediation at the Legal Aid Office before filing in court.",
+          "appliesWhen": "পারিবারিক বা তফসিলভুক্ত বিরোধে আদালতে মামলার আগে লিগ্যাল এইড অফিসে বাধ্যতামূলক আপস/মধ্যস্থতা করতে হয় কিনা জানতে চাইলে।",
+          "doesNotApplyWhen": "গুরুতর আমলযোগ্য ফৌজদারি মামলা যেমন হত্যা/ধর্ষণ/ডাকাতি (ফৌজদারি কার্যবিধি ও নারী ও শিশু নির্যাতন দমন আইন)।",
+          "forum": "জেলা লিগ্যাল এইড অফিস (চীফ লিগ্যাল এইড অফিসার)"
         },
         "keywords": [
-          "recovery of immovable property",
-          "section 8 sra",
-          "title suit 12 years",
-          "jomir shotto dokhol",
-          "নির্দিষ্ট প্রতিকার আইন ধারা ৮",
-          "দখল পুনরুদ্ধার ১২ বছর",
-          "নির্দিষ্ট প্রতিকার আইন ধারা 8",
-          "specific relief act 8",
-          "sra 8",
-          "specific relief section 8",
-          "সুনির্দিষ্ট প্রতিকার",
-          "specific relief act 1877",
-          "civil court remedy"
+          "mandatory pre-case mediation legal aid 21b",
+          "legal aid mediation before court suit",
+          "বাধ্যতামূলক মামলাপূর্ব মধ্যস্থতা লিগ্যাল এইড",
+          "লিগ্যাল এইড ধারা ২১খ"
         ],
         "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-36/section-24719.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-36/section-24719.html; স্থিতি: active."
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-834/section-54928.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-834/section-54928.html; স্থিতি: active."
         }
       }
     ],

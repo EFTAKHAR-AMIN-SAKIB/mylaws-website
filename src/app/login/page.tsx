@@ -21,6 +21,7 @@ import {
   AlertCircle,
   RotateCcw,
 } from 'lucide-react';
+import { safeRedirectPath, savePendingQuestion } from '@/lib/pendingQuestion';
 
 function LoginContent() {
   const { lang, t } = useApp();
@@ -36,11 +37,17 @@ function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  // A question in an old ?prompt= link moves to this tab's storage and out of the address bar; /ask
+  // sends it after sign-in.
   const promptParam = searchParams.get('prompt');
-  const rawRedirect = searchParams.get('redirect') || '/ask';
-  const redirectUrl = promptParam
-    ? `${rawRedirect}${rawRedirect.includes('?') ? '&' : '?'}prompt=${encodeURIComponent(promptParam)}`
-    : rawRedirect;
+  const redirectUrl = safeRedirectPath(searchParams.get('redirect'));
+  useEffect(() => {
+    if (!promptParam) return;
+    savePendingQuestion(promptParam);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('prompt');
+    window.history.replaceState({}, '', url.pathname + url.search);
+  }, [promptParam]);
   const initialMode = searchParams.get('mode') === 'signup' ? 'signup' : 'login';
 
   const [mode, setMode] = useState<'login' | 'signup' | 'forgot'>(initialMode);
@@ -469,7 +476,7 @@ function LoginContent() {
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" />
-                      <span>{t('ক্লাউডফ্লেয়ার ডি১ সুরক্ষিত ডাটাবেসে খসড়া সংরক্ষণ', 'Cloudflare D1 encrypted case & draft storage')}</span>
+                      <span>{t('চাইলে প্রশ্নের ইতিহাস অ্যাকাউন্টে রাখুন, যেকোনো সময় মুছুন', 'Keep your question history in your account if you want, delete it any time')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" />

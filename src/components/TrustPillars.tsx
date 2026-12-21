@@ -23,6 +23,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { useApp } from '@/components/AppContext';
+import { CORPUS } from '@/data/corpusStats';
 
 function useInView<T extends Element>(threshold = 0.2) {
   const ref = useRef<T | null>(null);
@@ -305,7 +306,7 @@ function PrivacyVisual({ t }: { t: (b: string, e: string) => string }) {
           <Lock className="h-3.5 w-3.5 text-[#825A23]" />
           {cloudOn
             ? t('আপনার অনুমতিতে ক্লাউডে সিঙ্ক হচ্ছে', 'syncing to cloud by your choice')
-            : t('কোনো ডেটা বাইরে যায় না', 'nothing leaves your device')}
+            : t('ইতিহাস এই ডিভাইসেই থাকে', 'history stays on this device')}
         </span>
       </div>
 
@@ -355,7 +356,7 @@ export function TrustPillars() {
   const cards = [
     {
       index: '01',
-      chip: t('শূন্য এআই হ্যালুসিনেশন', 'Zero AI hallucination'),
+      chip: t('আইনের ধারায় যাচাই', 'Checked against the law'),
       chipIcon: ShieldCheck,
       title: t('প্রতিটি উত্তর, আইনের ধারায় যাচাইকৃত।', 'Every answer, traced back to the law.'),
       body: t(
@@ -364,8 +365,8 @@ export function TrustPillars() {
       ),
       visual: <GroundedVisual bn={bn} t={t} />,
       facts: [
-        t('১১৫টি আইনের ১,৭৩৬টি যাচাইকৃত ধারা থেকে সরাসরি খোঁজে', 'Retrieves directly from 1,736 verified sections across 115 Acts'),
-        t('কোনো ধারা, শাস্তি বা সময়সীমা বানিয়ে বলে না', 'Never fabricates a section, penalty or deadline'),
+        t(CORPUS.actsBn + 'টি আইনের ' + CORPUS.provisionsBn + 'টি যাচাইকৃত ধারা থেকে সরাসরি খোঁজে', 'Retrieves directly from ' + CORPUS.provisionsEn + ' verified sections across ' + CORPUS.actsEn + ' Acts'),
+        t('উৎসে নেই এমন ধারা নম্বর বা সংখ্যা থাকলে সেই উত্তর বাতিল হয়', 'An answer with a section number or figure that is not in its sources is rejected'),
         t('প্রতিটি উত্তরের সাথে মূল ধারাটি খুলে পড়ে দেখা যায়', 'Open the cited statute and verify every word yourself'),
       ],
     },
@@ -381,7 +382,7 @@ export function TrustPillars() {
       visual: <PrivacyVisual t={t} />,
       facts: [
         t('ডিফল্টভাবে আপনার ব্রাউজার বা ফোনেই সংরক্ষিত থাকে', 'Stored locally in your browser or phone by default'),
-        t('ক্লাউড সিঙ্ক সম্পূর্ণ ঐচ্ছিক এবং আপনার নিয়ন্ত্রণে', 'Cloud sync is completely optional and always in your control'),
+        t('উত্তর তৈরির জন্য প্রশ্নটি আমাদের সার্ভার ও এআই সেবায় যায়; অ্যাকাউন্টে রাখা হয় শুধু আপনি চালু করলে', 'To answer, your question goes to our server and an AI service; it is kept in your account only if you turn that on'),
         t('যেকোনো সময় এক ক্লিকেই নিজের ইতিহাস মুছে ফেলুন', 'Clear your entire history whenever you want'),
       ],
     },

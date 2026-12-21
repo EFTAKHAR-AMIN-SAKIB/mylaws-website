@@ -25,11 +25,13 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('en');
+  // Bangla is the default; a saved or ?lang= English choice switches after mount (see langBoot.ts).
+  const [lang, setLangState] = useState<Lang>('bn');
   const [mounted, setMounted] = useState(false);
   // Bangla mode shows Bangla digits (১২৩); the header toggle was removed on 2026-12-09.
   const [numerals, setNumeralsState] = useState<Numerals>('bangla');
-  const [saveHistory, setSaveHistoryState] = useState(true);
+  // Cloud history is opt-in: questions stay on this device unless the person turns saving on.
+  const [saveHistory, setSaveHistoryState] = useState(false);
 
   useEffect(() => {
     // Exclusively light mode: remove any dark class and clear legacy theme preference
@@ -50,14 +52,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         if (savedLang && (savedLang === 'bn' || savedLang === 'en')) {
           setLangState(savedLang);
         } else {
-          setLangState('en');
+          setLangState('bn');
         }
       }
     } catch {
       // In private browsing or restricted environments, keep in-memory defaults
     }
     try {
-      if (localStorage.getItem('mylaws_save_history') === 'off') setSaveHistoryState(false);
+      setSaveHistoryState(localStorage.getItem('mylaws_save_history') === 'on');
     } catch {}
     setMounted(true);
   }, []);

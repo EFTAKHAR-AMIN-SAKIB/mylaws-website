@@ -14,6 +14,7 @@
 
 import { androidReleaseManifest } from './manifest';
 import type { AndroidReleaseManifest } from '@/types/contracts';
+import { CORPUS } from './corpusStats';
 
 export type MilestoneStatus = 'planned' | 'in_progress' | 'testing' | 'ready';
 
@@ -139,9 +140,9 @@ export const applicationPageContent: ApplicationPageContent = {
     headlineBn: 'আপনার আইনি অধিকার, এবার আপনার ফোনে।',
     headlineEn: 'Your legal rights, on your phone.',
     descriptionBn:
-      'অ্যান্ড্রয়েডে অফলাইনেই ১১৫টি আইন ও ১,৭৩৬টি বিধান। গুগল প্লেতে চূড়ান্ত সংস্করণ আসার আগে আজই বেটা ব্যবহার করুন।',
+      'অ্যান্ড্রয়েডে অফলাইনেই ' + CORPUS.actsBn + 'টি আইন ও ' + CORPUS.provisionsBn + 'টি বিধান। গুগল প্লেতে চূড়ান্ত সংস্করণ আসার আগে আজই বেটা ব্যবহার করুন।',
     descriptionEn:
-      '115 Acts and 1,736 provisions offline on Android. Try the beta now while the final release prepares for Google Play.',
+      CORPUS.actsEn + ' Acts and ' + CORPUS.provisionsEn + ' provisions offline on Android. Try the beta now while the final release prepares for Google Play.',
     availabilityNoteBn: 'ওয়েবসাইট চালু আছে। অ্যান্ড্রয়েড বেটা এখনই সরাসরি ডাউনলোড করা যায়, আর চূড়ান্ত সংস্করণ গুগল প্লে স্টোরে আসছে।',
     availabilityNoteEn: 'The website is live. The Android beta is available for direct download now, with the final version coming soon on Google Play.',
     primaryCtaBn: 'অনলাইন সহকারী ব্যবহার করুন',
@@ -161,18 +162,18 @@ export const applicationPageContent: ApplicationPageContent = {
       'অফলাইন আইন খোঁজা ও নির্দেশিকা, অনলাইন উত্তর এবং খসড়া তৈরি কাজ করে। প্লে স্টোর রিলিজ, বাস্তব ফোনে পরীক্ষা এবং ফোনের ভেতরে এআই এখনো বাকি।',
     estimateNoteEn:
       'Offline search and guidance, online answers and drafts work. A Play Store release, testing on real phones, and AI that runs on the phone are still to do.',
-    lastUpdated: '2026-12-05',
+    lastUpdated: '2026-12-21',
     latestUpdateNote: {
-      bn: 'অ্যাপ এখন ওয়েবসাইটের একই সেবা ও একই আইনি তথ্যভাণ্ডার ব্যবহার করে (১১৫টি আইন, ১,৭৩৬টি বিধান)। সাইন-ইন নিরাপদ করা হয়েছে, এবং অ্যাকাউন্ট মুছলে সার্ভারের তথ্যও মুছে যায়।',
-      en: 'The app now uses the same service and the same law corpus as the website (115 Acts, 1,736 provisions). Sign-in was made secure, and deleting your account also deletes your data on the server.',
+      bn: 'অ্যাপ এখন ওয়েবসাইটের একই সেবা ও একই আইনি তথ্যভাণ্ডার ব্যবহার করে (' + CORPUS.actsBn + 'টি আইন, ' + CORPUS.provisionsBn + 'টি বিধান)। সাইন-ইন নিরাপদ করা হয়েছে, এবং অ্যাকাউন্ট মুছলে সার্ভারের তথ্যও মুছে যায়।',
+      en: 'The app now uses the same service and the same law corpus as the website (' + CORPUS.actsEn + ' Acts, ' + CORPUS.provisionsEn + ' provisions). Sign-in was made secure, and deleting your account also deletes your data on the server.',
     },
     milestones: [
       {
         id: 'offline_answers',
         titleBn: 'ইন্টারনেট ছাড়া আইন খোঁজা ও নির্দেশিকা',
         titleEn: 'Offline law search and guidance',
-        descriptionBn: 'ফোনে থাকা ১,৭৩৬টি বিধান থেকে উত্তর ও করণীয় চেকলিস্ট। স্বয়ংক্রিয় পরীক্ষায় যাচাই করা।',
-        descriptionEn: 'Answers and checklists from the 1,736 provisions on the phone. Checked by automated tests.',
+        descriptionBn: 'ফোনে থাকা ' + CORPUS.provisionsBn + 'টি বিধান থেকে উত্তর ও করণীয় চেকলিস্ট। স্বয়ংক্রিয় পরীক্ষায় যাচাই করা।',
+        descriptionEn: 'Answers and checklists from the ' + CORPUS.provisionsEn + ' provisions on the phone. Checked by automated tests.',
         status: 'ready',
       },
       {
@@ -280,9 +281,9 @@ export const applicationPageContent: ApplicationPageContent = {
         titleBn: 'ইন্টারনেট ছাড়াও আইন খোঁজা',
         titleEn: 'Search the law without internet',
         descriptionBn:
-          '১১৫টি আইনের ১,৭৩৬টি বিধান ফোনেই থাকে। নেটওয়ার্ক না থাকলে অ্যাপ এখান থেকেই নির্দেশিকা ও চেকলিস্ট দেখায়।',
+          CORPUS.actsBn + 'টি আইনের ' + CORPUS.provisionsBn + 'টি বিধান ফোনেই থাকে। নেটওয়ার্ক না থাকলে অ্যাপ এখান থেকেই নির্দেশিকা ও চেকলিস্ট দেখায়।',
         descriptionEn:
-          '1,736 provisions from 115 Acts are stored on the phone. Without a connection, the app shows guidance and checklists from them.',
+          CORPUS.provisionsEn + ' provisions from ' + CORPUS.actsEn + ' Acts are stored on the phone. Without a connection, the app shows guidance and checklists from them.',
         badgeBn: 'অফলাইন',
         badgeEn: 'Offline',
         iconName: 'HardDrive',

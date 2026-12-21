@@ -1,144 +1,137 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
+import { Check } from 'lucide-react';
 import { useApp } from './AppContext';
-import { JusticeGavelAvatar } from './JusticeGavelAvatar';
-import {
-  Search,
-  BookOpen,
-  Scale,
-  Sparkles,
-  ShieldCheck,
-  CheckCircle2,
-} from 'lucide-react';
+import { CORPUS } from '@/data/corpusStats';
+
+/**
+ * Shown while an answer is being prepared. All four stages are visible at once (done, current, still to
+ * come), so the person sees progress instead of one changing line. The stages move on a timer, because
+ * the server sends no progress events. The last stage stays current until the answer arrives, and a
+ * quiet note appears if that takes a while.
+ */
+
+// When each stage becomes current, in ms after the question is sent. The model usually answers in
+// 5–25 s, so the last stage is reached at about the time a fast answer would arrive.
+const STAGE_AT_MS = [0, 1200, 3600, 8000];
+const SLOW_NOTE_AT_MS = 14000;
 
 export function LegalReasoningIndicator() {
-  const { lang, t } = useApp();
-  const [activeStep, setActiveStep] = useState<number>(0);
+  const { t } = useApp();
+  const [active, setActive] = useState(0);
+  const [slow, setSlow] = useState(false);
 
-  const steps = [
+  useEffect(() => {
+    const timers = STAGE_AT_MS.slice(1).map((ms, i) => window.setTimeout(() => setActive(i + 1), ms));
+    timers.push(window.setTimeout(() => setSlow(true), SLOW_NOTE_AT_MS));
+    return () => timers.forEach((id) => window.clearTimeout(id));
+  }, []);
+
+  const stages = [
     {
-      id: 0,
-      icon: Search,
-      title: t(
-        'আইনি বিরোধ ও প্রেক্ষাপট পর্যালোচনা',
-        'Analyzing Legal Dispute & Factual Context'
-      ),
-      desc: t(
-        'আপনার বর্ণনার উপাদান ও সংশ্লিষ্ট পক্ষসমূহের আইনগত অবস্থান নির্ণয় করা হচ্ছে...',
-        'Determining factual elements, dispute scope, and citizen rights...'
-      ),
-      statute: t('প্রাথমিক বিশ্লেষণ', 'Fact Assessment'),
+      title: t('প্রশ্নটি বোঝা হচ্ছে', 'Understanding your question'),
+      detail: t('আপনার ঘটনার জরুরি তথ্যগুলো চিহ্নিত করা হচ্ছে', 'Picking out the facts that matter'),
     },
     {
-      id: 1,
-      icon: BookOpen,
-      title: t(
-        'বাংলাদেশ কোড ও ১২০০+ গেজেট বিধান অনুসন্ধান',
-        'Scanning Bangladesh Code & Gazette Provisions'
+      title: t('সংশ্লিষ্ট আইন খোঁজা হচ্ছে', 'Finding the relevant law'),
+      detail: t(
+        `${CORPUS.actsBn}টি আইনের ${CORPUS.provisionsBn}টি ধারার মধ্যে খোঁজা হচ্ছে`,
+        `Searching ${CORPUS.provisionsEn} sections from ${CORPUS.actsEn} Acts`
       ),
-      desc: t(
-        'শ্রম আইন, দণ্ডবিধি, দেওয়ানি ও বিশেষ আইনের সংবিধিবদ্ধ ধারার সাথে মেলানো হচ্ছে...',
-        'Matching with relevant sections from Bangladesh Code corpus...'
-      ),
-      statute: t('সংবিধিবদ্ধ সূচি', 'Statutory Search'),
     },
     {
-      id: 2,
-      icon: Scale,
-      title: t(
-        'ধারা যাচাই ও সুনির্দিষ্ট এখতিয়ার নির্ধারণ',
-        'Verifying Sections & Competent Jurisdiction'
+      title: t('আইনের সাথে মিলিয়ে দেখা হচ্ছে', 'Checking against the law'),
+      detail: t(
+        'প্রতিটি ধারা, সময়সীমা ও শাস্তি মূল উৎসের সাথে যাচাই করা হচ্ছে',
+        'Every section, deadline and penalty is checked against its source'
       ),
-      desc: t(
-        'থানা, শ্রম আদালত বা সহকারী কমিশনারের এখতিয়ার ও আইনি সময়সীমা নিরূপণ...',
-        'Checking procedural jurisdiction, competent authority & limitation periods...'
-      ),
-      statute: t('এখতিয়ার নিরূপণ', 'Jurisdiction Audit'),
     },
     {
-      id: 3,
-      icon: Sparkles,
-      title: t(
-        '৪-ধাপ সমাধান ও খসড়া নির্দেশিকা তৈরি',
-        'Synthesizing 4-Step Guidance & Action Drafts'
-      ),
-      desc: t(
-        'সহজ বাংলায় নাগরিক করণীয়, চেকলিস্ট ও অফিশিয়াল অভিযোগের ড্রাফট তৈরি হচ্ছে...',
-        'Formulating plain language guidance, action checklist & verified templates...'
-      ),
-      statute: t('চূড়ান্ত সমাধান', 'Final Synthesis'),
+      title: t('করণীয় ধাপ সাজানো হচ্ছে', 'Preparing your next steps'),
+      detail: t('কোথায় যাবেন, কী লাগবে: সহজ ভাষায়', 'Where to go and what to bring, in plain words'),
     },
   ];
 
-  useEffect(() => {
-    const timer1 = setTimeout(() => setActiveStep(1), 1400);
-    const timer2 = setTimeout(() => setActiveStep(2), 3200);
-    const timer3 = setTimeout(() => setActiveStep(3), 5200);
-
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-    };
-  }, []);
-
-  const current = steps[activeStep] || steps[0];
-  const CurrentIcon = current.icon;
-
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-accent-light/50 bg-[#FAF7F0] shadow-md p-4 sm:p-5 animate-message-in">
-      {/* Top Animated Golden Shimmer Line */}
-      <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-[#DDD3C1]/50 overflow-hidden">
-        <div className="h-full w-full bg-gradient-to-r from-transparent via-accent-light to-transparent animate-shimmer-sweep" />
-      </div>
-
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-        
-        {/* Courtroom Justice Gavel ("Order! Order!") Animated Avatar */}
-        <JusticeGavelAvatar size={50} />
-
-        {/* Status Content */}
-        <div className="flex-1 min-w-0 space-y-1.5">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-bold font-anek text-sm sm:text-base text-primary-light flex items-center gap-1.5">
-              <CurrentIcon className="h-4 w-4 text-accent-light animate-pulse shrink-0" />
-              <span>{current.title}</span>
-            </span>
-
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold font-hind bg-accent-light/10 text-accent-light border border-accent-light/30">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-light animate-ping" />
-              {current.statute}
-            </span>
-          </div>
-
-          <p className="text-xs font-hind text-secondary-light leading-relaxed">
-            {current.desc}
-          </p>
-
-          {/* Stepper Dots Indicator */}
-          <div className="pt-2 flex items-center gap-1.5">
-            {steps.map((st, i) => (
-              <div
-                key={st.id}
-                className="flex items-center gap-1.5"
-              >
-                <div
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    i === activeStep
-                      ? 'w-6 bg-accent-light shadow-[0_0_6px_rgba(154,111,50,0.5)]'
-                      : i < activeStep
-                      ? 'w-2 bg-accent-light/60'
-                      : 'w-2 bg-border-light'
-                  }`}
-                />
-              </div>
-            ))}
-            <span className="text-xs font-mono text-secondary-light/80 ml-1">
-              {activeStep + 1}/4
-            </span>
+    <div className="reasoning-in space-y-2.5" role="status" aria-live="polite">
+      {/* Same identity row as an answer, so the answer appears where the eye already is. */}
+      <div className="flex items-center gap-2.5">
+        <div className="relative h-8 w-8 shrink-0">
+          <span className="reasoning-halo absolute inset-0 rounded-full bg-accent-light/20" aria-hidden="true" />
+          <div className="relative h-8 w-8 rounded-full bg-accent-light/15 border border-accent-light/30 p-1 flex items-center justify-center shadow-2xs">
+            <Image src="/images/mylaws-assistant-avatar.png" alt="" width={32} height={32} className="w-full h-full object-contain" />
           </div>
         </div>
+        <span className="font-cinzel text-xs font-bold text-primary-light tracking-wide">
+          {t('MyLaws আইনি সহকারী', 'MyLaws Legal Assistant')}
+        </span>
+        <span className="text-xs text-secondary-light/80 font-hind">{t('উত্তর তৈরি হচ্ছে…', 'Preparing your answer…')}</span>
+      </div>
+
+      <div className="relative overflow-hidden rounded-2xl border border-border-light bg-white/80 px-4 py-3.5 sm:px-5 sm:py-4 shadow-[0_1px_2px_rgba(74,69,62,0.05),0_8px_24px_-14px_rgba(74,69,62,0.22)]">
+        {/* A slow, thin progress glide along the top edge. */}
+        <div className="absolute inset-x-0 top-0 h-[2px] overflow-hidden bg-border-light/40" aria-hidden="true">
+          <div className="reasoning-glide h-full w-1/3 bg-gradient-to-r from-transparent via-accent-light/70 to-transparent" />
+        </div>
+
+        <ol className="space-y-2.5">
+          {stages.map((stage, i) => {
+            const state = i < active ? 'done' : i === active ? 'active' : 'pending';
+            return (
+              <li key={i} className="relative flex gap-3">
+                <div className="relative flex w-5 shrink-0 flex-col items-center">
+                  <span className="relative mt-0.5 flex h-5 w-5 items-center justify-center">
+                    {state === 'done' && (
+                      <span className="reasoning-check flex h-5 w-5 items-center justify-center rounded-full bg-accent-light text-white">
+                        <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
+                      </span>
+                    )}
+                    {state === 'active' && (
+                      <>
+                        <span className="absolute inset-0 rounded-full border-2 border-accent-light/20" aria-hidden="true" />
+                        <span className="reasoning-spin absolute inset-0 rounded-full border-2 border-transparent border-t-accent-light" aria-hidden="true" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent-light" aria-hidden="true" />
+                      </>
+                    )}
+                    {state === 'pending' && (
+                      <span className="h-2 w-2 rounded-full border border-secondary-light/35" aria-hidden="true" />
+                    )}
+                  </span>
+                </div>
+
+                <div className="min-w-0">
+                  <p
+                    className={`font-hind text-sm leading-6 transition-colors duration-300 ${
+                      state === 'active'
+                        ? 'font-semibold text-primary-light'
+                        : state === 'done'
+                          ? 'text-secondary-light'
+                          : 'text-secondary-light/45'
+                    }`}
+                  >
+                    {stage.title}
+                  </p>
+                  {state === 'active' && (
+                    <p key={`d-${i}`} className="reasoning-detail font-hind text-xs leading-5 text-secondary-light/85">
+                      {stage.detail}
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        {slow && (
+          <p className="reasoning-detail mt-3 border-t border-border-light/70 pt-2.5 font-hind text-xs text-secondary-light/80">
+            {t(
+              'উত্তরটি আইনের সাথে মিলিয়ে দেখা হচ্ছে, আর কয়েক সেকেন্ড লাগতে পারে।',
+              'The answer is being checked against the law; this can take a few more seconds.'
+            )}
+          </p>
+        )}
       </div>
     </div>
   );

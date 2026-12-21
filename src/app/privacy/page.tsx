@@ -16,6 +16,8 @@ import {
   Trash2,
   EyeOff,
 } from 'lucide-react';
+import { CORPUS } from '@/data/corpusStats';
+import { DeleteAccountPanel } from '@/components/DeleteAccountPanel';
 
 export default function PrivacyPage() {
   const { lang, t, saveHistory, setSaveHistory } = useApp();
@@ -77,8 +79,8 @@ export default function PrivacyPage() {
             </div>
             <p className="text-xs text-secondary-light font-hind leading-relaxed">
               {t(
-                'অফলাইন ফার্স্ট: ১,৭৩৬টি ধারা ও ১৩টি খসড়া টেমপ্লেট ডিভাইসেই চলে। অ্যান্ড্রয়েড অটো ব্যাকআপ বন্ধ রাখা হয়েছে।',
-                'Offline first: 1,736 provisions and 13 draft templates run on device. Android Auto Backup is disabled.'
+                'অফলাইন ফার্স্ট: ' + CORPUS.provisionsBn + 'টি ধারা ও ১৩টি খসড়া টেমপ্লেট ডিভাইসেই চলে। অ্যান্ড্রয়েড অটো ব্যাকআপ বন্ধ রাখা হয়েছে।',
+                'Offline first: ' + CORPUS.provisionsEn + ' provisions and 13 draft templates run on device. Android Auto Backup is disabled.'
               )}
             </p>
           </div>
@@ -179,8 +181,8 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
                 {t(
-                  'অফলাইনে পূর্ণ সক্ষমতা: অ্যাপের ভেতরেই ১,৭৩৬টি যাচাইকৃত ধারা, অফলাইন আইনি ভাণ্ডার এবং ১৩টি খসড়া টেমপ্লেট (জিডি, শ্রম, ভোক্তা ও সনদ/এনআইডি সংশোধনসহ) যুক্ত আছে। গেস্ট বা অফলাইন মোডে কোনো সার্ভারে ডেটা না পাঠিয়েই সবকিছু ডিভাইসে চলে।',
-                  'Full offline capability: the app bundles 1,736 verified provisions, an offline legal answer bank, and 13 draft templates (including GD, labour, consumer, and certificate or NID corrections). In Guest or Offline mode, browsing, Q&A, and PDF export run entirely on device with zero network calls.'
+                  'অফলাইনে পূর্ণ সক্ষমতা: অ্যাপের ভেতরেই ' + CORPUS.provisionsBn + 'টি যাচাইকৃত ধারা, অফলাইন আইনি ভাণ্ডার এবং ১৩টি খসড়া টেমপ্লেট (জিডি, শ্রম, ভোক্তা ও সনদ/এনআইডি সংশোধনসহ) যুক্ত আছে। গেস্ট বা অফলাইন মোডে কোনো সার্ভারে ডেটা না পাঠিয়েই সবকিছু ডিভাইসে চলে।',
+                  'Full offline capability: the app bundles ' + CORPUS.provisionsEn + ' verified provisions, an offline legal answer bank, and 13 draft templates (including GD, labour, consumer, and certificate or NID corrections). In Guest or Offline mode, browsing, Q&A, and PDF export run entirely on device with zero network calls.'
                 )}
               </li>
               <li>
@@ -229,8 +231,8 @@ export default function PrivacyPage() {
             </p>
             <p>
               {t(
-                'সাইন ইন করা ব্যবহারকারীর জন্য Cloudflare D1-এ দুটি অংশ থাকে: (ক) প্রোফাইল ও দৈনিক কোটা রেকর্ড (UID, ইমেইল, নাম, দৈনিক/মোট প্রশ্নের সংখ্যা), এবং (খ) অ্যাকাউন্ট ইতিহাস (আপনি বন্ধ না করলে আপনার প্রশ্ন ও উত্তরের সংক্ষিপ্ত অংশ)। সাধারণ সম্ভাষণ বা সক্ষমতা-সংক্রান্ত প্রশ্ন কোটায় গোনা হয় না এবং সংরক্ষিতও হয় না। অনুগ্রহ করে প্রশ্নে সংবেদনশীল এনআইডি নম্বর, পাসওয়ার্ড বা ব্যাংক পিন দেবেন না।',
-                'For signed in users, Cloudflare D1 stores: (a) your profile and quota record (Firebase UID, email, display name, provider, and daily or total query counts), and (b) your account history (unless turned off: your question up to 2,000 characters and a short answer snippet up to 1,000 characters). Greetings and capability questions are neither counted nor saved. Please avoid entering sensitive NID numbers, passwords, or banking PINs in prompts.'
+                'সাইন ইন করা ব্যবহারকারীর জন্য Cloudflare D1-এ দুটি অংশ থাকে: (ক) প্রোফাইল ও দৈনিক কোটা রেকর্ড (UID, ইমেইল, নাম, দৈনিক/মোট প্রশ্নের সংখ্যা), এবং (খ) অ্যাকাউন্ট ইতিহাস (ওয়েবসাইটে কেবল আপনি চালু করলে; অ্যাপে তার Settings অনুযায়ী: আপনার প্রশ্ন ও উত্তরের সংক্ষিপ্ত অংশ)। সাধারণ সম্ভাষণ বা সক্ষমতা-সংক্রান্ত প্রশ্ন কোটায় গোনা হয় না এবং সংরক্ষিতও হয় না। অনুগ্রহ করে প্রশ্নে সংবেদনশীল এনআইডি নম্বর, পাসওয়ার্ড বা ব্যাংক পিন দেবেন না।',
+                'For signed in users, Cloudflare D1 stores: (a) your profile and quota record (Firebase UID, email, display name, provider, and daily or total query counts), and (b) your account history (on the website only if you turn it on; in the app as set in its Settings: your question up to 2,000 characters and a short answer snippet up to 1,000 characters). Greetings and capability questions are neither counted nor saved. Please avoid entering sensitive NID numbers, passwords, or banking PINs in prompts.'
               )}
             </p>
           </section>
@@ -267,8 +269,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 {t(
-                  'সম্পূর্ণ অ্যাকাউন্ট মোছা: অ্যান্ড্রয়েড অ্যাপের Settings থেকে অ্যাকাউন্ট মুছলে (অথবা আমাদের অ্যাকাউন্ট ডিলিশন এন্ডপয়েন্টের মাধ্যমে) Cloudflare D1-এর সব প্রশ্ন, কোটা/প্রোফাইল রেকর্ড এবং Firebase অ্যাকাউন্ট সঙ্গে সঙ্গে মুছে যায়। নিরাপত্তার কারণে Firebase নতুন করে লগইন চাইলে D1-এর তথ্য সঙ্গে সঙ্গেই মুছে যায় এবং পুনরায় লগইন করে অ্যাকাউন্ট মোছা সম্পন্ন করা যায়।',
-                  'Full account deletion: deleting your account from Android app Settings removes all saved queries, your profile and quota record from Cloudflare D1, and your Firebase login immediately. If Firebase requires a recent sign in for security, your D1 data is still deleted right away and signing in again completes login removal.'
+                  'সম্পূর্ণ অ্যাকাউন্ট মোছা: নিচের বাটন থেকে বা অ্যান্ড্রয়েড অ্যাপের Settings থেকে অ্যাকাউন্ট মুছলে Cloudflare D1-এর সব প্রশ্ন, কোটা/প্রোফাইল রেকর্ড এবং Firebase অ্যাকাউন্ট সঙ্গে সঙ্গে মুছে যায়। নিরাপত্তার কারণে Firebase নতুন করে লগইন চাইলে D1-এর তথ্য সঙ্গে সঙ্গেই মুছে যায় এবং পুনরায় লগইন করে অ্যাকাউন্ট মোছা সম্পন্ন করা যায়।',
+                  'Full account deletion: deleting your account below, or from Android app Settings, removes all saved queries, your profile and quota record from Cloudflare D1, and your Firebase login immediately. If Firebase requires a recent sign in for security, your D1 data is still deleted right away and signing in again completes login removal.'
                 )}
               </li>
             </ul>
@@ -287,12 +289,14 @@ export default function PrivacyPage() {
                 </span>
                 <span className="block text-xs text-secondary-light mt-0.5">
                   {t(
-                    'এই ব্রাউজারের জন্য প্রযোজ্য। বন্ধ রাখলে প্রশ্ন Cloudflare D1 ইতিহাসে সংরক্ষিত হবে না। অ্যান্ড্রয়েড অ্যাপে Settings থেকে আলাদাভাবে নিয়ন্ত্রণ করুন।',
-                    'Applies to this browser. When unchecked, questions are not saved to your Cloudflare D1 history. In the Android app, control this separately in Settings.'
+                    'ডিফল্টভাবে বন্ধ। চালু করলে এই ব্রাউজার থেকে করা নতুন প্রশ্ন আপনার অ্যাকাউন্টে (Cloudflare D1) রাখা হয় এবং ৯০ দিন পর মুছে যায়। অ্যান্ড্রয়েড অ্যাপে Settings থেকে আলাদাভাবে নিয়ন্ত্রণ করুন।',
+                    'Off by default. When on, new questions asked from this browser are kept in your account (Cloudflare D1) and deleted after 90 days. In the Android app, control this separately in Settings.'
                   )}
                 </span>
               </span>
             </label>
+
+            <DeleteAccountPanel />
           </section>
 
           {/* Section 6: Zero tracking & contact */}

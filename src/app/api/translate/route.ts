@@ -12,7 +12,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { planRetrieval, type ChatTurn } from '@/lib/answerRetrieval';
 import { createLegalWorkflow } from '@/lib/workflow';
-import { emergencyStep, isImmediateDanger } from '@/lib/emergency';
+import { emergencyStep, isImmediateDanger, isSelfHarmRisk, selfHarmStep } from '@/lib/emergency';
 import { generateMetaVerifiedAnswer, isMetaConfigured } from '@/lib/meta';
 import { checkRateLimitShared } from '@/lib/rateLimit';
 import { verifyFirebaseToken, reserveQuota, refundQuota, DEFAULT_DAILY_LIMIT as DAILY_LIMIT, type QuotaReservation } from '@/lib/userDb';
@@ -68,8 +68,9 @@ function workflowSourceIds(w: { relevantProvisions?: Provision[]; explanation?: 
 
 /** In an emergency the regenerated answer leads with the same 999 step as /api/answer. */
 function withEmergency(answer: RegeneratedAnswer, question: string, lang: 'en' | 'bn'): RegeneratedAnswer {
-  if (!isImmediateDanger(question)) return answer;
-  const step = emergencyStep(lang).text;
+  const selfHarm = isSelfHarmRisk(question);
+  if (!selfHarm && !isImmediateDanger(question)) return answer;
+  const step = selfHarm ? selfHarmStep(lang).text : emergencyStep(lang).text;
   if (answer.whatToDoNext?.startsWith(step)) return answer;
   return { ...answer, whatToDoNext: answer.whatToDoNext ? `${step} ${answer.whatToDoNext}` : step };
 }

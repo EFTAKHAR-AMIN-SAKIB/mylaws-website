@@ -131,7 +131,8 @@ function resolveProviderConfigs(): ProviderConfig[] {
           apiKey: process.env.MODEL_API_KEY.trim(),
           url: process.env.META_BASE_URL?.trim() || 'https://api.meta.ai/v1/chat/completions',
           models: uniqueModels(process.env.META_MODEL, ['muse-spark-1.3']),
-          timeoutMs: 15000,
+          // Seen 2026-12-21: Bangla answers often take 15–20 s; at 15 s most were cut off just before arriving.
+          timeoutMs: 20000,
           supportsJsonObjectFormat: false,
           supportsReasoningEffort: () => true,
         }
@@ -254,6 +255,11 @@ export function getMetaModelName(): string {
   return getActiveProviderInfo()?.model || process.env.META_MODEL || 'muse-spark-1.3';
 }
 
+/** A circuit that reopens within this long may still be tried when every provider is shut. */
+const PROBE_MAX_REMAINING_MS = 2 * 60 * 1000;
+/** Cooldown after a timeout, network error or 5xx: these usually clear within seconds. */
+const TRANSIENT_COOLDOWN_MS = 20 * 1000;
+
 function computeCooldownMs(status: number, errText: string, retryAfterHeader: string | null): number {
   if (status === 401 || status === 402 || status === 403 || status === 404) {
     return 15 * 60 * 1000; // 15 min cooldown for exhausted credits, auth, or removed model
@@ -268,7 +274,7 @@ function computeCooldownMs(status: number, errText: string, retryAfterHeader: st
     }
     return 90 * 1000;
   }
-  return 60 * 1000; // 60s for 5xx / network / timeout
+  return TRANSIENT_COOLDOWN_MS; // 5xx / network / timeout
 }
 
 function extractResponseText(data: any): string {
@@ -426,6 +432,13 @@ export async function callLLMWithFailover<T = string>(
     parseAndValidate?: (raw: string, meta: { provider: LLMProviderId; model: string }) => T;
     /** On an AnswerRejectedError, ask the same model once more with the correction note. */
     retryOnRejection?: boolean;
+    /**
+     * A shorter input (fewer, trimmed sources) sent once when a provider answers 413 "request too large"
+     * (audit 2026-12-21: every Bangla answer request was over Groq's per-request token limit).
+     */
+    compactInput?: string;
+    /** Total time for the whole chain; providers that would start after it are skipped. */
+    totalBudgetMs?: number;
   }
 ): Promise<{ result: T; provider: LLMProviderId; model: string }> {
   const configs = resolveProviderConfigs();
@@ -433,29 +446,67 @@ export async function callLLMWithFailover<T = string>(
     throw new Error('No LLM API provider key is configured.');
   }
 
-  // Prefer healthy providers first; if all circuits are open, throw immediately without lag.
-  const healthyConfigs = configs.filter((c) => !getCircuitState(c.id));
+  // Prefer healthy providers first.
+  let healthyConfigs = configs.filter((c) => !getCircuitState(c.id));
   if (healthyConfigs.length === 0) {
-    throw new Error('All configured LLM provider circuits are temporarily open.');
+    // Every provider failed a moment ago. A timeout, a busy server (5xx) or a short rate limit often clears
+    // within seconds, so try the one that reopens soonest instead of answering without the model
+    // (audit 2026-12-21: questions asked one after another got the template in 2 s, untried).
+    // Auth, payment, removed-model and quota failures are never probed.
+    const probe = configs
+      .map((c) => ({ c, st: getCircuitState(c.id) }))
+      .filter(({ st }) => st && !(st.lastStatus && [401, 402, 403, 404].includes(st.lastStatus)) && st.openUntil - Date.now() <= PROBE_MAX_REMAINING_MS)
+      .sort((a, b) => (a.st as CircuitState).openUntil - (b.st as CircuitState).openUntil)[0];
+    if (!probe) {
+      throw new Error('All configured LLM provider circuits are temporarily open.');
+    }
+    logEvent('info', 'llm_circuit_probe', { provider: probe.c.id });
+    healthyConfigs = [probe.c];
   }
 
   const errors: string[] = [];
+  const startedAt = Date.now();
+  // Below this much time left, a model call cannot finish; stop and let the caller use its fallback.
+  const MIN_ATTEMPT_MS = 4000;
+  const remainingMs = () => (options?.totalBudgetMs ? options.totalBudgetMs - (Date.now() - startedAt) : Infinity);
 
   for (const cfg of healthyConfigs) {
-    const effectiveTimeout = options?.timeoutMs
+    if (remainingMs() < MIN_ATTEMPT_MS) {
+      errors.push(`[${cfg.id}] skipped: time budget used`);
+      logEvent('warn', 'llm_budget_exhausted', { provider: cfg.id });
+      break;
+    }
+    const baseTimeout = options?.timeoutMs
       ? Math.min(options.timeoutMs, cfg.timeoutMs)
       : cfg.timeoutMs;
 
     for (let mIdx = 0; mIdx < cfg.models.length; mIdx += 1) {
       const model = cfg.models[mIdx];
       let attemptInstructions = instructions;
+      let attemptInput = input;
+      let attemptMaxTokens = options?.maxTokens;
       let correctedOnce = false;
+      let compactedOnce = false;
       try {
         for (;;) {
-          const { text } = await invokeProviderModel(cfg, model, attemptInstructions, input, effectiveTimeout, {
-            jsonMode: options?.jsonMode,
-            maxTokens: options?.maxTokens,
-          });
+          if (remainingMs() < MIN_ATTEMPT_MS) throw Object.assign(new Error('time budget used'), { isBudgetExhausted: true });
+          const effectiveTimeout = Math.min(baseTimeout, remainingMs());
+          let text: string;
+          try {
+            ({ text } = await invokeProviderModel(cfg, model, attemptInstructions, attemptInput, effectiveTimeout, {
+              jsonMode: options?.jsonMode,
+              maxTokens: attemptMaxTokens,
+            }));
+          } catch (callErr: any) {
+            if (callErr?.httpStatus === 413 && options?.compactInput && !compactedOnce) {
+              compactedOnce = true;
+              attemptInput = options.compactInput;
+              attemptMaxTokens = Math.min(attemptMaxTokens ?? 2200, 1600);
+              logEvent('warn', 'llm_request_compacted', { provider: cfg.id, model });
+              continue;
+            }
+            throw callErr;
+          }
 
           clearCircuitBreaker(cfg.id);
 
@@ -480,12 +531,22 @@ export async function callLLMWithFailover<T = string>(
         // A rejection's reason quotes the model's answer: keep only its category in errors and logs.
         const safeMsg = err instanceof AnswerRejectedError ? `rejected:${err.category}` : msg.slice(0, 180);
         errors.push(`[${cfg.id}:${model}] ${safeMsg}`);
+        if (err?.isBudgetExhausted) {
+          logEvent('warn', 'llm_budget_exhausted', { provider: cfg.id, model });
+          break;
+        }
 
         if (status !== undefined) {
           const isModelOnlyIssue = (status === 404 || status === 503) && mIdx + 1 < cfg.models.length;
           if (isModelOnlyIssue) {
             logEvent('warn', 'llm_model_fallback', { provider: cfg.id, model, status, next: cfg.models[mIdx + 1] });
             continue;
+          }
+          if (status === 413) {
+            // Too large for this provider: a fault of this request, not of the provider. Try the next one
+            // without shutting this provider for everyone else.
+            logEvent('warn', 'llm_request_too_large', { provider: cfg.id, model });
+            break;
           }
           const cooldown = computeCooldownMs(status, err?.errBody || msg, err?.retryAfter ?? null);
           tripCircuitBreaker(cfg.id, cooldown, `HTTP ${status}`, status);
@@ -495,8 +556,8 @@ export async function callLLMWithFailover<T = string>(
 
         // Transport/network/timeout/empty response (no HTTP status) vs JSON/validation error:
         if (err?.isTransportError) {
-          tripCircuitBreaker(cfg.id, 60 * 1000, msg.slice(0, 120));
-          logEvent('warn', 'llm_circuit_open', { provider: cfg.id, model, reason: 'transport', cooldownS: 60 });
+          tripCircuitBreaker(cfg.id, TRANSIENT_COOLDOWN_MS, msg.slice(0, 120));
+          logEvent('warn', 'llm_circuit_open', { provider: cfg.id, model, reason: 'transport', cooldownS: TRANSIENT_COOLDOWN_MS / 1000 });
           break;
         }
 
@@ -794,6 +855,9 @@ export function filterExtractedFacts(
   return out;
 }
 
+/** The whole model chain for one answer; past it the citizen gets the checked template answer instead. */
+const ANSWER_BUDGET_MS = 28000;
+
 export async function generateMetaVerifiedAnswer(
   question: string,
   candidateSources: Provision[],
@@ -856,9 +920,10 @@ ZERO-HALLUCINATION RULES (these override everything above):
 5. Match advice to the real object or situation (a stolen motorbike is not a phone: no IMEI or SIM steps for vehicles).
 6. If the sources do not cover the user's situation, say so honestly in one sentence (e.g. "আমার কাছে থাকা যাচাই-করা আইনের তালিকায় এই বিষয়ের নির্দিষ্ট ধারা নেই, তবে সাধারণ নিয়মে যা করা হয় তা বলছি…"), give only general practical steps (which office to visit, which papers to keep), include NO numbers except the free national legal aid helpline 16699 or emergency 999, and set "sourceIds": [].
 7. "sourceIds" lists only the supplied IDs that directly support what you wrote.
-8. Safety first: if anyone is in immediate danger (violence, abduction, suicide risk, a child at risk), the first sentence and the first checklist step must be to call 999.
+8. Safety first: if anyone is in immediate danger (violence, abduction, suicide risk, a child at risk), the first sentence and the first checklist step must be to call 999. Use 999 only for that kind of immediate danger, never for fraud, lost money, documents or disputes: for those name the right office (the police station, the provider's official helpline, DNCRP, DIFE, legal aid 16699).
 9. Ask a question ONLY when one missing fact would change the answer (e.g. EPZ or not, the date it happened when a deadline applies, whether they are a government employee). Then end "answer" with ONE short, friendly question and a few words on why it matters (e.g. "আপনার কারখানা কি EPZ-এর ভেতরে? তাহলে অভিযোগের জায়গা আলাদা।"). Never ask about something they already told you, and never ask more than one question.
-10. When the matter may go to court or the person cannot afford a lawyer, mention the free government legal aid helpline 16699.${guidanceBlock ? `\n\nCONTEXT RULES (for disambiguation; still obey rule 3):${guidanceBlock}` : ''}${procedureBlock}
+10. When the matter may go to court or the person cannot afford a lawyer, mention the free government legal aid helpline 16699.
+11. Inheritance: never state or compare heirs' shares (who gets half, twice, equal, a fraction) unless a source in allowedSources states that share. Shares depend on every surviving heir and on the family's personal law; say that, and point to a lawyer or 16699 to work them out.${guidanceBlock ? `\n\nCONTEXT RULES (for disambiguation; still obey rule 3):${guidanceBlock}` : ''}${procedureBlock}
 
 CONVERSATION: If conversationHistory is present, this is a follow-up. Keep the case facts from earlier turns, answer only the new question, and do not repeat the whole earlier explanation.
 
@@ -904,12 +969,32 @@ Give 3-5 checklist steps, in the order the person should do them. The first step
       : undefined,
   });
 
+  // Sent only to a provider that rejects the full payload as too large: the 4 best sources, short quotes.
+  const compactPayload = JSON.stringify({
+    question: question.slice(0, 1500),
+    conversationHistory: conversationHistory && conversationHistory.length > 0
+      ? conversationHistory.slice(-2).map((m) => ({ role: m.role, content: m.content.slice(0, 500) }))
+      : undefined,
+    allowedSources: candidateSources.slice(0, 4).map((s) => ({
+      id: s.id,
+      act: s.act[language],
+      section: s.section,
+      legalStatus: s.legalStatus || 'active',
+      title: s.title[language],
+      digest: s.modelDigest ? cleanDigestForModel(s.modelDigest, language) : undefined,
+      quote: s.quote.length > 300 ? `${s.quote.slice(0, 300)}…` : s.quote,
+      explanation: s.explanation[language],
+    })),
+  });
+
   const allowedIdSet = new Set(candidateSources.map((s) => s.id));
 
   const { result } = await callLLMWithFailover<MetaAnswerResponse>(instructions, inputPayload, {
     jsonMode: true,
     maxTokens: 2200,
     retryOnRejection: true,
+    compactInput: compactPayload,
+    totalBudgetMs: ANSWER_BUDGET_MS,
     parseAndValidate: (raw) => {
       let parsed: any;
       try {
@@ -1041,6 +1126,7 @@ function meaningCorrectionNote(problems: MeaningProblem[]): string {
     number_misuse: 'Use each number with the unit and meaning it has in the sources (a deadline stays a deadline; "12 months, not 6" stays that way round).',
     repetition: 'Do not repeat a sentence.',
     wrong_language: 'Write every field in the language the person asked in.',
+    inheritance_share: 'Do not state or compare heirs\' shares; say they depend on every surviving heir and the family\'s personal law, and point to a lawyer or 16699.',
   };
   return `Your previous reply was rejected by the meaning checker. ${kinds.map((k) => lines[k] || '').join(' ')} Write the reply again with the same sources.`;
 }
@@ -1056,7 +1142,7 @@ export function meaningJudgeEnabled(): boolean {
   return process.env.VITEST !== 'true';
 }
 
-const JUDGE_KINDS = new Set(['victim_penalty', 'user_as_offender', 'wrong_party', 'off_topic_source', 'number_misuse', 'repetition', 'wrong_language']);
+const JUDGE_KINDS = new Set(['victim_penalty', 'user_as_offender', 'wrong_party', 'off_topic_source', 'number_misuse', 'repetition', 'wrong_language', 'inheritance_share']);
 
 /**
  * Asks a model whether the answer is wrong in meaning. Returns the problems it names (empty when it finds
@@ -1080,6 +1166,7 @@ Report ONLY clear errors of these kinds:
 - number_misuse: a number is used with a different unit or meaning than in the sources (a deadline presented as a prison term, 6 and 12 swapped, months instead of years).
 - repetition: the same sentence is repeated or the text loops.
 - wrong_language: the answer is not in ${language === 'en' ? 'English' : 'Bangla'}.
+- inheritance_share: the answer states or compares heirs' shares (half, twice, equal, a fraction) that no source states.
 Return ONLY JSON: {"problems":[{"kind":"<one of the kinds>","quote":"<at most 12 words from the answer>"}]}. Return {"problems":[]} when there is no clear error.`;
   const input = JSON.stringify({
     question: question.slice(0, 1500),

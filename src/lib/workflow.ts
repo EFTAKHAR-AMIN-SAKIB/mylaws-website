@@ -1,6 +1,7 @@
 import { withEmergencyStep } from './emergency';
 import { provisions, CORPUS_VERSION, type Lang, type Provision } from '../data/legal';
-import { nationalLegalAid, difeOffice, policeGdOffice, dncrpOffice } from '../data/offices';
+import { missingSectionRequest, parseSectionRequest, provisionsForSection } from './sectionLookup';
+import { nationalLegalAid, difeOffice, policeGdOffice, dncrpOffice, womenChildHelpline } from '../data/offices';
 import {
   isGreetingQuery,
   isCapabilityQuery,
@@ -101,7 +102,7 @@ export function isGdQuestion(text: string): boolean {
   return (
     isTheftOrLossQuestion(text) ||
     isAssaultOrInjuryQuestion(text) ||
-    /\b(gd|general\s+diary|fir|thana|police|harassment|threat|blackmail|lost|document\s+loss)\b/i.test(text) ||
+    /\b(gd|general\s+diary|fir|thana|police|harass\w*|threat\w*|blackmail\w*|kill\s+me|lost|document\s+loss)\b/i.test(text) ||
     /সাধারণ\s*ডায়েরি|সাধারণ\s*ডায়েরি|জিডি|এজাহার|মামলা|এফআইআর|থানা|পুলিশ|হুমকি|ব্ল্যাকমেইল|হারিয়ে|নিখোঁজ|নিরাপত্তা\s*ঝুঁকি/u.test(text)
   );
 }
@@ -188,7 +189,7 @@ const INHERITANCE_MUTATION_RE =
 const SOIL_CUTTING_RE =
   /মাটি\s*কাটা|মাটি\s*কেটে|ড্রেজার|টপসয়েল|মাটি\s*ভরাট|বালু\s*ভরাট|\bsoil\s*cutting\b|\bcutting\s+(?:the\s+)?(?:top\s*)?soil\b|\bsoil\s+(?:is\s+being\s+|being\s+)?(?:cut|dug|excavated|removed)\b|\bdredg|\btopsoil\b|\bmati\s*kat/i;
 const POSSESSION_DISPUTE_RE =
-  /\b(?:dispossess\w*|evict\w*|kicked\s+(?:us\s+|me\s+)?out|encroach\w*|demolish\w*|demolition|(?:land|property)\s*grab\w*|grab\w*\s+(?:our|my|the)\s+(?:land|property|plot)|(?:take|took|taking|seize\w*|occup(?:y|ied|ying))\s+(?:away\s+)?(?:our|my|the)\s+(?:land|property|house|home|plot)|(?:land|property|house|plot)\s+(?:dispute|possession)|possession\s+of\s+(?:the\s+|our\s+|my\s+)?(?:land|property|house|plot))\b|দখল|বেদখল|উচ্ছেদ|বাস্তুচ্যুত|জোর\s*করে\s*(?:জমি|বাড়ি)|\b(?:dokhol|dakhal|uchhed|ucched)\b/i;
+  /\b(?:dispossess\w*|evict\w*|kicked\s+(?:us\s+|me\s+)?out|encroach\w*|demolish\w*|demolition|(?:land|property)\s*grab\w*|grab\w*\s+(?:our|my|the)\s+(?:(?:ancestral|family|father's|paternal)\s+)?(?:land|property|plot)|(?:take|took|taking|seize\w*|occup(?:y|ied|ying))\s+(?:away\s+)?(?:our|my|the)\s+(?:(?:ancestral|family|father's|paternal)\s+)?(?:land|property|house|home|plot)|(?:built|building|put\s+up|raised)\s+(?:a\s+)?(?:boundary\s+)?wall\s+on\s+(?:our|my)|(?:land|property|house|plot)\s+(?:dispute|possession)|possession\s+of\s+(?:the\s+|our\s+|my\s+)?(?:land|property|house|plot))\b|দখল|বেদখল|উচ্ছেদ|বাস্তুচ্যুত|জোর\s*করে\s*(?:জমি|বাড়ি)|\b(?:dokhol|dakhal|uchhed|ucched)\b/i;
 
 // Bangla letters such as য় and ড় come in composed and decomposed forms; patterns and text are both NFC.
 const nfcRe = (source: string, flags = 'iu') => new RegExp(source.normalize('NFC'), flags);
@@ -279,6 +280,14 @@ function familyViolenceWorkflow(
         ? 'চাইলে থানায় গিয়ে লিখিত অভিযোগ দিন; ঘটনার তারিখ, কে কী করেছে আর সাক্ষীদের নাম লিখে নিয়ে যান।'
         : 'If you choose, make a written complaint at the police station; take the dates, what each person did, and the names of any witnesses.',
       sourceIds: dowry ? ['dowry-2018-3'] : [],
+    },
+    {
+      id: 'step-dv-helpline-109',
+      text: isBn
+        ? 'পরামর্শ, আশ্রয় ও পুলিশি সহায়তার জন্য নারী ও শিশু নির্যাতন প্রতিরোধে সরকারি টোল-ফ্রি হেল্পলাইন ১০৯-এ ফোন করুন।'
+        : 'Call 109, the free government helpline for violence against women and children, for counselling, shelter and help from the police.',
+      sourceIds: [],
+      officeId: womenChildHelpline.id,
     },
     {
       id: 'step-dv-legal-aid',
@@ -554,6 +563,923 @@ function harassmentAbductionWorkflow(
  * answer is conditional: it does not assume whether the worker was permanent, paid monthly, or
  * charged with misconduct, and says that EPZ and government jobs follow other laws.
  */
+/** An accident at work that hurt the worker (not a beating by someone at work, which is a crime). */
+const WORK_INJURY_RE = nfcRe(
+  '\\b(?:accident\\w*|injur\\w*|lost\\s+(?:a|my|his|her|two|three)\\s+(?:finger|fingers|hand|arm|leg|eye|toe)|amputat\\w*|crushed|burn(?:ed|t)\\s+(?:my|his|her)|machine\\w*\\s+(?:cut|crushed|caught)|(?:cut|crushed|chopped)\\s+off\\s+(?:a|my|his|her)\\s+(?:finger|fingers|hand|arm|leg|toe)|(?:finger|fingers|hand|arm|leg)\\s+(?:was|got|were)\\s+(?:cut|crushed|caught)|durghotona|ahoto|ahot)\\b|দুর্ঘটনা|আহত|জখম|আঙুল\\s*(?:কেটে|হারিয়ে)|হাত\\s*কেটে|পা\\s*ভেঙে|মেশিনে|পুড়ে\\s*গে'
+);
+/** Blackmail, threats to spread private images, or the images themselves. */
+const CYBER_BLACKMAIL_RE = nfcRe(
+  '\\b(?:intimate|nude\\w*|naked|blackmail\\w*|sextort\\w*|viral|leak\\w*|pornograph\\w*|private\\s+(?:photos?|pictures?|pics?|videos?|chobi)|chobi|video\\s+(?:chere|chhere|charbe)|(?:post|share|spread|upload|publish|send)\\w*\\s+(?:my|her|his|our|their)\\s+(?:\\w+\\s+)?(?:photos?|pictures?|pics?|videos?|images?))\\b|(?:ছবি|ভিডিও)\\s*(?:পোস্ট|ছেড়ে|দিয়ে\\s*দেবে|ইন্টারনেটে)|অন্তরঙ্গ|নগ্ন|গোপন\\s*(?:ছবি|ভিডিও)|ব্যক্তিগত\\s*(?:ছবি|ভিডিও)|ব্ল্যাকমেইল|(?:ছবি|ভিডিও)\\s*(?:ছড়|ফাঁস|ভাইরাল)|ভাইরাল|পর্নোগ্রাফি'
+);
+const WORK_VIOLENCE_RE = nfcRe('\\b(?:beat\\w*|hit|slap\\w*|assault\\w*|attack\\w*|mardhor|marse)\\b|মারধর|মেরেছে|পিটিয়েছে|হামলা');
+
+export function isWorkInjuryQuestion(text: string): boolean {
+  const t = text.normalize('NFC');
+  return WORK_INJURY_RE.test(t) && !WORK_VIOLENCE_RE.test(t);
+}
+
+/**
+ * Injury by an accident at work: Labour Act 2006 s.150 (employer liable), s.151 (amounts), s.151A
+ * (Employment Injury Scheme). It names no amount: the right figure depends on the injury and its schedule.
+ */
+function workplaceInjuryWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode,
+  isBn: boolean,
+  accumulatedFacts: FactValue[]
+): AnswerResult {
+  const employment = accumulatedFacts.find((f) => f.fieldId === 'employment')?.value.toLowerCase();
+  const otherLaw = employment === 'epz' || employment === 'public';
+  const explanation: Claim[] = [
+    {
+      text: isBn
+        ? 'বাংলাদেশ শ্রম আইন, ২০০৬-এর ধারা ১৫০ অনুযায়ী চাকরি চলাকালে কাজের কারণে দুর্ঘটনায় শ্রমিক জখম হলে মালিক ক্ষতিপূরণ দিতে বাধ্য। ব্যতিক্রম কেবল সীমিত: জখমে তিন দিনের বেশি কাজের ক্ষমতা না হারালে, অথবা দুর্ঘটনার সময় শ্রমিক মদ বা মাদকের প্রভাবে থাকলে বা ইচ্ছাকৃতভাবে নিরাপত্তার নিয়ম ভাঙলে।'
+        : 'Under Section 150 of the Bangladesh Labour Act 2006, if a worker is injured by an accident arising out of and in the course of employment, the employer must pay compensation. The exceptions are narrow: an injury that does not disable the worker for more than three days, or an accident caused by the worker being drunk or wilfully breaking safety rules.',
+      sourceIds: ['labour-150'],
+    },
+    {
+      text: isBn
+        ? 'ধারা ১৫১ অনুযায়ী ক্ষতিপূরণের পরিমাণ জখমের ধরন অনুযায়ী নির্ধারিত হয়, আর মৃত্যু ও স্থায়ী সম্পূর্ণ অক্ষমতার জন্য আইনে ন্যূনতম পরিমাণ বেঁধে দেওয়া আছে। ধারা ১৫১ক অনুযায়ী সরকার যেসব খাতে কর্মসংস্থান জখম স্কিম চালু করেছে, সেখানে ক্ষতিপূরণ ওই স্কিমের তহবিল থেকে আসে।'
+        : 'Under Section 151, the amount depends on the injury, and the law sets minimum amounts for death and permanent total disability. Under Section 151A, in sectors the government has brought under the Employment Injury Scheme, compensation is paid from that scheme’s fund.',
+      sourceIds: ['labour-151', 'labour-151a'],
+    },
+  ];
+  const checklist: ChecklistStep[] = [
+    {
+      id: 'step-injury-treatment',
+      text: isBn
+        ? 'আগে চিকিৎসা নিন, আর হাসপাতালের কাগজ, ডাক্তারের সনদ (কী জখম আর কতটা অক্ষমতা) ও ছবি সংরক্ষণ করুন।'
+        : 'Get treatment first, and keep the hospital papers, a doctor’s certificate (the injury and how much it disables you) and photos.',
+      sourceIds: [],
+    },
+    {
+      id: 'step-injury-notice',
+      text: isBn
+        ? 'দুর্ঘটনার তারিখ, সময়, স্থান ও কী কাজ করছিলেন তা লিখে মালিককে লিখিতভাবে জানান এবং একটি কপি রাখুন; সহকর্মী সাক্ষীদের নাম লিখে রাখুন।'
+        : 'Tell the employer in writing the date, time, place and the work you were doing, keep a copy, and note the names of co-workers who saw it.',
+      sourceIds: ['labour-150'],
+    },
+    {
+      id: 'step-injury-claim',
+      text: isBn
+        ? 'ধারা ১৫০ অনুযায়ী মালিকের কাছে ক্ষতিপূরণ চান, এবং জিজ্ঞেস করুন আপনার খাত কর্মসংস্থান জখম স্কিমের আওতায় কিনা (ধারা ১৫১ক)।'
+        : 'Ask the employer for compensation under Section 150, and ask whether your sector is under the Employment Injury Scheme (Section 151A).',
+      sourceIds: ['labour-150', 'labour-151a'],
+    },
+    {
+      id: 'step-injury-dife',
+      text: isBn
+        ? 'মালিক ক্ষতিপূরণ না দিলে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরে (DIFE, হেল্পলাইন ১৬১০৪) অভিযোগ করুন, আর শ্রম আদালতে দাবির জন্য বিনামূল্যে সরকারি আইনজীবী পেতে ১৬৬৯৯-এ ফোন করুন।'
+        : 'If the employer does not pay, complain to the Department of Inspection for Factories and Establishments (DIFE, helpline 16104), and call 16699 for a free government lawyer to claim in the Labour Court.',
+      sourceIds: [],
+      officeId: difeOffice.id,
+    },
+  ];
+  return {
+    schemaVersion: 1,
+    answerId: request.requestId,
+    mode,
+    status: 'completed',
+    questions: [],
+    userFacts: [
+      ...accumulatedFacts,
+      { fieldId: 'issue_type', value: 'workplace_injury', status: 'inferred', provenance: 'intent_classification' },
+    ],
+    checklist,
+    explanation,
+    limitations: [
+      otherLaw
+        ? isBn
+          ? 'ইপিজেড ও সরকারি চাকরিতে আলাদা আইন ও বিধি প্রযোজ্য হতে পারে; ক্ষতিপূরণের পথ নিশ্চিত হতে ১৬৬৯৯-এ পরামর্শ নিন।'
+          : 'EPZ and government jobs may follow other laws and rules; call 16699 to confirm how to claim.'
+        : isBn
+          ? 'এটি বাংলাদেশ শ্রম আইনের আওতাভুক্ত শ্রমিকদের জন্য; ইপিজেড ও সরকারি চাকরিতে আলাদা নিয়ম থাকতে পারে।'
+          : 'This applies to workers covered by the Bangladesh Labour Act 2006; EPZ and government jobs may follow other rules.',
+      isBn
+        ? 'এটি প্রস্তুতির জন্য তথ্য, আইনজীবীর পরামর্শ বা আদালতের আদেশ নয়।'
+        : 'This is information to help you prepare, not a lawyer’s advice or a court order.',
+    ],
+    sourcePackVersion: SOURCE_VERSION,
+    allowedDraftOptions: [],
+    problemSummary: {
+      identifiedIssue: isBn ? 'কর্মস্থলে দুর্ঘটনায় জখম: ক্ষতিপূরণ' : 'Injured in an accident at work: compensation',
+      understanding: isBn
+        ? 'আপনি কাজের সময় দুর্ঘটনায় জখম হয়েছেন। আইন অনুযায়ী এমন জখমের জন্য মালিককে ক্ষতিপূরণ দিতে হয়।'
+        : 'You were hurt in an accident while working. The law makes the employer pay compensation for such an injury.',
+      additionalInfoNeeded: [],
+    },
+    plainLanguageExplanation: {
+      heading: isBn ? 'বাংলাদেশ শ্রম আইন, ২০০৬ (ধারা ১৫০, ১৫১, ১৫১ক)' : 'Bangladesh Labour Act 2006 (Sections 150, 151, 151A)',
+      meaning: isBn
+        ? 'হ্যাঁ, সাধারণত মালিক দায়ী। শ্রম আইনের ধারা ১৫০ অনুযায়ী কাজের সময় কাজের কারণে দুর্ঘটনায় জখম হলে মালিক ক্ষতিপূরণ দিতে বাধ্য; কত টাকা, তা জখমের ধরন অনুযায়ী ধারা ১৫১-এ ঠিক হয়।'
+        : 'Yes, usually the employer is liable. Under Section 150 of the Labour Act, an injury from an accident at work in the course of the job must be compensated by the employer; the amount depends on the injury under Section 151.',
+      userRightsAndOptions: isBn
+        ? ['ধারা ১৫০ অনুযায়ী মালিকের কাছ থেকে ক্ষতিপূরণ।', 'জখমের ধরন অনুযায়ী ধারা ১৫১-এর পরিমাণ।', 'DIFE-তে অভিযোগ ও বিনামূল্যে আইনি সহায়তা (১৬৬৯৯)।']
+        : ['Compensation from the employer under Section 150.', 'An amount set by the injury under Section 151.', 'A complaint to DIFE and free legal aid (16699).'],
+      whatToDoNext: checklist[0].text,
+    },
+  };
+}
+
+/** Money taken from a bKash/Nagad/Rocket or bank account by hacking, OTP or PIN fraud. */
+const MFS_RE = nfcRe(
+  '\\b(?:bkash|b-kash|nagad|rocket|upay|mfs|mobile\\s+(?:banking|wallet)|bank\\s+account|bank\\s+card|debit\\s+card|credit\\s+card|otp)\\b|বিকাশ|নগদ|রকেট|মোবাইল\\s*ব্যাংকিং|ব্যাংক\\s*অ্যাকাউন্ট|ওটিপি|পিন\\s*নম্বর'
+);
+const MONEY_TAKEN_RE = nfcRe(
+  '\\b(?:hack\\w*|stole|stolen|took|taken|withdr[ae]w\\w*|cash(?:ed)?\\s*out|transferred|fraud\\w*|scam\\w*|cheat\\w*|vanished|missing|niye\\s*(?:geche|gese|nise)|kete\\s*niyeche|pretend\\w*|posing\\s+as|impersonat\\w*|fake\\s+(?:agent|officer|call)|(?:got|took|asked\\s+for|shared|gave)\\s+(?:my|the|him|them)?\\s*(?:otp|pin)|taka\\s*(?:chole|cole)\\s*(?:geche|gese))\\b|হ্যাক|টাকা\\s*(?:নিয়ে|তুলে|সরিয়ে|কেটে|চলে\\s*গে|উধাও|গায়েব)|(?:ওটিপি|OTP|পিন)\\s*(?:নিয়ে|জেনে|চেয়ে|দিয়ে\\s*দি)|পরিচয়\\s*দিয়ে|ভুয়া|ভুয়া|প্রতারণা|প্রতারক|উধাও|খোয়া|চুরি'
+);
+const INTIMATE_RE = nfcRe(
+  '\\b(?:intimate|nude|naked|private\\s+(?:photo|picture|video|chobi)|blackmail\\w*|sextort\\w*|chobi)\\b|অন্তরঙ্গ|নগ্ন|গোপন\\s*ছবি|ব্যক্তিগত\\s*ছবি|ব্ল্যাকমেইল|ছবি\\s*ছড়'
+);
+
+export function isMfsFraudQuestion(text: string): boolean {
+  const t = text.normalize('NFC');
+  return MFS_RE.test(t) && MONEY_TAKEN_RE.test(t) && !INTIMATE_RE.test(t);
+}
+
+/**
+ * Money taken from a mobile wallet or bank account: Cyber Protection Act 2026 s.24 (unauthorised
+ * e-transactions) and s.18 (illegal access), Penal Code s.420 (cheating). No helpline number is named
+ * except 999: the provider's own number is printed on the card and in the app.
+ */
+function mfsFraudWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode,
+  isBn: boolean,
+  accumulatedFacts: FactValue[]
+): AnswerResult {
+  const checklist: ChecklistStep[] = [
+    {
+      id: 'step-mfs-block',
+      text: isBn
+        ? 'এখনই আপনার বিকাশ/নগদ/রকেট বা ব্যাংকের অফিশিয়াল হেল্পলাইনে (অ্যাপে বা কার্ডে লেখা নম্বর) ফোন করে অ্যাকাউন্ট বন্ধ করান এবং ট্রানজেকশনটি জানান; যত দ্রুত জানাবেন, টাকা আটকানোর সম্ভাবনা তত বেশি।'
+        : 'Right now, call your bKash/Nagad/Rocket or bank’s official helpline (the number in the app or on your card), block the account and report the transaction; the sooner you report, the better the chance the money can be held.',
+      sourceIds: [],
+    },
+    {
+      id: 'step-mfs-evidence',
+      text: isBn
+        ? 'ট্রানজেকশন আইডি, টাকার অঙ্ক, তারিখ-সময়, যে নম্বরে টাকা গেছে, আর প্রতারকের কল বা মেসেজের স্ক্রিনশট সংরক্ষণ করুন। কাউকে আর ওটিপি বা পিন দেবেন না, পিন বদলে ফেলুন।'
+        : 'Save the transaction ID, amount, date and time, the number the money went to, and screenshots of the caller’s calls or messages. Never share your OTP or PIN again, and change your PIN.',
+      sourceIds: [],
+    },
+    {
+      id: 'step-mfs-police',
+      text: isBn
+        ? 'নিকটস্থ থানায় লিখিত অভিযোগ বা এজাহার দিন: অনুমতি ছাড়া মোবাইল ব্যাংকিং থেকে টাকা সরানো সাইবার সুরক্ষা আইন, ২০২৬-এর ধারা ২৪ অনুযায়ী অপরাধ। অন্তত জিডি করে কপি রাখুন, প্রোভাইডার এটা চাইতে পারে।'
+        : 'Make a written complaint or FIR at your police station: moving money from a mobile wallet without permission is an offence under Section 24 of the Cyber Protection Act 2026. At least file a GD and keep the copy; the provider may ask for it.',
+      sourceIds: ['cyber-prot-24'],
+      officeId: policeGdOffice.id,
+    },
+    {
+      id: 'step-mfs-legal-aid',
+      text: isBn
+        ? 'মামলার জন্য বিনামূল্যে সরকারি আইনজীবী পেতে জাতীয় আইনগত সহায়তা হেল্পলাইন ১৬৬৯৯-এ ফোন করুন।'
+        : 'Call the national legal aid helpline 16699 for a free government lawyer for the case.',
+      sourceIds: ['legalaid-16'],
+      officeId: nationalLegalAid.id,
+    },
+  ];
+  return {
+    schemaVersion: 1,
+    answerId: request.requestId,
+    mode,
+    status: 'completed',
+    questions: [],
+    userFacts: [
+      ...accumulatedFacts,
+      { fieldId: 'issue_type', value: 'mfs_account_fraud', status: 'inferred', provenance: 'intent_classification' },
+    ],
+    checklist,
+    explanation: [
+      {
+        text: isBn
+          ? 'সাইবার সুরক্ষা আইন, ২০২৬-এর ধারা ২৪ অনুযায়ী ব্যাংক বা মোবাইল আর্থিক সেবা (বিকাশ, নগদ, রকেট) থেকে অনুমতি ছাড়া ইলেকট্রনিক উপায়ে টাকা সরানো অপরাধ।'
+          : 'Under Section 24 of the Cyber Protection Act 2026, moving money electronically from a bank or mobile financial service (bKash, Nagad, Rocket) without authority is an offence.',
+        sourceIds: ['cyber-prot-24'],
+      },
+      {
+        text: isBn
+          ? 'ধারা ১৮ অনুযায়ী অনুমতি ছাড়া কারও মোবাইল, ডিভাইস বা অ্যাকাউন্টে ঢোকা (হ্যাকিং) আলাদা অপরাধ; আর মিথ্যা পরিচয় দিয়ে বা ভুল বুঝিয়ে টাকা নিলে দণ্ডবিধির ৪২০ ধারায় প্রতারণার অপরাধও হতে পারে।'
+          : 'Under Section 18, getting into someone’s phone, device or account without permission (hacking) is a separate offence; and taking money by deceiving someone can also be cheating under Section 420 of the Penal Code.',
+        sourceIds: ['cyber-prot-18', 'penal-420'],
+      },
+    ],
+    limitations: [
+      isBn
+        ? 'টাকা ফেরত পাওয়া নির্ভর করে কত দ্রুত প্রোভাইডারকে জানানো হলো আর টাকা কোথায় গেছে তার ওপর; আইন অপরাধের শাস্তি দেয়, ফেরতের নিশ্চয়তা দেয় না।'
+        : 'Getting the money back depends on how quickly the provider is told and where the money went; the law punishes the offence but does not guarantee a refund.',
+    ],
+    sourcePackVersion: SOURCE_VERSION,
+    allowedDraftOptions: ['gd'],
+    problemSummary: {
+      identifiedIssue: isBn ? 'মোবাইল ব্যাংকিং বা ব্যাংক অ্যাকাউন্ট থেকে টাকা হাতিয়ে নেওয়া' : 'Money taken from a mobile wallet or bank account',
+      understanding: isBn
+        ? 'আপনার অ্যাকাউন্ট থেকে অনুমতি ছাড়া টাকা নেওয়া হয়েছে। প্রথম কাজ: এখনই প্রোভাইডারকে জানিয়ে অ্যাকাউন্ট বন্ধ করা।'
+        : 'Money was taken from your account without your permission. The first thing to do is tell the provider now and block the account.',
+      additionalInfoNeeded: [],
+    },
+    plainLanguageExplanation: {
+      heading: isBn ? 'সাইবার সুরক্ষা আইন, ২০২৬ (ধারা ১৮, ২৪) ও দণ্ডবিধি (ধারা ৪২০)' : 'Cyber Protection Act 2026 (Sections 18, 24) & Penal Code (Section 420)',
+      meaning: isBn
+        ? 'অনুমতি ছাড়া কারও বিকাশ, নগদ বা ব্যাংক অ্যাকাউন্ট থেকে টাকা সরানো সাইবার সুরক্ষা আইন, ২০২৬-এর ধারা ২৪ অনুযায়ী অপরাধ। আগে প্রোভাইডারের হেল্পলাইনে ফোন করে অ্যাকাউন্ট বন্ধ করুন, তারপর প্রমাণসহ থানায় অভিযোগ করুন।'
+        : 'Moving money out of someone’s bKash, Nagad or bank account without permission is an offence under Section 24 of the Cyber Protection Act 2026. First call the provider’s helpline and block the account, then complain at the police station with the evidence.',
+      userRightsAndOptions: isBn
+        ? ['প্রোভাইডারের কাছে অভিযোগ ও অ্যাকাউন্ট বন্ধ।', 'ধারা ২৪ ও দণ্ডবিধির ৪২০ ধারায় থানায় অভিযোগ বা এজাহার।', 'বিনামূল্যে সরকারি আইনি সহায়তা (১৬৬৯৯)।']
+        : ['A complaint to the provider and a blocked account.', 'A police complaint or FIR under Section 24 and Penal Code Section 420.', 'Free government legal aid (16699).'],
+      whatToDoNext: checklist[0].text,
+    },
+  };
+}
+
+/** A landlord pushing a tenant out: notice, threats, or cutting water, gas or electricity. */
+const EVICT_RE = nfcRe(
+  '\\b(?:evict\\w*|kick(?:s|ing|ed)?\\s+(?:me|us)\\s+out|throw(?:s|ing|n)?\\s+(?:me|us)\\s+out|force\\w*\\s+(?:me|us)\\s+(?:out|to\\s+leave)|notice\\s+to\\s+quit|leave\\s+the\\s+(?:flat|house|room|apartment)|(?:cut|cuts|cutting)\\s+(?:off\\s+)?(?:the\\s+|my\\s+|our\\s+)?(?:water|gas|electricity|power)|ber\\s*kore\\s*di\\w*)\\b|উচ্ছেদ|বের\\s*করে\\s*দি|বাসা\\s*থেকে\\s*নামিয়ে|বাসা\\s*ছাড়তে\\s*(?:বল|চাপ|হুমকি)|(?:পানি|গ্যাস|বিদ্যুৎ|বিদ্যুৎ|কারেন্ট)[^।?]{0,25}(?:কেটে|বন্ধ)'
+);
+export function isTenantEvictionQuestion(text: string): boolean {
+  const t = text.normalize('NFC');
+  return TENANCY_RE.test(t) && EVICT_RE.test(t) && !STRONG_CONSUMER_RE.test(t);
+}
+
+/**
+ * A landlord evicting a tenant: Premises Rent Control Act 1991 s.18 (no eviction while the standard
+ * rent is paid, except on the Act's grounds), s.19 (rent the landlord refuses goes by money order, then
+ * to the Rent Controller), s.24 (cutting utilities to force eviction: up to 6 months) and s.28
+ * (complaints go to the Rent Controller); legal-aid mediation under s.21B for house-rent disputes.
+ */
+function tenantEvictionWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode,
+  isBn: boolean,
+  accumulatedFacts: FactValue[]
+): AnswerResult {
+  const checklist: ChecklistStep[] = [
+    {
+      id: 'step-evict-rent',
+      text: isBn
+        ? 'নিয়মিত ভাড়া দিয়ে যান আর রসিদ নিন। বাড়িওয়ালা ভাড়া নিতে না চাইলে পরের মাসের ১৫ তারিখের মধ্যে পোস্টাল মানি অর্ডারে পাঠান; ফেরত এলে ভাড়া নিয়ন্ত্রকের কাছে জমা দিন, যাতে ভাড়া বাকি পড়েছে বলে উচ্ছেদের সুযোগ না থাকে।'
+        : 'Keep paying the rent on time and take receipts. If the landlord refuses it, send it by postal money order by the 15th of the next month; if it comes back, deposit it with the Rent Controller, so there is no unpaid rent to evict you for.',
+      sourceIds: ['rent-control-18', 'premises-rent-19'],
+    },
+    {
+      id: 'step-evict-record',
+      text: isBn
+        ? 'বাড়িওয়ালার নোটিশ, মেসেজ বা হুমকি লিখিত বা স্ক্রিনশট আকারে রাখুন, আর ভাড়ার চুক্তি ও রসিদ গুছিয়ে রাখুন।'
+        : 'Keep the landlord’s notice, messages or threats in writing or as screenshots, together with the rent agreement and receipts.',
+      sourceIds: [],
+    },
+    {
+      id: 'step-evict-utilities',
+      text: isBn
+        ? 'বের করে দিতে পানি, গ্যাস বা বিদ্যুৎ কেটে দিলে ভাড়া নিয়ন্ত্রকের কাছে অভিযোগ করুন এবং থানায় জানান: এটা ধারা ২৪ অনুযায়ী অপরাধ।'
+        : 'If water, gas or electricity is cut off to force you out, complain to the Rent Controller and tell the police: it is an offence under Section 24.',
+      sourceIds: ['premises-rent-24', 'premises-rent-28'],
+      officeId: policeGdOffice.id,
+    },
+    {
+      id: 'step-evict-mediation',
+      text: isBn
+        ? 'বাড়ি ভাড়ার বিরোধে জেলা জজ আদালতের লিগ্যাল এইড অফিসে মামলা-পূর্ব মধ্যস্থতার আবেদন করা যায়; বিনামূল্যে পরামর্শ ও সরকারি আইনজীবীর জন্য ১৬৬৯৯-এ ফোন করুন।'
+        : 'For a house-rent dispute you can apply for pre-case mediation at the legal aid office of the district judge court; call 16699 for free advice and a government lawyer.',
+      sourceIds: ['legalaid-21b'],
+      officeId: nationalLegalAid.id,
+    },
+  ];
+  return {
+    schemaVersion: 1,
+    answerId: request.requestId,
+    mode,
+    status: 'completed',
+    questions: [],
+    userFacts: [
+      ...accumulatedFacts,
+      { fieldId: 'issue_type', value: 'tenant_eviction', status: 'inferred', provenance: 'intent_classification' },
+    ],
+    checklist,
+    explanation: [
+      {
+        text: isBn
+          ? 'বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১-এর ধারা ১৮ অনুযায়ী ভাড়াটিয়া নিয়মিত ভাড়া দিলে তাঁকে সাধারণত উচ্ছেদ করা যায় না; বাড়িওয়ালা কেবল আইনে বলা কারণে, যেমন যুক্তিসংগত নিজের প্রয়োজন বা শর্তভঙ্গে, উচ্ছেদের ডিক্রি চাইতে পারেন।'
+          : 'Under Section 18 of the Premises Rent Control Act 1991, a tenant who keeps paying the rent generally cannot be evicted; the landlord can seek an eviction decree only on the grounds the Act allows, such as a genuine own need or a breach of the tenancy terms.',
+        sourceIds: ['rent-control-18'],
+      },
+      {
+        text: isBn
+          ? 'ধারা ২৪ অনুযায়ী উচ্ছেদের উদ্দেশ্যে পানি, গ্যাস, বিদ্যুৎ বা পয়ঃনিষ্কাশন সংযোগ কেটে দেওয়া বা বন্ধ রাখা অপরাধ, শাস্তি সর্বোচ্চ ৬ মাস কারাদণ্ড বা অর্থদণ্ড বা উভয়।'
+          : 'Under Section 24, cutting off or withholding water, gas, electricity or sewerage to force a tenant out is an offence, punishable with up to 6 months in prison, a fine, or both.',
+        sourceIds: ['premises-rent-24'],
+      },
+    ],
+    limitations: [
+      isBn
+        ? 'সরকারি, রাজউক, সিডিএ বা ক্যান্টনমেন্টের বাড়িতে এই আইন প্রযোজ্য নয়।'
+        : 'This Act does not apply to premises of the Government, RAJUK, CDA or a Cantonment Board.',
+      LIMIT_PREPARE(isBn),
+    ],
+    sourcePackVersion: SOURCE_VERSION,
+    allowedDraftOptions: [],
+    problemSummary: {
+      identifiedIssue: isBn ? 'বাড়িওয়ালা বাসা থেকে বের করে দিতে চায়' : 'Landlord wants to evict you',
+      understanding: isBn
+        ? 'বাড়িওয়ালা আপনাকে বাসা থেকে বের করে দিতে চাইছেন। নিয়মিত ভাড়া দিলে আইন আপনাকে সুরক্ষা দেয়, আর জোর করে সেবা বন্ধ করা অপরাধ।'
+        : 'Your landlord wants you out. If you keep paying the rent, the law protects you, and cutting off services to force you out is an offence.',
+      additionalInfoNeeded: [],
+    },
+    plainLanguageExplanation: {
+      heading: isBn ? 'বাড়িভাড়া নিয়ন্ত্রণ আইন, ১৯৯১ (ধারা ১৮, ১৯, ২৪)' : 'Premises Rent Control Act 1991 (Sections 18, 19, 24)',
+      meaning: isBn
+        ? 'নিয়মিত ভাড়া দিলে আইনে বলা কারণ ছাড়া আপনাকে উচ্ছেদ করা যায় না (ধারা ১৮)। বের করে দিতে পানি, গ্যাস বা বিদ্যুৎ কাটা অপরাধ (ধারা ২৪)। ভাড়া দিয়ে যান, প্রমাণ রাখুন।'
+        : 'If you keep paying the rent, you cannot be evicted except on the grounds the Act allows (Section 18). Cutting water, gas or electricity to push you out is an offence (Section 24). Keep paying and keep the proof.',
+      userRightsAndOptions: isBn
+        ? ['ভাড়া দিয়ে গেলে উচ্ছেদ থেকে সুরক্ষা।', 'সেবা কাটলে ভাড়া নিয়ন্ত্রক ও থানায় অভিযোগ।', 'লিগ্যাল এইড অফিসে মধ্যস্থতা (১৬৬৯৯)।']
+        : ['Protection from eviction while you pay the rent.', 'A complaint to the Rent Controller and police if services are cut.', 'Mediation at the legal aid office (16699).'],
+      whatToDoNext: checklist[0].text,
+    },
+  };
+}
+
+/** Something taken by force or fear on the street: robbery, not theft by stealth. */
+const SNATCH_RE = nfcRe(
+  '\\b(?:snatch\\w*|mugg\\w*|robbed|robbery|robbers?|knife\\s*point|gun\\s*point|pulled\\s+a\\s+(?:knife|gun)|chhintai|chintai|chinotai)\\b|ছিনতাই|ছিনিয়ে|কেড়ে\\s*নি|দস্যু|ডাকাত'
+);
+export function isSnatchingQuestion(text: string): boolean {
+  return SNATCH_RE.test(text.normalize('NFC'));
+}
+
+/** Stopped by traffic police over a driving licence: the only traffic offence the corpus holds (s.66). */
+const TRAFFIC_RE = nfcRe('\\btraffic\\b|\\bsergeant\\b|ট্রাফিক|সার্জেন্ট');
+const LICENCE_RE = nfcRe('\\blicen[cs]e\\b|লাইসেন্স|লাইসেন্স');
+const ROAD_ACCIDENT_RE = nfcRe('\\b(?:accident|crash\\w*|hit\\s+by|injur\\w*|died|killed)\\b|দুর্ঘটনা|ধাক্কা|আহত|মারা\\s*গে');
+export function isTrafficLicenceQuestion(text: string): boolean {
+  const t = text.normalize('NFC');
+  return TRAFFIC_RE.test(t) && LICENCE_RE.test(t) && !ROAD_ACCIDENT_RE.test(t);
+}
+
+/** Harassing or obscene messages online or by phone, with no threat to spread private images. */
+const HARASS_ACT_RE = nfcRe(
+  '\\b(?:harass\\w*|obscene|abusive|vulgar|dirty\\s+(?:messages?|texts?|words)|stalk\\w*|keeps?\\s+(?:messaging|texting|calling))\\b|হয়রানি|হয়রানি|অশ্লীল|গালাগাল|বাজে\\s*(?:মেসেজ|কথা)|উত্ত্যক্ত|বিরক্ত\\s*কর'
+);
+const HARASS_CHANNEL_RE = nfcRe(
+  '\\b(?:facebook|fb|messenger|whatsapp|imo|instagram|tiktok|telegram|online|inbox|messages?|texts?|sms|calls?|phone|social\\s+media)\\b|ফেসবুক|মেসেঞ্জার|হোয়াটসঅ্যাপ|ইমো|ইনস্টাগ্রাম|টিকটক|অনলাইন|ইনবক্স|মেসেজ|এসএমএস|ফোন|কল'
+);
+const HARASS_ELSEWHERE_RE = nfcRe(
+  '\\b(?:office|workplace|boss|colleague|manager|school|college|university|teacher)\\b|অফিস|কর্মস্থল|বস|সহকর্মী|স্কুল|কলেজ|বিশ্ববিদ্যালয়|বিশ্ববিদ্যালয়|শিক্ষক'
+);
+export function isOnlineHarassmentQuestion(text: string): boolean {
+  const t = text.normalize('NFC');
+  return HARASS_ACT_RE.test(t) && HARASS_CHANNEL_RE.test(t) && !CYBER_BLACKMAIL_RE.test(t) && !HARASS_ELSEWHERE_RE.test(t);
+}
+
+const LIMIT_PREPARE = (isBn: boolean) =>
+  isBn
+    ? 'এটি প্রস্তুতির জন্য তথ্য, আইনজীবীর পরামর্শ বা আদালতের আদেশ নয়।'
+    : 'This is information to help you prepare, not a lawyer’s advice or a court order.';
+
+const LEGAL_AID_STEP = (isBn: boolean, id: string): ChecklistStep => ({
+  id,
+  text: isBn
+    ? 'মামলা বা অভিযোগে সাহায্যের জন্য বিনামূল্যে সরকারি আইনজীবী পেতে জাতীয় আইনগত সহায়তা হেল্পলাইন ১৬৬৯৯-এ ফোন করুন।'
+    : 'Call the national legal aid helpline 16699 for a free government lawyer to help with the case or complaint.',
+  sourceIds: ['legalaid-16'],
+  officeId: nationalLegalAid.id,
+});
+
+/**
+ * Snatching or mugging: Penal Code s.390 (robbery is theft with instant fear or hurt), s.392 (up to 10
+ * years, 14 on a highway at night), the Law and Order Disruption (Speedy Trial) Act ss.2 and 4 (snatching,
+ * 2–7 years) and CrPC s.154 (the police must record an FIR).
+ */
+function snatchingWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode,
+  isBn: boolean,
+  accumulatedFacts: FactValue[],
+  query: string
+): AnswerResult {
+  const t = query.normalize('NFC');
+  const tookPhone = /\b(?:mobile|phone|handset)\b|মোবাইল|ফোন/i.test(t);
+  const checklist: ChecklistStep[] = [
+    {
+      id: 'step-snatch-safety',
+      text: isBn
+        ? 'আঘাত পেলে বা এখনো বিপদে থাকলে ৯৯৯-এ ফোন করুন এবং চিকিৎসা নিন; চিকিৎসার কাগজ (মেডিকেল রিপোর্ট) রেখে দিন, মামলায় কাজে লাগবে।'
+        : 'If you were hurt or are still in danger, call 999 and get treatment; keep the medical report, it helps the case.',
+      sourceIds: ['penal-392'],
+    },
+    {
+      id: 'step-snatch-fir',
+      text: isBn
+        ? 'যত দ্রুত সম্ভব থানায় গিয়ে এজাহার (FIR) দিন, শুধু জিডি নয়: ছিনতাই আমলযোগ্য অপরাধ, তাই ফৌজদারি কার্যবিধির ধারা ১৫৪ অনুযায়ী ওসি মামলা নিতে বাধ্য। থানা মামলা না নিলে পুলিশ সুপারের কাছে লিখিত দরখাস্ত বা ম্যাজিস্ট্রেট আদালতে সরাসরি নালিশি (সি আর) মামলা করা যায়।'
+        : 'Go to the police station as soon as you can and file an FIR, not just a GD: snatching is a cognizable offence, so the officer-in-charge must record it under CrPC Section 154. If the station refuses, you can petition the Superintendent of Police in writing or file a complaint case (C.R.) directly before the Magistrate.',
+      sourceIds: ['crpc-154', 'penal-392'],
+      officeId: policeGdOffice.id,
+    },
+    {
+      id: 'step-snatch-details',
+      text: isBn
+        ? 'ঘটনার সময়, জায়গা, কী কী নিয়েছে আর ছিনতাইকারীদের চেহারা-পোশাক লিখে রাখুন; আশপাশের দোকান বা রাস্তার সিসিটিভি ফুটেজ সংরক্ষণের জন্য পুলিশকে জানান।'
+        : 'Write down the time, place, what was taken and what the attackers looked like; tell the police about any CCTV cameras nearby so the footage is kept.',
+      sourceIds: ['penal-392'],
+    },
+    ...(tookPhone
+      ? [{
+          id: 'step-snatch-imei',
+          text: isBn
+            ? 'ফোনের বাক্স বা কেনার রসিদ থেকে ১৫ ডিজিটের IMEI নম্বর বের করে অভিযোগে লিখে দিন; সিম আর মোবাইল ব্যাংকিং অ্যাকাউন্ট দ্রুত বন্ধ করতে অপারেটর ও প্রোভাইডারকে জানান।'
+            : 'Find the 15-digit IMEI on the phone box or purchase receipt and put it in your complaint; ask your operator and mobile wallet provider to block the SIM and account quickly.',
+          sourceIds: ['btrc-neir-imei-16161'],
+        }]
+      : []),
+    LEGAL_AID_STEP(isBn, 'step-snatch-legal-aid'),
+  ];
+  return {
+    schemaVersion: 1,
+    answerId: request.requestId,
+    mode,
+    status: 'completed',
+    questions: [],
+    userFacts: [
+      ...accumulatedFacts,
+      { fieldId: 'issue_type', value: 'street_robbery_snatching', status: 'inferred', provenance: 'intent_classification' },
+    ],
+    checklist,
+    explanation: [
+      {
+        text: isBn
+          ? 'ভয় দেখিয়ে বা আঘাত করে কিছু কেড়ে নিলে তা সাধারণ চুরি নয়, দণ্ডবিধির ধারা ৩৯০ অনুযায়ী দস্যুতা (ছিনতাই)।'
+          : 'Taking something by putting a person in instant fear or by hurting them is not ordinary theft but robbery under Section 390 of the Penal Code.',
+        sourceIds: ['penal-390'],
+      },
+      {
+        text: isBn
+          ? 'ধারা ৩৯২ অনুযায়ী দস্যুতার শাস্তি সর্বোচ্চ ১০ বছর সশ্রম কারাদণ্ড ও অর্থদণ্ড; সূর্যাস্ত থেকে সূর্যোদয়ের মধ্যে মহাসড়কে হলে ১৪ বছর পর্যন্ত।'
+          : 'Under Section 392, robbery is punished with rigorous imprisonment of up to 10 years and a fine; up to 14 years if it happens on a highway between sunset and sunrise.',
+        sourceIds: ['penal-392'],
+      },
+      {
+        text: isBn
+          ? 'টাকা, অলংকার বা গাড়ি ছিনতাই আইন-শৃঙ্খলা বিঘ্নকারী অপরাধ (দ্রুত বিচার) আইনেও অপরাধ, যার শাস্তি ২ থেকে ৭ বছর সশ্রম কারাদণ্ড ও অর্থদণ্ড।'
+          : 'Snatching money, jewellery or a vehicle is also an offence under the Law and Order Disruption Offences (Speedy Trial) Act, punished with 2 to 7 years of rigorous imprisonment and a fine.',
+        sourceIds: ['speedy-lo-2', 'speedy-lo-4'],
+      },
+    ],
+    limitations: [
+      isBn
+        ? 'জিনিস ফেরত পাওয়া নির্ভর করে পুলিশ অপরাধীদের ধরতে পারে কিনা তার ওপর; দ্রুত এজাহার দিলে সম্ভাবনা বাড়ে।'
+        : 'Getting your things back depends on the police catching the offenders; filing the FIR quickly improves the chance.',
+      LIMIT_PREPARE(isBn),
+    ],
+    sourcePackVersion: SOURCE_VERSION,
+    allowedDraftOptions: ['gd'],
+    problemSummary: {
+      identifiedIssue: isBn ? 'রাস্তায় ছিনতাই: থানায় মামলা' : 'Robbed on the street: filing a case',
+      understanding: isBn
+        ? 'ভয় দেখিয়ে আপনার জিনিস কেড়ে নেওয়া হয়েছে। আইনে এটা দস্যুতা, আর থানা এর এজাহার নিতে বাধ্য।'
+        : 'Your things were taken from you by force or fear. In law this is robbery, and the police must record your FIR.',
+      additionalInfoNeeded: [],
+    },
+    plainLanguageExplanation: {
+      heading: isBn
+        ? 'দণ্ডবিধি (ধারা ৩৯০, ৩৯২) ও আইন-শৃঙ্খলা বিঘ্নকারী অপরাধ (দ্রুত বিচার) আইন (ধারা ২, ৪)'
+        : 'Penal Code (Sections 390, 392) & Law and Order Disruption Offences (Speedy Trial) Act (Sections 2, 4)',
+      meaning: isBn
+        ? 'ভয় দেখিয়ে বা আঘাত করে কিছু কেড়ে নেওয়া দণ্ডবিধির ধারা ৩৯০ অনুযায়ী দস্যুতা, শাস্তি সর্বোচ্চ ১০ বছর (ধারা ৩৯২)। থানায় এজাহার দিন; ওসি মামলা নিতে বাধ্য (ফৌজদারি কার্যবিধি ধারা ১৫৪)।'
+        : 'Taking something by fear or force is robbery under Penal Code Section 390, punishable with up to 10 years (Section 392). File an FIR at the police station; the officer-in-charge must record it (CrPC Section 154).',
+      userRightsAndOptions: isBn
+        ? ['থানায় এজাহার (FIR) দায়েরের অধিকার।', 'থানা মামলা না নিলে পুলিশ সুপার বা ম্যাজিস্ট্রেট আদালতে যাওয়া।', 'বিনামূল্যে সরকারি আইনি সহায়তা (১৬৬৯৯)।']
+        : ['The right to file an FIR at the police station.', 'Going to the Superintendent of Police or the Magistrate if the station refuses.', 'Free government legal aid (16699).'],
+      whatToDoNext: checklist[1].text,
+    },
+  };
+}
+
+/**
+ * Stopped by traffic police for riding or driving without a licence: Road Transport Act 2018 s.66 (up to
+ * 6 months or Tk 25,000 or both) and its note that fines are taken against a spot-fine or prosecution
+ * slip (s.113). Other traffic offences are not in the corpus and are not named.
+ */
+function trafficLicenceWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode,
+  isBn: boolean,
+  accumulatedFacts: FactValue[]
+): AnswerResult {
+  const checklist: ChecklistStep[] = [
+    {
+      id: 'step-traffic-slip',
+      text: isBn
+        ? 'জরিমানা হলে ট্রাফিক পুলিশের কাছে লিখিত স্পট ফাইন বা প্রসিকিউশন (মামলা) স্লিপ চান; স্লিপ ছাড়া কাউকে নগদ টাকা দেবেন না।'
+        : 'If you are fined, ask the traffic officer for the written spot-fine or prosecution slip; do not hand anyone cash without that slip.',
+      sourceIds: ['road-66'],
+    },
+    {
+      id: 'step-traffic-note',
+      text: isBn
+        ? 'স্লিপ ছাড়া টাকা চাইলে রাস্তায় তর্ক করবেন না; কর্মকর্তার নাম, ব্যাজ নম্বর, সময় ও জায়গা লিখে রাখুন, পরে সংশ্লিষ্ট ট্রাফিক বিভাগ বা থানার ঊর্ধ্বতন কর্মকর্তার কাছে লিখিত অভিযোগ দিন।'
+        : 'If money is demanded without a slip, do not argue on the road; note the officer’s name, badge number, time and place, and later make a written complaint to a senior officer of that traffic division or police station.',
+      sourceIds: [],
+    },
+    {
+      id: 'step-traffic-licence',
+      text: isBn
+        ? 'বিআরটিএ থেকে বৈধ ড্রাইভিং লাইসেন্স করে নিন এবং চালানোর সময় লাইসেন্স ও গাড়ির কাগজ সাথে রাখুন।'
+        : 'Get a valid driving licence from BRTA, and carry the licence and vehicle papers whenever you drive.',
+      sourceIds: ['road-66'],
+    },
+    LEGAL_AID_STEP(isBn, 'step-traffic-legal-aid'),
+  ];
+  return {
+    schemaVersion: 1,
+    answerId: request.requestId,
+    mode,
+    status: 'completed',
+    questions: [],
+    userFacts: [
+      ...accumulatedFacts,
+      { fieldId: 'issue_type', value: 'traffic_licence_fine', status: 'inferred', provenance: 'intent_classification' },
+    ],
+    checklist,
+    explanation: [
+      {
+        text: isBn
+          ? 'সড়ক পরিবহন আইন, ২০১৮-এর ধারা ৬৬ অনুযায়ী বৈধ ড্রাইভিং লাইসেন্স ছাড়া মোটরযান চালালে সর্বোচ্চ ৬ মাস কারাদণ্ড, বা ২৫,০০০ টাকা পর্যন্ত অর্থদণ্ড, বা উভয় দণ্ড হতে পারে। এটা সর্বোচ্চ সীমা, এর বেশি জরিমানা আইনে নেই।'
+          : 'Under Section 66 of the Road Transport Act 2018, driving a motor vehicle without a valid licence can bring up to 6 months in prison, a fine of up to Tk 25,000, or both. That is the maximum; the law sets no higher fine.',
+        sourceIds: ['road-66'],
+      },
+      {
+        text: isBn
+          ? 'ট্রাফিক পুলিশ জরিমানা নেয় ধারা ১১৩ অনুযায়ী স্পট ফাইন বা প্রসিকিউশন স্লিপের মাধ্যমে, তাই জরিমানার লিখিত প্রমাণ থাকে।'
+          : 'Traffic police take fines through a spot-fine or prosecution slip under Section 113, so every fine has a written record.',
+        sourceIds: ['road-66'],
+      },
+    ],
+    limitations: [
+      isBn
+        ? 'এখানে শুধু লাইসেন্স ছাড়া চালানোর শাস্তি বলা হয়েছে; হেলমেট, গতিসীমা বা অন্যান্য ট্রাফিক অপরাধের ধারা এখনো MyLaws-এর ডেটাবেজে নেই।'
+        : 'This covers only driving without a licence; sections for helmets, speeding and other traffic offences are not yet in the MyLaws database.',
+      LIMIT_PREPARE(isBn),
+    ],
+    sourcePackVersion: SOURCE_VERSION,
+    allowedDraftOptions: [],
+    problemSummary: {
+      identifiedIssue: isBn ? 'লাইসেন্স ছাড়া চালানো: ট্রাফিক জরিমানা' : 'Driving without a licence: traffic fine',
+      understanding: isBn
+        ? 'ট্রাফিক পুলিশ আপনাকে লাইসেন্স ছাড়া চালানোর জন্য ধরেছে। আইনে এর সর্বোচ্চ জরিমানা ২৫,০০০ টাকা, আর জরিমানা নিতে হয় লিখিত স্লিপ দিয়ে।'
+        : 'Traffic police stopped you for driving without a licence. The legal maximum fine is Tk 25,000, and a fine must come with a written slip.',
+      additionalInfoNeeded: [],
+    },
+    plainLanguageExplanation: {
+      heading: isBn ? 'সড়ক পরিবহন আইন, ২০১৮ (ধারা ৬৬)' : 'Road Transport Act 2018 (Section 66)',
+      meaning: isBn
+        ? 'লাইসেন্স ছাড়া চালালে আইনে সর্বোচ্চ ২৫,০০০ টাকা জরিমানা বা ৬ মাস কারাদণ্ড বা উভয় হতে পারে (ধারা ৬৬)। জরিমানা দিন শুধু লিখিত স্পট ফাইন বা প্রসিকিউশন স্লিপের বিপরীতে।'
+        : 'Driving without a licence can bring at most a Tk 25,000 fine, 6 months in prison, or both (Section 66). Pay a fine only against the written spot-fine or prosecution slip.',
+      userRightsAndOptions: isBn
+        ? ['লিখিত জরিমানার স্লিপ চাওয়ার অধিকার।', 'আইনের সর্বোচ্চ সীমার বেশি জরিমানা নেই।', 'বিনামূল্যে সরকারি আইনি সহায়তা (১৬৬৯৯)।']
+        : ['The right to a written fine slip.', 'No fine above the legal maximum.', 'Free government legal aid (16699).'],
+      whatToDoNext: checklist[0].text,
+    },
+  };
+}
+
+/**
+ * Harassing or obscene messages by phone or online: Telecommunication Act s.69 (obscene or menacing
+ * messages), Cyber Protection Act 2026 s.25 (sexual harassment online) and Penal Code s.509 (words that
+ * insult a woman's modesty); a GD, BTRC 100 for phone harassment, and 109 for women and children.
+ */
+function onlineHarassmentWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode,
+  isBn: boolean,
+  accumulatedFacts: FactValue[]
+): AnswerResult {
+  const checklist: ChecklistStep[] = [
+    {
+      id: 'step-harass-evidence',
+      text: isBn
+        ? 'উত্তর দেবেন না, কিন্তু কিছু মুছবেন না: মেসেজ, কল লিস্ট আর প্রোফাইলের লিংক বা নম্বরসহ তারিখ-সময় দেখা যায় এমন স্ক্রিনশট রাখুন।'
+        : 'Do not reply, but do not delete anything: keep screenshots of the messages, call logs and the profile link or number, with dates and times visible.',
+      sourceIds: ['telecom-69'],
+    },
+    {
+      id: 'step-harass-report',
+      text: isBn
+        ? 'যে অ্যাপে হয়রানি হচ্ছে (ফেসবুক, মেসেঞ্জার ইত্যাদি) সেখানে আইডিগুলো রিপোর্ট ও ব্লক করুন; নতুন আইডি খুললে সেগুলোরও স্ক্রিনশট রাখুন।'
+        : 'Report and block the accounts in the app where it happens (Facebook, Messenger and so on); if new accounts appear, screenshot those too.',
+      sourceIds: [],
+    },
+    {
+      id: 'step-harass-gd',
+      text: isBn
+        ? 'স্ক্রিনশটসহ থানায় বা অনলাইনে (gd.police.gov.bd) বিনামূল্যে জিডি করুন; হয়রানি চলতে থাকলে বা হুমকি দিলে মামলা করা যায়।'
+        : 'File a free GD at the police station or online (gd.police.gov.bd) with the screenshots; if it continues or turns into threats, you can file a case.',
+      sourceIds: ['police-44-gd'],
+      officeId: policeGdOffice.id,
+    },
+    {
+      id: 'step-harass-btrc',
+      text: isBn
+        ? 'ফোন কল বা এসএমএসে হয়রানি হলে বিটিআরসির টোল-ফ্রি হেল্পলাইন ১০০-তে অভিযোগ করুন।'
+        : 'For harassment by phone calls or SMS, complain to BTRC’s toll-free helpline 100.',
+      sourceIds: ['btrc-harassment-helpline-100'],
+    },
+    {
+      id: 'step-harass-109',
+      text: isBn
+        ? 'আপনি নারী বা শিশু হলে নারী ও শিশু নির্যাতন প্রতিরোধ হেল্পলাইন ১০৯-এ ফোন করে সাহায্য নিতে পারেন।'
+        : 'If you are a woman or a child, you can call the helpline 109 for help.',
+      sourceIds: ['penal-509'],
+      officeId: womenChildHelpline.id,
+    },
+  ];
+  return {
+    schemaVersion: 1,
+    answerId: request.requestId,
+    mode,
+    status: 'completed',
+    questions: [],
+    userFacts: [
+      ...accumulatedFacts,
+      { fieldId: 'issue_type', value: 'online_harassment', status: 'inferred', provenance: 'intent_classification' },
+    ],
+    checklist,
+    explanation: [
+      {
+        text: isBn
+          ? 'বাংলাদেশ টেলিযোগাযোগ নিয়ন্ত্রণ আইনের ধারা ৬৯ অনুযায়ী টেলিযোগাযোগ মাধ্যমে অশ্লীল, ভীতিপ্রদ বা গুরুতর অপমানকর বার্তা পাঠানো অপরাধ: সর্বোচ্চ ২ বছর কারাদণ্ড, বা ১.৫ কোটি টাকা পর্যন্ত অর্থদণ্ড, বা উভয়।'
+          : 'Under Section 69 of the Bangladesh Telecommunication Regulation Act, sending obscene, menacing or grossly offensive messages by telecommunication is an offence: up to 2 years in prison, a fine of up to Tk 1.5 crore, or both.',
+        sourceIds: ['telecom-69'],
+      },
+      {
+        text: isBn
+          ? 'ডিজিটাল মাধ্যমে যৌন হয়রানি, বা ছবি-ভিডিও ছড়ানোর হুমকি থাকলে, সাইবার সুরক্ষা আইন, ২০২৬-এর ধারা ২৫-ও প্রযোজ্য।'
+          : 'If it is sexual harassment through digital media, or there is a threat to spread photos or videos, Section 25 of the Cyber Protection Act 2026 also applies.',
+        sourceIds: ['cyber-prot-25'],
+      },
+      {
+        text: isBn
+          ? 'ভুক্তভোগী নারী হলে অশালীন কথা বা ইঙ্গিতে শালীনতাহানি দণ্ডবিধির ধারা ৫০৯ অনুযায়ী অপরাধ, শাস্তি ১ বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড।'
+          : 'If the victim is a woman, insulting her modesty with words or gestures is an offence under Section 509 of the Penal Code, punishable with up to 1 year in prison or a fine.',
+        sourceIds: ['penal-509'],
+      },
+    ],
+    limitations: [LIMIT_PREPARE(isBn)],
+    sourcePackVersion: SOURCE_VERSION,
+    allowedDraftOptions: ['gd'],
+    problemSummary: {
+      identifiedIssue: isBn ? 'অনলাইনে বা ফোনে হয়রানি' : 'Harassment online or by phone',
+      understanding: isBn
+        ? 'কেউ বারবার অশ্লীল বা বিরক্তিকর মেসেজ দিয়ে আপনাকে হয়রানি করছে। এটা আইনে অপরাধ, আর প্রমাণ রেখে জিডি দিয়ে শুরু করা যায়।'
+        : 'Someone keeps harassing you with obscene or abusive messages. That is an offence, and you can start with the evidence and a GD.',
+      additionalInfoNeeded: [],
+    },
+    plainLanguageExplanation: {
+      heading: isBn
+        ? 'টেলিযোগাযোগ নিয়ন্ত্রণ আইন (ধারা ৬৯), সাইবার সুরক্ষা আইন, ২০২৬ (ধারা ২৫) ও দণ্ডবিধি (ধারা ৫০৯)'
+        : 'Telecommunication Regulation Act (Section 69), Cyber Protection Act 2026 (Section 25) & Penal Code (Section 509)',
+      meaning: isBn
+        ? 'ফোন বা অনলাইনে অশ্লীল বা ভীতিপ্রদ মেসেজ পাঠানো টেলিযোগাযোগ আইনের ধারা ৬৯ অনুযায়ী অপরাধ। প্রমাণ রাখুন, আইডি রিপোর্ট করুন, আর স্ক্রিনশটসহ জিডি করুন।'
+        : 'Sending obscene or menacing messages by phone or online is an offence under Section 69 of the Telecommunication Act. Keep the evidence, report the accounts, and file a GD with the screenshots.',
+      userRightsAndOptions: isBn
+        ? ['থানায় বা অনলাইনে বিনামূল্যে জিডি।', 'ফোন হয়রানিতে বিটিআরসি ১০০।', 'নারী ও শিশুর জন্য হেল্পলাইন ১০৯।']
+        : ['A free GD at the station or online.', 'BTRC 100 for phone harassment.', 'Helpline 109 for women and children.'],
+      whatToDoNext: checklist[0].text,
+    },
+  };
+}
+
+/** The husband is the one asking ("my wife wants a divorce"): the wife-side dower template does not fit. */
+const HUSBAND_SPEAKER_RE = nfcRe(
+  "\\b(?:my\\s+wife|my\\s+(?:ex[-\\s]?)?wife's|amar\\s+(?:bou|stri|wife)|amar\\s+bou(?:er)?)\\b|আমার\\s*(?:স্ত্রী|বউ|বৌ|বিবি)"
+);
+const CHILD_CUSTODY_RE = nfcRe(
+  '\\b(?:custody|guardianship|who\\s+(?:keeps|gets|will\\s+keep)\\s+(?:the\\s+)?(?:child|children|kids?|son|daughter|baby)|(?:child|children|baby|son|daughter)\\s+(?:stay|live)\\s+with|bacha\\s+(?:kar|kader)\\s+kache)\\b|হেফাজত|অভিভাবকত্ব|বাচ্চা\\s*(?:কার|কাদের)\\s*কাছে|সন্তান\\s*(?:কার|কাদের)\\s*কাছে|বাচ্চাকে\\s*কে\\s*রাখবে'
+);
+
+/**
+ * Divorce asked from either side, dower owed at divorce and who keeps the children. Muslim Family
+ * Laws Ordinance 1961 s.7 (notice, 90 days) and s.10 (dower is a debt); Family Courts Act 2023 ss.5, 27
+ * and Guardians and Wards Act 1890 s.17 (the child's welfare decides custody). It never names a share
+ * or an age: those depend on facts and personal law the corpus does not hold.
+ */
+function divorceDowerCustodyWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode,
+  isBn: boolean,
+  accumulatedFacts: FactValue[],
+  query: string
+): AnswerResult {
+  const t = query.normalize('NFC');
+  const husband = HUSBAND_SPEAKER_RE.test(t);
+  const custody = CHILD_CUSTODY_RE.test(t);
+  const explanation: Claim[] = [
+    {
+      text: isBn
+        ? 'মুসলিম পারিবারিক আইন অধ্যাদেশ, ১৯৬১-এর ধারা ১০ অনুযায়ী কাবিননামায় লেখা দেনমোহর স্বামীর একটি দেনা: তাৎক্ষণিক দেনমোহর চাইলেই দিতে হয়, আর বিলম্বিত দেনমোহর বিবাহবিচ্ছেদ বা মৃত্যুতে পরিশোধযোগ্য হয়। তাই কত দিতে হবে তা ঠিক হয় কাবিননামায় লেখা অঙ্ক থেকে, যা আগে পরিশোধ হয়েছে তা বাদ দিয়ে।'
+        : 'Under Section 10 of the Muslim Family Laws Ordinance 1961, the dower (mahr) written in the Nikahnama is a debt the husband owes: prompt dower is payable on demand, and deferred dower becomes payable on divorce or death. So the amount is the figure written in the Nikahnama, less whatever has already been paid.',
+      sourceIds: ['mflo-10'],
+    },
+    {
+      text: isBn
+        ? 'ধারা ৭ অনুযায়ী মুখে তালাক বললেই তালাক কার্যকর হয় না: যিনি তালাক দেন তাঁকে ইউনিয়ন পরিষদ বা সিটি কর্পোরেশনের চেয়ারম্যান/মেয়রকে লিখিত নোটিশ এবং অপর পক্ষকে কপি দিতে হয়, আর নোটিশ দেওয়ার ৯০ দিন পর তালাক কার্যকর হয়।'
+        : 'Under Section 7, saying "talaq" alone does not end the marriage: the person divorcing must send written notice to the Union Parishad or City Corporation chairman and a copy to the other spouse, and the divorce takes effect 90 days after the notice.',
+      sourceIds: ['mflo-7'],
+    },
+  ];
+  if (custody) {
+    explanation.push({
+      text: isBn
+        ? 'সন্তানের হেফাজত ও অভিভাবকত্বের মামলা পারিবারিক আদালতে হয় (পারিবারিক আদালত আইন, ২০২৩, ধারা ৫ ও ২৭)। আদালত সিদ্ধান্ত নেয় সন্তানের কল্যাণ দেখে; বাবা বা মা কারও একার নিরঙ্কুশ অধিকার নেই (অভিভাবক ও প্রতিপাল্য আইন, ১৮৯০, ধারা ১৭)।'
+        : 'Custody and guardianship of children are decided by the Family Court (Family Courts Act 2023, Sections 5 and 27). The court decides by the child’s welfare; neither parent has an absolute right (Guardians and Wards Act 1890, Section 17).',
+      sourceIds: ['family-court-2023-5', 'family-court-2023-27', 'guardians-17'],
+    });
+  }
+  const checklist: ChecklistStep[] = [
+    {
+      id: 'step-divorce-nikahnama',
+      text: isBn
+        ? 'কাবিননামার কপি সংগ্রহ করুন: সেখানে দেনমোহরের মোট অঙ্ক আর কতটা আগে পরিশোধ হয়েছে তা দেখুন, আর পরিশোধের রসিদ বা প্রমাণ গুছিয়ে রাখুন।'
+        : 'Get a copy of the Nikahnama: check the total dower written there and how much was already paid, and keep receipts or proof of any payment.',
+      sourceIds: ['mflo-10'],
+    },
+    {
+      id: 'step-divorce-notice',
+      text: isBn
+        ? 'তালাক হলে ধারা ৭ অনুযায়ী চেয়ারম্যান/মেয়রকে লিখিত নোটিশ ও অপর পক্ষকে কপি পাঠানো হয়েছে কিনা নিশ্চিত করুন; নোটিশের ৯০ দিন পর তালাক কার্যকর হয়।'
+        : 'If there is a divorce, make sure written notice went to the chairman or mayor and a copy to the other spouse under Section 7; it takes effect 90 days after the notice.',
+      sourceIds: ['mflo-7'],
+    },
+    ...(custody
+      ? [{
+          id: 'step-divorce-custody',
+          text: isBn
+            ? 'সন্তান কার কাছে থাকবে তা নিয়ে একমত না হলে পারিবারিক আদালতে হেফাজতের আবেদন করা যায়; সন্তানের পড়াশোনা, স্বাস্থ্য ও দেখাশোনা কে ভালোভাবে করতে পারবেন তার প্রমাণ রাখুন।'
+            : 'If you cannot agree who the children live with, either parent can apply to the Family Court for custody; keep evidence of who can best look after their schooling, health and care.',
+          sourceIds: ['family-court-2023-27', 'guardians-17'],
+        }]
+      : []),
+    {
+      id: 'step-divorce-legal-aid',
+      text: isBn
+        ? 'পারিবারিক বিরোধে মামলার আগে জেলা লিগ্যাল এইড অফিসে মধ্যস্থতার সুযোগ আছে; বিনামূল্যে পরামর্শ ও আইনজীবীর জন্য ১৬৬৯৯-এ ফোন করুন।'
+        : 'For family disputes the District Legal Aid Office offers mediation before a case; call 16699 for free advice and a lawyer.',
+      sourceIds: ['legalaid-16'],
+      officeId: nationalLegalAid.id,
+    },
+  ];
+  const meaning = isBn
+    ? `${husband ? 'বিবাহবিচ্ছেদ হলে স্বামীকে কাবিননামায় লেখা দেনমোহরের যতটা এখনো বাকি, তা পরিশোধ করতে হয়' : 'বিবাহবিচ্ছেদ হলে কাবিননামায় লেখা দেনমোহরের যতটা এখনো বাকি, তা স্ত্রীর পাওনা'} (মুসলিম পারিবারিক আইন অধ্যাদেশ, ধারা ১০); নির্দিষ্ট অঙ্ক কাবিননামা দেখে ঠিক হয়। তালাক কার্যকর হয় চেয়ারম্যানকে নোটিশের ৯০ দিন পর (ধারা ৭)।${custody ? ' সন্তান কার কাছে থাকবে, একমত না হলে পারিবারিক আদালত সন্তানের কল্যাণ দেখে ঠিক করে।' : ''}`
+    : `${husband ? 'On divorce, the husband must pay whatever part of the dower written in the Nikahnama is still unpaid' : 'On divorce, whatever part of the dower written in the Nikahnama is still unpaid is owed to the wife'} (Muslim Family Laws Ordinance, Section 10); the exact amount comes from the Nikahnama. A divorce takes effect 90 days after notice to the chairman (Section 7).${custody ? ' If the parents cannot agree who the children live with, the Family Court decides by the child’s welfare.' : ''}`;
+  return {
+    schemaVersion: 1,
+    answerId: request.requestId,
+    mode,
+    status: 'completed',
+    questions: [],
+    userFacts: [
+      ...accumulatedFacts,
+      { fieldId: 'issue_type', value: custody ? 'divorce_dower_custody' : 'divorce_dower', status: 'inferred', provenance: 'intent_classification' },
+    ],
+    checklist,
+    explanation,
+    limitations: [
+      isBn
+        ? 'এখানে মুসলিম পারিবারিক আইনের কথা বলা হয়েছে; হিন্দু, খ্রিস্টান বা বিশেষ বিবাহ আইনে বিয়ে হলে নিয়ম আলাদা। হেফাজতের চূড়ান্ত সিদ্ধান্ত আদালতের।'
+        : 'This covers Muslim family law; marriages under Hindu, Christian or Special Marriage law follow other rules. The final custody decision is the court’s.',
+    ],
+    sourcePackVersion: SOURCE_VERSION,
+    allowedDraftOptions: [],
+    problemSummary: {
+      identifiedIssue: isBn
+        ? custody ? 'বিবাহবিচ্ছেদ: দেনমোহর ও সন্তানের হেফাজত' : 'বিবাহবিচ্ছেদ ও দেনমোহর'
+        : custody ? 'Divorce: dower and custody of the children' : 'Divorce and dower',
+      understanding: isBn
+        ? `আপনি বিবাহবিচ্ছেদের সময় দেনমোহর${custody ? ' আর সন্তান কার কাছে থাকবে' : ''} তা জানতে চেয়েছেন।`
+        : `You asked about the dower on divorce${custody ? ' and who the children will live with' : ''}.`,
+      additionalInfoNeeded: [],
+    },
+    plainLanguageExplanation: {
+      heading: isBn
+        ? 'মুসলিম পারিবারিক আইন অধ্যাদেশ, ১৯৬১ (ধারা ৭, ১০)' + (custody ? ' ও অভিভাবক ও প্রতিপাল্য আইন, ১৮৯০' : '')
+        : 'Muslim Family Laws Ordinance 1961 (Sections 7, 10)' + (custody ? ' and Guardians and Wards Act 1890' : ''),
+      meaning,
+      userRightsAndOptions: isBn
+        ? ['কাবিননামা অনুযায়ী বাকি দেনমোহরের হিসাব।', 'ধারা ৭-এর নোটিশ ছাড়া তালাক কার্যকর নয়।', ...(custody ? ['সন্তানের কল্যাণ দেখে পারিবারিক আদালতে হেফাজতের সিদ্ধান্ত।'] : []), 'জেলা লিগ্যাল এইডে মধ্যস্থতা ও বিনামূল্যে আইনজীবী (১৬৬৯৯)।']
+        : ['The unpaid dower, worked out from the Nikahnama.', 'No divorce takes effect without the Section 7 notice.', ...(custody ? ['Custody decided by the Family Court on the child’s welfare.'] : []), 'Mediation and a free lawyer through District Legal Aid (16699).'],
+      whatToDoNext: checklist[0].text,
+    },
+  };
+}
+
+/** A tenant asking for an advance or deposit back. */
+const RENT_MONEY_BACK_RE = nfcRe(
+  '\\b(?:advance|deposit|security|refund\\w*|return\\w*|back|ferot|jamanat|ogrim)\\b|অগ্রিম|জামানত|ফেরত|অ্যাডভান্স|এডভান্স'
+);
+
+export function isRentAdvanceQuestion(text: string): boolean {
+  const t = text.normalize('NFC');
+  return TENANCY_RE.test(t) && !STRONG_CONSUMER_RE.test(t) && RENT_MONEY_BACK_RE.test(t);
+}
+
+/**
+ * A landlord keeping a tenant's advance: Premises Rent Control Act 1991 s.10 (no advance above one
+ * month's rent) and s.14 (recovering an illegal advance), and Legal Aid Services Act 2000 s.21B
+ * (house-rent disputes go to mediation at the legal aid office first).
+ */
+function rentAdvanceWorkflow(
+  request: AnswerRequest,
+  mode: ExecutionMode,
+  isBn: boolean,
+  accumulatedFacts: FactValue[]
+): AnswerResult {
+  const checklist: ChecklistStep[] = [
+    {
+      id: 'step-rent-proof',
+      text: isBn
+        ? 'ভাড়ার চুক্তি, অগ্রিম দেওয়ার রসিদ বা বিকাশ/ব্যাংক লেনদেনের প্রমাণ, ভাড়ার রসিদ আর বাসা ছাড়ার তারিখ গুছিয়ে রাখুন।'
+        : 'Keep the rent agreement, the receipt or bKash/bank record of the advance, rent receipts and the date you moved out.',
+      sourceIds: [],
+    },
+    {
+      id: 'step-rent-demand',
+      text: isBn
+        ? 'বাড়িওয়ালাকে লিখিতভাবে (মেসেজ বা চিঠিতে) অগ্রিমের টাকা ফেরত চান, একটা যুক্তিসংগত সময় দিন, আর কপি রেখে দিন।'
+        : 'Ask the landlord in writing (a message or letter) to return the advance by a reasonable date, and keep a copy.',
+      sourceIds: [],
+    },
+    {
+      id: 'step-rent-mediation',
+      text: isBn
+        ? 'টাকা না দিলে জেলা জজ আদালতের লিগ্যাল এইড অফিসে মামলা-পূর্ব মধ্যস্থতার আবেদন করুন: বাড়ি ভাড়ার বিরোধে আগে এই মধ্যস্থতা করতে হয়, আর সেখানে হওয়া আপস মানতে বাধ্য।'
+        : 'If the landlord does not pay, apply for pre-case mediation at the legal aid office of the district judge court: house-rent disputes go to this mediation first, and a settlement made there is binding.',
+      sourceIds: ['legalaid-21b', 'legalaid-21c'],
+      officeId: nationalLegalAid.id,
+    },
+    {
+      id: 'step-rent-court',
+      text: isBn
+        ? 'মধ্যস্থতা ব্যর্থ হলে তার প্রতিবেদন নিয়ে আদালতে টাকা আদায়ের মামলা করা যায়; বিনামূল্যে সরকারি আইনজীবীর জন্য ১৬৬৯৯-এ ফোন করুন।'
+        : 'If mediation fails, you can sue in court to recover the money with the mediation report; call 16699 for a free government lawyer.',
+      sourceIds: ['legalaid-21b'],
+    },
+  ];
+  return {
+    schemaVersion: 1,
+    answerId: request.requestId,
+    mode,
+    status: 'completed',
+    questions: [],
+    userFacts: [
+      ...accumulatedFacts,
+      { fieldId: 'issue_type', value: 'rent_advance_refund', status: 'inferred', provenance: 'intent_classification' },
+    ],
+    checklist,
+    explanation: [
+      {
+        text: isBn
+          ? 'বাড়ি ভাড়া নিয়ন্ত্রণ আইন, ১৯৯১-এর ধারা ১০ অনুযায়ী বাড়িওয়ালা এক মাসের ভাড়ার বেশি অগ্রিম, সালামি বা প্রিমিয়াম নিতে বা চাইতে পারেন না।'
+          : 'Under Section 10 of the Premises Rent Control Act 1991, a landlord may not ask for or take more than one month’s rent as advance, or any premium or salami.',
+        sourceIds: ['premises-rent-10'],
+      },
+      {
+        text: isBn
+          ? 'ধারা ১৪ অনুযায়ী এভাবে বেশি নেওয়া টাকা ভাড়াটিয়া ফেরত চাইতে বা ভাড়ার সাথে সমন্বয় করতে পারেন, তবে টাকা দেওয়ার ৬ মাসের মধ্যে।'
+          : 'Under Section 14, a tenant can recover such excess money, or adjust it against rent, within 6 months of paying it.',
+        sourceIds: ['premises-rent-14'],
+      },
+      {
+        text: isBn
+          ? 'আইনগত সহায়তা প্রদান আইন, ২০০০-এর ধারা ২১খ অনুযায়ী বাড়ি ভাড়ার বিরোধে মামলার আগে লিগ্যাল এইড অফিসে মধ্যস্থতার আবেদন করতে হয়; মধ্যস্থতা ব্যর্থ হলে তবেই মামলা।'
+          : 'Under Section 21B of the Legal Aid Services Act 2000, a house-rent dispute must first go to mediation at the legal aid office; only if mediation fails can a suit be filed.',
+        sourceIds: ['legalaid-21b'],
+      },
+    ],
+    limitations: [
+      isBn
+        ? 'অগ্রিম যদি চুক্তি অনুযায়ী বৈধ জামানত হয়, তাহলে বকেয়া ভাড়া বা ক্ষতির হিসাব বাদ দিয়ে বাকিটা ফেরত পাওয়ার কথা; ধারা ১৪-এর ৬ মাসের সময়সীমা শুধু বেআইনি বাড়তি অগ্রিমের ক্ষেত্রে।'
+        : 'If the advance was a lawful deposit under your agreement, the balance after any unpaid rent or damage should come back; the 6-month limit in Section 14 is for an illegal excess advance.',
+    ],
+    sourcePackVersion: SOURCE_VERSION,
+    allowedDraftOptions: [],
+    problemSummary: {
+      identifiedIssue: isBn ? 'বাড়িওয়ালা অগ্রিম/জামানত ফেরত দিচ্ছেন না' : 'Landlord not returning the advance',
+      understanding: isBn
+        ? 'বাসা ছাড়ার পরও বাড়িওয়ালা আপনার অগ্রিমের টাকা ফেরত দিচ্ছেন না।'
+        : 'You have moved out and the landlord is not returning your advance.',
+      additionalInfoNeeded: [],
+    },
+    plainLanguageExplanation: {
+      heading: isBn ? 'বাড়ি ভাড়া নিয়ন্ত্রণ আইন, ১৯৯১ (ধারা ১০, ১৪) ও আইনগত সহায়তা প্রদান আইন (ধারা ২১খ)' : 'Premises Rent Control Act 1991 (Sections 10, 14) and Legal Aid Services Act (Section 21B)',
+      meaning: isBn
+        ? 'আইন অনুযায়ী বাড়িওয়ালা এক মাসের ভাড়ার বেশি অগ্রিম নিতে পারেন না (ধারা ১০), আর বেশি নেওয়া টাকা ৬ মাসের মধ্যে ফেরত চাওয়া যায় (ধারা ১৪)। আগে লিখিতভাবে ফেরত চান; না দিলে জেলা লিগ্যাল এইড অফিসে বিনামূল্যে মধ্যস্থতার আবেদন করুন, বাড়ি ভাড়ার বিরোধে মামলার আগে এটাই প্রথম ধাপ।'
+        : 'By law a landlord may not take more than one month’s rent as advance (Section 10), and excess money can be claimed back within 6 months (Section 14). First ask in writing; if the landlord still does not pay, apply for free mediation at the District Legal Aid Office, which is the first step for house-rent disputes before any case.',
+      userRightsAndOptions: isBn
+        ? ['এক মাসের বেশি অগ্রিম বেআইনি (ধারা ১০)।', 'বাড়তি টাকা ফেরত বা ভাড়ার সাথে সমন্বয় (ধারা ১৪)।', 'লিগ্যাল এইড অফিসে বিনামূল্যে মধ্যস্থতা, ব্যর্থ হলে মামলা।']
+        : ['More than one month’s advance is illegal (Section 10).', 'Excess money back, or adjusted against rent (Section 14).', 'Free mediation at the legal aid office; a case if it fails.'],
+      whatToDoNext: checklist[1].text,
+    },
+  };
+}
+
 function terminationWorkflow(
   request: AnswerRequest,
   mode: ExecutionMode,
@@ -942,16 +1868,24 @@ function createLegalWorkflowCore(
     /আমদানি|রপ্তানি|সাপ্লায়ার|পণ্য|মাল|কিনি|বিক্রি/u.test(originalMessage);
 
   const isExplicitForeignWorkplace =
-    /\b(worked\s+in|working\s+in|company\s+in|office\s+in|employed\s+in|job\s+in)\s+(india|kolkata|delhi|mumbai|pakistan|london|dubai|usa|us|uk|california|singapore|america|canada)\b/i.test(originalMessage) ||
+    /\b(worked\s+in|working\s+in|company\s+in|office\s+in|employed\s+in|job\s+in)\s+(india|kolkata|delhi|mumbai|pakistan|london|dubai|usa|the\s+us|the\s+uk|california|singapore|america|canada)\b/i.test(originalMessage) ||
     /(ভারতে|কলকাতায়|দিল্লিতে|পাকিস্তানে|লন্ডনে|দুবাইয়ে|আমেরিকায়)\s*(চাকরি|কাজ|কর্মস্থল)/u.test(originalMessage);
 
   const isAdmiraltyOrMaritime =
     /\b(admiralty|maritime|vessel|collision|collided|container\s+vessel|high\s+seas|international\s+waters)\b/i.test(originalMessage);
 
+  // "US"/"UK" only in capitals: "not telling us where he is" is not about America (audit 2026-12-21).
   const foreignMention =
-    /\b(india|kolkata|delhi|mumbai|pakistan|london|dubai|usa|us|uk|california|singapore|america|canada|foreign|international)\b|ভারত|কলকাতা|দিল্লি|আমেরিকা|বিদেশ/i.test(originalMessage);
+    /\b(india|kolkata|delhi|mumbai|pakistan|london|dubai|usa|california|singapore|america|canada|foreign|international)\b|ভারত|কলকাতা|দিল্লি|আমেরিকা|বিদেশ/i.test(originalMessage) ||
+    /\b(?:US|UK|U\.S\.|U\.K\.)\b/.test(originalMessage);
 
-  const outside = isExplicitForeignWorkplace || isAdmiraltyOrMaritime || (foreignMention && !mentionsBangladeshLoc && !mentionsTradeContext);
+  // Another country's law asked about from Bangladesh ("a US tax return", "UK visa") is still foreign law.
+  const asksForeignLaw =
+    /\b(?:US|UK|U\.S\.|U\.K\.)\s+(?:tax|taxes|visa|law|laws|court|citizenship|immigration|green\s*card|passport|IRS)\b/.test(originalMessage) ||
+    /\b(?:american|british|indian|canadian|australian|usa|uk)\s+(?:tax|taxes|visa|law|laws|court|citizenship|immigration|green\s*card|passport)\b|\b(?:IRS|green\s*card)\b/i.test(originalMessage);
+
+  const outside =
+    isExplicitForeignWorkplace || isAdmiraltyOrMaritime || asksForeignLaw || (foreignMention && !mentionsBangladeshLoc && !mentionsTradeContext);
 
   if (outside) {
     return {
@@ -995,6 +1929,43 @@ function createLegalWorkflowCore(
     };
   }
 
+  // An exact section the verified corpus does not hold: say so, and point to the official text,
+  // rather than answer about whatever nearby section retrieval found.
+  const missingSection = missingSectionRequest(originalMessage);
+  if (missingSection) {
+    const label = missingSection.kind === 'article'
+      ? (isBn ? `অনুচ্ছেদ ${missingSection.section}` : `Article ${missingSection.section}`)
+      : (isBn ? `ধারা ${missingSection.section}` : `Section ${missingSection.section}`);
+    const actName = isBn ? missingSection.actName.bn : missingSection.actName.en;
+    const text = isBn
+      ? `${actName}-এর ${label} আমাদের যাচাই-করা আইনের তালিকায় নেই। এমন ধারা হয়তো নেই, অথবা আমরা এখনো যোগ করিনি; তাই এর বিষয়ে আমরা কিছু বলতে পারছি না। পুরো আইনের সরকারি পাঠ bdlaws.minlaw.gov.bd-তে দেখুন, অথবা আপনার সমস্যাটা নিজের ভাষায় লিখুন, আমরা প্রযোজ্য ধারা খুঁজে দেব।`
+      : `${label} of the ${actName} is not in our list of checked law sections. The section may not exist, or we have not added it yet, so we cannot say what it provides. Read the full official text on bdlaws.minlaw.gov.bd, or describe your situation in your own words and we will find the sections that apply.`;
+    return {
+      schemaVersion: 1,
+      answerId: request.requestId,
+      mode,
+      status: 'unsupported',
+      groundingLevel: 'general_guidance',
+      questions: [],
+      userFacts: accumulatedFacts,
+      checklist: [],
+      explanation: [{ text, sourceIds: [] }],
+      limitations: [
+        isBn
+          ? 'MyLaws বাংলাদেশের নির্বাচিত আইনের নির্বাচিত ধারা যাচাই করে রাখে, সব আইনের সব ধারা নয়।'
+          : 'MyLaws holds selected, checked sections of selected Bangladesh laws, not every section of every law.',
+      ],
+      sourcePackVersion: SOURCE_VERSION,
+      allowedDraftOptions: [],
+      relevantProvisions: [],
+      problemSummary: {
+        identifiedIssue: isBn ? `${label} পাওয়া যায়নি` : `${label} not found`,
+        understanding: text,
+        additionalInfoNeeded: [],
+      },
+    };
+  }
+
   // Detect specific topics
   const hasWorkFacts = accumulatedFacts.some((f) => f.fieldId === 'employment' || f.fieldId === 'workplace');
   const isWork = isWorkQuestion(effectiveQuery) || hasWorkFacts;
@@ -1007,7 +1978,7 @@ function createLegalWorkflowCore(
 
   const isRights =
     !isLegalAid &&
-    (/\b(arrest|without\s+warrant|lockup|24\s+hours|48\s+hours|magistrate|remand|bail|custody|habeas|illegal\s+detention)\b/i.test(effectiveQuery) ||
+    (/\b(arrest\w*|without\s+warrant|lockup|24\s+hours|48\s+hours|magistrate|remand|bail|habeas|illegal\s+detention|detained|in\s+police\s+custody)\b/i.test(effectiveQuery) ||
     /গ্রেফতার|গ্রেপ্তার|ওয়ারেন্ট|পরোয়ানা|ওয়ারেন্ট ছাড়া|পরোয়ানা ছাড়া|লকআপ|২৪ ঘণ্টা|৪৮ ঘণ্টা|ম্যাজিস্ট্রেট|রিমান্ড|জামিন|হেবিয়াস করপাস|আটক|হাজত/u.test(effectiveQuery) ||
     candidateProvisions.some((p) => (p.id === 'const-33-arrest' || p.id === 'crpc-61' || p.id === 'crpc-46a' || p.id === 'crpc-54' || p.id === 'crpc-167a') && !/\b(jomi|land|baba|mara|property|khotian|mutation)\b/i.test(effectiveQuery) && !/জমি|বাবা|মারা|সম্পত্তি|খতিয়ান|নামজারি/u.test(effectiveQuery)));
 
@@ -1033,9 +2004,14 @@ function createLegalWorkflowCore(
 
   const isDigital =
     !isLegalAid && !isRights && !isFamily && !isLand &&
-    (/\b(cyber|hack|fb|facebook|viral|intimate|blackmail|phishing|whatsapp|leaked|pornography)\b/i.test(effectiveQuery) ||
+    (/\b(?:hack(?:ed|ing)?\s+(?:(?:my|our|his|her|the)\s+)?(?:account|id|page|profile|facebook|fb|phone|email|gmail|whatsapp|imo|instagram)|(?:account|id|page|profile|facebook|fb|email|gmail|whatsapp|imo|instagram)\s+(?:was|got|has\s+been|is|been)\s+hack(?:ed)?)\b/i.test(effectiveQuery) ||
+    /\b(cyber|hack|fb|facebook|viral|intimate|blackmail\w*|sextort\w*|phishing|whatsapp|leak(?:ed|ing)?\s+(?:(?:my|our|his|her|their)\s+)?(?:private\s+)?(?:photos?|pictures?|pics?|videos?|chats?|messages?|nudes?)|nude\w*|pornography|private\s+(?:photos?|pictures?|videos?|chobi))\b/i.test(effectiveQuery) ||
       /সাইবার|হ্যাক|ফেসবুক|ইন্টারনেট|ভাইরাল|ব্ল্যাকমেইল|পর্নোগ্রাফি|নগ্ন ছবি|অন্তরঙ্গ|ডিজিটাল প্রতারণা/u.test(effectiveQuery) ||
-      candidateProvisions.some((p) => (p.category === 'digital' || p.categories?.includes('digital')) && (p.actId?.includes('cyber') || p.actId?.includes('ict') || p.actId?.includes('pornography'))));
+      candidateProvisions.some((p) => (p.category === 'digital' || p.categories?.includes('digital')) && (p.actId?.includes('cyber') || p.actId?.includes('ict') || p.actId?.includes('pornography')))) &&
+    // The digital template is about blackmail with private images. A cyber law in the search results is not
+    // enough (audit 2026-12-21: a bKash OTP scam got "intimate photo blackmail"); other online problems
+    // are answered from the sections found.
+    CYBER_BLACKMAIL_RE.test(effectiveQuery.normalize('NFC'));
 
   const isGd = !isLegalAid && !isRights && !isDigital && !isLand && !isFamily && isGdQuestion(effectiveQuery);
 
@@ -1050,6 +2026,11 @@ function createLegalWorkflowCore(
   const harassment = harassmentRaw === 'abduction' && POLICE_TOOK_RE.test(effectiveQuery.normalize('NFC')) ? null : harassmentRaw;
   if (harassment) {
     return harassmentAbductionWorkflow(request, mode, isBn, accumulatedFacts, harassment);
+  }
+
+  // An accident at work is a compensation question (Labour Act ss.150-151A), not unpaid wages.
+  if (!isLegalAid && isWorkInjuryQuestion(effectiveQuery) && (isWork || WORKPLACE_RE.test(effectiveQuery.normalize('NFC')))) {
+    return workplaceInjuryWorkflow(request, mode, isBn, accumulatedFacts);
   }
 
   if (isWork) {
@@ -1136,7 +2117,7 @@ function createLegalWorkflowCore(
           text: isBn
             ? 'কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) অথবা জাতীয় আইনি সহায়তা হেল্পলাইনে (১৬৬৯৯) যোগাযোগ করে আপনার এলাকার এখতিয়ার যাচাই করুন।'
             : 'Contact the DIFE inspectorate or National Legal Aid (16699) to verify regional jurisdiction.',
-          sourceIds: ['labour-124a', 'constitution-27'],
+          sourceIds: ['labour-124a'],
           officeId: difeOffice.id,
         }
       );
@@ -1278,7 +2259,7 @@ function createLegalWorkflowCore(
               ? 'আপস ব্যর্থ হলে বা সহায়তা প্রয়োজন হলে জাতীয় আইনি সহায়তা হেল্পলাইনে (১৬৬৯৯) যোগাযোগ করে ইপিজেড শ্রম ট্রাইব্যুনাল সংক্রান্ত পরামর্শ নিন।'
               : 'Contact National Legal Aid (16699) for free counsel regarding the specialized EPZ Labour Tribunal.',
             officeId: nationalLegalAid.id,
-            sourceIds: ['constitution-27'],
+            sourceIds: ['legalaid-16'],
           },
         ],
         explanation: [
@@ -1363,7 +2344,7 @@ function createLegalWorkflowCore(
               ? 'বিভাগীয় আপিল নিষ্পত্তিতে বিলম্ব হলে জাতীয় আইনি সহায়তা হেল্পলাইনে (১৬৬৯৯) যোগাযোগ করে প্রশাসনিক ট্রাইব্যুনাল সংক্রান্ত পরামর্শ নিন।'
               : 'Consult National Legal Aid (16699) regarding proceedings before the Administrative Tribunal under Act VII of 1980.',
             officeId: nationalLegalAid.id,
-            sourceIds: ['constitution-27'],
+            sourceIds: ['legalaid-16'],
           },
         ],
         explanation: [
@@ -1445,7 +2426,7 @@ function createLegalWorkflowCore(
         text: isBn
           ? 'আপস ব্যর্থ হলে অথবা সরাসরি আইনি সহায়তার জন্য জাতীয় আইনি সহায়তা হেল্পলাইনে (১৬৬৯৯) যোগাযোগ করে শ্রম আদালতের প্যানেল আইনজীবীর সেবা নিন।'
           : 'If conciliation fails or for direct court assistance, call National Legal Aid (16699) for free panel attorney services at the Labour Court.',
-        sourceIds: ['constitution-27', 'constitution-31'],
+        sourceIds: ['legalaid-16'],
         officeId: nationalLegalAid.id,
       },
     ];
@@ -1548,6 +2529,32 @@ function createLegalWorkflowCore(
   // -------------------------------------------------------------
   // DOMAIN 2: CONSUMER FRAUD, EXPIRED MEDICINE & STATUTORY REMEDIES
   // -------------------------------------------------------------
+  // A landlord keeping a tenant's advance: rent law and legal-aid mediation, not a consumer refund.
+  if (!isLegalAid && !isRights && !isFamilyViolence && isRentAdvanceQuestion(effectiveQuery)) {
+    return rentAdvanceWorkflow(request, mode, isBn, accumulatedFacts);
+  }
+  // A landlord pushing a tenant out is rent law, never a land dispossession case.
+  if (!isLegalAid && !isRights && !isFamilyViolence && isTenantEvictionQuestion(effectiveQuery)) {
+    return tenantEvictionWorkflow(request, mode, isBn, accumulatedFacts);
+  }
+
+  // Money taken from a wallet or bank account is its own matter, not a consumer dispute or sextortion.
+  if (!isLegalAid && !isRights && isMfsFraudQuestion(effectiveQuery)) {
+    return mfsFraudWorkflow(request, mode, isBn, accumulatedFacts);
+  }
+
+  // Everyday street and phone problems each get their own answer (audit 2026-12-21: snatching got the
+  // assault sections, a traffic fine the threat template, harassment a telecom false-signal section).
+  if (!isLegalAid && !isRights && !isFamilyViolence && isSnatchingQuestion(effectiveQuery)) {
+    return snatchingWorkflow(request, mode, isBn, accumulatedFacts, effectiveQuery);
+  }
+  if (!isLegalAid && !isRights && isTrafficLicenceQuestion(effectiveQuery)) {
+    return trafficLicenceWorkflow(request, mode, isBn, accumulatedFacts);
+  }
+  if (!isLegalAid && !isRights && !isFamilyViolence && isOnlineHarassmentQuestion(effectiveQuery)) {
+    return onlineHarassmentWorkflow(request, mode, isBn, accumulatedFacts);
+  }
+
   if (isConsumer) {
     const isExpired = /মে(?:য়|য়)াদ\s*(?:নেই|শেষ|পার)|\bpast\s+(?:its|the)\s+(?:expiry\s+)?date\b|expiry|মেয়াদোত্তীর্ণ|মেয়াদ উত্তীর্ণ|তারিখ পার|date\s*over|expired|ঔষধ|ওষুধ|medicine|ফার্মেসি/i.test(effectiveQuery);
     const isMixingFoodHarmful = /খাদ্যে\s*মিশ্রণ|নিষিদ্ধ\s*উপাদান|রাসায়নিক\s*মেশানো|বিষাক্ত\s*উপাদান|formalin|toxic\s*chemical/i.test(effectiveQuery);
@@ -2167,7 +3174,7 @@ function createLegalWorkflowCore(
             text: isBn
               ? 'যদি তাৎক্ষণিক শারীরিক আক্রমণ বা গুরুতর বিপদের আশঙ্কা থাকে, তবে কোনো আনুষ্ঠানিকতার অপেক্ষা না করে সরাসরি জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল দিন।'
               : 'If there is immediate physical danger, call the 999 National Emergency Service without delay for police protection.',
-            sourceIds: ['constitution-31'],
+            sourceIds: [],
             officeId: policeGdOffice.id,
           },
         ];
@@ -2253,6 +3260,12 @@ function createLegalWorkflowCore(
               ? 'দণ্ডবিধি, ১৮৬০-এর ধারা ৫০৩ অনুযায়ী কাউকে শারীরিক, মানসিক, সামাজিক সুনাম বা সম্পত্তির ক্ষতির হুমকি দেওয়া অপরাধমূলক ভীতি প্রদর্শন (Criminal Intimidation)।'
               : 'Under Section 503 of the Penal Code 1860, threatening injury to person, reputation, or property constitutes criminal intimidation.',
             sourceIds: ['penal-503'],
+          },
+          {
+            text: isBn
+              ? 'ধারা ৫০৬ অনুযায়ী হুমকির শাস্তি সর্বোচ্চ ২ বছর কারাদণ্ড; তবে হত্যার বা গুরুতর জখমের হুমকি হলে সর্বোচ্চ ৭ বছর পর্যন্ত কারাদণ্ড হতে পারে।'
+              : 'Under Section 506, criminal intimidation is punishable with up to 2 years in prison; a threat to kill or cause grievous hurt can bring up to 7 years.',
+            sourceIds: ['penal-506'],
           },
           {
             text: isBn
@@ -2602,7 +3615,8 @@ function createLegalWorkflowCore(
   // DOMAIN 4: LAND & PROPERTY (Land Crime Prevention Act 2023, SRA 1877)
   // -------------------------------------------------------------
   if (isLand) {
-    const isInheritanceMutation = isInheritanceMutationQuery;
+    // Someone occupying the land is a dispossession, even on inherited land: that answer leads.
+    const isInheritanceMutation = isInheritanceMutationQuery && !isPossessionDisputeQuery;
 
     if (isInheritanceMutation) {
       return {
@@ -2916,6 +3930,11 @@ function createLegalWorkflowCore(
   // -------------------------------------------------------------
   // DOMAIN 5: FAMILY & MARRIAGE (Family Courts Act 2023, MFLO 1961)
   // -------------------------------------------------------------
+  // Divorce asked by the husband, or a question about the children, is not the wife-side dower template.
+  if (isFamily && (HUSBAND_SPEAKER_RE.test(effectiveQuery.normalize('NFC')) || CHILD_CUSTODY_RE.test(effectiveQuery.normalize('NFC')))) {
+    return divorceDowerCustodyWorkflow(request, mode, isBn, accumulatedFacts, effectiveQuery);
+  }
+
   if (isFamily) {
     return {
       schemaVersion: 1,
@@ -2998,8 +4017,8 @@ function createLegalWorkflowCore(
           ? 'পারিবারিক আদালত আইন, ২০২৩ (২০২৩ সনের ২৬ নং আইন, ধারা ৫ ও ৬) এবং মুসলিম পারিবারিক আইন অধ্যাদেশ, ১৯৬১'
           : 'Family Courts Act 2023 (Act No. 26 of 2023, Sections 5 & 6) and Muslim Family Laws Ordinance 1961',
         meaning: isBn
-          ? 'সহজ কথায়, ডিভোর্স না হলেও স্ত্রী তার প্রাপ্য দেনমোহর এবং নিয়মিত ভরণপোষণ পাওয়ার পূর্ণ অধিকারী। পারিবারিক আদালত আইন ২০২৩ (২০২৩ সনের ২৬ নং আইন)-এর ৫ ধারা অনুযায়ী দেনমোহর ও ভরণপোষণের মামলা পারিবারিক আদালতের একচ্ছত্র এখতিয়ারাধীন। এছাড়া ৬ ধারা অনুযায়ী আপনি বর্তমানে আপনার বাবার বাড়ির যে এলাকায় বসবাস করছেন, সেই এলাকার পারিবারিক আদালতেই মামলা দায়ের করতে পারবেন (স্বামীর এলাকায় যাওয়ার বাধ্যবাধকতা নেই)।'
-          : 'In plain language, even without divorce, a wife has a statutory right to her dower and monthly maintenance. Under Section 5 of the Family Courts Act 2023 (Act No. 26 of 2023), the Family Court holds exclusive jurisdiction over these matters. Under Section 6, you can file the suit in the Family Court where you currently reside with your parents, without traveling to your husband’s locality.',
+          ? 'সহজ কথায়, ডিভোর্স না হলেও স্ত্রী তার প্রাপ্য দেনমোহর এবং নিয়মিত ভরণপোষণ পাওয়ার পূর্ণ অধিকারী। পারিবারিক আদালত আইন ২০২৩ (২০২৩ সনের ২৬ নং আইন)-এর ৫ ধারা অনুযায়ী দেনমোহর ও ভরণপোষণের মামলা পারিবারিক আদালতের একচ্ছত্র এখতিয়ারাধীন। এছাড়া ৬ ধারা অনুযায়ী স্ত্রী যে এলাকায় সচরাচর বসবাস করেন (যেমন বাবার বাড়ি), সেই এলাকার পারিবারিক আদালতেই মামলা করা যায়; স্বামীর এলাকায় যেতে হয় না।'
+          : 'In plain language, even without divorce, a wife has a statutory right to her dower and monthly maintenance. Under Section 5 of the Family Courts Act 2023 (Act No. 26 of 2023), the Family Court holds exclusive jurisdiction over these matters. Under Section 6, a wife can file in the Family Court where she ordinarily lives (for example her parents’ home), without going to the husband’s area.',
         userRightsAndOptions: isBn
           ? [
               'পারিবারিক আদালত আইনের ৫ ও ৬ ধারা অনুযায়ী নিজ বসবাসের এলাকায় দেনমোহর ও ভরণপোষণের মোকদ্দমা দায়ের।',
@@ -3098,8 +4117,8 @@ function createLegalWorkflowCore(
           ? 'পর্নোগ্রাফি নিয়ন্ত্রণ আইন ২০১২ (ধারা ৮) এবং সাইবার সুরক্ষা সংস্কার ২০২৬'
           : 'Pornography Control Act 2012 (Section 8) & Cyber Protection Act 2026',
         meaning: isBn
-          ? 'সহজ কথায়, কারও ব্যক্তিগত বা গোপন ছবি ছড়িয়ে দেওয়ার ভয় দেখিয়ে টাকা বা অন্য কোনো সুবিধা আদায় করতে চাওয়া পর্নোগ্রাফি নিয়ন্ত্রণ আইনের ৮ ধারা অনুযায়ী অজামিনযোগ্য অপরাধ, যার সাজা সর্বোচ্চ ৭ বছর সশ্রম কারাদণ্ড। টাকা দিলে ব্ল্যাকমেইল সাধারণত থামে না, তাই কিছু দেবেন না। স্ক্রিনশট ও প্রোফাইল লিঙ্ক রেখে থানায় যোগাযোগ করুন; এখনই বিপদ মনে হলে ৯৯৯-এ ফোন করুন।'
-          : 'In plain language, threatening to spread someone’s private or intimate images to get money or any other benefit is a non-bailable offence under Section 8 of the Pornography Control Act 2012, punishable with up to 7 years’ rigorous imprisonment. Paying rarely stops blackmail, so do not pay. Keep screenshots and profile links and go to your police station; if you feel in danger right now, call 999.',
+          ? 'সহজ কথায়, কারও ব্যক্তিগত বা গোপন ছবি ছড়িয়ে দেওয়ার ভয় দেখিয়ে টাকা বা অন্য কোনো সুবিধা আদায় করতে চাওয়া পর্নোগ্রাফি নিয়ন্ত্রণ আইনের ধারা ৮(২) অনুযায়ী অপরাধ, যার সাজা সর্বোচ্চ ৫ বছর সশ্রম কারাদণ্ড ও ২ লক্ষ টাকা পর্যন্ত অর্থদণ্ড। টাকা দিলে ব্ল্যাকমেইল সাধারণত থামে না, তাই কিছু দেবেন না। স্ক্রিনশট ও প্রোফাইল লিঙ্ক রেখে থানায় যোগাযোগ করুন; এখনই বিপদ মনে হলে ৯৯৯-এ ফোন করুন।'
+          : 'In plain language, threatening to spread someone’s private or intimate images to get money or any other benefit is an offence under Section 8(2) of the Pornography Control Act 2012, punishable with up to 5 years’ rigorous imprisonment and a fine of up to 2 lakh Taka. Paying rarely stops blackmail, so do not pay. Keep screenshots and profile links and go to your police station; if you feel in danger right now, call 999.',
         userRightsAndOptions: isBn
           ? [
               'পর্নোগ্রাফি নিয়ন্ত্রণ আইন ২০১২-এর ধারা ৮ অনুযায়ী তাৎক্ষণিক পুলিশি হস্তক্ষেপ ও গ্রেফতারের দাবি।',
@@ -3177,6 +4196,14 @@ function createLegalWorkflowCore(
             : 'Contact National Legal Aid (16699) immediately for free state-funded legal representation and panel advocate appointment.',
           sourceIds: ['legalaid-16', 'legalaid-9'],
           officeId: nationalLegalAid.id,
+        },
+        {
+          id: 'step-rights-habeas',
+          text: isBn
+            ? 'পুলিশ যদি আটক ব্যক্তি কোথায় আছেন তা না জানায়, বা ২৪ ঘণ্টা পার হলেও ম্যাজিস্ট্রেটের সামনে না নেয়, তাহলে আইনজীবীর মাধ্যমে হাইকোর্ট বিভাগে হেবিয়াস কর্পাস রিট করে তাঁকে আদালতে হাজির করার আদেশ চাইতে পারেন (সংবিধানের অনুচ্ছেদ ১০২)।'
+            : 'If the police will not say where the person is held, or do not take them before a Magistrate within 24 hours, a lawyer can file a habeas corpus writ in the High Court Division asking that they be produced before the court (Constitution, Article 102).',
+          sourceIds: ['constitution-102-2', 'crpc-491'],
+          condition: isBn ? 'অবস্থান জানানো না হলে বা ২৪ ঘণ্টা পেরোলে' : 'If whereabouts are hidden or 24 hours pass',
         },
       ],
       explanation: [
@@ -3359,8 +4386,17 @@ function createLegalWorkflowCore(
   // DOMAIN 9: CANDIDATE-PROVISIONS-GROUNDED FALLBACK
   // -------------------------------------------------------------
   if (candidateProvisions && candidateProvisions.length > 0) {
-    const topP = candidateProvisions.find((p) => p.legalStatus !== 'repealed') || candidateProvisions[0];
-    const secondary = candidateProvisions.filter((p) => p.id !== topP.id).slice(0, 2);
+    // A section the citizen named leads the answer; otherwise the best active match does.
+    const namedSection = parseSectionRequest(originalMessage);
+    const namedProvision = namedSection ? provisionsForSection(namedSection).find((p) => p.legalStatus !== 'repealed') : undefined;
+    const topP = namedProvision || candidateProvisions.find((p) => p.legalStatus !== 'repealed') || candidateProvisions[0];
+    // Further sections only on the same subject as the main one (audit 2026-12-21: robbery and dacoity were
+    // listed under a question about cheating), and none when the citizen asked about one section.
+    const secondary = namedProvision
+      ? []
+      : candidateProvisions
+          .filter((p) => p.id !== topP.id && p.legalStatus !== 'repealed' && p.actId === topP.actId && p.primaryCategory === topP.primaryCategory)
+          .slice(0, 2);
     const topTitle = topP.title ? topP.title[isBn ? 'bn' : 'en'] : topP.id;
     const topAct = topP.act ? topP.act[isBn ? 'bn' : 'en'] : topP.actId || 'আইন';
     const topQuote = topP.quote || '';
@@ -3392,7 +4428,7 @@ function createLegalWorkflowCore(
         text: isBn
           ? 'সরকারি জাতীয় আইনি সহায়তা হেল্পলাইনে (16699) যোগাযোগ করে আপনার এলাকার প্রযোজ্য সেবা সম্পর্কে বিনামূল্যে পরামর্শ নিন।'
           : 'Contact National Legal Aid at 16699 to discover available governmental legal services in your area.',
-        sourceIds: ['constitution-27'],
+        sourceIds: [],
         officeId: nationalLegalAid.id,
       },
     ];
@@ -3401,16 +4437,8 @@ function createLegalWorkflowCore(
       isBn
         ? `${topAct} (${topP.section}) অনুযায়ী প্রযোজ্য আইনি প্রতিকার ও সুরক্ষার অধিকার।`
         : `Statutory protection under ${topAct} (${topP.section}).`,
-      ...secondary.map((sp) => {
-        const sAct = sp.act ? sp.act[isBn ? 'bn' : 'en'] : sp.actId || '';
-        const sTitle = sp.title ? sp.title[isBn ? 'bn' : 'en'] : sp.id;
-        return isBn ? `সংশ্লিষ্ট বিধান: ${sAct} (${sp.section}) — ${sTitle}` : `Related: ${sAct} (${sp.section}) — ${sTitle}`;
-      }),
       ...(forumHint
-        ? [isBn ? `আবেদন/বিচার ফোরাম: ${forumHint}` : `Competent Forum: ${forumHint}`]
-        : []),
-      ...(deadlineHint
-        ? [isBn ? `আইনি সময়সীমা: ${deadlineHint}` : `Statutory Deadline: ${deadlineHint}`]
+        ? [isBn ? `আবেদন/বিচার ফোরাম: ${forumHint}` : `Where to apply: ${forumHint}`]
         : []),
       isBn
         ? 'সরকারি জাতীয় আইনি সহায়তা সংস্থা (16699) থেকে বিনামূল্যে পরামর্শ গ্রহণের সুযোগ।'
@@ -3446,12 +4474,6 @@ function createLegalWorkflowCore(
             `${sp.act?.[isBn ? 'bn' : 'en'] || sp.actId} (${sp.section}): ${sp.title?.[isBn ? 'bn' : 'en'] || ''}`,
           sourceIds: [sp.id],
         })),
-        {
-          text: isBn
-            ? 'গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধানের অনুচ্ছেদ 31 অনুযায়ী প্রত্যেক নাগরিকের আইনানুযায়ী আচরণ পাওয়ার ও আইনের আশ্রয় লাভের অবিচ্ছেদ্য অধিকার রয়েছে।'
-            : 'Article 31 of the Constitution establishes the inalienable right of every citizen to be treated only in accordance with law.',
-          sourceIds: ['constitution-31'],
-        },
       ],
       limitations: [
         isBn
@@ -3501,23 +4523,24 @@ function createLegalWorkflowCore(
         text: isBn
           ? 'ঘটনা সম্পর্কিত মূল তারিখ, লেনদেনের প্রমাণ এবং যোগাযোগের তথ্য লিপিবদ্ধ ও সংরক্ষণ করুন।'
           : 'Record relevant transaction dates, communication logs, and supporting documents.',
-        sourceIds: ['constitution-31'],
+        sourceIds: [],
       },
       {
         id: 'step-gen-2',
         text: isBn
           ? 'জাতীয় আইনি সহায়তা হেল্পলাইনে (১৬৬৯৯) যোগাযোগ করে আপনার এলাকার প্রযোজ্য সরকারি সেবা সম্পর্কে বিনামূল্যে পরামর্শ নিন।'
           : 'Contact National Legal Aid at 16699 to discover available governmental legal services in your area.',
-        sourceIds: ['constitution-27'],
+        sourceIds: [],
         officeId: nationalLegalAid.id,
       },
     ],
+    groundingLevel: 'general_guidance',
     explanation: [
       {
         text: isBn
-          ? 'গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধানের অনুচ্ছেদ ৩১ অনুযায়ী প্রত্যেক নাগরিকের আইনানুযায়ী আচরণ পাওয়ার ও আইনের আশ্রয় লাভের অবিচ্ছেদ্য অধিকার রয়েছে।'
-          : 'Article 31 of the Constitution establishes the inalienable right of every citizen to be treated only in accordance with law.',
-        sourceIds: ['constitution-31'],
+          ? 'আপনার প্রশ্নের সাথে সরাসরি মেলে এমন কোনো ধারা আমাদের যাচাই-করা আইনের তালিকায় পাওয়া যায়নি, তাই নির্দিষ্ট আইনি উত্তর দিতে পারছি না। ঘটনাটা আরেকটু বিস্তারিত লিখলে (কী হয়েছে, কে করেছে, কোথায়) আমরা আবার খুঁজে দেখতে পারি; অথবা বিনামূল্যে পরামর্শের জন্য ১৬৬৯৯-এ ফোন করুন।'
+          : 'We did not find a section in our list of checked law that directly matches your question, so we cannot give a specific legal answer. If you describe what happened in a little more detail (what happened, who did it, where), we can search again; or call 16699 for free advice.',
+        sourceIds: [],
       },
     ],
     limitations: [
@@ -3536,18 +4559,16 @@ function createLegalWorkflowCore(
     },
     plainLanguageExplanation: {
       heading: isBn
-        ? 'সংবিধান ও আইনের সাধারণ বিধানাবলীর পর্যালোচনা'
-        : 'Constitutional & General Statutory Protections',
+        ? 'নির্দিষ্ট ধারা পাওয়া যায়নি'
+        : 'No matching law section found',
       meaning: isBn
-        ? 'সহজ কথায়, সংবিধান ও দেশের প্রচলিত আইন অনুযায়ী আপনার অধিকার সুরক্ষিত এবং আপনি যেকোনো অন্যায় বা বিরোধে সরকারি আইনি সহায়তা ও প্রতিকার লাভের পূর্ণ অধিকারী।'
-        : 'In plain language, the Constitution of Bangladesh guarantees that no action detrimental to life, liberty, or property can be taken except in accordance with law.',
+        ? 'আপনার প্রশ্নের সাথে মেলে এমন নির্দিষ্ট ধারা আমাদের যাচাই-করা তালিকায় নেই। ঘটনাটা আরেকটু বিস্তারিত লিখুন, অথবা বিনামূল্যে পরামর্শের জন্য ১৬৬৯৯-এ ফোন করুন।'
+        : 'Our list of checked law has no section that matches your question. Describe what happened in a little more detail, or call 16699 for free advice.',
       userRightsAndOptions: isBn
         ? [
-            'আইনের আশ্রয় লাভ এবং ন্যায়বিচার পাওয়ার সাংবিধানিক অধিকার।',
             'সরকারি জাতীয় আইনি সহায়তা সংস্থা (১৬৬৯৯) থেকে বিনামূল্যে পরামর্শ ও আইনজীবী সেবা গ্রহণের সুযোগ।'
           ]
         : [
-            'Constitutional entitlement to protection of law and fair treatment.',
             'Access to free government legal aid and panel attorneys via 16699.'
           ],
       whatToDoNext: isBn

@@ -65,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${anek.variable} ${hind.variable} ${cinzel.variable} ${inter.variable} ${notoSansBn.variable} ${notoSerifBn.variable}`}>
+    <html lang="bn" suppressHydrationWarning className={`${anek.variable} ${hind.variable} ${cinzel.variable} ${inter.variable} ${notoSansBn.variable} ${notoSerifBn.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
       </head>

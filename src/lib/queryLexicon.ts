@@ -165,7 +165,7 @@ const RULES: LexiconRule[] = [
   },
   {
     concept: 'workplace injury',
-    pattern: /\b(injur\w*|accident|hurt)\b.*\b(work|factory|job|site)\b|\b(work|factory)\b.*\b(injur\w*|accident)\b|kaj\s*korte\s*giye|কাজ\s*করতে\s*গিয়ে|কাজ\s*করতে\s*গিয়ে|কারখানায়.*(?:আহত|কেটে|দুর্ঘটনা)/i,
+    pattern: /\b(injur\w*|accident|hurt)\b.*\b(work|factory|job|site)\b|\b(machine|factory|work\w*|job)\b.*\b(cut\s+off|crushed|amputat\w*|lost\s+(?:a|my|his|her)\s+(?:finger|hand|arm|leg|eye))\b|\b(cut\s+off|crushed|amputat\w*|lost\s+(?:a|my|his|her)\s+(?:finger|hand|arm|leg|eye))\b.*\b(machine|factory|work\w*|job)\b|\b(work|factory)\b.*\b(injur\w*|accident)\b|kaj\s*korte\s*giye|কাজ\s*করতে\s*গিয়ে|কাজ\s*করতে\s*গিয়ে|কারখানায়.*(?:আহত|কেটে|দুর্ঘটনা)/i,
     terms: 'workplace injury accident compensation employer liability labour act 150 151',
   },
   {
@@ -327,8 +327,8 @@ const RULES: LexiconRule[] = [
   },
   {
     concept: 'snatching / robbery',
-    pattern: /\b(snatch\w*|robb\w*|mugg\w*)\b|ছিনতাই|chintai|chinta[iy]/i,
-    terms: 'robbery snatching theft extortion penal code 390 392 379',
+    pattern: /\b(snatch\w*|robb\w*|mugg\w*|knife\s*point|pulled\s+a\s+knife)\b|ছিনতাই|ছিনিয়ে|কেড়ে\s*নি|chintai|chinta[iy]/i,
+    terms: 'robbery snatching instant fear hurt penal code 390 392 law and order disruption speedy trial snatch 2 4',
   },
   {
     concept: 'kidnapping',
@@ -349,13 +349,19 @@ const RULES: LexiconRule[] = [
   // ---------------------------------------------------------------- digital
   {
     concept: 'abusive calls and messages',
-    pattern: /\b(abusive|obscene|threatening)\s+(?:sms|calls?|messages?|texts?)\b|\bkeeps\s+calling\b|গালিগালাজ|ফোন\s*করে.*(?:হুমকি|গালি|বিরক্ত)|phone\s*kore\s*gali/i,
-    terms: 'telecommunication abusive obscene call message offence telecommunication act 69 70',
+    pattern: /\b(abusive|obscene|threatening|vulgar|dirty)\s+(?:sms|calls?|messages?|texts?)\b|\bkeeps\s+(?:calling|messaging|texting)\b|\bharass\w*\b.*\b(?:facebook|messenger|whatsapp|online|messages?|inbox|phone)\b|অশ্লীল\s*(?:মেসেজ|কথা|ছবি\s*পাঠা)|(?:ফেসবুক|মেসেঞ্জার|অনলাইন|ইনবক্স|মেসেজ).*হয়রানি|হয়রানি.*(?:ফেসবুক|মেসেঞ্জার|অনলাইন|ইনবক্স|মেসেজ)|গালিগালাজ|ফোন\s*করে.*(?:হুমকি|গালি|বিরক্ত)|phone\s*kore\s*gali/i,
+    terms: 'telecommunication abusive obscene menacing call message offence telecommunication act 69 70 cyber sexual harassment 25 insulting modesty woman 509',
+  },
+  {
+    concept: 'traffic police / driving licence',
+    // A driving licence only: a firearm or trade licence is another law.
+    pattern: /\btraffic\b.*\blicen[cs]e\b|\blicen[cs]e\b.*\btraffic\b|\bdriving\s+licen[cs]e\b|\b(?:driv\w*|rid\w*)\b.{0,40}\bwithout\s+(?:a\s+)?licen[cs]e\b|ট্রাফিক.*লাইসেন্স|লাইসেন্স.*ট্রাফিক|ড্রাইভিং\s*লাইসেন্স|লাইসেন্স\s*ছাড়া\s*(?:মোটরসাইকেল|বাইক|গাড়ি|গাড়ি|সিএনজি)?\s*চালা/i,
+    terms: 'driving without valid driving license penalty road transport act 2018 section 66 traffic fine',
   },
   {
     concept: 'hacking',
     pattern: /\b(hack\w*|break\s+into\s+(?:someone'?s\s+)?(?:email|account)|account\s+(?:was\s+)?taken\s+over)\b|হ্যাক/i,
-    terms: 'hacking unauthorized access computer system account cyber protection ordinance',
+    terms: 'illegal access hacking of personal devices accounts servers unauthorized access cyber protection act 18',
   },
   {
     concept: 'fake profile / impersonation',

@@ -20,7 +20,7 @@
   --card-shadow: 0 4px 20px -2px rgba(25, 20, 15, 0.06), 0 1px 4px -1px rgba(25, 20, 15, 0.04);
 }
 
-/* A page that will switch to Bangla stays hidden until AppContext has switched it (see layout.tsx),
+/* A page that will switch to English stays hidden until AppContext has switched it (see layout.tsx),
    and is revealed after 3 s even if scripts never run. */
 html.lang-pending body {
   visibility: hidden;
@@ -1896,5 +1896,111 @@ html[lang='bn'] .text-sm { font-size: 0.9375rem; line-height: 1.7; }
   }
   .tp-draw-path {
     stroke-dashoffset: 0;
+  }
+}
+
+/* Ask composer: a soft lift and warm focus glow, and one short glow when a suggested question fills it.
+   Calm on purpose: no looping motion, and none at all for people who ask for reduced motion. */
+.composer-card {
+  box-shadow: 0 1px 2px rgba(74, 69, 62, 0.06), 0 6px 18px -10px rgba(74, 69, 62, 0.18);
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+.composer-card:hover {
+  box-shadow: 0 1px 2px rgba(74, 69, 62, 0.06), 0 10px 26px -12px rgba(74, 69, 62, 0.24);
+}
+.composer-card:focus-within {
+  border-color: rgba(130, 90, 35, 0.55);
+  box-shadow: 0 0 0 3px rgba(130, 90, 35, 0.12), 0 12px 30px -14px rgba(74, 69, 62, 0.3);
+}
+.composer-dock {
+  box-shadow: 0 10px 30px -12px rgba(74, 69, 62, 0.28);
+}
+.composer-card.composer-filled {
+  animation: composer-filled 900ms ease-out 1;
+}
+@keyframes composer-filled {
+  0% { box-shadow: 0 0 0 0 rgba(184, 134, 11, 0.4), 0 12px 30px -14px rgba(74, 69, 62, 0.3); }
+  35% { box-shadow: 0 0 0 6px rgba(184, 134, 11, 0.16), 0 12px 30px -14px rgba(74, 69, 62, 0.3); }
+  100% { box-shadow: 0 0 0 3px rgba(130, 90, 35, 0.12), 0 12px 30px -14px rgba(74, 69, 62, 0.3); }
+}
+.send-ready {
+  animation: send-ready-pop 200ms ease-out 1;
+}
+@keyframes send-ready-pop {
+  from { transform: scale(0.86); }
+  to { transform: scale(1); }
+}
+.chip-suggest {
+  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+.chip-suggest:hover {
+  transform: translateY(-1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .composer-card,
+  .chip-suggest {
+    transition: none;
+  }
+  .composer-card.composer-filled,
+  .send-ready {
+    animation: none;
+  }
+  .chip-suggest:hover {
+    transform: none;
+  }
+}
+
+/* Answer-in-progress indicator (LegalReasoningIndicator): slow, soft motion only. */
+.reasoning-in {
+  animation: reasoning-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes reasoning-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reasoning-halo {
+  animation: reasoning-halo 2.4s ease-in-out infinite;
+}
+@keyframes reasoning-halo {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.28); opacity: 0; }
+}
+.reasoning-glide {
+  animation: reasoning-glide 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes reasoning-glide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+.reasoning-spin {
+  animation: reasoning-spin 0.9s linear infinite;
+}
+@keyframes reasoning-spin {
+  to { transform: rotate(360deg); }
+}
+.reasoning-check {
+  animation: reasoning-check 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes reasoning-check {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.reasoning-detail {
+  animation: reasoning-detail 300ms ease-out both;
+}
+@keyframes reasoning-detail {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reasoning-in,
+  .reasoning-halo,
+  .reasoning-glide,
+  .reasoning-check,
+  .reasoning-detail {
+    animation: none;
+  }
+  .reasoning-spin {
+    animation-duration: 2.4s;
   }
 }

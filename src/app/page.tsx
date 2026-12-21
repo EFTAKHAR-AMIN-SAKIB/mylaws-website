@@ -35,6 +35,7 @@ import {
   ChevronRight,
   MessageSquare,
 } from 'lucide-react';
+import { CORPUS } from '@/data/corpusStats';
 
 interface TopicItem {
   id: string;
@@ -236,7 +237,7 @@ export default function HomePage() {
                   {/* Main Hero Headline */}
                   {lang === 'bn' ? (
                     <h1 className="font-anek text-3xl sm:text-5xl md:text-[3.25rem] font-extrabold text-primary-light leading-[1.28] tracking-tight">
-                      MyLaws: আইনি সমস্যার সহজ সমাধান,<br className="hidden md:inline" /> <span className="text-accent-light">নিজের ভাষায় এক ক্লিকে।</span>
+                      MyLaws: আইনি সমস্যার সহজ সমাধান,<br className="hidden md:inline" /> <span className="text-accent-light">নিজের ভাষায়, সহজ কথায়।</span>
                     </h1>
                   ) : (
                     <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.14] text-primary-light">
@@ -338,7 +339,7 @@ export default function HomePage() {
                     <span className="text-secondary-light/40">•</span>
                     <div className="flex items-center gap-1">
                       <CheckCircle2 className="h-3.5 w-3.5 text-accent-light shrink-0" />
-                      <span>{t('১০০% গোপনীয়', '100% Private')}</span>
+                      <span>{t('গোপনীয়তা আগে', 'Private by design')}</span>
                     </div>
                     <span className="text-secondary-light/40">•</span>
                     <div className="flex items-center gap-1">
@@ -383,7 +384,7 @@ export default function HomePage() {
                     {lang === 'bn' ? (
                       <>
                         আইনি সমস্যার সহজ সমাধান,<br />
-                        <span className="text-accent-light font-display">নিজের ভাষায় এক ক্লিকে।</span>
+                        <span className="text-accent-light font-display">নিজের ভাষায়, সহজ কথায়।</span>
                       </>
                     ) : (
                       <>
@@ -462,7 +463,7 @@ export default function HomePage() {
                             {/* Human Touch Center Content */}
                             <div className="text-left min-w-0">
                               <span className="block text-xs font-cinzel uppercase tracking-wider text-white/60 font-semibold truncate">
-                                {t('ব্যক্তিগত আইনি পরামর্শ', 'CONFIDENTIAL CONSULTATION')}
+                                {t('আইনি তথ্য ও করণীয়', 'LEGAL INFORMATION & NEXT STEPS')}
                               </span>
                               <span className="block text-sm sm:text-base font-bold font-anek text-white leading-snug [text-wrap:balance]">
                                 {t('আপনার সমস্যাটি খুলে বলুন', 'Tell Us What Happened')}
@@ -493,7 +494,7 @@ export default function HomePage() {
                     <span className="text-secondary-light/30">•</span>
                     <div className="flex items-center gap-1">
                       <CheckCircle2 className="h-3.5 w-3.5 text-accent-light shrink-0" />
-                      <span>{t('১০০% গোপনীয়', '100% Private')}</span>
+                      <span>{t('গোপনীয়তা আগে', 'Private by design')}</span>
                     </div>
                     <span className="text-secondary-light/30">•</span>
                     <div className="flex items-center gap-1">
@@ -616,7 +617,7 @@ export default function HomePage() {
             <div className="mt-8 sm:mt-10 text-center">
               <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full border border-border-light/80 bg-surface-cardLight text-xs text-[#5A534A] font-hind shadow-2xs">
                 <ShieldCheck className="h-4 w-4 text-accent-light shrink-0" />
-                <span>{t('বাংলাদেশ কোডের ১১৫টি আইন ও ১,৭৩৬টি যাচাইকৃত ধারা অন্তর্ভুক্ত।', 'Verified against 115 Bangladesh statutes and 1,736 provisions.')}</span>
+                <span>{t('বাংলাদেশ কোডের ' + CORPUS.actsBn + 'টি আইন ও ' + CORPUS.provisionsBn + 'টি যাচাইকৃত ধারা অন্তর্ভুক্ত।', 'Verified against ' + CORPUS.actsEn + ' Bangladesh statutes and ' + CORPUS.provisionsEn + ' provisions.')}</span>
                 <Link href="/sources" className="text-accent-light font-bold hover:underline ml-1">
                   {t('সকল আইন দেখুন →', 'Browse All Statutes →')}
                 </Link>
@@ -881,8 +882,8 @@ export default function HomePage() {
 
             <p className="text-xs sm:text-sm md:text-base text-secondary-light font-hind max-w-2xl mx-auto leading-relaxed">
               {t(
-                'বাংলাদেশ কোডের ১,৭৩৬টি যাচাইকৃত ধারা এবং সরকারি ফরম্যাট অনুযায়ী প্রস্তুত খসড়া—সম্পূর্ণ বিনামূল্যে ও ব্যক্তিগত গোপনীয়তায়। ফ্রি সাইন-ইনে প্রতিদিন ৩০টি প্রশ্ন করুন।',
-                'Verified against 1,736 Bangladesh Code sections with formal draft generation. Free, private, and up to 30 AI questions a day with quick sign-in.'
+                'বাংলাদেশ কোডের ' + CORPUS.provisionsBn + 'টি যাচাইকৃত ধারা এবং সরকারি ফরম্যাট অনুযায়ী প্রস্তুত খসড়া—সম্পূর্ণ বিনামূল্যে ও ব্যক্তিগত গোপনীয়তায়। ফ্রি সাইন-ইনে প্রতিদিন ৩০টি প্রশ্ন করুন।',
+                'Verified against ' + CORPUS.provisionsEn + ' Bangladesh Code sections with formal draft generation. Free, private, and up to 30 AI questions a day with quick sign-in.'
               )}
             </p>
 
@@ -911,7 +912,7 @@ export default function HomePage() {
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-accent-light" />
-                {t('১০০% ব্রাউজার গোপনীয়তা', '100% In-Browser Privacy')}
+                {t('ইতিহাস ডিফল্টভাবে এই ডিভাইসে', 'History stays on your device by default')}
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-accent-light" />

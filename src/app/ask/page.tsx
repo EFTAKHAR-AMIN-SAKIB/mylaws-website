@@ -84,6 +84,7 @@ import {
 } from 'lucide-react';
 import { scrollBehavior } from '@/lib/motion';
 import { extractDraftFacts } from '@/lib/draftFactExtractor';
+import { clearPendingQuestion, readPendingQuestion, savePendingQuestion } from '@/lib/pendingQuestion';
 
 export interface ChatTurn {
   id: string;
@@ -105,8 +106,15 @@ function SearchParamsBridge({ onChange }: { onChange: (params: URLSearchParams) 
 }
 
 function AskContent() {
-  const { lang, setLang, t, num, saveHistory } = useApp();
-  const { user, quota, setQuota, openAuthModal, getIdToken } = useAuth();
+  const { lang, setLang, t, num, saveHistory, setSaveHistory } = useApp();
+  const { user, loading: authLoading, quota, setQuota, openAuthModal, getIdToken } = useAuth();
+  // Set when a question is asked before Firebase has said whether anyone is signed in.
+  const askedWhileAuthLoadingRef = useRef(false);
+  const signInToAskMessage = () =>
+    t(
+      'উত্তর পেতে সাইন ইন করুন (ফ্রি, দিনে ৩০টি প্রশ্ন)। আপনার প্রশ্নটি রাখা আছে, সাইন ইন হলেই উত্তর আসবে।',
+      'Sign in to get your answer (free, 30 questions a day). Your question is kept and will be answered as soon as you sign in.'
+    );
   // null until SearchParamsBridge has read the URL; the URL effects below wait for it.
   const [searchParams, setSearchParams] = useState<URLSearchParams | null>(null);
   const router = useRouter();
@@ -119,6 +127,9 @@ function AskContent() {
     if (turn.result?.relevantProvisions) registerProvisions(turn.result.relevantProvisions);
   }
   const [input, setInput] = useState('');
+  // A short glow on the composer when a suggested question fills it, so the eye follows the text.
+  const [composerFlash, setComposerFlash] = useState(false);
+  const composerFlashTimerRef = useRef<number | null>(null);
   const [status, setStatus] = useState<AnswerStatus>('ready');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [selectedSourceId, setSelectedSourceId] = useState<string | null>(null);
@@ -561,57 +572,96 @@ function AskContent() {
     setTimeout(() => setPrivacyMessage(null), 4000);
   };
 
+  // Suggested questions: the everyday problems people bring most often, in their own words. A click
+  // only fills the box (nothing is sent), so the question can be read or edited before pressing Enter.
+  // Each one is checked to route to its own answer with the right sections.
   const exampleChips = [
     {
-      label: t('বকেয়া বেতন ও শ্রম অধিকার', 'Unpaid Wages & Labour'),
+      label: t('অনলাইনে হয়রানি', 'Online harassment'),
       query: t(
-        'আমার মালিক গত দুই মাসের বকেয়া বেতন পরিশোধ করছে না। আমি কীভাবে শ্রম আদালতের মাধ্যমে প্রতিকার পেতে পারি?',
-        'My employer has not paid my wages for the last two months. How can I seek relief under the Bangladesh Labour Act?'
+        'একজন অপরিচিত লোক ফেসবুকে প্রতিদিন আমাকে অশ্লীল মেসেজ দিয়ে হয়রানি করছে, ব্লক করলে নতুন আইডি খুলে আবার করে। আমি কী করতে পারি?',
+        'A stranger keeps sending me obscene messages on Facebook every day, and opens new accounts when I block him. What can I do?'
       ),
     },
     {
-      label: t('জমি দখল ও জাল দলিল', 'Land Grabbing & Fraud'),
+      label: t('বিকাশে প্রতারণা', 'bKash scam'),
       query: t(
-        'জাল দলিল তৈরি করে আমাদের পৈতৃক জমি দখলের চেষ্টা করা হচ্ছে। ভূমি অপরাধ প্রতিরোধ আইন ২০২৩ অনুযায়ী কীভাবে প্রতিকার পাব?',
-        'Someone created a forged deed to unlawfully occupy our land. How do I seek remedies under the Land Crime Prevention and Redress Act 2023?'
+        'একজন বিকাশ অফিসার পরিচয় দিয়ে ফোন করে আমার OTP নিয়ে নেয়, তারপর অ্যাকাউন্ট থেকে ২০,০০০ টাকা চলে গেছে। এখন কী করব?',
+        'Someone called pretending to be from bKash, got my OTP, and then 20,000 taka was taken from my account. What should I do now?'
       ),
     },
     {
-      label: t('ভোক্তা অধিকার ও প্রতারণা', 'Consumer Rights & Fraud'),
+      label: t('জমি দখল', 'Land grabbed'),
       query: t(
-        'অনলাইন শপে অগ্রিম মূল্য পরিশোধের পরও পণ্য দেয়নি। ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে কীভাবে অভিযোগ ও ক্ষতিপূরণ দাবি করব?',
-        'I paid in advance for online goods but the seller refused delivery or refund. How do I file a consumer complaint for compensation?'
+        'আমার বাবার রেখে যাওয়া জমি চাচারা জোর করে দখল করে রেখেছে, ছাড়ছে না। জমি ফেরত পেতে কী করব?',
+        'My uncles have forcibly occupied the land my late father left us and will not leave. How do we get it back?'
       ),
     },
     {
-      label: t('হুমকি ও নিরাপত্তা জিডি', 'Threats & Police GD'),
+      label: t('ছবি দিয়ে ব্ল্যাকমেইল', 'Photo blackmail'),
       query: t(
-        'অপরিচিত নম্বর থেকে আমাকে ফোনে প্রাণনাশের হুমকি দেওয়া হচ্ছে। থানায় কীভাবে নিরাপত্তা সাধারণ ডায়েরি (GD) করব?',
-        'I am receiving death threats from unknown phone numbers. How do I file a protective General Diary (GD) with the police station?'
+        'আমার প্রাক্তন আমার ব্যক্তিগত ছবি ফেসবুকে ছড়িয়ে দেওয়ার হুমকি দিয়ে টাকা চাইছে। আমি কী করব?',
+        'My ex is threatening to post my private photos on Facebook unless I pay him. What should I do?'
       ),
     },
     {
-      label: t('সাইবার হয়রানি ও ব্ল্যাকমেইল', 'Cyber Harassment'),
+      label: t('ট্রাফিক জরিমানা', 'Traffic fine'),
       query: t(
-        'আমার ছবি ব্যবহার করে ফেসবুকে ভুয়া আইডি খুলে ব্ল্যাকমেইল ও মানহানি করা হচ্ছে। সাইবার নিরাপত্তা আইনে কী আইনি পদক্ষেপ নেওয়া যায়?',
-        'Someone created a fake profile with my photos and is blackmailing me. What legal steps can I take under cyber and pornography laws?'
+        'লাইসেন্স ছাড়া মোটরসাইকেল চালানোর জন্য ট্রাফিক পুলিশ আমার কাছে ২০,০০০ টাকা চাইছে, কোনো স্লিপ বা কাগজ দিচ্ছে না। আইনে জরিমানা কত, আর এখন কী করব?',
+        'Traffic police stopped me for riding a motorbike without a licence and want 20,000 taka with no receipt. What is the legal fine and what should I do?'
       ),
     },
     {
-      label: t('পারিবারিক ভরণপোষণ ও সুরক্ষা', 'Family Maintenance & Protection'),
+      label: t('মোবাইল চুরি', 'Phone stolen'),
       query: t(
-        'পারিবারিক সহিংসতা থেকে সুরক্ষা এবং পারিবারিক আদালত আইন ২০২৩ অনুযায়ী স্ত্রী ও সন্তানের ভরণপোষণ পাওয়ার নিয়ম কী?',
-        'How can a spouse obtain protection from domestic violence and claim maintenance under the Family Courts Act 2023?'
+        'বাসে আমার মোবাইল চুরি হয়ে গেছে। থানায় জিডি কীভাবে করব, আর ফোনটা ফেরত পাওয়ার উপায় কী?',
+        'My phone was stolen on the bus. How do I file a GD, and is there a way to get the phone back?'
       ),
     },
     {
-      label: t('বিনামূল্যে সরকারি আইনি সহায়তা', 'Free Government Legal Aid'),
+      label: t('ছিনতাই', 'Mugging'),
       query: t(
-        'অসচ্ছল নাগরিক হিসেবে আদালতে বিনামূল্যে সরকারি আইনজীবী ও আইনি সহায়তা (লিগ্যাল এইড ১৬৬৯৯) পাওয়ার উপায় কী?',
-        'How can an underprivileged citizen apply for free government legal aid and representation through the national 16699 helpline?'
+        'রাতে রিকশায় যাওয়ার সময় ছিনতাইকারীরা ছুরি দেখিয়ে আমার মানিব্যাগ আর ফোন নিয়ে গেছে। মামলা করব কীভাবে?',
+        'Muggers pulled a knife and took my wallet and phone while I was on a rickshaw at night. How do I file a case?'
+      ),
+    },
+    {
+      label: t('মেরে ফেলার হুমকি', 'Death threat'),
+      query: t(
+        'এলাকার এক লোক আমাকে ফোনে আর সামনাসামনি মেরে ফেলার হুমকি দিচ্ছে। নিজের নিরাপত্তার জন্য কী করব?',
+        'A man in my area keeps threatening to kill me, on the phone and in person. What should I do to stay safe?'
+      ),
+    },
+    {
+      label: t('বকেয়া বেতন', 'Unpaid salary'),
+      query: t(
+        'আমি একটা গার্মেন্টস কারখানায় কাজ করি। মালিক ৩ মাস ধরে বেতন দিচ্ছে না। বকেয়া বেতন কীভাবে আদায় করব?',
+        'I work in a garment factory. The owner has not paid my salary for 3 months. How do I get my unpaid wages?'
+      ),
+    },
+    {
+      label: t('অর্ডারের পণ্য পাইনি', 'Order not delivered'),
+      query: t(
+        'একটা অনলাইন শপে অগ্রিম টাকা দিয়ে অর্ডার করেছি, ২ সপ্তাহেও পণ্য দেয়নি, এখন ফোনও ধরছে না। কোথায় অভিযোগ করব?',
+        'I paid in advance to an online shop, but after 2 weeks they have not delivered and do not answer the phone. Where can I complain?'
       ),
     },
   ];
+
+  const fillFromSuggestion = (query: string) => {
+    setInput(query);
+    setComposerFlash(true);
+    if (composerFlashTimerRef.current) window.clearTimeout(composerFlashTimerRef.current);
+    composerFlashTimerRef.current = window.setTimeout(() => setComposerFlash(false), 900);
+    window.setTimeout(() => {
+      const el = topInputRef.current;
+      if (!el) return;
+      el.focus();
+      el.style.height = 'auto';
+      el.style.height = `${Math.min(el.scrollHeight, 180)}px`;
+      el.setSelectionRange(query.length, query.length);
+    }, 30);
+  };
 
   const handleClearCase = () => {
     if (abortControllerRef.current) {
@@ -627,13 +677,16 @@ function AskContent() {
     try {
       sessionStorage.removeItem('mylaws_pending_draft');
     } catch {}
-    if (topInputRef.current) {
-      topInputRef.current.style.height = 'auto';
-      topInputRef.current.focus();
-    }
     if (bottomInputRef.current) {
       bottomInputRef.current.style.height = 'auto';
     }
+    window.scrollTo({ top: 0 });
+    window.setTimeout(() => {
+      if (topInputRef.current) {
+        topInputRef.current.style.height = 'auto';
+        topInputRef.current.focus();
+      }
+    }, 50);
   };
 
   const handleAsk = async (
@@ -645,10 +698,14 @@ function AskContent() {
     const questionToAsk = customMessage || input;
     if (!questionToAsk.trim()) return;
 
-    // Check user authentication first
+    // Signing in is required. The question waits in this tab (not in the URL) and is sent right after
+    // sign-in; the sign-in box opens here, so the person never leaves the page.
     const token = await getIdToken();
     if (!token) {
-      router.push(`/login?redirect=/ask&prompt=${encodeURIComponent(questionToAsk.trim())}`);
+      savePendingQuestion(questionToAsk);
+      setInput(questionToAsk.trim());
+      if (authLoading) askedWhileAuthLoadingRef.current = true;
+      else openAuthModal('login', signInToAskMessage());
       return;
     }
 
@@ -909,6 +966,24 @@ function AskContent() {
     }
   }, [chatTurns]);
 
+  // A question kept from before sign-in: send it once the person is signed in, or ask them to sign in.
+  useEffect(() => {
+    if (authLoading) return;
+    const pending = readPendingQuestion();
+    if (!pending) return;
+    if (user) {
+      clearPendingQuestion();
+      handleAsk(pending);
+    } else {
+      // Signed out: the question goes back in the box. The sign-in box opens only for a question asked
+      // on this visit, not every time the page is reloaded.
+      setInput(pending);
+      if (askedWhileAuthLoadingRef.current) openAuthModal('login', signInToAskMessage());
+    }
+    askedWhileAuthLoadingRef.current = false;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, user]);
+
   // Handle URL query parameters (?prompt=..., ?q=..., ?id=..., ?new=1, ?openHistory=1) and session restoration
   useEffect(() => {
     if (!searchParams) return;
@@ -1009,7 +1084,28 @@ function AskContent() {
 
             {/* Asking Chat Box (Down on mobile like Claude, centered on desktop - unified in one div) */}
             <div className="w-full pb-2 lg:pb-0">
-              <div className="w-full rounded-2xl sm:rounded-3xl border border-border-light bg-surface-cardLight p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-all focus-within:border-accent-light focus-within:ring-2 focus-within:ring-accent-light/30">
+              {/* Signing in is required to ask: say so before the person types, not after. */}
+              {!authLoading && !user && (
+                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-accent-light/25 bg-accent-light/5 px-3.5 py-2.5 text-xs font-hind text-primary-light" data-testid="ask-signin-notice">
+                  <span className="flex items-center gap-2 min-w-0">
+                    <UserCheck className="h-4 w-4 text-accent-light shrink-0" aria-hidden="true" />
+                    <span>
+                      {t(
+                        'প্রশ্ন করতে একটি ফ্রি অ্যাকাউন্ট লাগে। লিখে পাঠান, সাইন ইন করলেই উত্তর আসবে।',
+                        'You need a free account to ask. Type your question; it is answered as soon as you sign in.'
+                      )}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal('login')}
+                    className="tap-target shrink-0 rounded-lg bg-black px-3 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800 cursor-pointer"
+                  >
+                    {t('সাইন ইন', 'Sign in')}
+                  </button>
+                </div>
+              )}
+              <div data-testid="ask-composer" className={`composer-card w-full rounded-2xl sm:rounded-3xl border border-border-light bg-surface-cardLight p-3.5 sm:p-4 ${composerFlash ? 'composer-filled' : ''}`}>
                 <textarea
                   id="top-legal-input"
                   ref={topInputRef}
@@ -1032,25 +1128,8 @@ function AskContent() {
                   className="w-full resize-none border-none bg-transparent p-1 text-base sm:text-base text-primary-light placeholder-secondary-light/80 focus:outline-none min-h-[56px] sm:min-h-[72px] leading-relaxed"
                 />
 
-                <div className="flex items-center justify-between pt-1">
-                  <div className="flex items-center gap-2">
-                    {/* New Conversation Button */}
-                    <button
-                      type="button"
-                      onClick={handleClearCase}
-                      className="tap-target inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 text-xs font-semibold font-cinzel rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all active:scale-95 cursor-pointer shadow-2xs group"
-                      title={t('নতুন কথোপকথন শুরু করুন', 'Start New Conversation')}
-                      aria-label={t('নতুন কথোপকথন', 'New Conversation')}
-                    >
-                      <Plus className="h-3.5 w-3.5 stroke-[2.5] text-zinc-700 group-hover:text-white transition-colors" />
-                      <span>{t('নতুন কথোপকথন', 'New Conversation')}</span>
-                    </button>
-
-                    <span className="hidden md:inline text-xs text-zinc-500 font-hind">
-                      {t('Enter চাপলে উত্তর আসবে', 'Press Enter to submit')}
-                    </span>
-                  </div>
-
+                {/* Start screen: nothing to close yet, so only the send button (Enter also sends). */}
+                <div className="flex items-center justify-end pt-1">
                   <button
                     type="button"
                     disabled={status === 'submitted' || status === 'finding_sources' || !input.trim()}
@@ -1058,10 +1137,10 @@ function AskContent() {
                     className={`tap-target ml-auto h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                       status === 'submitted' || status === 'finding_sources' || !input.trim()
                         ? 'bg-zinc-100 text-zinc-400 border border-zinc-200 cursor-not-allowed'
-                        : 'bg-black text-white hover:bg-zinc-800 shadow-md hover:shadow-lg active:scale-95'
+                        : 'send-ready bg-black text-white hover:bg-zinc-800 shadow-md hover:shadow-lg active:scale-95'
                     }`}
-                    title={t('অনুসন্ধান চালান', 'Submit Inquiry')}
-                    aria-label={t('অনুসন্ধান চালান', 'Submit Inquiry')}
+                    title={t('প্রশ্ন পাঠান (Enter)', 'Send question (Enter)')}
+                    aria-label={t('প্রশ্ন পাঠান', 'Send question')}
                   >
                     {status === 'submitted' || status === 'finding_sources' ? (
                       <Loader2 className="h-4 w-4 animate-spin text-zinc-500" />
@@ -1072,29 +1151,27 @@ function AskContent() {
                 </div>
               </div>
 
-              {/* Quick Example Chips - Only on desktop to keep mobile screen completely clean and uncluttered like Claude */}
-              <div className="hidden md:flex flex-wrap items-center justify-center gap-2 mt-6 w-full max-w-2xl mx-auto px-1 py-1">
+              {/* Suggested questions: a tap puts the full question in the box; nothing is sent until Enter. */}
+              <div
+                data-testid="ask-suggestions"
+                role="group"
+                aria-label={t('সাধারণ প্রশ্ন', 'Common questions')}
+                className="no-scrollbar mt-4 sm:mt-5 flex md:flex-wrap md:justify-center gap-1.5 sm:gap-2 overflow-x-auto md:overflow-visible px-1 py-1 -mx-1"
+              >
                 {exampleChips.map((chip, idx) => (
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => {
-                      setInput(chip.query);
-                      if (topInputRef.current) {
-                        topInputRef.current.focus();
-                        topInputRef.current.style.height = 'auto';
-                      }
-                    }}
-                    className="shrink-0 text-xs px-3.5 py-1.5 rounded-full border border-border-light bg-surface-light text-secondary-light hover:border-accent-light hover:text-accent-light hover:bg-surface-cardLight transition-all cursor-pointer shadow-2xs font-hind flex items-center gap-1.5 active-press whitespace-nowrap"
+                    onClick={() => fillFromSuggestion(chip.query)}
+                    title={chip.query}
+                    className="chip-suggest shrink-0 whitespace-nowrap rounded-full border border-border-light/80 bg-transparent px-3 py-1 text-[13px] leading-6 text-secondary-light font-hind hover:border-accent-light/50 hover:bg-surface-cardLight hover:text-primary-light cursor-pointer active-press"
                   >
-                    <Sparkles className="h-3 w-3 text-accent-light/70" />
-                    <span>{chip.label}</span>
+                    {chip.label}
                   </button>
                 ))}
               </div>
 
-              {/* Discreet disclaimer below dock on desktop */}
-              <p className="text-center text-xs text-secondary-light/80 font-hind mt-2 hidden md:block">
+              <p className="hidden md:block mt-8 text-center text-[11px] text-secondary-light/60 font-hind">
                 {t(
                   'MyLaws সরকারি গেজেট ও সংবিধিবদ্ধ আইন বিশ্লেষণ করে। আদালত বা আনুষ্ঠানিক ওকালতির জন্য মূল গেজেট যাচাই করুন।',
                   'MyLaws analyzes official statutory gazettes. Verify official legal gazettes for formal court proceedings.'
@@ -2010,17 +2087,19 @@ function AskContent() {
         <div className="fixed bottom-[calc(3.85rem+env(safe-area-inset-bottom,0px))] lg:bottom-0 left-0 right-0 z-30 pointer-events-none pb-1 md:pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 bg-gradient-to-t from-bg-light/95 via-bg-light/80 to-transparent">
           <div className="max-w-3xl mx-auto px-2.5 sm:px-4 w-full pointer-events-auto">
             {/* Docked Asking Card */}
-            <div className="rounded-2xl sm:rounded-3xl border border-zinc-200/90 bg-white/95 backdrop-blur-md shadow-xl transition-all focus-within:border-accent-light focus-within:ring-2 focus-within:ring-accent-light/30 p-2 sm:p-2.5">
+            <div className="composer-card composer-dock rounded-2xl sm:rounded-3xl border border-zinc-200/90 bg-white/95 backdrop-blur-md p-2 sm:p-2.5">
               <div className="flex items-end gap-1.5 sm:gap-2">
                 {/* Quick Action: Start New Case */}
                 <button
                   type="button"
                   onClick={handleClearCase}
-                  className="h-9 w-9 rounded-full flex items-center justify-center bg-zinc-100 hover:bg-zinc-200 text-zinc-700 hover:text-black border border-zinc-200/80 transition-all shrink-0 active:scale-95 cursor-pointer shadow-2xs group"
-                  title={t('নতুন আলোচনা শুরু করুন', 'Start New Case')}
-                  aria-label="New case"
+                  data-testid="dock-new-chat"
+                  className="h-9 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full w-9 sm:w-auto sm:pl-2.5 sm:pr-3.5 bg-zinc-100 hover:bg-zinc-900 text-zinc-700 hover:text-white border border-zinc-200/80 hover:border-zinc-900 transition-all active:scale-95 cursor-pointer shadow-2xs group"
+                  title={t('এই আলোচনা বন্ধ করে নতুন চ্যাট শুরু করুন', 'Close this conversation and start a new chat')}
+                  aria-label={t('নতুন চ্যাট শুরু করুন', 'Start a new chat')}
                 >
                   <Plus className="h-4 w-4 stroke-[2.2] group-hover:rotate-90 transition-transform duration-200" />
+                  <span className="hidden sm:inline text-xs font-semibold font-hind whitespace-nowrap">{t('নতুন চ্যাট', 'New chat')}</span>
                 </button>
 
                 {/* Auto-expanding Input Area */}
@@ -2055,7 +2134,7 @@ function AskContent() {
                   className={`tap-target h-9 w-9 sm:h-9.5 sm:w-9.5 rounded-full flex items-center justify-center transition-all shrink-0 ${
                     status === 'submitted' || status === 'finding_sources' || !input.trim()
                       ? 'bg-zinc-100 text-zinc-400 border border-zinc-200 cursor-not-allowed'
-                      : 'bg-black text-white hover:bg-zinc-800 shadow-md hover:shadow-lg active:scale-95 cursor-pointer'
+                      : 'send-ready bg-black text-white hover:bg-zinc-800 shadow-md hover:shadow-lg active:scale-95 cursor-pointer'
                   }`}
                   title={t('পাঠান', 'Send')}
                   aria-label="Send message"
@@ -2071,6 +2150,15 @@ function AskContent() {
               {/* Sleek Context & Quota Row */}
               <div className="flex items-center justify-between pt-1.5 mt-1 border-t border-zinc-200/60 px-1 text-xs text-zinc-500">
                 <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleClearCase}
+                    className="sm:hidden inline-flex items-center gap-1 font-hind text-zinc-500 hover:text-black transition-colors cursor-pointer text-xs"
+                  >
+                    <Plus className="h-3 w-3" />
+                    <span>{t('নতুন চ্যাট', 'New chat')}</span>
+                  </button>
+                  <span className="sm:hidden text-border-light/60">•</span>
                   <button
                     type="button"
                     onClick={fetchHistory}
@@ -2431,8 +2519,28 @@ function AskContent() {
                     })
                   )
                 ) : (
-                  /* Cloud Sync Items */
-                  historyLoading ? (
+                  <>
+                  {/* Cloud saving is opt-in; the switch sits where the saved items are. */}
+                  <label className="flex items-start gap-2.5 p-2.5 mb-2 rounded-xl border border-border-light bg-bg-light cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="mt-0.5 h-4 w-4 accent-accent-light shrink-0"
+                      checked={saveHistory}
+                      onChange={(e) => setSaveHistory(e.target.checked)}
+                      data-testid="drawer-save-history-toggle"
+                    />
+                    <span className="text-xs font-hind leading-relaxed">
+                      <span className="block font-semibold text-primary-light">
+                        {t('নতুন প্রশ্ন আমার অ্যাকাউন্টে রাখুন', 'Save new questions to my account')}
+                      </span>
+                      <span className="block text-secondary-light">
+                        {saveHistory
+                          ? t('চালু: অন্য ডিভাইস থেকেও দেখতে পাবেন। ৯০ দিন পর নিজে থেকে মুছে যায়।', 'On: you can see them from other devices. They are deleted after 90 days.')
+                          : t('বন্ধ: নতুন প্রশ্ন শুধু এই ব্রাউজারে থাকে।', 'Off: new questions stay only in this browser.')}
+                      </span>
+                    </span>
+                  </label>
+                  {historyLoading ? (
                     <div className="py-12 flex flex-col items-center justify-center text-secondary-light text-xs gap-2">
                       <Loader2 className="h-5 w-5 animate-spin text-accent-light" />
                       <span>{t('তথ্য লোড হচ্ছে...', 'Loading cloud history...')}</span>
@@ -2520,6 +2628,8 @@ function AskContent() {
                       );
                     })
                   )
+                  }
+                  </>
                 )}
               </div>
             </div>

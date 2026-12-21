@@ -32,9 +32,46 @@ export function logEvent(level: LogLevel, event: string, fields: Record<string, 
   return line;
 }
 
-/** An error as loggable fields: its class name and, if present, an HTTP status. Never its message. */
+/**
+ * Known failure shapes, matched against an error's message and logged as a fixed code. The message
+ * itself is never logged (it can quote a prompt or a model reply); only the code is.
+ */
+const REASONS: Array<[RegExp, string]> = [
+  [/No LLM API provider key/i, 'no_provider_key'],
+  [/circuits are temporarily open/i, 'all_circuits_open'],
+  [/rejected:([a-z_]+)/i, 'rejected'],
+  [/All LLM providers failed/i, 'all_providers_failed'],
+  [/Malformed JSON/i, 'malformed_json'],
+  [/Invalid JSON structure or empty answer/i, 'empty_answer'],
+  [/timed? ?out|aborted|AbortError/i, 'timeout'],
+  [/fetch failed|ECONNRESET|ENOTFOUND|network/i, 'network'],
+];
+
+function errorReason(message: string): string | undefined {
+  for (const [re, code] of REASONS) {
+    const m = message.match(re);
+    if (!m) continue;
+    // "All LLM providers failed: [groq:x] rejected:ungrounded_claim | …" → the first rejection's category.
+    const rejected = message.match(/rejected:([a-z_]+)/i);
+    if (code === 'all_providers_failed' && rejected) return `all_rejected_${rejected[1]}`.slice(0, 60);
+    if (code === 'rejected') return `rejected_${m[1]}`.slice(0, 60);
+    return code;
+  }
+  return undefined;
+}
+
+/**
+ * An error as loggable fields: its class name, a fixed reason code when the failure is a known one,
+ * and, if present, an HTTP status. Never its message.
+ */
 export function errorFields(err: unknown): Record<string, LogValue> {
   if (!(err instanceof Error)) return { error: typeof err };
   const status = (err as { status?: unknown }).status;
-  return { error: err.name, ...(typeof status === 'number' ? { status } : {}) };
+  const category = (err as { category?: unknown }).category;
+  const reason = typeof category === 'string' ? `rejected_${category}` : errorReason(err.message || '');
+  return {
+    error: err.name,
+    ...(reason ? { reason } : {}),
+    ...(typeof status === 'number' ? { status } : {}),
+  };
 }

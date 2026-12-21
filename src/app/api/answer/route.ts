@@ -58,6 +58,9 @@ function mergeProvisions(...lists: Provision[][]): Provision[] {
   return out;
 }
 
+/** Issue types whose template checklist is kept even when a model writes the answer text. */
+const SAFETY_TEMPLATE_ISSUES = new Set(['domestic_violence', 'dowry_demand', 'unlawful_arrest_detention', 'workplace_injury']);
+
 /** Corpus provisions cited by the deterministic workflow (explanation + checklist), in citation order. */
 function collectWorkflowCitedProvisions(result: AnswerResult, alreadyRetrieved: Provision[]): Provision[] {
   const ids: string[] = [];
@@ -341,6 +344,9 @@ export async function POST(req: NextRequest) {
         },
       };
 
+      // A message about self-harm or danger now opens with care and 999, even when it names no legal matter.
+      withEmergencyStep(answerResult, originalMessage, effectiveLanguage);
+
       // The slot was taken above; store the question (synthetic test accounts never write to D1).
       await recordQuery({
         userId: verifiedUser.uid,
@@ -391,15 +397,30 @@ export async function POST(req: NextRequest) {
     // consumer-51 "selling expired medicine"). Keep them: they are real corpus records, and the model
     // must see them in its context, otherwise it can never cite the procedure the citizen needs.
     const workflowCitedProvisions = collectWorkflowCitedProvisions(workflowResult, candidateProvisions);
-    workflowResult.relevantProvisions = mergeProvisions(candidateProvisions.slice(0, 3), workflowCitedProvisions).slice(0, 5);
+    // Shown sources: the sections the answer cites. A search result is added only when the answer cites
+    // none, or when it is from the same Act as a cited one (audit 2026-12-21: a traffic-fine answer listed
+    // a tobacco section that search had ranked third).
+    const citedActs = new Set(workflowCitedProvisions.map((p) => p.actId));
+    const relatedRetrieved = workflowCitedProvisions.length === 0
+      ? candidateProvisions.slice(0, 3)
+      : candidateProvisions.slice(0, 3).filter((p) => citedActs.has(p.actId));
+    workflowResult.relevantProvisions = mergeProvisions(workflowCitedProvisions, relatedRetrieved).slice(0, 5);
 
     // 2.5 Handle Follow-up Response Generation
     if (isFollowUp) {
       applyFollowUpReply(workflowResult, request.originalMessage, effectiveLanguage, sanitizedHistory, candidateProvisions);
     }
 
+    // Safety-critical matters (violence at home, dowry, an arrest) keep the template's checked steps and
+    // statements: a model may phrase the answer, but must not drop the protection order, 109 or Art. 33
+    // (audit 2026-12-21: a model checklist for "husband beats me for dowry" said only "file a GD").
+    const issueType = workflowResult.userFacts.find((f) => f.fieldId === 'issue_type')?.value || '';
+    const keepTemplateSteps = SAFETY_TEMPLATE_ISSUES.has(issueType);
+    const templateChecklist = [...workflowResult.checklist];
+    const templateExplanation = [...workflowResult.explanation];
+
     // 3. If Meta API is configured and inquiry is concrete, attempt model-assisted verification
-    if (isMetaConfigured() && workflowResult.status !== 'clarifying') {
+    if (isMetaConfigured() && workflowResult.status !== 'clarifying' && workflowResult.status !== 'unsupported' && !workflowResult.isOutOfScope) {
       try {
         // Top retrieval hits first, then the procedure provisions the workflow cites (bounded to keep
         // the prompt small). Every id here is a real corpus record, so grounding stays as strict as before.
@@ -505,7 +526,11 @@ export async function POST(req: NextRequest) {
           }
 
           // Dynamically reflect model-tailored issue title & understanding
-          if (metaRes.issueTitle && metaRes.issueTitle.trim().length > 0) {
+          // A title too short for the language check may still be in the other language; keep ours then.
+          const titleBn = (metaRes.issueTitle?.match(/[\u0980-\u09FF]/g) || []).length;
+          const titleLatin = (metaRes.issueTitle?.match(/[A-Za-z]/g) || []).length;
+          const titleWrongLanguage = effectiveLanguage === 'en' ? titleBn > titleLatin : titleBn === 0;
+          if (metaRes.issueTitle && metaRes.issueTitle.trim().length > 0 && !titleWrongLanguage) {
             if (!workflowResult.problemSummary) {
               workflowResult.problemSummary = {
                 identifiedIssue: metaRes.issueTitle.trim(),
@@ -528,6 +553,14 @@ export async function POST(req: NextRequest) {
               workflowResult.problemSummary.understanding = metaRes.understanding.trim();
             }
           }
+        }
+
+        if (keepTemplateSteps && !workflowResult.isFollowUp) {
+          workflowResult.checklist = templateChecklist;
+          const modelClaims = workflowResult.explanation.filter(
+            (c) => !templateExplanation.some((t) => t.text === c.text)
+          );
+          workflowResult.explanation = [...modelClaims.slice(0, 1), ...templateExplanation];
         }
 
         // If the model extracted any facts that the user hadn't provided yet, attach them as inferred facts
