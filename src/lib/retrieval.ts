@@ -15,11 +15,13 @@ import {
   isPensionOrFundQuery,
   isExamOffenceQuery,
   isPrimarySchoolQuery,
+  isChildCustodyQuery,
   passportDetails,
   passportNoticeAnswersDetails,
   passportSectionAnswersDetails,
   sectionAnswersDetails,
 } from './queryLexicon';
+import { isPoliceRefusalText } from './followup';
 
 const stop = new Set(
   'a an the i my me we our you your he his she her it its to for of is are was were be been in on at and or but with from can could would should what how do does did about tell please have has had not law laws bangladesh legal rights know want help need am this that which explain'.split(' ')
@@ -1094,8 +1096,9 @@ export function searchVariant(text: string): string {
     res += ' extortion penal code 384';
   }
 
-  // Arrest, Detention, Remand & 24h Magistrate Rule
-  if (/\b(arrest|arrested|jail|police\s*dhorse|hajat|remand|reman|custody|confession|detain)\b|গ্রেপ্তার|গ্রেফতার|আটক|আটকে|থানায়|থানায়|জেরা|হাজত|রিমান্ড|হেফাজতে/i.test(text)) {
+  // Arrest, Detention, Remand & 24h Magistrate Rule. Not for "custody of my son" after a divorce (a family
+  // question) or "the police station won't take my case" (recording an FIR, CrPC 154).
+  if (!isChildCustodyQuery(text) && !isPoliceRefusalText(text) && /\b(arrest|arrested|jail|police\s*dhorse|hajat|remand|reman|custody|confession|detain)\b|গ্রেপ্তার|গ্রেফতার|আটক|আটকে|থানায়|থানায়|জেরা|হাজত|রিমান্ড|হেফাজতে/i.test(text)) {
     res += ' crpc 54 crpc 61 crpc 167 constitution 33 35 24 hours magistrate';
   }
 

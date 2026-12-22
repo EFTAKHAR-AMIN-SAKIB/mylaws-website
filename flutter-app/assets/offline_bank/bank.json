@@ -1,7 +1,7 @@
 {
  "schema": "mylaws-offline-bank/1",
  "corpusVersion": "2026.12.06-tier14-official-text-pass5",
- "corpusHash": "6ef9cb0189761ac65454c8300bbfc9b09f94389fb0c0c931a8d563cb236647ea",
+ "corpusHash": "b43777688a88aa9f7823debf39a893fae6658b207f1dbce1e375f59878ab8ed2",
  "reviewStatus": "pending human review",
  "notes": [
   "Verified offline answers written by the online pipeline (model + every validator, or its rule-based fallback), rechecked against the corpus with the grounding and meaning checks, partly hand-checked by the developer. Not reviewed by a lawyer: docs/offline_bank_review.csv is the list for that review.",
@@ -365,23 +365,6 @@
       "কারখানা কর্তৃপক্ষকে লিখিতভাবে দুর্ঘটনার বিষয়টি জানান",
       "প্রয়োজনে শ্রম পরিদপ্তর (DIFE)-এর হেল্পলাইন 16104 নম্বরে যোগাযোগ করুন",
       "মালিক ক্ষতিপূরণ না দিলে শ্রম আদালতে মামলা করুন"
-     ],
-     "sourceIds": [
-      "labour-150",
-      "labour-151"
-     ],
-     "origin": "online_meta",
-     "handChecked": false,
-     "humanReview": "pending human review"
-    },
-    "en": {
-     "understanding": "You were injured while working at your factory and are looking for ways to get compensation.",
-     "answer": "Yes, you can get compensation if you were injured by an accident arising out of and in the course of your employment. Section 150 of the Labour Act 2006 says that your employer must pay you compensation if the injury disables you for more than 3 days. Under amended schedules, workplace accidental death requires a minimum of 200,000 taka and permanent total disability requires at least 250,000 taka. However, employers are not liable if the injury was caused by intoxication or intentional violation of safety rules. If you need free legal help, you can call the government legal aid helpline at 16699.",
-     "checklist": [
-      "Get immediate medical treatment at a government hospital and keep all prescriptions and injury reports.",
-      "Inform your factory management in writing about the workplace accident and your injuries.",
-      "Contact the Department of Inspection for Factories and Establishments (DIFE) helpline at 16104 for assistance.",
-      "Call the free government legal aid helpline at 16699 if your employer refuses to pay compensation."
      ],
      "sourceIds": [
       "labour-150",

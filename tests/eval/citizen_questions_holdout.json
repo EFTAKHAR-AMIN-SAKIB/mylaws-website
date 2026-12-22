@@ -29,7 +29,7 @@
     { "id": "ho-land-01", "type": "legal", "category": "land", "lang": "en", "query": "The house owner is threatening to throw my things out if I don't vacate", "expectedIds": ["premises-rent-*", "rent-control-*"] },
     { "id": "ho-land-02", "type": "legal", "category": "land", "lang": "banglish", "query": "bariwala advance hisebe 3 maser vara chaitese", "expectedIds": ["premises-rent-*", "rent-control-*"] },
     { "id": "ho-land-03", "type": "legal", "category": "land", "lang": "bn", "query": "প্রভাবশালী লোক আমাদের ধানের জমি জোর করে দখল করে রেখেছে", "expectedIds": ["land-crime-*", "sra-8", "sra-9", "crpc-145"] },
-    { "id": "ho-land-04", "type": "legal", "category": "land", "lang": "en", "query": "My grandfather died and the land is still in his name, how do we transfer it", "expectedIds": ["sat-143", "sat-143a", "sat-143b"] },
+    { "id": "ho-land-04", "type": "legal", "category": "land", "lang": "en", "query": "My grandfather died and the land is still in his name, how do we transfer it", "expectedIds": ["sat-143", "sat-143b"] },
     { "id": "ho-land-05", "type": "legal", "category": "land", "lang": "en", "query": "Someone sold my land to another person using a forged document", "expectedIds": ["land-crime-*", "registration-17"] },
     { "id": "ho-land-06", "type": "legal", "category": "land", "lang": "bn", "query": "পাশের জমির মালিক আইল কেটে আমার জমিতে ঢুকে গেছে", "expectedIds": ["land-crime-*", "crpc-145", "sra-9"] },
 

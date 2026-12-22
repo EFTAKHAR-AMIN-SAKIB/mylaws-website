@@ -70,6 +70,20 @@ export function isPrimarySchoolQuery(text: string): boolean {
   return PRIMARY_SCHOOL.test(text.normalize('NFC'));
 }
 
+/**
+ * Custody of a child after separation or divorce (Guardians and Wards Act 1890), not police custody, so the word
+ * "custody" in such a question does not pull in the arrest and detention sections.
+ */
+export const CHILD_CUSTODY =
+  /\bcustody\s+of\s+(?:the\s+|my\s+|our\s+|his\s+|her\s+)?(?:child|children|kids?|son|daughter|baby)\b|\b(?:child|children's|child's|son's|daughter's)\s+custody\b|সন্তানের\s*হেফাজত|বাচ্চার\s*(?:হেফাজত|কাস্টডি)|(?:সন্তান|বাচ্চা)\s*কার\s*কাছে/i;
+const POLICE_WORD = /\b(?:police|thana|arrest\w*|remand|jail|hajat)\b|পুলিশ|থানা|গ্রেপ্তার|গ্রেফতার|রিমান্ড|হাজত/i;
+
+/** The question is about who keeps a child, and names no police or arrest. */
+export function isChildCustodyQuery(text: string): boolean {
+  const nfc = text.normalize('NFC');
+  return CHILD_CUSTODY.test(nfc) && !POLICE_WORD.test(nfc);
+}
+
 /** The query is about Education Board certificates/records (not exam-leak offences). */
 export function isEducationBoardQuery(text: string): boolean {
   const nfc = text.normalize('NFC');
