@@ -110,6 +110,18 @@ const DECEASED_ASSETS =
 /** Pension, provident fund and gratuity are paid under their own rules, not by a succession certificate. */
 const NOT_SUCCESSION_MONEY = /\b(?:pension|provident\s*fund|gratuity)\b|পেনশন|প্রভিডেন্ট|ভবিষ্য\s*তহবিল|আনুতোষিক/i;
 
+/**
+ * Wave 2.4: a public servant's pension, family pension, gratuity, PRL or provident fund (Public Service Act 2018,
+ * Pensions Act 1871, Provident Funds Act 1925). "suspension" does not match (word boundary).
+ */
+export const PENSION_OR_FUND =
+  /\b(?:pension\w*|provident\s*fund|gpf|gratuity|prl|retire(?:ment|d)?\s*benefits?)\b|পেনশন|প্রভিডেন্ট|ভবিষ্য\s*তহবিল|জিপিএফ|আনুতোষিক|গ্র্যাচুইটি|অবসর\s*সুবিধা|অবসর\s*ভাতা|পিআরএল|অবসর-?\s*উত্তর\s*ছুটি/i;
+
+/** Wave 2.4: the question is about a pension, gratuity, PRL or provident fund. */
+export function isPensionOrFundQuery(text: string): boolean {
+  return PENSION_OR_FUND.test(text.normalize('NFC'));
+}
+
 /** The question is about someone who has died (used next to a money or asset word). */
 const DECEASED =
   /\b(?:died|dead|deceased|late|passed\s+away|death|mara\s*(?:gech\w*|gese\w*|jan|jay|gelo)|mrit\w*|morhum)\b|মারা\s*(?:গেছ|গেল|যান|যা(?:\u09DF|\u09AF\u09BC)|গি(?:\u09DF|\u09AF\u09BC))|মৃত|প্র(?:\u09DF|\u09AF\u09BC)াত|মরহুম|মৃত্যুর\s*পর/i;

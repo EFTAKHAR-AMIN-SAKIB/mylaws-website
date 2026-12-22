@@ -11,13 +11,14 @@
     "Wave 1.5 (2026-12-14): Intermediate and Secondary Education Ordinance 1961 (ss.1-2, 3-3A, 18, 39), 2021 Amendment Act (s.2 / s.18(2A)), and proc_board_certificate_correction are in the corpus; board_certificate_correction rises 0/5 -> 5/5 Top-3 (overall Top-3 214 -> 219, Top-5 223 -> 228, cited 141 -> 146) with zero regressions.",
     "Wave 1.6 (2026-12-14): proc_cross_document_mismatch (no new provisions; legal basis nid-ec-correction-documents FAQ 9/22, nid-8, birth-death-15, edu-board-1961-18, passport-dip-citizens-charter) and the cross-document mismatch lexicon are in place; cross_document_mismatch rises 0/5 -> 5/5 Top-3 (overall Top-3 219 -> 224, Top-5 228 -> 233, cited 146 -> 151) with zero regressions across all 69 topics.",
     "Wave 1.1 completion (2026-12-22): the Birth and Death Registration Rules 2018 (act_bdr_rules_2018, rules 3, 9–13, 15, 21, 22; converted from the Bijoy gazette PDF) are in the corpus. A rule is an expected source only where the question asks what it answers: rule 9 for le-a-birth_registration-01 (documents), rule 11 for le-m-death_registration-01 (where to apply) and -03 (late death registration). The Rules' own sub-questions (lost certificate, abroad, double registration, missing parent details) are tested in tests/wave1_bdr_rules_2018.test.ts.",
-    "Wave 2.2 (2026-12-22): courtfees-sch1-11 (Court-fees Act Sch. I Art. 11) and proc_succession_certificate; the succession-certificate lexicon keeps these questions off land mutation. succession_certificate rises 3/5 -> 4/5 Top-3 (overall Top-3 224 -> 225, Top-5 233 -> 234) with zero regressions. overallCitedHits is left at the recorded 151: on this machine both HEAD and this change measure 139-141, so the recorded figure came from other conditions (not gated; to be re-measured by the owner)."
+    "Wave 2.2 (2026-12-22): courtfees-sch1-11 (Court-fees Act Sch. I Art. 11) and proc_succession_certificate; the succession-certificate lexicon keeps these questions off land mutation. succession_certificate rises 3/5 -> 4/5 Top-3 (overall Top-3 224 -> 225, Top-5 233 -> 234) with zero regressions. overallCitedHits is left at the recorded 151: on this machine both HEAD and this change measure 139-141, so the recorded figure came from other conditions (not gated; to be re-measured by the owner).",
+    "Wave 2.4 (2026-12-22): pension_nominee_claims now has law in the corpus (Public Service Act 2018 ss.26, 50, 51; Administrative Tribunals Act s.4; Pensions Act 1871; Provident Funds Act 1925; Bank Company Act s.103), so its five cases carry expectedIds. Q1 and Q4 (how to apply for a family pension) still lack the claim forms and papers: the Pension Simplification Order 2020 is an image-only scan; the expected ids are the statutory basis and the remedy."
   ],
   "baseline": {
     "measuredOn": "2026-12-22",
     "corpusVersion": "2026.12.06-tier14-official-text-pass5",
-    "overallTop3Hits": 225,
-    "overallTop5Hits": 234,
+    "overallTop3Hits": 230,
+    "overallTop5Hits": 239,
     "overallCitedHits": 151,
     "topicTop3Hits": {
       "adoption_guardianship_route": 0,
@@ -73,7 +74,7 @@
       "organ_donation_blood": 0,
       "parents_maintenance": 4,
       "passport_services": 5,
-      "pension_nominee_claims": 0,
+      "pension_nominee_claims": 5,
       "private_clinics_doctor_misconduct": 5,
       "private_universities": 0,
       "probation_first_offenders": 0,
@@ -4435,8 +4436,11 @@
       "topic": "pension_nominee_claims",
       "lang": "bn",
       "query": "অবসরপ্রাপ্ত সরকারি কর্মচারী মারা যাওয়ার পর তার বিধবা স্ত্রী ও সন্তানরা পারিবারিক পেনশনের জন্য কীভাবে আবেদন করবেন?",
-      "expectedIds": [],
-      "corpusGap": "Wave 2.4: Public Servants (Retirement) Act 1974, family pension procedure & bank nominee claim rules"
+      "expectedIds": [
+        "psa-50",
+        "admin-trib-4",
+        "psa-26"
+      ]
     },
     {
       "id": "le-m-pension_nominee_claims-02",
@@ -4446,8 +4450,9 @@
       "topic": "pension_nominee_claims",
       "lang": "bn",
       "query": "ব্যাংক অ্যাকাউন্ট বা সঞ্চয়পত্রে যাকে নমিনি করা হয়েছে, সেই টাকা কি শুধু নমিনির নাকি সব উত্তরাধিকারীর মধ্যে ভাগ হবে?",
-      "expectedIds": [],
-      "corpusGap": "Wave 2.4: Public Servants (Retirement) Act 1974, family pension procedure & bank nominee claim rules"
+      "expectedIds": [
+        "bank-103"
+      ]
     },
     {
       "id": "le-m-pension_nominee_claims-03",
@@ -4457,8 +4462,11 @@
       "topic": "pension_nominee_claims",
       "lang": "banglish",
       "query": "baba sorkari chakri theke retire korar por pension file atke thakle kothay obhijog korbo?",
-      "expectedIds": [],
-      "corpusGap": "Wave 2.4: Public Servants (Retirement) Act 1974, family pension procedure & bank nominee claim rules"
+      "expectedIds": [
+        "psa-26",
+        "psa-50",
+        "admin-trib-4"
+      ]
     },
     {
       "id": "le-m-pension_nominee_claims-04",
@@ -4468,8 +4476,10 @@
       "topic": "pension_nominee_claims",
       "lang": "en",
       "query": "How does a surviving spouse claim family pension and gratuity after the death of a retired government employee in Bangladesh?",
-      "expectedIds": [],
-      "corpusGap": "Wave 2.4: Public Servants (Retirement) Act 1974, family pension procedure & bank nominee claim rules"
+      "expectedIds": [
+        "psa-50",
+        "admin-trib-4"
+      ]
     },
     {
       "id": "le-m-pension_nominee_claims-05",
@@ -4479,8 +4489,9 @@
       "topic": "pension_nominee_claims",
       "lang": "en",
       "query": "Does a bank deposit nominee become the absolute owner of the money, or do they hold it as trustee for the legal heirs?",
-      "expectedIds": [],
-      "corpusGap": "Wave 2.4: Public Servants (Retirement) Act 1974, family pension procedure & bank nominee claim rules"
+      "expectedIds": [
+        "bank-103"
+      ]
     },
     {
       "id": "le-m-old_age_allowance-01",

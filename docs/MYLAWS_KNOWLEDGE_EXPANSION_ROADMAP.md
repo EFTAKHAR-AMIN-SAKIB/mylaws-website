@@ -325,7 +325,7 @@ topic or no procedure) · **❌ missing** (no law in the corpus).
 | Muslim inheritance shares | 🟡 | Shariat Act 1937 (2), MFLO s.4 | A faraid calculator with sourced shares (see 10.2) |
 | Hindu inheritance | 🟡 | Hindu Women's Property Act 1937 (2) | Explain Dayabhaga position with sources |
 | Wills | 🟡 | Succession Act | Probate procedure |
-| Pension and nominee claims | ❌ | — | Public Servants (Retirement) Act 1974; pension procedure; bank nominee rules |
+| Pension and nominee claims | 🟡 | Public Service Act 2018 ss.23, 26, 43, 44, 47, 50, 51 (the Retirement Act 1974 is repealed); Administrative Tribunals Act s.4 (pension rights, 6 months); Pensions Act 1871 ss.4, 5, 6, 11, 12; Provident Funds Act 1925 ss.2–5 (dependants, nominee); bank nominee (Bank Company Act s.103); `proc_government_pension_claim` (2026-12-22) | Pension and family-pension forms and papers: BLOCKED (Pension Simplification Order 2020 is an image-only scan; CAFO site unreachable); savings-certificate nominee rules; draft; offline topic |
 | Old-age allowance | ❌ | — | Programme rules (policy, not statute; mark as such) |
 
 ---
@@ -565,7 +565,26 @@ template adds `constitution-27/31` citations to every identity-topic answer when
   `draft_context_test.dart`.
 - [ ] 2.3 Muslim inheritance shares as structured data with sources; Hindu inheritance explanation.
 - [ ] 2.4 Pension, provident fund and bank nominee claims.
+  **Partly done 2026-12-22.** The roadmap's Public Servants (Retirement) Act 1974 is listed as
+  [Repealed] on bdlaws (act-460); retirement and benefits are now in the Public Service Act 2018.
+  `scripts/ingest_wave2_pension.mjs` reads each section from bdlaws (key phrases asserted) and adds
+  `act_pensions_1871`, `act_provident_funds_1925` and 14 `auto_checked` provisions: `psa-23`, `-26`,
+  `-44`, `-47`, `-51`; `pensions-1871-4`, `-5`, `-6`, `-11`, `-12`; `provident-funds-1925-2` … `-5`.
+  `proc_government_pension_claim`: when retirement comes, PRL, the s.50(2) duty to dispose in time,
+  s.51 holds, the s.26 remedy and appeal, the Administrative Tribunal (6 months; 2 months' silence
+  counts as refusal) and Appellate Tribunal, protection from attachment, and provident fund after
+  death (dependants, the nominee's exclusive right, 5,000 taka limit). Documents and fees are left
+  empty: the Finance Division's Pension Simplification Order 2020 (forms and papers) is a 19 MB
+  image-only scan, and the CAFO family-pension page did not connect; both are in `blockedSources`.
+  Not added: the Post Office National Savings Certificates Ordinance 1944 (old Post Office
+  certificates only, and it works through the 1873 Savings Banks Act). Retrieval: `isPensionOrFundQuery`
+  keeps pension, gratuity, PRL and provident fund questions off land mutation and the family court.
+  Still open: the draft (a s.26 remedy application is possible from the statute), the papers, and the
+  offline topic. Tests: `tests/wave2_pension.test.ts`.
 - [ ] 2.5 Offline topics: death registration, warish certificate, succession certificate, pension claim.
+  **Needs the owner (2026-12-22):** offline answers are written by the online pipeline
+  (`tests/eval/offline_bank_generate.test.ts`, model calls) and enter the bank only after a hand-check,
+  so this step needs API use and a human review.
   (Death registration done in wave 1.2, 2026-12-14.)
 
 ### Wave 3: education, health and local services

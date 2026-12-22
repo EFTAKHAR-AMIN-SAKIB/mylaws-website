@@ -12,6 +12,7 @@ import {
   noticeAnswersDetails,
   isCivilRegistrationDetailAct,
   isSuccessionCertificateQuery,
+  isPensionOrFundQuery,
   passportDetails,
   passportNoticeAnswersDetails,
   passportSectionAnswersDetails,
@@ -928,8 +929,17 @@ export function searchVariant(text: string): string {
   // Wave 2.2: a succession certificate, or a deceased person's bank money / savings certificates / shares, is a
   // court matter under the Succession Act 1925 Part X, not a land mutation (unless land is named too).
   const asksSuccessionCertificate = isSuccessionCertificateQuery(text) && !namesLandTitle;
+  // Wave 2.4: a pension, gratuity, PRL or provident fund is paid under the Public Service Act 2018, the Pensions Act
+  // 1871 and the Provident Funds Act 1925, not by land mutation (a death in the question does not make it one).
+  const asksPensionOrFund = isPensionOrFundQuery(text) && !namesLandTitle;
   if (asksSuccessionCertificate) {
     res += ' succession certificate act 1925 district judge debts securities petition 370 371 372 214';
+  } else if (asksPensionOrFund) {
+    res += ' public service act 2018 pension retirement benefits 50 51 26 administrative tribunal 4';
+    if (/\b(?:provident\s*fund|gpf|nominee)\b|প্রভিডেন্ট|ভবিষ্য\s*তহবিল|জিপিএফ|নমিনি/i.test(text)) {
+      res += ' provident funds act 1925 nominee dependant 3 4 5';
+    }
+    if (/\b(?:attach\w*|seiz\w*|creditors?|krok)\b|ক্রোক|জব্দ|পাওনাদার|বন্ধক/i.test(text)) res += ' pensions act 1871 11 12 attachment';
   } else if (namesHeirship || (namesDemise && (namesEstate || !(isCivilReg || isDeathThreat)))) {
     res += ' land mutation succession act 1925 warish inheritance khatian partition deed ac land sra 8';
   }
@@ -977,7 +987,8 @@ export function searchVariant(text: string): string {
   const familyChildOnly =
     isCivilReg &&
     !/\b(talaq|talak|denmohor|mohorana|dower|khorposh|bhoronposhon|maintenance|joutuk|dowry|hefazot|custody)\b|তালাক|দেনমোহর|মোহরানা|খোরপোশ|ভরণপোষণ|যৌতুক|হেফাজত|অভিভাবকত্ব/i.test(text);
-  if (!familyChildOnly && /\b(talaq|talak|denmohor|mohorana|dower|khorposh|bhoronposhon|maintenance|joutuk|dowry|shami|bou|boubhat|shontan|hefazot|custody|child)\b|তালাক|দেনমোহর|মোহরানা|খোরপোশ|ভরণপোষণ|যৌতুক|সন্তান|হেফাজত|অভিভাবকত্ব|পারিবারিক\s*সুরক্ষা|বসবাসের\s*অধিকার|সুরক্ষা\s*আদেশ/i.test(text)) {
+  // A family pension ("পারিবারিক পেনশন") for a widow and children is a pension question, not a family dispute.
+  if (!familyChildOnly && !asksPensionOrFund && /\b(talaq|talak|denmohor|mohorana|dower|khorposh|bhoronposhon|maintenance|joutuk|dowry|shami|bou|boubhat|shontan|hefazot|custody|child)\b|তালাক|দেনমোহর|মোহরানা|খোরপোশ|ভরণপোষণ|যৌতুক|সন্তান|হেফাজত|অভিভাবকত্ব|পারিবারিক\s*সুরক্ষা|বসবাসের\s*অধিকার|সুরক্ষা\s*আদেশ/i.test(text)) {
     res += ' family court muslim family domestic violence 14 15 30 dowry 2018 maintenance custody guardians';
     if (/\b(dower|deferred\s*dower|mohorana|denmohor)\b|দেনমোহর|মোহরানা/i.test(text)) {
       res += ' mflo 10 4 5 13 dower family court';

@@ -2305,5 +2305,44 @@
       "en": "Official gazette PDF published by the Office of the Registrar General, Birth and Death Registration (orgbdr.gov.bd). The PDF is typed in Bijoy (SutonnyMJ); its text was converted to Unicode with scripts/extract_bijoy_pdf.mjs (docs/official_sources/converted/bdr_rules_2018.txt, retrieved 2026-12-22) and checked against the rendered gazette pages. Rule 26 repeals the Birth and Death Registration Rules, 2017. Check orgbdr.gov.bd for later amendments; the ORGBDR domestic fee page (2026) still matches the rule 21 table.",
       "bn": "জন্ম ও মৃত্যু নিবন্ধন রেজিস্ট্রার জেনারেলের কার্যালয়ের (orgbdr.gov.bd) প্রকাশিত গেজেট PDF। PDF-টি বিজয় (SutonnyMJ) ফন্টে লেখা; scripts/extract_bijoy_pdf.mjs দিয়ে ইউনিকোডে রূপান্তর করে (docs/official_sources/converted/bdr_rules_2018.txt, সংগ্রহ 2026-12-22) গেজেটের পাতার সঙ্গে মিলিয়ে দেখা হয়েছে। বিধি ২৬ জন্ম ও মৃত্যু নিবন্ধন বিধিমালা, ২০১৭ রহিত করেছে। পরবর্তী সংশোধনের জন্য orgbdr.gov.bd দেখুন; ২০২৬ সালের ORGBDR দেশীয় ফি পাতা এখনো বিধি ২১-এর টেবিলের সঙ্গে মেলে।"
     }
+  },
+  {
+    "id": "act_pensions_1871",
+    "name": {
+      "en": "The Pensions Act, 1871",
+      "bn": "পেনশন আইন, ১৮৭১"
+    },
+    "actNumber": "Act XXIII of 1871",
+    "year": 1871,
+    "categories": [
+      "work",
+      "rights"
+    ],
+    "officialUrl": "https://bdlaws.minlaw.gov.bd/act-23.html",
+    "legalStatus": "active",
+    "notes": {
+      "en": "Pensions and grants by Government: no civil suit about such a pension except as the Act provides (s.4); claims go to the Deputy Commissioner or another authorized officer (s.5), and a civil court takes a claim only on that officer's certificate (s.6); a Government pension cannot be attached for a creditor (s.11), and assigning it in advance is void (s.12).",
+      "bn": "সরকারি পেনশন ও অনুদান: আইনে বলা ক্ষেত্র ছাড়া পেনশন নিয়ে দেওয়ানি মামলা চলে না (ধারা ৪); দাবি যায় ডেপুটি কমিশনার বা ক্ষমতাপ্রাপ্ত কর্মকর্তার কাছে (ধারা ৫), তাঁর সনদ পেলে তবেই দেওয়ানি আদালত দাবি শোনে (ধারা ৬); সরকারি পেনশন পাওনাদারের জন্য ক্রোক করা যায় না (ধারা ১১) এবং আগাম হস্তান্তর বাতিল (ধারা ১২)।"
+    }
+  },
+  {
+    "id": "act_provident_funds_1925",
+    "name": {
+      "en": "The Provident Funds Act, 1925",
+      "bn": "ভবিষ্য তহবিল আইন, ১৯২৫"
+    },
+    "actNumber": "Act XIX of 1925",
+    "year": 1925,
+    "categories": [
+      "work",
+      "family",
+      "rights"
+    ],
+    "officialUrl": "https://bdlaws.minlaw.gov.bd/act-136.html",
+    "legalStatus": "active",
+    "notes": {
+      "en": "Government and Railway Provident Funds: who is a dependant (s.2(c)); compulsory deposits cannot be attached, and on death the sum payable to a dependant vests in the dependant free of debts (s.3); to whom the officer pays after a death, incl. a nominee without a succession certificate up to 5,000 taka (s.4); a nominee takes to the exclusion of all others (s.5).",
+      "bn": "সরকারি ও রেলওয়ে ভবিষ্য তহবিল: পোষ্য কারা (ধারা ২(গ)); বাধ্যতামূলক জমা ক্রোক করা যায় না, আর মৃত্যুর পর পোষ্যের প্রাপ্য টাকা ঋণমুক্তভাবে পোষ্যের হয় (ধারা ৩); মৃত্যুর পর কর্মকর্তা কাকে টাকা দেবেন, ৫,০০০ টাকা পর্যন্ত সাকসেশন সার্টিফিকেট ছাড়া নমিনিকে (ধারা ৪); নমিনি অন্য সবাইকে বাদ দিয়ে টাকা পান (ধারা ৫)।"
+    }
   }
 ]

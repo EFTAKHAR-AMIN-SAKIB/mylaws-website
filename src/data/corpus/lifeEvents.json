@@ -1778,14 +1778,32 @@
             "en": "Pension and nominee claims",
             "bn": "পেনশন ও নমিনি দাবি"
           },
-          "actIds": [],
-          "procedureIds": [],
+          "actIds": [
+            "act_public_service_2018",
+            "act_admin_tribunal_1980",
+            "act_pensions_1871",
+            "act_provident_funds_1925",
+            "act_bank_company_1991"
+          ],
+          "procedureIds": [
+            "proc_government_pension_claim"
+          ],
           "offlineTopicIds": [],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 2,
-          "need": "Public Servants (Retirement) Act 1974; pension procedure; bank nominee rules; draft"
+          "need": "Partly done (2026-12-22): Public Service Act 2018 ss.23, 26, 43, 44, 47, 50, 51 (the Retirement Act 1974 is repealed), Administrative Tribunals Act s.4, Pensions Act 1871, Provident Funds Act 1925, bank nominee (Bank Company Act s.103); proc_government_pension_claim. BLOCKED: pension and family-pension forms and papers (Pension Simplification Order 2020 is an image-only scan; CAFO site unreachable). Still open: draft, offline topic.",
+          "provisionIds": [
+            "psa-50",
+            "psa-51",
+            "psa-26",
+            "admin-trib-4",
+            "pensions-1871-11",
+            "provident-funds-1925-4",
+            "provident-funds-1925-5",
+            "bank-103"
+          ]
         },
         {
           "id": "old_age_allowance",
