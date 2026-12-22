@@ -12,13 +12,14 @@
     "Wave 1.6 (2026-12-14): proc_cross_document_mismatch (no new provisions; legal basis nid-ec-correction-documents FAQ 9/22, nid-8, birth-death-15, edu-board-1961-18, passport-dip-citizens-charter) and the cross-document mismatch lexicon are in place; cross_document_mismatch rises 0/5 -> 5/5 Top-3 (overall Top-3 219 -> 224, Top-5 228 -> 233, cited 146 -> 151) with zero regressions across all 69 topics.",
     "Wave 1.1 completion (2026-12-22): the Birth and Death Registration Rules 2018 (act_bdr_rules_2018, rules 3, 9–13, 15, 21, 22; converted from the Bijoy gazette PDF) are in the corpus. A rule is an expected source only where the question asks what it answers: rule 9 for le-a-birth_registration-01 (documents), rule 11 for le-m-death_registration-01 (where to apply) and -03 (late death registration). The Rules' own sub-questions (lost certificate, abroad, double registration, missing parent details) are tested in tests/wave1_bdr_rules_2018.test.ts.",
     "Wave 2.2 (2026-12-22): courtfees-sch1-11 (Court-fees Act Sch. I Art. 11) and proc_succession_certificate; the succession-certificate lexicon keeps these questions off land mutation. succession_certificate rises 3/5 -> 4/5 Top-3 (overall Top-3 224 -> 225, Top-5 233 -> 234) with zero regressions. overallCitedHits is left at the recorded 151: on this machine both HEAD and this change measure 139-141, so the recorded figure came from other conditions (not gated; to be re-measured by the owner).",
-    "Wave 2.4 (2026-12-22): pension_nominee_claims now has law in the corpus (Public Service Act 2018 ss.26, 50, 51; Administrative Tribunals Act s.4; Pensions Act 1871; Provident Funds Act 1925; Bank Company Act s.103), so its five cases carry expectedIds. Q1 and Q4 (how to apply for a family pension) still lack the claim forms and papers: the Pension Simplification Order 2020 is an image-only scan; the expected ids are the statutory basis and the remedy."
+    "Wave 2.4 (2026-12-22): pension_nominee_claims now has law in the corpus (Public Service Act 2018 ss.26, 50, 51; Administrative Tribunals Act s.4; Pensions Act 1871; Provident Funds Act 1925; Bank Company Act s.103), so its five cases carry expectedIds. Q1 and Q4 (how to apply for a family pension) still lack the claim forms and papers: the Pension Simplification Order 2020 is an image-only scan; the expected ids are the statutory basis and the remedy.",
+    "Wave 3.1 (2026-12-22): compulsory_primary_education, exam_malpractice and private_universities now have law in the corpus (Primary Education (Compulsory) Act 1990; Public Examinations (Offences) Act 1980 as amended by Act 100 of 2026; Private University Act 2010), so their 15 cases carry expectedIds."
   ],
   "baseline": {
     "measuredOn": "2026-12-22",
     "corpusVersion": "2026.12.06-tier14-official-text-pass5",
-    "overallTop3Hits": 230,
-    "overallTop5Hits": 239,
+    "overallTop3Hits": 245,
+    "overallTop5Hits": 254,
     "overallCitedHits": 151,
     "topicTop3Hits": {
       "adoption_guardianship_route": 0,
@@ -38,7 +39,7 @@
       "christian_special_marriage": 5,
       "citizenship_dual": 0,
       "civil_procedure": 5,
-      "compulsory_primary_education": 0,
+      "compulsory_primary_education": 5,
       "consumer_food_drugs_standards": 5,
       "court_fees": 5,
       "cross_document_mismatch": 5,
@@ -51,7 +52,7 @@
       "elections_voting": 0,
       "environment_noise": 4,
       "evidence_law": 5,
-      "exam_malpractice": 0,
+      "exam_malpractice": 5,
       "flats_apartments_developers": 4,
       "fundamental_rights_writs": 5,
       "gd_fir_arrest_bail_remand_torture": 5,
@@ -76,7 +77,7 @@
       "passport_services": 5,
       "pension_nominee_claims": 5,
       "private_clinics_doctor_misconduct": 5,
-      "private_universities": 0,
+      "private_universities": 5,
       "probation_first_offenders": 0,
       "renting_tenancy": 5,
       "road_accidents": 3,
@@ -942,8 +943,10 @@
       "topic": "compulsory_primary_education",
       "lang": "bn",
       "query": "সরকারি প্রাথমিক বিদ্যালয়ে বাচ্চাকে ভর্তি না নিলে কোথায় অভিযোগ করা যায়?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Primary Education (Compulsory) Act 1990"
+      "expectedIds": [
+        "primary-edu-1990-5",
+        "primary-edu-1990-3"
+      ]
     },
     {
       "id": "le-c-compulsory_primary_education-02",
@@ -953,8 +956,10 @@
       "topic": "compulsory_primary_education",
       "lang": "bn",
       "query": "বাধ্যতামূলক প্রাথমিক শিক্ষা আইনে কত বছর বয়সের শিশুদের স্কুলে পাঠানো বাধ্যতামূলক?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Primary Education (Compulsory) Act 1990"
+      "expectedIds": [
+        "primary-edu-1990-2",
+        "primary-edu-1990-3"
+      ]
     },
     {
       "id": "le-c-compulsory_primary_education-03",
@@ -964,8 +969,10 @@
       "topic": "compulsory_primary_education",
       "lang": "banglish",
       "query": "sorkari primary school e bacha vorti nite oshikriti janale ki korbo?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Primary Education (Compulsory) Act 1990"
+      "expectedIds": [
+        "primary-edu-1990-5",
+        "primary-edu-1990-3"
+      ]
     },
     {
       "id": "le-c-compulsory_primary_education-04",
@@ -975,8 +982,10 @@
       "topic": "compulsory_primary_education",
       "lang": "en",
       "query": "Can a government primary school refuse admission to a child living in its catchment area in Bangladesh?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Primary Education (Compulsory) Act 1990"
+      "expectedIds": [
+        "primary-edu-1990-3",
+        "primary-edu-1990-5"
+      ]
     },
     {
       "id": "le-c-compulsory_primary_education-05",
@@ -986,8 +995,11 @@
       "topic": "compulsory_primary_education",
       "lang": "en",
       "query": "What does Bangladesh law say about compulsory primary education for children?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Primary Education (Compulsory) Act 1990"
+      "expectedIds": [
+        "primary-edu-1990-3",
+        "primary-edu-1990-2",
+        "constitution-17"
+      ]
     },
     {
       "id": "le-c-exam_malpractice-01",
@@ -997,8 +1009,10 @@
       "topic": "exam_malpractice",
       "lang": "bn",
       "query": "পাবলিক পরীক্ষার প্রশ্নপত্র ফাঁস করলে বা অন্যের বদলে প্রক্সি পরীক্ষা দিলে আইনে কী শাস্তি আছে?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Public Examinations (Crimes) Act 1980"
+      "expectedIds": [
+        "public-exams-1980-4",
+        "public-exams-1980-3"
+      ]
     },
     {
       "id": "le-c-exam_malpractice-02",
@@ -1008,8 +1022,11 @@
       "topic": "exam_malpractice",
       "lang": "bn",
       "query": "বোর্ড পরীক্ষায় নকল সরবরাহ বা ভুয়া প্রবেশপত্র ব্যবহার করলে কোন আইনে বিচার হয়?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Public Examinations (Crimes) Act 1980"
+      "expectedIds": [
+        "public-exams-1980-9",
+        "public-exams-1980-3",
+        "public-exams-1980-14"
+      ]
     },
     {
       "id": "le-c-exam_malpractice-03",
@@ -1019,8 +1036,9 @@
       "topic": "exam_malpractice",
       "lang": "banglish",
       "query": "ssc ba hsc porikkhay proshno fash korle koto bochor jel hote pare?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Public Examinations (Crimes) Act 1980"
+      "expectedIds": [
+        "public-exams-1980-4"
+      ]
     },
     {
       "id": "le-c-exam_malpractice-04",
@@ -1030,8 +1048,9 @@
       "topic": "exam_malpractice",
       "lang": "en",
       "query": "What is the criminal penalty for leaking public examination question papers in Bangladesh?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Public Examinations (Crimes) Act 1980"
+      "expectedIds": [
+        "public-exams-1980-4"
+      ]
     },
     {
       "id": "le-c-exam_malpractice-05",
@@ -1041,8 +1060,9 @@
       "topic": "exam_malpractice",
       "lang": "en",
       "query": "What happens under the Public Examinations Crimes law if someone impersonates a candidate in a board exam?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Public Examinations (Crimes) Act 1980"
+      "expectedIds": [
+        "public-exams-1980-3"
+      ]
     },
     {
       "id": "le-c-private_universities-01",
@@ -1052,8 +1072,11 @@
       "topic": "private_universities",
       "lang": "bn",
       "query": "বেসরকারি বিশ্ববিদ্যালয় হঠাৎ সেমিস্টার ফি বাড়িয়ে দিলে বা সনদ আটকে রাখলে ইউজিসিতে অভিযোগ করা যায় কি?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Private University Act 2010"
+      "expectedIds": [
+        "private-univ-2010-48",
+        "private-univ-2010-42",
+        "private-univ-2010-46"
+      ]
     },
     {
       "id": "le-c-private_universities-02",
@@ -1063,8 +1086,10 @@
       "topic": "private_universities",
       "lang": "bn",
       "query": "অনুমোদনহীন আউটার ক্যাম্পাসে বেসরকারি বিশ্ববিদ্যালয় ভর্তি নিলে তা কি বৈধ?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Private University Act 2010"
+      "expectedIds": [
+        "private-univ-2010-13",
+        "private-univ-2010-3"
+      ]
     },
     {
       "id": "le-c-private_universities-03",
@@ -1074,8 +1099,11 @@
       "topic": "private_universities",
       "lang": "banglish",
       "query": "private university original certificate dite extra taka chaile ugc te kivabe complain korbo?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Private University Act 2010"
+      "expectedIds": [
+        "private-univ-2010-48",
+        "private-univ-2010-42",
+        "private-univ-2010-46"
+      ]
     },
     {
       "id": "le-c-private_universities-04",
@@ -1085,8 +1113,9 @@
       "topic": "private_universities",
       "lang": "en",
       "query": "Are private universities in Bangladesh legally required to reserve tuition waivers for freedom fighters and poor meritorious students?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Private University Act 2010"
+      "expectedIds": [
+        "private-univ-2010-9"
+      ]
     },
     {
       "id": "le-c-private_universities-05",
@@ -1096,8 +1125,11 @@
       "topic": "private_universities",
       "lang": "en",
       "query": "Where can students complain if a private university operates an unapproved program or withholds transcripts?",
-      "expectedIds": [],
-      "corpusGap": "Wave 3.1: Private University Act 2010"
+      "expectedIds": [
+        "private-univ-2010-48",
+        "private-univ-2010-35",
+        "private-univ-2010-46"
+      ]
     },
     {
       "id": "le-c-campus_ragging_harassment-01",

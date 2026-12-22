@@ -43,7 +43,32 @@ const EXPLICIT_CIVIL_RECORD =
 export const EDUCATION_BOARD_QUERY =
   /\b(?:jsc|jdc|ssc|hsc|dakhil|alim|bise|education\s*boards?|board\s*(?:certificates?|exam\w*|results?|mark\s*sheets?|admit\s*cards?|registration\s*cards?)|mark\s*sheets?|admit\s*cards?)\b|জেএসসি|জেডিসি|এসএসসি|এইচএসসি|দাখিল\s*(?:পরীক্ষা|সনদ|সার্টিফিকেট|মার্কশিট|বোর্ড|ও\s*আলিম)|আলিম\s*(?:পরীক্ষা|সনদ|সার্টিফিকেট|মার্কশিট|বোর্ড)|শিক্ষা\s*বোর্ড|বোর্ড\s*(?:সনদ|সার্টিফিকেট|পরীক্ষা|মার্কশিট|অ্যাডমিট|এডমিট)|মার্কশিট|অ্যাডমিট\s*কার্ড|এডমিট\s*কার্ড/i;
 
-const EXAM_MALPRACTICE_EXCLUSION = /প্রশ্ন\s*ফাঁস|নকল\s*করা|\b(?:question\s*leak|proshno\s*fash|cheating\s+in\s+exam)\b/i;
+/**
+ * Wave 3.1: an offence under the Public Examinations (Offences) Act 1980: question leaks, copying or supplying
+ * answers, proxies, fake admit cards, unfair means. "নকল" alone also means a certified copy, so it counts only next
+ * to an exam or supply word.
+ */
+export const EXAM_OFFENCE =
+  /\b(?:question\s*(?:papers?\s*)?leak\w*|leak\w*\s+(?:the\s+|of\s+(?:the\s+)?)?(?:public\s+)?(?:exam\w*\s+)?question|proshno\s*fash\w*|cheat\w*\s+(?:in|on|at|during)\s+(?:the\s+|a\s+)?(?:board\s+|public\s+)?exam\w*|impersonat\w*|personation|proxy|unfair\s+means|public\s+examinations?\s*\(?(?:offences|crimes)|nokol\s*(?:kora|kore|korle|dile|supply|deoa)|fake\s+admit\s*cards?|(?:fake|forged|false|jal|vuya|bhuya)\s+(?:academic\s+)?(?:certificates?|degrees?|mark\s*sheets?|diplomas?))\b|(?:জাল|ভু(?:\u09DF|\u09AF\u09BC)া)\s*(?:একাডেমিক\s*|শিক্ষা\s*)?(?:সনদ|সার্টিফিকেট|মার্কশিট|ডিগ্রি)|প্রশ্ন(?:পত্র)?\s*ফাঁস|পরীক্ষা(?:\u09DF|\u09AF\u09BC)?\s*নকল|নকল\s*(?:করা|করে|করলে|সরবরাহ|দেও(?:\u09DF|\u09AF\u09BC)া|দিলে)|প্রক্সি|অন্যের\s*(?:হ(?:\u09DF|\u09AF\u09BC)ে|বদলে|নামে)\s*পরীক্ষা|ভু(?:\u09DF|\u09AF\u09BC)া\s*(?:প্রবেশপত্র|এডমিট|অ্যাডমিট|পরীক্ষার্থী)|অসদুপা(?:\u09DF|\u09AF\u09BC)|পাবলিক\s*পরীক্ষা\s*\(?অপরাধ/i;
+
+/** Wave 3.1: the question is about an examination offence (leak, copying, proxy, fake admit card). */
+export function isExamOffenceQuery(text: string): boolean {
+  return EXAM_OFFENCE.test(text.normalize('NFC'));
+}
+
+const EXAM_MALPRACTICE_EXCLUSION = EXAM_OFFENCE;
+
+/**
+ * Wave 3.1: compulsory primary education and admission to a primary school (Primary Education (Compulsory) Act
+ * 1990), so "child" in such a question does not send it to the family court.
+ */
+export const PRIMARY_SCHOOL =
+  /\b(?:primary\s*(?:schools?|education)|school\s*admission|catchment\s*area|compulsory\s*(?:primary\s*)?education|school\s*e\s*vorti)\b|প্রাথমিক\s*(?:বিদ্যাল(?:\u09DF|\u09AF\u09BC)|শিক্ষা|স্কুল)|(?:বিদ্যাল(?:\u09DF|\u09AF\u09BC)ে|স্কুলে)\s*(?:ভর্তি|পাঠানো)/i;
+
+/** Wave 3.1: the question is about compulsory primary education or primary-school admission. */
+export function isPrimarySchoolQuery(text: string): boolean {
+  return PRIMARY_SCHOOL.test(text.normalize('NFC'));
+}
 
 /** The query is about Education Board certificates/records (not exam-leak offences). */
 export function isEducationBoardQuery(text: string): boolean {

@@ -13,6 +13,8 @@ import {
   isCivilRegistrationDetailAct,
   isSuccessionCertificateQuery,
   isPensionOrFundQuery,
+  isExamOffenceQuery,
+  isPrimarySchoolQuery,
   passportDetails,
   passportNoticeAnswersDetails,
   passportSectionAnswersDetails,
@@ -988,7 +990,17 @@ export function searchVariant(text: string): string {
     isCivilReg &&
     !/\b(talaq|talak|denmohor|mohorana|dower|khorposh|bhoronposhon|maintenance|joutuk|dowry|hefazot|custody)\b|তালাক|দেনমোহর|মোহরানা|খোরপোশ|ভরণপোষণ|যৌতুক|হেফাজত|অভিভাবকত্ব/i.test(text);
   // A family pension ("পারিবারিক পেনশন") for a widow and children is a pension question, not a family dispute.
-  if (!familyChildOnly && !asksPensionOrFund && /\b(talaq|talak|denmohor|mohorana|dower|khorposh|bhoronposhon|maintenance|joutuk|dowry|shami|bou|boubhat|shontan|hefazot|custody|child)\b|তালাক|দেনমোহর|মোহরানা|খোরপোশ|ভরণপোষণ|যৌতুক|সন্তান|হেফাজত|অভিভাবকত্ব|পারিবারিক\s*সুরক্ষা|বসবাসের\s*অধিকার|সুরক্ষা\s*আদেশ/i.test(text)) {
+  // Wave 3.1: a child's admission to a primary school is an education question, not a family dispute.
+  const asksPrimarySchool = isPrimarySchoolQuery(text);
+  if (asksPrimarySchool) res += ' primary education compulsory act 1990 3 5 committee admission guardian child 6 10';
+  // Wave 3.1: each examination offence points at its own section of the Public Examinations (Offences) Act 1980.
+  if (isExamOffenceQuery(text)) {
+    if (/\b(?:leak\w*|proshno\s*fash\w*)\b|ফাঁস/i.test(text)) res += ' question paper leak disclose publish distribute before examination 4';
+    if (/\b(?:impersonat\w*|personation|proxy|fake\s+admit\s*cards?)\b|প্রক্সি|অন্যের\s*(?:হ(?:\u09DF|\u09AF\u09BC)ে|বদলে|নামে)|প্রবেশপত্র|এডমিট|অ্যাডমিট/i.test(text.normalize('NFC'))) res += ' personation examinee another name 3';
+    if (/\b(?:fake|forged|false|jal|vuya|bhuya)\s+(?:academic\s+)?(?:certificates?|degrees?|mark\s*sheets?|diplomas?)\b|জাল|ভু(?:\u09DF|\u09AF\u09BC)া\s*(?:সনদ|সার্টিফিকেট|মার্কশিট|ডিগ্রি)/i.test(text.normalize('NFC'))) res += ' false mark sheet certificate degree 6';
+    if (/\b(?:nokol|cheat\w*|supply\w*|help\w*|unfair\s+means)\b|নকল|অসদুপা(?:\u09DF|\u09AF\u09BC)/i.test(text.normalize('NFC'))) res += ' helping examinees supplying answer 9';
+  }
+  if (!familyChildOnly && !asksPensionOrFund && !asksPrimarySchool && /\b(talaq|talak|denmohor|mohorana|dower|khorposh|bhoronposhon|maintenance|joutuk|dowry|shami|bou|boubhat|shontan|hefazot|custody|child)\b|তালাক|দেনমোহর|মোহরানা|খোরপোশ|ভরণপোষণ|যৌতুক|সন্তান|হেফাজত|অভিভাবকত্ব|পারিবারিক\s*সুরক্ষা|বসবাসের\s*অধিকার|সুরক্ষা\s*আদেশ/i.test(text)) {
     res += ' family court muslim family domestic violence 14 15 30 dowry 2018 maintenance custody guardians';
     if (/\b(dower|deferred\s*dower|mohorana|denmohor)\b|দেনমোহর|মোহরানা/i.test(text)) {
       res += ' mflo 10 4 5 13 dower family court';

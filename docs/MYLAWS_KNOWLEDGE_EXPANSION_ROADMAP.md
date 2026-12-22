@@ -221,9 +221,9 @@ topic or no procedure) · **❌ missing** (no law in the corpus).
 |---|---|---|---|
 | **Board certificate correction (name, parents' names, date of birth)** | ✅ | Intermediate and Secondary Education Ordinance 1961 (ss.1–2, 3–3A, 18, 39) + 2021 Amendment Act (s.18(2A)); `proc_board_certificate_correction` (statutory basis); offline topic `board_certificate_correction`; drafts `board_certificate_correction` & `affidavit_name_correction` (web + app); screenshot regression test (2026-12-14) | Dhaka Education Board Name & Age Correction rules/notice (documents, EIIN filing, affidavit/newspaper rules, DOB time limit) and Sonali Sheba Fee Schedule: BLOCKED, manual PDF drop; other general/Madrasah/Technical boards may differ |
 | Lost certificate / duplicate | 🟡 | Intermediate and Secondary Education Ordinance 1961 (ss.18, 39) statutory authority (2026-12-14) | Board duplicate certificate regulations (GD, newspaper notice, Sonali Sheba fees) and `proc_board_certificate_duplicate`: BLOCKED, manual PDF drop |
-| Compulsory primary education, admission | ❌ | — | Primary Education (Compulsory) Act 1990 |
-| Exam malpractice | ❌ | — | Public Examinations (Crimes) Act 1980 |
-| Private universities, fees | ❌ | — | Private University Act 2010 |
+| Compulsory primary education, admission | 🟡 | Primary Education (Compulsory) Act 1990 ss.2–7 (age 6–10, gazette-notified areas, ward committee, 200-taka fines); Constitution art.17 (2026-12-22) | Which areas are notified (gazette); the Upazila Primary Education Office complaint route; offline topic |
+| Exam malpractice | 🟡 | Public Examinations (Offences) Act 1980 ss.2–14, as amended by Act 100 of 2026 (16 July 2026: new ss.3A, 5A, 9A, 10A, 12A, 13A, 13B; s.14 replaced; maximum in ss.4, 6, 8 cut to five years) (2026-12-22) | Board rules on expulsion and re-scrutiny; offline topic |
+| Private universities, fees | 🟡 | Private University Act 2010 ss.3, 4, 9, 13, 35, 40, 42, 46, 48, 49; `proc_private_university_complaint` (UGC inquiry within 60 days) (2026-12-22) | The UGC's own complaint channel (not verified); offline topic |
 | Ragging, harassment on campus | 🟡 | Sexual-harassment guidelines 2009 | Penal Code sections, institutional complaint procedure |
 
 ### D. Work and livelihood
@@ -589,7 +589,22 @@ template adds `constitution-27/31` citations to every identity-topic answer when
 
 ### Wave 3: education, health and local services
 
-- [ ] 3.1 Primary Education (Compulsory) Act 1990; Public Examinations (Crimes) Act 1980; Private University Act 2010.
+- [x] 3.1 Primary Education (Compulsory) Act 1990; Public Examinations (Crimes) Act 1980; Private University Act 2010.
+  **Done 2026-12-22** (offline topics stay with 2.5). `scripts/ingest_wave3_education.mjs` reads each section from
+  bdlaws (key phrases asserted) and adds `act_primary_education_1990` (Act 27 of 1990), `act_public_exams_1980`
+  (the bdlaws title is the Public Examinations (**Offences**) Act, 1980; Act XLII of 1980) and
+  `act_private_university_2010` (Act 35 of 2010), with 36 `auto_checked` provisions: `primary-edu-1990-2` … `-7`;
+  `public-exams-1980-2` … `-14` incl. 3a, 5a, 9a, 10a, 12a, 13a, 13b; `private-univ-2010-3`, `-4`, `-9`, `-13`, `-35`,
+  `-40`, `-42`, `-46`, `-48`, `-49`. bdlaws shows the 1980 Act as amended by the Public Examinations (Offences)
+  (Amendment) Act, 2026 (Act 100 of 2026, 16 July 2026), which **lowered** the maximum for question leaks (s.4, 10 → 5
+  years), false certificates (s.6, 7 → 5) and answer-script substitution (s.8, 10 → 5); the amended sections carry
+  effectiveDate 2026-07-16. The Primary Education Act applies only in gazette-notified areas, and its cautions say so.
+  New `proc_private_university_complaint` (s.48: an aggrieved person's application, UGC inquiry within 60 days;
+  documents and fees empty; the UGC's own complaint channel recorded as not verified). Retrieval: `isExamOffenceQuery`
+  keeps leaks, copying, proxies, fake admit cards and fake certificates off the board-correction route and points
+  each at its section; `isPrimarySchoolQuery` keeps admission questions off the family court; the UGC procedure is
+  offered only when a university is named, and the pension procedure only with a pension or retirement word.
+  Tests: `tests/wave3_education.test.ts`.
 - [ ] 3.2 Mental Health Act 2018; organ and blood acts; medical negligence route.
 - [ ] 3.3 Local government certificates: character, citizenship, income, trade licence, holding tax.
 - [ ] 3.4 Social safety net and disability allowance procedures (mark as policy where not statute).

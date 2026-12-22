@@ -14,6 +14,7 @@ import {
   crossDocumentGloss,
   educationBoardGloss,
   isCrossDocumentMismatch,
+  isExamOffenceQuery,
   nidGloss,
   passportGloss,
 } from './queryLexicon';
@@ -54,9 +55,16 @@ export function retrieveProcedures(
   // Wave 1.6: the cross-document procedure rests on the same provisions as the single-document ones, so it is
   // offered only for a mismatch question (and then first); a plain NID or birth-certificate correction keeps its own.
   const mismatch = isCrossDocumentMismatch(query);
+  // Wave 3.1: a question leak or proxy in an SSC/HSC exam is a crime, not a certificate correction.
+  const examOffence = isExamOffenceQuery(query);
   const scored: Array<{ p: Procedure; score: number }> = [];
   for (const p of pool) {
     if (p.topic === 'cross_document_mismatch' && !mismatch) continue;
+    if (p.topic === 'board_certificate_correction' && examOffence) continue;
+    // A school or board mark sheet is not a private-university matter: that procedure needs the university named.
+    // The pension procedure needs a pension or retirement word ("freedom fighter" alone also matches the retirement age).
+    if (p.topic === 'pension_nominee_claims' && !/pension|retire|\bprl\b|gratuity|provident|\bgpf\b|nominee|পেনশন|অবসর|পিআরএল|আনুতোষিক|ভবিষ্য\s*তহবিল|প্রভিডেন্ট|জিপিএফ|নমিনি/i.test(query)) continue;
+    if (p.topic === 'private_universities' && !/universit|varsity|\bugc\b|campus|বিশ্ববিদ্যাল|ইউজিসি|মঞ্জুরী\s*কমিশন|ক্যাম্পাস/i.test(query)) continue;
     const basis = p.legalBasis.filter((id) => rank.has(id));
     if (basis.length === 0) continue;
     // Higher-ranked provisions weigh more (rank 0 -> 1, rank 4 -> 0.2).

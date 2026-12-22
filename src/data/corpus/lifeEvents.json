@@ -393,14 +393,23 @@
             "en": "Compulsory primary education, admission",
             "bn": "বাধ্যতামূলক প্রাথমিক শিক্ষা ও ভর্তি"
           },
-          "actIds": [],
+          "actIds": [
+            "act_primary_education_1990"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": false,
           "targetWave": 3,
-          "need": "Primary Education (Compulsory) Act 1990"
+          "need": "Partly done (2026-12-22): Primary Education (Compulsory) Act 1990 ss.2-7 (age 6-10, gazette-notified areas, ward committee, 200-taka fines) and Constitution art.17. Still open: which areas are notified (gazette), the Upazila Primary Education Office complaint route, offline topic.",
+          "provisionIds": [
+            "primary-edu-1990-2",
+            "primary-edu-1990-3",
+            "primary-edu-1990-5",
+            "primary-edu-1990-6",
+            "constitution-17"
+          ]
         },
         {
           "id": "exam_malpractice",
@@ -408,14 +417,23 @@
             "en": "Exam malpractice",
             "bn": "পাবলিক পরীক্ষায় অপরাধ ও অসদুপায়"
           },
-          "actIds": [],
+          "actIds": [
+            "act_public_exams_1980"
+          ],
           "procedureIds": [],
           "offlineTopicIds": [],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": false,
           "targetWave": 3,
-          "need": "Public Examinations (Crimes) Act 1980"
+          "need": "Partly done (2026-12-22): Public Examinations (Offences) Act 1980 ss.2-14 as amended by Act 100 of 2026 (16 July 2026; maximum in ss.4, 6, 8 lowered to five years). Still open: Board rules on expulsion and re-scrutiny, offline topic.",
+          "provisionIds": [
+            "public-exams-1980-3",
+            "public-exams-1980-4",
+            "public-exams-1980-6",
+            "public-exams-1980-9",
+            "public-exams-1980-14"
+          ]
         },
         {
           "id": "private_universities",
@@ -423,14 +441,25 @@
             "en": "Private universities, fees",
             "bn": "বেসরকারি বিশ্ববিদ্যালয় ও ফি"
           },
-          "actIds": [],
-          "procedureIds": [],
+          "actIds": [
+            "act_private_university_2010"
+          ],
+          "procedureIds": [
+            "proc_private_university_complaint"
+          ],
           "offlineTopicIds": [],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": false,
           "targetWave": 3,
-          "need": "Private University Act 2010"
+          "need": "Partly done (2026-12-22): Private University Act 2010 ss.3, 4, 9, 13, 35, 40, 42, 46, 48, 49; proc_private_university_complaint (UGC inquiry, 60 days). Not verified: the UGC's own complaint channel. Still open: offline topic.",
+          "provisionIds": [
+            "private-univ-2010-3",
+            "private-univ-2010-9",
+            "private-univ-2010-13",
+            "private-univ-2010-42",
+            "private-univ-2010-48"
+          ]
         },
         {
           "id": "campus_ragging_harassment",

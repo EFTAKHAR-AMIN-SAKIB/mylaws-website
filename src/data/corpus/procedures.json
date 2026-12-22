@@ -1742,5 +1742,121 @@
       }
     ],
     "contentHash": "c81bd12d1fd91f30872e5a5f99303d11801a463040f09ea6c76fd7510b5caea7"
+  },
+  {
+    "id": "proc_private_university_complaint",
+    "lifeStage": "education",
+    "topic": "private_universities",
+    "title": {
+      "bn": "বেসরকারী বিশ্ববিদ্যালয়ের বিরুদ্ধে অভিযোগ: অতিরিক্ত ফি, সনদ আটকে রাখা, অননুমোদিত প্রোগ্রাম বা ক্যাম্পাস (ইউজিসির তদন্ত)",
+      "en": "Complaining about a private university: extra fees, withheld certificates, unapproved programmes or campuses (UGC inquiry)"
+    },
+    "legalBasis": [
+      "private-univ-2010-48",
+      "private-univ-2010-46",
+      "private-univ-2010-3",
+      "private-univ-2010-13",
+      "private-univ-2010-35",
+      "private-univ-2010-42",
+      "private-univ-2010-9",
+      "private-univ-2010-40",
+      "private-univ-2010-49"
+    ],
+    "office": "office_type_university_grants_commission",
+    "online": null,
+    "documents": [],
+    "fees": [],
+    "timeLimit": {
+      "bn": "সংক্ষুব্ধ ব্যক্তির আবেদনে ইউজিসি আবেদন পাওয়ার অনধিক ৬০ দিনের মধ্যে তদন্ত শেষ করে সরকারের কাছে প্রতিবেদন দেবে (ধারা ৪৮(২))। শিক্ষার্থীর আবেদনের কোনো সময়সীমা আইনে নেই।",
+      "en": "On an aggrieved person's application, the UGC must finish its inquiry and report to the Government within 60 days of receiving it (s.48(2)). The Act sets no deadline for the student's own application.",
+      "sourceId": "private-univ-2010-48"
+    },
+    "steps": [
+      {
+        "order": 1,
+        "bn": "বিশ্ববিদ্যালয়টি সরকারের সাময়িক অনুমতিপত্র বা সনদপত্রপ্রাপ্ত কি না দেখুন; অনুমতি ছাড়া বিশ্ববিদ্যালয় বা বিদেশী ডিগ্রি কোর্স চালানো এবং অননুমোদিত ক্যাম্পাসের বিজ্ঞাপন নিষিদ্ধ।",
+        "en": "Check that the university holds the Government's provisional permission or certificate; running one, or a foreign degree course, without it, and advertising unapproved campuses, are banned.",
+        "sourceId": "private-univ-2010-3"
+      },
+      {
+        "order": 2,
+        "bn": "আপনার ক্যাম্পাস অনুমোদিত ক্যাম্পাস কি না দেখুন: বিশ্ববিদ্যালয় শুধু অনুমতিপত্র বা সনদপত্রে লেখা শহর বা স্থানে চলতে পারে; অন্য কোথাও শাখা বা আউটার ক্যাম্পাস নিষিদ্ধ।",
+        "en": "Check that your campus is the approved one: the university may run only in the town or place named in its permission or certificate; branches or outer campuses elsewhere are banned.",
+        "sourceId": "private-univ-2010-13"
+      },
+      {
+        "order": 3,
+        "bn": "আপনার প্রোগ্রামে ইউজিসির লিখিত অনুমোদন আছে কি না দেখুন; প্রতিটি প্রোগ্রাম ও শিক্ষাক্রমে তা বাধ্যতামূলক।",
+        "en": "Check that your programme has the UGC's written approval; every programme and curriculum needs it.",
+        "sourceId": "private-univ-2010-35"
+      },
+      {
+        "order": 4,
+        "bn": "ফি নিয়ে আপত্তি হলে জেনে রাখুন: আইন ফির সীমা ঠিক করে না; বিশ্ববিদ্যালয় আর্থ-সামাজিক অবস্থার সঙ্গে সামঞ্জস্যপূর্ণ ফি কাঠামো করে ইউজিসিকে জানায়, আর ইউজিসি পরামর্শ দিতে পারে। ঘোষিত কাঠামো ও রসিদ সংগ্রহ করে রাখুন।",
+        "en": "On fees, know that the Act sets no cap: the university sets a fee structure in line with socio-economic conditions and informs the UGC, which may advise. Keep the announced fee structure and your receipts.",
+        "sourceId": "private-univ-2010-42"
+      },
+      {
+        "order": 5,
+        "bn": "মুক্তিযোদ্ধার সন্তান বা প্রত্যন্ত অঞ্চলের মেধাবী দরিদ্র শিক্ষার্থী হলে: প্রতি বছর অন্তত ৬% আসন (৩% + ৩%) টিউশন ফি ও অন্যান্য ফি ছাড়া পড়ার জন্য সংরক্ষিত থাকার কথা।",
+        "en": "If you are a freedom fighter's child or a poor meritorious student from a remote area: at least 6% of seats each year (3% + 3%) should be reserved to study without tuition and other fees.",
+        "sourceId": "private-univ-2010-9"
+      },
+      {
+        "order": 6,
+        "bn": "সনদ বা মার্কশিটে আপনার রেজিস্ট্রেশন নম্বর থাকার কথা, আর বিশ্ববিদ্যালয়কে সব তথ্য সংরক্ষণ করতে হয়। সনদ দেওয়ার সময়সীমা ও ফি বিশ্ববিদ্যালয়-সংবিধিতে থাকে; আইনে নেই।",
+        "en": "Your certificate and mark sheet should carry your registration number, and the university must keep the records. Deadlines and fees for issuing a certificate are in the university's statutes, not the Act.",
+        "sourceId": "private-univ-2010-40"
+      },
+      {
+        "order": 7,
+        "bn": "প্রথমে বিশ্ববিদ্যালয়ের রেজিস্ট্রার বা সংশ্লিষ্ট দপ্তরে লিখিত আবেদন দিন এবং গ্রহণের প্রমাণ (সিল ও তারিখসহ কপি বা ইমেইল) রাখুন।",
+        "en": "First apply in writing to the university's registrar or the office concerned, and keep proof of receipt (a stamped, dated copy or the email).",
+        "sourceId": null
+      },
+      {
+        "order": 8,
+        "bn": "সমাধান না হলে সংক্ষুব্ধ ব্যক্তি হিসেবে বিশ্ববিদ্যালয় মঞ্জুরী কমিশনে (ইউজিসি) তদন্তের জন্য লিখিত আবেদন করুন; অনিয়ম, দুর্নীতি বা আইন লঙ্ঘনে ইউজিসি তদন্ত করতে পারে এবং আবেদনে তদন্ত হলে ৬০ দিনের মধ্যে শেষ করে সরকারকে প্রতিবেদন দেবে। ঘটনার বিবরণ, তারিখ, রসিদ ও চিঠির কপি দিন।",
+        "en": "If that fails, apply in writing to the University Grants Commission (UGC) as an aggrieved person for an inquiry; the UGC can inquire into irregularity, corruption or breach of the Act, and on an application must finish and report to the Government within 60 days. Give the facts, dates, receipts and copies of letters.",
+        "sourceId": "private-univ-2010-48"
+      },
+      {
+        "order": 9,
+        "bn": "ব্যবস্থাপনার ত্রুটি বা গাফিলতিতে শিক্ষাজীবন বিপন্ন বা ক্ষতিগ্রস্ত হয়েছে প্রমাণিত হলে, ইউজিসির নির্দেশে বিশ্ববিদ্যালয় ক্ষতিপূরণ দেবে; সরকার বা ইউজিসি পরিদর্শন ও নির্দেশও দিতে পারে।",
+        "en": "If management fault or negligence is proved to have endangered or harmed your studies, the university must pay compensation on the UGC's direction; the Government or UGC can also inspect and give directions.",
+        "sourceId": "private-univ-2010-46"
+      },
+      {
+        "order": 10,
+        "bn": "অভিযোগের প্রাথমিক সত্যতা পেলে সরকার একজন বিচারপতিকে দিয়ে পুনঃতদন্ত করাবে; প্রমাণিত হলে শুনানি দিয়ে সনদপত্র বাতিল হতে পারে, এবং তাতে শিক্ষার্থী ক্ষতিগ্রস্ত হলে ক্ষতিপূরণ।",
+        "en": "If the complaint is prima facie true, the Government has a judge re-inquire; if proved, the certificate can be cancelled after a hearing, with compensation to students harmed by it.",
+        "sourceId": "private-univ-2010-48"
+      },
+      {
+        "order": 11,
+        "bn": "অনুমতিহীন বিশ্ববিদ্যালয়, আউটার ক্যাম্পাস বা অননুমোদিত প্রোগ্রাম চালানো অপরাধ (অনূর্ধ্ব ৫ বছর বা ১০ লক্ষ টাকা), তবে মামলা হয় শুধু সরকার বা ক্ষমতাপ্রাপ্ত কর্মকর্তার লিখিত অভিযোগে; তাই এসব বিষয় ইউজিসি বা শিক্ষা মন্ত্রণালয়কে জানান।",
+        "en": "Running an unpermitted university, an outer campus or an unapproved programme is an offence (up to 5 years or 10 lakh taka), but a case lies only on the written complaint of the Government or an empowered officer; so report these to the UGC or the Education Ministry.",
+        "sourceId": "private-univ-2010-49"
+      }
+    ],
+    "ifRefused": {
+      "bn": "ইউজিসি ৬০ দিনে তদন্ত শেষ না করলে ধারা ৪৮(২) উল্লেখ করে লিখিতভাবে আবার জানান এবং সব কপি রাখুন। সরকারি আইনি সহায়তা: ১৬৬৯৯।",
+      "en": "If the UGC does not finish the inquiry within 60 days, write again citing s.48(2) and keep copies of everything. Free government legal aid: 16699.",
+      "sourceId": "private-univ-2010-48"
+    },
+    "draftType": null,
+    "sourceUrls": [
+      "https://bdlaws.minlaw.gov.bd/act-1057.html"
+    ],
+    "retrievalDate": "2026-12-22",
+    "reviewStatus": "auto_checked",
+    "blockedSources": [
+      {
+        "item": "University Grants Commission of Bangladesh: its own complaint channel for students (form, address or portal)",
+        "url": "https://ugc.gov.bd/",
+        "status": "NOT VERIFIED — the home page builds its links with JavaScript and its HTML names no complaint page (checked 2026-12-22); the Act prescribes no form or fee"
+      }
+    ],
+    "contentHash": "342de4e19e40a8dfb14712f8cf3b1599a0375b0cfb4e8f4ddbe4b3f1d89f23c1"
   }
 ]

@@ -88020,5 +88020,1720 @@
       "succession-1925-372"
     ],
     "contentHash": "9f797004d73a7c144d3cb3d4f577e405953df35eb98b6b37c626390b5d5a8084"
+  },
+  {
+    "id": "primary-edu-1990-2",
+    "actId": "act_primary_education_1990",
+    "sectionNumber": "Section 2",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "family"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "বাধ্যতামূলক প্রাথমিক শিক্ষায় \"শিশু\" মানে ৬ থেকে ১০ বছর বয়সী; অভিভাবক ও প্রাথমিক শিক্ষা প্রতিষ্ঠানের সংজ্ঞা (প্রাথমিক শিক্ষা আইন ধারা ২)",
+      "en": "In compulsory primary education a \"child\" is aged 6 to 10; guardian and primary school defined (Primary Education Act s.2)"
+    },
+    "originalText": "২৷ বিষয় বা প্রসংগের পরিপন্থী কিছু না থাকিলে, এই আইনে,- (ক) “অভিভাবক” অর্থ শিশুর পিতা বা পিতার অবর্তমানে মাতা বা উভয়ের অবর্তমানে শিশুর তত্ত্বাবধানে রহিয়াছেন এমন কোন ব্যক্তি; (খ) “কমিটি” অর্থ ধারা ৪ এর অধীন গঠিত বাধ্যতামূলক প্রাথমিক শিক্ষা কমিটি; (গ) “প্রাথমিক শিক্ষা” অর্থ শিশুদের জন্য সরকার কর্তৃক নির্ধারিত বা অনুমোদিত শিক্ষা; (ঘ) “প্রাথমিক শিক্ষা প্রতিষ্ঠান” অর্থ যে কোন সরকারী বা বে-সরকারী শিক্ষা প্রতিষ্ঠান যেখানে প্রাথমিক শিক্ষা প্রদানের ব্যবস্থা রহিয়াছে; (ঙ) “শিশু” অর্থ ছয় বত্সরের কম নহে এবং দশ বত্সরের অধিক নহে এইরূপ বয়সের যে কোন বালক বা বালিকা৷",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "এই আইনে \"শিশু\" মানে ছয় বছরের কম নয় এবং দশ বছরের বেশি নয় এমন বালক বা বালিকা। \"অভিভাবক\" মানে বাবা, বাবা না থাকলে মা, দুজনই না থাকলে যিনি শিশুকে দেখাশোনা করেন। \"প্রাথমিক শিক্ষা প্রতিষ্ঠান\" মানে সরকারি বা বেসরকারি যেকোনো প্রতিষ্ঠান যেখানে প্রাথমিক শিক্ষা দেওয়া হয়।",
+      "en": "Here a \"child\" is a boy or girl aged not less than six and not more than ten. The \"guardian\" is the father, failing him the mother, failing both the person looking after the child. A \"primary education institution\" is any government or non-government institution that provides primary education."
+    },
+    "caution": {
+      "bn": "এই বয়সসীমা শুধু এই আইনের জন্য; শিশু আইন ২০১৩-এ \"শিশু\" মানে ১৮ বছরের কম।",
+      "en": "This age range is for this Act only; under the Children Act 2013 a \"child\" is anyone under 18."
+    },
+    "modelDigest": {
+      "coreRuleBn": "প্রাথমিক শিক্ষা (বাধ্যতামূলক করণ) আইন ধারা ২: বাধ্যতামূলক প্রাথমিক শিক্ষা ৬ থেকে ১০ বছর বয়সী শিশুর জন্য; অভিভাবক মানে বাবা, তারপর মা, তারপর তত্ত্বাবধায়ক।",
+      "coreRuleEn": "Primary Education (Compulsory) Act s.2: compulsory primary education covers children aged 6 to 10; the guardian is the father, then the mother, then the carer.",
+      "appliesWhen": "কত বছর বয়সে শিশুকে প্রাথমিক বিদ্যালয়ে পাঠানো বাধ্যতামূলক জানতে চাইলে।",
+      "doesNotApplyWhen": "মাধ্যমিক শিক্ষা; শিশু আইনের শিশু সংজ্ঞা।",
+      "forum": "উপজেলা / থানা প্রাথমিক শিক্ষা অফিস"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-738/section-30357.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1990-02-13",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "compulsory primary education age",
+      "বাধ্যতামূলক প্রাথমিক শিক্ষার বয়স",
+      "কত বছর বয়সে স্কুলে ভর্তি",
+      "child age 6 to 10 school",
+      "primary school age law"
+    ],
+    "relatedProvisions": [
+      "primary-edu-1990-3",
+      "constitution-17"
+    ],
+    "contentHash": "8f1eeb227514821b3bae142e6c8ef4bb835d4362819609e608df5b3a4b2e22f5"
+  },
+  {
+    "id": "primary-edu-1990-3",
+    "actId": "act_primary_education_1990",
+    "sectionNumber": "Section 3",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "family"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "গেজেট প্রজ্ঞাপিত এলাকায় প্রাথমিক শিক্ষা বাধ্যতামূলক: অভিভাবককে শিশুকে কাছের স্কুলে ভর্তি করাতে হবে, যুক্তিসংগত কারণ ছাড়া (প্রাথমিক শিক্ষা আইন ধারা ৩)",
+      "en": "Where notified, primary education is compulsory: the guardian must enrol the child in a nearby school unless there is a reasonable cause (Primary Education Act s.3)"
+    },
+    "originalText": "৩৷ (১) সরকার, সরকারী গেজেটে প্রজ্ঞাপন দ্বারা, দেশের যে কোন এলাকায় যে কোন তারিখ হইতে প্রাথমিক শিক্ষা বাধ্যতামূলক করিতে পারিবে৷ (২) যে এলাকায় প্রাথমিক শিক্ষা বাধ্যতামূলক করা হইবে সেই এলাকায় বসবাসরত প্রত্যেক শিশুর অভিভাবক তাহার শিশুকে, যুক্তিসংগত কারণ না থাকিলে, প্রাথমিক শিক্ষা গ্রহণের উদ্দেশ্যে উক্ত এলাকায় অবস্থিত তাহার বাসস্থানের নিকটস্থ প্রাথমিক শিক্ষা প্রতিষ্ঠানে ভর্তি করাইবেন৷ (৩) উপ-ধারা (২) এ উল্লেখিত “যুক্তিসংগত কারণ” বলিতে নিম্নলিখিত কারণগুলিকে বুঝাইবে, যথা :- (ক) অসুস্থতা বা অন্য কোন অনিবার্য কারণে কোন প্রাথমিক শিক্ষা প্রতিষ্ঠানে ভর্তি করা সম্ভব না হওয়া; (খ) শিশুর আবাসস্থল হইতে দুই কিলোমিটারের মধ্যে কোন প্রাথমিক শিক্ষা প্রতিষ্ঠান না থাকা; (গ) আবেদন করা সত্ত্বেও শিশুকে কোন প্রাথমিক শিক্ষা প্রতিষ্ঠানে ভর্তি করাইতে না পারা; (ঘ) প্রাথমিক শিক্ষা অফিসারের বিবেচনায় শিশু বর্তমানে যে শিক্ষা গ্রহণ করিতেছে তাহা প্রাথমিক শিক্ষার সমমানের না হওয়া; (ঙ) প্রাথমিক শিক্ষা অফিসারের বিবেচনায় শিশুর মানসিক অক্ষমতার কারণে তাঁহাকে প্রাথমিক শিক্ষা প্রতিষ্ঠানে ভর্তি করানো বাঞ্ছনীয় না হওয়া৷ (৪) যে এলাকায় প্রাথমিক শিক্ষা বাধ্যতামূলক করা হইবে সেই এলাকায় কোন ব্যক্তি কোন শিশুকে প্রাথমিক শিক্ষা প্রতিষ্ঠানে শিক্ষা গ্রহণের জন্য হাজির হওয়ার ব্যাপারে বিঘ্নের সৃষ্টি করিতে পারে এমন কোন কাজকর্মে ব্যাপৃত রাখিতে পারিবেন না৷",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "সরকার গেজেট প্রজ্ঞাপন দিয়ে যেকোনো এলাকায় নির্দিষ্ট তারিখ থেকে প্রাথমিক শিক্ষা বাধ্যতামূলক করতে পারে। সেই এলাকার প্রত্যেক শিশুর অভিভাবক শিশুকে বাসার কাছের প্রাথমিক বিদ্যালয়ে ভর্তি করাবেন। যুক্তিসংগত কারণ শুধু এগুলো: অসুস্থতা বা অনিবার্য কারণ; দুই কিলোমিটারের মধ্যে কোনো প্রাথমিক বিদ্যালয় না থাকা; আবেদন করেও ভর্তি করাতে না পারা; শিশু যে শিক্ষা নিচ্ছে তা প্রাথমিক শিক্ষা অফিসারের মতে সমমানের না হওয়া; বা মানসিক অক্ষমতার কারণে অফিসারের মতে ভর্তি বাঞ্ছনীয় না হওয়া। ঐ এলাকায় কেউ শিশুকে এমন কাজে রাখতে পারবেন না যাতে স্কুলে যাওয়া বাধাগ্রস্ত হয়।",
+      "en": "The Government can, by gazette notification, make primary education compulsory in any area from a set date. There every guardian must enrol the child in a primary school near home. The only reasonable causes are: illness or another unavoidable cause; no primary school within two kilometres; failing to get the child admitted despite applying; the Primary Education Officer finding the child's present schooling not equivalent; or, in the Officer's view, mental disability making admission undesirable. Nobody in such an area may keep a child at work that stops the child attending school."
+    },
+    "caution": {
+      "bn": "আইনটি শুধু প্রজ্ঞাপিত এলাকায় প্রযোজ্য; কোন এলাকা প্রজ্ঞাপিত তা গেজেটে দেখতে হয়। আইনে স্কুলের ভর্তি প্রত্যাখ্যানের জন্য আলাদা শাস্তি নেই; আবেদন করেও ভর্তি না পাওয়া অভিভাবকের যুক্তিসংগত কারণ, এবং ভর্তি নিশ্চিত করা ওয়ার্ড কমিটির দায়িত্ব (ধারা ৫)।",
+      "en": "The Act applies only in notified areas; which areas are notified must be checked in the gazette. It sets no separate penalty for a school refusing admission: failing to get admission after applying is a reasonable cause for the guardian, and securing enrolment is the ward committee's duty (s.5)."
+    },
+    "modelDigest": {
+      "coreRuleBn": "প্রাথমিক শিক্ষা আইন ধারা ৩: প্রজ্ঞাপিত এলাকায় অভিভাবক শিশুকে কাছের প্রাথমিক বিদ্যালয়ে ভর্তি করাবেন; যুক্তিসংগত কারণ: অসুস্থতা, ২ কিমির মধ্যে স্কুল নেই, আবেদন করেও ভর্তি না পাওয়া, সমমানের শিক্ষা নয়, মানসিক অক্ষমতা।",
+      "coreRuleEn": "Primary Education Act s.3: in a notified area the guardian must enrol the child in a nearby primary school; reasonable causes: illness, no school within 2 km, refused despite applying, non-equivalent schooling, mental disability.",
+      "appliesWhen": "শিশুকে স্কুলে ভর্তি করানো বাধ্যতামূলক কি না, বা স্কুল ভর্তি না নিলে কী হবে জানতে চাইলে।",
+      "doesNotApplyWhen": "মাধ্যমিক বা উচ্চশিক্ষায় ভর্তি; বেসরকারি স্কুলের ফি।",
+      "forum": "বাধ্যতামূলক প্রাথমিক শিক্ষা কমিটি (ওয়ার্ড); উপজেলা / থানা প্রাথমিক শিক্ষা অফিসার"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-738/section-30358.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1990-02-13",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "compulsory primary education law",
+      "school refused admission primary",
+      "বাধ্যতামূলক প্রাথমিক শিক্ষা",
+      "প্রাথমিক বিদ্যালয়ে ভর্তি না নিলে",
+      "school e vorti nicche na",
+      "child labour instead of school"
+    ],
+    "relatedProvisions": [
+      "primary-edu-1990-2",
+      "primary-edu-1990-5",
+      "constitution-17"
+    ],
+    "contentHash": "7e82c6df94aef45d34d898d8a8ef96420c51bcaf01d272379e3d11fe6cade879"
+  },
+  {
+    "id": "primary-edu-1990-4",
+    "actId": "act_primary_education_1990",
+    "sectionNumber": "Section 4",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "প্রতি ওয়ার্ডে বাধ্যতামূলক প্রাথমিক শিক্ষা কমিটি: ওয়ার্ড মেম্বার বা কমিশনার চেয়ারম্যান, প্রধান শিক্ষক সচিব (প্রাথমিক শিক্ষা আইন ধারা ৪)",
+      "en": "A Compulsory Primary Education Committee for every ward: a ward member or commissioner chairs, the head teacher is secretary (Primary Education Act s.4)"
+    },
+    "originalText": "৪৷ (১) যে এলাকায় প্রাথমিক শিক্ষা বাধ্যতামূলক করা হইবে সেই এলাকায় ইউনিয়ন বা পৌর এলাকাসমূহের প্রত্যেকটি ওয়ার্ডের জন্য বাধ্যতামূলক প্রাথমিক শিক্ষা কমিটি নামে একটি কমিটি থাকিবে৷ (২) কোন ইউনিয়নের ওয়ার্ডের জন্য কমিটি নিম্নবর্ণিত সদস্য-সমন্বয়ে গঠিত হইবে, যথা :- (ক) উপজেলা পরিষদ চেয়ারম্যান কর্তৃক মনোনীত একজন ওয়ার্ড মেম্বার, যিনি উহার চেয়ারম্যানও হইবেন; (খ) ইউনিয়ন পরিষদের চেয়ারম্যানের সহিত আলোচনাক্রমে উপজেলা পরিষদ চেয়ারম্যান কর্তৃক মনোনীত দুইজন বিদ্যোত্সাহী পুরুষ; (গ) ইউনিয়ন পরিষদের চেয়ারম্যানের সহিত আলোচনাক্রমে উপজেলা পরিষদ চেয়ারম্যান কর্তৃক মনোনীত দুইজন বিদ্যোত্সাহী মহিলা; (ঘ) প্রাথমিক শিক্ষা প্রতিষ্ঠানের প্রধান শিক্ষক বা শিক্ষয়িত্রী, যিনি উহার সচিবও হইবেন৷ (৩) কোন পৌর এলাকার ওয়ার্ডের জন্য কমিটি নিম্নবর্ণিত সদস্য-সমন্বয়ে গঠিত হইবে, যথা :- (ক) পৌর কর্পোরেশনের মেয়র বা পৌর সভার চেয়ারম্যান কর্তৃক মনোনীত একজন ওয়ার্ড কমিশনার, যিনি উহার চেয়ারম্যানও হইবেন; (খ) ওয়ার্ড কমিশনারের সহিত আলোচনাক্রমে উক্ত মেয়র বা চেয়ারম্যান কর্তৃক মনোনীত দুইজন বিদ্যোত্সাহী পুরুষ; (গ) ওয়ার্ড কমিশনারের সহিত আলোচনাক্রমে উক্ত মেয়র বা চেয়ারম্যান কর্তৃক মনোনীত দুইজন বিদ্যোত্সাহী মহিলা; (ঘ) প্রাথমিক শিক্ষা প্রতিষ্ঠানের প্রধান শিক্ষক বা শিক্ষয়িত্রী, যিনি উহার সচিবও হইবেন৷ (৪) যদি কোন ওয়ার্ডে একাধিক প্রাথমিক শিক্ষা প্রতিষ্ঠান থাকে, তাহা হইলে উহাদের প্রত্যেকটির প্রধান শিক্ষক বা শিক্ষয়িত্রী কমিটির সদস্য হইবেন এবং উপজেলা পরিষদ চেয়ারম্যান বা, ক্ষেত্রমত, পৌর কর্পোরেশনের মেয়র বা পৌর সভার চেয়ারম্যান তাহাদের মধ্য হইতে কে কমিটির সচিব হইবেন তাহা নির্ধারণ করিবেন৷",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "বাধ্যতামূলক এলাকায় ইউনিয়ন বা পৌর এলাকার প্রতিটি ওয়ার্ডে একটি বাধ্যতামূলক প্রাথমিক শিক্ষা কমিটি থাকবে। ইউনিয়নে উপজেলা পরিষদ চেয়ারম্যানের মনোনীত একজন ওয়ার্ড মেম্বার চেয়ারম্যান; পৌর এলাকায় মেয়র বা চেয়ারম্যানের মনোনীত একজন ওয়ার্ড কমিশনার। সঙ্গে দুইজন বিদ্যোৎসাহী পুরুষ ও দুইজন বিদ্যোৎসাহী মহিলা, আর প্রাথমিক বিদ্যালয়ের প্রধান শিক্ষক বা শিক্ষয়িত্রী সচিব।",
+      "en": "In a compulsory area every ward of a union or municipality has a Compulsory Primary Education Committee. In a union a ward member nominated by the Upazila Parishad chairman chairs it; in a municipality, a ward commissioner nominated by the mayor or chairman. It also has two men and two women interested in education, and the primary school's head teacher as secretary."
+    },
+    "caution": {
+      "bn": "আইনের ভাষা ১৯৯০ সালের; পরে স্থানীয় সরকারের পদ ও নামের পরিবর্তন হয়েছে (যেমন ওয়ার্ড কমিশনার এখন কাউন্সিলর)।",
+      "en": "The wording is from 1990; local government titles have changed since (a ward commissioner is now a councillor)."
+    },
+    "modelDigest": {
+      "coreRuleBn": "প্রাথমিক শিক্ষা আইন ধারা ৪: প্রতিটি ওয়ার্ডে বাধ্যতামূলক প্রাথমিক শিক্ষা কমিটি; ওয়ার্ড মেম্বার বা কমিশনার চেয়ারম্যান, প্রধান শিক্ষক সচিব।",
+      "coreRuleEn": "Primary Education Act s.4: a Compulsory Primary Education Committee in every ward; a ward member or commissioner chairs it, the head teacher is secretary.",
+      "appliesWhen": "স্কুলে ভর্তি বা উপস্থিতির বিষয়ে কোন কমিটির কাছে যাবেন জানতে চাইলে।",
+      "doesNotApplyWhen": "স্কুল ব্যবস্থাপনা কমিটি (এসএমসি), যা আলাদা নিয়মে চলে।",
+      "forum": "বাধ্যতামূলক প্রাথমিক শিক্ষা কমিটি (ওয়ার্ড)"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-738/section-30359.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1990-02-13",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "compulsory primary education committee",
+      "বাধ্যতামূলক প্রাথমিক শিক্ষা কমিটি",
+      "ward education committee",
+      "ওয়ার্ড কমিটি স্কুল ভর্তি"
+    ],
+    "relatedProvisions": [
+      "primary-edu-1990-5",
+      "primary-edu-1990-6"
+    ],
+    "contentHash": "7f003394e1d1fa61dbfb776d85a7a590162a51b8daba7ac15cadd572358ea982"
+  },
+  {
+    "id": "primary-edu-1990-5",
+    "actId": "act_primary_education_1990",
+    "sectionNumber": "Section 5",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "family"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "কমিটির দায়িত্ব: শিশুদের তালিকা, প্রত্যেক শিশুর ভর্তি ও নিয়মিত উপস্থিতি নিশ্চিত করা, অভিভাবককে লিখিত নির্দেশ (প্রাথমিক শিক্ষা আইন ধারা ৫)",
+      "en": "The committee's duties: list the children, secure every child's enrolment and regular attendance, give the guardian a written direction (Primary Education Act s.5)"
+    },
+    "originalText": "৫৷ (১) কমিটি উহার এলাকায় বসবাসরত প্রত্যেক শিশুর প্রাথমিক শিক্ষা প্রতিষ্ঠানে ভর্তি হওয়া এবং রীতিমত হাজির হওয়া নিশ্চিত করিবে এবং এতদুদ্দেশ্যে কমিটি উহার বিবেচনায় প্রয়োজনীয় বা সরকার কর্তৃক নির্দিষ্ট যে কোন পদক্ষেপ গ্রহণ করিবে৷ (২) কমিটি উহার এলাকায় বসবাসরত সকল শিশুর একটি তালিকা প্রস্তুত করিবে এবং উহাতে প্রত্যেক শিশুর নাম, অভিভাবকের নাম ও শিশুর বয়স উল্লেখ থাকিবে এবং উহাতে এই আইনের অধীন যাহারা প্রাথমিক শিক্ষা প্রতিষ্ঠানে ভর্তি হইতে বাধ্য এবং যাহারা এই ভর্তি হইতে অব্যাহতি পাওয়ার যোগ্য তাঁহাদের নাম স্বতন্ত্রভাবে প্রদর্শিত হইবে৷ (৩) উপ-ধারা (২) এর অধীন প্রণীত তালিকা প্রত্যেক বত্সর ডিসেম্বর মাসের শেষ সপ্তাহে সংশোধিত হইবে এবং এই সংশোধিত তালিকা হইতে যাহারা নববর্ষের শুরুতে শিশু থাকিবে না তাঁহাদের নাম বাদ পড়িবে এবং যাহারা শিশু হইবে তাঁহাদের নাম উহাতে অন্তর্ভুক্ত হইবে৷ (৪) উপ-ধারা (২) এ উল্লিখিত তালিকা এবং উপ-ধারা (৩) এ উল্লিখিত সংশোধিত তালিকার একটি করিয়া অনুলিপি প্রাথমিক শিক্ষা অফিসার এবং সংশ্লিষ্ট ওয়ার্ড হইতে দুই কিলোমিটারের মধ্যে অবস্থিত এলাকার প্রাথমিক শিক্ষা প্রতিষ্ঠানসমূহের নিকট প্রেরণ করিতে হইবে৷ (৫) প্রত্যেক বত্সর জানুয়ারী মাসের শেষ সপ্তাহে প্রত্যেক প্রাথমিক শিক্ষা প্রতিষ্ঠানের প্রধান শিক্ষক বা শিক্ষয়িত্রী তাঁহার প্রতিষ্ঠানে ভর্তি হওয়া শিশুদের নামের একটি তালিকা সংশ্লিষ্ট কমিটি এবং প্রাথমিক শিক্ষা অফিসারের নিকট প্রেরণ করিবেন৷ (৬) প্রত্যেক প্রাথমিক শিক্ষা প্রতিষ্ঠানের প্রধান শিক্ষক বা শিক্ষয়িত্রী প্রতিমাসের প্রথম সপ্তাহে তাঁহার শিক্ষা প্রতিষ্ঠানে পূর্ববর্তী মাসে অন্ততঃ সাত দিন অনুপস্থিত ছিল এইরূপ শিশুদের একটি তালিকা সংশ্লিষ্ট কমিটি এবং প্রাথমিক শিক্ষা অফিসারের নিকট প্রেরণ করিবেন৷ (৭) যেক্ষেত্রে কমিটি দেখিতে পায় যে, উহার তালিকাভুক্ত কোন শিশু যুক্তিসংগত কারণ ব্যতীত কোন প্রাথমিক শিক্ষা প্রতিষ্ঠানে ভর্তি হয় নাই বা শিক্ষা প্রতিষ্ঠানের প্রধান শিক্ষক বা শিক্ষয়িত্রীর বিনা অনুমতিতে মাসের মধ্যে অন্ততঃ সাতদিন অনুপস্থিত রহিয়াছে সেক্ষেত্রে কমিটি শিশুর অভিভাবকের বক্তব্য শ্রবণ করিয়া এবং প্রয়োজনবোধে বিষয়টি তদন্ত করিয়া উক্ত অভিভাবককে ভর্তি না হওয়ার ক্ষেত্রে, উহার শিশুকে কমিটি কর্তৃক নির্দিষ্ট সময়ের মধ্যে কোন প্রাথমিক শিক্ষা প্রতিষ্ঠানে ভর্তি করাইবার জন্য এবং অনুপস্থিতির ক্ষেত্রে সংশ্লিষ্ট শিক্ষা প্রতিষ্ঠানে তাঁহার যথারীতি উপস্থিতি নিশ্চিত করিবার জন্য লিখিতভাবে নির্দেশ দিতে পারিবে৷",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "কমিটি এলাকার প্রত্যেক শিশুর প্রাথমিক বিদ্যালয়ে ভর্তি ও নিয়মিত উপস্থিতি নিশ্চিত করবে। কমিটি শিশু, অভিভাবকের নাম ও বয়সসহ তালিকা করবে, প্রতি ডিসেম্বরের শেষ সপ্তাহে হালনাগাদ করবে এবং প্রাথমিক শিক্ষা অফিসার ও কাছের বিদ্যালয়ে পাঠাবে। প্রধান শিক্ষক প্রতি জানুয়ারির শেষ সপ্তাহে ভর্তি হওয়া শিশুদের তালিকা এবং প্রতি মাসের প্রথম সপ্তাহে আগের মাসে অন্তত সাত দিন অনুপস্থিত শিশুদের তালিকা কমিটি ও অফিসারকে পাঠাবেন। কোনো শিশু যুক্তিসংগত কারণ ছাড়া ভর্তি না হলে বা অনুমতি ছাড়া মাসে অন্তত সাত দিন অনুপস্থিত থাকলে, কমিটি অভিভাবকের কথা শুনে ও প্রয়োজনে তদন্ত করে, নির্দিষ্ট সময়ে ভর্তি বা নিয়মিত উপস্থিতির লিখিত নির্দেশ দিতে পারে।",
+      "en": "The committee must secure every local child's enrolment in a primary school and regular attendance. It keeps a list of children with the guardian's name and age, revises it in the last week of every December, and sends it to the Primary Education Officer and the nearby schools. The head teacher sends the committee and the Officer the list of enrolled children in the last week of January, and in the first week of each month the list of children absent at least seven days in the previous month. If a child is not enrolled without reasonable cause, or is absent at least seven days in a month without leave, the committee, after hearing the guardian and inquiring if needed, can direct the guardian in writing to enrol the child within a set time or to ensure attendance."
+    },
+    "caution": {
+      "bn": "এই দায়িত্ব শুধু প্রজ্ঞাপিত বাধ্যতামূলক এলাকায়। স্কুল ভর্তি না নিলে কমিটি ও উপজেলা প্রাথমিক শিক্ষা অফিসারকে লিখিতভাবে জানানোর কথা আইনে সরাসরি বলা নেই, তবে ভর্তি নিশ্চিত করা কমিটির দায়িত্ব।",
+      "en": "These duties apply only in notified compulsory areas. The Act does not spell out a complaint by the parent, but securing enrolment is the committee's duty, so writing to it and to the Upazila Primary Education Officer fits the Act."
+    },
+    "modelDigest": {
+      "coreRuleBn": "প্রাথমিক শিক্ষা আইন ধারা ৫: ওয়ার্ড কমিটি প্রত্যেক শিশুর ভর্তি ও উপস্থিতি নিশ্চিত করবে, তালিকা রাখবে, আর ভর্তি না হলে বা মাসে ৭ দিন অনুপস্থিত থাকলে অভিভাবককে লিখিত নির্দেশ দিতে পারবে।",
+      "coreRuleEn": "Primary Education Act s.5: the ward committee must secure every child's enrolment and attendance, keep the lists, and may direct the guardian in writing when a child is not enrolled or is absent 7 days in a month.",
+      "appliesWhen": "সরকারি প্রাথমিক বিদ্যালয় শিশুকে ভর্তি না নিলে কোথায় যাবেন, বা স্কুলে অনুপস্থিতির বিষয়ে কী হয় জানতে চাইলে।",
+      "doesNotApplyWhen": "বেসরকারি কিন্ডারগার্টেনের ভর্তি ফি বা আসন সংখ্যা।",
+      "forum": "বাধ্যতামূলক প্রাথমিক শিক্ষা কমিটি (ওয়ার্ড); উপজেলা / থানা প্রাথমিক শিক্ষা অফিসার"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-738/section-30360.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1990-02-13",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "primary school refused admission complaint",
+      "সরকারি প্রাথমিক বিদ্যালয়ে ভর্তি না নিলে অভিযোগ",
+      "primary school vorti nicche na",
+      "school absence committee direction",
+      "ভর্তি নিশ্চিত করা কমিটির দায়িত্ব"
+    ],
+    "relatedProvisions": [
+      "primary-edu-1990-3",
+      "primary-edu-1990-4",
+      "primary-edu-1990-6"
+    ],
+    "contentHash": "26f7ed034a380a4f799793c839cdefba20046d307bdf5210248039336dec2e2b"
+  },
+  {
+    "id": "primary-edu-1990-6",
+    "actId": "act_primary_education_1990",
+    "sectionNumber": "Section 6",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "family"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "দায়িত্বে ব্যর্থ কমিটির প্রত্যেক সদস্য, বা কমিটির নির্দেশ পরপর তিনবার না মানা অভিভাবকের অনধিক ২০০ টাকা জরিমানা (প্রাথমিক শিক্ষা আইন ধারা ৬)",
+      "en": "Fine of up to 200 taka for each member of a committee that fails its duties, or a guardian who ignores its direction three times in a row (Primary Education Act s.6)"
+    },
+    "originalText": "৬৷ (১) যদি কোন কমিটি এই আইনের অধীন উহার দায়িত্ব পালনে ব্যর্থ হয় তাহা হইলে, উহার প্রত্যেক সদস্য অনধিক দুইশত টাকা অর্থদণ্ডে দণ্ডিত হইবেন৷ (২) যদি কোন অভিভাবক ধারা ৫(৭)-এর অধীন প্রদত্ত নির্দেশ পালনে পরপর তিনবার ব্যর্থ হন তাহা হইলে, তিনি অনধিক দুইশত টাকা অর্থদণ্ডে দণ্ডিত হইবেন৷",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "কমিটি এই আইনের দায়িত্ব পালনে ব্যর্থ হলে এর প্রত্যেক সদস্যের অনধিক দুইশত টাকা অর্থদণ্ড। কোনো অভিভাবক ধারা ৫(৭)-এর লিখিত নির্দেশ পরপর তিনবার না মানলে তাঁরও অনধিক দুইশত টাকা অর্থদণ্ড।",
+      "en": "If a committee fails its duties under the Act, each member is liable to a fine of up to two hundred taka. A guardian who fails three times in a row to follow a written direction under s.5(7) is liable to a fine of up to two hundred taka."
+    },
+    "caution": {
+      "bn": "শাস্তি শুধু অর্থদণ্ড, কারাদণ্ড নেই; মামলা হয় কেবল কমিটির চেয়ারম্যানের লিখিত অভিযোগে (ধারা ৭)।",
+      "en": "The penalty is a fine only, no imprisonment; a court takes the case only on the committee chairman's written complaint (s.7)."
+    },
+    "modelDigest": {
+      "coreRuleBn": "প্রাথমিক শিক্ষা আইন ধারা ৬: ব্যর্থ কমিটির প্রত্যেক সদস্য ও তিনবার নির্দেশ অমান্যকারী অভিভাবকের অনধিক ২০০ টাকা অর্থদণ্ড।",
+      "coreRuleEn": "Primary Education Act s.6: up to 200 taka fine for each member of a failing committee and for a guardian who ignores the direction three times.",
+      "appliesWhen": "শিশুকে স্কুলে না পাঠালে অভিভাবকের শাস্তি কী জানতে চাইলে।",
+      "doesNotApplyWhen": "শিশুশ্রম (শ্রম আইন) বা শিশু নির্যাতনের শাস্তি।",
+      "forum": "আদালত (কমিটির চেয়ারম্যানের লিখিত অভিযোগে)"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-738/section-30361.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1990-02-13",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "penalty parent not sending child to school",
+      "শিশুকে স্কুলে না পাঠালে শাস্তি",
+      "বাধ্যতামূলক প্রাথমিক শিক্ষা জরিমানা",
+      "200 taka fine school"
+    ],
+    "relatedProvisions": [
+      "primary-edu-1990-5",
+      "primary-edu-1990-7"
+    ],
+    "contentHash": "7e78b42fa8abce70a3b379f77ebefd2aedc9172f7cc45cf45b6fd813b6c455d7"
+  },
+  {
+    "id": "primary-edu-1990-7",
+    "actId": "act_primary_education_1990",
+    "sectionNumber": "Section 7",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "এই আইনের অপরাধ আদালত নেয় শুধু কমিটির চেয়ারম্যানের লিখিত অভিযোগে (প্রাথমিক শিক্ষা আইন ধারা ৭)",
+      "en": "A court takes an offence under this Act only on the committee chairman's written complaint (Primary Education Act s.7)"
+    },
+    "originalText": "৭৷ কমিটির চেয়ারম্যানের লিখিত অভিযোগ ছাড়া কোন আদালত এই আইনের অধীন কোন অপরাধ বিচারের জন্য গ্রহণ করিতে পারিবেন না৷",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "বাধ্যতামূলক প্রাথমিক শিক্ষা কমিটির চেয়ারম্যানের লিখিত অভিযোগ ছাড়া কোনো আদালত এই আইনের কোনো অপরাধ বিচারের জন্য গ্রহণ করবে না।",
+      "en": "No court takes cognizance of an offence under this Act except on a written complaint by the chairman of the Compulsory Primary Education Committee."
+    },
+    "caution": {
+      "bn": "সাধারণ মানুষ সরাসরি এই আইনে মামলা করতে পারেন না; কমিটির চেয়ারম্যানকে জানাতে হয়।",
+      "en": "A member of the public cannot bring a case under this Act directly; the committee chairman has to be told."
+    },
+    "modelDigest": {
+      "coreRuleBn": "প্রাথমিক শিক্ষা আইন ধারা ৭: অপরাধ আদালতে যায় শুধু কমিটির চেয়ারম্যানের লিখিত অভিযোগে।",
+      "coreRuleEn": "Primary Education Act s.7: an offence reaches court only on the committee chairman's written complaint.",
+      "appliesWhen": "বাধ্যতামূলক প্রাথমিক শিক্ষা আইনে কে মামলা করতে পারে জানতে চাইলে।",
+      "doesNotApplyWhen": "অন্য আইনের অপরাধ।",
+      "forum": "বাধ্যতামূলক প্রাথমিক শিক্ষা কমিটির চেয়ারম্যান"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-738/section-30362.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1990-02-13",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "who can file case primary education act",
+      "প্রাথমিক শিক্ষা আইনে মামলা"
+    ],
+    "relatedProvisions": [
+      "primary-edu-1990-6"
+    ],
+    "contentHash": "001607f0ae1b847eebc509cf2db11046831ef2cff21552f66315f0eba029f4ba"
+  },
+  {
+    "id": "public-exams-1980-2",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 2",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats",
+      "rights"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "\"পাবলিক পরীক্ষা\" মানে বিশ্ববিদ্যালয় বা বোর্ডের যেকোনো পরীক্ষা; \"ডিজিটাল কারসাজি\", পরীক্ষার্থী ও বোর্ডের সংজ্ঞা (পাবলিক পরীক্ষা আইন ধারা ২)",
+      "en": "\"Public examination\" means any examination held by a University or Board; \"digital manipulation\", examinee and Board defined (Public Examinations Act s.2)"
+    },
+    "originalText": "2. In this Act, unless there is anything repugnant in the subject or context,- (a) “Board” means a board, body, authority or institution, by whatever name called, established or constituted by or under any law for the time being in force for the organisation, regulation, supervision, control or development of education of any type; [(aa) \"digital manipulation\" includes unauthorized access to, hacking, alteration, modification, deletion or suppression of any public examination database;] (b) “examination hall” means a place or premises where a public examination is held; (c) “examinee” means a person in whose name a written authority, by whatever name called, for admission to a public examination has been issued by a University or Board; (d) “public examination” means any examination that is, or may be, held, conducted, regulated or organised by a University or Board; and (e) “University” means a University established by or under any law for the time being in force.",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "\"পাবলিক পরীক্ষা\" মানে বিশ্ববিদ্যালয় বা বোর্ড যে পরীক্ষা নেয়, পরিচালনা বা আয়োজন করে (যেমন এসএসসি, এইচএসসি, দাখিল, বিশ্ববিদ্যালয়ের পরীক্ষা)। \"বোর্ড\" মানে আইনে গঠিত যেকোনো শিক্ষা বোর্ড বা কর্তৃপক্ষ। \"পরীক্ষার্থী\" মানে যার নামে বিশ্ববিদ্যালয় বা বোর্ড প্রবেশপত্র দিয়েছে। ২০২৬ সালের সংশোধনীতে \"ডিজিটাল কারসাজি\" যুক্ত হয়েছে: পাবলিক পরীক্ষার ডেটাবেসে অননুমোদিত প্রবেশ, হ্যাকিং, পরিবর্তন, মুছে ফেলা বা গোপন করা।",
+      "en": "\"Public examination\" means any examination held, conducted, regulated or organised by a University or Board (such as SSC, HSC, Dakhil and university examinations). \"Board\" means any education board or authority set up under law. An \"examinee\" is a person to whom a University or Board has issued the admission authority (admit card). The 2026 amendment added \"digital manipulation\": unauthorised access to, hacking, alteration, deletion or suppression of a public examination database."
+    },
+    "caution": {
+      "bn": "চাকরির নিয়োগ পরীক্ষা বিশ্ববিদ্যালয় বা বোর্ড না নিলে এই আইনের আওতায় পড়ে কি না তা পরীক্ষাটি কে নেয় তার ওপর নির্ভর করে।",
+      "en": "Whether a recruitment test is covered depends on who holds it: the Act covers examinations held by a University or Board."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা (অপরাধ) আইন ধারা ২: পাবলিক পরীক্ষা মানে বিশ্ববিদ্যালয় বা বোর্ডের যেকোনো পরীক্ষা; ডিজিটাল কারসাজি মানে পরীক্ষার ডেটাবেসে হ্যাকিং বা পরিবর্তন।",
+      "coreRuleEn": "Public Examinations (Offences) Act s.2: a public examination is any examination held by a University or Board; digital manipulation is hacking or altering an examination database.",
+      "appliesWhen": "কোন পরীক্ষা পাবলিক পরীক্ষা আইনের আওতায় পড়ে জানতে চাইলে।",
+      "doesNotApplyWhen": "স্কুলের নিজস্ব অভ্যন্তরীণ পরীক্ষা যা বোর্ড বা বিশ্ববিদ্যালয়ের নয়।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11230.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "public examination definition",
+      "পাবলিক পরীক্ষা কী",
+      "board exam law",
+      "digital manipulation exam database"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-4",
+      "public-exams-1980-5a",
+      "public-exams-1980-14"
+    ],
+    "contentHash": "fdd5f15b5420c41900538a5b6cdd5d64b27f039f4997313e3afde19722fcf2e0"
+  },
+  {
+    "id": "public-exams-1980-3",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 3",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats",
+      "rights"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "অন্যের নামে বা ভুয়া নামে পরীক্ষা দেওয়া (প্রক্সি): ১ থেকে ৫ বছর কারাদণ্ড (পাবলিক পরীক্ষা আইন ধারা ৩)",
+      "en": "Sitting an examination in another person's name or a false name (proxy): 1 to 5 years' imprisonment (Public Examinations Act s.3)"
+    },
+    "originalText": "3. Whoever,- (a) not being an examinee, enters the examination hall during a public examination declaring himself or holding himself out as an examinee; or (b) appears at a public examination in the name of any other person or in a fictitious name, shall be punishable with imprisonment for a term which may extend to [five years and shall not be less than one year].",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "পরীক্ষার্থী না হয়েও নিজেকে পরীক্ষার্থী বলে পরীক্ষার হলে ঢুকলে, অথবা অন্যের নামে বা ভুয়া নামে পাবলিক পরীক্ষা দিলে, অন্তত এক বছর এবং অনধিক পাঁচ বছর কারাদণ্ড।",
+      "en": "Entering the examination hall posing as an examinee when not one, or sitting a public examination in another person's name or a fictitious name, is punishable with imprisonment of at least one and up to five years."
+    },
+    "caution": {
+      "bn": "যে পরীক্ষার্থী অন্যকে দিয়ে পরীক্ষা দেওয়ান তিনিও প্ররোচনার জন্য একই শাস্তি পেতে পারেন (ধারা ১৩)। শিশু হলে শিশু আইন ২০১৩ প্রযোজ্য (ধারা ১৩ক)।",
+      "en": "The examinee who arranges the proxy can get the same punishment for abetment (s.13). A child is dealt with under the Children Act 2013 (s.13A)."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ৩: প্রক্সি বা অন্যের নামে পরীক্ষা দিলে ন্যূনতম ১ বছর, সর্বোচ্চ ৫ বছর কারাদণ্ড।",
+      "coreRuleEn": "Public Examinations Act s.3: proxy or personation in a public examination: imprisonment of 1 to 5 years.",
+      "appliesWhen": "অন্যের বদলে প্রক্সি পরীক্ষা দেওয়ার শাস্তি জানতে চাইলে।",
+      "doesNotApplyWhen": "প্রশ্নপত্র ফাঁস (ধারা ৪); নকল সরবরাহ (ধারা ৯)।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট; থানা (আমলযোগ্য)"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11231.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "proxy exam punishment",
+      "impersonation board exam",
+      "প্রক্সি পরীক্ষা শাস্তি",
+      "অন্যের বদলে পরীক্ষা দেওয়া",
+      "proxy porikkha"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-13",
+      "public-exams-1980-14",
+      "public-exams-1980-13a"
+    ],
+    "contentHash": "3f723564b433a7aee6e4b8c1f02918ffcc7bd619c9be480ca93fb1caa1532abd"
+  },
+  {
+    "id": "public-exams-1980-3a",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 3A",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats",
+      "digital"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "নিষিদ্ধ ইলেকট্রনিক যন্ত্র নিয়ে পরীক্ষাকেন্দ্রে ঢোকা বা কর্তৃপক্ষের নির্দেশ ভঙ্গ: অনধিক ৫ বছর কারাদণ্ড ও জরিমানা (পাবলিক পরীক্ষা আইন ধারা ৩ক)",
+      "en": "Entering an exam centre with a prohibited electronic device or breaking the authority's directions: up to 5 years and fine (Public Examinations Act s.3A)"
+    },
+    "originalText": "[3A. Whoever, without lawful authority, enters or attempts to enter an examination hall or examination center while in possession of any electronic device prohibited by the authority concerned in connection with the conduct of public examination, or willfully violates any lawful direction, instruction or regulation issued by such authority, shall be punishable with imprisonment for a term which may extened to five years, and shall also be liable to fine.]",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "আইনসংগত অনুমতি ছাড়া কর্তৃপক্ষের নিষিদ্ধ করা কোনো ইলেকট্রনিক যন্ত্র (যেমন মোবাইল ফোন) নিয়ে পরীক্ষার হলে বা কেন্দ্রে ঢুকলে বা ঢোকার চেষ্টা করলে, অথবা পরীক্ষা পরিচালনায় কর্তৃপক্ষের আইনসংগত নির্দেশ ইচ্ছাকৃতভাবে ভঙ্গ করলে, অনধিক পাঁচ বছর কারাদণ্ড এবং অর্থদণ্ড। ধারাটি ২০২৬ সালে যুক্ত হয়েছে।",
+      "en": "Entering or trying to enter an examination hall or centre, without lawful authority, with an electronic device the authority has prohibited (such as a mobile phone), or wilfully breaking a lawful direction of the authority on conducting the examination, is punishable with up to five years' imprisonment and a fine. Added in 2026."
+    },
+    "caution": {
+      "bn": "কোন যন্ত্র নিষিদ্ধ তা পরীক্ষা কর্তৃপক্ষের নির্দেশে থাকে; প্রবেশপত্র ও কেন্দ্রের নির্দেশনা দেখুন।",
+      "en": "Which devices are prohibited is set by the examination authority's directions; check the admit card and the centre's instructions."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ৩ক (২০২৬): নিষিদ্ধ ইলেকট্রনিক যন্ত্র নিয়ে পরীক্ষাকেন্দ্রে ঢোকা বা নির্দেশ ভঙ্গে অনধিক ৫ বছর কারাদণ্ড ও অর্থদণ্ড।",
+      "coreRuleEn": "Public Examinations Act s.3A (2026): taking a prohibited electronic device into an exam centre or breaking directions: up to 5 years and fine.",
+      "appliesWhen": "মোবাইল বা ডিভাইস নিয়ে পরীক্ষার হলে ঢোকার শাস্তি জানতে চাইলে।",
+      "doesNotApplyWhen": "ডিভাইস দিয়ে উত্তর সরবরাহ (ধারা ৯ও দেখুন)।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-59285.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "mobile phone in exam hall punishment",
+      "electronic device exam centre",
+      "পরীক্ষার হলে মোবাইল",
+      "ডিভাইস নিয়ে পরীক্ষা"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-9",
+      "public-exams-1980-14"
+    ],
+    "contentHash": "1e44dc76c91d44a6e782f646571a14501c70673f15e247d3557a64485c777668"
+  },
+  {
+    "id": "public-exams-1980-4",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 4",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats",
+      "digital"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "পরীক্ষার আগে প্রশ্নপত্র রাখা, ফাঁস, প্রকাশ বা বিতরণ (অনলাইনসহ), ভুয়া প্রশ্নও: ৩ থেকে ৫ বছর কারাদণ্ড ও জরিমানা (পাবলিক পরীক্ষা আইন ধারা ৪)",
+      "en": "Possessing, leaking, publishing or distributing question papers before the examination (online too), or fake ones: 3 to 5 years and fine (Public Examinations Act s.4)"
+    },
+    "originalText": "4. [Whoever possesses, discloses, publishes or distributes, by any means whatsoever including online platform,] before any public examination is held,- (a) any paper containing any question set for such examination; or (b) any paper containing any question falsely purporting to be set for such examination or intending that the same may be treated as identical with any question set for such examination, shall be punishable with imprisonment for a term which may extend to [[five years] and shall not be less than three years, and shall also be liable to fine].",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "পাবলিক পরীক্ষার আগে সেই পরীক্ষার প্রশ্ন সংবলিত কাগজ, অথবা মিথ্যাভাবে সেই পরীক্ষার প্রশ্ন বলে দাবি করা কাগজ, কেউ যেকোনো মাধ্যমে (অনলাইন প্ল্যাটফর্মসহ) নিজের কাছে রাখলে, প্রকাশ করলে, ছাপালে বা বিতরণ করলে অন্তত তিন বছর এবং অনধিক পাঁচ বছর কারাদণ্ড, সঙ্গে অর্থদণ্ড।",
+      "en": "Possessing, disclosing, publishing or distributing, by any means including an online platform, before a public examination, any paper with questions set for it, or questions falsely claimed to be set for it, is punishable with imprisonment of at least three and up to five years, and a fine."
+    },
+    "caution": {
+      "bn": "২০২৬ সালের সংশোধনীতে (১০০ নং আইন, ১৬ জুলাই ২০২৬) সর্বোচ্চ সাজা ১০ বছর থেকে ৫ বছর করা হয়েছে এবং \"রাখা\" ও \"অনলাইন প্ল্যাটফর্ম\" যুক্ত হয়েছে; আগের লেখায় ১০ বছর থাকতে পারে। ডিজিটাল মাধ্যমে ছড়ালে অন্য আইনও প্রযোজ্য হতে পারে।",
+      "en": "The 2026 amendment (Act 100 of 2026, 16 July 2026) cut the maximum from ten to five years and added \"possesses\" and \"online platform\"; older material may still say ten years. Spreading it online may also fall under other laws."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ৪: পরীক্ষার আগে প্রশ্নপত্র (বা ভুয়া প্রশ্ন) রাখা, ফাঁস, প্রকাশ বা বিতরণ, অনলাইনসহ: ন্যূনতম ৩ বছর, সর্বোচ্চ ৫ বছর কারাদণ্ড ও অর্থদণ্ড।",
+      "coreRuleEn": "Public Examinations Act s.4: possessing, leaking, publishing or distributing question papers (or fake ones) before the exam, online included: 3 to 5 years and fine.",
+      "appliesWhen": "প্রশ্নপত্র ফাঁস, প্রশ্ন বিক্রি বা ফেসবুকে প্রশ্ন ছড়ানোর শাস্তি জানতে চাইলে।",
+      "doesNotApplyWhen": "পরীক্ষা শেষ হওয়ার পর প্রশ্ন প্রকাশ; নকল সরবরাহ (ধারা ৯)।",
+      "forum": "থানা (আমলযোগ্য); মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11232.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "question paper leak punishment",
+      "প্রশ্নপত্র ফাঁসের শাস্তি",
+      "প্রশ্ন ফাঁস",
+      "proshno fash",
+      "ssc hsc question leak jail",
+      "fake question facebook exam"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-9a",
+      "public-exams-1980-12",
+      "public-exams-1980-14"
+    ],
+    "contentHash": "fb0791a1e338c10e23aa40efe099aa779bed890a29269b37596eeee92dfd4aec"
+  },
+  {
+    "id": "public-exams-1980-5",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 5",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats",
+      "rights"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "নম্বর, মার্কশিট, টেবুলেশন শিট বা সনদ অবৈধভাবে বদলানো: অনধিক ৪ বছর কারাদণ্ড বা জরিমানা (পাবলিক পরীক্ষা আইন ধারা ৫)",
+      "en": "Altering or tampering with marks, mark sheets, tabulation sheets or certificates: up to 4 years or fine (Public Examinations Act s.5)"
+    },
+    "originalText": "5. Whoever, without any lawful authority, alters or tampers with, in any manner, any marks, mark sheet, tabulation sheet, certificate, diploma or degree relating to any public examination, shall be punishable with imprisonment for a term which may extend to four years, or with fine, or with both.",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "আইনসংগত ক্ষমতা ছাড়া পাবলিক পরীক্ষার নম্বর, মার্কশিট, টেবুলেশন শিট, সনদ, ডিপ্লোমা বা ডিগ্রি যেকোনোভাবে বদলালে বা কারসাজি করলে অনধিক চার বছর কারাদণ্ড, বা অর্থদণ্ড, বা উভয়।",
+      "en": "Altering or tampering in any way, without lawful authority, with the marks, mark sheet, tabulation sheet, certificate, diploma or degree of a public examination is punishable with up to four years' imprisonment, or a fine, or both."
+    },
+    "caution": {
+      "bn": "ভুল নম্বর বা ফলাফলের বৈধ সংশোধন বোর্ডের নিয়মে হয় (ফল পুনঃনিরীক্ষণ); এই ধারা অবৈধ কারসাজির জন্য। ডেটাবেসে কারসাজি ধারা ৫ক-তে।",
+      "en": "Correcting a wrong mark lawfully goes through the Board's rules (re-scrutiny); this section is about unlawful tampering. Tampering with the database is s.5A."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ৫: নম্বর, মার্কশিট বা সনদে অবৈধ পরিবর্তন: অনধিক ৪ বছর কারাদণ্ড বা অর্থদণ্ড বা উভয়।",
+      "coreRuleEn": "Public Examinations Act s.5: unlawfully altering marks, mark sheets or certificates: up to 4 years, or fine, or both.",
+      "appliesWhen": "টাকা দিয়ে নম্বর বাড়ানো বা মার্কশিট বদলানোর শাস্তি জানতে চাইলে।",
+      "doesNotApplyWhen": "জাল সনদ তৈরি বা ব্যবহার (ধারা ৬); বোর্ডের ফল পুনঃনিরীক্ষণ।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11233.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1980-03-28",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "tampering marks exam punishment",
+      "নম্বর বাড়ানো অপরাধ",
+      "মার্কশিট পরিবর্তন শাস্তি",
+      "result change bribe board"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-5a",
+      "public-exams-1980-6",
+      "public-exams-1980-12"
+    ],
+    "contentHash": "1d3190de63dd140ff69f277a3dc8fdf475a1d948150e07878f85edcab5475ca7"
+  },
+  {
+    "id": "public-exams-1980-5a",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 5A",
+    "primaryCategory": "digital",
+    "categories": [
+      "digital",
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "পাবলিক পরীক্ষার ডেটাবেসে ডিজিটাল কারসাজি (হ্যাকিং, পরিবর্তন, মুছে ফেলা): অনধিক ৫ বছর কারাদণ্ড ও জরিমানা (পাবলিক পরীক্ষা আইন ধারা ৫ক)",
+      "en": "Digital manipulation of a public examination database (hacking, altering, deleting): up to 5 years and fine (Public Examinations Act s.5A)"
+    },
+    "originalText": "[5A. Whoever commits digital manipulation, shall be punishable with imprisonment for a term which may extend to five years, and shall also be liable to fine.]]",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "ডিজিটাল কারসাজি (পাবলিক পরীক্ষার ডেটাবেসে অননুমোদিত প্রবেশ, হ্যাকিং, পরিবর্তন, মুছে ফেলা বা গোপন করা; ধারা ২(কক)) করলে অনধিক পাঁচ বছর কারাদণ্ড এবং অর্থদণ্ড। ধারাটি ২০২৬ সালে যুক্ত হয়েছে।",
+      "en": "Digital manipulation (unauthorised access to, hacking, alteration, deletion or suppression of a public examination database; s.2(aa)) is punishable with up to five years' imprisonment and a fine. Added in 2026."
+    },
+    "caution": {
+      "bn": "সাইবার অপরাধের সাধারণ আইনও একসাথে প্রযোজ্য হতে পারে।",
+      "en": "The general cyber-crime law may apply as well."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ৫ক (২০২৬): পরীক্ষার ডেটাবেসে হ্যাকিং বা পরিবর্তন: অনধিক ৫ বছর কারাদণ্ড ও অর্থদণ্ড।",
+      "coreRuleEn": "Public Examinations Act s.5A (2026): hacking or altering an examination database: up to 5 years and fine.",
+      "appliesWhen": "বোর্ডের সার্ভার হ্যাক করে ফল বদলানোর শাস্তি জানতে চাইলে।",
+      "doesNotApplyWhen": "কাগজের মার্কশিটে কারসাজি (ধারা ৫)।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-59286.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "hacking exam result database",
+      "বোর্ডের সার্ভার হ্যাক",
+      "digital manipulation exam",
+      "অনলাইনে ফল পরিবর্তন"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-2",
+      "public-exams-1980-5"
+    ],
+    "contentHash": "f125fe3cc0f22d6afe123c207dcf453e0a5cbf3c9c64b0b96383f0f2acb1c951"
+  },
+  {
+    "id": "public-exams-1980-6",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 6",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats",
+      "rights"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "জাল মার্কশিট, সনদ, ডিপ্লোমা বা ডিগ্রি তৈরি, ছাপা, বিতরণ, ব্যবহার বা রাখা: ৩ থেকে ৫ বছর কারাদণ্ড ও জরিমানা (পাবলিক পরীক্ষা আইন ধারা ৬)",
+      "en": "Making, printing, distributing, using or holding a false mark sheet, certificate, diploma or degree: 3 to 5 years and fine (Public Examinations Act s.6)"
+    },
+    "originalText": "6. Whoever makes, prints, distributes, or uses or, without lawful excuse, has in his possession any mark sheet, certificate, diploma or degree relating to any public examination which he knows to be false or not issued by the University or Board having authority to issue the same, shall be punishable with imprisonment for a term which may extend to [[five years] and shall not be less than three years, and shall also be liable to fine].",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "পাবলিক পরীক্ষার কোনো মার্কশিট, সনদ, ডিপ্লোমা বা ডিগ্রি জাল বা কর্তৃপক্ষের দেওয়া নয় জেনেও তা তৈরি, ছাপা, বিতরণ বা ব্যবহার করলে, বা আইনসংগত কারণ ছাড়া নিজের কাছে রাখলে, অন্তত তিন বছর এবং অনধিক পাঁচ বছর কারাদণ্ড, সঙ্গে অর্থদণ্ড।",
+      "en": "Making, printing, distributing or using, or without lawful excuse holding, a mark sheet, certificate, diploma or degree of a public examination, knowing it to be false or not issued by the University or Board with authority to issue it, is punishable with imprisonment of at least three and up to five years, and a fine."
+    },
+    "caution": {
+      "bn": "২০২৬ সালের সংশোধনীতে সর্বোচ্চ সাজা ৭ বছর থেকে ৫ বছর করা হয়েছে। চাকরিতে জাল সনদ দিলে দণ্ডবিধির জালিয়াতির ধারাও প্রযোজ্য হতে পারে।",
+      "en": "The 2026 amendment cut the maximum from seven to five years. Using a fake certificate for a job may also be forgery under the Penal Code."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ৬: জাল মার্কশিট বা সনদ তৈরি, ব্যবহার বা রাখা: ন্যূনতম ৩ বছর, সর্বোচ্চ ৫ বছর কারাদণ্ড ও অর্থদণ্ড।",
+      "coreRuleEn": "Public Examinations Act s.6: making, using or holding a false mark sheet or certificate: 3 to 5 years and fine.",
+      "appliesWhen": "জাল সার্টিফিকেট বা ভুয়া ডিগ্রি ব্যবহারের শাস্তি জানতে চাইলে।",
+      "doesNotApplyWhen": "বৈধ সনদে ভুল সংশোধন (শিক্ষা বোর্ডের প্রক্রিয়া)।",
+      "forum": "থানা (আমলযোগ্য); মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11234.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "fake certificate punishment",
+      "জাল সনদ শাস্তি",
+      "ভুয়া সার্টিফিকেট",
+      "fake degree jail bangladesh",
+      "jal certificate"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-7",
+      "public-exams-1980-5"
+    ],
+    "contentHash": "76c67bde892e3e08946cc67b6f7ee9c5b01a44211c5b6b4ea1f06ab3e14cbe1b"
+  },
+  {
+    "id": "public-exams-1980-7",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 7",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "কর্তৃপক্ষের দেওয়া নয় এমন ফাঁকা মার্কশিট বা সনদের ফরম রাখা: অনধিক ২ বছর কারাদণ্ড বা জরিমানা (পাবলিক পরীক্ষা আইন ধারা ৭)",
+      "en": "Holding blank mark-sheet or certificate forms not issued by the authority: up to 2 years or fine (Public Examinations Act s.7)"
+    },
+    "originalText": "7. Whoever, without lawful excuse, has in his possession any blank form of mark sheet, certificate, diploma or degree relating to any public examination which has not been issued or delivered to him by or under the authority of the University or Board, shall be punishable with imprisonment for a term which may extend to two years, or with fine, or with both.",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "বিশ্ববিদ্যালয় বা বোর্ডের দেওয়া বা হস্তান্তর করা নয় এমন পাবলিক পরীক্ষার ফাঁকা মার্কশিট, সনদ, ডিপ্লোমা বা ডিগ্রির ফরম আইনসংগত কারণ ছাড়া নিজের কাছে রাখলে অনধিক দুই বছর কারাদণ্ড, বা অর্থদণ্ড, বা উভয়।",
+      "en": "Holding without lawful excuse a blank form of a public-examination mark sheet, certificate, diploma or degree that was not issued or delivered by or under the authority of the University or Board is punishable with up to two years' imprisonment, or a fine, or both."
+    },
+    "caution": {
+      "bn": "পূরণ করা জাল সনদ ধারা ৬-এর আওতায়।",
+      "en": "A filled-in false certificate falls under s.6."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ৭: অননুমোদিত ফাঁকা মার্কশিট বা সনদ ফরম রাখা: অনধিক ২ বছর বা অর্থদণ্ড বা উভয়।",
+      "coreRuleEn": "Public Examinations Act s.7: holding unauthorised blank mark-sheet or certificate forms: up to 2 years, or fine, or both.",
+      "appliesWhen": "ফাঁকা সনদের ফরম কারও কাছে পাওয়া গেলে।",
+      "doesNotApplyWhen": "জাল সনদ ব্যবহার (ধারা ৬)।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11235.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1980-03-28",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "blank certificate form possession",
+      "ফাঁকা সনদের ফরম",
+      "blank mark sheet"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-6"
+    ],
+    "contentHash": "aebb97e491a02e45aa5207accc3fceb8f35faf3720a48ee2031aad49db18da7c"
+  },
+  {
+    "id": "public-exams-1980-8",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 8",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "উত্তরপত্র বদলানো বা পরীক্ষার্থীর নিজের লেখা নয় এমন অতিরিক্ত পাতা যোগ: ৩ থেকে ৫ বছর কারাদণ্ড ও জরিমানা (পাবলিক পরীক্ষা আইন ধারা ৮)",
+      "en": "Substituting an answer script, or adding pages not written by the examinee in the hall: 3 to 5 years and fine (Public Examinations Act s.8)"
+    },
+    "originalText": "8. Whoever substitutes one answer script relating to any public examination or part thereof for another or adds to an answer script any extra page with answer not written by the examinee himself in the examination hall during the examination period, shall be punishable with imprisonment for a term which may extend to [[five years] and shall not be less than three years, and shall also be liable to fine].",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "পাবলিক পরীক্ষার কোনো উত্তরপত্র বা তার অংশ আরেকটি দিয়ে বদলালে, বা পরীক্ষার সময়ে হলে পরীক্ষার্থীর নিজের লেখা নয় এমন উত্তরসহ অতিরিক্ত পাতা যোগ করলে, অন্তত তিন বছর এবং অনধিক পাঁচ বছর কারাদণ্ড, সঙ্গে অর্থদণ্ড।",
+      "en": "Substituting one answer script of a public examination, or part of one, for another, or adding a page with answers not written by the examinee himself in the hall during the examination, is punishable with imprisonment of at least three and up to five years, and a fine."
+    },
+    "caution": {
+      "bn": "২০২৬ সালের সংশোধনীতে সর্বোচ্চ সাজা ১০ বছর থেকে ৫ বছর করা হয়েছে।",
+      "en": "The 2026 amendment cut the maximum from ten to five years."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ৮: উত্তরপত্র বদল বা বাইরের লেখা পাতা যোগ: ন্যূনতম ৩ বছর, সর্বোচ্চ ৫ বছর কারাদণ্ড ও অর্থদণ্ড।",
+      "coreRuleEn": "Public Examinations Act s.8: substituting answer scripts or adding outside pages: 3 to 5 years and fine.",
+      "appliesWhen": "খাতা বদলানো বা বাইরে লিখে খাতা ঢোকানোর শাস্তি জানতে চাইলে।",
+      "doesNotApplyWhen": "হলে নকল সরবরাহ (ধারা ৯)।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11236.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "answer script substitution",
+      "খাতা বদল শাস্তি",
+      "উত্তরপত্র পরিবর্তন"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-12",
+      "public-exams-1980-9"
+    ],
+    "contentHash": "4a30dedd553424553e1cf7b2909e6190053531d899b42f8c41c5a5e833c00510"
+  },
+  {
+    "id": "public-exams-1980-9",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 9",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "পরীক্ষার হলে নকল, লিখিত উত্তর বা বই সরবরাহ, বা মুখে বা যন্ত্রে উত্তর বলে দিয়ে পরীক্ষার্থীকে সাহায্য: ২ থেকে ৫ বছর কারাদণ্ড ও জরিমানা (পাবলিক পরীক্ষা আইন ধারা ৯)",
+      "en": "Helping an examinee by supplying written answers or books in the hall, dictating answers, or any other means: 2 to 5 years and fine (Public Examinations Act s.9)"
+    },
+    "originalText": "9. Whoever helps any examinee- (a) by supplying in the examination hall any written answer or any book or written paper or any page thereof or extract therefrom; or (b) by dictating any answer orally or by any mechanical means [; or (c) by any other means whatsoever,] shall be punishable with imprisonment for a term which may extend to [five years and shall not be less than two years, and shall also be liable to fine].",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "পরীক্ষার হলে লিখিত উত্তর, বই, কাগজ বা তার পাতা বা অংশ সরবরাহ করে, মুখে বা কোনো যান্ত্রিক উপায়ে উত্তর বলে দিয়ে, বা অন্য যেকোনো উপায়ে কোনো পরীক্ষার্থীকে সাহায্য করলে অন্তত দুই বছর এবং অনধিক পাঁচ বছর কারাদণ্ড, সঙ্গে অর্থদণ্ড।",
+      "en": "Helping an examinee by supplying in the hall any written answer, book or paper, or a page or extract of one, by dictating an answer orally or by mechanical means, or by any other means, is punishable with imprisonment of at least two and up to five years, and a fine."
+    },
+    "caution": {
+      "bn": "শিক্ষক বা পরীক্ষার দায়িত্বে থাকা কেউ করলে ধারা ১২ প্রযোজ্য হতে পারে; চুক্তি করে অসদুপায়ের ব্যবস্থা ধারা ৯ক।",
+      "en": "If a teacher or someone on exam duty does it, s.12 may apply; arranging unfair means by contract is s.9A."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ৯: হলে নকল বা উত্তর সরবরাহ, বলে দেওয়া বা অন্য উপায়ে সাহায্য: ন্যূনতম ২ বছর, সর্বোচ্চ ৫ বছর কারাদণ্ড ও অর্থদণ্ড।",
+      "coreRuleEn": "Public Examinations Act s.9: supplying or dictating answers or otherwise helping an examinee in the hall: 2 to 5 years and fine.",
+      "appliesWhen": "পরীক্ষায় নকল সরবরাহ বা উত্তর বলে দেওয়ার শাস্তি জানতে চাইলে।",
+      "doesNotApplyWhen": "পরীক্ষার আগে প্রশ্ন ফাঁস (ধারা ৪)।",
+      "forum": "থানা (আমলযোগ্য); মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11237.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "supplying answers in exam hall punishment",
+      "নকল সরবরাহ শাস্তি",
+      "পরীক্ষায় নকল",
+      "nokol supply porikkha",
+      "helping examinee cheat"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-9a",
+      "public-exams-1980-12",
+      "public-exams-1980-13"
+    ],
+    "contentHash": "4dbdbbab48d531ca3bd2b322f3b1049dad4c5e12e66d6516cb4eb70d8ea75a9e"
+  },
+  {
+    "id": "public-exams-1980-9a",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 9A",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "সংঘবদ্ধ পরীক্ষা অপরাধ: পরীক্ষার্থীকে অসদুপায়ে সাহায্যের চুক্তি বা ব্যবস্থা: অনধিক ৫ বছর কারাদণ্ড ও জরিমানা (পাবলিক পরীক্ষা আইন ধারা ৯ক)",
+      "en": "Organised examination crime: a deal to help an examinee by unfair means: up to 5 years and fine (Public Examinations Act s.9A)"
+    },
+    "originalText": "[9A. Whoever enters into, offers to enter into, or acts upon any contract, agreement or arrangement, whether written or oral, with an examinee or with any person on his behalf, for the purpose of assisting such examinee by applying any unfair means in a public examination, shall be punishable with imprisonment for a term which may extend to five years, and shall also be liable to fine.]",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "পাবলিক পরীক্ষায় অসদুপায়ে সাহায্য করার উদ্দেশ্যে পরীক্ষার্থী বা তার পক্ষে কারও সঙ্গে লিখিত বা মৌখিক চুক্তি বা ব্যবস্থা করলে, প্রস্তাব দিলে বা সে অনুযায়ী কাজ করলে অনধিক পাঁচ বছর কারাদণ্ড এবং অর্থদণ্ড। ধারাটি ২০২৬ সালে যুক্ত হয়েছে।",
+      "en": "Entering into, offering, or acting on a written or oral contract, agreement or arrangement with an examinee, or anyone on his behalf, to help the examinee by unfair means in a public examination is punishable with up to five years' imprisonment and a fine. Added in 2026."
+    },
+    "caution": {
+      "bn": "টাকার বিনিময়ে \"প্রশ্ন দেওয়া\" বা \"পাস করিয়ে দেওয়ার\" চুক্তি এই ধারায় পড়তে পারে।",
+      "en": "Deals to \"supply questions\" or \"guarantee a pass\" for money can fall under this section."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ৯ক (২০২৬): অসদুপায়ে সাহায্যের চুক্তি বা ব্যবস্থা: অনধিক ৫ বছর কারাদণ্ড ও অর্থদণ্ড।",
+      "coreRuleEn": "Public Examinations Act s.9A (2026): a deal to help an examinee by unfair means: up to 5 years and fine.",
+      "appliesWhen": "টাকা নিয়ে পরীক্ষায় পাস করিয়ে দেওয়ার চক্র বা চুক্তির শাস্তি জানতে চাইলে।",
+      "doesNotApplyWhen": "বৈধ কোচিং বা প্রাইভেট পড়ানো।",
+      "forum": "থানা (আমলযোগ্য); মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-59287.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "exam cheating syndicate",
+      "পরীক্ষায় পাস করিয়ে দেওয়ার চুক্তি",
+      "organized exam crime",
+      "টাকা দিয়ে প্রশ্ন"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-4",
+      "public-exams-1980-9",
+      "public-exams-1980-12a"
+    ],
+    "contentHash": "0e05c24cd9a45443b70528f131aa5d34657cfa9a72d92a3892df513eab33aa98"
+  },
+  {
+    "id": "public-exams-1980-10",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 10",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "অননুমোদিত ব্যক্তির পরীক্ষা পরিচালনা বা খাতা দেখা, বা অন্যের নামে করা: অনধিক ২ বছর কারাদণ্ড বা জরিমানা (পাবলিক পরীক্ষা আইন ধারা ১০)",
+      "en": "Conducting an examination or marking scripts without appointment, or in another's name: up to 2 years or fine (Public Examinations Act s.10)"
+    },
+    "originalText": "10. Whoever, not being appointed or authorised by a University or Board, conducts any public examination in an examination hall or examines any answer script relating to a public examination, or whoever conducts any public examination in an examination hall or examines any answer script relating to a public examination in the name of any other person or in a fictitious name, shall be punishable with imprisonment for a term which may extend to two years, or with fine, or with both.",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "বিশ্ববিদ্যালয় বা বোর্ড নিয়োগ বা অনুমতি না দিলেও পরীক্ষার হলে পাবলিক পরীক্ষা পরিচালনা করলে বা উত্তরপত্র মূল্যায়ন করলে, অথবা অন্যের নামে বা ভুয়া নামে তা করলে, অনধিক দুই বছর কারাদণ্ড, বা অর্থদণ্ড, বা উভয়।",
+      "en": "Conducting a public examination in a hall, or examining an answer script, without appointment or authority from the University or Board, or doing so in another person's name or a fictitious name, is punishable with up to two years' imprisonment, or a fine, or both."
+    },
+    "caution": {
+      "bn": "নিয়োগপ্রাপ্ত পরীক্ষক অন্যকে দিয়ে খাতা দেখালে দুজনই দায়ী হতে পারেন (ধারা ১৩)।",
+      "en": "An appointed examiner who has someone else mark the scripts may also be liable (s.13)."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ১০: অননুমোদিত ব্যক্তির পরীক্ষা নেওয়া বা খাতা দেখা: অনধিক ২ বছর বা অর্থদণ্ড বা উভয়।",
+      "coreRuleEn": "Public Examinations Act s.10: an unauthorised person conducting an examination or marking scripts: up to 2 years, or fine, or both.",
+      "appliesWhen": "পরীক্ষকের বদলে অন্য কেউ খাতা দেখলে।",
+      "doesNotApplyWhen": "নিয়োগপ্রাপ্ত পরীক্ষকের ভুল মূল্যায়ন (ধারা ১০ক)।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11238.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1980-03-28",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "unauthorised examiner",
+      "অন্য কেউ খাতা দেখলে",
+      "answer script marked by someone else"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-10a",
+      "public-exams-1980-12"
+    ],
+    "contentHash": "5b0433237d03ab6dcafc3d5b48ba71507b30caba486b62fc2319e1bc67e961bc"
+  },
+  {
+    "id": "public-exams-1980-10a",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 10A",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats",
+      "rights"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "উত্তরপত্রে অতিরিক্ত বা কম নম্বর দেওয়া (তৃতীয় পরীক্ষক নির্ধারণ করলে): অনধিক ২ বছর কারাদণ্ড বা জরিমানা (পাবলিক পরীক্ষা আইন ধারা ১০ক)",
+      "en": "Over- or under-marking answer scripts (as found by a third examiner): up to 2 years or fine (Public Examinations Act s.10A)"
+    },
+    "originalText": "[10A. Whoever over-assesses or under-assesses any public examination answer scripts, shall be punishable with imprisonment for a term which may extend to two years, or with fine, or with both: Provided that no person shall be convicted of an offence under this section unless such over-assessment or under-assessment is determined by a third examiner.]",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "পাবলিক পরীক্ষার উত্তরপত্রে অতিরিক্ত বা কম মূল্যায়ন করলে অনধিক দুই বছর কারাদণ্ড, বা অর্থদণ্ড, বা উভয়। তবে তৃতীয় পরীক্ষক সেই অতিরিক্ত বা কম মূল্যায়ন নির্ধারণ না করলে কাউকে দণ্ড দেওয়া যাবে না। ধারাটি ২০২৬ সালে যুক্ত হয়েছে।",
+      "en": "Over-assessing or under-assessing public examination answer scripts is punishable with up to two years' imprisonment, or a fine, or both; but no one is convicted unless a third examiner has determined the over- or under-assessment. Added in 2026."
+    },
+    "caution": {
+      "bn": "পরীক্ষার্থীর নিজের প্রতিকার হলো বোর্ডের ফল পুনঃনিরীক্ষণ; এই ধারা পরীক্ষকের শাস্তির জন্য।",
+      "en": "The examinee's own remedy is the Board's re-scrutiny; this section is about punishing the examiner."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ১০ক (২০২৬): খাতায় বেশি বা কম নম্বর: অনধিক ২ বছর বা অর্থদণ্ড বা উভয়, তৃতীয় পরীক্ষক নির্ধারণ করলে তবেই।",
+      "coreRuleEn": "Public Examinations Act s.10A (2026): over- or under-marking: up to 2 years, or fine, or both, only if a third examiner finds it.",
+      "appliesWhen": "পরীক্ষক ইচ্ছাকৃত কম বা বেশি নম্বর দিলে তার শাস্তি জানতে চাইলে।",
+      "doesNotApplyWhen": "ফল পুনঃনিরীক্ষণের আবেদন পদ্ধতি।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-59288.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "examiner gave wrong marks punishment",
+      "খাতায় কম নম্বর দিলে",
+      "undue assessment answer script",
+      "তৃতীয় পরীক্ষক"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-10",
+      "public-exams-1980-5"
+    ],
+    "contentHash": "75a09eba386249617fe60d8ec3308c859223dd3be13489a071999a96bd8b3d47"
+  },
+  {
+    "id": "public-exams-1980-11",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 11",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "পাবলিক পরীক্ষায় বাধা বা হলে বিশৃঙ্খলা: অনধিক ১ বছর কারাদণ্ড বা জরিমানা (পাবলিক পরীক্ষা আইন ধারা ১১)",
+      "en": "Obstructing a public examination or creating disturbance in the hall: up to 1 year or fine (Public Examinations Act s.11)"
+    },
+    "originalText": "11. Whoever in any manner intentionally- (a) obstructs any person in the discharge of his duties in connection with a public examination; or (b) obstructs the holding of a public examination; or (c) creates disturbances in any examination hall, shall be punishable with imprisonment for a term which may extend to one year or with fine, or with both.",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "ইচ্ছাকৃতভাবে পরীক্ষার দায়িত্ব পালনে কাউকে বাধা দিলে, পাবলিক পরীক্ষা অনুষ্ঠানে বাধা দিলে, বা পরীক্ষার হলে বিশৃঙ্খলা করলে অনধিক এক বছর কারাদণ্ড, বা অর্থদণ্ড, বা উভয়।",
+      "en": "Intentionally obstructing anyone performing examination duties, obstructing the holding of a public examination, or creating disturbance in an examination hall is punishable with up to one year's imprisonment, or a fine, or both."
+    },
+    "caution": {
+      "bn": "পরীক্ষকের ওপর হামলা হলে দণ্ডবিধির ধারাও প্রযোজ্য।",
+      "en": "An assault on exam staff also falls under the Penal Code."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ১১: পরীক্ষায় বাধা বা হলে বিশৃঙ্খলা: অনধিক ১ বছর বা অর্থদণ্ড বা উভয়।",
+      "coreRuleEn": "Public Examinations Act s.11: obstructing an exam or disturbing the hall: up to 1 year, or fine, or both.",
+      "appliesWhen": "পরীক্ষাকেন্দ্রে হট্টগোল বা পরীক্ষা বন্ধের চেষ্টা হলে।",
+      "doesNotApplyWhen": "নকল সরবরাহ (ধারা ৯)।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11239.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1980-03-28",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "disturbance in exam hall",
+      "পরীক্ষায় বাধা",
+      "exam centre chaos"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-14"
+    ],
+    "contentHash": "12db45794b7b7e8834843c3e7698e6a55436ad8c05e86904e602f81c805b1845"
+  },
+  {
+    "id": "public-exams-1980-12",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 12",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats",
+      "rights"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "বিশ্ববিদ্যালয় বা বোর্ডের কর্মকর্তা-কর্মচারী বা পরীক্ষার দায়িত্বপ্রাপ্ত কেউ এই আইনের অপরাধ করলে: অনধিক ৫ বছর কারাদণ্ড বা জরিমানা (পাবলিক পরীক্ষা আইন ধারা ১২)",
+      "en": "An officer or employee of a University or Board, or anyone on exam duty, committing an offence under the Act: up to 5 years or fine (Public Examinations Act s.12)"
+    },
+    "originalText": "12. Whoever, being an officer or employee of a University or Board or being entrusted with any duty or responsibility in connection with any public examination, commits an offence under this Act shall be punishable with imprisonment for a term which may extend to five years, or with fine, or with both.",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "বিশ্ববিদ্যালয় বা বোর্ডের কর্মকর্তা বা কর্মচারী, অথবা পাবলিক পরীক্ষা সংক্রান্ত কোনো দায়িত্বপ্রাপ্ত ব্যক্তি (যেমন কেন্দ্র সচিব, হল পরিদর্শক) এই আইনের কোনো অপরাধ করলে অনধিক পাঁচ বছর কারাদণ্ড, বা অর্থদণ্ড, বা উভয়।",
+      "en": "An officer or employee of a University or Board, or anyone entrusted with a duty in connection with a public examination (such as a centre secretary or invigilator), who commits an offence under this Act is punishable with up to five years' imprisonment, or a fine, or both."
+    },
+    "caution": {
+      "bn": "চাকরির বিধিতে আলাদা বিভাগীয় ব্যবস্থাও হতে পারে।",
+      "en": "Separate departmental action under service rules may follow too."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ১২: বোর্ড বা বিশ্ববিদ্যালয়ের কর্মচারী বা পরীক্ষার দায়িত্বে থাকা কেউ অপরাধ করলে অনধিক ৫ বছর বা অর্থদণ্ড বা উভয়।",
+      "coreRuleEn": "Public Examinations Act s.12: a Board or University employee, or anyone on exam duty, committing an offence: up to 5 years, or fine, or both.",
+      "appliesWhen": "শিক্ষক বা বোর্ডের কর্মচারী প্রশ্ন ফাঁস বা নকলে জড়িত থাকলে।",
+      "doesNotApplyWhen": "সাধারণ ব্যক্তির অপরাধ (নিজ নিজ ধারা)।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11240.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1980-03-28",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "teacher involved question leak",
+      "বোর্ড কর্মচারী প্রশ্ন ফাঁস",
+      "invigilator helping cheating"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-4",
+      "public-exams-1980-9",
+      "public-exams-1980-12a"
+    ],
+    "contentHash": "acc905d587968eda20a91a7a1a46e4107eb1cbb6216ce7f8c0d38cb89afc9ce1"
+  },
+  {
+    "id": "public-exams-1980-12a",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 12A",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "পরীক্ষা সংশ্লিষ্ট প্রতিষ্ঠান বা সেবাদাতার সহায়তা বা যোগসাজশে অপরাধ হলে জরিমানা, নিষেধাজ্ঞা, লাইসেন্স স্থগিত বা কালো তালিকা (পাবলিক পরীক্ষা আইন ধারা ১২ক)",
+      "en": "Institutions or service providers whose aid or collusion causes an offence: fine, debarment, licence suspension or blacklisting (Public Examinations Act s.12A)"
+    },
+    "originalText": "[12A. Where any offence under this Act is committed due to aiding, collusion or willful act of any institution or service provider related with conducting public examinaiton, such institution or service provider shall be liable to fine and may also be subject to debarment, suspension of license, or blacklisting, as the case may be.]",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "পরীক্ষা পরিচালনার সঙ্গে যুক্ত কোনো প্রতিষ্ঠান বা সেবাদাতার (যেমন ছাপাখানা) সহায়তা, যোগসাজশ বা ইচ্ছাকৃত কাজে এই আইনের অপরাধ হলে, সেই প্রতিষ্ঠান বা সেবাদাতা অর্থদণ্ডে দণ্ডিত হবে এবং ক্ষেত্রমতো নিষিদ্ধ, লাইসেন্স স্থগিত বা কালো তালিকাভুক্ত হতে পারে। ধারাটি ২০২৬ সালে যুক্ত হয়েছে।",
+      "en": "Where an offence under this Act is committed through the aid, collusion or wilful act of an institution or service provider connected with conducting the examination (such as a press), it is liable to a fine and may be debarred, have its licence suspended or be blacklisted. Added in 2026."
+    },
+    "caution": {
+      "bn": "ব্যক্তির শাস্তি আলাদাভাবে নিজ ধারায় হবে।",
+      "en": "Individuals are still punished under their own sections."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ১২ক (২০২৬): যোগসাজশকারী প্রতিষ্ঠান বা সেবাদাতার অর্থদণ্ড, নিষেধাজ্ঞা, লাইসেন্স স্থগিত বা কালো তালিকা।",
+      "coreRuleEn": "Public Examinations Act s.12A (2026): a colluding institution or service provider: fine, debarment, licence suspension or blacklisting.",
+      "appliesWhen": "কোনো স্কুল, কেন্দ্র বা ছাপাখানা প্রশ্ন ফাঁসে জড়িত থাকলে।",
+      "doesNotApplyWhen": "ব্যক্তির দণ্ড।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট; সংশ্লিষ্ট কর্তৃপক্ষ"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-59289.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "exam centre blacklisted",
+      "প্রতিষ্ঠান কালো তালিকা পরীক্ষা",
+      "printing press question leak"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-12",
+      "public-exams-1980-9a"
+    ],
+    "contentHash": "28971e3538a834122a9eab8a258816465a7bf5b59ca62b7d86321ac6a9f8ac4c"
+  },
+  {
+    "id": "public-exams-1980-13",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 13",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "এই আইনের অপরাধে প্ররোচনা বা চেষ্টা করলেও মূল অপরাধের সমান শাস্তি (পাবলিক পরীক্ষা আইন ধারা ১৩)",
+      "en": "Abetting or attempting an offence under the Act carries the same punishment as the offence (Public Examinations Act s.13)"
+    },
+    "originalText": "13. Whoever abets or attempts to commit any offence under this Act shall be punishable with the punishment provided for the offence.",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "এই আইনের কোনো অপরাধে কেউ প্ররোচনা দিলে বা অপরাধ করার চেষ্টা করলে, সেই অপরাধের জন্য নির্ধারিত শাস্তিই পাবেন।",
+      "en": "Whoever abets or attempts any offence under this Act is punishable with the punishment provided for that offence."
+    },
+    "caution": {
+      "bn": "যে পরীক্ষার্থী নকল বা প্রক্সির ব্যবস্থা করান তিনিও দায়ী হতে পারেন।",
+      "en": "An examinee who arranges a proxy or cheating can be liable too."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ১৩: প্ররোচনা বা চেষ্টাতেও মূল অপরাধের সমান শাস্তি।",
+      "coreRuleEn": "Public Examinations Act s.13: abetment or attempt gets the same punishment as the offence.",
+      "appliesWhen": "প্রশ্ন কিনলে বা প্রক্সি ঠিক করলে পরীক্ষার্থী বা অভিভাবক দায়ী কি না জানতে চাইলে।",
+      "doesNotApplyWhen": "পরীক্ষার সঙ্গে সম্পর্কহীন অপরাধে প্ররোচনা (দণ্ডবিধি দেখুন)।",
+      "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11241.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "1980-03-28",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "abetment exam offence",
+      "প্রশ্ন কিনলে শাস্তি",
+      "attempt exam cheating"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-3",
+      "public-exams-1980-4"
+    ],
+    "contentHash": "037949c8b78a6bef6dd87ca3590b1c3133c574fbe2eb2e6088269139b300a9c0"
+  },
+  {
+    "id": "public-exams-1980-13a",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 13A",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats",
+      "family"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "এই আইনের অপরাধে শিশু জড়িত হলে শিশু আইন, ২০১৩ অনুযায়ী ব্যবস্থা (পাবলিক পরীক্ষা আইন ধারা ১৩ক)",
+      "en": "A child in conflict with this Act is dealt with under the Children Act 2013 (Public Examinations Act s.13A)"
+    },
+    "originalText": "[13A. Notwithstanding anything contained in any other provision of this Act, if a child is in conflict with any provision of this Act, he shall be dealt with the provisions of the Children Act, 2013 (Act No. XXIV of 2013).]",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "এই আইনের অন্য বিধানে যা-ই থাকুক, কোনো শিশু (১৮ বছরের কম) এই আইনের কোনো বিধানের সঙ্গে সংঘাতে জড়ালে তার বিষয়ে শিশু আইন, ২০১৩ অনুযায়ী ব্যবস্থা হবে। ধারাটি ২০২৬ সালে যুক্ত হয়েছে।",
+      "en": "Whatever the rest of the Act says, a child in conflict with any of its provisions is dealt with under the Children Act 2013. Added in 2026."
+    },
+    "caution": {
+      "bn": "এসএসসি পরীক্ষার্থীরা সাধারণত শিশু; তাদের ক্ষেত্রে শিশু-আদালত ও শিশু আইনের সুরক্ষা প্রযোজ্য।",
+      "en": "Most SSC candidates are children; the Children's Court and Children Act protections apply to them."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ১৩ক (২০২৬): শিশু জড়িত হলে শিশু আইন ২০১৩ প্রযোজ্য।",
+      "coreRuleEn": "Public Examinations Act s.13A (2026): a child is dealt with under the Children Act 2013.",
+      "appliesWhen": "নকল বা প্রক্সিতে ধরা পড়া পরীক্ষার্থী নাবালক হলে।",
+      "doesNotApplyWhen": "প্রাপ্তবয়স্ক অপরাধী।",
+      "forum": "শিশু-আদালত"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-59290.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "minor caught cheating exam",
+      "নাবালক পরীক্ষার্থী নকল",
+      "child exam offence"
+    ],
+    "relatedProvisions": [
+      "children-2013-16",
+      "children-2013-33",
+      "public-exams-1980-3"
+    ],
+    "contentHash": "802c6e40ea50b67014c78e81621ad82bd0184b61108eb6007705655ce31f117b"
+  },
+  {
+    "id": "public-exams-1980-13b",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 13B",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "পরীক্ষা সংক্রান্ত অপরাধের বিশ্বাসযোগ্য তথ্যদাতার পরিচয়, দায় ও প্রতিশোধ থেকে সুরক্ষা; লঙ্ঘনে অনধিক ৬ মাস (পাবলিক পরীক্ষা আইন ধারা ১৩খ)",
+      "en": "Whistleblowers on examination offences are protected from disclosure, liability and retaliation; breach up to 6 months (Public Examinations Act s.13B)"
+    },
+    "originalText": "[13B. (1) Whoever provides credible. information regarding any offence relating to examination, shall be protected from disclosure of identity, legal liability and retaliation. (2) Whoever violates the provision of sub-section (1), shall be punishable with imprisonment for a term which may extend to six months, or with fine, or with both.]",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "পরীক্ষা সংক্রান্ত কোনো অপরাধের বিষয়ে বিশ্বাসযোগ্য তথ্য দিলে তথ্যদাতার পরিচয় প্রকাশ, আইনি দায় ও প্রতিশোধ থেকে তিনি সুরক্ষিত থাকবেন। এই সুরক্ষা ভঙ্গ করলে অনধিক ছয় মাস কারাদণ্ড, বা অর্থদণ্ড, বা উভয়। ধারাটি ২০২৬ সালে যুক্ত হয়েছে।",
+      "en": "A person who gives credible information about an examination offence is protected from disclosure of identity, legal liability and retaliation. Breaching this protection is punishable with up to six months' imprisonment, or a fine, or both. Added in 2026."
+    },
+    "caution": {
+      "bn": "তথ্য বিশ্বাসযোগ্য হতে হবে; মিথ্যা অভিযোগ সুরক্ষা পায় না।",
+      "en": "The information must be credible; false allegations are not protected."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ১৩খ (২০২৬): প্রশ্ন ফাঁস বা পরীক্ষা অপরাধের তথ্যদাতা সুরক্ষিত; পরিচয় ফাঁস বা প্রতিশোধে অনধিক ৬ মাস।",
+      "coreRuleEn": "Public Examinations Act s.13B (2026): whistleblowers on exam offences are protected; disclosing them or retaliating: up to 6 months.",
+      "appliesWhen": "প্রশ্ন ফাঁসের খবর দিলে নিজের নিরাপত্তা নিয়ে চিন্তিত হলে।",
+      "doesNotApplyWhen": "অন্য বিষয়ের তথ্য প্রকাশ (জনস্বার্থ তথ্য প্রকাশ আইন দেখুন)।",
+      "forum": "থানা; মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-59291.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "report question leak protection",
+      "প্রশ্ন ফাঁসের তথ্য দিলে সুরক্ষা",
+      "exam whistleblower"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-4",
+      "public-exams-1980-14"
+    ],
+    "contentHash": "79ed43fac16dd25e3831d01200b1dc1e62b7b734af7e1ac4e6e7337fc4013a36"
+  },
+  {
+    "id": "public-exams-1980-14",
+    "actId": "act_public_exams_1980",
+    "sectionNumber": "Section 14",
+    "primaryCategory": "threats",
+    "categories": [
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "পাবলিক পরীক্ষা আইনের অপরাধ আমলযোগ্য; মেট্রোপলিটন বা সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট সংক্ষিপ্ত পদ্ধতিতে বিচার করেন (পাবলিক পরীক্ষা আইন ধারা ১৪)",
+      "en": "Offences under the Public Examinations Act are cognizable and tried summarily by a Metropolitan or Senior Judicial Magistrate (Public Examinations Act s.14)"
+    },
+    "originalText": "[14. Notwithstanding anything contained in the Code of Criminal Procedure, 1898 (Act No. V of 1898),- (a) an offence under this Act shall be congnizable; (b) no Court other than that of a Metropolitan Magistrate in metropolitan area or a Senior Judicial Magistrate (Magistrate of the first class) other than in metropolitan area shall try an offence under this Act; and (c) a Court trying an offence under this Act shall try the offence summarily in accordance with the procedure laid down in the said Code for summary trial of summons cases.]",
+    "originalLanguage": "en",
+    "plainExplanation": {
+      "bn": "ফৌজদারি কার্যবিধিতে যা-ই থাকুক: এই আইনের অপরাধ আমলযোগ্য (পুলিশ পরোয়ানা ছাড়া ব্যবস্থা নিতে পারে, থানায় মামলা করা যায়); মেট্রোপলিটন এলাকায় মেট্রোপলিটন ম্যাজিস্ট্রেট এবং অন্যত্র সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট (প্রথম শ্রেণি) ছাড়া অন্য আদালত বিচার করবে না; এবং বিচার হবে সমন মামলার সংক্ষিপ্ত বিচার পদ্ধতিতে। ধারাটি ২০২৬ সালে প্রতিস্থাপিত।",
+      "en": "Notwithstanding the Code of Criminal Procedure: offences under this Act are cognizable (police can act without a warrant and a case can be filed at the police station); only a Metropolitan Magistrate in a metropolitan area, or a Senior Judicial Magistrate (first class) elsewhere, tries them; and the trial is summary, by the procedure for summons cases. Substituted in 2026."
+    },
+    "caution": {
+      "bn": "শিশু জড়িত হলে শিশু-আদালতে বিচার (ধারা ১৩ক)।",
+      "en": "A child is tried in the Children's Court (s.13A)."
+    },
+    "modelDigest": {
+      "coreRuleBn": "পাবলিক পরীক্ষা আইন ধারা ১৪: অপরাধ আমলযোগ্য; মেট্রোপলিটন বা সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট সংক্ষিপ্ত পদ্ধতিতে বিচার করেন।",
+      "coreRuleEn": "Public Examinations Act s.14: offences are cognizable; a Metropolitan or Senior Judicial Magistrate tries them summarily.",
+      "appliesWhen": "প্রশ্ন ফাঁস বা নকলের মামলা কোথায় করবেন, কোন আদালতে বিচার হয় জানতে চাইলে।",
+      "doesNotApplyWhen": "শিশু অভিযুক্ত (শিশু-আদালত)।",
+      "forum": "থানা; মেট্রোপলিটন ম্যাজিস্ট্রেট / সিনিয়র জুডিশিয়াল ম্যাজিস্ট্রেট"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-610/section-11242.html",
+    "retrievalDate": "2026-12-22",
+    "effectiveDate": "2026-07-16",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "which court exam offence",
+      "প্রশ্ন ফাঁসের মামলা কোথায়",
+      "public examination offence cognizable",
+      "কোন আইনে বিচার হয় পরীক্ষা"
+    ],
+    "relatedProvisions": [
+      "public-exams-1980-4",
+      "public-exams-1980-13a"
+    ],
+    "contentHash": "32b5cdf4550b9c176326b0c280cfa7f6b3db679eff3f01f09a3bd1c531c45a74"
+  },
+  {
+    "id": "private-univ-2010-3",
+    "actId": "act_private_university_2010",
+    "sectionNumber": "Section 3",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "consumer"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "সরকারের সাময়িক অনুমতিপত্র বা সনদপত্র ছাড়া বেসরকারী বিশ্ববিদ্যালয় স্থাপন, পরিচালনা বা বিদেশী ডিগ্রি দেওয়া নিষেধ; অননুমোদিত ক্যাম্পাসের বিজ্ঞাপন নিষেধ (বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৩)",
+      "en": "No private university, and no foreign degree course, without the Government's provisional permission or certificate; no advertising unapproved campuses (Private University Act s.3)"
+    },
+    "originalText": "৩। (১) উপ-ধারা (২) এর বিধান সাপেক্ষে, এই আইনের বিধান অনুযায়ী বাংলাদেশের যে কোন স্থানে বেসরকারী বিশ্ববিদ্যালয় স্থাপন করা যাইবে। (২) এই আইনের অধীন সরকারের নিকট হইতে সাময়িক অনুমতিপত্র বা, ক্ষেত্রমত, সনদপত্র গ্রহণ ব্যতীত, বাংলাদেশের কোন স্থানে কোন বেসরকারী বিশ্ববিদ্যালয় স্থাপন বা পরিচালনা করা যাইবে না, বা বাংলাদেশে কোন বিদেশী বিশ্ববিদ্যালয়ের অধীন স্নাতক বা স্নাতকোত্তর ডিগ্রি অথবা ডিপ্লোমা বা সার্টিফিকেট কোর্স পরিচালনা বা কোন ডিগ্রি, ডিপ্লোমা বা সার্টিফিকেট প্রদান করা যাইবে না। (৩) এই আইনের আধীনে অনুমোদনপ্রাপ্ত নয় এমন কোন বেসরকারী বিশ্ববিদ্যালয় বা বাংলাদেশে কোন বিদেশী বিশ্ববিদ্যালয়/প্রতিষ্ঠানের কোন শাখা ক্যাম্পাস, স্টাডি সেন্টার বা টিউটোরিয়াল সেন্টার ইত্যাদিতে শিক্ষার্থী ভর্তি বা শিক্ষা কার্যক্রম পরিচালনা করিবার উদ্দেশ্যে কোনরূপ ব্রোশিয়ার, প্রসপেকটাস, লিফলেট ইত্যাদি প্রকাশ ও প্রচার করা যাইবে না। ইহা ছাড়াও প্রিন্ট বা ইলেকট্রনিক মিডিয়ায়ও কোন ধরণের বিজ্ঞাপন প্রকাশ ও প্রচার করা যাইবে না। (৪) উপ-ধারা (১) ও (২) এ যাহা কিছুই থাকুক না কেন, দেশের পরিবেশ, নিরাপত্তা, জনস্বার্থ বা অন্য কোন বিষয় বিবেচনাক্রমে, যদি সরকার কোন স্থানে বেসরকারী বিশ্ববিদ্যালয় বা উহার ক্যাম্পাস স্থাপন করা যাইবে না মর্মে ঘোষণা প্রদান করে, তাহা হইলে এইরুপ কোন স্থানে কোন বেসরকারী বিশ্ববিদ্যালয় বা উহার ক্যাম্পাস স্থাপন করা যাইবে না। (৫) কোন বেসরকারী বিশ্ববিদ্যালয় এইরূপ কোন নামে স্থাপন করা যাইবে না, যে নামে এই আইন বা অন্য কোন আইনের অধীন কোন স্বীকৃত বা বেসরকারী বিশ্ববিদ্যালয় ইতিপূর্বে স্থাপিত হইয়া উক্ত নামে বহাল আছে, বা যে নামে পূর্বে কোন স্বীকৃত বা বেসরকারী বিশ্ববিদ্যালয় বহাল ছিল কিন্তু বর্তমানে উক্ত নামে কোন বিশ্ববিদ্যালয় বহাল নাই বা উক্ত নামের সহিত প্রস্তাবিত নামের সাদৃশ্য থাকে: তবে শর্ত থাকে যে, কোন বিদ্যমান বেসরকারী বিশ্ববিদ্যালয়, সরকারের পূর্বানুমোদনক্রমে এবং এই আইনের অধীন যে সকল শর্ত প্রতিপালনক্রমে একটি নূতন বেসরকারী বিশ্ববিদ্যালয় স্থাপন করিতে হয় সে সকল শর্ত পূরণক্রমে, উহার সাদৃশ্যপূর্ণ নামে আরেকটি পৃথক ও পূর্ণাঙ্গ বিশ্ববিদ্যালয় স্থাপন করিতে পারিবে। (৬) এই আইনের অধীন স্থাপিত প্রত্যেক বেসরকারী বিশ্ববিদ্যালয়ের স্থায়ী ধারাবাহিকতা এবং একটি সাধারণ সীলমোহর থাকিবে এবং উহার নিজস্ব নামে স্থাবর ও অস্থাবর সম্পত্তি অর্জন করিবার, অধিকারে রাখিবার এবং হস্তান্তর করিবার অধিকার থাকিবে এবং উক্ত নামে বেসরকারী বিশ্ববিদ্যালয়ের পক্ষে বা বিপক্ষে মামলা দায়ের বা পরিচালনা করা যাইবে।",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "সরকারের কাছ থেকে সাময়িক অনুমতিপত্র বা সনদপত্র না নিয়ে বাংলাদেশে কোনো বেসরকারী বিশ্ববিদ্যালয় স্থাপন বা পরিচালনা করা যাবে না, এবং কোনো বিদেশী বিশ্ববিদ্যালয়ের অধীনে স্নাতক, স্নাতকোত্তর, ডিপ্লোমা বা সার্টিফিকেট কোর্স চালানো বা ডিগ্রি দেওয়া যাবে না। অননুমোদিত বিশ্ববিদ্যালয় বা বিদেশী বিশ্ববিদ্যালয়ের শাখা ক্যাম্পাস, স্টাডি সেন্টার বা টিউটোরিয়াল সেন্টারে ভর্তির জন্য ব্রোশিয়ার, প্রসপেক্টাস, লিফলেট বা পত্রিকা ও টিভির বিজ্ঞাপন প্রকাশ নিষেধ।",
+      "en": "No private university may be set up or run in Bangladesh without the Government's provisional permission or certificate, and no undergraduate, postgraduate, diploma or certificate course of a foreign university may be run, nor any such degree awarded. Brochures, prospectuses, leaflets and print or broadcast advertisements to admit students to an unapproved university, or to a branch campus, study centre or tutorial centre of a foreign university, are banned."
+    },
+    "caution": {
+      "bn": "কোন বিশ্ববিদ্যালয় ও প্রোগ্রাম অনুমোদিত তা ইউজিসির তালিকায় মিলিয়ে নিন। ধারা ৩(২) ও ৩(৩) লঙ্ঘন ধারা ৪৯-এ অপরাধ।",
+      "en": "Check the UGC's list for approved universities and programmes. Breaching s.3(2) or s.3(3) is an offence under s.49."
+    },
+    "modelDigest": {
+      "coreRuleBn": "বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৩: সরকারের অনুমতিপত্র বা সনদপত্র ছাড়া বেসরকারী বিশ্ববিদ্যালয় বা বিদেশী ডিগ্রি কোর্স চালানো যায় না; অননুমোদিত ক্যাম্পাসের বিজ্ঞাপন নিষিদ্ধ।",
+      "coreRuleEn": "Private University Act s.3: no private university or foreign degree course without the Government's permission or certificate; advertising unapproved campuses is banned.",
+      "appliesWhen": "কোনো বিশ্ববিদ্যালয় বা বিদেশী ডিগ্রি প্রোগ্রাম বৈধ কি না, বা অনুমোদনহীন প্রতিষ্ঠানে ভর্তি হলে কী হবে জানতে চাইলে।",
+      "doesNotApplyWhen": "সরকারি বিশ্ববিদ্যালয়; জাতীয় বিশ্ববিদ্যালয়ের অধিভুক্ত কলেজ।",
+      "forum": "বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি); শিক্ষা মন্ত্রণালয়"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1057/section-40784.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "unapproved private university",
+      "অনুমোদনহীন বিশ্ববিদ্যালয়",
+      "foreign university branch campus bangladesh",
+      "বিদেশী ডিগ্রি বৈধ কি না",
+      "study centre illegal"
+    ],
+    "relatedProvisions": [
+      "private-univ-2010-13",
+      "private-univ-2010-49"
+    ],
+    "contentHash": "84bc512b9bfe81625d411e825cd2ecea8092e63d0536e5d39b39e7f31899c16b"
+  },
+  {
+    "id": "private-univ-2010-4",
+    "actId": "act_private_university_2010",
+    "sectionNumber": "Section 4",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "বেসরকারী বিশ্ববিদ্যালয় জাতি, ধর্ম, বর্ণ, লিঙ্গ, জন্মস্থান বা প্রতিবন্ধিতা নির্বিশেষে সকল যোগ্য শিক্ষার্থীর জন্য উন্মুক্ত (বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪)",
+      "en": "A private university is open to every eligible student regardless of race, religion, caste, sex, birthplace or disability (Private University Act s.4)"
+    },
+    "originalText": "৪। বেসরকারী বিশ্ববিদ্যালয় জাতি, ধর্ম, বর্ণ, গোত্র, লিঙ্গ, জন্মস্থান বা শারীরিক প্রতিবন্ধকতা নির্বিশেষে সকল শ্রেণীর যোগ্য শিক্ষার্থীর ভর্তি, জ্ঞানার্জন এবং সাফল্যের সহিত ডিগ্রি, ডিপ্লোমা বা সার্টিফিকেট কোর্স সমাপনান্তে সার্টিফিকেট প্রাপ্তির জন্য উন্মুক্ত থাকিবে।",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "বেসরকারী বিশ্ববিদ্যালয় জাতি, ধর্ম, বর্ণ, গোত্র, লিঙ্গ, জন্মস্থান বা শারীরিক প্রতিবন্ধকতা নির্বিশেষে সকল যোগ্য শিক্ষার্থীর ভর্তি, পড়াশোনা এবং কোর্স শেষে সার্টিফিকেট পাওয়ার জন্য উন্মুক্ত থাকবে।",
+      "en": "A private university must be open to all eligible students, regardless of race, religion, caste, clan, sex, place of birth or physical disability, for admission, study, and the certificate on completing the course."
+    },
+    "caution": {
+      "bn": "\"যোগ্য\" মানে বিশ্ববিদ্যালয়ের ভর্তির যোগ্যতা পূরণ করা।",
+      "en": "\"Eligible\" means meeting the university's admission requirements."
+    },
+    "modelDigest": {
+      "coreRuleBn": "বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪: সকল যোগ্য শিক্ষার্থীর জন্য উন্মুক্ত, বৈষম্য ছাড়া।",
+      "coreRuleEn": "Private University Act s.4: open to all eligible students without discrimination.",
+      "appliesWhen": "ধর্ম, লিঙ্গ বা প্রতিবন্ধিতার কারণে ভর্তি না নিলে।",
+      "doesNotApplyWhen": "যোগ্যতা পূরণ না হলে ভর্তি না পাওয়া।",
+      "forum": "বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি)"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1057/section-40785.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "private university discrimination admission",
+      "প্রতিবন্ধী শিক্ষার্থী ভর্তি বিশ্ববিদ্যালয়",
+      "বেসরকারি বিশ্ববিদ্যালয় সবার জন্য উন্মুক্ত"
+    ],
+    "relatedProvisions": [
+      "private-univ-2010-48",
+      "constitution-28"
+    ],
+    "contentHash": "12178f227f259c6ea0704b0a3994039e2638ca08ac69dcc79c10d5089a7f4eab"
+  },
+  {
+    "id": "private-univ-2010-9",
+    "actId": "act_private_university_2010",
+    "sectionNumber": "Section 9",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "consumer"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "সনদপত্রের শর্ত: ৬% আসনে বিনা টিউশন ফিতে পড়া (৩% মুক্তিযোদ্ধার সন্তান, ৩% প্রত্যন্ত অঞ্চলের মেধাবী দরিদ্র), নিজস্ব জমি ও স্থায়ী ক্যাম্পাস, নিরাপত্তা (বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৯)",
+      "en": "Conditions for the certificate: 6% of seats free of tuition (3% freedom fighters' children, 3% poor meritorious students from remote areas), own land and permanent campus, safety (Private University Act s.9)"
+    },
+    "originalText": "৯। ধারা ৭ এর অধীন সাময়িক অনুমতিপ্রাপ্ত প্রত্যেক বেসরকারী বিশ্ববিদ্যালয়কে এই আইনের অধীন সনদপত্রের জন্য নিম্নবর্ণিত শর্তাবলী পূরণ করিতে হইবে, যথা:- (১) ঢাকা ও চট্টগ্রাম মেট্রোপলিটন এলাকার ক্ষেত্রে, প্রস্তাবিত বেসরকারী বিশ্ববিদ্যালয়ের নামে অন্যূন ১ (এক) একর পরিমাণ এবং অন্যান্য এলাকার জন্য অন্যূন ২ (দুই) একর পরিমাণ নিষ্কন্টক, অখন্ড ও দায়মুক্ত জমি থাকিতে হইবে; (২) দফা (১) এ উল্লিখিত বেসরকারী বিশ্ববিদ্যালয়ের নিজস্ব জমিতে যথাযথ কর্তৃপক্ষ কর্তৃক ক্যাম্পাস ও বিশ্ববিদ্যালয়ের ভবনাদির প্ল্যান অনুমোদন করাইয়া, সাময়িক অনুমতিপত্রে প্রদত্ত মেয়াদের মধ্যে, বেসরকারী বিশ্ববিদ্যালয়ের স্থায়ী অবকাঠামো নির্মাণ করিতে হইবে; (৩) প্রস্তাবিত বেসরকারী বিশ্ববিদ্যালয়ের জমি কোন ব্যক্তি বা প্রতিষ্ঠানের নিকট কোনভাবে দায়বদ্ধ বা হস্তান্তর করা যাইবে না; (৪) বেসরকারী বিশ্ববিদ্যালয়ের প্রত্যেক শিক্ষাবর্ষে ভর্তিকৃত পূর্ণকালীন শিক্ষার্থীদের ন্যূনতম শতকরা ছয় তন্মধ্যে শতকরা তিন ভাগ আসন মুক্তিযোদ্ধাদের সন্তান এবং শতকরা তিন ভাগ আসন প্রত্যন্ত অনুন্নত অঞ্চলের মেধাবী অথচ দরিদ্র শিক্ষার্থীদের ভর্তির জন্য সংরক্ষণপূর্বক এই সকল শিক্ষার্থীকে টিউশন ফি অন্যান্য ফি ব্যতীত বিশ্ববিদ্যালয়ে অধ্যয়নের সুযোগ প্রদান করিতে হইবে এবং প্রতি শিক্ষা বৎসরের অধ্যয়নরত এইরূপ শিক্ষার্থীর তালিকা বিশ্ববিদ্যালয় মঞ্জুরী কমিশনে দাখিল করিতে হইবে; (৫) ক্যাম্পাসে শিক্ষার্থীদের চলাফেরা, শিক্ষা অর্জন ও জীবনের নিরাপত্তা বিধানের ব্যবস্থা করিতে হইবে; (৬) বেসরকারী বিশ্ববিদ্যালয়ের বাৎসরিক বাজেটের ব্যয় খাতে কমিশন কর্তৃক নির্ধারিত একটি অংশ গবেষণার জন্য বরাদ্দপূর্বক উহা ব্যয় করিতে হইবে; এবং (৭) সাময়িক অনুমতিপ্রাপ্ত প্রত্যেক বেসরকারী বিশ্ববিদ্যালয়কে সনদপত্র প্রাপ্তির জন্য আবেদনের পূর্বে এই আইনের অধীন প্রযোজ্য সকল শর্তাদি প্রতিপালন করিতে হইবে।",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "সাময়িক অনুমতিপ্রাপ্ত বিশ্ববিদ্যালয়কে সনদপত্রের জন্য যা পূরণ করতে হবে: ঢাকা ও চট্টগ্রাম মেট্রোপলিটন এলাকায় অন্তত ১ একর, অন্যত্র ২ একর নিষ্কণ্টক জমি; সেই জমিতে অনুমোদিত নকশায় স্থায়ী ক্যাম্পাস; প্রতি শিক্ষাবর্ষে ভর্তি হওয়া পূর্ণকালীন শিক্ষার্থীর অন্তত ৬% আসন সংরক্ষণ, যার ৩% মুক্তিযোদ্ধাদের সন্তান ও ৩% প্রত্যন্ত অনুন্নত অঞ্চলের মেধাবী কিন্তু দরিদ্র শিক্ষার্থী, যারা টিউশন ফি ও অন্যান্য ফি ছাড়া পড়বে, এবং তাদের তালিকা প্রতি বছর ইউজিসিতে জমা; ক্যাম্পাসে শিক্ষার্থীদের চলাফেরা, পড়াশোনা ও জীবনের নিরাপত্তা; বাজেটের নির্ধারিত অংশ গবেষণায় ব্যয়।",
+      "en": "To get its certificate, a provisionally permitted university must have at least 1 acre of unencumbered land in the Dhaka and Chittagong metropolitan areas, or 2 acres elsewhere; build a permanent campus there to an approved plan; reserve at least 6% of the full-time students admitted each academic year, 3% for freedom fighters' children and 3% for meritorious but poor students from remote, underdeveloped areas, who study without tuition and other fees, and file the list with the UGC each year; secure students' movement, study and safety on campus; and spend a UGC-set share of its budget on research."
+    },
+    "caution": {
+      "bn": "ধারাটি সনদপত্রের শর্ত হিসেবে লেখা; কোটার আবেদন পদ্ধতি প্রতিটি বিশ্ববিদ্যালয়ের নিজস্ব। শর্ত না মানলে ইউজিসিতে অভিযোগ করা যায় (ধারা ৪৮)।",
+      "en": "The section is written as a condition of the certificate; how to apply for the quota is each university's own process. Non-compliance can be reported to the UGC (s.48)."
+    },
+    "modelDigest": {
+      "coreRuleBn": "বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৯(৪): প্রতি বছর অন্তত ৬% আসন বিনা টিউশন ও অন্যান্য ফিতে: ৩% মুক্তিযোদ্ধার সন্তান, ৩% প্রত্যন্ত অঞ্চলের মেধাবী দরিদ্র; তালিকা ইউজিসিতে।",
+      "coreRuleEn": "Private University Act s.9(4): at least 6% of seats each year free of tuition and other fees: 3% freedom fighters' children, 3% poor meritorious students from remote areas; list filed with the UGC.",
+      "appliesWhen": "বেসরকারি বিশ্ববিদ্যালয়ে মুক্তিযোদ্ধা কোটা বা দরিদ্র শিক্ষার্থীর ফ্রি পড়ার সুযোগ জানতে চাইলে।",
+      "doesNotApplyWhen": "সরকারি বিশ্ববিদ্যালয়ের ভর্তি কোটা।",
+      "forum": "সংশ্লিষ্ট বিশ্ববিদ্যালয়; বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি)"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1057/section-40790.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "private university tuition waiver freedom fighter",
+      "মুক্তিযোদ্ধা কোটা বেসরকারি বিশ্ববিদ্যালয়",
+      "দরিদ্র মেধাবী ফ্রি পড়া",
+      "tuition waiver 6 percent",
+      "private university own campus land"
+    ],
+    "relatedProvisions": [
+      "private-univ-2010-48",
+      "private-univ-2010-42"
+    ],
+    "contentHash": "b36a1024cb5a52298d90de59a9bf06e728a7cbdcba82b6c19d5e1c5d639e59d8"
+  },
+  {
+    "id": "private-univ-2010-13",
+    "actId": "act_private_university_2010",
+    "sectionNumber": "Section 13",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "consumer"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "বেসরকারী বিশ্ববিদ্যালয় শুধু অনুমোদিত ক্যাম্পাসে চলবে; অন্য কোথাও শাখা বা আউটার ক্যাম্পাস নিষেধ (বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ১৩)",
+      "en": "A private university runs only on its approved campus; no branch or outer campus anywhere else (Private University Act s.13)"
+    },
+    "originalText": "১৩। (১) বেসরকারী বিশ্ববিদ্যালয় স্থাপন ও পরিচালনার নিমিত্ত প্রদত্ত সাময়িক অনুমতিপত্রে বা, ক্ষেত্রমত, সনদপত্রে সংশ্লিষ্ট বেসরকারী বিশ্ববিদ্যালয়ের অনুমোদিত ক্যাম্পাস যে শহর বা স্থানে স্থাপিত ও পরিচালিত হইবে উহার সুনির্দিষ্ট উল্লেখ থাকিবে। (২) উপ-ধারা (১) এর অধীন উল্লিখিত শহর বা স্থানে সংশ্লিষ্ট বেসরকারী বিশ্ববিদ্যালয়ের অনুমোদিত ক্যাম্পাস সীমিত রাখিতে হইবে এবং অন্য কোন স্থানে উক্ত বিশ্ববিদ্যালয়ের কোন কার্যক্রম পরিচালনা বা কোন ক্যাম্পাস বা শাখা স্থাপন ও পরিচালনা করা যাইবে না। (৩) বিশ্ববিদ্যালয় মঞ্জুরী কমিশন কর্তৃক নির্ধারিত শর্ত পূরণ সাপেক্ষে, কোন বেসরকারী বিশ্ববিদ্যালয় কমিশনের নিকট উপ-ধারা (১) এর অধীন অনুমোদিত ক্যাম্পাসের শহর বা স্থানে উক্ত বিশ্ববিদ্যালয়ের নূতন অনুষদ, বিভাগ বা ইন্সটিটিউট চালু করিবার আবেদন করিতে পারিবে। (৪) উপ-ধারা (৩) এর অধীন আবেদন প্রাপ্তির অনূর্ধ্ব ৯০ (নববই) দিনের মধ্যে কমিশন, প্রয়োজনীয় পরিদর্শন সম্পন্ন করিয়া, উক্ত বিষয়ে উহার সিদ্ধান্ত প্রদান করিবে। (৫) উপ-ধারা (৪) এর অধীন কমিশন নির্ধারিত সময়ে সিদ্ধান্ত প্রদান না করিলে অথবা এইরূপ প্রদত্ত কোন সিদ্ধান্তে সংশ্লিষ্ট পক্ষ সংক্ষুব্ধ হইলে, উক্ত সিদ্ধান্ত প্রদানের তারিখ হইতে ৩০ (ত্রিশ) দিনের মধ্যে উক্ত সিদ্ধান্তের বিরুদ্ধে চ্যান্সেলরের নিকট আপীল করা যাইবে এবং এতদ্বিষয়ে চ্যান্সেলরের সিদ্ধান্ত চূড়ান্ত বলিয়া গণ্য হইবে।",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "সাময়িক অনুমতিপত্র বা সনদপত্রে কোন শহর বা স্থানে অনুমোদিত ক্যাম্পাস থাকবে তা নির্দিষ্ট থাকে। বিশ্ববিদ্যালয়কে সেই স্থানেই সীমিত থাকতে হবে; অন্য কোথাও কোনো কার্যক্রম, ক্যাম্পাস বা শাখা চালানো যাবে না। অনুমোদিত ক্যাম্পাসে নতুন অনুষদ, বিভাগ বা ইনস্টিটিউট খুলতে ইউজিসির কাছে আবেদন করতে হয়; ইউজিসি ৯০ দিনের মধ্যে সিদ্ধান্ত দেবে, আর সংক্ষুব্ধ পক্ষ ৩০ দিনের মধ্যে চ্যান্সেলরের কাছে আপিল করতে পারে।",
+      "en": "The provisional permission or certificate names the town or place of the approved campus. The university must stay there; it may run no activity, campus or branch anywhere else. To open a new faculty, department or institute on the approved campus it applies to the UGC, which decides within 90 days; an aggrieved party can appeal to the Chancellor within 30 days."
+    },
+    "caution": {
+      "bn": "আউটার ক্যাম্পাসে পড়লে সনদের স্বীকৃতি নিয়ে ঝুঁকি থাকে; ভর্তির আগে ইউজিসির ওয়েবসাইটে অনুমোদিত ক্যাম্পাসের ঠিকানা মিলিয়ে নিন। ধারা ১৩(২) লঙ্ঘন ধারা ৪৯-এ অপরাধ।",
+      "en": "Studying at an outer campus puts recognition of the degree at risk; check the approved campus address with the UGC before admission. Breaching s.13(2) is an offence under s.49."
+    },
+    "modelDigest": {
+      "coreRuleBn": "বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ১৩(২): শুধু অনুমোদিত ক্যাম্পাস; অন্য কোথাও শাখা বা আউটার ক্যাম্পাস চালানো নিষিদ্ধ।",
+      "coreRuleEn": "Private University Act s.13(2): only the approved campus; no branch or outer campus elsewhere.",
+      "appliesWhen": "আউটার ক্যাম্পাস বা শাখা ক্যাম্পাসে ভর্তি বৈধ কি না জানতে চাইলে।",
+      "doesNotApplyWhen": "অনুমোদিত ক্যাম্পাসের মধ্যে নতুন ভবন।",
+      "forum": "বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি); চ্যান্সেলর (আপিল)"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1057/section-40794.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "outer campus private university legal",
+      "আউটার ক্যাম্পাস বৈধ",
+      "শাখা ক্যাম্পাসে ভর্তি",
+      "branch campus illegal ugc",
+      "outer campus certificate valid"
+    ],
+    "relatedProvisions": [
+      "private-univ-2010-3",
+      "private-univ-2010-49"
+    ],
+    "contentHash": "15106e2cdf7583ddc7993eaec426814edf1906826657caeb2c7320143f9e998d"
+  },
+  {
+    "id": "private-univ-2010-35",
+    "actId": "act_private_university_2010",
+    "sectionNumber": "Section 35",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "consumer"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "বেসরকারী বিশ্ববিদ্যালয়ের প্রতিটি প্রোগ্রাম ও শিক্ষাক্রমে ইউজিসির লিখিত অনুমোদন লাগে (বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৩৫)",
+      "en": "Every programme and curriculum of a private university needs the UGC's written approval (Private University Act s.35)"
+    },
+    "originalText": "৩৫। (১) প্রত্যেক বেসরকারী বিশ্ববিদ্যালয় উহার শিক্ষা কার্যক্রম সম্পর্কিত পরিকল্পনা বা শিক্ষাক্রম সম্পর্কিত বিষয়ে বিশ্ববিদ্যালয় মঞ্জুরী কমিশনের লিখিত অনুমোদন গ্রহণ করিবে: তবে শর্ত থাকে যে, কোন প্রোগ্রাম বা কোর্স চালু করিবার ক্ষেত্রে, যদি অন্য কোন আইনের অধীন প্রণীত কোন বিধি-বিধানে অন্য কোন সংস্থার অনুমোদন গ্রহণ বাধ্যতামূলক হয়, তাহা হইলে উক্ত সংস্থার অনুমোদনও গ্রহণ করিতে হইবে। (২) উপ-ধারা (১) এ উল্লিখিত অনুমোদনের জন্য কমিশন কর্তৃক নির্ধারিত পদ্ধতিতে আবেদন করিতে হইবে। (৩) কোন বেসরকারী বিশ্ববিদ্যালয়ের প্রতিটি বিভাগ বা প্রোগ্রামের খন্ডকালীন শিক্ষক-সংখ্যা সংশ্লিষ্ট কোর্সের পূর্ণকালীন শিক্ষক-সংখ্যার এক-তৃতীয়াংশের বেশী হইবে না, তবে শিক্ষক ব্যতীত পেশাভিত্তিক অন্যান্য অঙ্গন হইতে আগত রিসোর্স পার্সনগণ ইহার অন্তর্ভুক্ত হইবেন না। (৪) কোন স্বীকৃত বিশ্ববিদ্যালয় বা বেসরকারী বিশ্ববিদ্যালয় বা অন্য কোন প্রতিষ্ঠানে কর্মরত কোন শিক্ষক বা কর্মকর্তাকে কোন বেসরকারী বিশ্ববিদ্যালয়ে খন্ডকালীন শিক্ষক হিসাবে নিয়োগ প্রদান করা হইলে উক্ত ব্যক্তির মূল নিয়োগকারী কর্তৃপক্ষের অনুমোদিত ছাড়পত্র গ্রহণ করিতে হইবে। (৫) কমিশন এই ধারার অধীন আবেদন ৯০ (নব্বই) দিনের মধ্যে নিস্পত্তি করিবে। (৬) কমিশন এই ধারার অধীন কোন আবেদন অনুমোদন করিতে অস্বীকৃতি জ্ঞাপন করিলে অনুরূপ অস্বীকৃতি জ্ঞাপনের তারিখ হইতে ৩০ (ত্রিশ) দিনের মধ্যে উক্ত সিদ্ধান্তের বিরুদ্ধে চ্যান্সেলরের নিকট আপীল করা যাইবে এবং উক্ত বিষয়ে চ্যান্সেলরের সিদ্ধান্ত চূড়ান্ত বলিয়া গণ্য হইবে। (৭) কোন কারণে কোন বেসরকারী বিশ্ববিদ্যালয়ে অচলাবস্থা দেখা দিলে কিংবা উহার স্বাভাবিক শিক্ষা কার্যক্রম ব্যাহত ও শিক্ষার্থীদের ক্ষতিগ্রস্ত হওয়ার আশঙ্কা দেখা দিলে, উক্ত বিশ্ববিদ্যালয়ের স্বাভাবিক শিক্ষা কার্যক্রম অব্যাহত রাখিবার স্বার্থে, চ্যান্সেলর কমিশন ও শিক্ষা মন্ত্রণালয়ের সুপারিশক্রমে, প্রয়োজনীয় আদেশ ও নির্দেশ দিতে পারিবেন এবং এতদ্বিষয়ে চ্যান্সেলরের সিদ্ধান্তই চূড়ান্ত বলিয়া গণ্য হইবে।",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "প্রত্যেক বেসরকারী বিশ্ববিদ্যালয়কে শিক্ষা কার্যক্রম ও শিক্ষাক্রমের জন্য ইউজিসির লিখিত অনুমোদন নিতে হবে; অন্য আইনে কোনো সংস্থার অনুমোদন বাধ্যতামূলক হলে তাও নিতে হবে। খণ্ডকালীন শিক্ষক পূর্ণকালীন শিক্ষকের এক-তৃতীয়াংশের বেশি হবে না। ইউজিসি আবেদন ৯০ দিনে নিষ্পত্তি করবে; প্রত্যাখ্যানে ৩০ দিনের মধ্যে চ্যান্সেলরের কাছে আপিল। বিশ্ববিদ্যালয়ে অচলাবস্থা হলে শিক্ষার্থীদের স্বার্থে চ্যান্সেলর ইউজিসি ও শিক্ষা মন্ত্রণালয়ের সুপারিশে আদেশ দিতে পারেন।",
+      "en": "Every private university must obtain the UGC's written approval for its academic plans and curricula, and any other body's approval another law requires. Part-time teachers may not exceed one third of the full-time teachers. The UGC decides applications within 90 days; on refusal, appeal to the Chancellor within 30 days. If the university falls into deadlock, the Chancellor, on the UGC's and Education Ministry's recommendation, can give orders to keep teaching going for students."
+    },
+    "caution": {
+      "bn": "অননুমোদিত প্রোগ্রামে পড়লে সনদের স্বীকৃতি ঝুঁকিতে থাকে; ধারা ৩৫(১) লঙ্ঘন ধারা ৪৯-এ অপরাধ। পেশাগত ডিগ্রিতে (যেমন প্রকৌশল, আইন, ফার্মেসি) পেশাগত সংস্থার অনুমোদনও লাগতে পারে।",
+      "en": "An unapproved programme puts recognition of the degree at risk; breaching s.35(1) is an offence under s.49. Professional degrees (engineering, law, pharmacy) may also need the professional body's approval."
+    },
+    "modelDigest": {
+      "coreRuleBn": "বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৩৫(১): প্রতিটি প্রোগ্রাম ও শিক্ষাক্রমে ইউজিসির লিখিত অনুমোদন বাধ্যতামূলক।",
+      "coreRuleEn": "Private University Act s.35(1): every programme and curriculum needs the UGC's written approval.",
+      "appliesWhen": "বেসরকারি বিশ্ববিদ্যালয়ের কোনো প্রোগ্রাম অনুমোদিত কি না, বা অননুমোদিত প্রোগ্রামে পড়লে কী হবে জানতে চাইলে।",
+      "doesNotApplyWhen": "সরকারি বিশ্ববিদ্যালয়ের প্রোগ্রাম।",
+      "forum": "বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি); চ্যান্সেলর (আপিল)"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1057/section-40816.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "unapproved program private university",
+      "অননুমোদিত প্রোগ্রাম",
+      "ugc approved program check",
+      "প্রোগ্রাম অনুমোদন ইউজিসি"
+    ],
+    "relatedProvisions": [
+      "private-univ-2010-48",
+      "private-univ-2010-49"
+    ],
+    "contentHash": "64f9f7f5417203fa42b7493ff2bd7d2e26f687660f1fe59d7c2a38f2fe95ff84"
+  },
+  {
+    "id": "private-univ-2010-40",
+    "actId": "act_private_university_2010",
+    "sectionNumber": "Section 40",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "ভর্তির সময় প্রত্যেক শিক্ষার্থীর রেজিস্ট্রেশন নম্বর; তা সনদপত্র ও মার্কশিটে লিখতে হবে ও তথ্য সংরক্ষণ করতে হবে (বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪০)",
+      "en": "Every student gets a registration number on admission, which must appear on certificates and mark sheets, with records kept (Private University Act s.40)"
+    },
+    "originalText": "৪০। (১) কোন বেসরকারী বিশ্ববিদ্যালয়ে ভর্তির সময় প্রত্যেক শিক্ষার্থীর নাম রেজিস্ট্রেশনপূর্বক একটি রেজিস্ট্রেশন নম্বর প্রদান করিতে হইবে। (২) বিশ্ববিদ্যালয়-সংবিধির বিধান সাপেক্ষে, উপ-ধারা (১) এর অধীন প্রদত্ত প্রত্যেক শিক্ষার্থীর রেজিস্ট্রেশন নম্বর সংশ্লিষ্ট কোর্স সম্পন্ন না হওয়া পর্যন্ত বহাল থাকিবে। (৩) উপ-ধারা (১) এর অধীন প্রদত্ত রেজিস্ট্রেশন নম্বর সংশ্লিষ্ট বেসরকারী বিশ্ববিদ্যালয় কর্তৃক প্রদত্ত সনদপত্র ও মার্কশিটে উল্লেখ করিতে হইবে এবং এতদ্সংক্রান্ত যাবতীয় তথ্য ভবিষ্যতের জন্য সংরক্ষণ করিতে হইবে।",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "ভর্তির সময় প্রত্যেক শিক্ষার্থীর নাম রেজিস্ট্রেশন করে একটি রেজিস্ট্রেশন নম্বর দিতে হবে, যা কোর্স শেষ না হওয়া পর্যন্ত বহাল থাকবে। বিশ্ববিদ্যালয়ের দেওয়া সনদপত্র ও মার্কশিটে এই নম্বর উল্লেখ করতে হবে এবং সংশ্লিষ্ট সব তথ্য ভবিষ্যতের জন্য সংরক্ষণ করতে হবে।",
+      "en": "On admission every student must be registered and given a registration number, valid until the course ends. The number must appear on the certificates and mark sheets the university issues, and all related records must be kept for the future."
+    },
+    "caution": {
+      "bn": "আইনে সনদ বা ট্রান্সক্রিপ্ট দেওয়ার সময়সীমা বা ফি নির্দিষ্ট নেই; তা বিশ্ববিদ্যালয়-সংবিধিতে থাকে। সনদ আটকে রাখলে ইউজিসিতে অভিযোগ করা যায় (ধারা ৪৮)।",
+      "en": "The Act sets no time limit or fee for issuing a certificate or transcript; the university's statutes do. A withheld certificate can be reported to the UGC (s.48)."
+    },
+    "modelDigest": {
+      "coreRuleBn": "বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪০: ভর্তিতে রেজিস্ট্রেশন নম্বর; সনদ ও মার্কশিটে তা উল্লেখ ও তথ্য সংরক্ষণ বাধ্যতামূলক।",
+      "coreRuleEn": "Private University Act s.40: a registration number on admission, shown on certificates and mark sheets, with records kept.",
+      "appliesWhen": "বেসরকারি বিশ্ববিদ্যালয়ের সনদ, মার্কশিট বা রেকর্ড সংক্রান্ত প্রশ্নে।",
+      "doesNotApplyWhen": "শিক্ষা বোর্ডের সনদ।",
+      "forum": "সংশ্লিষ্ট বিশ্ববিদ্যালয়; বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি)"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1057/section-40821.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "private university registration number certificate",
+      "transcript withheld private university",
+      "সনদ আটকে রাখা",
+      "মার্কশিট রেজিস্ট্রেশন নম্বর"
+    ],
+    "relatedProvisions": [
+      "private-univ-2010-48",
+      "private-univ-2010-46"
+    ],
+    "contentHash": "4e12f65638b6ab27c8a4b8156450eaf13b8faa64f018827d8ee9a49c071e1622"
+  },
+  {
+    "id": "private-univ-2010-42",
+    "actId": "act_private_university_2010",
+    "sectionNumber": "Section 42",
+    "primaryCategory": "consumer",
+    "categories": [
+      "consumer",
+      "rights"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "বেসরকারী বিশ্ববিদ্যালয় দেশের আর্থ-সামাজিক অবস্থার সঙ্গে সামঞ্জস্যপূর্ণ ফি কাঠামো করে ইউজিসিকে জানাবে; ইউজিসি পরামর্শ দিতে পারে (বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪২)",
+      "en": "A private university sets a fee structure in line with the country's socio-economic conditions and informs the UGC, which may advise (Private University Act s.42)"
+    },
+    "originalText": "৪২। প্রত্যেক বেসরকারী বিশ্ববিদ্যালয় উহার প্রয়োজনীয় ব্যয় নির্বাহ করিবার নিমিত্ত শিক্ষার্থীদের জন্য দেশের আর্থ-সামাজিক অবস্থার মানদন্ডে সামঞ্জস্যপূর্ণ একটি শিক্ষার্থী ফি কাঠামো প্রস্ত্তত করিয়া বিশ্ববিদ্যালয় মঞ্জুরী কমিশনকে অবহিত করিবে। কমিশন অবহিত হওয়ার পর প্রয়োজনে পরামর্শ প্রদান করিতে পারিবে।",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "প্রত্যেক বেসরকারী বিশ্ববিদ্যালয় নিজের ব্যয় নির্বাহের জন্য দেশের আর্থ-সামাজিক অবস্থার মানদণ্ডে সামঞ্জস্যপূর্ণ একটি শিক্ষার্থী ফি কাঠামো তৈরি করে ইউজিসিকে জানাবে। ইউজিসি জানার পর প্রয়োজনে পরামর্শ দিতে পারে।",
+      "en": "Each private university prepares a student fee structure, consistent with the country's socio-economic conditions, to meet its costs, and informs the UGC. Once informed, the UGC may advise if needed."
+    },
+    "caution": {
+      "bn": "আইন ফির কোনো সর্বোচ্চ সীমা বা বৃদ্ধির হার ঠিক করে না, এবং ইউজিসির ভূমিকা \"পরামর্শ\"। হঠাৎ ফি বৃদ্ধি বা ঘোষিত কাঠামোর বাইরে টাকা চাইলে লিখিত প্রমাণসহ ইউজিসিতে অভিযোগ করা যায় (ধারা ৪৮); ফলাফল নিশ্চিত নয়।",
+      "en": "The Act sets no fee cap or limit on increases, and the UGC's role is to \"advise\". A sudden increase, or a charge outside the announced structure, can be reported to the UGC with written proof (s.48); the outcome is not guaranteed."
+    },
+    "modelDigest": {
+      "coreRuleBn": "বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪২: ফি কাঠামো বিশ্ববিদ্যালয় নিজে করে ইউজিসিকে জানায়; ইউজিসি শুধু পরামর্শ দিতে পারে; আইনে ফির সীমা নেই।",
+      "coreRuleEn": "Private University Act s.42: the university sets its own fee structure and informs the UGC, which may only advise; the Act sets no cap.",
+      "appliesWhen": "বেসরকারি বিশ্ববিদ্যালয় সেমিস্টার ফি বাড়ালে বা অতিরিক্ত টাকা চাইলে আইনে কী আছে জানতে চাইলে।",
+      "doesNotApplyWhen": "সরকারি বিশ্ববিদ্যালয়ের ফি; স্কুল-কলেজের ফি।",
+      "forum": "সংশ্লিষ্ট বিশ্ববিদ্যালয়; বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি)"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1057/section-40823.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "private university fee increase complaint",
+      "সেমিস্টার ফি বাড়ালে",
+      "বেসরকারি বিশ্ববিদ্যালয়ের ফি",
+      "extra money certificate private university",
+      "ugc fee structure"
+    ],
+    "relatedProvisions": [
+      "private-univ-2010-48",
+      "private-univ-2010-46"
+    ],
+    "contentHash": "0865f36fda7ff569cbf1f8657daf2177ad4760c9bd83a6fcb8a2418a1aae6306"
+  },
+  {
+    "id": "private-univ-2010-46",
+    "actId": "act_private_university_2010",
+    "sectionNumber": "Section 46",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "consumer"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "সরকার বা ইউজিসির পরিদর্শন ও নির্দেশ; ব্যবস্থাপনার ত্রুটিতে শিক্ষার্থীর শিক্ষাজীবন ক্ষতিগ্রস্ত হলে ইউজিসির নির্দেশে ক্ষতিপূরণ (বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪৬)",
+      "en": "Inspection and directions by the Government or UGC; compensation on UGC direction when management fault harms a student's studies (Private University Act s.46)"
+    },
+    "originalText": "৪৬। (১) সরকার বা বিশ্ববিদ্যালয় মঞ্জুরী কমিশন, প্রয়োজনে, এতদুদ্দেশ্যে ক্ষমতা প্রদত্ত ব্যক্তি বা প্রতিষ্ঠানের মাধ্যমে, যে কোন বেসরকারী বিশ্ববিদ্যালয় পরিদর্শন করিতে পারিবে। (২) উপ-ধারা (১) এর অধীন পরিদর্শনকৃত কোন বেসরকারী বিশ্ববিদ্যালয়কে সরকার বা কমিশন নির্দিষ্ট সময়সীমার মধ্যে সংশ্লিষ্ট বিশ্ববিদ্যালয়ের অবকাঠামো ও শিক্ষার মান উন্নয়নের জন্য যেরূপ উপযুক্ত বিবেচনা করিবে সেরূপ ব্যবস্থা গ্রহণের জন্য নির্দেশ প্রদান করিতে পারিবে, এবং উক্ত বিশ্ববিদ্যালয় উক্ত নির্দেশ অনুযায়ী উপযুক্ত ব্যবস্থা গ্রহণ করিবে। (৩) কোন বেসরকারী বিশ্ববিদ্যালয়ের শিক্ষক, কর্মকর্তা ও কর্মচারীর নিকট হইতে প্রাপ্ত কোন অভিযোগের ভিত্তিতে, অথবা উপ-ধারা (১) এর অধীন পরিদর্শনকৃত কোন বেসরকারী বিশ্ববিদ্যালয়ের ব্যবস্থাপনাগত বা অন্য কোন ত্রুটি বা গাফিলতির কারণে কোন শিক্ষার্থীর শিক্ষা জীবন বিপন্ন বা ক্ষতিগ্রস্ত হইয়াছে বা কোন শিক্ষক, কর্মকর্তা বা কর্মচারীকে তাঁহার ন্যায্য পাওনা হইতে বঞ্চিত করা হইয়াছে বলিয়া প্রমাণিত হইলে, উক্ত বেসরকারী বিশ্ববিদ্যালয়, কমিশনের নির্দেশক্রমে, উক্ত শিক্ষার্থী বা, ক্ষেত্রমত, শিক্ষক, কর্মকর্তা বা কর্মচারীকে উপযুক্ত ক্ষতিপূরণ প্রদান করিবে। (৪) উপ-ধারা (৩) এ উল্লিখিত ক্ষতিপূরণ প্রদানের নিমিত্ত, সংশ্লিষ্ট বেসরকারী বিশ্ববিদ্যালয়, সরকারের পূর্বানুমতিক্রমে, উক্ত বিশ্ববিদ্যালয়ের সংরক্ষিত তহবিল হইতে অর্থ উত্তোলন করিতে পারিবে। (৫) সরকার বা কমিশন, উহার চাহিদা অনুযায়ী, যে কোন সময় যে কোন বেসরকারী বিশ্ববিদ্যালয়ের নিকট যে কোন প্রতিবেদন, বিবরণ বা তথ্য চাহিতে পারিবে এবং সংশ্লিষ্ট বিশ্ববিদ্যালয় উক্ত চাহিত প্রতিবেদন, বিবরণ বা তথ্য যথাসময়ে সরবরাহ করিতে বাধ্য থাকিবে। (৬) উপ-ধারা (৫) এর অধীন প্রাপ্ত তথ্যের ভিত্তিতে সরকার ও কমিশন সংশ্লিষ্ট বিশ্ববিদ্যালয়ের আর্থিক ও প্রশাসনিক স্বচ্ছতা ও শৃংখলা নিশ্চিতকরণ এবং শিক্ষার মান উন্নয়নের জন্য যেরূপ উপযুক্ত বিবেচনা করিবে সেরূপ ব্যবস্থা গ্রহণের জন্য প্রয়োজনীয় নির্দেশ প্রদান করিতে পারিবে এবং উক্ত বিশ্ববিদ্যালয় উক্ত নির্দেশ অনুযায়ী উপযুক্ত ব্যবস্থা গ্রহণ করিবে।",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "সরকার বা ইউজিসি যেকোনো বেসরকারী বিশ্ববিদ্যালয় পরিদর্শন করে অবকাঠামো ও শিক্ষার মান উন্নয়নে নির্দেশ দিতে পারে, এবং যেকোনো প্রতিবেদন বা তথ্য চাইতে পারে; বিশ্ববিদ্যালয় তা মানতে বাধ্য। শিক্ষক বা কর্মচারীর অভিযোগে বা পরিদর্শনে ব্যবস্থাপনাগত ত্রুটি বা গাফিলতিতে কোনো শিক্ষার্থীর শিক্ষাজীবন বিপন্ন বা ক্ষতিগ্রস্ত হয়েছে প্রমাণিত হলে, ইউজিসির নির্দেশে বিশ্ববিদ্যালয় সেই শিক্ষার্থীকে উপযুক্ত ক্ষতিপূরণ দেবে।",
+      "en": "The Government or the UGC can inspect any private university and direct improvements to its infrastructure and teaching, and can call for any report or information; the university must comply. If, on a complaint by a teacher or employee or on inspection, management fault or negligence is proved to have endangered or harmed a student's academic life, the university must, on the UGC's direction, pay the student suitable compensation."
+    },
+    "caution": {
+      "bn": "ধারার ভাষায় অভিযোগ আসে শিক্ষক বা কর্মচারী থেকে অথবা পরিদর্শনে; শিক্ষার্থীর নিজের অভিযোগের পথ ধারা ৪৮ (সংক্ষুব্ধ ব্যক্তির আবেদনে তদন্ত)। ক্ষতিপূরণের পরিমাণ আইনে নির্দিষ্ট নেই।",
+      "en": "In this section the complaint comes from a teacher or employee or from an inspection; a student's own route is s.48 (inquiry on an aggrieved person's application). The amount of compensation is not fixed in the Act."
+    },
+    "modelDigest": {
+      "coreRuleBn": "বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪৬: সরকার বা ইউজিসি পরিদর্শন ও নির্দেশ দিতে পারে; ব্যবস্থাপনার ত্রুটিতে শিক্ষার্থীর ক্ষতি প্রমাণিত হলে ইউজিসির নির্দেশে ক্ষতিপূরণ।",
+      "coreRuleEn": "Private University Act s.46: the Government or UGC can inspect and direct; proven management fault harming a student leads to compensation on the UGC's direction.",
+      "appliesWhen": "বিশ্ববিদ্যালয়ের গাফিলতিতে সেমিস্টার নষ্ট বা সনদ আটকে শিক্ষাজীবন ক্ষতিগ্রস্ত হলে।",
+      "doesNotApplyWhen": "শিক্ষার্থীর নিজের অসদাচরণে শাস্তি।",
+      "forum": "বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি); শিক্ষা মন্ত্রণালয়"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1057/section-40827.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "ugc compensation student private university",
+      "শিক্ষাজীবন ক্ষতিগ্রস্ত ক্ষতিপূরণ",
+      "ugc inspection private university",
+      "সেমিস্টার নষ্ট বিশ্ববিদ্যালয়"
+    ],
+    "relatedProvisions": [
+      "private-univ-2010-48",
+      "private-univ-2010-42"
+    ],
+    "contentHash": "0eec16b6af3cb118ee265dab7f4798f84297d1431b083c84a1a74af8423e80f6"
+  },
+  {
+    "id": "private-univ-2010-48",
+    "actId": "act_private_university_2010",
+    "sectionNumber": "Section 48",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "consumer"
+    ],
+    "applicableScope": "administrative_complaint",
+    "title": {
+      "bn": "অনিয়ম, দুর্নীতি বা আইন লঙ্ঘনে সংক্ষুব্ধ ব্যক্তির আবেদনে ইউজিসির তদন্ত (৬০ দিনে), বিচারপতির পুনঃতদন্ত, সনদপত্র বাতিল ও শিক্ষার্থীর ক্ষতিপূরণ (বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪৮)",
+      "en": "UGC inquiry (within 60 days) on an aggrieved person's application for irregularity, corruption or breach of the Act; re-inquiry by a judge, cancellation and compensation to students (Private University Act s.48)"
+    },
+    "originalText": "৪৮। (১) কোন বেসরকারী বিশ্ববিদ্যালয়ের সামগ্রিক পরিচালনার ক্ষেত্রে অথবা উহার একাডেমিক বা আর্থিক ব্যবস্থাপনায় কোন অনিয়ম বা দুর্নীতির অভিযোগ উত্থাপিত হইলে, অথবা ধারা ৩, ৬, ৯, ১২, ১৩, ৩৫, ৩৯, ৪৪, ৪৫ বা ৪৬ এর বিধান বা এই আইনের অন্য কোন বিধান লংঘিত হইয়াছে বলিয়া প্রতীয়মান হইলে, বিশ্ববিদ্যালয় মঞ্জুরী কমিশন, স্ব-প্রণোদিত হইয়া অথবা কোন সংক্ষুব্ধ ব্যক্তির আবেদনক্রমে, উক্ত বিষয়ে তদন্ত করিতে পারিবে। (২) উপ-ধারা (১) এর অধীন কোন সংক্ষুব্ধ ব্যক্তির আবেদনক্রমে তদন্তের ক্ষেত্রে, কমিশন উক্তরূপ আবেদন প্রাপ্তির পর অনধিক ৬০ (ষাট) দিনের মধ্যে তদন্ত কাজ সম্পন্ন করিয়া সরকারের নিকট প্রতিবেদন দাখিল করিবে। (৩) উপ-ধারা (১) ও (২) এর অধীন সম্পাদিত তদন্তে উল্লিখিত অভিযোগের প্রাথমিক সত্যতা পাওয়া গেলে সরকার, সুপ্রীম কোর্টের বিচারপতি পদে অধিষ্ঠিত আছেন অথবা ছিলেন এইরূপ একজন বিচারপতি কর্তৃক, উক্ত অভিযোগের পুনঃতদন্ত করাইবে এবং উক্ত তদন্তে অভিযোগটি সত্য বলিয়া প্রমাণিত হইলে, সরকার উক্ত বেসরকারী বিশ্ববিদ্যালয়ের সনদপত্র বাতিলের আদেশ প্রদান করিবে: তবে শর্ত থাকে যে, যুক্তিসংগত শুনানীর সুযোগ প্রদান না করিয়া এই ধারার অধীন কোন বেসরকারী বিশ্ববিদ্যালয়ের সনদপত্র বাতিল করা যাইবে না। (৪) উপ-ধারা (৩) এর অধীন প্রদত্ত আদেশ দ্বারা সংক্ষুব্ধ বেসরকারী বিশ্ববিদ্যালয়, উক্ত আদেশ জারীর তারিখ হইতে ৩০ (ত্রিশ) দিনের মধ্যে, উক্ত আদেশের বিরুদ্ধে চ্যান্সেলরের নিকট আপীল করিতে পারিবে এবং এই বিষয়ে চ্যান্সেলরের সিদ্ধান্তই চূড়ান্ত বলিয়া গণ্য হইবে। (৫) উপ-ধারা (৩) এর অধীন কোন বেসরকারী বিশ্ববিদ্যালয়ের সনদপত্র বাতিল করা হইলে, কোন শিক্ষার্থীর শিক্ষা জীবন বিপন্ন বা ক্ষতিগ্রস্ত হইয়াছে বা কোন শিক্ষক, কর্মকর্তা-কর্মচারী ক্ষতিগ্রস্ত হইয়াছে বলিয়া প্রমাণিত হইলে, উক্ত বেসরকারী বিশ্ববিদ্যালয়, কমিশনের নির্দেশক্রমে, সংশ্লিষ্ট শিক্ষার্থী বা, ক্ষেত্রমত, শিক্ষক, কর্মকর্তা বা কর্মচারীকে ক্ষতিপূরণ প্রদান করিবে। (৬) উপ-ধারা (৫) এ উল্লিখিত ক্ষতিপূরণ প্রদানের নিমিত্ত, সংশ্লিষ্ট বেসরকারী বিশ্ববিদ্যালয়, সরকারের পূর্বানুমতিক্রমে, উক্ত বিশ্ববিদ্যালয়ের সংরক্ষিত তহবিল হইতে অর্থ উত্তোলন করিতে পারিবে।",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "বেসরকারী বিশ্ববিদ্যালয়ের পরিচালনা, একাডেমিক বা আর্থিক ব্যবস্থাপনায় অনিয়ম বা দুর্নীতির অভিযোগ উঠলে, অথবা ধারা ৩, ৬, ৯, ১২, ১৩, ৩৫, ৩৯, ৪৪, ৪৫, ৪৬ বা আইনের অন্য বিধান লঙ্ঘিত হয়েছে মনে হলে, ইউজিসি নিজে থেকে বা কোনো সংক্ষুব্ধ ব্যক্তির আবেদনে তদন্ত করতে পারে। সংক্ষুব্ধ ব্যক্তির আবেদনে তদন্ত হলে ইউজিসি আবেদন পাওয়ার ৬০ দিনের মধ্যে তদন্ত শেষ করে সরকারের কাছে প্রতিবেদন দেবে। প্রাথমিক সত্যতা পেলে সরকার সুপ্রিম কোর্টের একজন (বর্তমান বা সাবেক) বিচারপতিকে দিয়ে পুনঃতদন্ত করাবে; অভিযোগ প্রমাণিত হলে শুনানির সুযোগ দিয়ে সনদপত্র বাতিল করবে (বিশ্ববিদ্যালয় ৩০ দিনে চ্যান্সেলরের কাছে আপিল করতে পারে)। বাতিলের ফলে শিক্ষার্থীর শিক্ষাজীবন ক্ষতিগ্রস্ত প্রমাণিত হলে ইউজিসির নির্দেশে বিশ্ববিদ্যালয় ক্ষতিপূরণ দেবে।",
+      "en": "If irregularity or corruption is alleged in a private university's overall management or its academic or financial management, or a breach of ss.3, 6, 9, 12, 13, 35, 39, 44, 45, 46 or another provision appears, the UGC can inquire on its own or on an aggrieved person's application. On such an application the UGC must finish the inquiry and report to the Government within 60 days of receiving it. If the allegation is prima facie true, the Government has a sitting or former Supreme Court judge re-inquire; if it is proved, it cancels the certificate after a reasonable hearing (the university may appeal to the Chancellor within 30 days). If students' studies are proved to be harmed by the cancellation, the university pays compensation on the UGC's direction."
+    },
+    "caution": {
+      "bn": "আইনে আবেদনের ফরম বা ফি নির্দিষ্ট নেই; লিখিত আবেদন, প্রমাণের কপি ও প্রাপ্তিস্বীকার রাখুন। ইউজিসির নিজস্ব অভিযোগ ব্যবস্থার বিবরণ যাচাই করা হয়নি।",
+      "en": "The Act prescribes no form or fee for the application; apply in writing, attach copies of proof, and keep the receipt. The UGC's own complaint channel has not been verified."
+    },
+    "modelDigest": {
+      "coreRuleBn": "বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪৮: সংক্ষুব্ধ ব্যক্তির আবেদনে ইউজিসি অনিয়ম বা আইন লঙ্ঘনের তদন্ত ৬০ দিনে শেষ করে সরকারকে প্রতিবেদন দেয়; প্রমাণিত হলে সনদপত্র বাতিল ও শিক্ষার্থীর ক্ষতিপূরণ।",
+      "coreRuleEn": "Private University Act s.48: on an aggrieved person's application the UGC inquires into irregularity or breach and reports to the Government within 60 days; if proved, cancellation and compensation to students.",
+      "appliesWhen": "বেসরকারি বিশ্ববিদ্যালয় অতিরিক্ত ফি নিলে, সনদ বা ট্রান্সক্রিপ্ট আটকে রাখলে, অননুমোদিত প্রোগ্রাম বা ক্যাম্পাস চালালে ইউজিসিতে অভিযোগ করতে চাইলে।",
+      "doesNotApplyWhen": "সরকারি বিশ্ববিদ্যালয়; শিক্ষার্থীর বিরুদ্ধে শৃঙ্খলা ব্যবস্থা।",
+      "forum": "বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি)"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1057/section-40829.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "complaint to ugc private university",
+      "ইউজিসিতে অভিযোগ",
+      "ugc te complain",
+      "বেসরকারি বিশ্ববিদ্যালয়ের বিরুদ্ধে অভিযোগ",
+      "certificate withheld private university ugc",
+      "private university irregularity inquiry"
+    ],
+    "relatedProvisions": [
+      "private-univ-2010-46",
+      "private-univ-2010-49",
+      "private-univ-2010-42"
+    ],
+    "contentHash": "6409f789d70f9130eb9f645b2405114398a58e8b2a4d060cdaf255b76e1d79b5"
+  },
+  {
+    "id": "private-univ-2010-49",
+    "actId": "act_private_university_2010",
+    "sectionNumber": "Section 49",
+    "primaryCategory": "rights",
+    "categories": [
+      "rights",
+      "threats"
+    ],
+    "applicableScope": "criminal_offense",
+    "title": {
+      "bn": "অনুমতি ছাড়া বিশ্ববিদ্যালয় বা আউটার ক্যাম্পাস চালানো, অননুমোদিত প্রোগ্রাম ইত্যাদি লঙ্ঘন অপরাধ: অনূর্ধ্ব ৫ বছর বা ১০ লক্ষ টাকা পর্যন্ত জরিমানা (বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪৯)",
+      "en": "Running a university or outer campus without permission, unapproved programmes and other breaches are offences: up to 5 years or fine up to 10 lakh taka (Private University Act s.49)"
+    },
+    "originalText": "৪৯। (১) কোন ব্যক্তি ধারা ৩(২),৩(৩),৬(৯), ৬(১০), ১২, ১৩(২), ৩৫(১), ৩৯, ৪৪(৫),৪৪(৬), ও ৪৪(৭),৪৫(২), ৪৬(২), ৪৬(৩), ৪৬(৬) বা ৪৭ এর বিধান লংঘন করিলে উক্ত লংঘন এই আইনের অধীন একটি অপরাধ হইবে এবং তজ্জন্য তিনি অনূর্ধ্ব ৫ (পাঁচ) বৎসর কারাদন্ড অথবা ১০ (দশ) লক্ষ টাকা পর্যন্ত অর্থ দণ্ড অথবা উভয়বিধ দণ্ডে দণ্ডিত হইবেন। (২) সরকার বা সরকারের নিকট হইতে এতদুদ্দেশ্যে ক্ষমতাপ্রাপ্ত কোন কর্মকর্তার লিখিত অভিযোগ ব্যতীত কোন আদালত এই আইনের অধীন কোন অপরাধ বিচারের জন্য গ্রহণ করিবে না।",
+    "originalLanguage": "bn",
+    "plainExplanation": {
+      "bn": "ধারা ৩(২), ৩(৩), ৬(৯), ৬(১০), ১২, ১৩(২), ৩৫(১), ৩৯, ৪৪(৫), ৪৪(৬), ৪৪(৭), ৪৫(২), ৪৬(২), ৪৬(৩), ৪৬(৬) বা ৪৭ লঙ্ঘন করলে তা অপরাধ, এবং শাস্তি অনূর্ধ্ব পাঁচ বছর কারাদণ্ড, বা দশ লক্ষ টাকা পর্যন্ত অর্থদণ্ড, বা উভয়। তবে সরকার বা সরকারের ক্ষমতাপ্রাপ্ত কর্মকর্তার লিখিত অভিযোগ ছাড়া আদালত এই অপরাধ বিচারের জন্য নেবে না।",
+      "en": "Breaching ss.3(2), 3(3), 6(9), 6(10), 12, 13(2), 35(1), 39, 44(5), 44(6), 44(7), 45(2), 46(2), 46(3), 46(6) or 47 is an offence punishable with up to five years' imprisonment, or a fine of up to ten lakh taka, or both. But no court takes the offence except on the written complaint of the Government or an officer it empowers."
+    },
+    "caution": {
+      "bn": "শিক্ষার্থী নিজে সরাসরি এই ধারায় মামলা করতে পারেন না; ইউজিসি বা শিক্ষা মন্ত্রণালয়কে জানাতে হয়।",
+      "en": "A student cannot bring this case directly; the UGC or the Education Ministry has to be told."
+    },
+    "modelDigest": {
+      "coreRuleBn": "বেসরকারী বিশ্ববিদ্যালয় আইন ধারা ৪৯: অনুমতিহীন বিশ্ববিদ্যালয়, আউটার ক্যাম্পাস, অননুমোদিত প্রোগ্রাম ইত্যাদিতে অনূর্ধ্ব ৫ বছর বা ১০ লক্ষ টাকা বা উভয়; মামলা শুধু সরকারের লিখিত অভিযোগে।",
+      "coreRuleEn": "Private University Act s.49: unpermitted university, outer campus, unapproved programme etc.: up to 5 years or 10 lakh taka or both; prosecution only on the Government's written complaint.",
+      "appliesWhen": "অনুমোদনহীন বিশ্ববিদ্যালয় বা আউটার ক্যাম্পাস চালানোর শাস্তি জানতে চাইলে।",
+      "doesNotApplyWhen": "ফি বিরোধ (ধারা ৪২, ৪৮)।",
+      "forum": "আদালত (সরকার বা ক্ষমতাপ্রাপ্ত কর্মকর্তার লিখিত অভিযোগে)"
+    },
+    "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-1057/section-40830.html",
+    "retrievalDate": "2026-12-22",
+    "legalStatus": "active",
+    "reviewStatus": "auto_checked",
+    "keywords": [
+      "illegal private university punishment",
+      "আউটার ক্যাম্পাস শাস্তি",
+      "অনুমোদনহীন বিশ্ববিদ্যালয় অপরাধ",
+      "private university act offence"
+    ],
+    "relatedProvisions": [
+      "private-univ-2010-3",
+      "private-univ-2010-13",
+      "private-univ-2010-35"
+    ],
+    "contentHash": "d8c1e7e1e903ed8c4d21ba9fffc60c570a426071e15ce512f6972780e7632975"
   }
 ]
