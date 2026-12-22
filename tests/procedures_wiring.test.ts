@@ -65,16 +65,46 @@ describe('procedures.json (Wave 1.1: birth and death registration)', () => {
     for (const p of canonicalProcedures.filter((x) => WAVE1.includes(x.id))) expect(p.reviewStatus).toBe('auto_checked');
   });
 
-  it('every Wave 1.1 fee comes from the verified ORGBDR fee schedule (no mission fees, no invented amounts)', () => {
-    const fees = canonicalProcedures.filter((p) => WAVE1.includes(p.id)).flatMap((p) => p.fees);
+  it('every Wave 1.1 fee comes from the ORGBDR fee schedule or rule 21 of the Rules 2018 (no invented amounts)', () => {
+    const procs = canonicalProcedures.filter((p) => [...WAVE1, 'proc_birth_death_certificate_duplicate'].includes(p.id));
+    const fees = procs.flatMap((p) => p.fees);
     expect(fees.length).toBeGreaterThan(0);
     for (const f of fees) {
-      expect(f.sourceId).toBe('birth-death-fee-schedule');
-      expect([0, 25, 50, 100]).toContain(f.amountBdt);
+      expect(['birth-death-fee-schedule', 'birth-death-rules-2018-21']).toContain(f.sourceId);
+      // Taka amounts only from the schedule; a mission's US-dollar fee has no taka amount.
+      expect([0, 25, 50, 100, null]).toContain(f.amountBdt);
+      if (f.amountBdt === null) expect(f.condition.en).toMatch(/US dollar/);
     }
-    // The schedule's own text carries every amount the procedures state.
+    // The schedule's own text, and the rule 21 table, carry every amount the procedures state.
     const schedule = byId('birth-death-fee-schedule').quote;
     for (const amount of ['২৫ টাকা', '৫০ টাকা', '১০০ টাকা', 'বিনা ফিসে']) expect(schedule).toContain(amount);
+    const rule21 = byId('birth-death-rules-2018-21').quote;
+    for (const amount of ['২৫ টাকা', '৫০ টাকা', '১০০ টাকা', 'বিনা ফিসে', '১ মার্কিন ডলার', '২ মার্কিন ডলার']) expect(rule21).toContain(amount);
+  });
+
+  it('Wave 1.1: the documents come from rules 9 and 11 of the Rules 2018, and nothing waits on the Rules any more', () => {
+    for (const id of WAVE1) {
+      const p = canonicalProcedures.find((x) => x.id === id)!;
+      expect(p.documents.length, id).toBeGreaterThan(0);
+      // The Rules 2018 gazette PDF (orgbdr 3a0794717d…) is no longer listed as blocked.
+      expect(JSON.stringify((p as unknown as { blockedSources?: unknown }).blockedSources ?? []), id).not.toContain("3a0794717d964d90a71794fb8c81857d");
+    }
+    const birth = canonicalProcedures.find((x) => x.id === 'proc_birth_registration')!;
+    expect(birth.legalBasis).toContain('birth-death-rules-2018-9');
+    expect(birth.steps.map((s) => s.en).join(' ')).toMatch(/15 working days/);
+    const late = canonicalProcedures.find((x) => x.id === 'proc_birth_late_registration')!;
+    expect(late.documents.map((d) => d.en).join(' ')).toMatch(/EPI/);
+    const death = canonicalProcedures.find((x) => x.id === 'proc_death_registration')!;
+    expect(death.documents.map((d) => d.en).join(' ')).toMatch(/burial or cremation receipt/);
+    expect(death.steps.map((s) => s.en).join(' ')).toMatch(/3 July 2006/);
+    const copy = canonicalProcedures.find((x) => x.id === 'proc_birth_death_certificate_duplicate')!;
+    expect(copy.reviewStatus).toBe('auto_checked');
+    expect(copy.timeLimit?.sourceId).toBe('birth-death-rules-2018-13');
+    // Every Rules 2018 provision quotes the converted gazette text, never memory.
+    for (const n of [3, 9, 10, 11, 12, 13, 15, 21, 22]) {
+      const q = byId(`birth-death-rules-2018-${n}`).quote.normalize('NFC');
+      expect(q.startsWith(`${String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[+d])}।`), `rule ${n}`).toBe(true);
+    }
   });
 
   it('a wage question carries no procedure (none rests on the Labour Act yet)', async () => {
@@ -91,6 +121,10 @@ describe('procedures.json (Wave 1.1: birth and death registration)', () => {
       ['আমার বয়স ২২ বছর, জন্ম নিবন্ধন করা হয়নি, এখন কী করব?', 'proc_birth_late_registration'],
       ['How do I register a death and get a death certificate?', 'proc_death_registration'],
       ['mrittu sonod kivabe tulbo', 'proc_death_registration'],
+      ['জন্ম সনদ হারিয়ে গেছে, নতুন কপি কিভাবে পাব?', 'proc_birth_death_certificate_duplicate'],
+      ['jonmo sonod hariye geche', 'proc_birth_death_certificate_duplicate'],
+      ['মৃত্যু সনদ পেতে কি কি কাগজ লাগে?', 'proc_death_registration'],
+      ['দুইটি জন্ম নিবন্ধন হয়ে গেছে কী করব', 'proc_birth_certificate_correction'],
     ];
     for (const [q, id] of cases) {
       const plan = await planRetrieval(q, []);

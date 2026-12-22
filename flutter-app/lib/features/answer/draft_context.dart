@@ -30,6 +30,8 @@ class DraftContext {
       r'(ড্রাইভিং|লাইসেন্স|পাসপোর্ট|বিআরটিএ|\bdriving\b|\blicen[cs]e\b|\bpassport\b|\bbrta\b)');
   static final _lostOrStolen = _re(r'হারিয়ে|হারানো|হারিয়েছ|চুরি|ছিনতাই|\b(lost|stolen|theft|snatch\w*)\b');
 
+  static final _land = _re(r'নামজারি|মিউটেশন|খতিয়ান|জমি|জমাভাগ|\b(mutation|namjari|khatian|land|jomi)\b');
+
   static final _correction = _re(
       r'ভুল|বানান|সংশোধন|শুদ্ধ|পরিবর্তন|মিল নেই|মিলছে না|একই ব্যক্তি|এক ও অভিন্ন|\b(wrong|mistake\w*|misspel\w*|correct\w*|error|mismatch\w*|same\s+person|change)\b');
   static final _affidavitFormat = _re(
@@ -48,6 +50,13 @@ class DraftContext {
     DocumentType.possession_recovery: [
       _re(r'বেদখল|দখল\s*(করে|নিয়ে|নিয়েছে|উদ্ধার|ছাড়ছে না)|জোর করে\s*(জমি|বাড়ি)|জমি দখল'),
       _re(r'\b(dispossess\w*|land\s+grab\w*|grabbed\s+(my\s+)?land|occupied\s+my\s+land)\b'),
+    ],
+    // Wave 2.2: a succession certificate (Succession Act 1925 Part X) for a deceased person's bank money,
+    // savings certificates or shares. A land question stays with land_mutation (see _hits).
+    DocumentType.succession_certificate_petition: [
+      _re(r'সাকসেশন'),
+      _re(r'\b(succession\s*(certificate|cert|sertificate|sonod|shonod|sanad)s?|sak+s?h?es+i?on)\b'),
+      _re(r'(ব্যাংকের\s*টাকা|ব্যাংক\s*হিসাব|সঞ্চয়পত্র|শেয়ার|এফডিআর|ডিপিএস)[\s\S]*(মারা\s*(গেছ|গেল|যান)|মৃত|মরহুম)|(মারা\s*(গেছ|গেল|যান)|মৃত|মরহুম)[\s\S]*(ব্যাংকের\s*টাকা|ব্যাংক\s*হিসাব|সঞ্চয়পত্র|শেয়ার|এফডিআর|ডিপিএস)'),
     ],
     DocumentType.land_mutation: [
       _re(r'নামজারি|মিউটেশন|জমাভাগ|খারিজ'),
@@ -96,6 +105,7 @@ class DraftContext {
     DocumentType.birth_registration_correction,
     DocumentType.nid_correction_statement,
     DocumentType.affidavit_name_correction,
+    DocumentType.succession_certificate_petition,
     DocumentType.cheque_dishonour,
     DocumentType.bail_petition,
     DocumentType.domestic_violence,
@@ -130,6 +140,8 @@ class DraftContext {
       return 1;
     }
     final cues = _cues[type]!;
+    // A succession certificate is not for land: a land word sends the question to land_mutation.
+    if (type == DocumentType.succession_certificate_petition && _land.hasMatch(text)) return 0;
     return cues.any((c) => c.hasMatch(text)) ? 1 : 0;
   }
 

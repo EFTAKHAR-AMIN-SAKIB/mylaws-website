@@ -10,6 +10,7 @@ import {
   type DraftTemplateCatalog,
   type DraftFieldSpec,
 } from './draftTemplateEngine.mjs';
+import { isSuccessionCertificateQuery } from './queryLexicon';
 
 /**
  * Draft templates live in src/data/drafts/templates.json, the same file the Flutter app is generated from and the
@@ -149,6 +150,15 @@ export function detectDraftType(stepOrQueryText: string, issueTitle?: string): D
     /দেনমোহর|ভরণপোষণ|খোরপোশ|পারিবারিক\s*আদালত|maintenance|dower|mahr|nikahnama/u.test(text)
   ) {
     return 'family_maintenance';
+  }
+
+  // 2b. Succession certificate (Succession Act 1925 Part X): heirs collecting a deceased person's bank money,
+  // savings certificates or shares through the District Judge. Land (mutation) stays with land_mutation.
+  if (
+    isSuccessionCertificateQuery(nfcText) &&
+    !/নামজারি|মিউটেশন|খতিয়ান|জমি|জমাভাগ|\b(?:mutation|namjari|khatian|land|jomi)\b/u.test(nfcText)
+  ) {
+    return 'succession_certificate_petition';
   }
 
   // 3. Land Mutation & Succession

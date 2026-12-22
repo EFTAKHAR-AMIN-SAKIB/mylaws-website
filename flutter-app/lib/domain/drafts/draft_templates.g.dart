@@ -3,11 +3,12 @@
 const String draftTemplatesJson = r'''
 {
   "schema": "mylaws-draft-templates/1",
-  "templatesVersion": "3.0.0",
+  "templatesVersion": "3.1.0",
   "notes": [
     "One source for every draft template: the website (src/lib/drafts.ts), the Flutter app (generated into flutter-app/lib/domain/drafts/draft_templates.g.dart by scripts/gen_draft_templates.mjs) and the over-the-air law pack (drafts/templates.json). Language: src/lib/draftTemplateEngine.mjs.",
     "Legal review 2026-12-19 against the official text in the app corpus (bdlaws.minlaw.gov.bd): every section a template cites is listed in its legalBasis, and the pack refuses a legalBasis id the corpus does not hold.",
-    "A template states only what the citizen gave. Where a fact differs from case to case (why a cheque was given, whether a marriage still subsists, the kind of violence, the grounds for bail) the citizen picks it; nothing is assumed."
+    "A template states only what the citizen gave. Where a fact differs from case to case (why a cheque was given, whether a marriage still subsists, the kind of violence, the grounds for bail) the citizen picks it; nothing is assumed.",
+    "Wave 2.2 (2026-12-22): succession_certificate_petition (Succession Act 1925 ss.370–374, 379; Court-fees Act Sch. I Art. 11). It states the particulars s.372(1) requires and leaves the property outside the court's area as a blank to fill; no fee amount is computed."
   ],
   "fields": {
     "name": { "bn": "আবেদনকারীর নাম", "en": "Applicant name" },
@@ -166,7 +167,8 @@ const String draftTemplatesJson = r'''
     "institution": { "bn": "শিক্ষাপ্রতিষ্ঠানের নাম ও ঠিকানা", "en": "School / college name and address" },
     "documentDetails": { "bn": "সনদ / নিবন্ধনের বিবরণ (পরীক্ষা, সাল, বোর্ড, রোল ও রেজিস্ট্রেশন নম্বর, বা নিবন্ধন / এনআইডি নম্বর)", "en": "Document details (exam, year, board, roll and registration number, or birth registration / NID number)" },
     "wrongEntry": { "bn": "ভুল তথ্য (সনদে যেভাবে লেখা আছে)", "en": "Wrong entry (as written now)" },
-    "correctEntry": { "bn": "সঠিক তথ্য (যেভাবে হওয়া উচিত)", "en": "Correct entry (as it should be)" }
+    "correctEntry": { "bn": "সঠিক তথ্য (যেভাবে হওয়া উচিত)", "en": "Correct entry (as it should be)" },
+    "debtsSecurities": { "bn": "যে পাওনা ও সিকিউরিটির জন্য সনদ চান (ব্যাংক / প্রতিষ্ঠান, হিসাব বা সনদ নম্বর, আনুমানিক পরিমাণ)", "en": "Debts and securities the certificate is for (bank / institution, account or certificate number, approximate amount)", "multiline": true }
   },
   "templates": [
     {
@@ -840,6 +842,58 @@ const String draftTemplatesJson = r'''
         "হলফকারীর স্বাক্ষর: ____________________\n({{name?হলফকারী}})",
         "শনাক্তকারী আইনজীবীর নাম, সনদ নম্বর ও স্বাক্ষর: ____________________",
         "নোটারি পাবলিক / প্রথম শ্রেণির ম্যাজিস্ট্রেটের সিল ও স্বাক্ষর: ____________________"
+      ]
+    },
+    {
+      "id": "succession_certificate_petition",
+      "groups": ["court"],
+      "icon": "document",
+      "category": "court",
+      "titleBn": "উত্তরাধিকার আইন, ১৯২৫-এর ধারা ৩৭২ অনুযায়ী সাকসেশন সার্টিফিকেটের দরখাস্ত",
+      "titleEn": "Petition for a Succession Certificate under Section 372 of the Succession Act, 1925",
+      "categoryLabelBn": "জেলা জজ আদালত",
+      "categoryLabelEn": "District Judge Court",
+      "recipientDefaultBn": "বিজ্ঞ জেলা জজ আদালত, [জেলা] (অথবা সরকার-ক্ষমতাপ্রাপ্ত দেওয়ানি আদালত)",
+      "recipientDefaultEn": "Court of the District Judge, [district] (or a civil court the Government has invested with this power)",
+      "shortDescBn": "মৃত ব্যক্তির ব্যাংকের টাকা, সঞ্চয়পত্র, শেয়ারের মতো পাওনা ও সিকিউরিটি তুলতে সাকসেশন সার্টিফিকেটের দরখাস্ত (ধারা ৩৭০–৩৭৪)। সাধারণত আইনজীবীর মাধ্যমে দাখিল করতে হয়।",
+      "shortDescEn": "Petition for a succession certificate to collect a deceased person's debts and securities such as bank money, savings certificates and shares (ss.370–374). Usually filed through a lawyer.",
+      "offerBn": "মৃত ব্যক্তির পাওনা ও সিকিউরিটি তুলতে উত্তরাধিকার আইন, ১৯২৫-এর ধারা ৩৭২ অনুযায়ী জেলা জজ আদালতে সাকসেশন সার্টিফিকেটের দরখাস্ত।",
+      "offerEn": "Petition to the District Judge for a succession certificate under Section 372 of the Succession Act, 1925, to collect a deceased person's debts and securities.",
+      "legalBasis": ["succession-1925-370", "succession-1925-371", "succession-1925-372", "succession-1925-373", "succession-1925-374", "succession-1925-379", "courtfees-sch1-11"],
+      "fields": [
+        { "key": "name", "required": true, "bn": "দরখাস্তকারীর নাম", "en": "Petitioner's name" },
+        { "key": "address", "required": true, "bn": "দরখাস্তকারীর ঠিকানা", "en": "Petitioner's address" },
+        { "key": "contact", "required": true },
+        { "key": "deceasedName", "required": true, "bn": "মৃত ব্যক্তির নাম", "en": "Name of the deceased" },
+        { "key": "deceasedRelation", "required": true, "bn": "মৃত ব্যক্তি আপনার কে ছিলেন", "en": "The deceased was your" },
+        { "key": "date", "required": true, "bn": "মৃত্যুর তারিখ", "en": "Date of death" },
+        { "key": "place", "required": true, "bn": "মৃত্যুর সময় মৃত ব্যক্তির সাধারণ বাসস্থান (ঠিকানা)", "en": "The deceased's ordinary residence at the time of death" },
+        { "key": "heirs", "required": true, "bn": "মৃত ব্যক্তির পরিবার ও নিকটাত্মীয়দের নাম, সম্পর্ক ও ঠিকানা", "en": "Family and near relatives of the deceased: names, relation and addresses" },
+        { "key": "debtsSecurities", "required": true },
+        { "key": "amount", "bn": "পাওনা ও সিকিউরিটির মোট আনুমানিক পরিমাণ / মূল্য", "en": "Approximate total amount / value of the debts and securities" },
+        { "key": "recipient", "required": true },
+        { "key": "attachments" },
+        { "key": "applicationDate", "required": true }
+      ],
+      "paragraphs": [
+        "মোকাম: {{recipient}}",
+        "সাকসেশন মোকদ্দমা নং: ________________ / ২০২__",
+        "দরখাস্তকারী:\n{{name}}\nঠিকানা: {{address}}\nমোবাইল: {{contact}}",
+        "মৃত ব্যক্তি: {{deceasedName}}",
+        "বিষয়: উত্তরাধিকার আইন, ১৯২৫-এর ধারা ৩৭২ অনুযায়ী মৃত ব্যক্তির পাওনা ও সিকিউরিটি আদায়ের জন্য সাকসেশন সার্টিফিকেট প্রদানের দরখাস্ত।",
+        "দরখাস্তকারীর বিনীত নিবেদন এই যে—",
+        "{{#}}. মৃত্যুর সময়:\n{{deceasedName}} {{date|date}} তারিখে মৃত্যুবরণ করেন।",
+        "{{#}}. মৃত ব্যক্তির সাধারণ বাসস্থান:\nমৃত্যুর সময় তিনি সাধারণত এই ঠিকানায় বসবাস করিতেন: {{place}}।\n(এই ঠিকানা বিজ্ঞ আদালতের এখতিয়ারের বাহিরে হইলে, এখতিয়ারাধীন এলাকায় অবস্থিত তাঁহার সম্পত্তির বিবরণ: ________________)",
+        "{{#}}. মৃত ব্যক্তির পরিবার ও নিকটাত্মীয়গণ (নাম, সম্পর্ক ও ঠিকানা):\n{{heirs}}",
+        "{{#}}. দরখাস্তকারীর দাবির অধিকার:\nমৃত ব্যক্তি দরখাস্তকারীর {{deceasedRelation}} ছিলেন। দরখাস্তকারী তাঁহার উত্তরাধিকারী হিসাবে নিম্ন তপশিলের পাওনা ও সিকিউরিটি আদায়ের অধিকার দাবি করেন।",
+        "{{#}}. বাধা না থাকা:\nদরখাস্তকারীর জ্ঞানমতে উত্তরাধিকার আইন, ১৯২৫-এর ধারা ৩৭০ বা অন্য কোনো আইনে এই সার্টিফিকেট প্রদানে বা উহার বৈধতায় কোনো বাধা নাই।",
+        "{{#}}. তপশিল: যে পাওনা ও সিকিউরিটির জন্য সার্টিফিকেট প্রার্থনা করা হইতেছে:\n{{debtsSecurities}}",
+        { "when": { "field": "amount", "filled": true }, "text": "{{#}}. পরিমাণ ও কোর্ট ফি:\nউপরোক্ত পাওনা ও সিকিউরিটির মোট আনুমানিক পরিমাণ / মূল্য {{amount|amount}}। কোর্ট-ফি আইন, ১৮৭০-এর তফসিল ১-এর অনুচ্ছেদ ১১ অনুযায়ী প্রদেয় কোর্ট ফি উত্তরাধিকার আইনের ধারা ৩৭৯ অনুযায়ী জমা হইবে।" },
+        "অতএব বিনীত প্রার্থনা এই যে, বিজ্ঞ আদালত উত্তরাধিকার আইনের ধারা ৩৭৩ অনুযায়ী শুনানির তারিখ ধার্য করিয়া নোটিশ জারি করিবেন এবং দরখাস্তকারীর অনুকূলে উপরোক্ত তপশিলের পাওনা ও সিকিউরিটির জন্য সাকসেশন সার্টিফিকেট প্রদান করিবেন, এবং প্রয়োজনে সিকিউরিটির সুদ / লভ্যাংশ গ্রহণ ও হস্তান্তরের ক্ষমতা প্রদান করিবেন (ধারা ৩৭৪)।",
+        "সত্যপাঠ:\nআমি এই মর্মে ঘোষণা করিতেছি যে, অত্র দরখাস্তে বর্ণিত তথ্যাবলি আমার জ্ঞান ও বিশ্বাসমতে সত্য। জানি যে, জ্ঞাতসারে মিথ্যা তথ্য দেওয়া উত্তরাধিকার আইনের ধারা ৩৭২(২) অনুযায়ী দণ্ডনীয় অপরাধ।\nদরখাস্তকারী: {{name}}",
+        "সংযুক্ত কাগজপত্র:\n{{attachments?১. মৃত্যু সনদের কপি, ২. ওয়ারিশ সনদের কপি, ৩. ব্যাংক / প্রতিষ্ঠানের হিসাবের বিবরণী, সঞ্চয়পত্র বা শেয়ারের কাগজের কপি, ৪. দরখাস্তকারীর জাতীয় পরিচয়পত্রের কপি}}",
+        "তারিখ: {{applicationDate}}",
+        "দরখাস্তকারীর স্বাক্ষর: ____________________\n({{name?দরখাস্তকারী}})"
       ]
     }
   ]

@@ -3,7 +3,7 @@
 import '../drafts/draft_template_catalog.dart';
 import 'fact.dart';
 
-/// A kind of draft. The 14 built in are constants (the web contract's ids); a law pack's templates can add
+/// A kind of draft. The 15 built in are constants (the web contract's ids); a law pack's templates can add
 /// more, which [values] then lists too. Everything a type says about itself (title, recipient, fields, the
 /// text) comes from its template in [DraftTemplateCatalog], not from code, so a law pack can correct it.
 ///
@@ -27,6 +27,7 @@ class DocumentType {
   static const birth_registration_correction = DocumentType._('birth_registration_correction');
   static const nid_correction_statement = DocumentType._('nid_correction_statement');
   static const affidavit_name_correction = DocumentType._('affidavit_name_correction');
+  static const succession_certificate_petition = DocumentType._('succession_certificate_petition');
 
   /// The types every build of the app knows (the web contract's DocumentType).
   static const List<DocumentType> builtIn = [
@@ -44,6 +45,7 @@ class DocumentType {
     birth_registration_correction,
     nid_correction_statement,
     affidavit_name_correction,
+    succession_certificate_petition,
   ];
 
   static final Map<String, DocumentType> _added = {};
@@ -111,6 +113,10 @@ class DocumentType {
       case 'affidavitnamecorrection':
       case 'name_correction_affidavit':
         return DocumentType.affidavit_name_correction;
+      case 'succession_certificate_petition':
+      case 'successioncertificatepetition':
+      case 'succession_certificate':
+        return DocumentType.succession_certificate_petition;
       case 'dncrp':
         return DocumentType.dncrp;
       case 'gd':

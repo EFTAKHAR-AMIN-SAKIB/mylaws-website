@@ -466,6 +466,7 @@ class _AnswerCardState extends State<AnswerCard> {
       DocumentType.birth_registration_correction,
       DocumentType.nid_correction_statement,
       DocumentType.affidavit_name_correction,
+      DocumentType.succession_certificate_petition,
     };
     final serverOffered = widget.response.allowedDraftOptions.isNotEmpty ||
         widget.response.draftOffer != null;

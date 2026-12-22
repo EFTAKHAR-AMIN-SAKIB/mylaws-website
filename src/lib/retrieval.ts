@@ -10,6 +10,8 @@ import {
   nidNoticeAnswersDetails,
   nidSectionAnswersDetails,
   noticeAnswersDetails,
+  isCivilRegistrationDetailAct,
+  isSuccessionCertificateQuery,
   passportDetails,
   passportNoticeAnswersDetails,
   passportSectionAnswersDetails,
@@ -923,7 +925,12 @@ export function searchVariant(text: string): string {
   const namesDemise = /\b(mara\s*geche|mara\s*gese|marageche|death|died|deceased)\b|মারা\s*গেছেন|মারা\s*গেছে|মৃত্যু/i.test(text);
   const namesEstate = namesLandTitle || /\b(property|estate|sompotti|sompod|assets?)\b|সম্পত্তি|সম্পদ/i.test(text);
   const isDeathThreat = /\b(threat\w*|humki)\b|হুমকি/i.test(text);
-  if (namesHeirship || (namesDemise && (namesEstate || !(isCivilReg || isDeathThreat)))) {
+  // Wave 2.2: a succession certificate, or a deceased person's bank money / savings certificates / shares, is a
+  // court matter under the Succession Act 1925 Part X, not a land mutation (unless land is named too).
+  const asksSuccessionCertificate = isSuccessionCertificateQuery(text) && !namesLandTitle;
+  if (asksSuccessionCertificate) {
+    res += ' succession certificate act 1925 district judge debts securities petition 370 371 372 214';
+  } else if (namesHeirship || (namesDemise && (namesEstate || !(isCivilReg || isDeathThreat)))) {
     res += ' land mutation succession act 1925 warish inheritance khatian partition deed ac land sra 8';
   }
 
@@ -1490,7 +1497,7 @@ export function retrieve(query: string, limit = 3): Match[] {
         else score *= 0.52;
       }
 
-      if (p.actId === 'act_bdr_official_notices' && !noticeAnswersDetails(p.id, civilRegDetails)) {
+      if (isCivilRegistrationDetailAct(p.actId) && !noticeAnswersDetails(p.id, civilRegDetails)) {
         score *= 0.55;
       }
       if (sectionAnswersDetails(p.id, civilRegDetails)) {

@@ -198,8 +198,8 @@ topic or no procedure) · **❌ missing** (no law in the corpus).
 
 | Topic | Status | Have | Need |
 |---|---|---|---|
-| Birth registration, late registration | ✅ | Birth & Death Reg. Act 2004 ss.5, 8, 11, 13; ORGBDR fee schedule, BDRIS services, FAQs; `proc_birth_registration`, `proc_birth_late_registration`; offline topic; concepts (2026-12-14) | Rules 2018 text (documents) and mission fees: BLOCKED, manual PDF drop |
-| Birth certificate correction | ✅ | s.15; ORGBDR fee schedule (100 / 50 taka), FAQ 4 (English version); `proc_birth_certificate_correction`; offline topic; draft `birth_registration_correction` (web + app) (2026-12-14) | Rules 2018 rule 15 text (documents): BLOCKED, manual PDF drop |
+| Birth registration, late registration | ✅ | Birth & Death Reg. Act 2004 ss.5, 8, 11, 13; ORGBDR fee schedule, BDRIS services, FAQs; `proc_birth_registration`, `proc_birth_late_registration`; offline topic; concepts (2026-12-14). Birth and Death Registration Rules 2018 rules 3, 9, 10, 13, 21, 22 (documents, late-registration proof, abroad, lost-certificate copy, fees in taka and US dollars, waivers); `proc_birth_death_certificate_duplicate` (2026-12-22) | A newer BDRIS foreign-mission fee list (scanned PDF), the BDRIS application manual |
+| Birth certificate correction | ✅ | s.15; ORGBDR fee schedule (100 / 50 taka), FAQ 4 (English version); `proc_birth_certificate_correction`; offline topic; draft `birth_registration_correction` (web + app) (2026-12-14). Rules 2018 rule 15 (Form 8, double registrations) and rule 21 (2026-12-22) | The Rules give no fixed list of supporting papers for a correction |
 | Citizenship, dual citizenship | ❌ | — | Citizenship Act 1951; Bangladesh Citizenship (Temporary Provisions) Order 1972; dual-citizenship procedure |
 | NID: new, correction, lost | ✅ | NID Act 2010 ss.4, 5, 8, 9, 10, 11, 14, 15, 18 (verified active operating law; Act 40 of 2023 deferred commencement s.1(2) & EC saving clause s.30(3)(খ)); EC portal FAQ/docs/helpline 105 (`act_nid_official_notices`); `proc_nid_correction`, `proc_nid_lost`; offline topics `nid_correction`, `nid_lost`; draft `nid_correction_statement` (web + app) (2026-12-14) | EC fee schedule (`/nid-pub/fees` requires NID + CAPTCHA), `ক/খ/গ/ঘ` correction categories SOP, NIDW PDF forms, and any 2025/2026 BG Press repeal gazette: BLOCKED, manual PDF drop |
 | Passport | ✅ | Passport Order 1973 (6); DIP fee schedule (`Last updated: 19 জানুয়ারী 2020`), Citizen's Charter, helpline 16445 & GRS (`act_dip_official_notices`); `proc_epassport_application`; offline topic `epassport`; concepts (2026-12-14) | `epassport.gov.bd` 5-step & fee pages (HTTP 403), Home Ministry 18 Feb 2025 police-verification circular, 13 Dec 2022 correction circular, and Oct 2026 DIP Charter PDF: BLOCKED, manual PDF drop |
@@ -319,9 +319,9 @@ topic or no procedure) · **❌ missing** (no law in the corpus).
 
 | Topic | Status | Have | Need |
 |---|---|---|---|
-| Death registration | ✅ | Birth & Death Reg. Act ss.5, 8, 11, 13; ORGBDR fee schedule; `proc_death_registration`; offline topic (2026-12-14) | Rules 2018 text (documents): BLOCKED, manual PDF drop |
-| Warish (heirship) certificate | ❌ | — | Procedure from UP/Pourashava/City Corp; legal basis |
-| Succession certificate (bank money, shares) | 🟡 | Succession Act 1925 (23) | Sections 370–390 in full; procedure; draft |
+| Death registration | ✅ | Birth & Death Reg. Act ss.5, 8, 11, 13; ORGBDR fee schedule; `proc_death_registration`; offline topic (2026-12-14). Rules 2018 rules 11, 12, 13, 21 (documents, where to apply, 7 working days, deaths before 3 July 2006, deaths abroad) (2026-12-22) | — |
+| Warish (heirship) certificate | ❌ | Citizen-charter duty only: UP s.49, Pourashava s.53, City Corp s.44 (in the corpus) | BLOCKED: no official text names the certificate, its papers or fee (checked 2026-12-22, see 2.1); needs LGD's model citizen charter or a text-layer 2013 model tax schedule |
+| Succession certificate (bank money, shares) | ✅ | Succession Act 1925 Part X ss.370–389 (s.390 is "[Omitted]" in the Bangladesh text); Court-fees Act 1870 Sch. I Art. 11 (`courtfees-sch1-11`: 1% over 20,000 up to 1 lakh taka, 2% above); `proc_succession_certificate`; draft `succession_certificate_petition` (web + app); lexicon so these questions do not go to land mutation (2026-12-22) | The practice papers courts ask for (death certificate, warish certificate) are not in the Act; the procedure says so |
 | Muslim inheritance shares | 🟡 | Shariat Act 1937 (2), MFLO s.4 | A faraid calculator with sourced shares (see 10.2) |
 | Hindu inheritance | 🟡 | Hindu Women's Property Act 1937 (2) | Explain Dayabhaga position with sources |
 | Wills | 🟡 | Succession Act | Probate procedure |
@@ -416,7 +416,7 @@ answer after the closest unrelated section (Special Marriage Act s.14).
 
 ### Wave 1: identity documents (the screenshot's gap)
 
-- [ ] 1.1 Birth and Death Registration Rules 2018: the rules on documents, fees, correction and
+- [x] 1.1 Birth and Death Registration Rules 2018: the rules on documents, fees, correction and
   late registration. Add `procedures.json` with `proc_birth_registration`,
   `proc_birth_late_registration`, `proc_birth_certificate_correction`, `proc_death_registration`.
   **Partly done 2026-12-14.** Done: the four procedures are in `procedures.json` (`auto_checked`),
@@ -429,6 +429,21 @@ answer after the closest unrelated section (Special Marriage Act s.14).
   beyond FAQ 4; the BDRIS application manual; the foreign-mission fee PDF (the procedures are scoped to
   domestic registration). Each procedure lists these under `blockedSources`. Tick this item when the
   Rules 2018 text is in the corpus and the document lists are filled from it.
+  **Done 2026-12-22.** The Rules 2018 gazette PDF on orgbdr.gov.bd (S.R.O. 79-Law/2018, gazette
+  8 March 2018) is typed in Bijoy (SutonnyMJ), not scanned. New deterministic converter
+  `scripts/lib/bijoyToUnicode.mjs` (unit test `tests/bijoy_to_unicode.test.ts`) and extractor
+  `scripts/extract_bijoy_pdf.mjs` (`pdftotext -raw` → Unicode; SHA-256 and a vocabulary check in the
+  header) produce `docs/official_sources/converted/bdr_rules_2018.txt`; rules 3, 9 and the rule 21
+  fee table were compared with the rendered gazette pages. `scripts/ingest_wave1_bdr_rules_2018.mjs`
+  adds `act_bdr_rules_2018` with rules 3, 9, 10, 11, 12, 13, 15, 21, 22 (`birth-death-rules-2018-*`,
+  `auto_checked`; each excerpt is asserted against phrases checked on the page), fills `documents`,
+  steps and time limits (15 / 5 working days for a birth, 7 for a death, deaths before 3 July 2006,
+  s.20 appeal) in the four procedures, adds the mission fees in US dollars (`amountBdt: null`) and the
+  fee waivers from rule 21, and adds `proc_birth_death_certificate_duplicate` (rule 13). The Rules
+  2018 are removed from every `blockedSources` (incl. `proc_cross_document_mismatch`). Retrieval: the
+  Rules sit behind the Act like the notices unless the question asks a detail they answer (new
+  lexicon details `documents`, `lost`, `abroad`, `double`, `missing`); `tests/wave1_bdr_rules_2018.test.ts`.
+  Still open: a newer foreign-mission fee list (scanned) and the BDRIS application manual.
 - [x] 1.2 Offline topics and concepts: `birth_registration`, `birth_certificate_correction`,
   `death_registration`. Concepts: জন্ম, মৃত্যু, সনদ, নিবন্ধন, সংশোধন, ভুল, BDRIS, jonmo, nibondhon.
   Done 2026-12-14: the three intents went through the real pipeline (`offline_bank_questions.json` →
@@ -521,7 +536,33 @@ template adds `constitution-27/31` citations to every identity-topic answer when
 ### Wave 2: death, inheritance and old age
 
 - [ ] 2.1 Warish certificate procedure (UP, Pourashava, City Corporation) with legal basis.
-- [ ] 2.2 Succession Act ss.370–390; succession certificate procedure; draft.
+  **BLOCKED 2026-12-22: no official source.** Checked: the three Local Government Acts 2009 on
+  bdlaws, including the UP Act's Second Schedule (all 39 functions, read on the official schedule PDF:
+  item 12 is birth and death registration, and no item issues certificates); the UP Model Regulations
+  2016; the 2012 model tax schedule; web searches of lgd.gov.bd (no circular on it found). The 2013 model tax schedule on
+  the LGD site is an image-only scan. Union-portal pages and news guides list papers and fees, but
+  they differ from union to union and are not law, so they are not used. The only official hook is
+  the citizen-charter duty (UP s.49, Pourashava s.53, City Corporation s.44), which makes each
+  council publish the service, its fee, time limit and complaint route, but does not name the
+  service. To unblock: LGD's model citizen charter (নাগরিক সনদ নির্দেশিকা) or any LGD circular that
+  names ওয়ারিশ / উত্তরাধিকারী সনদ, or a text-layer copy of the 2013 schedule. Meanwhile, a deceased
+  person's money is answered through the court route (2.2).
+- [x] 2.2 Succession Act ss.370–390; succession certificate procedure; draft.
+  **Done 2026-12-22.** Part X was already in the corpus (ss.370–389; s.390 is "[Omitted]" on
+  bdlaws act-138, so there is nothing to add). The court fee comes from Schedule I Article 11 of the
+  Court-fees Act 1870, as substituted by Act XLV of 2010 (from 1 September 2010): the official
+  Schedule PDF (bdlaws `21___Schedule.pdf`) is converted to `docs/official_sources/converted/court_fees_schedule.txt`
+  (SHA-256 in the header) and the cells are asserted against it; page 9 was checked visually.
+  `scripts/ingest_wave2_succession.mjs` adds provision `courtfees-sch1-11` and
+  `proc_succession_certificate` (District Judge, s.371 jurisdiction, s.372 particulars, s.373
+  hearing, s.374 contents, s.379 fee, s.384 appeal; fees as percentages with `amountBdt: null`;
+  no time limit, because the Act sets none) and links the `succession_certificate` life-event topic.
+  New draft `succession_certificate_petition` (templates 3.1.0) follows s.372(1)(a)–(f) and
+  computes no fee. Retrieval: `SUCCESSION_CERTIFICATE` / `isSuccessionCertificateQuery` in
+  `queryLexicon.ts` keep a deceased person's bank money, savings certificates and shares on Part X
+  instead of land mutation (a land word still goes to mutation; "share" alone, as in "her husband's
+  share", does not count). Tests: `tests/wave2_succession_certificate.test.ts`, app
+  `draft_context_test.dart`.
 - [ ] 2.3 Muslim inheritance shares as structured data with sources; Hindu inheritance explanation.
 - [ ] 2.4 Pension, provident fund and bank nominee claims.
 - [ ] 2.5 Offline topics: death registration, warish certificate, succession certificate, pension claim.

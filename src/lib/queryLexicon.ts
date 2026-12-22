@@ -96,6 +96,35 @@ export function isPassportQuery(text: string): boolean {
  * Patterns are NFC-normalised (য় is decomposed in NFC) and tested against NFC text.
  */
 const nfcPattern = (re: RegExp) => new RegExp(re.source.normalize('NFC'), re.flags);
+
+/**
+ * Wave 2.2: a succession certificate (a court certificate under the Succession Act 1925, Part X). "উত্তরাধিকার সনদ" is
+ * left out: people also use it for the Union Parishad's warish (heirship) certificate.
+ */
+export const SUCCESSION_CERTIFICATE =
+  /\bsuccession\s*(?:certificate|cert|sertificate|sonod|shonod|sanad)s?\b|\bsak+s?h?es+(?:i)?on\s*(?:certificate|sertificate|sonod)?\b|সাকসেশন/i;
+
+/** A deceased person's money that a succession certificate collects (bank deposits, savings certificates, shares). */
+const DECEASED_ASSETS =
+  /\b(?:bank\s*(?:money|account|balance|deposit)s?|deposits?|savings?\s*certificates?|sanchay\s*patra|sonchoypotro|shares|share\s*certificates?|stocks?|fdr|dps|prize\s*bonds?|bank\s*er\s*taka)\b|ব্যাংকের\s*টাকা|ব্যাংক\s*হিসাব|ব্যাংক\s*অ্যাকাউন্ট|সঞ্চ(?:\u09DF|\u09AF\u09BC)পত্র|শে(?:\u09DF|\u09AF\u09BC)ার|এফডিআর|ডিপিএস|প্রাইজবন্ড|জমানো\s*টাকা/i;
+/** Pension, provident fund and gratuity are paid under their own rules, not by a succession certificate. */
+const NOT_SUCCESSION_MONEY = /\b(?:pension|provident\s*fund|gratuity)\b|পেনশন|প্রভিডেন্ট|ভবিষ্য\s*তহবিল|আনুতোষিক/i;
+
+/** The question is about someone who has died (used next to a money or asset word). */
+const DECEASED =
+  /\b(?:died|dead|deceased|late|passed\s+away|death|mara\s*(?:gech\w*|gese\w*|jan|jay|gelo)|mrit\w*|morhum)\b|মারা\s*(?:গেছ|গেল|যান|যা(?:\u09DF|\u09AF\u09BC)|গি(?:\u09DF|\u09AF\u09BC))|মৃত|প্র(?:\u09DF|\u09AF\u09BC)াত|মরহুম|মৃত্যুর\s*পর/i;
+
+/**
+ * Wave 2.2: the question asks for a succession certificate, or how heirs collect a deceased person's bank money,
+ * savings certificates or shares (which is what the certificate is for).
+ */
+export function isSuccessionCertificateQuery(text: string): boolean {
+  const t = text.normalize('NFC');
+  return (
+    SUCCESSION_CERTIFICATE.test(t) ||
+    (DECEASED_ASSETS.test(t) && DECEASED.test(t) && !NOT_SUCCESSION_MONEY.test(t))
+  );
+}
 const CROSS_DOC_BIRTH_RECORD = nfcPattern(
   /\b(?:birth\s*(?:certificate|registration|reg(?:istry)?|record)|brc|bdris|(?:jonm|jonom|jnm)\w*\s*(?:nibon?dh?on|niban?dh?an|registration|regi|sonod|shonod|sanad|certificate))\b|জন্ম\s*(?:নিবন্ধন|সনদ)|জন্মনিবন্ধন/i
 );
@@ -275,6 +304,21 @@ const RULES: LexiconRule[] = [
     concept: 'Hindu inheritance',
     pattern: /\bhindu\b.*\b(property|inherit\w*|share|daughter|widow)\b|হিন্দু.*(?:সম্পত্তি|উত্তরাধিকার)/i,
     terms: 'hindu womens rights to property inheritance',
+  },
+  // Wave 2.2: a succession certificate (Succession Act 1925 Part X) lets heirs collect a deceased person's debts
+  // and securities (bank deposits, savings certificates, shares). It is a court certificate, not the
+  // Union Parishad's warish (heirship) certificate.
+  {
+    concept: 'succession certificate',
+    pattern: SUCCESSION_CERTIFICATE,
+    terms: 'succession certificate act 1925 district judge debts securities petition 370 371 372 373 374 379 381',
+  },
+  {
+    concept: "a deceased person's bank money, savings certificates or shares",
+    pattern: DECEASED_ASSETS,
+    requires: DECEASED,
+    unless: NOT_SUCCESSION_MONEY,
+    terms: 'succession certificate debts securities deceased 214 370 372 379',
   },
   {
     concept: 'forged deed',
@@ -477,6 +521,42 @@ const RULES: LexiconRule[] = [
     requires: CIVIL_REGISTRATION,
     terms: 'birth registration compulsory certificate required school passport national identity',
   },
+  // Wave 1.1 (Birth and Death Registration Rules 2018): the details the Rules answer. য় is written both ways
+  // (U+09DF and য + nukta) because queries arrive in either form.
+  {
+    concept: 'birth / death registration documents',
+    pattern:
+      /\b(?:documents?|papers?|paperwork|proofs?|kagoj\w*|kagaj\w*|ki\s*ki\s*lag\w*|what\s+(?:do\s+i|is)\s+(?:need|needed|required))\b|কাগজ|ডকুমেন্ট|প্রমাণ|কী\s*কী\s*লাগ|কি\s*কি\s*লাগ|কী\s*লাগ|কি\s*লাগ/i,
+    requires: CIVIL_REGISTRATION,
+    terms: 'documents required form proof place date of birth permanent address epi card declaration death doctor burial certificate rule 9 rule 11',
+  },
+  {
+    concept: 'lost or damaged birth / death certificate',
+    pattern:
+      /\b(?:lost|lose|missing|misplaced|damaged|torn|duplicate\s+(?:copy|certificate)|copy|hari(?:ye|e|y)\w*|nosto|noshto|chi(?:re|ŗe)\w*)\b|হারি(?:\u09DF|\u09AF\u09BC)ে|হারা(?:\u09DF|\u09AF\u09BC)|নষ্ট|ছিঁ(?:\u09DC|\u09A1\u09BC)ে|প্রতিলিপি|নকল\s*(?:সনদ|কপি)|সনদের\s*নকল|নতুন\s*কপি/i,
+    requires: CIVIL_REGISTRATION,
+    terms: 'lost damaged certificate copy duplicate form 7 fee 50 taka 7 working days rule 13',
+  },
+  {
+    concept: 'birth / death registration abroad',
+    pattern: /\b(?:abroad|overseas|embassy|mission|high\s+commission|consulate|foreign\s+country|probash\w*|bidesh\w*)\b|প্রবাস|বিদেশ|দূতাবাস|হাইকমিশন|মিশনে/i,
+    requires: CIVIL_REGISTRATION,
+    terms: 'abroad embassy mission birth death registration us dollar passport rule 10 rule 12',
+  },
+  {
+    concept: 'double birth registration',
+    pattern:
+      /\b(?:two|double|twice|multiple|duplicate\s+registration|registered\s+twice|cancel\w*|duita|dui\s*ta|batil)\b|দুইটি|দুটি|দুটো|দুইবার|দুবার|একাধিক|বাতিল/i,
+    requires: CIVIL_REGISTRATION,
+    terms: 'two birth registrations cancel duplicate registration form 8 rule 15 section 21',
+  },
+  {
+    concept: 'registration with missing parent or address details',
+    pattern:
+      /\b(?:orphan\w*|without\s+(?:a\s+)?(?:father|mother|address)|no\s+(?:father|mother|address)|unknown\s+(?:father|mother|parent\w*)|third\s+gender|hijra|street\s+child\w*|homeless|etim|baba\s+nai)\b|এতিম|অনাথ|বাবার\s*নাম\s*(?:ছা(?:\u09DC|\u09A1\u09BC)া|নেই|নাই)|পিতৃপরিচ(?:\u09DF|\u09AF\u09BC)হীন|তৃতী(?:\u09DF|\u09AF\u09BC)\s*লিঙ্গ|হিজ(?:\u09DC|\u09A1\u09BC)া|পথশিশু|ঠিকানা\s*(?:নেই|নাই|ছা(?:\u09DC|\u09A1\u09BC)া)/i,
+    requires: CIVIL_REGISTRATION,
+    terms: 'orphan third gender unknown parent homeless registration not available cannot refuse rule 3',
+  },
   // Wave 1.3: details of a National Identity Card (NID) question. Scoped by NID_QUERY and excluding SIM limits.
   {
     concept: 'NID information correction',
@@ -602,6 +682,11 @@ const CIVIL_REGISTRATION_DETAIL: Record<string, string> = {
   'English version of a birth / death certificate': 'english',
   '17-digit birth registration number': 'digits',
   'birth registration compulsory or required': 'required',
+  'birth / death registration documents': 'documents',
+  'lost or damaged birth / death certificate': 'lost',
+  'birth / death registration abroad': 'abroad',
+  'double birth registration': 'double',
+  'registration with missing parent or address details': 'missing',
 };
 
 /** Which details each official notice answers. A notice not listed here answers none. */
@@ -611,7 +696,29 @@ const NOTICE_ANSWERS: Record<string, string[]> = {
   'birth-death-faq-english-correction': ['english'],
   'birth-death-faq-17-digit': ['digits'],
   'birth-death-faq-mandatory': ['required'],
+  // Wave 1.1: the Birth and Death Registration Rules 2018 (act_bdr_rules_2018), rule by rule.
+  'birth-death-rules-2018-3': ['missing'],
+  'birth-death-rules-2018-9': ['documents', 'late'],
+  'birth-death-rules-2018-10': ['abroad'],
+  'birth-death-rules-2018-11': ['documents', 'late'],
+  'birth-death-rules-2018-12': ['abroad'],
+  'birth-death-rules-2018-13': ['lost'],
+  'birth-death-rules-2018-15': ['double'],
+  'birth-death-rules-2018-21': ['fee', 'abroad', 'lost'],
+  'birth-death-rules-2018-22': ['required'],
 };
+
+/**
+ * Acts whose provisions answer only particular details of a birth or death registration question (the official
+ * notices and the Rules 2018): retrieval keeps them behind the Act's sections unless the question asks one.
+ */
+const CIVIL_REGISTRATION_DETAIL_ACTS = new Set(['act_bdr_official_notices', 'act_bdr_rules_2018']);
+export function isCivilRegistrationDetailAct(actId: string | undefined): boolean {
+  if (!actId) return false;
+  return CIVIL_REGISTRATION_DETAIL_ACTS.has(actId);
+}
+/** Every detail a civil-registration notice or rule can answer (for comparing one provision with another). */
+export const ALL_CIVIL_REGISTRATION_DETAILS = [...new Set(Object.values(CIVIL_REGISTRATION_DETAIL))];
 
 /** The practical birth/death registration details the query asks about (empty when none). */
 export function civilRegistrationDetails(text: string): string[] {

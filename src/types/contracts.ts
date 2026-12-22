@@ -50,7 +50,8 @@ export type DocumentType =
   | 'birth_registration_correction'
   | 'nid_correction_statement'
   | 'board_certificate_correction'
-  | 'affidavit_name_correction';
+  | 'affidavit_name_correction'
+  | 'succession_certificate_petition';
 
 export type ReviewStatus = 'incomplete' | 'needs_review' | 'reviewed';
 

@@ -32,12 +32,12 @@ describe('draft templates file', () => {
     expect(errors).toEqual([]);
   });
 
-  it('holds the 14 draft types of the contract, each once', () => {
+  it('holds the 15 draft types of the contract, each once', () => {
     const ids = catalog.templates.map((t) => t.id).sort();
     const contract: DocumentType[] = [
       'affidavit_name_correction', 'bail_petition', 'birth_registration_correction', 'board_certificate_correction',
       'cheque_dishonour', 'dife', 'dncrp', 'domestic_violence', 'family_maintenance', 'gd', 'land_crime_complaint',
-      'land_mutation', 'nid_correction_statement', 'possession_recovery',
+      'land_mutation', 'nid_correction_statement', 'possession_recovery', 'succession_certificate_petition',
     ];
     expect(ids).toEqual([...contract].sort());
     expect(DRAFT_CATALOG.map((d) => d.id).sort()).toEqual([...contract].sort());

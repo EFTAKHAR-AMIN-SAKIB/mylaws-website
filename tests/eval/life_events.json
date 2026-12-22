@@ -9,13 +9,15 @@
     "Wave 1.3 (2026-12-14): NID Act 2010 s.9 (nid-9) and three official EC portal FAQ notices (act_nid_official_notices) are in the corpus; nid_services holds 5/5 Top-3 with zero regressions across all 69 topics.",
     "Wave 1.4 (2026-12-14): three official DIP static-page notices (act_dip_official_notices: fee schedule Last updated 19 Jan 2020, Citizen's Charter, helpline 16445 & GRS) and proc_epassport_application are in the corpus; passport_services holds 5/5 Top-3 and migrant_workers rises 4/5 -> 5/5 Top-3 (overall Top-3 213 -> 214, Top-5 222 -> 223, cited 140 -> 141) with zero regressions.",
     "Wave 1.5 (2026-12-14): Intermediate and Secondary Education Ordinance 1961 (ss.1-2, 3-3A, 18, 39), 2021 Amendment Act (s.2 / s.18(2A)), and proc_board_certificate_correction are in the corpus; board_certificate_correction rises 0/5 -> 5/5 Top-3 (overall Top-3 214 -> 219, Top-5 223 -> 228, cited 141 -> 146) with zero regressions.",
-    "Wave 1.6 (2026-12-14): proc_cross_document_mismatch (no new provisions; legal basis nid-ec-correction-documents FAQ 9/22, nid-8, birth-death-15, edu-board-1961-18, passport-dip-citizens-charter) and the cross-document mismatch lexicon are in place; cross_document_mismatch rises 0/5 -> 5/5 Top-3 (overall Top-3 219 -> 224, Top-5 228 -> 233, cited 146 -> 151) with zero regressions across all 69 topics."
+    "Wave 1.6 (2026-12-14): proc_cross_document_mismatch (no new provisions; legal basis nid-ec-correction-documents FAQ 9/22, nid-8, birth-death-15, edu-board-1961-18, passport-dip-citizens-charter) and the cross-document mismatch lexicon are in place; cross_document_mismatch rises 0/5 -> 5/5 Top-3 (overall Top-3 219 -> 224, Top-5 228 -> 233, cited 146 -> 151) with zero regressions across all 69 topics.",
+    "Wave 1.1 completion (2026-12-22): the Birth and Death Registration Rules 2018 (act_bdr_rules_2018, rules 3, 9–13, 15, 21, 22; converted from the Bijoy gazette PDF) are in the corpus. A rule is an expected source only where the question asks what it answers: rule 9 for le-a-birth_registration-01 (documents), rule 11 for le-m-death_registration-01 (where to apply) and -03 (late death registration). The Rules' own sub-questions (lost certificate, abroad, double registration, missing parent details) are tested in tests/wave1_bdr_rules_2018.test.ts.",
+    "Wave 2.2 (2026-12-22): courtfees-sch1-11 (Court-fees Act Sch. I Art. 11) and proc_succession_certificate; the succession-certificate lexicon keeps these questions off land mutation. succession_certificate rises 3/5 -> 4/5 Top-3 (overall Top-3 224 -> 225, Top-5 233 -> 234) with zero regressions. overallCitedHits is left at the recorded 151: on this machine both HEAD and this change measure 139-141, so the recorded figure came from other conditions (not gated; to be re-measured by the owner)."
   ],
   "baseline": {
-    "measuredOn": "2026-12-14",
+    "measuredOn": "2026-12-22",
     "corpusVersion": "2026.12.06-tier14-official-text-pass5",
-    "overallTop3Hits": 224,
-    "overallTop5Hits": 233,
+    "overallTop3Hits": 225,
+    "overallTop5Hits": 234,
     "overallCitedHits": 151,
     "topicTop3Hits": {
       "adoption_guardianship_route": 0,
@@ -78,7 +80,7 @@
       "renting_tenancy": 5,
       "road_accidents": 3,
       "rti_legal_aid_nhrc_acc": 4,
-      "succession_certificate": 3,
+      "succession_certificate": 4,
       "theft_assault_threats_cheating": 5,
       "tobacco_control": 5,
       "vested_property_waqf_khas": 0,
@@ -101,7 +103,8 @@
       "expectedIds": [
         "birth-death-5",
         "birth-death-8",
-        "birth-death-11"
+        "birth-death-11",
+        "birth-death-rules-2018-9"
       ]
     },
     {
@@ -4045,7 +4048,8 @@
       "expectedIds": [
         "birth-death-8",
         "birth-death-5",
-        "birth-death-11"
+        "birth-death-11",
+        "birth-death-rules-2018-11"
       ]
     },
     {
@@ -4072,7 +4076,8 @@
       "expectedIds": [
         "birth-death-13",
         "birth-death-8",
-        "birth-death-11"
+        "birth-death-11",
+        "birth-death-rules-2018-11"
       ]
     },
     {

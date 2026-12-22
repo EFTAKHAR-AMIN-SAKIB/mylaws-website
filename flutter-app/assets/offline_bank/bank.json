@@ -1,7 +1,7 @@
 {
  "schema": "mylaws-offline-bank/1",
  "corpusVersion": "2026.12.06-tier14-official-text-pass5",
- "corpusHash": "d1e7fe249859026781576f117ee82fcca982d875007094bffa1328c74916e651",
+ "corpusHash": "c9752eb3e805f9fcaf5076716e63fcfd0814bb33ba0dda08c5c44465974aded2",
  "reviewStatus": "pending human review",
  "notes": [
   "Verified offline answers written by the online pipeline (model + every validator, or its rule-based fallback), rechecked against the corpus with the grounding and meaning checks, partly hand-checked by the developer. Not reviewed by a lawyer: docs/offline_bank_review.csv is the list for that review.",

@@ -5,6 +5,8 @@ import { intentCategories, normalize, retrieve, searchVariant, tokens, type Matc
 import { logEvent, errorFields } from './log';
 import {
   civilRegistrationDetails,
+  isCivilRegistrationDetailAct,
+  ALL_CIVIL_REGISTRATION_DETAILS,
   nidDetails,
   nidNoticeAnswersDetails,
   nidSectionAnswersDetails,
@@ -196,7 +198,7 @@ function searchSubwordSemantic(
     if (p.actId === 'act_dmp_1976') {
       cos *= guards.asksDhaka ? 1.08 : 0.62;
     }
-    if (p.actId === 'act_bdr_official_notices' && !noticeAnswersDetails(p.id, guards.civilRegDetails || [])) {
+    if (isCivilRegistrationDetailAct(p.actId) && !noticeAnswersDetails(p.id, guards.civilRegDetails || [])) {
       cos *= 0.7;
     }
     if (sectionAnswersDetails(p.id, guards.civilRegDetails || [])) {
@@ -327,7 +329,7 @@ export function getSemanticNeighbors(provisionId: string): string[] {
       asksConstitution: p.actId === 'act_constitution_1972',
       asksEpz: p.actId === 'act_epz_labour_2019',
       asksDhaka: p.actId === 'act_dmp_1976',
-      civilRegDetails: p.actId === 'act_bdr_official_notices' ? ['fee', 'late', 'correction', 'online', 'english', 'digits', 'required'] : [],
+      civilRegDetails: isCivilRegistrationDetailAct(p.actId) ? ALL_CIVIL_REGISTRATION_DETAILS : [],
       nidDetails: p.actId === 'act_nid_official_notices' ? ['correction', 'documents', 'lost', 'online'] : [],
       passportDetails: p.actId === 'act_dip_official_notices' ? ['fee', 'documents', 'helpline'] : [],
       intents: [],
@@ -455,7 +457,7 @@ export async function retrieveHybrid(query: string, limit = 5): Promise<Match[]>
         }
         if (p.actId === 'act_epz_labour_2019') cos *= guards.asksEpz ? 1.1 : 0.65;
         if (p.actId === 'act_dmp_1976') cos *= guards.asksDhaka ? 1.06 : 0.72;
-        if (p.actId === 'act_bdr_official_notices' && !noticeAnswersDetails(p.id, guards.civilRegDetails || [])) cos *= 0.8;
+        if (isCivilRegistrationDetailAct(p.actId) && !noticeAnswersDetails(p.id, guards.civilRegDetails || [])) cos *= 0.8;
         if (p.actId === 'act_nid_official_notices' && !nidNoticeAnswersDetails(p.id, guards.nidDetails || [])) cos *= 0.8;
         if (p.actId === 'act_dip_official_notices' && !passportNoticeAnswersDetails(p.id, guards.passportDetails || [])) cos *= 0.8;
         if (cos >= 0.56) scored.push({ provision: p, cos });

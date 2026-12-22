@@ -19,7 +19,8 @@
           },
           "actIds": [
             "act_birth_death_2004",
-            "act_bdr_official_notices"
+            "act_bdr_official_notices",
+            "act_bdr_rules_2018"
           ],
           "provisionIds": [
             "birth-death-5",
@@ -30,11 +31,18 @@
             "birth-death-fee-schedule",
             "birth-death-bdris-services",
             "birth-death-faq-mandatory",
-            "birth-death-faq-17-digit"
+            "birth-death-faq-17-digit",
+            "birth-death-rules-2018-3",
+            "birth-death-rules-2018-9",
+            "birth-death-rules-2018-10",
+            "birth-death-rules-2018-13",
+            "birth-death-rules-2018-21",
+            "birth-death-rules-2018-22"
           ],
           "procedureIds": [
             "proc_birth_registration",
-            "proc_birth_late_registration"
+            "proc_birth_late_registration",
+            "proc_birth_death_certificate_duplicate"
           ],
           "offlineTopicIds": [
             "birth_registration"
@@ -43,7 +51,7 @@
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
-          "need": "Rules 2018 full text (documents, late-registration rules) and foreign-mission fees are still BLOCKED (manual PDF drop)."
+          "need": "Done (Rules 2018 converted from the Bijoy gazette). Still open: a newer foreign-mission fee list, if any (scanned PDF)."
         },
         {
           "id": "birth_certificate_correction",
@@ -53,14 +61,17 @@
           },
           "actIds": [
             "act_birth_death_2004",
-            "act_bdr_official_notices"
+            "act_bdr_official_notices",
+            "act_bdr_rules_2018"
           ],
           "provisionIds": [
             "birth-death-15",
             "birth-death-fee-schedule",
             "birth-death-bdris-services",
             "birth-death-faq-english-correction",
-            "birth-death-faq-17-digit"
+            "birth-death-faq-17-digit",
+            "birth-death-rules-2018-15",
+            "birth-death-rules-2018-21"
           ],
           "procedureIds": [
             "proc_birth_certificate_correction"
@@ -74,7 +85,7 @@
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
-          "need": "Rules 2018 rule 15 full text (required documents) is still BLOCKED (manual PDF drop)."
+          "need": "Done (Rules 2018 rule 15 and fees). The Rules give no fixed list of supporting papers for a correction."
         },
         {
           "id": "citizenship_dual",
@@ -1603,7 +1614,8 @@
           },
           "actIds": [
             "act_birth_death_2004",
-            "act_bdr_official_notices"
+            "act_bdr_official_notices",
+            "act_bdr_rules_2018"
           ],
           "provisionIds": [
             "birth-death-5",
@@ -1613,7 +1625,11 @@
             "birth-death-15",
             "birth-death-fee-schedule",
             "birth-death-bdris-services",
-            "birth-death-faq-mandatory"
+            "birth-death-faq-mandatory",
+            "birth-death-rules-2018-11",
+            "birth-death-rules-2018-12",
+            "birth-death-rules-2018-13",
+            "birth-death-rules-2018-21"
           ],
           "procedureIds": [
             "proc_death_registration"
@@ -1625,7 +1641,7 @@
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 1,
-          "need": "Rules 2018 full text (documents) is still BLOCKED (manual PDF drop)."
+          "need": "Done (Rules 2018 rules 11–13 and fees)."
         },
         {
           "id": "warish_certificate",
@@ -1640,7 +1656,7 @@
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 2,
-          "need": "Procedure from UP/Pourashava/City Corp; legal basis; draft"
+          "need": "BLOCKED (checked 2026-12-22): no Act text names the warish certificate. The UP, Pourashava and City Corporation Acts 2009 (incl. the UP Second Schedule, 39 functions) and the UP Model Regulations 2016 do not; the only official hook is the citizen-charter duty (UP s.49, Pourashava s.53, City Corporation s.44: each council publishes its services, fees, time limits and complaint process). Needs an official LGD source that lists the service: the model citizen charter (নাগরিক সনদ নির্দেশিকা) or a text-layer copy of the 2013 model tax schedule (the online copy is a scan). Then: procedure; draft warish_certificate_application."
         },
         {
           "id": "succession_certificate",
@@ -1649,7 +1665,8 @@
             "bn": "সাকসেশন সার্টিফিকেট (ব্যাংকের টাকা ও শেয়ার)"
           },
           "actIds": [
-            "act_succession_1925"
+            "act_succession_1925",
+            "act_court_fees_1870"
           ],
           "provisionIds": [
             "succession-1925-214",
@@ -1672,15 +1689,20 @@
             "succession-1925-386",
             "succession-1925-387",
             "succession-1925-388",
-            "succession-1925-389"
+            "succession-1925-389",
+            "courtfees-sch1-11"
           ],
-          "procedureIds": [],
+          "procedureIds": [
+            "proc_succession_certificate"
+          ],
           "offlineTopicIds": [],
-          "draftIds": [],
+          "draftIds": [
+            "succession_certificate_petition"
+          ],
           "evalCaseIds": [],
           "needsProcedure": true,
           "targetWave": 2,
-          "need": "Succession Act s.390; procedure; draft; offline topic"
+          "need": "Done: Part X ss.370–389 (s.390 is omitted in Bangladesh), court fee (Court-fees Act Sch. I Art. 11), proc_succession_certificate, draft. Still open: offline topic."
         },
         {
           "id": "muslim_inheritance_shares",

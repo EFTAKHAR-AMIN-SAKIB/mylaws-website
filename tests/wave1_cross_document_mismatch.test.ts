@@ -95,9 +95,9 @@ describe('Wave 1.6 procedure grounding (Section 9)', () => {
     expect(amounts).toEqual([100, 50, 0, null]);
   });
 
-  it('lists the still-blocked downstream rules', () => {
+  it('lists the still-blocked downstream rules (the Rules 2018 are no longer blocked: Wave 1.1)', () => {
     const blocked = (proc as unknown as { blockedSources: string[] }).blockedSources.join('\n');
-    expect(blocked).toMatch(/Rules 2018/);
+    expect(blocked).not.toMatch(/Rules 2018/);
     expect(blocked).toMatch(/ক\/খ\/গ\/ঘ/);
     expect(blocked).toMatch(/Dhaka Education Board/);
     expect(blocked).toMatch(/13 December 2022/);

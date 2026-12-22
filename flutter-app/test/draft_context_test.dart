@@ -7,6 +7,24 @@ void main() {
   DocumentType? r(String q, {String issue = '', String answer = '', List<String> steps = const [], String? server}) =>
       DraftContext.resolve(question: q, issue: issue, answerText: answer, steps: steps, serverType: server);
 
+  // Wave 2.2: succession certificate (Succession Act 1925 Part X); land stays with mutation.
+  group('succession certificate', () {
+    test('a succession-certificate or deceased bank-money question gets the petition', () {
+      expect(r('বাবা মারা গেছেন, ব্যাংকের টাকা তুলতে সাকসেশন সার্টিফিকেট কীভাবে পাব?'),
+          DocumentType.succession_certificate_petition);
+      expect(r('succession certificate kivabe pabo'), DocumentType.succession_certificate_petition);
+      expect(r('মৃত বাবার সঞ্চয়পত্রের টাকা তুলব কীভাবে?'), DocumentType.succession_certificate_petition);
+    });
+
+    test('a land mutation after a death stays a mutation; the type round-trips', () {
+      expect(r('বাবা মারা গেছেন, জমির নামজারি করব'), DocumentType.land_mutation);
+      expect(DocumentType.fromString('succession_certificate_petition'), DocumentType.succession_certificate_petition);
+      final text = DraftDocument.createDefault(type: DocumentType.succession_certificate_petition).paragraphs.join(' ');
+      expect(text, contains('ধারা ৩৭২'));
+      expect(text, contains(DocumentType.succession_certificate_petition.recipientDefaultBn));
+    });
+  });
+
   group('correction drafts', () {
     test('the screenshot question gets the education board correction', () {
       expect(

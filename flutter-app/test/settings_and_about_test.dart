@@ -134,7 +134,10 @@ void main() {
     await open(tester, '/drafts');
     tester.view.physicalSize = const Size(400, 6000);
     await settle(tester);
+    // The list follows DocumentType.values, so scrolling down reaches each card in turn, however many there are.
+    final list = find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first;
     for (final type in DocumentType.values) {
+      await tester.scrollUntilVisible(find.text(type.titleEn), 300, scrollable: list);
       expect(find.text(type.titleEn), findsOneWidget, reason: type.name);
     }
   });
