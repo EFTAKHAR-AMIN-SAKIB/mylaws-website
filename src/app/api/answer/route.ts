@@ -37,6 +37,7 @@ import { boundFacts, boundHistory, safeRequestId } from '@/lib/requestBounds';
 import type { AnswerRequest, AnswerResult, FactValue } from '@/types/contracts';
 import { provisions as corpusProvisions, type Provision } from '@/data/legal';
 import { logEvent, errorFields } from '@/lib/log';
+import { offTopicSourceIds } from '@/lib/meaning';
 
 let provisionIndex: Map<string, Provision> | null = null;
 /** The model chain may take 33 s (TOTAL_BUDGET_MS in lib/meta.ts); the host must not cut the request before that. */
@@ -428,14 +429,25 @@ export async function POST(req: NextRequest) {
       try {
         // Top retrieval hits first, then the procedure provisions the workflow cites (bounded to keep
         // the prompt small). Every id here is a real corpus record, so grounding stays as strict as before.
-        const modelContextProvisions = mergeProvisions(
+        const modelQuestion = plan.isClarificationReply ? plan.searchContext : request.originalMessage;
+        const available = mergeProvisions(
           candidateProvisions.slice(0, 4),
           workflowCitedProvisions.slice(0, 3),
           candidateProvisions.slice(4)
-        ).slice(0, 7);
+        );
+        // An answer that cites a law about another problem is refused (meaning.ts), so the model is not offered one.
+        const offTopic = new Set(
+          offTopicSourceIds(
+            modelQuestion,
+            available.map((p) => p.id),
+            caseHistory.filter((m) => m.role === 'user').map((m) => m.content)
+          )
+        );
+        const onTopic = available.filter((p) => !offTopic.has(p.id));
+        const modelContextProvisions = (onTopic.length > 0 ? onTopic : available).slice(0, 7);
 
         const metaRes = await generateMetaVerifiedAnswer(
-          plan.isClarificationReply ? plan.searchContext : request.originalMessage,
+          modelQuestion,
           modelContextProvisions,
           effectiveLanguage,
           caseHistory,

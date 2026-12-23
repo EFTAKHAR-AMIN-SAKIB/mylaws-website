@@ -5,6 +5,7 @@ import { useApp } from './AppContext';
 import type { ChecklistStep, DocumentType } from '@/types/contracts';
 import { toEnglishNum } from '@/lib/followup';
 import { detectDraftType } from '@/lib/drafts';
+import { answerTextClass } from '@/lib/answerTextClass';
 import { SourceChipLabel } from './SourceChipLabel';
 import {
   CheckCircle2,
@@ -87,7 +88,7 @@ export function Checklist({
                     </span>
                     <label
                       htmlFor={`chk-${step.id}`}
-                      className={`block text-xs sm:text-sm cursor-pointer leading-relaxed ${
+                      className={`block cursor-pointer ${answerTextClass(step.text, true)} ${
                         isDone
                           ? 'line-through opacity-70 text-secondary-light'
                           : 'font-medium text-primary-light'
@@ -273,7 +274,7 @@ export function Checklist({
                 <div className="flex-1 space-y-2.5">
                   <label
                     htmlFor={`chk-${step.id}`}
-                    className={`block text-xs sm:text-sm cursor-pointer leading-relaxed ${
+                    className={`block cursor-pointer ${answerTextClass(step.text, true)} ${
                       isDone
                         ? 'line-through opacity-70 text-secondary-light dark:text-secondary-dark'
                         : 'font-medium text-primary-light dark:text-primary-dark'

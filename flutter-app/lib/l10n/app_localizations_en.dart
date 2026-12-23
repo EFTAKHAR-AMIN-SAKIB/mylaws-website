@@ -324,6 +324,42 @@ class AppLocalizationsEn extends AppLocalizations {
       'Beta model for phones with 4 GB+ RAM (faster with 6 GB or more). It runs only on your phone and is still being tested: every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Future updates will add a Lightweight model for more phones and a Pro model for the most capable ones. Please report anything wrong.';
 
   @override
+  String get thinkingPreparing => 'Preparing your answer…';
+
+  @override
+  String get thinkingStep1 => 'Understanding your question';
+
+  @override
+  String get thinkingStep1Desc => 'Picking out the facts that matter';
+
+  @override
+  String get thinkingStep2 => 'Finding the relevant law';
+
+  @override
+  String get thinkingStep2Desc => 'Searching the sections of Bangladesh law';
+
+  @override
+  String get thinkingStep3 => 'Checking against the law';
+
+  @override
+  String get thinkingStep3Desc =>
+      'Every section, deadline and penalty is checked against its source';
+
+  @override
+  String get thinkingStep4 => 'Preparing your next steps';
+
+  @override
+  String get thinkingStep4Desc =>
+      'Where to go and what to bring, in plain words';
+
+  @override
+  String get thinkingSlow =>
+      'The answer is being checked against the law; this can take a few more seconds.';
+
+  @override
+  String get thinkingStop => 'Stop';
+
+  @override
   String get thinkingOfflineLoading => 'Starting the AI on your phone';
 
   @override

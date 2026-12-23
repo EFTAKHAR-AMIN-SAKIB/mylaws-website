@@ -69,7 +69,8 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-bg-light text-primary-light transition-colors duration-200 relative selection:bg-accent-light/20 selection:text-primary-light">
+      {/* Browser extensions add attributes to <body> before React starts; that is not a page error. */}
+      <body suppressHydrationWarning className="min-h-screen bg-bg-light text-primary-light transition-colors duration-200 relative selection:bg-accent-light/20 selection:text-primary-light">
         <AppProvider>
           <AuthProvider>
             {/* Top Navigation Loading Bar for Moving Between Pages */}

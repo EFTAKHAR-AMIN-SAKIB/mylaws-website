@@ -8,103 +8,64 @@ import 'package:mylaws/app/providers.dart';
 
 void main() {
   group('LegalReasoningIndicator Widget Tests', () {
-    testWidgets(
-        'Renders initial Stage 1 in Bengali with scale icon and stepper dots',
-        (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
+    Widget host({required bool bangla, bool still = false}) => MaterialApp(
           theme: AppTheme.lightTheme,
-          home: const Scaffold(
-            body: LegalReasoningIndicator(
-              isBangla: true,
-            ),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(disableAnimations: still),
+            child: child!,
           ),
-        ),
-      );
+          home: Scaffold(
+            body: SingleChildScrollView(child: LegalReasoningIndicator(isBangla: bangla, onStop: () {})),
+          ),
+        );
 
-      // Verify Stage 1 initial contents
-      expect(find.text('আইনি বিরোধ ও প্রেক্ষাপট পর্যালোচনা'), findsOneWidget);
-      expect(
-        find.text(
-            'ঘটনার উপাদান ও সংশ্লিষ্ট পক্ষসমূহের আইনগত অবস্থান নির্ণয় করা হচ্ছে...'),
-        findsOneWidget,
-      );
-      expect(find.byIcon(Icons.search_rounded), findsOneWidget);
-      expect(find.byType(OrderOrderGavelAvatar), findsOneWidget);
-
-      // Verify stepper count text
-      expect(find.text('ধাপ ১/৪'), findsOneWidget);
-
-      // Verify 4 stepper dot containers
-      final dotFinders = find.byType(AnimatedContainer);
-      expect(dotFinders, findsNWidgets(4));
-
-      // Active dot has width 24
-      final firstDot = tester.widget<AnimatedContainer>(dotFinders.at(0));
-      expect(
-          firstDot.constraints?.maxWidth ?? (firstDot.child == null ? 24.0 : 0),
-          24.0);
+    testWidgets('All four steps show at once; only the current one is explained', (tester) async {
+      await tester.pumpWidget(host(bangla: true));
+      for (final title in [
+        'প্রশ্নটি বোঝা হচ্ছে',
+        'সংশ্লিষ্ট আইন খোঁজা হচ্ছে',
+        'আইনের সাথে মিলিয়ে দেখা হচ্ছে',
+        'করণীয় ধাপ সাজানো হচ্ছে',
+      ]) {
+        expect(find.text(title), findsOneWidget);
+      }
+      expect(find.text('আপনার ঘটনার জরুরি তথ্যগুলো চিহ্নিত করা হচ্ছে'), findsOneWidget);
+      expect(find.text('কোথায় যাবেন, কী লাগবে: সহজ ভাষায়'), findsNothing);
+      expect(find.byIcon(Icons.check_rounded), findsNothing);
     });
 
-    testWidgets('Renders initial Stage 1 in English', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const Scaffold(
-            body: LegalReasoningIndicator(
-              isBangla: false,
-            ),
-          ),
-        ),
-      );
+    testWidgets('Steps are ticked off in order, and a slow answer gets a note', (tester) async {
+      await tester.pumpWidget(host(bangla: false));
+      expect(find.text('Picking out the facts that matter'), findsOneWidget);
 
-      expect(find.text('Analyzing Dispute Context & Facts'), findsOneWidget);
-      expect(
-        find.text(
-            'Determining factual elements and legal standing of parties involved...'),
-        findsOneWidget,
-      );
-      expect(find.text('Stage 1/4'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 1400));
+      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+      expect(find.text('Searching the sections of Bangladesh law'), findsOneWidget);
+
+      await tester.pump(const Duration(milliseconds: 2400));
+      expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));
+
+      await tester.pump(const Duration(milliseconds: 4400));
+      expect(find.byIcon(Icons.check_rounded), findsNWidgets(3));
+      expect(find.text('Where to go and what to bring, in plain words'), findsOneWidget);
+      expect(find.textContaining('a few more seconds'), findsNothing);
+
+      // The last step stays current until the answer arrives.
+      await tester.pump(const Duration(seconds: 7));
+      expect(find.byIcon(Icons.check_rounded), findsNWidgets(3));
+      expect(find.textContaining('a few more seconds'), findsOneWidget);
     });
 
-    testWidgets(
-        'Transitions through all 4 stages chronologically (0.0s, 1.6s, 3.3s, 5.1s)',
-        (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const Scaffold(
-            body: LegalReasoningIndicator(
-              isBangla: true,
-            ),
-          ),
-        ),
-      );
-
-      // Stage 1 (0.0s - 1.5s)
-      expect(find.text('আইনি বিরোধ ও প্রেক্ষাপট পর্যালোচনা'), findsOneWidget);
-
-      // Advance to 1.6s -> Stage 2 (1.5s – 3.2s)
-      await tester.pump(const Duration(milliseconds: 1600));
-      await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('বাংলাদেশ কোডের ধারা অনুসন্ধান'),
-          findsOneWidget);
-      expect(find.byIcon(Icons.menu_book_rounded), findsOneWidget);
-      expect(find.text('ধাপ ২/৪'), findsOneWidget);
-
-      // Advance to 3.4s -> Stage 3 (3.2s – 5.0s)
-      await tester.pump(const Duration(milliseconds: 1800));
-      await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('ধারা যাচাই ও সুনির্দিষ্ট এখতিয়ার নির্ধারণ'),
-          findsOneWidget);
-      expect(find.text('ধাপ ৩/৪'), findsOneWidget);
-
-      // Advance to 5.2s -> Stage 4 (5.0s+)
-      await tester.pump(const Duration(milliseconds: 1800));
-      await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('৪-ধাপ সমাধান ও খসড়া নির্দেশিকা তৈরি'), findsOneWidget);
-      expect(find.byIcon(Icons.auto_awesome_rounded), findsOneWidget);
-      expect(find.text('ধাপ ৪/৪'), findsOneWidget);
+    testWidgets('Fits a narrow phone with large text, and works with animations off', (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpWidget(host(bangla: true, still: true));
+      await tester.pump(const Duration(seconds: 5));
+      expect(tester.takeException(), isNull);
+      expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));
     });
 
     testWidgets('Stop button is displayed and invokes onStop callback',
@@ -144,8 +105,7 @@ void main() {
         ),
       );
 
-      expect(find.text('আইনি বিরোধ ও প্রেক্ষাপট পর্যালোচনা'), findsOneWidget);
-      expect(find.byType(OrderOrderGavelAvatar), findsOneWidget);
+      expect(find.text('প্রশ্নটি বোঝা হচ্ছে'), findsOneWidget);
     });
 
     testWidgets(
@@ -179,7 +139,7 @@ void main() {
 
       // LegalReasoningIndicator is rendered in place of the old simple indicator
       expect(find.byType(LegalReasoningIndicator), findsOneWidget);
-      expect(find.text('আইনি বিরোধ ও প্রেক্ষাপট পর্যালোচনা'), findsOneWidget);
+      expect(find.text('প্রশ্নটি বোঝা হচ্ছে'), findsOneWidget);
 
       // Stop button inside indicator works in ThreadView
       await tester.tap(find.byIcon(Icons.stop_circle_outlined));

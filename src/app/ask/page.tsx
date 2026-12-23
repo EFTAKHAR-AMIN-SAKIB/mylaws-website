@@ -82,6 +82,7 @@ import {
   Trash,
   AlertTriangle,
 } from 'lucide-react';
+import { answerTextClass } from '@/lib/answerTextClass';
 import { scrollBehavior } from '@/lib/motion';
 import { extractDraftFacts } from '@/lib/draftFactExtractor';
 import { clearPendingQuestion, readPendingQuestion, savePendingQuestion } from '@/lib/pendingQuestion';
@@ -1209,7 +1210,7 @@ function AskContent() {
                         <span>{new Date(turn.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                         <span className="font-semibold text-primary-light">{user?.displayName || t('আপনি', 'You')}</span>
                       </div>
-                      <div className="p-4 sm:p-5 rounded-2xl rounded-tr-xs bg-accent-light text-white font-hind text-sm shadow-sm leading-relaxed text-left whitespace-pre-wrap transition-transform duration-200 hover:scale-[1.005]">
+                      <div className="p-4 sm:p-5 rounded-2xl rounded-tr-xs bg-accent-light font-hind text-[15px] sm:text-base text-white shadow-sm leading-relaxed text-left whitespace-pre-wrap transition-transform duration-200 hover:scale-[1.005]">
                         {turn.content}
                       </div>
                     </div>
@@ -1242,7 +1243,7 @@ function AskContent() {
                           <span className="font-cinzel text-xs font-bold text-primary-light tracking-wide truncate">
                             {t('MyLaws আইনি সহকারী', 'MyLaws Legal Assistant')}
                           </span>
-                          <span className="text-xs text-secondary-light/80 font-hind whitespace-nowrap shrink-0">
+                          <span className="text-xs text-secondary-light font-hind whitespace-nowrap shrink-0">
                             {new Date(turn.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
@@ -1506,7 +1507,7 @@ function AskContent() {
                                 <Info className="h-4 w-4 shrink-0 text-amber-700 mt-0.5" />
                                 <div className="space-y-1">
                                   <span className="font-bold font-anek block">{t('পরবর্তী করণীয় পদক্ষেপ:', 'Recommended Next Step:')}</span>
-                                  <p className="font-hind leading-relaxed">
+                                  <p className={answerTextClass(turn.result.followUpResponse.suggestedNextStep, true)}>
                                     {num(turn.result.followUpResponse.suggestedNextStep)}
                                   </p>
                                 </div>
@@ -1880,11 +1881,15 @@ function AskContent() {
 
                               {/* Key Caveat / Advice */}
                               {turn.result.plainLanguageExplanation.whatToDoNext && !(turn.result.checklist && turn.result.checklist.length > 0) && (
-                                <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-600/20 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
+                                <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-600/20 text-sm text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
                                   <Info className="h-4 w-4 shrink-0 text-amber-700 mt-0.5" />
                                   <div className="space-y-0.5">
                                     <span className="font-bold block">{t('জরুরি করণীয়:', 'What to do next:')}</span>
-                                    <span className="font-hind leading-relaxed">
+                                    <span className={`block ${answerTextClass(
+                                      (translatedTurns[turn.id]?.isTranslated && translatedTurns[turn.id]?.translatedWhatToDoNext) ||
+                                        turn.result.plainLanguageExplanation.whatToDoNext,
+                                      true
+                                    )}`}>
                                       {num(
                                         translatedTurns[turn.id]?.isTranslated && translatedTurns[turn.id]?.translatedWhatToDoNext
                                           ? translatedTurns[turn.id]!.translatedWhatToDoNext!

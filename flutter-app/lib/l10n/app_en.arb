@@ -152,6 +152,50 @@
   "@modelTesterPreviewNotice": {
     "description": "Shown on the on-device model card in tester builds only"
   },
+  "thinkingPreparing": "Preparing your answer…",
+  "@thinkingPreparing": {
+    "description": "Shown while an answer is prepared"
+  },
+  "thinkingStep1": "Understanding your question",
+  "@thinkingStep1": {
+    "description": "Shown while an answer is prepared"
+  },
+  "thinkingStep1Desc": "Picking out the facts that matter",
+  "@thinkingStep1Desc": {
+    "description": "Shown while an answer is prepared"
+  },
+  "thinkingStep2": "Finding the relevant law",
+  "@thinkingStep2": {
+    "description": "Shown while an answer is prepared"
+  },
+  "thinkingStep2Desc": "Searching the sections of Bangladesh law",
+  "@thinkingStep2Desc": {
+    "description": "Shown while an answer is prepared"
+  },
+  "thinkingStep3": "Checking against the law",
+  "@thinkingStep3": {
+    "description": "Shown while an answer is prepared"
+  },
+  "thinkingStep3Desc": "Every section, deadline and penalty is checked against its source",
+  "@thinkingStep3Desc": {
+    "description": "Shown while an answer is prepared"
+  },
+  "thinkingStep4": "Preparing your next steps",
+  "@thinkingStep4": {
+    "description": "Shown while an answer is prepared"
+  },
+  "thinkingStep4Desc": "Where to go and what to bring, in plain words",
+  "@thinkingStep4Desc": {
+    "description": "Shown while an answer is prepared"
+  },
+  "thinkingSlow": "The answer is being checked against the law; this can take a few more seconds.",
+  "@thinkingSlow": {
+    "description": "Shown while an answer is prepared"
+  },
+  "thinkingStop": "Stop",
+  "@thinkingStop": {
+    "description": "Shown while an answer is prepared"
+  },
   "thinkingOfflineLoading": "Starting the AI on your phone",
   "thinkingOfflineLoadingDesc": "Loading the model into memory. This happens once per app start.",
   "@thinkingOfflineLoading": {

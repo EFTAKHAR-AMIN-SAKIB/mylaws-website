@@ -2004,3 +2004,25 @@ html[lang='bn'] .text-sm { font-size: 0.9375rem; line-height: 1.7; }
     animation-duration: 2.4s;
   }
 }
+
+/* Answer text: larger, darker and more open than labels, on phones too (answerTextClass.ts). */
+.answer-text {
+  font-family: var(--font-hind), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--primary-text);
+}
+.answer-text-compact {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.answer-text-latin,
+.answer-text-latin strong {
+  font-family: var(--font-inter), var(--font-hind), system-ui, sans-serif;
+  letter-spacing: -0.003em;
+  line-height: 1.68;
+}
+@media (min-width: 640px) {
+  .answer-text { font-size: 1.0625rem; }
+  .answer-text-compact { font-size: 1rem; }
+}

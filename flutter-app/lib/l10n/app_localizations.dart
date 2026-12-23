@@ -674,6 +674,72 @@ abstract class AppLocalizations {
   /// **'Beta model for phones with 4 GB+ RAM (faster with 6 GB or more). It runs only on your phone and is still being tested: every answer it writes is checked against the law pack, and if a check fails the rule-based answer is shown. Future updates will add a Lightweight model for more phones and a Pro model for the most capable ones. Please report anything wrong.'**
   String get modelTesterPreviewNotice;
 
+  /// Shown while an answer is prepared
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your answer…'**
+  String get thinkingPreparing;
+
+  /// Shown while an answer is prepared
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding your question'**
+  String get thinkingStep1;
+
+  /// Shown while an answer is prepared
+  ///
+  /// In en, this message translates to:
+  /// **'Picking out the facts that matter'**
+  String get thinkingStep1Desc;
+
+  /// Shown while an answer is prepared
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the relevant law'**
+  String get thinkingStep2;
+
+  /// Shown while an answer is prepared
+  ///
+  /// In en, this message translates to:
+  /// **'Searching the sections of Bangladesh law'**
+  String get thinkingStep2Desc;
+
+  /// Shown while an answer is prepared
+  ///
+  /// In en, this message translates to:
+  /// **'Checking against the law'**
+  String get thinkingStep3;
+
+  /// Shown while an answer is prepared
+  ///
+  /// In en, this message translates to:
+  /// **'Every section, deadline and penalty is checked against its source'**
+  String get thinkingStep3Desc;
+
+  /// Shown while an answer is prepared
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your next steps'**
+  String get thinkingStep4;
+
+  /// Shown while an answer is prepared
+  ///
+  /// In en, this message translates to:
+  /// **'Where to go and what to bring, in plain words'**
+  String get thinkingStep4Desc;
+
+  /// Shown while an answer is prepared
+  ///
+  /// In en, this message translates to:
+  /// **'The answer is being checked against the law; this can take a few more seconds.'**
+  String get thinkingSlow;
+
+  /// Shown while an answer is prepared
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get thinkingStop;
+
   /// Offline thinking stage title
   ///
   /// In en, this message translates to:
