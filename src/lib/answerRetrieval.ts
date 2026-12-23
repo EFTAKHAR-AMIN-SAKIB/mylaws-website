@@ -6,6 +6,8 @@
 import { retrieveHybrid } from './hybridRetrieval';
 import { generateFollowUpResponse, hasFollowUpSignal, hasStrongFollowUpSignal, isFollowUpQuery, isPoliceRefusalText, isPrimaryLegalInquiry } from './followup';
 import { retrieveProcedures } from './procedures';
+import { everydaySources } from './everydayAnswers';
+import { parseSectionRequest } from './sectionLookup';
 import type { AnswerResult } from '../types/contracts';
 import type { Procedure, Provision } from '../data/legal';
 
@@ -144,6 +146,20 @@ export function expandSearchQuery(text: string): string {
   return isPoliceRefusalText(text) ? `${text} ${POLICE_REFUSAL_EXPANSION}` : text;
 }
 
+/**
+ * When the message is one of the everyday problems, its sections lead what the model reads, so the AI answer and
+ * the rule-based answer rest on the same law. Search results follow; a named section always wins.
+ */
+function leadWithEveryday(message: string, context: string, matches: HybridMatches): HybridMatches {
+  if (parseSectionRequest(message)) return matches;
+  const lead = everydaySources(message) || everydaySources(context);
+  if (!lead) return matches;
+  const top = matches[0]?.score ?? 1;
+  const led = lead.map((provision) => matches.find((m) => m.provision.id === provision.id) || ({ ...matches[0], provision, score: top } as HybridMatches[number]));
+  const ids = new Set(lead.map((p) => p.id));
+  return [...led, ...matches.filter((m) => !ids.has(m.provision.id))].slice(0, Math.max(5, matches.length));
+}
+
 export async function planRetrieval(
   originalMessage: string,
   history: ChatTurn[],
@@ -159,7 +175,7 @@ export async function planRetrieval(
       .slice(-2)
       .join(' ');
     const searchContext = prevQueries ? `${prevQueries} ${message}` : message;
-    const matches = await retrieveHybrid(expandSearchQuery(searchContext), 5);
+    const matches = leadWithEveryday(message, searchContext, await retrieveHybrid(expandSearchQuery(searchContext), 5));
     const procedures = retrieveProcedures(searchContext, matches.map((m) => m.provision));
     return {
       isFollowUp: false,
@@ -221,6 +237,7 @@ export async function planRetrieval(
     }
   }
   if (!matches) matches = await retrieveHybrid(expandSearchQuery(searchContext), 5);
+  matches = leadWithEveryday(message, searchContext, matches);
   const procedures = retrieveProcedures(searchContext, matches.map((m) => m.provision));
   return { isFollowUp, isClarificationReply: false, topicShift, searchContext, matches, procedures };
 }

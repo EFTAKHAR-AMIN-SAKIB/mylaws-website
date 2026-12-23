@@ -15,7 +15,8 @@ const INVENTED = /1,?000\+?\s*workers|১,?০০০(-এর|\+)?\s*(বেশ�
 describe('Labour Act s.123 wage deadline follows the official text', () => {
   it('labour-123 is the official text and states 7 and 30 working days', () => {
     const p = provisions.find((x) => x.id === 'labour-123')!;
-    expect(p.reviewStatus).toBe('verified');
+    // auto_checked since the 2026-12-23 field audit changed its helpline (16104 to 16357); a person has to verify it again.
+    expect(p.reviewStatus).toBe('auto_checked');
     expect(p.quote).toContain('সাত কর্মদিবসের মধ্যে');
     expect(p.quote).toContain('ত্রিশ] কর্মদিবসের মধ্যে');
     expect(INVENTED.test(provisionGroundingText(p))).toBe(false);

@@ -32,9 +32,9 @@ export const legalPackManifest: PackState = {
     'Family Courts 2023, MFLO 1961, Hindu Marriage 2012 & Property 1937, Christian Marriage 1872, Divorce 1869, Birth & Death 2004, RTI 2009 & Limitation 1908'
   ],
   // Size of public/packs/mylaws_corpus_latest.json (checked within 10% by tests/api.test.ts).
-  sizeBytes: 10008208,
+  sizeBytes: 11373361,
   freeBytesRequired: 25000000,
-  completedBytes: 10008208,
+  completedBytes: 11373361,
   error: null,
 };
 

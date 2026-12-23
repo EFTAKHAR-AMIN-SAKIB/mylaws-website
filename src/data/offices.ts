@@ -28,7 +28,7 @@ export const difeOffice: OfficeDetail = {
   id: 'bd-dife-hq',
   name: 'কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)',
   category: 'labour',
-  phone: '16104',
+  phone: '16357',
   address: 'শ্রম ভবন, ১৯৬, শহীদ সৈয়দ নজরুল ইসলাম সরণি, বিজয়নগর, ঢাকা-১০০০',
   territory: 'Bangladesh (Jurisdiction distributed by regional inspectorates)',
   issueScope: 'Labour Act enforcement, workplace complaints, conciliation under Section 124A',
@@ -37,8 +37,8 @@ export const difeOffice: OfficeDetail = {
   verificationDate: '2026-10-27',
   status: 'authoritative',
   notes: {
-    en: 'Labour helpline: 16104. Complaints can be lodged online through the LIMA portal. Written complaints can also be submitted to the local inspectorate.',
-    bn: 'শ্রম হেল্পলাইন: ১৬১০৪। লিমা (LIMA) পোর্টালের মাধ্যমে অনলাইনে অভিযোগ দাখিল করা যায়। সংশ্লিষ্ট আঞ্চলিক পরিদর্শক কার্যালয়েও লিখিত অভিযোগ দেওয়া যায়।',
+    en: 'Labour helpline: 16357. Complaints can be lodged online through the LIMA portal. Written complaints can also be submitted to the local inspectorate.',
+    bn: 'শ্রম হেল্পলাইন: ১৬৩৫৭। লিমা (LIMA) পোর্টালের মাধ্যমে অনলাইনে অভিযোগ দাখিল করা যায়। সংশ্লিষ্ট আঞ্চলিক পরিদর্শক কার্যালয়েও লিখিত অভিযোগ দেওয়া যায়।',
   },
 };
 

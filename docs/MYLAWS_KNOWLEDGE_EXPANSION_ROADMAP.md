@@ -112,6 +112,8 @@ Rules that follow from this pipeline:
 Keep `acts` and `provisions` as they are. Add four new entity types, each in its own JSON file under
 `src/data/corpus/`, compiled the same way and copied to the app.
 
+> 2026-12-23: 18 sections for everyday problems were added outside the waves (see PROGRESS.md, "Everyday problems").
+
 ### 3.1 `procedures.json` (new, highest value)
 
 A government or court service, step by step. This is what most citizen questions need.

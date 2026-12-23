@@ -107,20 +107,20 @@
         "checkedOn": "2026-11-01",
         "effectiveDate": "1991-03-23",
         "legalStatus": "active",
-        "reviewStatus": "verified",
-        "contentHash": "2cbecaef0ba5068c98758ebf152ed8d41b469c39913b37a296985477f7f7a6c2",
+        "reviewStatus": "auto_checked",
+        "contentHash": "2639873cbba2a12061484cded60bbac31cb6c5b87c4aca0112cdf4170fed322a",
         "explanation": {
           "bn": "ভাড়াটিয়া নিয়মিত মানসম্মত ভাড়া পরিশোধ করলে তাকে সাধারণতঃ উচ্ছেদ করা যাবে না; বাড়িওয়ালা কেবল যুক্তিযুক্ত নিজস্ব প্রয়োজন বা শর্তভঙ্গে উচ্ছেদের ডিক্রি চাইতে পারেন।",
           "en": "Protects tenants from eviction: as long as tenant pays standard rent to full legal extent, no order or decree for recovery of possession can be passed, subject to specific narrow statutory exceptions."
         },
         "caution": {
-          "bn": "বাড়িওয়ালা ভাড়া নিতে অস্বীকৃতি জানালে খেলাপ এড়াতে ধারা ১৯ অনুযায়ী পরবর্তী মাসের ১৫ তারিখের মধ্যে মানি অর্ডার এবং প্রত্যাখ্যাত হলে ১৫ দিনের মধ্যে কন্ট্রোলারের নিকট ভাড়া জমা দিতে হবে।",
-          "en": "Tenant is protected from eviction if rent is tendered on time. If landlord refuses rent, tenant must remit by postal money order by 15th of next month and deposit with Controller under Section 19."
+          "bn": "চুক্তিতে লেখা তারিখের মধ্যে, আর তারিখ না থাকলে পরের মাসের ১৫ দিনের মধ্যে, পুরো ভাড়া দিন; নইলে এই সুরক্ষা থাকে না। বাড়িওয়ালা না নিলে মানি অর্ডারে পাঠান, ফেরত এলে ১৫ দিনের মধ্যে নিয়ন্ত্রকের কাছে জমা দিন (ধারা ১৯)।",
+          "en": "Pay full rent by the date in your agreement or, if none, within 15 days of the next month, or you lose this protection. If the landlord refuses it, send a money order and, if returned, deposit it with the Controller within 15 days (Section 19)."
         },
         "modelDigest": {
           "coreRuleBn": "ভাড়াটিয়া নিয়মিত মানসম্মত ভাড়া পরিশোধ করলে তাকে সাধারণতঃ উচ্ছেদ করা যাবে না; বাড়িওয়ালা কেবল যুক্তিযুক্ত নিজস্ব প্রয়োজন বা শর্তভঙ্গে উচ্ছেদের ডিক্রি চাইতে পারেন।",
           "coreRuleEn": "Protects tenants from eviction: as long as tenant pays standard rent to full legal extent, no order or decree for recovery of possession can be passed, subject to specific narrow statutory exceptions.",
-          "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
+          "doesNotApplyWhen": "ফ্ল্যাট কেনাবেচা বা ডেভেলপারের প্রতারণা (রিয়েল এস্টেট আইন ২০১০)।"
         },
         "keywords": [
           "protection against eviction",
@@ -167,20 +167,20 @@
         "checkedOn": "2026-11-01",
         "effectiveDate": "1991-03-23",
         "legalStatus": "active",
-        "reviewStatus": "verified",
-        "contentHash": "0a12de56c1985c3846d7147864548470f1fddcc6a779806cec6ab0cc04f07a77",
+        "reviewStatus": "auto_checked",
+        "contentHash": "9d1da1c519b885fb3329537601181303556508c2c0dff2410831b759fe699c24",
         "explanation": {
-          "bn": "উচ্ছেদের উদ্দেশ্যে গ্যাস, বিদ্যুৎ, পানি বা পয়ঃনিষ্কাশন ইউটিলিটি সংযোগ বিচ্ছিন্ন বা বাধা দেওয়া ফৌজদারি অপরাধ; সাজা অনধিক ৬ মাস কারাদণ্ড বা অর্থদণ্ড বা উভয় দণ্ড।",
-          "en": "Criminalizes landlord disconnecting, cutting off, or withholding essential utility supplies (water, gas, electricity, sewerage, toilet) to force eviction, punishable with imprisonment up to 6 months or fine or both."
+          "bn": "যে ভাড়াটিয়াকে আইনত উচ্ছেদ করা যায় না, তার বাসার পানি, বিদ্যুৎ, গ্যাস বা ভাড়ার শর্তের অন্য কোনো সুবিধা (মেরামত বা পৌর কর্তৃপক্ষের নির্দেশ ছাড়া) ইচ্ছা করে বন্ধ করলে ভাড়াটিয়ার অভিযোগে প্রথমবার পাঁচশ টাকা পর্যন্ত, পরে প্রতিবার এক হাজার টাকা পর্যন্ত অর্থদণ্ড হতে পারে।",
+          "en": "Deliberately cutting off water, power, gas or another service that comes with the tenancy (other than for repairs or on municipal orders), when the tenant cannot lawfully be evicted, is punishable on the tenant’s complaint with a fine up to 500 taka the first time and up to 1,000 taka each later time."
         },
         "caution": {
-          "bn": "ইউটিলিটি বিচ্ছিন্ন করলে তাৎক্ষণিক থানায় জিডি/অভিযোগ এবং ভাড়া নিয়ন্ত্রণ আদালতে সংযোগ পুনর্বহালের জরুরি দরখাস্ত করা যায়।",
-          "en": "Cutting off water/power/gas is a punishable criminal offense. File immediate complaint before Rent Controller and local Police Thana."
+          "bn": "জরিমানার অঙ্ক কম, তাই দ্রুত সংযোগ ফেরত পেতে ভাড়া নিয়ন্ত্রকের কাছেও আবেদন করুন।",
+          "en": "The fine is small, so also apply to the Rent Controller to get the supply back."
         },
         "modelDigest": {
-          "coreRuleBn": "উচ্ছেদের উদ্দেশ্যে গ্যাস, বিদ্যুৎ, পানি বা পয়ঃনিষ্কাশন ইউটিলিটি সংযোগ বিচ্ছিন্ন বা বাধা দেওয়া ফৌজদারি অপরাধ; সাজা অনধিক ৬ মাস কারাদণ্ড বা অর্থদণ্ড বা উভয় দণ্ড।",
-          "coreRuleEn": "Criminalizes landlord disconnecting, cutting off, or withholding essential utility supplies (water, gas, electricity, sewerage, toilet) to force eviction, punishable with imprisonment up to 6 months or fine or both.",
-          "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
+          "coreRuleBn": "যে ভাড়াটিয়াকে আইনত উচ্ছেদ করা যায় না, তার বাসার পানি, বিদ্যুৎ, গ্যাস বা ভাড়ার শর্তের অন্য কোনো সুবিধা (মেরামত বা পৌর কর্তৃপক্ষের নির্দেশ ছাড়া) ইচ্ছা করে বন্ধ করলে ভাড়াটিয়ার অভিযোগে প্রথমবার পাঁচশ টাকা পর্যন্ত, পরে প্রতিবার এক হাজার টাকা পর্যন্ত অর্থদণ্ড হতে পারে।",
+          "coreRuleEn": "Deliberately cutting off water, power, gas or another service that comes with the tenancy (other than for repairs or on municipal orders), when the tenant cannot lawfully be evicted, is punishable on the tenant’s complaint with a fine up to 500 taka the first time and up to 1,000 taka each later time.",
+          "doesNotApplyWhen": "ফ্ল্যাট কেনাবেচা বা ডেভেলপারের প্রতারণা (রিয়েল এস্টেট আইন ২০১০)।"
         },
         "keywords": [
           "penalty cutting off utilities",
@@ -227,21 +227,21 @@
         "checkedOn": "2026-11-01",
         "effectiveDate": "1991-03-23",
         "legalStatus": "active",
-        "reviewStatus": "verified",
-        "contentHash": "3d7806bc1aa99acb1f252de88a77a90f65849f56909cadfebdfec76c1c0ff6e2",
+        "reviewStatus": "auto_checked",
+        "contentHash": "2c70dd7644eb48cd91ecd472e7c62c0c422168dc01a11e71bbc48ccb6e5f3d59",
         "explanation": {
-          "bn": "বাড়িওয়ালা ভাড়া নিতে না চাইলে পরবর্তী মাসের ১৫ তারিখের মধ্যে মানি অর্ডার পাঠাতে হবে; ফেরত আসলে ১৫ দিনের মধ্যে কন্ট্রোলার কার্যালয়ে চালানের মাধ্যমে ভাড়া জমা দিলে উচ্ছেদ থেকে সুরক্ষা মেলে।",
-          "en": "Authorizes tenant to tender rent by registered postal money order by the 15th of the following month if landlord refuses; if returned unaccepted, tenant deposits rent with the Rent Controller within 15 days of postal return."
+          "bn": "বাড়িওয়ালা ডাক মানি অর্ডারে পাঠানো ভাড়া না নিলে, টাকা ফেরত আসার ১৫ দিনের মধ্যে ভাড়াটিয়া দরখাস্তসহ তা ভাড়া নিয়ন্ত্রকের কাছে জমা দিতে পারেন। কে ভাড়া পাবেন তা নিয়ে বিরোধ থাকলে বা বাড়িওয়ালার খোঁজ না থাকলে, ভাড়া দেওয়ার তারিখের ১৫ দিনের মধ্যে জমা দেওয়া যায়।",
+          "en": "If the landlord refuses rent sent by postal money order, the tenant may deposit it with the Rent Controller, with an application, within 15 days of its return. If it is disputed who should get the rent, or the landlord cannot be found, it may be deposited within 15 days of the date it falls due."
         },
         "caution": {
-          "bn": "১৫ দিনের সময়সীমা অতিক্রম করলে ভাড়াটিয়া ডিফল্টার (Default) হিসেবে গণ্য হতে পারে। ডাক রসিদ ও কুপন সতর্কতার সাথে সংরক্ষণ করুন।",
-          "en": "Strict limitation: deposit with Controller within 15 days of money order return. Keep postal coupon and Treasury Chalan receipts."
+          "bn": "১৫ দিনের মধ্যে জমা না দিলে উচ্ছেদ থেকে সুরক্ষা হারাতে পারেন (ধারা ১৮)। ডাক রসিদ, কুপন ও জমার প্রমাণ রাখুন।",
+          "en": "Missing the 15 days can cost you protection from eviction (Section 18). Keep the postal receipt, coupon and proof of deposit."
         },
         "modelDigest": {
-          "coreRuleBn": "বাড়িওয়ালা ভাড়া নিতে না চাইলে পরবর্তী মাসের ১৫ তারিখের মধ্যে মানি অর্ডার পাঠাতে হবে; ফেরত আসলে ১৫ দিনের মধ্যে কন্ট্রোলার কার্যালয়ে চালানের মাধ্যমে ভাড়া জমা দিলে উচ্ছেদ থেকে সুরক্ষা মেলে।",
-          "coreRuleEn": "Authorizes tenant to tender rent by registered postal money order by the 15th of the following month if landlord refuses; if returned unaccepted, tenant deposits rent with the Rent Controller within 15 days of postal return.",
+          "coreRuleBn": "বাড়িওয়ালা ডাক মানি অর্ডারে পাঠানো ভাড়া না নিলে, টাকা ফেরত আসার ১৫ দিনের মধ্যে ভাড়াটিয়া দরখাস্তসহ তা ভাড়া নিয়ন্ত্রকের কাছে জমা দিতে পারেন। কে ভাড়া পাবেন তা নিয়ে বিরোধ থাকলে বা বাড়িওয়ালার খোঁজ না থাকলে, ভাড়া দেওয়ার তারিখের ১৫ দিনের মধ্যে জমা দেওয়া যায়।",
+          "coreRuleEn": "If the landlord refuses rent sent by postal money order, the tenant may deposit it with the Rent Controller, with an application, within 15 days of its return. If it is disputed who should get the rent, or the landlord cannot be found, it may be deposited within 15 days of the date it falls due.",
           "deadline": "15 days",
-          "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
+          "doesNotApplyWhen": "ফ্ল্যাট কেনাবেচা বা ডেভেলপারের প্রতারণা (রিয়েল এস্টেট আইন ২০১০)।"
         },
         "keywords": [
           "deposit rent controller",
@@ -287,20 +287,20 @@
         "checkedOn": "2026-11-01",
         "effectiveDate": "1991-03-23",
         "legalStatus": "active",
-        "reviewStatus": "verified",
-        "contentHash": "35222299813a3b3e799da1cc7745721a44a3ee1d31dc4f9b71d885e4e95a0226",
+        "reviewStatus": "auto_checked",
+        "contentHash": "0a6ec5cf41dc96393caaaab2d3c5351cf0e6811b480fa4b45e4e048113996362",
         "explanation": {
-          "bn": "ইউটিলিটি কর্তন, রসিদ না দেওয়া বা অতিরিক্ত ভাড়া আদায়ের অপরাধের বিরুদ্ধে ভাড়া নিয়ন্ত্রণ আদালতে আনুষ্ঠানিক অভিযোগ দায়েরের বিধান।",
-          "en": "Specifies that complaints under Sections 23, 24, 25, 26, and 27 must be filed before the Rent Controller with necessary court fees."
+          "bn": "বেশি ভাড়া নেওয়া, পানি-বিদ্যুৎ বন্ধ করা, রসিদ না দেওয়াসহ ধারা ২৩ থেকে ২৭-এর অভিযোগ ভাড়া নিয়ন্ত্রকের কাছে লিখিতভাবে করতে হয়। নিয়ন্ত্রক তদন্ত করে ওই ধারাগুলোর অর্থদণ্ড দিতে পারেন।",
+          "en": "Complaints under Sections 23 to 27, such as excess rent, cutting off water or power, or refusing a receipt, must be made in writing to the Rent Controller, who may investigate and impose the fines set in those sections."
         },
         "caution": {
-          "bn": "কন্ট্রোলার অভিযোগ তদন্ত সাপেক্ষে জরিমানা আরোপ বা বিচারিক আদালতে প্রেরণের নির্দেশ দেন।",
-          "en": "Controller conducts summary inquiry into statutory penal offenses and imposes fines."
+          "bn": "জরিমানা আদেশের ৩০ দিনের মধ্যে দিতে হয়; না দিলে সরকারি দাবি হিসেবে আদায় হয়। বিশেষ কারণে নিয়ন্ত্রক সময় বাড়াতে পারেন।",
+          "en": "A fine must be paid within 30 days of the order or it is recovered as a public demand. The Controller may extend the time for special reasons."
         },
         "modelDigest": {
-          "coreRuleBn": "ইউটিলিটি কর্তন, রসিদ না দেওয়া বা অতিরিক্ত ভাড়া আদায়ের অপরাধের বিরুদ্ধে ভাড়া নিয়ন্ত্রণ আদালতে আনুষ্ঠানিক অভিযোগ দায়েরের বিধান।",
-          "coreRuleEn": "Specifies that complaints under Sections 23, 24, 25, 26, and 27 must be filed before the Rent Controller with necessary court fees.",
-          "doesNotApplyWhen": "বাড়িওয়ালা ও ভাড়াটিয়ার বাসা বা দোকান ভাড়া ও উচ্ছেদ সংক্রান্ত; ফ্ল্যাট ক্রয়-বিক্রয় বা ডেভেলপার প্রতারণায় রিয়েল এস্টেট আইন ২০১০ প্রযোজ্য।"
+          "coreRuleBn": "বেশি ভাড়া নেওয়া, পানি-বিদ্যুৎ বন্ধ করা, রসিদ না দেওয়াসহ ধারা ২৩ থেকে ২৭-এর অভিযোগ ভাড়া নিয়ন্ত্রকের কাছে লিখিতভাবে করতে হয়। নিয়ন্ত্রক তদন্ত করে ওই ধারাগুলোর অর্থদণ্ড দিতে পারেন।",
+          "coreRuleEn": "Complaints under Sections 23 to 27, such as excess rent, cutting off water or power, or refusing a receipt, must be made in writing to the Rent Controller, who may investigate and impose the fines set in those sections.",
+          "doesNotApplyWhen": "ফ্ল্যাট কেনাবেচা বা ডেভেলপারের প্রতারণা (রিয়েল এস্টেট আইন ২০১০)।"
         },
         "keywords": [
           "filing complaints rent offenses",
@@ -348,19 +348,19 @@
         "checkedOn": "2026-12-03",
         "effectiveDate": "2026-07-01",
         "legalStatus": "active",
-        "reviewStatus": "verified",
-        "contentHash": "2e61959c0668cf9f3f35decfc51781f793153a09b35b70099e62ff09c0d8d2e7",
+        "reviewStatus": "auto_checked",
+        "contentHash": "b42a6ba0946dd39888151f9a4c4f994c35293211cc4367ceb91c5e7e1b194b52",
         "explanation": {
-          "en": "Introduced by the 2026 Legal Aid reforms: for disputes listed in the Schedule (family, maintenance, dower, house rent, small civil/bargadar disputes), the aggrieved party MUST first apply for Pre-case Mediation at the Legal Aid Office; only if mediation fails can a suit be filed in court along with the mandatory mediation failure report.",
-          "bn": "২০২৬ সংশোধনীর ধারা ২১খ অনুযায়ী তফসিলভুক্ত বিরোধের (যেমন নির্দিষ্ট পারিবারিক, দেনমোহর/ভরণপোষণ বা বাড়িভাড়া বিরোধ) ক্ষেত্রে সরাসরি আদালতে না গিয়ে প্রথমে বাধ্যতামূলকভাবে লিগ্যাল এইড অফিসে মামলাপূর্ব মধ্যস্থতার আবেদন করতে হবে। মধ্যস্থতা ব্যর্থ হলে সেই প্রতিবেদনসহ আদালতে মামলা দায়ের করা যাবে।"
+          "bn": "আইনের তফসিলে থাকা বিরোধে মামলার আগে বাধ্যতামূলকভাবে লিগ্যাল এইড অফিসে মধ্যস্থতার আবেদন করতে হবে। মধ্যস্থতা ব্যর্থ হলে আদালতে মামলা করা যায়, তবে সঙ্গে মধ্যস্থতার প্রতিবেদন জমা দিতে হবে। মধ্যস্থতায় যে সময় যায়, তা তামাদির হিসাব থেকে বাদ যায়।",
+          "en": "For disputes listed in the Act's Schedule, you must first apply for mediation at the Legal Aid Office before suing. If mediation fails you can file a case in court, but you must submit the mediation report with it. Time spent in mediation is left out of the limitation period."
         },
         "caution": {
-          "en": "Filing a covered scheduled suit without the mandatory pre-case mediation report can lead to return/rejection of the plaint.",
-          "bn": "তফসিলভুক্ত মামলায় মামলাপূর্ব মধ্যস্থতার প্রতিবেদন ছাড়া মামলা দায়ের করলে আদালত তা গ্রহণে আপত্তি করতে পারে।"
+          "bn": "আপনার বিরোধ তফসিলে আছে কি না, আগে লিগ্যাল এইড অফিসে জেনে নিন। মধ্যস্থতা ব্যর্থ হলে প্রতিবেদন সংগ্রহ করে রাখুন।",
+          "en": "First ask the Legal Aid Office whether your dispute is in the Schedule. If mediation fails, collect the report and keep it."
         },
         "modelDigest": {
-          "coreRuleBn": "আইনগত সহায়তা আইন ধারা ২১খ: তফসিলভুক্ত বিরোধে আদালতে মামলার আগে লিগ্যাল এইড অফিসে মামলাপূর্ব মধ্যস্থতা বাধ্যতামূলক; ব্যর্থ হলে প্রতিবেদনসহ মামলা করতে হবে।",
-          "coreRuleEn": "Legal Aid Act s.21B: Scheduled disputes require mandatory pre-case mediation at the Legal Aid Office before filing in court.",
+          "coreRuleBn": "আইনের তফসিলে থাকা বিরোধে মামলার আগে বাধ্যতামূলকভাবে লিগ্যাল এইড অফিসে মধ্যস্থতার আবেদন করতে হবে। মধ্যস্থতা ব্যর্থ হলে আদালতে মামলা করা যায়, তবে সঙ্গে মধ্যস্থতার প্রতিবেদন জমা দিতে হবে। মধ্যস্থতায় যে সময় যায়, তা তামাদির হিসাব থেকে বাদ যায়।",
+          "coreRuleEn": "For disputes listed in the Act's Schedule, you must first apply for mediation at the Legal Aid Office before suing. If mediation fails you can file a case in court, but you must submit the mediation report with it. Time spent in mediation is left out of the limitation period.",
           "appliesWhen": "পারিবারিক বা তফসিলভুক্ত বিরোধে আদালতে মামলার আগে লিগ্যাল এইড অফিসে বাধ্যতামূলক আপস/মধ্যস্থতা করতে হয় কিনা জানতে চাইলে।",
           "doesNotApplyWhen": "গুরুতর আমলযোগ্য ফৌজদারি মামলা যেমন হত্যা/ধর্ষণ/ডাকাতি (ফৌজদারি কার্যবিধি ও নারী ও শিশু নির্যাতন দমন আইন)।",
           "forum": "জেলা লিগ্যাল এইড অফিস (চীফ লিগ্যাল এইড অফিসার)"

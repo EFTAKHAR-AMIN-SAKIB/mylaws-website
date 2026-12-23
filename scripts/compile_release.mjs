@@ -148,14 +148,15 @@ function inferDefaultForum(p) {
   if (p.legalStatus === 'repealed') return 'Repealed statute (historical/savings reference only)';
   if (actId === 'act_constitution_1972') return 'High Court Division (Writ under Article 102)';
   if (actId === 'act_labour_2006' || actId === 'act_labour_rules_2015' || actId === 'act_minimum_wage_rmg_2023') {
-    return 'DIFE Helpline 16104 / Labour Court';
+    return 'DIFE Helpline 16357 / Labour Court';
   }
   if (actId === 'act_epz_labour_2019') return 'BEPZA Industrial Relations / EPZ Labour Tribunal';
   if (actId === 'act_consumer_2009' || actId === 'act_digital_commerce_2021') return 'DNCRP Hotline 16121 / Consumer Directorate';
-  if (actId === 'act_family_courts_2023' || actId === 'act_mflo_1961' || actId === 'act_dmma_1939' || actId === 'act_guardians_1890') {
+  if (actId === 'act_family_courts_2023') return 'Family Court';
+  if (actId === 'act_mflo_1961' || actId === 'act_dmma_1939' || actId === 'act_guardians_1890') {
     return 'Family Court / Arbitration Council (Union/City Corp)';
   }
-  if (actId === 'act_domestic_violence_2010') return 'Judicial Magistrate Court / Hotline 109';
+  if (actId === 'act_domestic_violence_2010') return 'Judicial Magistrate or Metropolitan Magistrate Court / Hotline 109';
   if (actId === 'act_nari_o_shishu_2000') return 'Nari o Shishu Nirjatan Daman Tribunal / Police 999 / Hotline 109';
   if (actId === 'act_land_crime_2023' || actId === 'act_sat_1950') return 'Executive Magistrate / Land Court / AC Land';
   if (actId === 'act_specific_relief_1877' || actId === 'act_partition_1893' || actId === 'act_property_transfer_1882' || actId === 'act_cpc_1908') {
@@ -164,7 +165,8 @@ function inferDefaultForum(p) {
   if (actId === 'act_ni_1881') return 'Joint Sessions Judge / Metropolitan Joint Sessions Judge Court (after 30-day statutory notice)';
   if (actId === 'act_rti_2009') return 'Designated Officer -> Appellate Authority -> Information Commission';
   if (actId === 'act_legal_aid_2000') return 'Directorate of Legal Aid Helpline 16699 / District Legal Aid Office';
-  if (actId === 'act_cyber_protection_2026' || actId === 'act_pornography_2012') return 'Cyber Tribunal / Police Station / Cyber Police';
+  if (actId === 'act_cyber_protection_2026') return 'Cyber Tribunal / Police Station / Cyber Police';
+  if (actId === 'act_pornography_2012') return 'Police Station / Criminal Court (or a court or tribunal the Government names, s.11)';
   if (actId === 'act_telecom_2001' || actId === 'act_btrc_directives') return 'BTRC Helpline 100 / Online Portal (s.59A) / Magistrate Court';
   if (actId === 'act_ict_2006') return 'Cyber Tribunal / Controller of Certifying Authorities (CCA) / Civil Court';
   if (actId === 'act_acid_crime_2002') return 'Acid Crime Prevention Tribunal / Police 999 / Hotline 109';

@@ -141,9 +141,9 @@ const SCENARIOS: CaseScenario[] = [
         {
           id: 'labour-3',
           titleBn: '৩. কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) বরাবর লিখিত অভিযোগ দাখিল করুন।',
-          titleEn: '3. Lodge a formal complaint with regional DIFE Labour Inspector (Hotline: 16104).',
-          metaBn: 'সরকারি দপ্তর · ডিআইএফই (১৬১০৪)',
-          metaEn: 'Govt Authority · DIFE (16104)',
+          titleEn: '3. Lodge a formal complaint with regional DIFE Labour Inspector (Hotline: 16357).',
+          metaBn: 'সরকারি দপ্তর · ডিআইএফই (১৬৩৫৭)',
+          metaEn: 'Govt Authority · DIFE (16357)',
         },
       ],
     },

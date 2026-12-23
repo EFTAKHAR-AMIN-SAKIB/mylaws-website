@@ -140,7 +140,8 @@ describe('audit 2026-12-21: each question gets its own answer', () => {
 
   it('child custody is a family question, never the arrest template', async () => {
     const r = await run('Who gets custody of my son after divorce?');
-    expect(issue(r)).toBe('divorce_dower_custody');
+    expect(issue(r)).toBe('child_custody');
+    expect(JSON.stringify(r)).toContain('guardians-17');
   });
 
   it('a landlord keeping the advance gets rent law and legal-aid mediation', async () => {

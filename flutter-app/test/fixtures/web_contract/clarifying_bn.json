@@ -79,8 +79,7 @@
         "id": "step-wage-preserve-3",
         "text": "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) অথবা জাতীয় আইনি সহায়তা হেল্পলাইনে (১৬৬৯৯) যোগাযোগ করে আপনার এলাকার এখতিয়ার যাচাই করুন।",
         "sourceIds": [
-          "labour-124a",
-          "constitution-27"
+          "labour-124a"
         ],
         "officeId": "bd-dife-hq"
       }
@@ -159,8 +158,8 @@
         "checkedOn": "2026-12-05",
         "effectiveDate": "2006-01-01",
         "legalStatus": "active",
-        "reviewStatus": "verified",
-        "contentHash": "ead9d6a3388108074122c9f995dde90475ed9ebdcf80cbbbcb06baee235c3141",
+        "reviewStatus": "auto_checked",
+        "contentHash": "222802c9f0e5d751c2fe6d9c350939b4eb0166e90474bbd8daaecfa55e3fb64b",
         "explanation": {
           "bn": "মজুরিকাল শেষ হওয়ার পরবর্তী সাত কর্মদিবসের মধ্যে শ্রমিকের মজুরি পরিশোধ করতে হবে। অবসর, ছাঁটাই, ডিসচার্জ, অপসারণ, শ্রমিকের নিজের চাকরি ছাড়া বা অন্য যে কোনো কারণে চাকরি শেষ হলে, চাকরি অবসানের তারিখ থেকে পরবর্তী ত্রিশ কর্মদিবসের মধ্যে সকল প্রাপ্য মজুরি দিতে হবে। সকল মজুরি কর্মদিবসে পরিশোধ করতে হবে।",
           "en": "Wages for a wage period must be paid within seven working days after that period ends. When the job ends, whether by retirement, retrenchment, discharge, removal, the worker resigning or any other reason, all wages due must be paid within thirty working days from the date the job ended. All wages must be paid on a working day."
@@ -174,7 +173,7 @@
           "coreRuleEn": "Wages must be paid within 7 working days after the wage period ends; when the job ends for any reason, all wages due must be paid within 30 working days of the end date; wages are paid on a working day.",
           "appliesWhen": "বেসরকারি প্রতিষ্ঠানে মজুরিকাল শেষে ৭ কর্মদিবস, বা চাকরি শেষ হওয়ার পর ৩০ কর্মদিবস পার হয়ে গেলে।",
           "doesNotApplyWhen": "ইপিজেড কারখানা (সেখানে ইপিজেড শ্রম আইন ২০১৯) বা সরকারি কর্মচারীর বেতন (প্রশাসনিক ট্রাইব্যুনাল)।",
-          "forum": "DIFE হেল্পলাইন 16104 / শ্রম আদালত (Labour Court)"
+          "forum": "DIFE হেল্পলাইন 16357 / শ্রম আদালত (Labour Court)"
         },
         "keywords": [
           "unpaid wages",
@@ -191,115 +190,6 @@
         "versionNote": {
           "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-952/section-29450.html; status: active.",
           "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-952/section-29450.html; স্থিতি: active."
-        }
-      },
-      {
-        "id": "labour-148",
-        "category": "work",
-        "primaryCategory": "work",
-        "categories": [
-          "work"
-        ],
-        "applicableScope": "private_dispute",
-        "disambiguationGroup": "labour_private_vs_epz",
-        "actId": "act_labour_2006",
-        "act": {
-          "en": "Bangladesh Labour Act, 2006",
-          "bn": "বাংলাদেশ শ্রম আইন, ২০০৬"
-        },
-        "section": "Section 148",
-        "title": {
-          "bn": "নিম্নতম মজুরি প্রত্যেক মালিকের জন্য বাধ্যতামূলক (ধারা ১৪৮)",
-          "en": "Minimum wage binding on every employer (Section 148)"
-        },
-        "quote": "১৪৮। ধারা ১৪০ এর অধীন ঘোষিত অথবা ধারা ১৪৫ এর অধীন প্রকাশিত মজুরীর নিম্নতম হার সংশিস্নষ্ট সকল মালিকের উপর অবশ্য পালনীয় হইবে এবং প্রত্যেক শ্রমিক উক্তরূপ ঘোষিত বা প্রকাশিত মজুরীর অনূ্যন হারে মজুরী পাইতে অধিকারী হইবেন।",
-        "sourceLanguage": "bn",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-952/section-29425.html",
-        "checkedOn": "2026-12-05",
-        "effectiveDate": "2006-01-01",
-        "legalStatus": "active",
-        "reviewStatus": "verified",
-        "contentHash": "e29d1d7407a26b128a93e63a749ab77f97254e5d97424c6068edf83ed95c39f3",
-        "explanation": {
-          "bn": "ধারা ১৪০-এর অধীন ঘোষিত বা ধারা ১৪৫-এর অধীন প্রকাশিত নিম্নতম মজুরির হার সংশ্লিষ্ট সকল মালিকের জন্য অবশ্য পালনীয়, এবং প্রত্যেক শ্রমিক ঘোষিত বা প্রকাশিত হারের চেয়ে কম হবে না এমন হারে মজুরি পাওয়ার অধিকারী।",
-          "en": "The minimum rates of wages declared under Section 140 or published under Section 145 are binding on every employer concerned, and every worker is entitled to wages at not less than those rates."
-        },
-        "caution": {
-          "bn": "নিম্নতম হারের কম মজুরি দেওয়ার দণ্ড ২৮৯ ধারায় আছে।",
-          "en": "The penalty for paying less than the minimum rate is in Section 289."
-        },
-        "modelDigest": {
-          "coreRuleBn": "শ্রম আইনের ১৪৮ ধারা: ঘোষিত বা প্রকাশিত নিম্নতম মজুরির হার সকল সংশ্লিষ্ট মালিকের জন্য বাধ্যতামূলক; শ্রমিক তার কম মজুরি পাবেন না।",
-          "coreRuleEn": "Labour Act s.148: declared or published minimum wage rates bind every employer concerned; workers are entitled to not less than those rates.",
-          "doesNotApplyWhen": "Not for EPZ factory workers (use EPZ Labour Act 2019) or govt civil servants (Administrative Tribunal).",
-          "forum": "DIFE Helpline 16104 / Labour Court"
-        },
-        "keywords": [
-          "minimum wage",
-          "gazetted salary",
-          "rmg wages",
-          "nyunotomo mojuri",
-          "ন্যূনতম মজুরি",
-          "কম বেতন",
-          "গেজেট বেতন"
-        ],
-        "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-952/section-29425.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-952/section-29425.html; স্থিতি: active."
-        }
-      },
-      {
-        "id": "labour-122",
-        "category": "work",
-        "primaryCategory": "work",
-        "categories": [
-          "work"
-        ],
-        "applicableScope": "private_dispute",
-        "disambiguationGroup": "labour_private_vs_epz",
-        "actId": "act_labour_2006",
-        "act": {
-          "en": "Bangladesh Labour Act, 2006",
-          "bn": "বাংলাদেশ শ্রম আইন, ২০০৬"
-        },
-        "section": "Section 122",
-        "title": {
-          "bn": "মজুরি মেয়াদ নির্ধারণ: সর্বোচ্চ ১ মাস (ধারা ১২২)",
-          "en": "Fixation of Wage Period Not Exceeding One Month (Section 122)"
-        },
-        "quote": "১২২। (১) ধারা ১২১ এর অধীন মজুরী পরিশোধের জন্য দায়ী প্রত্যেক ব্যক্তি উক্তরূপ মজুরী পরিশোধ সমপর্কে মজুরীকাল স্থির করিবেন। (২) কোন মজুরীকাল এক মাসের উর্ধে হইবে না।",
-        "sourceLanguage": "bn",
-        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-952/section-29449.html",
-        "checkedOn": "2026-12-05",
-        "effectiveDate": "2006-10-11",
-        "legalStatus": "active",
-        "reviewStatus": "verified",
-        "contentHash": "9740e93fdfb8cee6a0f41309039a9f1163bdbc1c37e6bdf948e756944c227291",
-        "explanation": {
-          "bn": "ধারা ১২১ অনুযায়ী মজুরি পরিশোধের জন্য দায়ী প্রত্যেক ব্যক্তি মজুরিকাল স্থির করবেন। কোনো মজুরিকাল এক মাসের বেশি হবে না।",
-          "en": "Every person responsible for paying wages under Section 121 must fix the wage periods. No wage period may be longer than one month."
-        },
-        "caution": {
-          "bn": "মজুরিকাল শেষ হওয়ার পর কত দিনের মধ্যে মজুরি দিতে হবে, তা এই ধারায় নেই; ধারা ১২৩ দেখুন।",
-          "en": "The deadline for paying wages after the wage period is not in this section; see Section 123."
-        },
-        "modelDigest": {
-          "coreRuleBn": "মজুরি পরিশোধের জন্য দায়ী ব্যক্তি মজুরিকাল স্থির করবেন; কোনো মজুরিকাল ১ মাসের বেশি হবে না।",
-          "coreRuleEn": "The person responsible for paying wages fixes the wage periods; no wage period may exceed 1 month.",
-          "doesNotApplyWhen": "Not for EPZ factory workers (use EPZ Labour Act 2019) or govt civil servants (Administrative Tribunal).",
-          "forum": "DIFE Helpline 16104 / Labour Court"
-        },
-        "keywords": [
-          "wage period",
-          "monthly salary deadline",
-          "mojuri meyad",
-          "মজুরি মেয়াদ",
-          "এক মাস",
-          "শ্রম আইন ধারা ১২২"
-        ],
-        "versionNote": {
-          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-952/section-29449.html; status: active.",
-          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-952/section-29449.html; স্থিতি: active."
         }
       },
       {
@@ -327,28 +217,28 @@
         "checkedOn": "2026-12-05",
         "effectiveDate": "2006-01-01",
         "legalStatus": "active",
-        "reviewStatus": "verified",
-        "contentHash": "45a55a2a28ddb2e3be8a2615495bc68de6c8d336ed834d2d14cf53e2e08b020f",
+        "reviewStatus": "auto_checked",
+        "contentHash": "eb9179ed407f8d2c25fe3f221b0e410b33b13c44944bc15300bd23d2f303cade",
         "explanation": {
-          "bn": "বকেয়া বেতন বা সার্ভিস বেনিফিট নিয়ে বিরোধ দেখা দিলে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) উভয় পক্ষকে ডেকে বাধ্যতামূলক মধ্যস্থতার মাধ্যমে দ্রুত পাওনা আদায়ের উদ্যোগ নেয়।",
-          "en": "Section 124A enables government labor officers (DIFE) to conciliate disputes regarding unpaid wages or dues, summoning employers for speedy amicable settlement without initial court litigation."
+          "bn": "চাকরিতে থাকা অবস্থায় বা চাকরি শেষের পরও শ্রমিক বকেয়া মজুরি ও আইনি পাওনা আপোষে পেতে প্রধান পরিদর্শক বা তার ক্ষমতাপ্রাপ্ত কর্মকর্তার কাছে আবেদন করতে পারেন। কর্মকর্তা সর্বোচ্চ ২০ দিনের মধ্যে আলোচনা বা মীমাংসা বৈঠকের উদ্যোগ নেবেন। সর্বসম্মত সিদ্ধান্ত মানা বাধ্যতামূলক।",
+          "en": "At any stage, in service or after the job ends, a worker may apply to the Chief Inspector or an authorised officer to get unpaid wages and legal dues by settlement. The officer acts within at most 20 days to resolve the claim through talks or a conciliation meeting. A unanimous decision binds the parties."
         },
         "caution": {
-          "bn": "DIFE-তে অভিযোগ পেশ সম্পূর্ণ বিনামূল্যে এবং হেল্পলাইন ১৬১০৪-এ ফোন করে পরামর্শ নেওয়া যায়।",
-          "en": "DIFE conciliation is free of cost and can be triggered by filing a written application or calling hotline 16104."
+          "bn": "মধ্যস্থতাকারীর সিদ্ধান্তে কোনো পক্ষ রাজি না হলে শ্রম আদালতে মামলা করা যায়; আদালত সেই সিদ্ধান্ত বিবেচনায় নেবে। আবেদনের কপি রেখে দিন।",
+          "en": "If a party does not accept the mediator's decision, it may sue in the Labour Court, which will take that decision into account. Keep a copy of your application."
         },
         "modelDigest": {
-          "coreRuleBn": "বকেয়া বেতন বা সার্ভিস বেনিফিট নিয়ে বিরোধ দেখা দিলে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) উভয় পক্ষকে ডেকে বাধ্যতামূলক মধ্যস্থতার মাধ্যমে দ্রুত পাওনা আদায়ের উদ্যোগ নেয়।",
-          "coreRuleEn": "Section 124A enables government labor officers (DIFE) to conciliate disputes regarding unpaid wages or dues, summoning employers for speedy amicable settlement without initial court litigation.",
+          "coreRuleBn": "চাকরিতে থাকা অবস্থায় বা চাকরি শেষের পরও শ্রমিক বকেয়া মজুরি ও আইনি পাওনা আপোষে পেতে প্রধান পরিদর্শক বা তার ক্ষমতাপ্রাপ্ত কর্মকর্তার কাছে আবেদন করতে পারেন। কর্মকর্তা সর্বোচ্চ ২০ দিনের মধ্যে আলোচনা বা মীমাংসা বৈঠকের উদ্যোগ নেবেন। সর্বসম্মত সিদ্ধান্ত মানা বাধ্যতামূলক।",
+          "coreRuleEn": "At any stage, in service or after the job ends, a worker may apply to the Chief Inspector or an authorised officer to get unpaid wages and legal dues by settlement. The officer acts within at most 20 days to resolve the claim through talks or a conciliation meeting. A unanimous decision binds the parties.",
           "doesNotApplyWhen": "Not for EPZ factory workers (use EPZ Labour Act 2019) or govt civil servants (Administrative Tribunal).",
-          "forum": "DIFE Helpline 16104 / Labour Court"
+          "forum": "DIFE Helpline 16357 / Labour Court"
         },
         "keywords": [
           "dife conciliation",
           "labor conciliation",
-          "16104 hotline",
+          "16357 hotline",
           "কলকারখানা পরিদর্শন",
-          "১৬১০৪",
+          "১৬৩৫৭",
           "মধ্যস্থতা",
           "বকেয়া পাওনা আদায়"
         ],
@@ -382,22 +272,22 @@
         "checkedOn": "2026-12-03",
         "effectiveDate": "2006-10-11",
         "legalStatus": "active",
-        "reviewStatus": "verified",
-        "contentHash": "6f5de1d32bb6bc1165bf52011a958fdef98ea86a7fe20b96a79677129846ea74",
+        "reviewStatus": "auto_checked",
+        "contentHash": "6065ffc6174bc927773ef81180723d9967e0e19b4f09f8d0fdc49d0a62e506df",
         "explanation": {
-          "en": "Verbatim consolidated s.132: where unlawful wage deductions, unpaid wages, or delayed gratuity or provident fund (PF) dues occur, the worker, heirs/legal representative, or an Inspector may apply to the Labour Court within 12 MONTHS (condonable on sufficient cause), and the Court may order full payment PLUS up to 25% compensation (barring bona fide disputes/emergencies/worker default).",
-          "bn": "ধারা ১৩২ অনুযায়ী বেআইনি মজুরি কর্তন, বকেয়া মজুরি অথবা গ্র্যাচুইটি ও ভবিষ্য তহবিল (PF) প্রদানে বিলম্ব হলে শ্রমিক, তার ওয়ারিশ বা পরিদর্শক ১২ (বার) মাসের মধ্যে শ্রম আদালতে আবেদন করতে পারবেন এবং আদালত মূল পাওনার পাশাপাশি ২৫% পর্যন্ত ক্ষতিপূরণের আদেশ দিতে পারবেন।"
+          "bn": "বেআইনি মজুরি কর্তন, বকেয়া বেতন, বা মজুরি, গ্র্যাচুইটি ও ভবিষ্য তহবিল (পিএফ) দিতে দেরি হলে শ্রমিক, তার উত্তরাধিকারী বা প্রতিনিধি, কিংবা পরিদর্শক ১২ মাসের মধ্যে শ্রম আদালতে দরখাস্ত করতে পারেন; যথেষ্ট কারণ থাকলে পরেও। আদালত পাওনার সঙ্গে মজুরির শতকরা পঁচিশ ভাগ ক্ষতিপূরণও দিতে বলতে পারে।",
+          "en": "For unlawful wage cuts, unpaid wages, or late wages, gratuity or provident fund (PF), the worker, an heir or legal representative, or an inspector may apply to the Labour Court within 12 months, or later with sufficient cause. The Court may order payment of the dues and also 25 percent of the wages as compensation."
         },
         "caution": {
-          "en": "Corrects the stale 6-month note: s.132(2) explicitly provides TWELVE (12) months from deduction/due date to file (and up to 25% compensation — malicious/frivolous applications face up to 200 BDT fine).",
-          "bn": "মজুরি/গ্র্যাচুইটি/পিএফ দাবির সময়সীমা ৬ মাস নয় বরং ১২ মাস (যৌক্তিক কারণে বিলম্ব মওকুফযোগ্য)।"
+          "bn": "পাওনার পরিমাণ নিয়ে প্রকৃত ভুল বা বিরোধ, জরুরি অবস্থা বা শ্রমিকের নিজের ব্যর্থতায় দেরি হলে ক্ষতিপূরণ মেলে না। দরখাস্ত বিদ্বেষমূলক হলে অনধিক ২০০ টাকা জরিমানা হতে পারে।",
+          "en": "No compensation is ordered for delay caused by a genuine mistake or dispute over the amount, an emergency, or the worker's own failure. A malicious application can bring a fine of up to 200 taka."
         },
         "modelDigest": {
-          "coreRuleBn": "শ্রম আইন ধারা ১৩২: বকেয়া মজুরি, বেআইনি কর্তন, গ্র্যাচুইটি বা পিএফ আটকে রাখলে শ্রমিক/ওয়ারিশ/পরিদর্শক ১২ মাসের মধ্যে শ্রম আদালতে আবেদন করতে পারেন এবং পাওনার অতিরিক্ত ২৫% পর্যন্ত ক্ষতিপূরণ পেতে পারেন।",
-          "coreRuleEn": "Labour Act 2006 s.132: For deducted/unpaid wages or delayed gratuity/PF, worker/heirs/inspector may apply to Labour Court within 12 months and recover dues plus up to 25% compensation.",
+          "coreRuleBn": "বেআইনি মজুরি কর্তন, বকেয়া বেতন, বা মজুরি, গ্র্যাচুইটি ও ভবিষ্য তহবিল (পিএফ) দিতে দেরি হলে শ্রমিক, তার উত্তরাধিকারী বা প্রতিনিধি, কিংবা পরিদর্শক ১২ মাসের মধ্যে শ্রম আদালতে দরখাস্ত করতে পারেন; যথেষ্ট কারণ থাকলে পরেও। আদালত পাওনার সঙ্গে মজুরির শতকরা পঁচিশ ভাগ ক্ষতিপূরণও দিতে বলতে পারে।",
+          "coreRuleEn": "For unlawful wage cuts, unpaid wages, or late wages, gratuity or provident fund (PF), the worker, an heir or legal representative, or an inspector may apply to the Labour Court within 12 months, or later with sufficient cause. The Court may order payment of the dues and also 25 percent of the wages as compensation.",
           "appliesWhen": "বেতন বকেয়া, গ্র্যাচুইটি বা প্রভিডেন্ট ফান্ড না দিলে কত দিনের মধ্যে শ্রম আদালতে মামলা করা যায় জানতে চাইলে।",
           "doesNotApplyWhen": "চাকরিচ্যুতি পুনর্বহালের সাধারণ ৩০-দিনের অভিযোগ (ধারা ৩৩) বা ইপিজেড কারখানা।",
-          "forum": "শ্রম আদালত / DIFE ১৬১০৪"
+          "forum": "শ্রম আদালত / DIFE ১৬৩৫৭"
         },
         "keywords": [
           "unpaid wages gratuity pf labour court 12 months",
@@ -409,6 +299,118 @@
         "versionNote": {
           "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-952/section-29459.html; status: active.",
           "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-952/section-29459.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "labour-5",
+        "category": "work",
+        "primaryCategory": "work",
+        "categories": [
+          "work"
+        ],
+        "applicableScope": "private_dispute",
+        "disambiguationGroup": "labour_private_vs_epz",
+        "actId": "act_labour_2006",
+        "act": {
+          "en": "Bangladesh Labour Act, 2006",
+          "bn": "বাংলাদেশ শ্রম আইন, ২০০৬"
+        },
+        "section": "Section 5",
+        "title": {
+          "bn": "নিয়োগপত্র ও পরিচয়পত্র প্রাপ্তির অধিকার",
+          "en": "Mandatory appointment letter and photo ID"
+        },
+        "quote": "৫। কোন মালিক নিয়োগপত্র প্রদান না করিয়া কোন শ্রমিককে নিয়োগ করিতে পারিবেন না, এবং নিয়োজিত প্রত্যেক শ্রমিককে ছবিসহ পরিচয়পত্র প্রদান করিতে হইবে।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-952/section-29073.html",
+        "checkedOn": "2026-11-01",
+        "effectiveDate": "2006-01-01",
+        "legalStatus": "active",
+        "reviewStatus": "auto_checked",
+        "contentHash": "2492804b4238c54184c46f1b272eedb5dc8e0a83c7053b21090fe976a3d3c38b",
+        "explanation": {
+          "bn": "শ্রম আইনের ৫ ধারা অনুযায়ী কোনো মালিক নিয়োগপত্র এবং ছবিসহ পরিচয়পত্র প্রদান না করে কোনো শ্রমিককে কাজে নিয়োগ করতে পারবেন না। এটি শ্রমিকের আইনি অধিকার।",
+          "en": "Section 5 mandates that every employer must provide each worker with a formal written appointment letter and a photo identity card before or at the time of employment."
+        },
+        "caution": {
+          "bn": "নিয়োগপত্র ও পরিচয়পত্র নিরাপদে সংরক্ষণ করুন; বকেয়া বেতন বা অন্যান্য দাবিতে লেবার কোর্ট বা কলকারখানা অধিদপ্তরে এটিই প্রধান প্রমাণ হিসেবে কাজ করে।",
+          "en": "Always demand and preserve your physical appointment letter and employee ID card; they serve as primary evidence in the Labour Court."
+        },
+        "modelDigest": {
+          "coreRuleBn": "শ্রম আইনের ৫ ধারা অনুযায়ী কোনো মালিক নিয়োগপত্র এবং ছবিসহ পরিচয়পত্র প্রদান না করে কোনো শ্রমিককে কাজে নিয়োগ করতে পারবেন না। এটি শ্রমিকের আইনি অধিকার।",
+          "coreRuleEn": "Section 5 mandates that every employer must provide each worker with a formal written appointment letter and a photo identity card before or at the time of employment.",
+          "doesNotApplyWhen": "Not for EPZ factory workers (use EPZ Labour Act 2019) or govt civil servants (Administrative Tribunal).",
+          "forum": "DIFE Helpline 16357 / Labour Court"
+        },
+        "keywords": [
+          "appointment letter",
+          "job card",
+          "id card",
+          "niyogpotro",
+          "porichoypotro",
+          "নিয়োগপত্র",
+          "আইডি কার্ড",
+          "শ্রম আইন ৫",
+          "চাকরির প্রমাণ"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-952/section-29073.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-952/section-29073.html; স্থিতি: active."
+        }
+      },
+      {
+        "id": "labour-148",
+        "category": "work",
+        "primaryCategory": "work",
+        "categories": [
+          "work"
+        ],
+        "applicableScope": "private_dispute",
+        "disambiguationGroup": "labour_private_vs_epz",
+        "actId": "act_labour_2006",
+        "act": {
+          "en": "Bangladesh Labour Act, 2006",
+          "bn": "বাংলাদেশ শ্রম আইন, ২০০৬"
+        },
+        "section": "Section 148",
+        "title": {
+          "bn": "নিম্নতম মজুরি প্রত্যেক মালিকের জন্য বাধ্যতামূলক (ধারা ১৪৮)",
+          "en": "Minimum wage binding on every employer (Section 148)"
+        },
+        "quote": "১৪৮। ধারা ১৪০ এর অধীন ঘোষিত অথবা ধারা ১৪৫ এর অধীন প্রকাশিত মজুরীর নিম্নতম হার সংশিস্নষ্ট সকল মালিকের উপর অবশ্য পালনীয় হইবে এবং প্রত্যেক শ্রমিক উক্তরূপ ঘোষিত বা প্রকাশিত মজুরীর অনূ্যন হারে মজুরী পাইতে অধিকারী হইবেন।",
+        "sourceLanguage": "bn",
+        "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-952/section-29425.html",
+        "checkedOn": "2026-12-05",
+        "effectiveDate": "2006-01-01",
+        "legalStatus": "active",
+        "reviewStatus": "auto_checked",
+        "contentHash": "ea00230cf8ade61766afd60d60c598e1dcc3f5b7d5aeb08b6957108e7d706b22",
+        "explanation": {
+          "bn": "ধারা ১৪০-এর অধীন ঘোষিত বা ধারা ১৪৫-এর অধীন প্রকাশিত নিম্নতম মজুরির হার সংশ্লিষ্ট সকল মালিকের জন্য অবশ্য পালনীয়, এবং প্রত্যেক শ্রমিক ঘোষিত বা প্রকাশিত হারের চেয়ে কম হবে না এমন হারে মজুরি পাওয়ার অধিকারী।",
+          "en": "The minimum rates of wages declared under Section 140 or published under Section 145 are binding on every employer concerned, and every worker is entitled to wages at not less than those rates."
+        },
+        "caution": {
+          "bn": "নিম্নতম হারের কম মজুরি দেওয়ার দণ্ড ২৮৯ ধারায় আছে।",
+          "en": "The penalty for paying less than the minimum rate is in Section 289."
+        },
+        "modelDigest": {
+          "coreRuleBn": "শ্রম আইনের ১৪৮ ধারা: ঘোষিত বা প্রকাশিত নিম্নতম মজুরির হার সকল সংশ্লিষ্ট মালিকের জন্য বাধ্যতামূলক; শ্রমিক তার কম মজুরি পাবেন না।",
+          "coreRuleEn": "Labour Act s.148: declared or published minimum wage rates bind every employer concerned; workers are entitled to not less than those rates.",
+          "doesNotApplyWhen": "Not for EPZ factory workers (use EPZ Labour Act 2019) or govt civil servants (Administrative Tribunal).",
+          "forum": "DIFE Helpline 16357 / Labour Court"
+        },
+        "keywords": [
+          "minimum wage",
+          "gazetted salary",
+          "rmg wages",
+          "nyunotomo mojuri",
+          "ন্যূনতম মজুরি",
+          "কম বেতন",
+          "গেজেট বেতন"
+        ],
+        "versionNote": {
+          "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-952/section-29425.html; status: active.",
+          "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-952/section-29425.html; স্থিতি: active."
         }
       }
     ],

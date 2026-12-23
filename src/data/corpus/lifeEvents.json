@@ -619,7 +619,8 @@
             "act_mflo_1961",
             "act_family_courts_2023",
             "act_dmma_1939",
-            "act_muslim_marriage_reg_1974"
+            "act_muslim_marriage_reg_1974",
+            "act_penal_code_1860"
           ],
           "procedureIds": [],
           "offlineTopicIds": [
@@ -646,7 +647,11 @@
           ],
           "needsProcedure": false,
           "targetWave": 3,
-          "need": "Muslim Marriages and Divorces (Registration) Rules 2009 (kazi fees)"
+          "need": "Muslim Marriages and Divorces (Registration) Rules 2009 (kazi fees)",
+          "provisionIds": [
+            "penal-494",
+            "penal-495"
+          ]
         },
         {
           "id": "hindu_marriage_maintenance",
@@ -655,7 +660,8 @@
             "bn": "হিন্দু বিয়ে ও ভরণপোষণ"
           },
           "actIds": [
-            "act_hindu_marriage_2012"
+            "act_hindu_marriage_2012",
+            "act_hindu_separate_residence_1946"
           ],
           "procedureIds": [],
           "offlineTopicIds": [],
@@ -663,7 +669,11 @@
           "evalCaseIds": [],
           "needsProcedure": false,
           "targetWave": 3,
-          "need": "Hindu Married Women's Right to Separate Residence and Maintenance Act 1946"
+          "need": "Hindu Married Women's Right to Separate Residence and Maintenance Act 1946",
+          "provisionIds": [
+            "hindu-separate-1946-2",
+            "hindu-separate-1946-3"
+          ]
         },
         {
           "id": "christian_special_marriage",
@@ -975,7 +985,8 @@
             "act_microcredit_2006",
             "act_contract_1872",
             "act_money_laundering_2012",
-            "act_fera_1947"
+            "act_fera_1947",
+            "act_money_lenders_1940"
           ],
           "procedureIds": [],
           "offlineTopicIds": [
@@ -988,7 +999,11 @@
           "evalCaseIds": [],
           "needsProcedure": false,
           "targetWave": 4,
-          "need": "More NI Act sections (138-141); bank complaint (CIPC) procedure; eval cases"
+          "need": "More NI Act sections (138-141); bank complaint (CIPC) procedure; eval cases",
+          "provisionIds": [
+            "money-lenders-1940-30",
+            "money-lenders-1940-41"
+          ]
         },
         {
           "id": "mobile_money_mfs_fraud",
@@ -998,7 +1013,10 @@
           },
           "actIds": [
             "act_cyber_protection_2026",
-            "act_btrc_directives"
+            "act_btrc_directives",
+            "act_payment_settlement_2024",
+            "act_contract_1872",
+            "act_penal_code_1860"
           ],
           "procedureIds": [],
           "offlineTopicIds": [
@@ -1013,7 +1031,13 @@
           ],
           "needsProcedure": true,
           "targetWave": 4,
-          "need": "Bangladesh Bank MFS regulations; Payment and Settlement Systems Act; complaint procedure"
+          "need": "Bangladesh Bank MFS regulations; Payment and Settlement Systems Act; complaint procedure",
+          "provisionIds": [
+            "payment-settlement-24",
+            "payment-settlement-11",
+            "contract-72",
+            "penal-403"
+          ]
         },
         {
           "id": "business_trade_licence_tax_vat",
@@ -1247,7 +1271,15 @@
           ],
           "needsProcedure": false,
           "targetWave": 5,
-          "need": "Grow Penal Code toward all commonly charged sections (~150)"
+          "need": "Grow Penal Code toward all commonly charged sections (~150)",
+          "provisionIds": [
+            "penal-352",
+            "penal-504",
+            "penal-294",
+            "penal-403",
+            "penal-211",
+            "penal-182"
+          ]
         },
         {
           "id": "women_children_repression_acid_trafficking",
@@ -1504,7 +1536,8 @@
             "bn": "পরিবেশ ও শব্দদূষণ"
           },
           "actIds": [
-            "act_environment_1995"
+            "act_environment_1995",
+            "act_penal_code_1860"
           ],
           "procedureIds": [],
           "offlineTopicIds": [],
@@ -1512,7 +1545,11 @@
           "evalCaseIds": [],
           "needsProcedure": false,
           "targetWave": 3,
-          "need": "Noise Pollution (Control) Rules 2006; Brick Kilns Act 2013"
+          "need": "Noise Pollution (Control) Rules 2006; Brick Kilns Act 2013",
+          "provisionIds": [
+            "penal-268",
+            "penal-290"
+          ]
         }
       ]
     },

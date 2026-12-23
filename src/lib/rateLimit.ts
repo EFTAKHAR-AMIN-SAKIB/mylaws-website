@@ -61,3 +61,19 @@ export async function checkRateLimitShared(
     return checkRateLimit(key, limit, windowMs);
   }
 }
+
+export const ASKS_PER_MINUTE_PER_USER = 10;
+export const ASKS_PER_MINUTE_PER_ADDRESS = 300;
+
+/** True when this signed-in user may ask now, and their network address is not flooding the service. */
+export async function withinAskLimits(
+  uid: string,
+  ip: string,
+  limiter: (key: string, limit: number, windowMs: number) => Promise<boolean> = checkRateLimitShared
+): Promise<boolean> {
+  const [user, address] = await Promise.all([
+    limiter(`ask-user:${uid}`, ASKS_PER_MINUTE_PER_USER, 60_000),
+    limiter(`ask-ip:${ip}`, ASKS_PER_MINUTE_PER_ADDRESS, 60_000),
+  ]);
+  return user && address;
+}

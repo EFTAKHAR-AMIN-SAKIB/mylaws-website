@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { checkRateLimitShared } from '@/lib/rateLimit';
+import { withinAskLimits } from '@/lib/rateLimit';
 import { applyFollowUpReply, planRetrieval, requestForPlan, requestForWorkflow } from '@/lib/answerRetrieval';
 import { withEmergencyStep } from '@/lib/emergency';
 import { createLegalWorkflow } from '@/lib/workflow';
+import { isSmallTalk } from '@/lib/everydayAnswers';
 import { CORPUS_VERSION } from '@/data/legal';
 import {
   isGreetingQuery,
   isCapabilityQuery,
-  isGeneralOrIrrelevantQuery,
   detectInputLanguage,
   generateGreetingResponse,
   generateCapabilityResponse,
@@ -39,6 +39,9 @@ import { provisions as corpusProvisions, type Provision } from '@/data/legal';
 import { logEvent, errorFields } from '@/lib/log';
 
 let provisionIndex: Map<string, Provision> | null = null;
+/** The model chain may take 33 s (TOTAL_BUDGET_MS in lib/meta.ts); the host must not cut the request before that. */
+export const maxDuration = 60;
+
 function provisionById(id: string): Provision | undefined {
   if (!provisionIndex) provisionIndex = new Map(corpusProvisions.map((p) => [p.id, p]));
   return provisionIndex.get(id);
@@ -137,14 +140,15 @@ export async function POST(req: NextRequest) {
     // Local dev and test runs (never production) use synthetic accounts that never touch live D1 (userDb.ts).
     const DAILY_LIMIT = parseInt(process.env.DAILY_QUERY_LIMIT || '30', 10);
 
-    // 3. Fallback IP rate limiting (to avoid rapid accidental spam)
+    // 3. Rate limits: 10 questions a minute per signed-in user. Mobile operators put many subscribers behind one
+    // address, so the address itself only has a high ceiling against floods from many accounts.
     // x-forwarded-for may be a list ("client, proxy1, proxy2"); the first entry is the client.
     const ip =
       (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() ||
       req.headers.get('x-real-ip') ||
       '127.0.0.1';
     const isStagingAudit = isLocalTestRunner && authHeader.includes('test_staging_token');
-    if (!isLocalTestRunner && !isStagingAudit && !(await checkRateLimitShared(ip))) {
+    if (!isLocalTestRunner && !isStagingAudit && !(await withinAskLimits(verifiedUser.uid, ip))) {
       return NextResponse.json(
         { error: 'Too many requests. Please wait a minute before asking again.' },
         { status: 429, headers: { 'Cache-Control': 'no-store, max-age=0' } }
@@ -278,7 +282,7 @@ export async function POST(req: NextRequest) {
     // If D1 does not answer, keep answering under the per-IP fail-safe limit (src/lib/quotaGuard.ts).
     reservation = await reserveQuota(verifiedUser.uid, DAILY_LIMIT);
     reservedFor = verifiedUser.uid;
-    const decision = await decideQuota(reservation, ip, 'answer', { skipLimiter: isLocalTestRunner });
+    const decision = await decideQuota(reservation, verifiedUser.uid, 'answer', { skipLimiter: isLocalTestRunner });
     if (!decision.allow) {
       const userQuota = reservation.status === 'exceeded' ? reservation.quota : undefined;
       reservation = null;
@@ -297,7 +301,7 @@ export async function POST(req: NextRequest) {
     const reservedQuota = reservation.status === 'reserved' ? reservation.quota : undefined;
 
     // Check General / Casual Out-of-Scope Intent
-    if (isGeneralOrIrrelevantQuery(originalMessage)) {
+    if (isSmallTalk(originalMessage)) {
       let generalRes = generateGeneralConversationalResponse(originalMessage, effectiveLanguage);
       let provenance: 'online_meta' | 'online_guided_fallback' = 'online_guided_fallback';
 

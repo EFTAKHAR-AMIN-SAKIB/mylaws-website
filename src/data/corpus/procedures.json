@@ -1072,8 +1072,8 @@
       }
     ],
     "timeLimit": {
-      "bn": "আঞ্চলিক পাসপোর্ট অফিসে বিতরণের সময়সীমা (DIP ফি তালিকা, সর্বশেষ হালনাগাদ ১৯ জানুয়ারি ২০২০): সাধারণ (Regular) ২১ দিনের মধ্যে, জরুরি (Express) ১০ দিনের মধ্যে, অতি জরুরি (Super Express) ২ দিনের মধ্যে।",
-      "en": "Regional Passport Office delivery timelines (DIP fee schedule, Last updated 19 January 2020): Regular within 21 days, Express within 10 days, Super Express within 2 days.",
+      "bn": "আঞ্চলিক পাসপোর্ট অফিসে বিতরণের সময়সীমা (DIP ফি তালিকা, সর্বশেষ হালনাগাদ ১৯ জানুয়ারি ২০২০): সাধারণ (Regular) ২১ দিনের মধ্যে, জরুরি (Express) ১০ দিনের মধ্যে, অতি জরুরি (Super Express) ২ দিনের মধ্যে। DIP-এর সেবা প্রদান প্রতিশ্রুতিতে সময় কর্মদিবসে লেখা: সাধারণ ১৫, জরুরি ৭ কর্মদিবস, অনুকূল পুলিশ প্রতিবেদন পাওয়ার শর্তে। তাই পুলিশ প্রতিবেদনে দেরি হলে পাসপোর্টেও দেরি হতে পারে।",
+      "en": "Regional Passport Office delivery timelines (DIP fee schedule, Last updated 19 January 2020): Regular within 21 days, Express within 10 days, Super Express within 2 days. The DIP Citizen's Charter counts working days: 15 for regular and 7 for urgent, subject to a favourable police report. So a late police report can delay the passport.",
       "sourceId": "passport-dip-fee-schedule"
     },
     "steps": [
@@ -1149,7 +1149,7 @@
     ],
     "retrievalDate": "2026-12-14",
     "reviewStatus": "auto_checked",
-    "contentHash": "dcbe9eac92216f4557319e3167cbc21a5d45c041ce5fa9272d04f0aff3a4aac3"
+    "contentHash": "638b2843d91a392330aeee598bcd5c85ff13df197c8b4537aeebf1d892cad56d"
   },
   {
     "id": "proc_board_certificate_correction",

@@ -131,7 +131,7 @@ class OfflinePromptBuilder {
 /// Dart port of the web backend's claim-level grounding check (src/lib/grounding.ts), simplified for
 /// on-device use. Returns the numeric claims in [answer] that are not supported by [groundingTexts].
 class OfflineGroundingValidator {
-  static const Set<int> verifiedHelplines = {999, 16699, 16104, 16121, 109, 106, 100};
+  static const Set<int> verifiedHelplines = {999, 16699, 16357, 16121, 109, 106, 100};
 
   static const Map<String, int> _bnWords = {
     'এক': 1, 'দুই': 2, 'তিন': 3, 'চার': 4, 'পাঁচ': 5, 'ছয়': 6, 'সাত': 7, 'আট': 8, 'নয়': 9,

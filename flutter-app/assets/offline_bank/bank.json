@@ -1,7 +1,7 @@
 {
  "schema": "mylaws-offline-bank/1",
  "corpusVersion": "2026.12.06-tier14-official-text-pass5",
- "corpusHash": "b43777688a88aa9f7823debf39a893fae6658b207f1dbce1e375f59878ab8ed2",
+ "corpusHash": "7725905d623014d68e3c1f7e90d69ae35625433d62d02105414df3b6039f255e",
  "reviewStatus": "pending human review",
  "notes": [
   "Verified offline answers written by the online pipeline (model + every validator, or its rule-based fallback), rechecked against the corpus with the grounding and meaning checks, partly hand-checked by the developer. Not reviewed by a lawyer: docs/offline_bank_review.csv is the list for that review.",
@@ -41,7 +41,7 @@
      "checklist": [
       "মালিককে লিখিতভাবে বকেয়া বেতনের হিসাব দিয়ে 7 দিনের মধ্যে পরিশোধ চান ও রিসিভ কপি রাখুন",
       "নিয়োগপত্র, হাজিরা, বেতন স্লিপ ও মালিকের সাথে কথার প্রমাণ গুছিয়ে ফটোকপি রাখুন",
-      "কাগজ নিয়ে DIFE-তে অভিযোগ করুন বা হেল্পলাইন 16104-এ ফোন করে মধ্যস্থতা চান",
+      "কাগজ নিয়ে DIFE-তে অভিযোগ করুন বা হেল্পলাইন 16357-এ ফোন করে মধ্যস্থতা চান",
       "মীমাংসা না হলে 12 মাস শেষের আগে শ্রম আদালতে বকেয়া ও ক্ষতিপূরণের আবেদন করুন",
       "টাকা দিয়ে উকিল রাখতে না পারলে সরকারি বিনামূল্যে আইনি সাহায্যের 16699 নম্বরে ফোন করুন"
      ],
@@ -59,7 +59,7 @@
      "answer": "You can recover your unpaid salary by filing a claim or seeking conciliation. Section 123 of the Bangladesh Labour Act, 2006 says that wages must be paid within 7 working days after the wage period ends. If your employer fails to pay, you can apply to the Labour Court within 12 months under Section 132 to claim your unpaid dues plus up to 25 percent compensation without paying advance court-fees under Section 133. You can also contact the Department of Inspection for Factories and Establishments (DIFE) for free conciliation support. If you cannot afford a lawyer, you can call the free government legal aid helpline at 16699.",
      "checklist": [
       "Gather your appointment letter, identity card, pay slips, and any records showing the months you worked without pay.",
-      "Call the DIFE helpline at 16104 or submit a written complaint to the local labor office for a fast amicable settlement.",
+      "Call the DIFE helpline at 16357 or submit a written complaint to the local labor office for a fast amicable settlement.",
       "File a formal claim at the Labour Court within 12 months of the unpaid wage dates under Section 132.",
       "Call the free government legal aid helpline at 16699 if you need legal assistance or guidance."
      ],
@@ -170,7 +170,7 @@
    "answers": {
     "bn": {
      "understanding": "আপনি চাকরি ছেড়ে দিয়েছেন কিন্তু আপনার পাওনা টাকাগুলো এখনও হাতে পাননি।",
-     "answer": "চাকরি ছেড়ে দেওয়ার পর নিয়ম অনুযায়ী 30 কর্মদিবসের মধ্যে সব পাওনা বুঝিয়ে দিতে হয়। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 123 অনুযায়ী, যে কারণেই চাকরি শেষ হোক না কেন, অবসানের তারিখ থেকে পরবর্তী 30 কর্মদিবসের মধ্যে আপনার সব পাওনা পরিশোধ করতে হবে। যদি মালিকপক্ষ টাকা না দেয়, তবে আপনি কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর হেল্পলাইন 16104 নম্বরে যোগাযোগ করতে পারেন কিংবা ধারা 132 অনুযায়ী 12 মাসের মধ্যে শ্রম আদালতে আবেদন করতে পারেন। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
+     "answer": "চাকরি ছেড়ে দেওয়ার পর নিয়ম অনুযায়ী 30 কর্মদিবসের মধ্যে সব পাওনা বুঝিয়ে দিতে হয়। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 123 অনুযায়ী, যে কারণেই চাকরি শেষ হোক না কেন, অবসানের তারিখ থেকে পরবর্তী 30 কর্মদিবসের মধ্যে আপনার সব পাওনা পরিশোধ করতে হবে। যদি মালিকপক্ষ টাকা না দেয়, তবে আপনি কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর হেল্পলাইন 16357 নম্বরে যোগাযোগ করতে পারেন কিংবা ধারা 132 অনুযায়ী 12 মাসের মধ্যে শ্রম আদালতে আবেদন করতে পারেন। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
      "checklist": [
       "নিয়োগ সংক্রান্ত নথিপত্র এবং বকেয়া মাসের হিসাব আলাদা করুন (নিয়োগপত্র, আইডি কার্ড, পে-স্লিপ, ব্যাংকিং তথ্য ইত্যাদি)।",
       "আইন অনুযায়ী মজুরি পরিশোধের সময়সীমা পার হয়েছে কি না নিশ্চিত হোন (মজুরিকাল শেষের ৭ কর্মদিবস; চাকরি শেষ হলে অবসানের তারিখ থেকে ৩০ কর্মদিবস)।",
@@ -193,7 +193,7 @@
      "answer": "Your employer must pay all your final dues within at most 30 working days after your resignation date. Section 30 of the Bangladesh Labour Act, 2006 says that when your employment ends for any reason, all your dues must be cleared within this period. If the company fails to pay within 30 working days, you can seek help from the Department of Inspection for Factories and Establishments (DIFE) or the Labour Court.",
      "checklist": [
       "Write down your exact resignation date and calculate the 30 working days deadline",
-      "Call the DIFE free helpline at 16104 or visit their office to register your unpaid dues complaint",
+      "Call the DIFE free helpline at 16357 or visit their office to register your unpaid dues complaint",
       "File a written application for conciliation under Section 124A with the Chief Inspector of DIFE",
       "File a formal claim in the Labour Court within 12 months under Section 132 to recover dues with compensation"
      ],
@@ -238,7 +238,7 @@
      "answer": "আইন অনুযায়ী নির্ধারিত সময়ের বেশি কাজের জন্য মালিককে ওভারটাইম ভাতা দিতে হবে। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 108 অনুযায়ী, কোনো শ্রমিক দিনে বা সপ্তাহে নির্ধারিত সময়ের বেশি কাজ করলে মূল মজুরি ও মহার্ঘ ভাতার সাধারণ হারের দ্বিগুণ হারে ভাতা পাবেন। ধারা 100 অনুযায়ী সাধারণত দিনে 8 ঘণ্টা কাজের সময়। তবে ঠিকা-হারে (পিস রেট) মজুরি পেলে এই নিয়ম প্রযোজ্য নয়।",
      "checklist": [
       "আপনার কাজের পাঞ্চ কার্ড বা হাজিরা খাতার একটি ছবি বা প্রমাণ নিজের কাছে সংরক্ষণ করুন।",
-      "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর হেল্পলাইন 16104 নম্বরে কল করে আপনার সমস্যার কথা জানান।",
+      "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর হেল্পলাইন 16357 নম্বরে কল করে আপনার সমস্যার কথা জানান।",
       "মালিকপক্ষ বা কর্তৃপক্ষের সাথে কথা বলে আপনার ওভারটাইমের বকেয়া পাওনা বুঝিয়ে দেওয়ার অনুরোধ করুন।",
       "মালিকপক্ষ টাকা দিতে রাজি না হলে DIFE-এর স্থানীয় কার্যালয়ে লিখিত অভিযোগ দায়ের করুন।",
       "প্রয়োজনে আইনি সহায়তার জন্য শ্রম আদালতের সাহায্য নিন বা সরকারি আইন সহায়তা হেল্পলাইন 16699 নম্বরে যোগাযোগ করুন।"
@@ -260,7 +260,7 @@
      "checklist": [
       "Keep a written or digital record of your daily working hours, attendance slips, or punch cards as evidence.",
       "Talk to your employer or manager politely and ask for your proper overtime wages according to the law.",
-      "Call the DIFE helpline at 16104 to seek advice or report the unpaid overtime.",
+      "Call the DIFE helpline at 16357 to seek advice or report the unpaid overtime.",
       "File a written application for conciliation of your unpaid dues under Section 124A with the local DIFE office.",
       "Contact the free government legal aid helpline at 16699 if you need assistance to approach the Labour Court."
      ],
@@ -305,7 +305,7 @@
      "checklist": [
       "মালিক বরাবর লিখিতভাবে প্রসূতি ছুটির আবেদন দিন ও এক কপি নিজের কাছে রাখুন",
       "ডাক্তারের প্রেসক্রিপশন ও সম্ভাব্য প্রসবের তারিখের কাগজের ফটোকপি সংরক্ষণ করুন",
-      "সমাধান না হলে DIFE হটলাইন 16104 নম্বরে ফোন করে অভিযোগ জানান",
+      "সমাধান না হলে DIFE হটলাইন 16357 নম্বরে ফোন করে অভিযোগ জানান",
       "টাকা না থাকলে সরকারি বিনামূল্যে আইনি সহায়তার জন্য 16699 নম্বরে কল করুন"
      ],
      "sourceIds": [
@@ -359,11 +359,11 @@
    "answers": {
     "bn": {
      "understanding": "আপনি কারখানায় কাজ করতে গিয়ে আহত হয়েছেন।",
-     "answer": "চাকরি চলাকালে কারখানার ভেতরে দুর্ঘটনায় জখম হলে আপনি ক্ষতিপূরণ পাওয়ার অধিকারী। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 150 অনুযায়ী, তিন দিনের বেশি সময় কর্মক্ষমতা হারালে মালিক ক্ষতিপূরণ দিতে বাধ্য। তবে দুর্ঘটনা যদি ইচ্ছাকৃত মদ্যপান, নিরাপত্তা বিধি বা সুরক্ষা সরঞ্জাম অমান্য করার কারণে ঘটে, তবে মালিক ক্ষতিপূরণ দিতে বাধ্য নন। আইনি সহায়তার জন্য কল করুন 16104 নম্বরে। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
+     "answer": "চাকরি চলাকালে কারখানার ভেতরে দুর্ঘটনায় জখম হলে আপনি ক্ষতিপূরণ পাওয়ার অধিকারী। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 150 অনুযায়ী, তিন দিনের বেশি সময় কর্মক্ষমতা হারালে মালিক ক্ষতিপূরণ দিতে বাধ্য। তবে দুর্ঘটনা যদি ইচ্ছাকৃত মদ্যপান, নিরাপত্তা বিধি বা সুরক্ষা সরঞ্জাম অমান্য করার কারণে ঘটে, তবে মালিক ক্ষতিপূরণ দিতে বাধ্য নন। আইনি সহায়তার জন্য কল করুন 16357 নম্বরে। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
      "checklist": [
       "দুর্ঘটনার পর দ্রুত চিকিৎসকের কাছে গিয়ে চিকিৎসা নিন এবং ব্যবস্থাপত্র ও ছাড়পত্র সংরক্ষণ করুন",
       "কারখানা কর্তৃপক্ষকে লিখিতভাবে দুর্ঘটনার বিষয়টি জানান",
-      "প্রয়োজনে শ্রম পরিদপ্তর (DIFE)-এর হেল্পলাইন 16104 নম্বরে যোগাযোগ করুন",
+      "প্রয়োজনে শ্রম পরিদপ্তর (DIFE)-এর হেল্পলাইন 16357 নম্বরে যোগাযোগ করুন",
       "মালিক ক্ষতিপূরণ না দিলে শ্রম আদালতে মামলা করুন"
      ],
      "sourceIds": [
@@ -461,12 +461,12 @@
    "answers": {
     "bn": {
      "understanding": "আপনার কারখানায় আপনাকে নির্ধারিত ন্যূনতম মজুরির চেয়ে কম বেতন দেওয়া হচ্ছে।",
-     "answer": "গার্মেন্টসে সরকার ঘোষিত গেজেটের চেয়ে কম বেতন দেওয়া সম্পূর্ণ বেআইনি। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 148 অনুযায়ী প্রকাশিত নিম্নতম মজুরির হার সকল মালিকের জন্য অবশ্য পালনীয় এবং কোনো শ্রমিক এর চেয়ে কম মজুরি পেতে পারেন না। এছাড়া ধারা 289 অনুযায়ী কম মজুরি দিলে 1 বছর পর্যন্ত জেল বা 10,000 টাকা জরিমানা কিংবা উভয় দণ্ড হতে পারে। আপনি কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর হেল্পলাইন 16104 নম্বরে কল করে বা লিখিত অভিযোগ দিয়ে সাহায্য চাইতে পারেন। প্রয়োজনে শ্রম আদালতে মামলাও করতে পারেন। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
+     "answer": "গার্মেন্টসে সরকার ঘোষিত নিম্নতম মজুরির চেয়ে কম বেতন দেওয়া বেআইনি। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 148 অনুযায়ী ঘোষিত নিম্নতম মজুরি সব মালিকের জন্য অবশ্য পালনীয়। ধারা 289 অনুযায়ী কম মজুরি দিলে মালিকের 1 বছর পর্যন্ত জেল, বা 20,000 থেকে 50,000 টাকা জরিমানা, কিংবা দুটিই হতে পারে, আর আদালত ঘাটতির টাকা শ্রমিককে দেওয়ার আদেশও দিতে পারে। আপনি কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরে (DIFE) 16357 নম্বরে ফোন করে বা লিখিত অভিযোগ দিয়ে সাহায্য চাইতে পারেন। প্রয়োজনে শ্রম আদালতেও যেতে পারেন। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
      "checklist": [
-      "আপনার বর্তমান বেতন স্লিপ, আইডি কার্ড এবং হাজিরা কার্ড সংগ্রহ করুন",
-      "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর 16104 নম্বরে ফোন করে অভিযোগ জানান",
-      "DIFE অফিসে গিয়ে লিখিত অভিযোগ জমা দিন যাতে তারা মধ্যস্থতা করতে পারে",
-      "প্রয়োজনে বিনা খরচে আইনি সহায়তার জন্য সরকারি আইন সহায়তা হেল্পলাইন 16699 নম্বরে কল করুন"
+      "আপনার বেতন স্লিপ, আইডি কার্ড এবং হাজিরা কার্ড সংগ্রহ করুন",
+      "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর 16357 নম্বরে ফোন করে অভিযোগ জানান",
+      "DIFE অফিসে গিয়ে লিখিত অভিযোগ জমা দিন যাতে তারা মধ্যস্থতা করতে পারে",
+      "প্রয়োজনে বিনা খরচে আইনি সহায়তার জন্য সরকারি আইন সহায়তা হেল্পলাইন 16699 নম্বরে কল করুন"
      ],
      "sourceIds": [
       "labour-148",
@@ -480,10 +480,10 @@
     },
     "en": {
      "understanding": "Getting less pay than the minimum in your garment job must feel unfair and stressful.",
-     "answer": "No, this is not allowed. You must be paid at least the legal minimum. Section 148 of the Labour Act 2006 says the declared minimum wage is binding on every employer. For garment helpers the floor is BDT 12,500 per month from 1 December 2023. Paying less can bring up to 1 year jail or fine up to BDT 10,000, plus full back pay. You can claim arrears plus up to 25% extra within 12 months. If your workplace is inside an EPZ, different rules and a different complaint office apply.",
+     "answer": "No, this is not allowed. You must be paid at least the legal minimum. Section 148 of the Labour Act 2006 says the declared minimum wage is binding on every employer. For the lowest garment grade the floor is BDT 12,500 per month from 1 December 2023. Under section 289, paying less can bring up to 1 year in jail, a fine of BDT 20,000 to BDT 50,000, or both, and the court can order the shortfall paid to you. You can also claim arrears in the Labour Court within 12 months, and it can add up to 25% as compensation. If your workplace is inside an EPZ, different rules and a different complaint office apply.",
      "checklist": [
       "Keep your pay slips, appointment letter and bank messages showing what you got",
-      "Call DIFE helpline 16104 or visit the local labour office with your papers",
+      "Call the DIFE helpline 16357 or visit the local labour office with your papers",
       "File a written claim in the Labour Court within 12 months for arrears plus extra",
       "Call free legal aid 16699 if you cannot afford a lawyer"
      ],
@@ -1569,13 +1569,13 @@
     },
     "en": {
      "understanding": "You want to get your late father's land records updated into your name.",
-     "answer": "To get land mutated into your name after your father's passing, you need to apply for mutation at the Assistant Commissioner (Land) office. Section 143 of the State Acquisition and Tenancy Act, 1950 says that every inheritor of land must apply for mutation, also known as namjari, to create a new recorded khatian in their name. You can complete this process online through the official land portal, and the standard government fee for this is 1,170 taka. If there are multiple heirs, a registered heirs' partition deed is helpful under Section 143B to divide the property amicably before updating the records.",
+     "answer": "To get land mutated into your name after your father's passing, apply for mutation (namjari) at the Assistant Commissioner (Land) office or online at mutation.land.gov.bd. Under Section 143 of the State Acquisition and Tenancy Act, 1950 the record-of-rights (khatian) is kept up to date by entering mutations after transfer or inheritance. Check the current fee on the portal. If there are multiple heirs, a registered partition deed under Section 143B helps to divide the property amicably before the records are updated.",
      "checklist": [
       "Collect your father's death certificate, original land deeds, and the latest khatian",
       "Obtain a legal heir certificate from your local Union Parishad or City Corporation office",
       "Prepare a registered heirs' partition deed if other family members share the property",
-      "Submit a mutation application online at the official land portal or through the Assistant Commissioner (Land) office",
-      "Pay the official government fee of 1,170 taka upon approval"
+      "Submit a mutation application online at mutation.land.gov.bd or through the Assistant Commissioner (Land) office",
+      "Check the current government fee on the portal and pay it there"
      ],
      "sourceIds": [
       "sat-143",
@@ -3726,9 +3726,9 @@
    "unpaid_wages:cost": {
     "bn": {
      "understanding": "",
-     "answer": "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর বা DIFE-এ অভিযোগ পেশ সম্পূর্ণ বিনামূল্যে করা যায় এবং তাদের 16104 নম্বরে ফোন করে পরামর্শ নেওয়া যায়। তবে শ্রম আদালতে মামলা করলে নির্ধারিত কিছু আইনি ফি বা খরচ হতে পারে। আপনার আইনি সহায়তার প্রয়োজন হলে সরকারি আইনগত সহায়তা হেল্পলাইন 16699-এ বিনামূল্যে যোগাযোগ করতে পারেন।",
+     "answer": "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর বা DIFE-এ অভিযোগ পেশ সম্পূর্ণ বিনামূল্যে করা যায় এবং তাদের 16357 নম্বরে ফোন করে পরামর্শ নেওয়া যায়। তবে শ্রম আদালতে মামলা করলে নির্ধারিত কিছু আইনি ফি বা খরচ হতে পারে। আপনার আইনি সহায়তার প্রয়োজন হলে সরকারি আইনগত সহায়তা হেল্পলাইন 16699-এ বিনামূল্যে যোগাযোগ করতে পারেন।",
      "checklist": [
-      "DIFE হেল্পলাইন 16104 নম্বরে ফোন করে আপনার খরচের বিষয়ে বিস্তারিত জেনে নিন",
+      "DIFE হেল্পলাইন 16357 নম্বরে ফোন করে আপনার খরচের বিষয়ে বিস্তারিত জেনে নিন",
       "আইনি সহায়তার জন্য 16699 নম্বরে কল করে সরকারি ফ্রি আইনি সহায়তা নিন",
       "শ্রম আদালতে মামলা করার প্রয়োজন হলে আদালতের নির্দিষ্ট ফি সম্পর্কে খোঁজ নিন"
      ],
@@ -3761,7 +3761,7 @@
      "understanding": "",
      "answer": "না, শুরুতেই উকিল লাগবে না। আপনি নিজে DIFE-তে অভিযোগ করে টাকা আদায়ের চেষ্টা করতে পারবেন, সেখানে পরিদর্শক দুই পক্ষকে ডেকে মীমাংসা করান। শ্রম আইন, 2006-এর ধারা 132 বলছে বকেয়া বেতনের জন্য শ্রমিক নিজে, তার ওয়ারিশ বা পরিদর্শক শ্রম আদালতে আবেদন করতে পারেন। আদালতে চাইলে আপনি নিজে লড়তে পারেন, তবে কাগজ জটিল হলে বিনামূল্যে সরকারি লিগ্যাল এইডের সাহায্য নিন 16699 নম্বরে।",
      "checklist": [
-      "DIFE হেল্পলাইন 16104-এ ফোন করে বকেয়া বেতনের অভিযোগ জানান",
+      "DIFE হেল্পলাইন 16357-এ ফোন করে বকেয়া বেতনের অভিযোগ জানান",
       "নিয়োগপত্র, হাজিরা, বেতন স্লিপ ও মালিককে দেওয়া লিখিত দাবির কপি গুছিয়ে রাখুন",
       "মীমাংসা না হলে শ্রম আদালতে নিজে বা পরিদর্শকের মাধ্যমে আবেদন করুন"
      ],
@@ -3952,7 +3952,8 @@
       "Visit a lawyer to file a C.R. Case directly in the Magistrate Court."
      ],
      "sourceIds": [
-      "crpc-154"
+      "crpc-154",
+      "crpc-200"
      ],
      "origin": "online_meta",
      "handChecked": true,

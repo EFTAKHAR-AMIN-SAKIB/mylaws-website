@@ -686,8 +686,8 @@ class OfflineLegalInferenceEngine {
           _lawNotes(sourceIds, isBangla);
 
       whatToDoNext = isBangla
-          ? 'কাগজপত্র গুছিয়ে মালিকের কাছে লিখিতভাবে পাওনা চান। না দিলে DIFE হেল্পলাইন ১৬১০৪-এ ফোন করুন।'
-          : "Gather your papers and ask your employer for the money in writing. If they don't pay, call the DIFE helpline, 16104.";
+          ? 'কাগজপত্র গুছিয়ে মালিকের কাছে লিখিতভাবে পাওনা চান। না দিলে DIFE হেল্পলাইন ১৬৩৫৭-এ ফোন করুন।'
+          : "Gather your papers and ask your employer for the money in writing. If they don't pay, call the DIFE helpline, 16357.";
 
       checklist = [
         ChecklistStep(
@@ -707,8 +707,8 @@ class OfflineLegalInferenceEngine {
         ChecklistStep(
           id: 'step-3',
           text: isBangla
-              ? 'না দিলে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরে (DIFE) আপোষ মীমাংসার আবেদন করুন (হেল্পলাইন ১৬১০৪)'
-              : 'If not paid, apply to DIFE for conciliation (helpline 16104)',
+              ? 'না দিলে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরে (DIFE) আপোষ মীমাংসার আবেদন করুন (হেল্পলাইন ১৬৩৫৭)'
+              : 'If not paid, apply to DIFE for conciliation (helpline 16357)',
           completed: false,
         ),
         ChecklistStep(
