@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { withinAskLimits } from '@/lib/rateLimit';
 import { applyFollowUpReply, planRetrieval, requestForPlan, requestForWorkflow } from '@/lib/answerRetrieval';
-import { withEmergencyStep } from '@/lib/emergency';
+import { selfHarmStep, urgentGuidance, urgentKind, withEmergencyStep, type UrgentKind } from '@/lib/emergency';
 import { createLegalWorkflow } from '@/lib/workflow';
 import { isSmallTalk } from '@/lib/everydayAnswers';
 import { CORPUS_VERSION } from '@/data/legal';
@@ -32,6 +32,16 @@ import {
   wantsHistorySaved,
   type QuotaReservation,
 } from '@/lib/userDb';
+import {
+  attachGuestDeviceCookie,
+  guestLimitRefusalBody,
+  guestNetworkRefusalBody,
+  refundGuestQuota,
+  reserveGuestQuota,
+  resolveGuestIdentity,
+  type GuestIdentity,
+  type GuestQuotaReservation,
+} from '@/lib/guestLimit';
 import { decideQuota, failsafeRefusalBody } from '@/lib/quotaGuard';
 import { boundFacts, boundHistory, safeRequestId } from '@/lib/requestBounds';
 import type { AnswerRequest, AnswerResult, FactValue } from '@/types/contracts';
@@ -80,12 +90,73 @@ function collectWorkflowCitedProvisions(result: AnswerResult, alreadyRetrieved: 
   return out;
 }
 
+/** The whole reply to an urgent message whose sender is refused: 999 first, no legal answer, no model, no quota. */
+function emergencyOnlyResult(
+  kind: UrgentKind,
+  language: 'en' | 'bn',
+  requestId: string,
+  blockedReason: AnswerResult['blockedReason']
+): AnswerResult {
+  const guidance = urgentGuidance(kind, language);
+  return {
+    schemaVersion: 1,
+    answerId: requestId,
+    mode: 'online',
+    engineProvenance: 'online_guided_fallback',
+    status: 'completed',
+    questions: [],
+    userFacts: [],
+    checklist: [kind === 'self_harm' ? selfHarmStep(language) : { id: 'emergency-999', text: guidance, sourceIds: [] }],
+    explanation: [],
+    limitations: [],
+    sourcePackVersion: CORPUS_VERSION,
+    allowedDraftOptions: [],
+    isFollowUp: true,
+    emergencyOnly: true,
+    blockedReason,
+    followUpResponse: { directAnswer: guidance, sourceIds: [] },
+    problemSummary: {
+      identifiedIssue: language === 'bn' ? 'জরুরি সাহায্য' : 'Urgent help',
+      understanding: guidance,
+    },
+  };
+}
+
 export async function POST(req: NextRequest) {
   // A slot taken from the daily quota before the expensive work; given back if the request then fails.
   let reservation: QuotaReservation | null = null;
   let reservedFor = '';
+  let guestReservation: Extract<GuestQuotaReservation, { status: 'reserved' }> | null = null;
+  let guestIdentity: GuestIdentity | null = null;
+
+  const respond = (payload: unknown, status = 200) => {
+    const res = NextResponse.json(payload, {
+      status,
+      headers: { 'Cache-Control': 'no-store, max-age=0' },
+    });
+    return guestIdentity ? attachGuestDeviceCookie(res, guestIdentity.cookieToSet) : res;
+  };
+
   try {
-    // 1. Enforce Authentication with Firebase ID Token
+    // 0. Danger and self-harm are read from the message before anyone can be refused. A web visitor who is then
+    // refused (expired session, guest or account limit, too many requests) still gets the 999 guidance. The Android
+    // app keeps its documented 401 and 429 replies; it shows its own 999 step on the phone.
+    let body: any = null;
+    let malformedBody = false;
+    try {
+      body = await req.json();
+    } catch {
+      malformedBody = true;
+    }
+    const sentMessage = typeof body?.originalMessage === 'string' ? body.originalMessage.slice(0, 3000) : '';
+    const urgent = urgentKind(sentMessage);
+    const refuse = (payload: unknown, status: number, reason: AnswerResult['blockedReason']) => {
+      if (!urgent || isFlutterApp) return respond(payload, status);
+      const urgentLanguage = detectInputLanguage(sentMessage.trim(), body.language === 'en' ? 'en' : 'bn');
+      return respond(emergencyOnlyResult(urgent, urgentLanguage, safeRequestId(body.requestId), reason));
+    };
+
+    // 1. Resolve caller: signed-in Firebase user OR unauthenticated web guest (4 questions a day per device).
     const authHeader = req.headers.get('authorization') || '';
     const match = authHeader.match(/^Bearer\s+(.+)$/i);
     const token = match?.[1];
@@ -96,70 +167,59 @@ export async function POST(req: NextRequest) {
       process.env.NODE_ENV === 'production' ||
       process.env.VERCEL === '1' ||
       process.env.VERCEL_ENV === 'production';
-    const isLocalDevOrTest = !isProduction;
-
-    if (isLocalDevOrTest && !token) {
-      verifiedUser = {
-        uid: 'test_uid_123',
-        email: 'sakib@mylaws.bd',
-        displayName: 'Sakib',
-      };
-    } else {
-      if (!token) {
-        return NextResponse.json(
-          {
-            error: 'unauthorized',
-            message: 'আইনি পরামর্শ ও এআই সহকারী ব্যবহারের জন্য অনুগ্রহ করে সাইন ইন করুন।',
-            messageEn: 'Please sign in to access verified legal guidance.',
-          },
-          { status: 401, headers: { 'Cache-Control': 'no-store, max-age=0' } }
-        );
-      }
-
-      verifiedUser = await verifyFirebaseToken(token);
-      if (!verifiedUser) {
-        if (isLocalDevOrTest) {
-          verifiedUser = {
-            uid: 'test_uid_123',
-            email: 'sakib@mylaws.bd',
-            displayName: 'Sakib',
-          };
-        } else {
-          return NextResponse.json(
-            {
-              error: 'unauthorized',
-              message: 'আপনার লগইন সেশনের মেয়াদ শেষ হয়েছে। দয়া করে পুনরায় সাইন ইন করুন।',
-              messageEn: 'Your session has expired. Please sign in again.',
-            },
-            { status: 401, headers: { 'Cache-Control': 'no-store, max-age=0' } }
-          );
-        }
-      }
-    }
-
     const isLocalTestRunner = (process.env.NODE_ENV === 'test' || process.env.VITEST === 'true') && !isProduction;
-    // Local dev and test runs (never production) use synthetic accounts that never touch live D1 (userDb.ts).
-    const DAILY_LIMIT = parseInt(process.env.DAILY_QUERY_LIMIT || '30', 10);
+    const isFlutterApp = (req.headers.get('x-client-platform') || '').trim().toLowerCase() === 'flutter-android';
 
-    // 3. Rate limits: 10 questions a minute per signed-in user. Mobile operators put many subscribers behind one
-    // address, so the address itself only has a high ceiling against floods from many accounts.
     // x-forwarded-for may be a list ("client, proxy1, proxy2"); the first entry is the client.
     const ip =
       (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() ||
       req.headers.get('x-real-ip') ||
+      req.headers.get('cf-connecting-ip') ||
       '127.0.0.1';
+
+    if (token) {
+      verifiedUser = await verifyFirebaseToken(token);
+      if (!verifiedUser) {
+        return refuse(
+          {
+            error: 'unauthorized',
+            message: 'আপনার লগইন সেশনের মেয়াদ শেষ হয়েছে। দয়া করে পুনরায় সাইন ইন করুন।',
+            messageEn: 'Your session has expired. Please sign in again.',
+          },
+          401,
+          'session_expired'
+        );
+      }
+    } else if (isFlutterApp) {
+      // The Android app has its own offline guest mode; online /api/answer requires sign-in.
+      return respond(
+        {
+          error: 'unauthorized',
+          message: 'আইনি পরামর্শ ও এআই সহকারী ব্যবহারের জন্য অনুগ্রহ করে সাইন ইন করুন।',
+          messageEn: 'Please sign in to access verified legal guidance.',
+        },
+        401
+      );
+    } else {
+      guestIdentity = resolveGuestIdentity(req, ip);
+    }
+
+    // Local dev and test runs (never production) use synthetic accounts that never touch live D1 (userDb.ts).
+    const DAILY_LIMIT = parseInt(process.env.DAILY_QUERY_LIMIT || '30', 10);
+
+    // 3. Per-minute rate limits: 10 questions a minute per user/guest. Mobile operators put many
+    // subscribers behind one address, so the address itself has a higher per-minute ceiling.
+    const actorKey = verifiedUser ? verifiedUser.uid : guestIdentity!.primaryKey;
     const isStagingAudit = isLocalTestRunner && authHeader.includes('test_staging_token');
-    if (!isLocalTestRunner && !isStagingAudit && !(await withinAskLimits(verifiedUser.uid, ip))) {
-      return NextResponse.json(
+    if (!isLocalTestRunner && !isStagingAudit && !(await withinAskLimits(actorKey, ip))) {
+      return refuse(
         { error: 'Too many requests. Please wait a minute before asking again.' },
-        { status: 429, headers: { 'Cache-Control': 'no-store, max-age=0' } }
+        429,
+        'rate_limited'
       );
     }
 
-    let body: any;
-    try {
-      body = await req.json();
-    } catch {
+    if (malformedBody || body === null || typeof body !== 'object') {
       return NextResponse.json(
         { error: 'Malformed JSON payload in request body.' },
         { status: 400, headers: { 'Cache-Control': 'no-store, max-age=0' } }
@@ -219,6 +279,19 @@ export async function POST(req: NextRequest) {
     const detectedLang = detectInputLanguage(originalMessage.trim(), language);
     const effectiveLanguage: 'en' | 'bn' = detectedLang;
 
+    // Enforce the hidden daily guest allowance BEFORE answering any message (including greetings and
+    // capability queries): GUEST_DAILY_LIMIT questions per device per Bangladesh day, under a much looser
+    // daily cap per network address (GUEST_DAILY_IP_LIMIT) that only catches abuse.
+    if (guestIdentity && (!isLocalTestRunner || process.env.ENFORCE_GUEST_LIMIT_IN_TEST === 'true')) {
+      const gr = await reserveGuestQuota(guestIdentity);
+      if (gr.status === 'exceeded') {
+        return gr.scope === 'device'
+          ? refuse(guestLimitRefusalBody(), 401, 'guest_limit')
+          : refuse(guestNetworkRefusalBody(), 401, 'network_limit');
+      }
+      guestReservation = gr;
+    }
+
     // Check Greeting Intent
     if (isGreetingQuery(originalMessage)) {
       const greetingRes = generateGreetingResponse(effectiveLanguage, originalMessage);
@@ -244,9 +317,12 @@ export async function POST(req: NextRequest) {
         },
       };
 
-      // A greeting is not a legal question: it must not spend one of the citizen's daily questions.
-      answerResult.userQuota = await getUserQuotaStatus(verifiedUser.uid, DAILY_LIMIT);
-      return NextResponse.json(answerResult, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+      // For signed-in citizens a greeting is not a legal question and spends no quota.
+      if (verifiedUser) {
+        answerResult.userQuota = await getUserQuotaStatus(verifiedUser.uid, DAILY_LIMIT);
+      }
+      guestReservation = null;
+      return respond(answerResult);
     }
 
     // Check Capability Intent
@@ -274,32 +350,39 @@ export async function POST(req: NextRequest) {
         },
       };
 
-      // "What can you do?" is not a legal question: no quota is spent.
-      answerResult.userQuota = await getUserQuotaStatus(verifiedUser.uid, DAILY_LIMIT);
-      return NextResponse.json(answerResult, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+      // For signed-in citizens "What can you do?" spends no quota.
+      if (verifiedUser) {
+        answerResult.userQuota = await getUserQuotaStatus(verifiedUser.uid, DAILY_LIMIT);
+      }
+      guestReservation = null;
+      return respond(answerResult);
     }
 
-    // 2. Take one of today's questions before any model call (M2: reserve first, refund on failure).
-    // If D1 does not answer, keep answering under the per-IP fail-safe limit (src/lib/quotaGuard.ts).
-    reservation = await reserveQuota(verifiedUser.uid, DAILY_LIMIT);
-    reservedFor = verifiedUser.uid;
-    const decision = await decideQuota(reservation, verifiedUser.uid, 'answer', { skipLimiter: isLocalTestRunner });
-    if (!decision.allow) {
-      const userQuota = reservation.status === 'exceeded' ? reservation.quota : undefined;
-      reservation = null;
-      return NextResponse.json(
-        decision.reason === 'quota_exceeded'
-          ? {
-              error: 'quota_exceeded',
-              message: `আপনার আজকের দৈনিক কোটা (${DAILY_LIMIT}টি প্রশ্ন) পূর্ণ হয়েছে। দয়া করে আগামীকাল আবার চেষ্টা করুন।`,
-              messageEn: `Daily limit of ${DAILY_LIMIT} questions reached. Please try again tomorrow.`,
-              userQuota,
-            }
-          : failsafeRefusalBody(),
-        { status: 429, headers: { 'Cache-Control': 'no-store, max-age=0' } }
-      );
+    // 2. For signed-in users, take one of today's questions before any model call (M2: reserve first,
+    // refund on failure). Guests already reserved their slot above.
+    let reservedQuota: AnswerResult['userQuota'] = undefined;
+    if (verifiedUser) {
+      reservation = await reserveQuota(verifiedUser.uid, DAILY_LIMIT);
+      reservedFor = verifiedUser.uid;
+      const decision = await decideQuota(reservation, verifiedUser.uid, 'answer', { skipLimiter: isLocalTestRunner });
+      if (!decision.allow) {
+        const userQuota = reservation.status === 'exceeded' ? reservation.quota : undefined;
+        reservation = null;
+        return refuse(
+          decision.reason === 'quota_exceeded'
+            ? {
+                error: 'quota_exceeded',
+                message: `আপনার আজকের দৈনিক কোটা (${DAILY_LIMIT}টি প্রশ্ন) পূর্ণ হয়েছে। দয়া করে আগামীকাল আবার চেষ্টা করুন।`,
+                messageEn: `Daily limit of ${DAILY_LIMIT} questions reached. Please try again tomorrow.`,
+                userQuota,
+              }
+            : failsafeRefusalBody(),
+          429,
+          decision.reason === 'quota_exceeded' ? 'quota_exceeded' : 'rate_limited'
+        );
+      }
+      reservedQuota = reservation.status === 'reserved' ? reservation.quota : undefined;
     }
-    const reservedQuota = reservation.status === 'reserved' ? reservation.quota : undefined;
 
     // Check General / Casual Out-of-Scope Intent
     if (isSmallTalk(originalMessage)) {
@@ -352,19 +435,22 @@ export async function POST(req: NextRequest) {
       // A message about self-harm or danger now opens with care and 999, even when it names no legal matter.
       withEmergencyStep(answerResult, originalMessage, effectiveLanguage);
 
-      // The slot was taken above; store the question (synthetic test accounts never write to D1).
-      await recordQuery({
-        userId: verifiedUser.uid,
-        question: originalMessage,
-        language: effectiveLanguage,
-        engineProvenance: provenance,
-        status: 'completed',
-        responseSnippet: generalRes.directAnswer,
-        saveHistory: wantsHistorySaved(req.headers),
-      });
+      // The slot was taken above; store the question for signed-in users only (guests stay local).
+      if (verifiedUser) {
+        await recordQuery({
+          userId: verifiedUser.uid,
+          question: originalMessage,
+          language: effectiveLanguage,
+          engineProvenance: provenance,
+          status: 'completed',
+          responseSnippet: generalRes.directAnswer,
+          saveHistory: wantsHistorySaved(req.headers),
+        });
+        answerResult.userQuota = reservedQuota;
+      }
       reservation = null;
-      answerResult.userQuota = reservedQuota;
-      return NextResponse.json(answerResult, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+      guestReservation = null;
+      return respond(answerResult);
     }
 
     const request: AnswerRequest = {
@@ -627,20 +713,22 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 4. The slot was taken in step 2; store the question in the history.
-    await recordQuery({
-      userId: verifiedUser.uid,
-      question: request.originalMessage,
-      language: effectiveLanguage,
-      engineProvenance: workflowResult.engineProvenance,
-      status: workflowResult.status,
-      responseSnippet:
-        workflowResult.followUpResponse?.directAnswer ||
-        workflowResult.plainLanguageExplanation?.meaning ||
-        workflowResult.explanation?.[0]?.text ||
-        '',
-      saveHistory: wantsHistorySaved(req.headers),
-    });
+    // 4. The slot was taken in step 2; store the question in cloud history for signed-in users only.
+    if (verifiedUser) {
+      await recordQuery({
+        userId: verifiedUser.uid,
+        question: request.originalMessage,
+        language: effectiveLanguage,
+        engineProvenance: workflowResult.engineProvenance,
+        status: workflowResult.status,
+        responseSnippet:
+          workflowResult.followUpResponse?.directAnswer ||
+          workflowResult.plainLanguageExplanation?.meaning ||
+          workflowResult.explanation?.[0]?.text ||
+          '',
+        saveHistory: wantsHistorySaved(req.headers),
+      });
+    }
 
     // 3.5 Ensure contextual lawyer recommendations are preserved and attached
     if (workflowResult.followUpResponse?.recommendedLawyers) {
@@ -668,19 +756,22 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    workflowResult.userQuota = reservedQuota;
+    if (verifiedUser) {
+      workflowResult.userQuota = reservedQuota;
+    }
     reservation = null;
+    guestReservation = null;
 
-    return NextResponse.json(workflowResult, {
-      headers: {
-        'Cache-Control': 'no-store, max-age=0',
-      },
-    });
+    return respond(workflowResult);
   } catch (err) {
     logEvent('error', 'route_error', { route: 'answer', ...errorFields(err) });
     if (reservation?.status === 'reserved') {
       const refunded = await refundQuota(reservedFor, reservation.day).catch(() => false);
       logEvent('warn', 'quota_refund', { route: 'answer', ok: refunded });
+    }
+    if (guestReservation) {
+      await refundGuestQuota(guestReservation).catch(() => {});
+      logEvent('warn', 'guest_quota_refund', { route: 'answer' });
     }
     return NextResponse.json(
       { error: 'Internal server error processing legal request.' },

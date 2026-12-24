@@ -303,9 +303,13 @@ function quotaFrom(usedToday: number, limit: number): UserQuotaStatus {
  * then fails gives the slot back with refundQuota. Never fails open by itself: when D1 does not answer
  * it says 'unavailable'.
  */
-export async function reserveQuota(userId: string, dailyLimit = DEFAULT_DAILY_LIMIT): Promise<QuotaReservation> {
+export async function reserveQuota(
+  userId: string,
+  dailyLimit = DEFAULT_DAILY_LIMIT,
+  now?: Date
+): Promise<QuotaReservation> {
   const limit = dailyLimit;
-  const day = bangladeshDateString();
+  const day = bangladeshDateString(now);
   if (isSyntheticTestUid(userId)) {
     if (localUsed(userId, day) >= limit) return { status: 'exceeded', quota: quotaFrom(limit, limit) };
     addLocalUse(userId, day, 1);
@@ -330,7 +334,9 @@ export async function reserveQuota(userId: string, dailyLimit = DEFAULT_DAILY_LI
       if (!quota.canQuery || attempt > 0) return { status: 'exceeded', quota: quotaFrom(Math.max(used, limit), limit) };
       continue; // the day rolled over between the two statements: try once more
     }
-    if (!(await upsertD1User({ id: userId }))) return { status: 'unavailable' };
+    if (!(await upsertD1User({ id: userId, provider: userId.startsWith('guest:') ? 'guest' : undefined }))) {
+      return { status: 'unavailable' };
+    }
   }
   return { status: 'exceeded', quota: quotaFrom(limit, limit) };
 }

@@ -76,8 +76,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (currentUser) {
         setUser(currentUser);
         await syncUserToD1(currentUser);
-      } else if (process.env.NODE_ENV === 'development') {
-        // In local development, provide fallback test session so local testing is never blocked
+      } else if (
+        process.env.NODE_ENV === 'development' &&
+        process.env.NEXT_PUBLIC_DEV_AUTO_LOGIN === 'true'
+      ) {
+        // Opt-in local dev synthetic session; default is signed-out so localhost mirrors production guest flow.
         const devUser = {
           uid: 'test_uid_123',
           email: 'sakib@mylaws.bd',
@@ -158,9 +161,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const getIdToken = async (): Promise<string | null> => {
     if (!user) {
-      if (process.env.NODE_ENV === 'development') {
-        return 'test_dev_sakib_token';
-      }
       return null;
     }
     try {

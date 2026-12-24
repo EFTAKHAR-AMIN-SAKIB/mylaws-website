@@ -21,7 +21,10 @@ import {
   AlertCircle,
   RotateCcw,
 } from 'lucide-react';
-import { safeRedirectPath, savePendingQuestion } from '@/lib/pendingQuestion';
+import { readPendingQuestion, safeRedirectPath, savePendingQuestion } from '@/lib/pendingQuestion';
+import { authErrorCode, authErrorMessage, type AuthAction } from '@/lib/authErrors';
+import { urgentKind, type UrgentKind } from '@/lib/emergency';
+import { UrgentHelp } from '@/components/UrgentHelp';
 
 function LoginContent() {
   const { lang, t } = useApp();
@@ -41,7 +44,10 @@ function LoginContent() {
   // sends it after sign-in.
   const promptParam = searchParams.get('prompt');
   const redirectUrl = safeRedirectPath(searchParams.get('redirect'));
+  // An urgent question waiting for sign-in keeps its 999 guidance in view, above the form.
+  const [urgent, setUrgent] = useState<UrgentKind | null>(null);
   useEffect(() => {
+    setUrgent(urgentKind(promptParam || readPendingQuestion() || ''));
     if (!promptParam) return;
     savePendingQuestion(promptParam);
     const url = new URL(window.location.href);
@@ -70,6 +76,12 @@ function LoginContent() {
     }
   }, [user, authLoading, redirectUrl, router, searchParams]);
 
+  const showAuthError = (err: unknown, action: AuthAction) => {
+    console.warn('Sign-in failed:', authErrorCode(err));
+    const message = authErrorMessage(err, action);
+    setErrorMsg(t(message.bn, message.en));
+  };
+
   const handleGoogleSignIn = async () => {
     setErrorMsg(null);
     setSuccessMsg(null);
@@ -78,19 +90,7 @@ function LoginContent() {
       await signInWithGoogle();
       router.push(redirectUrl);
     } catch (err: any) {
-      console.error('Google sign in error:', err);
-      if (err.code === 'auth/popup-closed-by-user') {
-        setErrorMsg(t('লগইন উইন্ডো বন্ধ করা হয়েছে।', 'Sign-in popup was closed.'));
-      } else if (err.code === 'auth/unauthorized-domain') {
-        setErrorMsg(
-          t(
-            'Firebase ডোমেন অনুমোদিত নয়: অনুগ্রহ করে Firebase Console > Authentication > Settings > Authorized domains-এ "mylaws-bd.vercel.app" যুক্ত করুন।',
-            'Unauthorized domain: Please add "mylaws-bd.vercel.app" to Authorized Domains in Firebase Console > Authentication > Settings.'
-          )
-        );
-      } else {
-        setErrorMsg(err.message || t('গুগল লগইন ব্যর্থ হয়েছে।', 'Google sign-in failed.'));
-      }
+      showAuthError(err, 'google');
     } finally {
       setSubmitting(false);
     }
@@ -115,8 +115,8 @@ function LoginContent() {
             'Password reset link has been sent to your email. Check your inbox.'
           )
         );
-      } catch (err: any) {
-        setErrorMsg(err.message || t('রিসেট লিংক পাঠানো যায়নি।', 'Could not send reset link.'));
+      } catch (err) {
+        showAuthError(err, 'reset');
       } finally {
         setSubmitting(false);
       }
@@ -142,21 +142,7 @@ function LoginContent() {
       }
       router.push(redirectUrl);
     } catch (err: any) {
-      console.error('Email auth error:', err);
-      let msg = err.message || t('প্রক্রিয়া ব্যর্থ হয়েছে।', 'Authentication failed.');
-      if (err.code === 'auth/email-already-in-use') {
-        msg = t('এই ইমেইল ইতোমধ্যে ব্যবহৃত হয়েছে। দয়া করে লগইন করুন।', 'Email already in use. Please sign in instead.');
-      } else if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
-        msg = t('ভুল ইমেইল বা পাসওয়ার্ড।', 'Invalid email or password.');
-      } else if (err.code === 'auth/user-not-found') {
-        msg = t('কোনো অ্যাকাউন্ট পাওয়া যায়নি। দয়া করে নিবন্ধন করুন।', 'No account found. Please sign up.');
-      } else if (err.code === 'auth/unauthorized-domain') {
-        msg = t(
-          'Firebase ডোমেন অনুমোদিত নয়: অনুগ্রহ করে Firebase Console > Authentication > Settings > Authorized domains-এ "mylaws-bd.vercel.app" যুক্ত করুন।',
-          'Unauthorized domain: Please add "mylaws-bd.vercel.app" to Authorized Domains in Firebase Console > Authentication > Settings.'
-        );
-      }
-      setErrorMsg(msg);
+      showAuthError(err, mode === 'signup' ? 'signup' : 'login');
     } finally {
       setSubmitting(false);
     }
@@ -168,6 +154,11 @@ function LoginContent() {
 
       <main className="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8">
         <div className="w-full max-w-4xl animate-in fade-in zoom-in-[0.98] duration-300">
+          {urgent && (
+            <div className="mb-4">
+              <UrgentHelp kind={urgent} language={lang} />
+            </div>
+          )}
           
           {/* Main Authentic Architectural Split Card */}
           <div className="relative overflow-hidden rounded-[28px] border border-border-light bg-[#FAF7F0] shadow-[0_20px_50px_rgba(42,32,21,0.10)] transition-all">
@@ -228,7 +219,7 @@ function LoginContent() {
                   <div className="mb-6">
                     <h2 className="font-cinzel text-3xl font-bold tracking-tight text-[#231F1C]">
                       {mode === 'signup'
-                        ? t('নতুন একাউন্ট', 'Sign Up')
+                        ? t('নতুন অ্যাকাউন্ট', 'Sign Up')
                         : mode === 'forgot'
                         ? t('পাসওয়ার্ড রিসেট', 'Reset Password')
                         : t('লগইন', 'Login')}
@@ -238,7 +229,7 @@ function LoginContent() {
                         ? t('প্রতিদিন সর্বোচ্চ ৩০টি বিনামূল্যে এআই প্রশ্নের জন্য নিবন্ধন করুন', 'Register for up to 30 free AI questions a day')
                         : mode === 'forgot'
                         ? t('আপনার ইমেইলে পাসওয়ার্ড পরিবর্তনের লিংক পাঠানো হবে', 'We will send a reset link to your email')
-                        : t('আপনার একাউন্টে প্রবেশ করুন', 'Access your verified legal command center')}
+                        : t('আপনার অ্যাকাউন্টে ঢুকুন', 'Sign in to your account')}
                     </p>
                   </div>
 
@@ -312,7 +303,7 @@ function LoginContent() {
                                 setErrorMsg(null);
                                 setSuccessMsg(null);
                               }}
-                              className="text-xs font-hind text-secondary-light hover:text-accent-light transition-colors"
+                              className="tap-target text-xs font-hind text-secondary-light hover:text-accent-light transition-colors"
                             >
                               {t('পাসওয়ার্ড ভুলে গেছেন?', 'Forgot Password?')}
                             </button>
@@ -418,9 +409,9 @@ function LoginContent() {
                             setErrorMsg(null);
                             setSuccessMsg(null);
                           }}
-                          className="font-bold text-accent-light hover:underline ml-1"
+                          className="tap-target font-bold text-accent-light hover:underline ml-1"
                         >
-                          {t('নিবন্ধন করুন (Sign Up)', 'Sign Up')}
+                          {t('নিবন্ধন করুন', 'Sign Up')}
                         </button>
                       </p>
                     ) : mode === 'signup' ? (
@@ -433,9 +424,9 @@ function LoginContent() {
                             setErrorMsg(null);
                             setSuccessMsg(null);
                           }}
-                          className="font-bold text-accent-light hover:underline ml-1"
+                          className="tap-target font-bold text-accent-light hover:underline ml-1"
                         >
-                          {t('লগইন করুন (Log In)', 'Log In')}
+                          {t('লগইন করুন', 'Log In')}
                         </button>
                       </p>
                     ) : (
@@ -455,16 +446,16 @@ function LoginContent() {
                 </div>
 
                 {/* Right Side: Signature Welcome Showcase Panel */}
-                <div className="w-full md:w-[46%] p-6 sm:p-10 md:p-12 z-10 flex flex-col justify-between relative bg-gradient-to-br from-[#F5EDE0] to-[#EAE0CA] md:bg-transparent order-1 md:order-2 border-b md:border-b-0 border-[#DDD3C1]/60">
+                <div className="w-full md:w-[46%] px-6 py-4 sm:p-10 md:p-12 z-10 flex flex-col justify-between relative bg-gradient-to-br from-[#F5EDE0] to-[#EAE0CA] md:bg-transparent order-1 md:order-2 border-b md:border-b-0 border-[#DDD3C1]/60">
                   
                   {/* Top Big Heading matching the Reference Image */}
-                  <div className="space-y-1 pt-2">
-                    <h1 className="font-cinzel text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-wide text-[#231F1C] uppercase leading-tight">
-                      WELCOME TO <br />
+                  <div className="space-y-1 sm:pt-2">
+                    <h1 className="font-cinzel text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-wide text-[#231F1C] uppercase leading-tight">
+                      {t('স্বাগতম', 'WELCOME TO')} <br className="hidden sm:inline" />
                       <span className="text-[#8C653F]">MyLaws!</span>
                     </h1>
                     <p className="font-anek text-xs sm:text-sm font-semibold text-secondary-light pt-1">
-                      {t('গণপ্রজাতন্ত্রী বাংলাদেশ আইনি তথ্য ও প্রস্তুতি সহকারী', 'Bangladesh Legal Aid & Preparation Assistant')}
+                      {t('বাংলাদেশের আইন সহজ ভাষায়', 'The law of Bangladesh in plain words')}
                     </p>
                   </div>
 
@@ -485,11 +476,11 @@ function LoginContent() {
                   </div>
 
                   {/* Bottom Pitch matching the Reference Image */}
-                  <div className="pt-4 border-t border-border-light/60">
+                  <div className="hidden sm:block pt-4 border-t border-border-light/60">
                     <p className="font-hind text-xs sm:text-sm text-secondary-light leading-relaxed">
                       {t(
-                        'আপনার ডিজিটাল আইনি প্ল্যাটফর্মে প্রবেশ করুন। সাংবিধানিক অধিকার বুঝুন, সাধারণ ডায়েরি ও অভিযোগের খসড়া তৈরি করুন এবং যাচাইকৃত ধারার সমাধান পান।',
-                        'Log in to your citizen command center. Understand constitutional rights, prepare legal drafts, and track verified statutes in real-time.'
+                        'নিজের অধিকার বুঝুন, পরের ধাপ জানুন, আর জিডি বা অভিযোগের আবেদন তৈরি করুন।',
+                        'Understand your rights, see your next steps, and prepare a GD or complaint.'
                       )}
                     </p>
                   </div>

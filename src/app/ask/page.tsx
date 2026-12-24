@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback, Suspense } from 'react
 import Link from 'next/link';
 import Image from 'next/image';
 import { useSearchParams, useRouter } from 'next/navigation';
+import { timeLabel } from '@/lib/sectionLabel';
 import { useApp } from '@/components/AppContext';
 import { useAuth } from '@/components/AuthContext';
 import { Header } from '@/components/Header';
@@ -69,7 +70,6 @@ import {
   Scale,
   Phone,
   MapPin,
-  UserCheck,
   Copy,
   Check,
   Laptop,
@@ -86,6 +86,13 @@ import { answerTextClass } from '@/lib/answerTextClass';
 import { scrollBehavior } from '@/lib/motion';
 import { extractDraftFacts } from '@/lib/draftFactExtractor';
 import { clearPendingQuestion, readPendingQuestion, savePendingQuestion } from '@/lib/pendingQuestion';
+import { urgentKind, type UrgentKind } from '@/lib/emergency';
+import { UrgentHelp } from '@/components/UrgentHelp';
+import {
+  getOrCreateGuestDeviceId,
+  isGuestLimitReachedToday,
+  markGuestLimitReachedToday,
+} from '@/lib/guestDevice';
 
 export interface ChatTurn {
   id: string;
@@ -111,10 +118,10 @@ function AskContent() {
   const { user, loading: authLoading, quota, setQuota, openAuthModal, getIdToken } = useAuth();
   // Set when a question is asked before Firebase has said whether anyone is signed in.
   const askedWhileAuthLoadingRef = useRef(false);
-  const signInToAskMessage = () =>
+  const signInToContinueMessage = () =>
     t(
-      'উত্তর পেতে সাইন ইন করুন (ফ্রি, দিনে ৩০টি প্রশ্ন)। আপনার প্রশ্নটি রাখা আছে, সাইন ইন হলেই উত্তর আসবে।',
-      'Sign in to get your answer (free, 30 questions a day). Your question is kept and will be answered as soon as you sign in.'
+      'আরও প্রশ্ন জিজ্ঞাসা করতে অনুগ্রহ করে লগইন করুন বা একটি ফ্রি অ্যাকাউন্ট তৈরি করুন। সাইন ইন করার সাথে সাথেই আপনার প্রশ্নটির উত্তর দেওয়া হবে।',
+      'Please sign in or create a free account to continue asking questions. Your question is saved and will be answered right after you sign in.'
     );
   // null until SearchParamsBridge has read the URL; the URL effects below wait for it.
   const [searchParams, setSearchParams] = useState<URLSearchParams | null>(null);
@@ -150,6 +157,17 @@ function AskContent() {
   const [showConfirmWipe, setShowConfirmWipe] = useState(false);
   const [privacyMessage, setPrivacyMessage] = useState<string | null>(null);
   const [quotaModalOpen, setQuotaModalOpen] = useState(false);
+  // 999 or self-harm guidance for the last message. blocked: why it could not be answered now, said under the
+  // guidance instead of a sign-in or quota pop-up over it.
+  const [urgentHelp, setUrgentHelp] = useState<{
+    kind: UrgentKind;
+    language: 'bn' | 'en';
+    blocked?: AnswerResult['blockedReason'];
+  } | null>(null);
+  const urgentHelpRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (urgentHelp) urgentHelpRef.current?.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
+  }, [urgentHelp]);
 
   // Clarification answers keyed by fieldId
   const [clarificationAnswers, setClarificationAnswers] = useState<Record<string, string>>({});
@@ -672,6 +690,7 @@ function AskContent() {
     setInput('');
     setStatus('ready');
     setErrorMsg(null);
+    setUrgentHelp(null);
     setClarificationAnswers({});
     setHistoryOpen(false);
     clearActiveConversationSession();
@@ -699,20 +718,58 @@ function AskContent() {
     const questionToAsk = customMessage || input;
     if (!questionToAsk.trim()) return;
 
-    // Signing in is required. The question waits in this tab (not in the URL) and is sent right after
-    // sign-in; the sign-in box opens here, so the person never leaves the page.
-    const token = await getIdToken();
-    if (!token) {
+    // Danger and self-harm come before every other check: the guidance is on screen before we know whether this
+    // person is signed in, over a limit or online.
+    const urgent = urgentKind(questionToAsk);
+    const urgentLanguage = detectInputLanguage(questionToAsk, lang);
+    setUrgentHelp(urgent ? { kind: urgent, language: urgentLanguage } : null);
+    /** Keeps an urgent question that cannot be answered now, with the reason under the guidance and no pop-up. */
+    const holdUrgent = (blocked: AnswerResult['blockedReason']) => {
+      if (!urgent) return false;
+      if (blocked !== 'quota_exceeded' && blocked !== 'rate_limited') savePendingQuestion(questionToAsk);
+      setInput(questionToAsk.trim());
+      setUrgentHelp({ kind: urgent, language: urgentLanguage, blocked });
+      return true;
+    };
+
+    // Wait for Firebase to finish resolving whether the visitor is signed in so an already signed-in
+    // person arriving via /ask?prompt=... never gets routed through the guest path.
+    if (authLoading) {
       savePendingQuestion(questionToAsk);
       setInput(questionToAsk.trim());
-      if (authLoading) askedWhileAuthLoadingRef.current = true;
-      else openAuthModal('login', signInToAskMessage());
+      askedWhileAuthLoadingRef.current = true;
       return;
     }
 
-    // Check if user has already exceeded their daily limit
-    if (quota && quota.remaining <= 0) {
+    const token = user ? await getIdToken() : null;
+    if (user && !token) {
+      if (holdUrgent('session_expired')) return;
+      savePendingQuestion(questionToAsk);
+      setInput(questionToAsk.trim());
+      openAuthModal(
+        'login',
+        t(
+          'আপনার লগইন সেশনের মেয়াদ উত্তীর্ণ হয়েছে। দয়া করে আবার সাইন ইন করুন।',
+          'Your session has expired. Please sign in again.'
+        )
+      );
+      return;
+    }
+
+    // Signed-in daily quota check
+    if (user && quota && quota.remaining <= 0) {
+      if (holdUrgent('quota_exceeded')) return;
       setQuotaModalOpen(true);
+      return;
+    }
+
+    // Guest fast-path: if the server already gated this device today, open sign-in immediately
+    // without appending a flickering unanswered message bubble.
+    if (!user && isGuestLimitReachedToday()) {
+      if (holdUrgent('guest_limit')) return;
+      savePendingQuestion(questionToAsk);
+      setInput(questionToAsk.trim());
+      openAuthModal('login', signInToContinueMessage());
       return;
     }
 
@@ -781,14 +838,22 @@ function AskContent() {
         ...(options?.isClarificationSubmission ? { isClarificationSubmission: true } : {}),
       };
 
+      const requestHeaders: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      if (token) {
+        requestHeaders.Authorization = `Bearer ${token}`;
+        // Privacy setting (/privacy): when off, the question is counted for the daily limit but not stored.
+        if (!saveHistory) requestHeaders['x-mylaws-save-history'] = '0';
+      } else {
+        const deviceId = getOrCreateGuestDeviceId();
+        if (deviceId) requestHeaders['x-mylaws-device-id'] = deviceId;
+      }
+
       const res = await fetch('/api/answer', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          // Privacy setting (/privacy): when off, the question is counted for the daily limit but not stored.
-          ...(saveHistory ? {} : { 'x-mylaws-save-history': '0' }),
-        },
+        credentials: 'same-origin',
+        headers: requestHeaders,
         body: JSON.stringify(payload),
         signal: abortController.signal,
       });
@@ -799,41 +864,56 @@ function AskContent() {
       }
 
       if (res.status === 401) {
-        openAuthModal(
-          'login',
-          t(
-            'আপনার লগইন সেশনের মেয়াদ উত্তীর্ণ হয়েছে। দয়া করে আবার সাইন ইন করুন।',
-            'Your session has expired. Please sign in again.'
-          )
-        );
+        const errJson = await res.json().catch(() => ({}));
+        setChatTurns((prev) => prev.filter((turn) => turn.id !== userTurn.id));
+        savePendingQuestion(questionToAsk);
+        setInput(questionToAsk.trim());
+        // Only this device's own limit is remembered for the day, not a busy shared connection.
+        if (errJson.error === 'guest_limit_reached') markGuestLimitReachedToday();
+        if (holdUrgent(user ? 'session_expired' : 'guest_limit')) {
+          setStatus('ready');
+          return;
+        }
+        if (!user) {
+          openAuthModal('login', signInToContinueMessage());
+        } else {
+          openAuthModal(
+            'login',
+            t(
+              'আপনার লগইন সেশনের মেয়াদ উত্তীর্ণ হয়েছে। দয়া করে আবার সাইন ইন করুন।',
+              'Your session has expired. Please sign in again.'
+            )
+          );
+        }
         setStatus('ready');
         return;
       }
 
       if (res.status === 429) {
         const errJson = await res.json().catch(() => ({}));
+        const overQuota = errJson.error === 'quota_exceeded';
         const activeLimit = errJson.userQuota?.dailyLimit || quota?.dailyLimit || 30;
-        const formattedLimit = `${activeLimit}`;
-        const quotaError =
-          errJson.message ||
-          t(
-            `আজকের দৈনিক প্রশ্ন কোটা (${formattedLimit}টি) শেষ হয়েছে। দয়া করে আগামীকাল আবার চেষ্টা করুন।`,
-            `Daily query limit of ${formattedLimit} reached. Please check back tomorrow.`
+        if (overQuota) {
+          setQuota(
+            errJson.userQuota || { dailyLimit: activeLimit, usedToday: activeLimit, remaining: 0, canQuery: false }
           );
-        setErrorMsg(quotaError);
-        if (errJson.userQuota) {
-          setQuota(errJson.userQuota);
-        } else {
-          setQuota({
-            dailyLimit: activeLimit,
-            usedToday: activeLimit,
-            remaining: 0,
-            canQuery: false,
-          });
         }
-
-        // Open the dedicated Quota Exceeded Modal
-        setQuotaModalOpen(true);
+        if (holdUrgent(overQuota ? 'quota_exceeded' : 'rate_limited')) {
+          setChatTurns((prev) => prev.filter((turn) => turn.id !== userTurn.id));
+          setStatus('ready');
+          return;
+        }
+        const quotaError = overQuota
+          ? t(
+              `আজকের ${num(String(activeLimit))}টি প্রশ্ন শেষ হয়েছে। রাত ১২টার পর আবার প্রশ্ন করতে পারবেন।`,
+              `You have used today’s ${activeLimit} questions. You can ask again after midnight.`
+            )
+          : t(
+              'অল্প সময়ে অনেক প্রশ্ন এসেছে। একটু পরে আবার চেষ্টা করুন।',
+              'Too many questions in a short time. Please wait a little and try again.'
+            );
+        setErrorMsg(quotaError);
+        if (overQuota) setQuotaModalOpen(true);
 
         const assistantErrorTurn: ChatTurn = {
           id: `assistant-err-${currentRequestId}`,
@@ -854,8 +934,16 @@ function AskContent() {
 
       const data: AnswerResult = await res.json();
 
+      // The server refused an urgent message but sent its guidance: same as a refusal, under the panel.
+      if (data.emergencyOnly && holdUrgent(data.blockedReason)) {
+        if (data.blockedReason === 'guest_limit') markGuestLimitReachedToday();
+        setChatTurns((prev) => prev.filter((turn) => turn.id !== userTurn.id));
+        setStatus('ready');
+        return;
+      }
+
       if (activeRequestIdRef.current === currentRequestId) {
-        if (data.userQuota) {
+        if (user && data.userQuota) {
           setQuota(data.userQuota);
         }
 
@@ -960,28 +1048,39 @@ function AskContent() {
   // Reference to prevent duplicate URL triggers
   const hasHandledUrlRef = useRef<string | null>(null);
 
-  // Persist conversation turns to localStorage whenever they update
+  // Persist conversation turns to localStorage once confirmed (never persist an unconfirmed
+  // optimistic turn that might be gated by 401 before an answer arrives).
   useEffect(() => {
+    if (status === 'submitted') return;
     if (chatTurns.length > 0 && !chatTurns[0]?.id?.startsWith('turn-demo-')) {
       saveConversation(chatTurns);
     }
-  }, [chatTurns]);
+  }, [chatTurns, status]);
 
-  // A question kept from before sign-in: send it once the person is signed in, or ask them to sign in.
+  // A question kept from before sign-in (or while auth was loading): send it as soon as auth settles.
   useEffect(() => {
     if (authLoading) return;
     const pending = readPendingQuestion();
-    if (!pending) return;
+    if (!pending) {
+      askedWhileAuthLoadingRef.current = false;
+      return;
+    }
+    const wasWaitingOnAuth = askedWhileAuthLoadingRef.current;
+    askedWhileAuthLoadingRef.current = false;
     if (user) {
       clearPendingQuestion();
       handleAsk(pending);
+    } else if (wasWaitingOnAuth) {
+      // Guest arrived via /ask?prompt=... while Firebase was loading: ask immediately as a guest.
+      clearPendingQuestion();
+      handleAsk(pending);
     } else {
-      // Signed out: the question goes back in the box. The sign-in box opens only for a question asked
-      // on this visit, not every time the page is reloaded.
+      // Signed out after previously hitting the guest cap: keep the question in the box without
+      // auto-opening the modal on page reload.
       setInput(pending);
-      if (askedWhileAuthLoadingRef.current) openAuthModal('login', signInToAskMessage());
+      const kind = urgentKind(pending);
+      if (kind) setUrgentHelp({ kind, language: detectInputLanguage(pending, lang), blocked: 'guest_limit' });
     }
-    askedWhileAuthLoadingRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading, user]);
 
@@ -1052,9 +1151,55 @@ function AskContent() {
   const latestResult = [...chatTurns].reverse().find((t) => t.result)?.result;
   const dailyLimit = quota?.dailyLimit || 30;
   const remainingQuestions = quota ? quota.remaining : dailyLimit;
-  const formattedRemaining = `${remainingQuestions}`;
-  const formattedDailyLimit = `${dailyLimit}`;
+  const formattedRemaining = num(String(remainingQuestions));
+  const formattedDailyLimit = num(String(dailyLimit));
   const isChatMode = chatTurns.length > 0;
+
+  const needsSignIn =
+    !!urgentHelp?.blocked && urgentHelp.blocked !== 'quota_exceeded' && urgentHelp.blocked !== 'rate_limited';
+  const urgentPanel = urgentHelp && (
+    <div ref={urgentHelpRef} className="w-full mb-4">
+      <UrgentHelp kind={urgentHelp.kind} language={urgentHelp.language}>
+        {urgentHelp.blocked ? (
+          <>
+            <p>
+              {urgentHelp.blocked === 'quota_exceeded'
+                ? t(
+                    'আজকের প্রশ্ন শেষ হয়েছে, তাই আইনি উত্তর এখন দেওয়া যাচ্ছে না। রাত ১২টার পর আবার প্রশ্ন করতে পারবেন।',
+                    'You have used today’s questions, so we cannot give the legal answer now. You can ask again after midnight.'
+                  )
+                : urgentHelp.blocked === 'rate_limited'
+                  ? t(
+                      'আইনি উত্তরের জন্য একটু পরে আবার পাঠান। আপনার লেখাটি বাক্সে রাখা আছে।',
+                      'For the legal answer, send it again in a little while. Your message is still in the box.'
+                    )
+                  : t(
+                      'আইনি উত্তরের জন্য লগইন করুন। আপনার লেখাটি রাখা আছে।',
+                      'Sign in to get the legal answer. Your message is kept.'
+                    )}
+            </p>
+            {urgentHelp.blocked === 'session_expired' ? (
+              // The sign-in window repeats the guidance above its form (AuthModal).
+              <button
+                type="button"
+                onClick={() => openAuthModal('login')}
+                className="mt-2 inline-flex min-h-[44px] items-center rounded-xl border border-red-900/40 bg-white px-4 py-2 font-semibold hover:bg-red-100 cursor-pointer"
+              >
+                {t('আবার লগইন করুন', 'Sign in again')}
+              </button>
+            ) : needsSignIn && (
+              <Link
+                href="/login?redirect=/ask"
+                className="mt-2 inline-flex min-h-[44px] items-center rounded-xl border border-red-900/40 bg-white px-4 py-2 font-semibold hover:bg-red-100"
+              >
+                {t('লগইন করুন', 'Sign in')}
+              </Link>
+            )}
+          </>
+        ) : null}
+      </UrgentHelp>
+    </div>
+  );
 
   return (
     <div className="flex-1 flex flex-col bg-bg-light text-primary-light font-sans transition-colors duration-200">
@@ -1063,7 +1208,7 @@ function AskContent() {
       </Suspense>
       <Header />
 
-      <main className={`flex-1 w-full mx-auto px-3 sm:px-4 ${isChatMode ? 'max-w-3xl py-2 sm:py-4 pb-52 sm:pb-52' : 'max-w-4xl py-2 md:py-6 flex flex-col justify-between md:justify-center h-[calc(100dvh-12rem)] md:h-auto'}`}>
+      <main className={`flex-1 w-full mx-auto px-3 sm:px-4 ${isChatMode ? 'max-w-3xl py-2 sm:py-4 pb-52 sm:pb-52' : 'max-w-4xl py-2 md:py-6 flex flex-col justify-between md:justify-center md:h-auto' + (urgentHelp ? '' : ' h-[calc(100dvh-12rem)]')}`}>
 
         {/* ============================================================
             INITIAL COMPOSER HERO (Claude Style - Shown only before conversation starts)
@@ -1085,27 +1230,7 @@ function AskContent() {
 
             {/* Asking Chat Box (Down on mobile like Claude, centered on desktop - unified in one div) */}
             <div className="w-full pb-2 lg:pb-0">
-              {/* Signing in is required to ask: say so before the person types, not after. */}
-              {!authLoading && !user && (
-                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-accent-light/25 bg-accent-light/5 px-3.5 py-2.5 text-xs font-hind text-primary-light" data-testid="ask-signin-notice">
-                  <span className="flex items-center gap-2 min-w-0">
-                    <UserCheck className="h-4 w-4 text-accent-light shrink-0" aria-hidden="true" />
-                    <span>
-                      {t(
-                        'প্রশ্ন করতে একটি ফ্রি অ্যাকাউন্ট লাগে। লিখে পাঠান, সাইন ইন করলেই উত্তর আসবে।',
-                        'You need a free account to ask. Type your question; it is answered as soon as you sign in.'
-                      )}
-                    </span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => openAuthModal('login')}
-                    className="tap-target shrink-0 rounded-lg bg-black px-3 py-1.5 text-xs font-semibold text-white hover:bg-zinc-800 cursor-pointer"
-                  >
-                    {t('সাইন ইন', 'Sign in')}
-                  </button>
-                </div>
-              )}
+              {urgentPanel}
               <div data-testid="ask-composer" className={`composer-card w-full rounded-2xl sm:rounded-3xl border border-border-light bg-surface-cardLight p-3.5 sm:p-4 ${composerFlash ? 'composer-filled' : ''}`}>
                 <textarea
                   id="top-legal-input"
@@ -1174,7 +1299,7 @@ function AskContent() {
 
               <p className="hidden md:block mt-8 text-center text-[11px] text-secondary-light/60 font-hind">
                 {t(
-                  'MyLaws সরকারি গেজেট ও সংবিধিবদ্ধ আইন বিশ্লেষণ করে। আদালত বা আনুষ্ঠানিক ওকালতির জন্য মূল গেজেট যাচাই করুন।',
+                  'উত্তরগুলো সরকারি আইনের পাঠ থেকে তৈরি। আদালতে ব্যবহারের আগে মূল আইন মিলিয়ে নিন।',
                   'MyLaws analyzes official statutory gazettes. Verify official legal gazettes for formal court proceedings.'
                 )}
               </p>
@@ -1207,14 +1332,14 @@ function AskContent() {
                   <div className="flex items-start justify-end gap-3 max-w-2xl ml-auto animate-message-in">
                     <div className="space-y-1.5 text-right">
                       <div className="flex items-center justify-end gap-2 text-xs text-secondary-light font-hind">
-                        <span>{new Date(turn.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-                        <span className="font-semibold text-primary-light">{user?.displayName || t('আপনি', 'You')}</span>
+                        <span>{timeLabel(turn.timestamp, lang)}</span>
+                        <span className="hidden sm:inline font-semibold text-primary-light">{user?.displayName || t('আপনি', 'You')}</span>
                       </div>
                       <div className="p-4 sm:p-5 rounded-2xl rounded-tr-xs bg-accent-light font-hind text-[15px] sm:text-base text-white shadow-sm leading-relaxed text-left whitespace-pre-wrap transition-transform duration-200 hover:scale-[1.005]">
                         {turn.content}
                       </div>
                     </div>
-                    <div className="h-8 w-8 rounded-full bg-accent-light/20 border border-accent-light/40 flex items-center justify-center shrink-0 mt-4 text-accent-light shadow-2xs">
+                    <div className="hidden sm:flex h-8 w-8 rounded-full bg-accent-light/20 border border-accent-light/40 items-center justify-center shrink-0 mt-4 text-accent-light shadow-2xs">
                       <User className="h-4 w-4" />
                     </div>
                   </div>
@@ -1241,10 +1366,10 @@ function AskContent() {
                         </div>
                         <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 min-w-0">
                           <span className="font-cinzel text-xs font-bold text-primary-light tracking-wide truncate">
-                            {t('MyLaws আইনি সহকারী', 'MyLaws Legal Assistant')}
+                            {t('MyLaws সহকারী', 'MyLaws Legal Assistant')}
                           </span>
                           <span className="text-xs text-secondary-light font-hind whitespace-nowrap shrink-0">
-                            {new Date(turn.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            {timeLabel(turn.timestamp, lang)}
                           </span>
                         </div>
                       </div>
@@ -1274,7 +1399,7 @@ function AskContent() {
                                 type="button"
                                 onClick={() => handleToggleTranslate(turn.id, turn.result!)}
                                 disabled={transState?.isLoading}
-                                className={`h-7 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-lg text-xs font-hind font-semibold border transition-all active:scale-95 cursor-pointer shadow-2xs ${
+                                className={`tap-target h-7 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-lg text-xs font-hind font-semibold border transition-all active:scale-95 cursor-pointer shadow-2xs ${
                                   transState?.isTranslated
                                     ? 'border-black bg-black text-white font-bold ring-2 ring-black/10 shadow-xs'
                                     : 'border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-900 hover:text-white hover:border-zinc-900'
@@ -1327,7 +1452,7 @@ function AskContent() {
                               const copyText = rawCopy.replace(/\*\*/g, '').trim();
                               handleCopyTurn(turn.id, copyText);
                             }}
-                            className={`h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-hind border transition-all active:scale-95 cursor-pointer shadow-2xs ${
+                            className={`tap-target h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-hind border transition-all active:scale-95 cursor-pointer shadow-2xs ${
                               copiedTurnId === turn.id
                                 ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 font-bold'
                                 : 'border-zinc-200 bg-white text-zinc-700 hover:text-black hover:border-zinc-400'
@@ -1382,7 +1507,7 @@ function AskContent() {
                                   {turn.result.isGreeting
                                     ? t('আপনার আইনি সহকারী সেবায় প্রস্তুত', 'Your legal assistant is ready to help')
                                     : turn.result.isCapability
-                                    ? t('যাচাইকৃত আইন, অ্যাকশন চেকলিস্ট ও ড্রাফট সেবা', 'Verified law, action checklists, and legal drafts')
+                                    ? t('আইন, করণীয় ও আবেদনের খসড়া', 'Verified law, action checklists, and legal drafts')
                                     : turn.result.isOutOfScope
                                     ? t('সহায়তামূলক উত্তর ও আইনি সেবা সংযোগ', 'Helpful response and legal guidance connection')
                                     : t('সংক্ষিপ্ত ও কার্যকর আইনি ব্যাখ্যা', 'Focused answer based on your inquiry')}
@@ -1417,7 +1542,7 @@ function AskContent() {
                               ) : (
                                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
                                   <BookmarkCheck className="h-3 w-3" />
-                                  <span>{t('যাচাইকৃত সংবিধিবদ্ধ উত্তর', 'Verified statutory guidance')}</span>
+                                  <span>{t('আইনের সাথে মেলানো উত্তর', 'Verified statutory guidance')}</span>
                                 </span>
                               )}
                             </div>
@@ -1547,7 +1672,7 @@ function AskContent() {
                               <div className="pt-2 flex flex-wrap items-center gap-2 border-t border-border-light/60">
                                 <span className="text-xs font-hind text-secondary-light flex items-center gap-1">
                                   <BookOpen className="h-3 w-3" />
-                                  {t('সংশ্লিষ্ট সংবিধিবদ্ধ বিধান:', 'Cited Statutory Provisions:')}
+                                  {t('যে আইন থেকে নেওয়া:', 'Cited Statutory Provisions:')}
                                 </span>
                                 {turn.result.followUpResponse.sourceIds.map((sid) => (
                                   <button
@@ -1574,7 +1699,7 @@ function AskContent() {
                                   onClick={() => handleGoToDraft(turn.result!.draftOffer!.documentType, turn.result)}
                                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent-light text-white text-xs font-cinzel font-bold tracking-wider hover:opacity-90 transition-all cursor-pointer shadow"
                                 >
-                                  <span>{t('আনুষ্ঠানিক খসড়া তৈরি করুন', 'PREPARE FORMAL DRAFT')}</span>
+                                  <span>{t('আবেদন তৈরি করুন', 'PREPARE FORMAL DRAFT')}</span>
                                   <ArrowRight className="h-3.5 w-3.5" />
                                 </button>
                               </div>
@@ -1668,7 +1793,7 @@ function AskContent() {
                           {/* Top Meta Bar: Issue & Provenance */}
                           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-light/60 pb-3.5">
                             <div className="flex items-center gap-2.5">
-                              <span className="p-1 rounded-lg bg-accent-light/10 text-accent-light flex items-center justify-center w-7 h-7 shrink-0">
+                              <span className="hidden sm:flex p-1 rounded-lg bg-accent-light/10 text-accent-light items-center justify-center w-7 h-7 shrink-0">
                                 <Image
                                   src="/images/mylaws-assistant-avatar.png"
                                   alt=""
@@ -1708,7 +1833,7 @@ function AskContent() {
                               ) : (
                                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
                                   <BookmarkCheck className="h-3 w-3" />
-                                  <span>{t('যাচাইকৃত সংবিধিবদ্ধ নির্দেশিকা', 'Verified statutory guidance')}</span>
+                                  <span>{t('আইনের সাথে মেলানো উত্তর', 'Verified statutory guidance')}</span>
                                 </span>
                               )}
                             </div>
@@ -1968,7 +2093,7 @@ function AskContent() {
                                     onClick={() => handleGoToDraft(offer.documentType, turn.result)}
                                     className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-accent-light text-white text-xs sm:text-sm font-cinzel font-bold tracking-wider hover:opacity-90 transition-all cursor-pointer shadow hover:shadow-md active-press"
                                   >
-                                    <span>{t('আনুষ্ঠানিক খসড়া তৈরি করুন', 'PREPARE A FORMAL DRAFT')}</span>
+                                    <span>{t('আবেদন তৈরি করুন', 'PREPARE A FORMAL DRAFT')}</span>
                                     <ArrowRight className="h-4 w-4" />
                                   </button>
                                 </div>
@@ -2073,6 +2198,8 @@ function AskContent() {
               </div>
             ))}
 
+            {urgentPanel}
+
             {/* In-flight Animated Multi-Stage Legal Reasoning Indicator */}
             {(status === 'submitted' || status === 'finding_sources') && (
               <LegalReasoningIndicator />
@@ -2099,7 +2226,7 @@ function AskContent() {
                   type="button"
                   onClick={handleClearCase}
                   data-testid="dock-new-chat"
-                  className="h-9 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full w-9 sm:w-auto sm:pl-2.5 sm:pr-3.5 bg-zinc-100 hover:bg-zinc-900 text-zinc-700 hover:text-white border border-zinc-200/80 hover:border-zinc-900 transition-all active:scale-95 cursor-pointer shadow-2xs group"
+                  className="tap-target h-9 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full w-9 sm:w-auto sm:pl-2.5 sm:pr-3.5 bg-zinc-100 hover:bg-zinc-900 text-zinc-700 hover:text-white border border-zinc-200/80 hover:border-zinc-900 transition-all active:scale-95 cursor-pointer shadow-2xs group"
                   title={t('এই আলোচনা বন্ধ করে নতুন চ্যাট শুরু করুন', 'Close this conversation and start a new chat')}
                   aria-label={t('নতুন চ্যাট শুরু করুন', 'Start a new chat')}
                 >
@@ -2125,7 +2252,7 @@ function AskContent() {
                     }}
                     placeholder={t(
                       'অনুসরণমূলক প্রশ্ন বা তথ্য লিখুন...',
-                      'Write a follow-up question or inquiry...'
+                      'Ask a follow-up question...'
                     )}
                     className="w-full resize-none border-none bg-transparent px-2.5 py-1.5 text-base sm:text-sm text-primary-light placeholder:text-secondary-light/80 focus:outline-none min-h-[38px] max-h-[140px] leading-relaxed"
                   />
@@ -2142,7 +2269,7 @@ function AskContent() {
                       : 'send-ready bg-black text-white hover:bg-zinc-800 shadow-md hover:shadow-lg active:scale-95 cursor-pointer'
                   }`}
                   title={t('পাঠান', 'Send')}
-                  aria-label="Send message"
+                  aria-label={t('প্রশ্ন পাঠান', 'Send message')}
                 >
                   {status === 'submitted' || status === 'finding_sources' ? (
                     <Loader2 className="h-4 w-4 animate-spin text-zinc-500" />
@@ -2157,38 +2284,33 @@ function AskContent() {
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={handleClearCase}
-                    className="sm:hidden inline-flex items-center gap-1 font-hind text-zinc-500 hover:text-black transition-colors cursor-pointer text-xs"
-                  >
-                    <Plus className="h-3 w-3" />
-                    <span>{t('নতুন চ্যাট', 'New chat')}</span>
-                  </button>
-                  <span className="sm:hidden text-border-light/60">•</span>
-                  <button
-                    type="button"
                     onClick={fetchHistory}
-                    className="inline-flex items-center gap-1 font-hind text-zinc-500 hover:text-black transition-colors cursor-pointer text-xs group"
+                    className="tap-target inline-flex items-center gap-1 font-hind text-zinc-500 hover:text-black transition-colors cursor-pointer text-xs group"
                   >
                     <History className="h-3 w-3 text-zinc-500 group-hover:text-black" />
                     <span>{t('ইতিহাস', 'History')}</span>
                   </button>
-                  <span className="text-border-light/60">•</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (remainingQuestions <= 0) {
-                        setQuotaModalOpen(true);
-                      }
-                    }}
-                    className={`font-hind text-xs sm:text-xs transition-colors ${
-                      remainingQuestions <= 0
-                        ? 'text-amber-600 dark:text-amber-400 font-bold hover:underline cursor-pointer'
-                        : 'text-secondary-light/80'
-                    }`}
-                    title={remainingQuestions <= 0 ? t('কোটার বিস্তারিত দেখুন', 'View quota details') : undefined}
-                  >
-                    {t(`কোটা: ${formattedRemaining}/${formattedDailyLimit}`, `Quota: ${formattedRemaining}/${formattedDailyLimit} left`)}
-                  </button>
+                  {user && (
+                    <>
+                      <span className="text-border-light/60">•</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (remainingQuestions <= 0) {
+                            setQuotaModalOpen(true);
+                          }
+                        }}
+                        className={`font-hind text-xs sm:text-xs transition-colors ${
+                          remainingQuestions <= 0
+                            ? 'text-amber-600 dark:text-amber-400 font-bold hover:underline cursor-pointer'
+                            : 'text-secondary-light/80'
+                        }`}
+                        title={remainingQuestions <= 0 ? t('বিস্তারিত দেখুন', 'View quota details') : undefined}
+                      >
+                        {t(`আজ বাকি ${formattedRemaining}/${formattedDailyLimit}`, `Quota: ${formattedRemaining}/${formattedDailyLimit} left`)}
+                      </button>
+                    </>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -2202,7 +2324,7 @@ function AskContent() {
             {/* Discreet Disclaimer below dock (Desktop only) */}
             <p className="text-center text-xs sm:text-xs text-secondary-light/80 font-hind mt-1.5 hidden md:block">
               {t(
-                'MyLaws সরকারি গেজেট ও সংবিধিবদ্ধ আইন বিশ্লেষণ করে। আদালত বা আনুষ্ঠানিক ওকালতির জন্য মূল গেজেট যাচাই করুন।',
+                'উত্তরগুলো সরকারি আইনের পাঠ থেকে তৈরি। আদালতে ব্যবহারের আগে মূল আইন মিলিয়ে নিন।',
                 'MyLaws analyzes official statutory gazettes. Verify official legal gazettes for formal court proceedings.'
               )}
             </p>
@@ -2215,7 +2337,7 @@ function AskContent() {
         <button
           type="button"
           onClick={scrollToBottom}
-          className="fixed bottom-28 sm:bottom-36 left-1/2 -translate-x-1/2 z-40 p-2.5 rounded-full bg-surface-cardLight/95 backdrop-blur-md border border-border-light shadow-lg hover:bg-surface-light hover:border-accent-light text-primary-light active-press transition-all cursor-pointer animate-in fade-in zoom-in-95 duration-150"
+          className="fixed bottom-[calc(11rem+env(safe-area-inset-bottom,0px))] lg:bottom-36 left-1/2 -translate-x-1/2 z-40 p-2.5 rounded-full bg-surface-cardLight/95 backdrop-blur-md border border-border-light shadow-lg hover:bg-surface-light hover:border-accent-light text-primary-light active-press transition-all cursor-pointer animate-in fade-in zoom-in-95 duration-150"
           title={t('নিচে যান', 'Scroll to bottom')}
         >
           <ChevronDown className="h-4 w-4 text-accent-light" />
@@ -2262,7 +2384,7 @@ function AskContent() {
                     setSelectedIds([]);
                   }}
                   className="rounded-lg p-1.5 text-secondary-light hover:text-black hover:bg-zinc-200/60 transition-colors cursor-pointer"
-                  aria-label="Close History"
+                  aria-label={t('ইতিহাস বন্ধ করুন', 'Close History')}
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -2291,9 +2413,9 @@ function AskContent() {
                   }`}
                 >
                   <Laptop className="h-3.5 w-3.5 text-zinc-700" />
-                  <span>{t('এই ডিভাইসে সংরক্ষিত', 'Locally Saved')}</span>
+                  <span>{t('এই ডিভাইসে রাখা', 'Locally Saved')}</span>
                   <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-zinc-100 text-zinc-800 font-bold">
-                    {localConversations.length}
+                    {num(String(localConversations.length))}
                   </span>
                 </button>
 
@@ -2303,7 +2425,7 @@ function AskContent() {
                     setHistoryTab('cloud');
                     setSelectedIds([]);
                     if (!user) {
-                      openAuthModal('login', t('ক্লাউড ইতিহাস দেখতে সাইন ইন করুন।', 'Please sign in to access Cloudflare D1 history.'));
+                      openAuthModal('login', t('ক্লাউড ইতিহাস দেখতে সাইন ইন করুন।', 'Please sign in to see the history kept in your account.'));
                     }
                   }}
                   className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold font-hind transition-all cursor-pointer ${
@@ -2313,10 +2435,10 @@ function AskContent() {
                   }`}
                 >
                   <Cloud className="h-3.5 w-3.5 text-zinc-700" />
-                  <span>{t('ক্লাউড সিঙ্ক', 'Cloud Sync')}</span>
+                  <span>{t('অ্যাকাউন্টে রাখা', 'Cloud Sync')}</span>
                   {historyItems.length > 0 && (
                     <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-zinc-100 text-zinc-800 font-bold">
-                      {historyItems.length}
+                      {num(String(historyItems.length))}
                     </span>
                   )}
                 </button>
@@ -2359,7 +2481,7 @@ function AskContent() {
                         ) : (
                           <Trash2 className="h-3.5 w-3.5" />
                         )}
-                        <span>{t(`মুছুন (${selectedIds.length})`, `Delete (${selectedIds.length})`)}</span>
+                        <span>{t(`মুছুন (${num(String(selectedIds.length))})`, `Delete (${selectedIds.length})`)}</span>
                       </button>
 
                       <button
@@ -2414,7 +2536,7 @@ function AskContent() {
                       </p>
                       <p className="text-xs text-secondary-light max-w-xs leading-relaxed font-hind">
                         {t(
-                          'আপনার সকল আইনি অনুসন্ধান ও ফলো-আপ এই ব্রাউজারে সম্পূর্ণ ব্যক্তিগতভাবে সংরক্ষিত থাকে।',
+                          'আপনার প্রশ্ন ও উত্তর শুধু এই ব্রাউজারে থাকে।',
                           'Your inquiries and follow-ups are automatically saved privately in this browser.'
                         )}
                       </p>
@@ -2468,19 +2590,11 @@ function AskContent() {
                               <div className="flex items-center gap-1.5 text-secondary-light font-hind">
                                 <Clock className="h-3 w-3 text-zinc-500" />
                                 <span>
-                                  {new Date(conv.updatedAt || conv.createdAt).toLocaleDateString(
-                                    lang === 'bn' ? 'bn-BD' : 'en-US',
-                                    {
-                                      month: 'short',
-                                      day: 'numeric',
-                                      hour: '2-digit',
-                                      minute: '2-digit',
-                                    }
-                                  )}
+                                  {`${new Date(conv.updatedAt || conv.createdAt).toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-US', { month: 'short', day: 'numeric' })}, ${timeLabel(conv.updatedAt || conv.createdAt, lang)}`}
                                 </span>
                                 <span>•</span>
                                 <span className="font-mono text-xs">
-                                  {conv.turns.length} {t('বার্তা', 'msgs')}
+                                  {t(`${num(String(conv.turns.length))}টি বার্তা`, `${conv.turns.length} msgs`)}
                                 </span>
                               </div>
                             </div>
@@ -2496,8 +2610,8 @@ function AskContent() {
                                   type="button"
                                   onClick={() => handleDeleteSingle(conv.id)}
                                   className="p-1 rounded text-secondary-light/60 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
-                                  title={t('স্থানীয় ও ক্লাউড উভয় স্থান থেকে মুছুন', 'Delete from both local and cloud')}
-                                  aria-label="Delete conversation"
+                                  title={t('এই ডিভাইস ও অ্যাকাউন্ট থেকে মুছুন', 'Delete from both local and cloud')}
+                                  aria-label={t('আলোচনা মুছুন', 'Delete conversation')}
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </button>
@@ -2601,12 +2715,7 @@ function AskContent() {
                               )}
                               <span className="flex items-center gap-1">
                                 <Clock className="h-3 w-3 text-accent-light" />
-                                {new Date(item.createdAt).toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-US', {
-                                  month: 'short',
-                                  day: 'numeric',
-                                  hour: '2-digit',
-                                  minute: '2-digit',
-                                })}
+                                {`${new Date(item.createdAt).toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-US', { month: 'short', day: 'numeric' })}, ${timeLabel(item.createdAt, lang)}`}
                               </span>
                             </div>
 
@@ -2656,7 +2765,7 @@ function AskContent() {
               </button>
 
               <span className="text-xs text-secondary-light/80 font-mono">
-                {localConversations.length} {t('টি সংরক্ষিত', 'saved locally')}
+                {t(`${num(String(localConversations.length))}টি রাখা আছে`, `${localConversations.length} saved locally`)}
               </span>
             </div>
           </div>
@@ -2688,7 +2797,7 @@ function AskContent() {
 
             <p className="text-xs text-secondary-light/90 leading-relaxed font-hind bg-zinc-50 p-3 rounded-xl border border-zinc-200/60">
               {t(
-                'আপনার পূর্ববর্তী সকল আইনি প্রশ্ন, খসড়া এবং চ্যাট হিস্ট্রি এই ব্রাউজার ও ক্লাউড অ্যাকাউন্ট থেকে সম্পূর্ণভাবে মুছে ফেলা হবে। এই সিদ্ধান্ত অপরিবর্তনযোগ্য।',
+                'আপনার আগের সব প্রশ্ন ও আলোচনা এই ব্রাউজার ও আপনার অ্যাকাউন্ট থেকে মুছে যাবে। পরে আর ফেরানো যাবে না।',
                 'All your legal questions, generated drafts, and conversation threads will be permanently wiped from both local storage and cloud database. This cannot be undone.'
               )}
             </p>

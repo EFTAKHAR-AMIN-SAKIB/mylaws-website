@@ -66,7 +66,12 @@ async function call(body: Record<string, unknown>, headers: Record<string, strin
   const res = await POST(
     new NextRequest('http://localhost:3000/api/answer', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer contract-user-token', ...headers },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Client-Platform': 'flutter-android',
+        Authorization: 'Bearer contract-user-token',
+        ...headers,
+      },
       body: JSON.stringify({ requestId: 'contract_req', ...body }),
     })
   );

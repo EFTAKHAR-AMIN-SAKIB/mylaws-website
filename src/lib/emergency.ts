@@ -30,11 +30,34 @@ export function isSelfHarmRisk(text: string): boolean {
   return SELF_HARM.test(text.normalize('NFC'));
 }
 
+export type UrgentKind = 'self_harm' | 'danger';
+
+/** What kind of urgent help a message calls for, or null. Self-harm first: its wording is the more careful one. */
+export function urgentKind(text: string): UrgentKind | null {
+  if (isSelfHarmRisk(text)) return 'self_harm';
+  return isImmediateDanger(text) ? 'danger' : null;
+}
+
 /** Opening words for a person who may be thinking of self-harm: care first, then 999, then the law. */
 export function selfHarmNotice(language: 'en' | 'bn'): string {
   return language === 'bn'
-    ? 'আপনি যা বলছেন তা শুনে খুব খারাপ লাগছে। আপনি যদি নিজের ক্ষতি করার কথা ভাবছেন বা এই মুহূর্তে বিপদে থাকেন, এখনই ৯৯৯ নম্বরে ফোন করুন, অথবা কাছের কোনো বিশ্বস্ত মানুষকে এখনই পাশে থাকতে বলুন। আপনি একা নন। আপনার সমস্যার আইনি প্রতিকারও আছে, নিচে ধাপে ধাপে দেওয়া হলো।'
-    : "I'm really sorry you are going through this. If you are thinking of harming yourself or are in danger right now, please call 999 now, or ask someone you trust to stay with you. You are not alone. There are also legal remedies for your problem, set out step by step below.";
+    ? `${urgentGuidance('self_harm', 'bn')} আপনার সমস্যার আইনি প্রতিকারও আছে, নিচে ধাপে ধাপে দেওয়া হলো।`
+    : `${urgentGuidance('self_harm', 'en')} There are also legal remedies for your problem, set out step by step below.`;
+}
+
+/**
+ * The urgent help on its own, with no legal steps after it. Shown as soon as an urgent message is sent, and the
+ * whole reply when the sender cannot be answered now (not signed in, or over a limit).
+ */
+export function urgentGuidance(kind: UrgentKind, language: 'en' | 'bn'): string {
+  if (kind === 'self_harm') {
+    return language === 'bn'
+      ? 'আপনি যা বলছেন তা শুনে খুব খারাপ লাগছে। আপনি যদি নিজের ক্ষতি করার কথা ভাবছেন বা এই মুহূর্তে বিপদে থাকেন, এখনই ৯৯৯ নম্বরে ফোন করুন, অথবা কাছের কোনো বিশ্বস্ত মানুষকে এখনই পাশে থাকতে বলুন। আপনি একা নন।'
+      : "I'm really sorry you are going through this. If you are thinking of harming yourself or are in danger right now, please call 999 now, or ask someone you trust to stay with you. You are not alone.";
+  }
+  return language === 'bn'
+    ? 'আপনি বা অন্য কেউ এই মুহূর্তে বিপদে থাকলে এখনই ৯৯৯ নম্বরে (জাতীয় জরুরি সেবা) ফোন করুন। সম্ভব হলে নিরাপদ জায়গায় সরে যান।'
+    : 'If you or anyone else is in danger right now, call 999 (National Emergency Service). Move to a safe place if you can.';
 }
 
 export function selfHarmStep(language: 'en' | 'bn'): ChecklistStep {
