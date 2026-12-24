@@ -49,7 +49,7 @@ export default function PrivacyPage() {
           </p>
 
           <p className="text-xs text-secondary-light/80 font-hind">
-            {t('সর্বশেষ হালনাগাদ: ১৪ ডিসেম্বর ২০২৬', 'Last updated: 14 December 2026')}
+            {t('সর্বশেষ হালনাগাদ: ২৪ ডিসেম্বর ২০২৬', 'Last updated: 24 December 2026')}
           </p>
         </div>
 
@@ -64,8 +64,8 @@ export default function PrivacyPage() {
             </div>
             <p className="text-xs text-secondary-light font-hind leading-relaxed">
               {t(
-                'কথোপকথন ও সেটিংস ব্রাউজারে থাকে; খসড়া কেবল মেমোরিতে থাকে ও PDF ডিভাইসেই তৈরি হয়। অনলাইন /ask ব্যবহারে সাইন ইন লাগে।',
-                'Chats and settings stay in browser storage; drafts stay in memory and PDFs render locally. Online /ask requires sign in.'
+                'কথোপকথন ও সেটিংস ব্রাউজারে থাকে; খসড়া কেবল মেমোরিতে থাকে ও PDF ডিভাইসেই তৈরি হয়। সাইন ইন ছাড়াও দিনে কয়েকটি প্রশ্ন করা যায়।',
+                'Chats and settings stay in browser storage; drafts stay in memory and PDFs render locally. You can ask a few questions a day without signing in.'
               )}
             </p>
           </div>
@@ -116,14 +116,14 @@ export default function PrivacyPage() {
             </h2>
             <p>
               {t(
-                'আইনি উৎস (/sources), খসড়া স্টুডিও (/drafts), আইনি সহায়তার নির্দেশিকা (/lawyers) এবং অ্যান্ড্রয়েড অ্যাপের গেস্ট/অফলাইন মোড কোনো অ্যাকাউন্ট ছাড়াই ব্যবহার করা যায়।',
-                'You can browse statutory sources (/sources), prepare A4 PDFs in Draft Studio (/drafts), view the legal help directory (/lawyers), and use the Android app in Guest or Offline mode without creating an account.'
+                'সহকারীকে দিনে কয়েকটি প্রশ্ন (/ask), আইন ও বিষয় (/sources), আবেদন তৈরি (/drafts), আইনি সহায়তার তালিকা (/lawyers) এবং অ্যান্ড্রয়েড অ্যাপের গেস্ট/অফলাইন মোড কোনো অ্যাকাউন্ট ছাড়াই ব্যবহার করা যায়।',
+                'You can ask the assistant a few questions a day (/ask), browse the laws (/sources), prepare A4 PDFs in Draft Studio (/drafts), view the legal help directory (/lawyers), and use the Android app in Guest or Offline mode without creating an account.'
               )}
             </p>
             <p>
               {t(
-                'ওয়েবসাইটে অনলাইন এআই সহকারী (/ask) ও অনলাইন অনুবাদ ব্যবহার করতে এবং অ্যান্ড্রয়েড অ্যাপে ঐচ্ছিকভাবে অনলাইন মোড ব্যবহার করতে Firebase Authentication (Google Sign In বা ইমেইল/পাসওয়ার্ড) ব্যবহৃত হয়। এটি অপব্যবহার রোধ, দৈনিক সীমা (বাংলাদেশ সময় মধ্যরাতে রিসেট হওয়া ৩০টি প্রশ্ন/দিন) ও ঐচ্ছিক অ্যাকাউন্ট ইতিহাস পরিচালনা করে।',
-                'Firebase Authentication (Google Sign In or email and password) is required on the website for the online AI assistant (/ask) and online answer translation, and is optional in the Android app for online mode. It prevents abuse, manages the daily limit (30 queries per day, resetting at midnight Bangladesh time, UTC+6), and supports optional account history.'
+                'ওয়েবসাইটে দিনে আরও বেশি প্রশ্ন ও অনলাইন অনুবাদের জন্য এবং অ্যান্ড্রয়েড অ্যাপে ঐচ্ছিকভাবে অনলাইন মোড ব্যবহার করতে Firebase Authentication (Google Sign In বা ইমেইল/পাসওয়ার্ড) ব্যবহৃত হয়। এটি অপব্যবহার রোধ, দৈনিক সীমা (বাংলাদেশ সময় মধ্যরাতে রিসেট হওয়া ৩০টি প্রশ্ন/দিন) ও ঐচ্ছিক অ্যাকাউন্ট ইতিহাস পরিচালনা করে।',
+                'Firebase Authentication (Google Sign In or email and password) is needed on the website to ask more questions each day and to translate answers online, and is optional in the Android app for online mode. It prevents abuse, manages the daily limit (30 queries per day, resetting at midnight Bangladesh time, UTC+6), and supports optional account history.'
               )}
             </p>
             <p>
@@ -156,6 +156,12 @@ export default function PrivacyPage() {
                 {t(
                   'খসড়া ও A4 PDF: Draft Studio (/drafts)-এ লেখা আপনার নাম, ফোন নম্বর, ঠিকানা ও ঘটনার বিবরণ কেবল ব্রাউজারের অস্থায়ী মেমোরিতে থাকে (পেজ রিফ্রেশ বা বন্ধ করলে মুছে যায়) এবং A4 PDF সরাসরি আপনার ডিভাইসেই তৈরি হয়। /ask থেকে খসড়ায় তথ্য স্থানান্তরের জন্য সাময়িকভাবে sessionStorage ব্যবহৃত হয়। খসড়া কখনোই ক্লাউডে বা Cloudflare D1-এ সংরক্ষিত হয় না।',
                   'Drafts & A4 PDFs: personal details entered in Draft Studio (/drafts) live only in temporary browser memory (cleared when you refresh or close the tab), and A4 PDFs are rendered locally on your device. Moving a draft handoff from /ask to /drafts briefly uses sessionStorage. Drafts are never stored in Cloudflare D1.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'লগইন ছাড়া প্রশ্ন করলে: দিনে কয়টি প্রশ্ন হলো তা গুনতে আপনার ব্রাউজারে একটি এলোমেলো নম্বর রাখা হয় (mylaws_device_id)। একই নম্বর একটি সুরক্ষিত কুকিতেও (mylaws_did) সর্বোচ্চ ১ বছর থাকে, যা কোনো পাতার কোড পড়তে পারে না। এতে আপনার নাম, ফোনের তথ্য বা অবস্থান থাকে না। ব্রাউজারের কুকি ও সাইট ডেটা মুছলে নম্বরটিও মুছে যায়। লগইনের অপেক্ষায় থাকা প্রশ্ন শুধু ওই ট্যাবেই থাকে।',
+                  'Asking without signing in: to count the questions asked each day, a random number is kept in your browser (mylaws_device_id). The same number is kept for up to 1 year in a protected cookie (mylaws_did) that page code cannot read. It holds no name, phone details or location. Clearing cookies and site data in your browser removes it. A question waiting for you to sign in stays in that tab only.'
                 )}
               </li>
               <li>
@@ -227,6 +233,12 @@ export default function PrivacyPage() {
               {t(
                 'এআই প্রদানকারীর কাছে কখনোই আপনার ব্যক্তিগত পরিচয় (Firebase UID, ইমেইল, নাম বা আইপি ঠিকানা) পাঠানো হয় না। সার্ভার লগও স্বয়ংক্রিয়ভাবে মুক্ত লেখা ও ব্যক্তিগত তথ্য মুছে ফেলে এবং রেট লিমিটিংয়ে হ্যাশ করা কী ব্যবহৃত হয়।',
                 'Your personal identity (Firebase UID, email, display name, and IP address) is never sent to AI providers. Server logs automatically redact free text and never log user IDs, IPs, questions, or answers, and rate limiting uses salted SHA-256 hashes.'
+              )}
+            </p>
+            <p>
+              {t(
+                'লগইন ছাড়া প্রশ্ন করলে সার্ভার দুটি গণনা রাখে: একটি আপনার ডিভাইসের, আরেকটি আপনার ইন্টারনেট ঠিকানার (আইপি)। ডিভাইসের গণনা দিনের প্রশ্নের সীমার জন্য; আইপির গণনার সীমা অনেক বেশি, শুধু অপব্যবহার ঠেকাতে। আসল নম্বর বা আইপি ঠিকানা রাখা হয় না; সেগুলো থেকে তৈরি একটি সংকেত (হ্যাশ) রাখা হয়, সাথে শেষ ব্যবহারের তারিখ ও প্রশ্নের সংখ্যা। প্রতিদিন রাত ১২টায় গণনা নতুন করে শুরু হয়। আপনার প্রশ্ন বা উত্তর এই হিসাবে থাকে না।',
+                'When you ask without signing in, the server keeps two counts: one for your device and one for your internet (IP) address. The device count is for the daily question limit; the address count has a much higher limit and only stops abuse. The number itself and the IP address are not stored. A code made from them (a salted hash) is stored with the last date used and the number of questions. Counting starts again every midnight. Your question and answer are not part of this record.'
               )}
             </p>
             <p>
@@ -316,7 +328,7 @@ export default function PrivacyPage() {
                 'Neither the MyLaws website nor the Android app uses ad networks, analytics SDKs, or behavioral tracking. Website fonts are self hosted at build time, and browser camera, microphone, and geolocation permissions are disabled by security policy. You can also review our '
               )}
               <Link href="/sources" className="text-accent-light font-semibold underline underline-offset-2">
-                {t('যাচাইকৃত আইনি উৎস', 'verified statutory sources')}
+                {t('আইন ও বিষয়', 'Laws & Topics')}
               </Link>
               {t(' দেখতে পারেন।', '.')}
             </p>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { RotateCw } from 'lucide-react';
+import { useApp } from './AppContext';
 
 interface TurntableScalesProps {
   containerRef?: React.RefObject<HTMLElement | null>;
@@ -10,6 +11,7 @@ interface TurntableScalesProps {
 const TOTAL_FRAMES = 180;
 
 export function TurntableScales({ containerRef }: TurntableScalesProps) {
+  const { t } = useApp();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // Animation & Frame tracking refs
@@ -268,7 +270,7 @@ export function TurntableScales({ containerRef }: TurntableScalesProps) {
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      title="Click and drag horizontally to spin the Scales of Justice"
+      title={t('ঘোরাতে পাশে টানুন', 'Drag sideways to turn the scales')}
     >
       {/* Prominently sized with clean transparent backdrop and soft elevation shadow */}
       <div className="relative w-full aspect-square max-w-[320px] sm:max-w-[480px] lg:max-w-[700px] xl:max-w-[760px] max-h-[52vh] sm:max-h-[82vh] flex items-center justify-center">
@@ -281,7 +283,7 @@ export function TurntableScales({ containerRef }: TurntableScalesProps) {
         {isLoading && (
           <div className="absolute inset-0 flex items-center justify-center text-xs font-cinzel text-secondary-light/80">
             <RotateCw className="h-6 w-6 animate-spin mr-2 text-accent-light" />
-            <span>Loading 3D Scales of Justice...</span>
+            <span>{t('লোড হচ্ছে…', 'Loading…')}</span>
           </div>
         )}
       </div>

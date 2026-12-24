@@ -37,7 +37,7 @@ import { toBanglaNum } from '@/lib/text';
 const appVersion = androidReleaseManifest.version;
 
 export function Header() {
-  const { lang, setLang, t } = useApp();
+  const { lang, setLang, t, num } = useApp();
   const { user, quota, openAuthModal, signOutUser, getIdToken, loading: authLoading } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
@@ -122,13 +122,13 @@ export function Header() {
     { href: '/', label: t('হোম', 'HOME'), icon: Home },
     { href: '/ask', label: t('সহকারী', 'ASSISTANT'), icon: Sparkles },
     { href: '/drafts', label: t('খসড়া', 'DRAFTS'), icon: FileText },
-    { href: '/sources', label: t('আইনি উৎস', 'SOURCES'), icon: BookOpen },
+    { href: '/sources', label: t('আইন ও বিষয়', 'LAWS & TOPICS'), icon: BookOpen },
   ];
 
   const dailyLimit = quota?.dailyLimit || 30;
   const remainingQuota = quota ? quota.remaining : dailyLimit;
-  const formattedRemaining = `${remainingQuota}`;
-  const formattedDailyLimit = `${dailyLimit}`;
+  const formattedRemaining = num(String(remainingQuota));
+  const formattedDailyLimit = num(String(dailyLimit));
   const userDisplayName = user?.displayName || user?.email?.split('@')[0] || t('আইন সেবাপ্রার্থী', 'Citizen');
 
   const handleStartNewCase = () => {
@@ -157,7 +157,7 @@ export function Header() {
           <button
             onClick={() => setMobileOpen(true)}
             className="tap-target lg:hidden p-2 -ml-1 rounded-xl text-primary-light hover:bg-border-light/40 active-press transition-all"
-            aria-label="Open Navigation Drawer"
+            aria-label={t('মেনু খুলুন', 'Open Navigation Drawer')}
           >
             <Menu className="h-6 w-6 text-primary-light" />
           </button>
@@ -166,7 +166,7 @@ export function Header() {
         </div>
 
         {/* Center Nav Items (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-4 xl:gap-7 2xl:gap-9 mx-4 min-w-0" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-7 2xl:gap-9 mx-4 min-w-0" aria-label={t('প্রধান মেনু', 'Main Navigation')}>
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -299,7 +299,7 @@ export function Header() {
                             </div>
                             {storedConversationCount > 0 && (
                               <span className="rounded-full bg-zinc-200/80 px-1.5 py-0.2 text-xs font-mono font-bold text-zinc-800">
-                                {storedConversationCount}
+                                {num(String(storedConversationCount))}
                               </span>
                             )}
                           </button>
@@ -347,7 +347,7 @@ export function Header() {
           {/* Mobile Language Switcher */}
           <button
             onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-            className={`tap-target flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-border-light bg-surface-light text-secondary-light hover:border-accent-light hover:text-primary-light active-press transition-all shadow-2xs ${
+            className={`tap-target flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg text-secondary-light hover:text-primary-light active-press transition-all sm:border sm:border-border-light sm:bg-surface-light sm:hover:border-accent-light sm:shadow-2xs ${
               lang === 'bn' ? 'font-cinzel font-semibold' : 'font-hind font-bold'
             }`}
             title={lang === 'bn' ? 'Switch to English' : 'বাংলা সংস্করণে পরিবর্তন করুন'}
@@ -364,7 +364,7 @@ export function Header() {
               onClick={() => setMobileProfileOpen(true)}
               className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-700 text-xs font-bold text-white shadow-xs active-press cursor-pointer ring-2 ring-amber-700/20"
               title={t('প্রোফাইল ও কোটা দেখুন', 'View Profile & Quota')}
-              aria-label="Open Citizen Profile"
+              aria-label={t('প্রোফাইল খুলুন', 'Open Citizen Profile')}
             >
               {userDisplayName.charAt(0).toUpperCase()}
             </button>
@@ -403,7 +403,7 @@ export function Header() {
               <button
                 onClick={() => setMobileOpen(false)}
                 className="p-1.5 rounded-lg text-secondary-light hover:bg-border-light/40 active-press transition-colors"
-                aria-label="Close Drawer"
+                aria-label={t('মেনু বন্ধ করুন', 'Close Drawer')}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -565,7 +565,7 @@ export function Header() {
               <button
                 onClick={() => setMobileProfileOpen(false)}
                 className="p-1.5 rounded-lg text-secondary-light hover:bg-border-light/40 active-press transition-colors"
-                aria-label="Close Profile"
+                aria-label={t('প্রোফাইল বন্ধ করুন', 'Close Profile')}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -644,7 +644,7 @@ export function Header() {
               >
                 <div className="flex items-center gap-2.5">
                   <FileText className="h-4 w-4 text-accent-light" />
-                  <span className="font-hind text-xs">{t('সংরক্ষিত অভিযোগ ও জিডি ড্রাফট', 'Saved Complaint & GD Drafts')}</span>
+                  <span className="font-hind text-xs">{t('আবেদন তৈরি করুন', 'Prepare an Application')}</span>
                 </div>
                 <ArrowRight className="h-3.5 w-3.5 text-secondary-light" />
               </Link>
@@ -656,7 +656,7 @@ export function Header() {
               >
                 <div className="flex items-center gap-2.5">
                   <BookOpen className="h-4 w-4 text-accent-light" />
-                  <span className="font-hind text-xs">{t('যাচাইকৃত বাংলাদেশ গেজেট ও আইন', 'Verified Statutory Gazettes')}</span>
+                  <span className="font-hind text-xs">{t('আইন ও বিষয়', 'Laws & Topics')}</span>
                 </div>
                 <ArrowRight className="h-3.5 w-3.5 text-secondary-light" />
               </Link>

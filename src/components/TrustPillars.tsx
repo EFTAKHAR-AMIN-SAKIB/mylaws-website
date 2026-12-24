@@ -392,13 +392,13 @@ export function TrustPillars() {
     <section
       id="trust"
       aria-labelledby="trust-title"
-      className="tp-section relative py-16 sm:py-24 scroll-mt-16"
+      className="tp-section relative py-10 sm:py-24 scroll-mt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Kinetic Typography Header */}
         <div
           ref={headerView.ref}
-          className={`mx-auto max-w-4xl text-center tp-kinetic ${headerView.inView ? 'is-in' : ''}`}
+          className={`mx-auto max-w-4xl sm:text-center tp-kinetic ${headerView.inView ? 'is-in' : ''}`}
         >
           <span className="tp-eyebrow">
             <span className="tp-eyebrow-dot" aria-hidden="true" />
@@ -407,7 +407,7 @@ export function TrustPillars() {
 
           <h2
             id="trust-title"
-            className={`${bn ? 'font-anek leading-[1.35]' : 'font-display leading-[1.2]'} mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold text-[#161412] tracking-tight`}
+            className={`${bn ? 'font-anek leading-[1.35]' : 'font-display leading-[1.2]'} sm:mt-5 text-2xl sm:text-4xl lg:text-5xl font-bold text-[#161412] tracking-tight`}
           >
             {bn ? (
               <>
@@ -446,7 +446,7 @@ export function TrustPillars() {
             )}
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl font-hind text-sm sm:text-base text-[#4A453E] leading-relaxed [text-wrap:pretty]">
+          <p className="hidden sm:block mx-auto mt-6 max-w-2xl font-hind text-sm sm:text-base text-[#4A453E] leading-relaxed [text-wrap:pretty]">
             {t(
               'এআই নিয়ে মানুষের সবচেয়ে বড় দুই দুশ্চিন্তা: বানানো উত্তর আর ব্যক্তিগত তথ্যের নিরাপত্তা। MyLaws শুরু থেকেই এই দুটি সমাধানকে কেন্দ্র করে তৈরি।',
               'The two biggest concerns with AI today are made up answers and lost privacy. MyLaws is built from the ground up to solve both.'
@@ -457,7 +457,7 @@ export function TrustPillars() {
         {/* Two annotated sketchy editorial cards */}
         <div
           ref={cardsView.ref}
-          className={`mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 tp-cards ${cardsView.inView ? 'is-in' : ''}`}
+          className={`mt-5 sm:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-6 tp-cards ${cardsView.inView ? 'is-in' : ''}`}
         >
           {cards.map((card, idx) => {
             const ChipIcon = card.chipIcon;
@@ -467,7 +467,7 @@ export function TrustPillars() {
                 className="tp-card"
                 style={{ transitionDelay: `${idx * 120}ms` }}
               >
-                <header className="flex items-center justify-between gap-4">
+                <header className="hidden sm:flex items-center justify-between gap-4">
                   <span className="tp-chip">
                     <ChipIcon className="h-3.5 w-3.5" />
                     {card.chip}
@@ -478,17 +478,18 @@ export function TrustPillars() {
                 </header>
 
                 <h3
-                  className={`${bn ? 'font-anek leading-snug' : 'font-display leading-tight'} mt-5 text-2xl sm:text-3xl font-semibold text-[#161412] tracking-tight [text-wrap:balance]`}
+                  className={`${bn ? 'font-anek leading-snug' : 'font-display leading-tight'} sm:mt-5 text-xl sm:text-3xl font-semibold text-[#161412] tracking-tight [text-wrap:balance]`}
                 >
                   {card.title}
                 </h3>
-                <p className="mt-3 font-hind text-sm sm:text-base text-[#4A453E] leading-relaxed [text-wrap:pretty]">
+                <p className="hidden sm:block mt-3 font-hind text-sm sm:text-base text-[#4A453E] leading-relaxed [text-wrap:pretty]">
                   {card.body}
                 </p>
 
-                <div className="mt-6">{card.visual}</div>
+                {/* Tablet and desktop: on a phone the facts below say the same thing in fewer boxes */}
+                <div className="hidden sm:block mt-6">{card.visual}</div>
 
-                <ul className="mt-6 space-y-2.5 border-t border-dashed border-[#D8CCB8] pt-5">
+                <ul className="mt-3 sm:mt-6 space-y-2.5 sm:border-t border-dashed border-[#D8CCB8] sm:pt-5">
                   {card.facts.map((fact) => (
                     <li
                       key={fact}
@@ -505,8 +506,8 @@ export function TrustPillars() {
         </div>
 
         {/* Clean CTA strip */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link href="/ask" className="tp-btn-primary">
+        <div className="mt-3 sm:mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-3">
+          <Link href="/ask" className="tp-btn-primary max-sm:!hidden">
             {t('একটি আইনি প্রশ্ন করুন', 'Ask a legal question')}
             <ArrowRight className="h-4 w-4" />
           </Link>

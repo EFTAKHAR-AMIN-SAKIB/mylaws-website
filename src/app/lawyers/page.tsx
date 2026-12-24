@@ -20,9 +20,9 @@ export default function LawyersPage() {
   const { t } = useApp();
 
   const card =
-    'rounded-2xl border border-[#DDD3C1] dark:border-[#38312B] bg-white dark:bg-[#201C19] p-5 sm:p-6 shadow-2xs space-y-3';
+    'rounded-2xl border border-[#DDD3C1] dark:border-[#38312B] bg-white dark:bg-[#201C19] p-5 sm:p-6 max-sm:shadow-none shadow-2xs space-y-3 [&_h2_svg]:shrink-0';
   const h2 = 'font-display text-lg sm:text-xl font-bold text-[#231F1C] dark:text-[#F1EDE1] flex items-center gap-2';
-  const body = 'font-hind text-sm text-[#5A534A] dark:text-[#B5ADA3] leading-relaxed';
+  const body = 'font-hind text-base text-[#5A534A] dark:text-[#B5ADA3] leading-relaxed';
 
   return (
     <div className="min-h-screen bg-[#FAF7F0] dark:bg-[#181513] text-[#231F1C] dark:text-[#E8E2D5] flex flex-col">
@@ -51,11 +51,11 @@ export default function LawyersPage() {
             </p>
           </div>
 
-          <ol className="relative space-y-5 pl-12 sm:pl-16" aria-label={t('ধাপসমূহ', 'Steps')}>
-            <span aria-hidden="true" className="absolute left-[19px] sm:left-[27px] top-6 bottom-6 w-[3px] rounded-full bg-gradient-to-b from-[#825A23] via-[#B8860B] to-[#D3C7B5]" />
+          <ol className="relative space-y-4 sm:space-y-5 sm:pl-16" aria-label={t('ধাপসমূহ', 'Steps')}>
+            <span aria-hidden="true" className="hidden sm:block absolute left-[27px] top-6 bottom-6 w-[3px] rounded-full bg-gradient-to-b from-[#825A23] via-[#B8860B] to-[#D3C7B5]" />
           <li className="relative">
-            <span aria-hidden="true" className="absolute -left-12 sm:-left-16 top-4 flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#825A23] text-white font-display text-lg sm:text-2xl font-bold shadow-md ring-4 ring-[#FBF9F5]">{t('১', '1')}</span>
-          <section className={`${card} border-l-4 border-l-[#825A23]`}>
+            <span aria-hidden="true" className="hidden sm:flex absolute -left-16 top-4 h-14 w-14 items-center justify-center rounded-full bg-[#825A23] text-white font-display text-2xl font-bold shadow-md ring-4 ring-[#FBF9F5]">{t('১', '1')}</span>
+          <section className={`${card} sm:border-l-4 sm:border-l-[#825A23]`}>
             <p className="font-cinzel text-[11px] font-bold uppercase tracking-widest text-[#825A23]">{t('ধাপ ১ · সবচেয়ে দ্রুত', 'Step 1 · Fastest')}</p>
             <h2 className={h2}>
               <Phone className="h-5 w-5 text-[#825A23]" />
@@ -69,7 +69,7 @@ export default function LawyersPage() {
             </p>
             <a
               href="tel:16699"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#825A23] text-white text-sm font-anek font-bold hover:bg-[#6E4B1C] transition-colors"
+              className="inline-flex max-sm:flex max-sm:min-h-[48px] items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#825A23] text-white text-sm font-anek font-bold hover:bg-[#6E4B1C] transition-colors"
             >
               <Phone className="h-4 w-4" />
               {t('১৬৬৯৯ নম্বরে কল করুন', 'Call 16699')}
@@ -78,8 +78,8 @@ export default function LawyersPage() {
           </li>
 
           <li className="relative">
-            <span aria-hidden="true" className="absolute -left-12 sm:-left-16 top-4 flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#9A6F32] text-white font-display text-lg sm:text-2xl font-bold shadow-md ring-4 ring-[#FBF9F5]">{t('২', '2')}</span>
-          <section className={`${card} border-l-4 border-l-[#9A6F32]`}>
+            <span aria-hidden="true" className="hidden sm:flex absolute -left-16 top-4 h-14 w-14 items-center justify-center rounded-full bg-[#9A6F32] text-white font-display text-2xl font-bold shadow-md ring-4 ring-[#FBF9F5]">{t('২', '2')}</span>
+          <section className={`${card} sm:border-l-4 sm:border-l-[#9A6F32]`}>
             <p className="font-cinzel text-[11px] font-bold uppercase tracking-widest text-[#7A5524]">{t('ধাপ ২ · সরাসরি সাহায্য', 'Step 2 · In person')}</p>
             <h2 className={h2}>
               <Building className="h-5 w-5 text-[#825A23]" />
@@ -101,8 +101,8 @@ export default function LawyersPage() {
           </li>
 
           <li className="relative">
-            <span aria-hidden="true" className="absolute -left-12 sm:-left-16 top-4 flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#5C3F17] text-white font-display text-lg sm:text-2xl font-bold shadow-md ring-4 ring-[#FBF9F5]">{t('৩', '3')}</span>
-          <section className={`${card} border-l-4 border-l-[#5C3F17]`}>
+            <span aria-hidden="true" className="hidden sm:flex absolute -left-16 top-4 h-14 w-14 items-center justify-center rounded-full bg-[#5C3F17] text-white font-display text-2xl font-bold shadow-md ring-4 ring-[#FBF9F5]">{t('৩', '3')}</span>
+          <section className={`${card} sm:border-l-4 sm:border-l-[#5C3F17]`}>
             <p className="font-cinzel text-[11px] font-bold uppercase tracking-widest text-[#5C3F17]">{t('ধাপ ৩ · নিজে আইনজীবী নিলে', 'Step 3 · If you hire privately')}</p>
             <h2 className={h2}>
               <ShieldCheck className="h-5 w-5 text-[#825A23]" />

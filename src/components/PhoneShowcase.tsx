@@ -2,7 +2,7 @@
 
 /**
  * Interactive 3D phone preview for the landing page: the MyLaws flow (ask → cited answer → checklist →
- * draft → offline) played on a phone with real thickness that follows the pointer (or a finger drag)
+ * draft) played on a phone with real thickness that follows the pointer (or a finger drag)
  * and turns to a new pose for each step. Pure CSS 3D and one rAF loop, no 3D library: nothing heavy
  * on the landing page. Autoplay pauses on hover/focus, when the section is off screen or the tab is
  * hidden; with prefers-reduced-motion nothing moves on its own.
@@ -28,13 +28,11 @@ import {
   MessageSquare,
   Scale,
   Smartphone,
-  WifiOff,
-  Globe2,
   Hand,
 } from 'lucide-react';
 import { useApp } from '@/components/AppContext';
 
-type SceneId = 'ask' | 'answer' | 'checklist' | 'draft' | 'offline';
+type SceneId = 'ask' | 'answer' | 'checklist' | 'draft';
 
 interface Scene {
   id: SceneId;
@@ -53,8 +51,8 @@ const SCENES: Scene[] = [
     icon: MessageSquare,
     title: ['নিজের ভাষায় জিজ্ঞেস করুন', 'Ask in your own words'],
     body: [
-      'বাংলা, ইংরেজি বা বাংলিশে সমস্যাটি লিখুন। আইনের ভাষা জানার দরকার নেই।',
-      'Type the problem in Bangla, English or Banglish. No legal words needed.',
+      'বাংলা, ইংরেজি বা বাংলিশে লিখুন। আইনের ভাষা জানতে হবে না।',
+      'Write in Bangla, English or Banglish. No legal words needed.',
     ],
     pose: { rx: 6, ry: -18 },
     callout: ['বাংলা · English · Banglish', 'বাংলা · English · Banglish'],
@@ -64,8 +62,8 @@ const SCENES: Scene[] = [
     icon: BookOpen,
     title: ['সহজ উত্তর, আইনের ধারাসহ', 'A plain answer, with the law cited'],
     body: [
-      'প্রতিটি উত্তর বাংলাদেশের প্রযোজ্য আইনের ধারা থেকে আসে, আর সেই ধারা খুলে দেখা যায়।',
-      'Every answer comes from the Bangladesh provisions that apply, and you can open each one.',
+      'কোন আইনের কোন ধারা, তা উত্তরের সাথেই থাকে।',
+      'Each answer names the law and the section.',
     ],
     pose: { rx: 4, ry: -6 },
     callout: ['দণ্ডবিধি ১৮৬০ · ধারা ৩৭৯', 'Penal Code 1860 · s.379'],
@@ -75,8 +73,8 @@ const SCENES: Scene[] = [
     icon: ListChecks,
     title: ['ধাপে ধাপে করণীয়', 'A step-by-step checklist'],
     body: [
-      'কী আগে করবেন, কোথায় যাবেন, কী সাথে নেবেন: কাজ শেষ হলে টিক দিন।',
-      'What to do first, where to go, what to bring: tick each step as you go.',
+      'কোথায় যাবেন, কী সাথে নেবেন। কাজ শেষ হলে টিক দিন।',
+      'Where to go and what to bring. Tick each step as you go.',
     ],
     pose: { rx: 5, ry: 10 },
     callout: ['আপনার অগ্রগতি সংরক্ষিত', 'Your progress is saved'],
@@ -84,24 +82,13 @@ const SCENES: Scene[] = [
   {
     id: 'draft',
     icon: FileText,
-    title: ['প্রস্তুত খসড়া আবেদন', 'A ready draft application'],
+    title: ['আবেদন তৈরি', 'Your application, ready'],
     body: [
-      'জিডি বা অভিযোগের খসড়া আপনার তথ্য দিয়ে তৈরি হয়। জমা আপনি নিজে দেন; MyLaws কিছু দাখিল করে না।',
-      'A GD or complaint draft filled with your details. You file it yourself; MyLaws never submits anything.',
+      'আপনার তথ্য দিয়ে জিডি বা অভিযোগ তৈরি হয়। জমা দেবেন আপনি নিজে।',
+      'A GD or complaint filled with your details. You file it yourself.',
     ],
     pose: { rx: 7, ry: -12 },
     callout: ['PDF · A4 · বাংলা', 'PDF · A4 · Bangla'],
-  },
-  {
-    id: 'offline',
-    icon: WifiOff,
-    title: ['ইন্টারনেট ছাড়াও চলে', 'Works without internet'],
-    body: [
-      'অ্যান্ড্রয়েড অ্যাপে আইন ভাণ্ডার ফোনেই থাকে, তাই নেটওয়ার্ক না থাকলেও যাচাই করা উত্তর পান।',
-      'In the Android app the law pack lives on your phone, so verified answers work with no network.',
-    ],
-    pose: { rx: 3, ry: 16 },
-    callout: ['অফলাইন আইন ভাণ্ডার', 'Offline law pack'],
   },
 ];
 
@@ -200,9 +187,12 @@ export function PhoneShowcase() {
     if (!inView) return;
     let raf = 0;
     const t0 = performance.now();
+    const small = window.matchMedia('(max-width: 639px)');
     const loop = (now: number) => {
-      const pose = SCENES[activeRef.current].pose;
-      const float = reduced ? 0 : Math.sin((now - t0) / 1400) * 1.2;
+      // On a small screen the phone stands almost straight: easier to read, and less movement beside the text.
+      const full = SCENES[activeRef.current].pose;
+      const pose = small.matches ? { rx: full.rx * 0.3, ry: full.ry * 0.3 } : full;
+      const float = reduced ? 0 : Math.sin((now - t0) / 1400) * (small.matches ? 0.4 : 1.2);
       const goalRx = pose.rx + target.current.rx + dragOffset.current.rx + float * 0.5;
       const goalRy = pose.ry + target.current.ry + dragOffset.current.ry + float;
       const k = reduced ? 1 : drag.current ? 0.35 : 0.075;
@@ -264,30 +254,23 @@ export function PhoneShowcase() {
       ref={sectionRef}
       id="see-it-work"
       aria-labelledby="see-it-work-title"
-      className="ps-section relative overflow-hidden border-b border-border-light/80 py-12 sm:py-20 scroll-mt-16"
+      className="ps-section relative overflow-hidden border-b border-border-light/80 py-8 sm:py-16 scroll-mt-16"
     >
       <div className="ps-aurora" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-3 mb-8 sm:mb-12 max-w-2xl mx-auto">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-light/30 bg-accent-light/10 text-accent-light text-[11px] font-semibold uppercase tracking-[0.18em] font-cinzel">
-            <span className="ps-live-dot" aria-hidden="true" />
-            {t('সরাসরি দেখুন', 'Live preview')}
-          </span>
+        <div className="text-center max-sm:text-left space-y-2 mb-3 sm:mb-8 max-w-2xl mx-auto">
           <h2
             id="see-it-work-title"
-            className={`${bn ? 'font-anek font-extrabold leading-[1.3]' : 'font-display font-bold leading-tight'} text-2xl sm:text-4xl text-primary-light tracking-tight`}
+            className={`${bn ? 'font-anek font-extrabold leading-[1.3]' : 'font-display font-bold leading-tight'} text-2xl sm:text-4xl text-primary-light tracking-tight [text-wrap:balance]`}
           >
-            {t('প্রশ্ন থেকে প্রস্তুত খসড়া পর্যন্ত, এক জায়গায়', 'From your question to a ready draft, in one place')}
+            {t('প্রশ্ন থেকে আবেদন, চার ধাপে', 'From question to application, in four steps')}
           </h2>
-          <p className="text-sm sm:text-base text-secondary-light font-hind">
-            {t(
-              'নিচের ফোনে দেখুন MyLaws কীভাবে কাজ করে। ধাপগুলোতে চাপ দিন, অথবা ফোনটি টেনে ঘুরিয়ে দেখুন।',
-              'Watch MyLaws work on the phone below. Tap a step, or drag the phone to turn it.'
-            )}
+          <p className="hidden sm:block text-base text-secondary-light font-hind">
+            {t('যেকোনো ধাপে চাপ দিয়ে দেখুন।', 'Tap any step to see it.')}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
           {/* Steps */}
           <div
             className="order-2 lg:order-1 lg:col-span-5"
@@ -300,7 +283,7 @@ export function PhoneShowcase() {
               ref={tablistRef}
               role="tablist"
               aria-label={t('MyLaws যেভাবে কাজ করে', 'How MyLaws works')}
-              className="ps-steps relative flex lg:flex-col gap-2.5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-4 px-4 lg:mx-0 lg:px-0 pb-2 lg:pb-0"
+              className="ps-steps relative max-sm:grid max-sm:grid-cols-4 max-sm:gap-2 sm:flex lg:flex-col gap-2.5 sm:overflow-x-auto lg:overflow-visible snap-x snap-mandatory sm:-mx-4 sm:px-4 lg:mx-0 lg:px-0 sm:pb-2 lg:pb-0"
               onKeyDown={(e) => {
                 if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
                   e.preventDefault();
@@ -323,31 +306,31 @@ export function PhoneShowcase() {
                     aria-controls="ps-screen"
                     tabIndex={on ? 0 : -1}
                     onClick={() => go(i)}
-                    className={`ps-step group relative shrink-0 snap-start w-[78%] sm:w-[46%] lg:w-full text-left rounded-2xl border px-4 py-3.5 transition-all duration-300 ${
+                    className={`ps-step group relative sm:shrink-0 snap-start sm:w-[46%] lg:w-full text-left rounded-xl sm:rounded-2xl border max-sm:shadow-none px-2 py-2 sm:px-4 sm:py-3.5 transition-all duration-300 ${
                       on
                         ? 'border-accent-light/40 bg-surface-cardLight shadow-[0_10px_30px_-12px_rgba(130,90,35,0.35)]'
                         : 'border-border-light bg-surface-light/60 hover:bg-surface-cardLight hover:border-border-accentLight'
                     }`}
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start justify-center sm:justify-start gap-3">
                       <span
-                        className={`mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-colors duration-300 ${
+                        className={`sm:mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-colors duration-300 ${
                           on ? 'bg-[#141210] text-[#E8CF9C]' : 'bg-accent-light/10 text-accent-light'
                         }`}
                       >
                         <Icon className="h-4 w-4" />
                       </span>
-                      <span className="min-w-0">
+                      <span className="min-w-0 sr-only sm:not-sr-only">
                         <span className="flex items-center gap-2">
-                          <span className="font-cinzel text-[10px] font-bold tracking-[0.16em] text-accent-light">
-                            {String(i + 1).padStart(2, '0')}
+                          <span className="text-sm font-bold text-accent-light">
+                            {digits(i + 1, bn)}
                           </span>
-                          <span className={`${bn ? 'font-anek' : 'font-display'} text-[15px] font-bold text-primary-light leading-snug`}>
+                          <span className={`${bn ? 'font-anek' : 'font-display'} text-base font-bold text-primary-light leading-snug`}>
                             {L(s.title)}
                           </span>
                         </span>
                         <span
-                          className={`ps-step-body block font-hind text-[13px] leading-relaxed text-secondary-light ${on ? 'is-open' : ''}`}
+                          className={`ps-step-body block font-hind text-base leading-relaxed text-secondary-light ${on ? 'is-open' : ''}`}
                         >
                           {L(s.body)}
                         </span>
@@ -361,18 +344,27 @@ export function PhoneShowcase() {
               })}
             </div>
 
-            <div className="mt-5 flex flex-wrap justify-center lg:justify-start gap-2.5">
+            {/* Phones: the tabs above are icons only, and the open step's words appear once, here. The height is
+                fixed so the page does not jump when the steps play. */}
+            <div className="sm:hidden mt-4 min-h-[6.75rem]" aria-hidden="true">
+              <p className={`${bn ? 'font-anek' : 'font-display'} text-lg font-bold leading-snug text-primary-light`}>
+                {digits(active + 1, bn)}. {L(scene.title)}
+              </p>
+              <p className="mt-1 font-hind text-base leading-relaxed text-secondary-light">{L(scene.body)}</p>
+            </div>
+
+            <div className="mt-1 sm:mt-5 flex flex-wrap sm:justify-center lg:justify-start gap-2.5">
               <Link
                 href="/ask"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#141210] px-4 py-2.5 text-xs font-bold text-white font-hind shadow-sm hover:bg-[#231F1C] transition-colors active-press"
+                className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-[#141210] min-h-[44px] px-4 py-2.5 text-base font-bold text-white font-hind shadow-sm hover:bg-[#231F1C] transition-colors active-press"
               >
-                <Globe2 className="h-4 w-4 text-[#C9A96E]" />
-                {t('ওয়েবে এখনই চেষ্টা করুন', 'Try it on the web now')}
+                <MessageSquare className="h-4 w-4 text-[#C9A96E]" />
+                {t('প্রশ্ন করুন', 'Ask a question')}
                 <ArrowRight className="h-3.5 w-3.5 text-white/70" />
               </Link>
               <Link
                 href="/download"
-                className="inline-flex items-center gap-2 rounded-xl border border-border-light bg-surface-cardLight px-4 py-2.5 text-xs font-bold text-primary-light font-hind hover:border-accent-light hover:text-accent-light transition-colors active-press"
+                className="inline-flex items-center gap-2 rounded-xl border border-border-light bg-surface-cardLight min-h-[48px] sm:min-h-[44px] max-sm:w-full max-sm:justify-center px-4 py-2.5 text-base font-bold text-primary-light font-hind hover:border-accent-light hover:text-accent-light transition-colors active-press"
               >
                 <Smartphone className="h-4 w-4 text-accent-light" />
                 {t('অ্যান্ড্রয়েড অ্যাপ', 'Android app')}
@@ -410,7 +402,7 @@ export function PhoneShowcase() {
                 <div className="ps-front">
                   <div className="ps-screen" id="ps-screen" role="tabpanel" aria-labelledby={`ps-tab-${scene.id}`}>
                     <div aria-hidden="true">
-                      <StatusBar offline={scene.id === 'offline'} />
+                      <StatusBar />
                       <AppBar bn={bn} />
                     </div>
                     <div className="ps-viewport">
@@ -451,18 +443,14 @@ export function PhoneShowcase() {
 
 /* ---------------------------------------------------------------- phone screen parts */
 
-function StatusBar({ offline }: { offline: boolean }) {
+function StatusBar() {
   return (
     <div className="ps-status">
       <span>10:30</span>
       <span className="flex items-center gap-1">
-        {offline ? (
-          <span className="ps-plane" title="">✈</span>
-        ) : (
-          <span className="ps-bars">
-            <i /> <i /> <i /> <i />
-          </span>
-        )}
+        <span className="ps-bars">
+          <i /> <i /> <i /> <i />
+        </span>
         <span className="ps-battery">
           <i />
         </span>
@@ -714,70 +702,28 @@ function SceneScreen({ id, bn, active, reduced }: { id: SceneId; bn: boolean; ac
     );
   }
 
-  if (id === 'draft') {
-    return (
-      <div className="ps-pane">
-        <div className="ps-doc">
-          <div className="ps-doc-head">
-            <b>{bn ? 'সাধারণ ডায়েরি (জিডি) আবেদন' : 'General Diary (GD) application'}</b>
-            <small>{bn ? 'বরাবর, অফিসার ইনচার্জ' : 'To: Officer-in-Charge'}</small>
-            <small className="ps-doc-subj">{bn ? 'বিষয়: মানিব্যাগ চুরি প্রসঙ্গে' : 'Subject: theft of my wallet'}</small>
-          </div>
-          <div className="ps-lines">
-            {[92, 80, 96, 70, 88, 60, 94, 84, 72, 40].map((w, i) => (
-              <i key={i} style={{ ['--w' as string]: `${w}%`, ['--d' as string]: `${200 + i * 120}ms` } as React.CSSProperties} />
-            ))}
-          </div>
-          <div className="ps-sign">
-            <span />
-            <small>{bn ? 'আবেদনকারীর স্বাক্ষর' : 'Applicant’s signature'}</small>
-          </div>
-        </div>
-        <div className="ps-download ps-rise" style={{ animationDelay: '1500ms' }}>
-          <FileText className="h-3.5 w-3.5" />
-          {bn ? 'পিডিএফ ডাউনলোড' : 'Download PDF'}
-        </div>
-      </div>
-    );
-  }
-
-  // offline
+  // draft
   return (
     <div className="ps-pane">
-      <div className="ps-offline-badge ps-rise">
-        <WifiOff className="h-3.5 w-3.5" />
-        {bn ? 'ইন্টারনেট নেই · অফলাইন মোড' : 'No internet · offline mode'}
-      </div>
-      <div className="ps-card ps-rise" style={{ animationDelay: '250ms' }}>
-        <div className="ps-card-head">
-          <span className="ps-chip-gold">{bn ? 'ফোনে রাখা আইন ভাণ্ডার' : 'Law pack on this phone'}</span>
+      <div className="ps-doc">
+        <div className="ps-doc-head">
+          <b>{bn ? 'সাধারণ ডায়েরি (জিডি) আবেদন' : 'General Diary (GD) application'}</b>
+          <small>{bn ? 'বরাবর, অফিসার ইনচার্জ' : 'To: Officer-in-Charge'}</small>
+          <small className="ps-doc-subj">{bn ? 'বিষয়: মানিব্যাগ চুরি প্রসঙ্গে' : 'Subject: theft of my wallet'}</small>
         </div>
-        <b className="ps-card-title">{bn ? 'মানিব্যাগ চুরি: আপনার করণীয়' : 'Stolen wallet: what to do'}</b>
-        <p>
-          {bn
-            ? 'নেটওয়ার্ক ছাড়াও যাচাই করা ধারা ও করণীয় দেখানো হচ্ছে।'
-            : 'Verified sections and next steps, shown without any network.'}
-        </p>
-        <div className="ps-source">
-          <BookOpen className="h-3 w-3" />
-          <span>{bn ? 'দণ্ডবিধি, ১৮৬০ · ধারা ৩৭৯' : 'Penal Code, 1860 · s.379'}</span>
+        <div className="ps-lines">
+          {[92, 80, 96, 70, 88, 60, 94, 84, 72, 40].map((w, i) => (
+            <i key={i} style={{ ['--w' as string]: `${w}%`, ['--d' as string]: `${200 + i * 120}ms` } as React.CSSProperties} />
+          ))}
+        </div>
+        <div className="ps-sign">
+          <span />
+          <small>{bn ? 'আবেদনকারীর স্বাক্ষর' : 'Applicant’s signature'}</small>
         </div>
       </div>
-      <div className="ps-pack ps-rise" style={{ animationDelay: '450ms' }}>
-        <span className="ps-pack-icon">
-          <FileText className="h-3.5 w-3.5" />
-        </span>
-        <span>
-          <b>{bn ? 'আপনার খসড়া এই ফোনেই' : 'Your drafts stay on this phone'}</b>
-          <small>{bn ? 'নেটওয়ার্ক ছাড়াও খোলা ও সম্পাদনা করা যায়' : 'Open and edit them with no network'}</small>
-        </span>
-      </div>
-      <div className="ps-pack ps-rise" style={{ animationDelay: '650ms' }}>
-        <span className="ps-pack-ring" />
-        <span>
-          <b>{bn ? 'আইন ভাণ্ডার প্রস্তুত' : 'Law pack ready'}</b>
-          <small>{bn ? 'অ্যান্ড্রয়েড অ্যাপে' : 'In the Android app'}</small>
-        </span>
+      <div className="ps-download ps-rise" style={{ animationDelay: '1500ms' }}>
+        <FileText className="h-3.5 w-3.5" />
+        {bn ? 'পিডিএফ ডাউনলোড' : 'Download PDF'}
       </div>
     </div>
   );
