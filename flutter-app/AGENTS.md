@@ -46,6 +46,7 @@ MyLaws is a Bangladesh legal-information and document-preparation app. It explai
   It refuses to build without `android/key.properties` (upload key). Do not add `--obfuscate`: `grounded_offline_composer.dart`
   reads an exception's type name.
   - Output APK: `build/app/outputs/flutter-apk/app-prod-release.apk`: one APK for every phone (arm64-v8a + armeabi-v7a; no x86_64)
+  - 1.2.4+8: 69.4 MB (72,720,588 bytes), SHA-256 `A075DC6DB9F0DD7D7ED9F38F90D431278DE769B32503A620B275B4C0050EFDE9`. Same upload key as 1.2.3. Keep `release-symbols/1.2.4+8/` with the release.
   - 1.2.3+7: 69.2 MB (72,579,820 bytes), SHA-256 `FA9898602A8EFA1B67AC5AC6E6EC8A967AB6B4D10D39811945B55F23FBA25D6B`. Keep `release-symbols/1.2.3+7/` with the release.
   - 1.2.2+6: 69.1 MB (72,487,049 bytes), SHA-256 `3F1C4F0C522A8F737E48DEFE7F87C640576670A70D18441A5B76531426DD5976`
     (1.2.1 universal with x86_64: 98.1 MB). Keep `release-symbols/1.2.2+6/` with the release.

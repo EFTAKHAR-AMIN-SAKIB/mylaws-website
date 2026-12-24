@@ -22,8 +22,9 @@ describe('Section 7 coverage report and lifeEvents.json taxonomy', () => {
 
   it('distinguishes active provisions from repealed reference provisions', () => {
     // 1736 + 5 ORGBDR/BDRIS (Wave 1.1) + 4 NID (Wave 1.3) + 3 DIP e-Passport (Wave 1.4) + 5 Education Board (Wave 1.5)
-    // + 9 Birth and Death Registration Rules 2018 (Wave 1.1) + Court-fees Act Sch. I Art. 11 (Wave 2.2) + 14 pension, provident fund and Public Service Act sections (Wave 2.4) + 36 education sections (Wave 3.1).
-    expect(data.layers.provisions).toBe(1813);
+    // + 9 Birth and Death Registration Rules 2018 (Wave 1.1) + Court-fees Act Sch. I Art. 11 (Wave 2.2) + 14 pension, provident fund and Public Service Act sections (Wave 2.4) + 36 education sections (Wave 3.1)
+    // + 18 sections for everyday problems (2026-12-23).
+    expect(data.layers.provisions).toBe(1831);
     expect(data.layers.activeProvisions + data.layers.repealedProvisions).toBe(data.layers.provisions);
     expect(data.layers.repealedProvisions).toBeGreaterThan(0);
     // Wave 1.5: board_certificate_correction is now covered; missing topics with 0 active sections remain ❌.

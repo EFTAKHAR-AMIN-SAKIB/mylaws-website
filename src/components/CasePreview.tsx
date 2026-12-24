@@ -141,9 +141,9 @@ const SCENARIOS: CaseScenario[] = [
         {
           id: 'labour-3',
           titleBn: '৩. কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE) বরাবর লিখিত অভিযোগ দাখিল করুন।',
-          titleEn: '3. Lodge a formal complaint with regional DIFE Labour Inspector (Hotline: 16104).',
-          metaBn: 'সরকারি দপ্তর · ডিআইএফই (১৬১০৪)',
-          metaEn: 'Govt Authority · DIFE (16104)',
+          titleEn: '3. Lodge a formal complaint with regional DIFE Labour Inspector (Hotline: 16357).',
+          metaBn: 'সরকারি দপ্তর · ডিআইএফই (১৬৩৫৭)',
+          metaEn: 'Govt Authority · DIFE (16357)',
         },
       ],
     },
@@ -328,8 +328,8 @@ const SCENARIOS: CaseScenario[] = [
     userQueryBn: 'দোকানদার আমাকে মেয়াদোত্তীর্ণ পণ্য বিক্রি করেছে এবং টাকা ফেরত দিচ্ছে না। কোন আইনে প্রতিকার পাব?',
     userQueryEn: 'The store sold me expired products and refuses a refund. What remedy do I have under consumer protection laws?',
     step1: {
-      analysisBn: 'মেয়াদোত্তীর্ণ বা ভেজাল পণ্য বিক্রয় ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯ অনুযায়ী দণ্ডনীয় অপরাধ। ঘটনার ৩০ দিনের মধ্যে লিখিত অভিযোগ দাখিল করলে জরিমানা আদায়ের পাশাপাশি অভিযোগকারী ক্ষতিপূরণ লাভ করেন।',
-      analysisEn: 'Selling expired or adulterated goods is a strict statutory offense under Consumers’ Right Protection Act 2009. Complaints filed within 30 days are entitled to statutory rewards.',
+      analysisBn: 'মেয়াদোত্তীর্ণ বা ভেজাল পণ্য বিক্রয় ভোক্তা অধিকার সংরক্ষণ আইন ২০০৯ অনুযায়ী দণ্ডনীয় অপরাধ। অভিযোগের কারণ ঘটার ৩০ দিনের মধ্যে অভিযোগ করতে হয় (ধারা ৬০)। জরিমানা আদায় হলে তার ২৫% অভিযোগকারী পান (ধারা ৭৬(৪))।',
+      analysisEn: 'Selling expired or adulterated goods is a strict statutory offense under Consumers’ Right Protection Act 2009. A complaint must be made within 30 days of the cause arising (s. 60). If a fine is realised, 25% goes to the complainant (s. 76(4)).',
       identifiedIssueBn: 'মেয়াদোত্তীর্ণ পণ্য বিক্রয় ও ভোক্তা অধিকার লঙ্ঘন',
       identifiedIssueEn: 'Sale of Expired Goods & Consumer Protection Violation',
       statuteBn: 'ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯ (ধারা ৫১, ৬০ ও ৭৬)',
@@ -352,7 +352,7 @@ const SCENARIOS: CaseScenario[] = [
       ],
       rightsEn: [
         'Right to full refund or defect-free replacement.',
-        'Right to file complaint to DNCRP within 30 days of purchase.',
+        'Right to complain to DNCRP, within 30 days of the cause arising.',
         'Statutory guarantee to receive 25% of any administrative fine levied on the seller.',
       ],
     },

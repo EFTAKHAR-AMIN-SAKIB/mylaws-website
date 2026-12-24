@@ -25,7 +25,7 @@ export function QuotaExceededModal({
   onClose,
   dailyLimit = 30,
 }: QuotaExceededModalProps) {
-  const { t } = useApp();
+  const { t, num } = useApp();
 
   // Close modal on Escape key
   useEffect(() => {
@@ -52,7 +52,7 @@ export function QuotaExceededModal({
 
   if (!isOpen) return null;
 
-  const formattedLimit = `${dailyLimit}`;
+  const formattedLimit = num(String(dailyLimit));
 
   return (
     <div
@@ -91,11 +91,11 @@ export function QuotaExceededModal({
             id="quota-modal-title"
             className="font-cinzel text-xl sm:text-2xl font-bold text-primary-light tracking-wide"
           >
-            {t('আজকের দৈনিক কোটা শেষ', 'Daily Limit Reached')}
+            {t('আজকের প্রশ্ন শেষ', 'Daily Limit Reached')}
           </h2>
           <p className="font-hind text-xs sm:text-sm text-secondary-light leading-relaxed max-w-sm mx-auto">
             {t(
-              `আপনি আজকের জন্য নির্ধারিত ${formattedLimit}টি আইনি প্রশ্নের কোটা সম্পূর্ণ ব্যবহার করেছেন। গুণগত মান ও সুষ্ঠু সেবা নিশ্চিত করতে প্রতি ব্যবহারকারী দৈনিক ${formattedLimit}টি প্রশ্ন পাঠাতে পারেন।`,
+              `আপনি আজ ${formattedLimit}টি প্রশ্ন করেছেন। একজন দিনে ${formattedLimit}টি প্রশ্ন করতে পারেন। রাত ১২টার পর আবার প্রশ্ন করা যাবে।`,
               `You have reached your daily limit of ${formattedLimit} legal inquiries for today. Please check back tomorrow when your quota automatically refreshes.`
             )}
           </p>
@@ -108,7 +108,7 @@ export function QuotaExceededModal({
               {t(`ব্যবহৃত প্রশ্ন: ${formattedLimit} / ${formattedLimit}টি`, `Inquiries Used: ${formattedLimit} / ${formattedLimit}`)}
             </span>
             <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
-              {t('১০০% পূর্ণ', '100% Reached')}
+              {t('সব শেষ', '100% Reached')}
             </span>
           </div>
 
@@ -121,7 +121,7 @@ export function QuotaExceededModal({
             <Calendar className="h-3.5 w-3.5 text-accent-light shrink-0" />
             <span>
               {t(
-                'পরবর্তী কোটা নবায়ন: প্রতিদিন রাত ১২:০০ টা (মধ্যরাত)',
+                'আবার প্রশ্ন করা যাবে: আজ রাত ১২টার পর',
                 'Next quota refresh: Tonight at 12:00 AM (Midnight)'
               )}
             </span>
@@ -131,7 +131,7 @@ export function QuotaExceededModal({
         {/* Alternative Free Actions */}
         <div className="text-left space-y-2 pt-1">
           <span className="text-xs font-cinzel font-bold text-secondary-light/80 tracking-wider uppercase block">
-            {t('অন্যান্য সুবিধা দেখুন:', 'Available in the meantime:')}
+            {t('এর মধ্যে যা করতে পারেন:', 'Available in the meantime:')}
           </span>
 
           <div className="grid grid-cols-2 gap-2 text-xs font-hind">
@@ -142,10 +142,10 @@ export function QuotaExceededModal({
             >
               <div className="flex items-center gap-1.5 text-accent-light font-semibold text-xs">
                 <FileText className="h-3.5 w-3.5" />
-                <span>{t('খসড়া স্টুডিও', 'Draft Studio')}</span>
+                <span>{t('আবেদন তৈরি করুন', 'Draft Studio')}</span>
               </div>
               <span className="text-xs text-secondary-light line-clamp-1">
-                {t('আদালত ও জিডি আবেদন', 'Court & GD Petitions')}
+                {t('জিডি ও অভিযোগ', 'GDs and complaints')}
               </span>
             </Link>
 
@@ -156,10 +156,10 @@ export function QuotaExceededModal({
             >
               <div className="flex items-center gap-1.5 text-accent-light font-semibold text-xs">
                 <BookOpen className="h-3.5 w-3.5" />
-                <span>{t('আইনি উৎস', 'Legal Sources')}</span>
+                <span>{t('আইন ও বিষয়', 'Laws & Topics')}</span>
               </div>
               <span className="text-xs text-secondary-light line-clamp-1">
-                {t('মূল সরকারি গেজেট ও আইন', 'Official Gazettes & Acts')}
+                {t('বিষয় ধরে আইন দেখুন', 'Browse the law by topic')}
               </span>
             </Link>
           </div>

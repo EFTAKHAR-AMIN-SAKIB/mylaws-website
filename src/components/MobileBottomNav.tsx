@@ -17,9 +17,9 @@ export function MobileBottomNav() {
 
   // Primary mobile navigation items:
   // 1. Home (Overview)
-  // 2. Assistant (AI Legal Guidance - Highlighted)
+  // 2. Assistant (the only assistant button below desktop width)
   // 3. Drafts (Legal Petitions & GDs)
-  // 4. Sources (Statutory Acts & Corpus)
+  // 4. Laws & Topics (topic pages and the law search)
   // Legal help (/lawyers) is reached from the landing page's legal-aid note and the footer.
   const navItems = [
     {
@@ -33,7 +33,6 @@ export function MobileBottomNav() {
       label: t('সহকারী', 'Assistant'),
       icon: Sparkles,
       exact: false,
-      highlight: true,
     },
     {
       href: '/drafts',
@@ -43,7 +42,7 @@ export function MobileBottomNav() {
     },
     {
       href: '/sources',
-      label: t('উৎস', 'Sources'),
+      label: t('আইন ও বিষয়', 'Laws'),
       icon: BookOpen,
       exact: false,
     },
@@ -51,8 +50,8 @@ export function MobileBottomNav() {
 
   return (
     <nav
-      aria-label="Mobile Navigation"
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAF7F0]/95 dark:bg-[#1a1715]/95 backdrop-blur-xl border-t border-[#DDD3C1]/80 dark:border-[#38312B]/80 shadow-[0_-4px_24px_rgba(35,31,28,0.08)] pb-[calc(env(safe-area-inset-bottom,0px)+6px)] pt-1.5 transition-transform duration-200"
+      aria-label={t('মোবাইল মেনু', 'Mobile Navigation')}
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FBF9F5]/95 dark:bg-[#1a1715]/95 backdrop-blur-xl border-t border-[#E7E2D6] dark:border-[#38312B]/80 pb-[calc(env(safe-area-inset-bottom,0px)+6px)] pt-1.5 transition-transform duration-200"
       id="mobile-bottom-nav"
     >
       <div className="flex items-center justify-between px-1 max-w-md mx-auto w-full">
@@ -66,30 +65,19 @@ export function MobileBottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`relative flex flex-col items-center justify-center py-1 px-1 flex-1 min-w-0 rounded-xl transition-all duration-150 active:scale-95 ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`relative flex flex-col items-center justify-center py-1 px-0.5 flex-auto min-w-0 rounded-xl transition-all duration-150 active:scale-95 ${
                 isActive
                   ? 'text-[#825A23] font-semibold'
                   : 'text-[#5A534A] dark:text-[#A89F91] hover:text-[#231F1C] dark:hover:text-[#F1EDE1]'
               }`}
             >
-              {/* Active Indicator Top Pill */}
-              {isActive && (
-                <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 h-1 w-5 rounded-full bg-[#825A23] animate-in fade-in zoom-in duration-150" />
-              )}
-
               <div
-                className={`relative flex items-center justify-center p-1 rounded-xl transition-colors ${
-                  isActive
-                    ? 'bg-[#9A6F32]/12 text-[#825A23]'
-                    : item.highlight
-                    ? 'text-[#825A23]'
-                    : ''
+                className={`flex h-7 w-14 items-center justify-center rounded-full transition-colors ${
+                  isActive ? 'bg-[#825A23]/[0.12] text-[#825A23]' : ''
                 }`}
               >
-                <Icon className={`h-5 w-5 ${item.highlight && !isActive ? 'text-[#825A23]' : ''}`} />
-                {item.highlight && !isActive && (
-                  <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#825A23] animate-pulse" />
-                )}
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
 
               <span

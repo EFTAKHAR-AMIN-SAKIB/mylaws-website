@@ -131,7 +131,7 @@ class OfflinePromptBuilder {
 /// Dart port of the web backend's claim-level grounding check (src/lib/grounding.ts), simplified for
 /// on-device use. Returns the numeric claims in [answer] that are not supported by [groundingTexts].
 class OfflineGroundingValidator {
-  static const Set<int> verifiedHelplines = {999, 16699, 16104, 16121, 109, 106, 100};
+  static const Set<int> verifiedHelplines = {999, 16699, 16357, 16121, 109, 106, 100};
 
   static const Map<String, int> _bnWords = {
     'এক': 1, 'দুই': 2, 'তিন': 3, 'চার': 4, 'পাঁচ': 5, 'ছয়': 6, 'সাত': 7, 'আট': 8, 'নয়': 9,
@@ -180,7 +180,8 @@ class OfflineGroundingValidator {
       r'(\d+(?:\.\d+)?)\s*(?:working\s*days?|days?|months?|years?|hours?|taka|tk|bdt|%|lakh|crore|'
       r'কার্যদিবস|দিন|মাস|বছর|ঘণ্টা|টাকা|লক্ষ|লাখ|কোটি|হাজার|শতাংশ)',
       caseSensitive: false);
-  static final RegExp _longNumber = RegExp(r'(?<![\d.])(\d{3,6})(?![\d.])');
+  // A number right before a full stop ("call 12345.") is still checked; only a decimal ("1.5") is skipped.
+  static final RegExp _longNumber = RegExp(r'(?<![\d.])(\d{3,6})(?!\d|\.\d)');
 
   static List<String> ungroundedClaims(String answer, List<String> groundingTexts) {
     final text = normalizeDigits(answer);

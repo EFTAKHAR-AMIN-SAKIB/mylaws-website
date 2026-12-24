@@ -3,6 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import { useApp } from './AppContext';
+import { UrgentHelp } from './UrgentHelp';
+import { authErrorCode, authErrorMessage, type AuthAction } from '@/lib/authErrors';
+import { urgentKind } from '@/lib/emergency';
+import { readPendingQuestion } from '@/lib/pendingQuestion';
 import { X, Lock, Mail, User as UserIcon, Loader2, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
 
 export function AuthModal() {
@@ -42,25 +46,22 @@ export function AuthModal() {
 
   if (!isAuthModalOpen) return null;
 
+  // An urgent question waiting for sign-in keeps its 999 guidance in view, above the form.
+  const urgent = urgentKind(readPendingQuestion() ?? '');
+
+  const showAuthError = (err: unknown, action: AuthAction) => {
+    console.warn('Sign-in failed:', authErrorCode(err));
+    const message = authErrorMessage(err, action);
+    setErrorMsg(t(message.bn, message.en));
+  };
+
   const handleGoogleSubmit = async () => {
     setErrorMsg(null);
     setSubmitting(true);
     try {
       await signInWithGoogle();
     } catch (err: any) {
-      console.error('Google sign in error:', err);
-      if (err.code === 'auth/popup-closed-by-user') {
-        setErrorMsg(t('লগইন উইন্ডো বন্ধ করা হয়েছে।', 'Sign in popup was closed.'));
-      } else if (err.code === 'auth/unauthorized-domain') {
-        setErrorMsg(
-          t(
-            'Firebase ডোমেন অনুমোদিত নয়: অনুগ্রহ করে Firebase Console > Authentication > Settings > Authorized domains-এ "mylaws-bd.vercel.app" যুক্ত করুন।',
-            'Unauthorized domain: Please add "mylaws-bd.vercel.app" to Authorized Domains in Firebase Console > Authentication > Settings.'
-          )
-        );
-      } else {
-        setErrorMsg(err.message || t('গুগল লগইন ব্যর্থ হয়েছে।', 'Google sign-in failed.'));
-      }
+      showAuthError(err, 'google');
     } finally {
       setSubmitting(false);
     }
@@ -88,21 +89,7 @@ export function AuthModal() {
         await signInWithEmail(email, password);
       }
     } catch (err: any) {
-      console.error('Email auth error:', err);
-      let msg = err.message || t('প্রক্রিয়া ব্যর্থ হয়েছে।', 'Authentication failed.');
-      if (err.code === 'auth/email-already-in-use') {
-        msg = t('এই ইমেইল দিয়ে ইতোমধ্যে একটি অ্যাকাউন্ট রয়েছে। দয়া করে লগইন করুন।', 'Email already in use. Please sign in instead.');
-      } else if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
-        msg = t('ভুল ইমেইল বা পাসওয়ার্ড।', 'Invalid email or password.');
-      } else if (err.code === 'auth/user-not-found') {
-        msg = t('কোনো অ্যাকাউন্ট পাওয়া যায়নি। দয়া করে নিবন্ধন করুন।', 'No account found. Please sign up.');
-      } else if (err.code === 'auth/unauthorized-domain') {
-        msg = t(
-          'Firebase ডোমেন অনুমোদিত নয়: অনুগ্রহ করে Firebase Console > Authentication > Settings > Authorized domains-এ "mylaws-bd.vercel.app" যুক্ত করুন।',
-          'Unauthorized domain: Please add "mylaws-bd.vercel.app" to Authorized Domains in Firebase Console > Authentication > Settings.'
-        );
-      }
-      setErrorMsg(msg);
+      showAuthError(err, mode === 'signup' ? 'signup' : 'login');
     } finally {
       setSubmitting(false);
     }
@@ -129,26 +116,28 @@ export function AuthModal() {
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-amber-400" />
               <h3 id="auth-modal-title" className="font-cinzel text-sm font-semibold tracking-wider text-amber-100">
-                MYLAWS AUTHENTICATION
+                {t('MyLaws অ্যাকাউন্ট', 'MYLAWS ACCOUNT')}
               </h3>
             </div>
             <button
               onClick={closeAuthModal}
               className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-100 transition-colors"
-              aria-label="Close"
+              aria-label={t('বন্ধ করুন', 'Close')}
             >
               <X className="h-5 w-5" />
             </button>
           </div>
           <p className="mt-1 text-xs text-slate-300">
-            {t(
-              'বাংলাদেশের সংবিধান ও আইনি অধিকার নিশ্চিতে আপনার বিশ্বস্ত প্ল্যাটফর্ম',
-              'Your trusted portal for Bangladesh legal rights and verified guidance'
-            )}
+            {t('লগইন করলে দিনে আরও বেশি প্রশ্ন করতে পারবেন।', 'Sign in to ask more questions each day.')}
           </p>
         </div>
 
         <div className="p-6">
+          {urgent && (
+            <div className="mb-4">
+              <UrgentHelp kind={urgent} language={lang} />
+            </div>
+          )}
           {/* Prompt banner if invoked with a reason (e.g. while asking a question) */}
           {authModalPrompt && (
             <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2.5">
@@ -318,7 +307,7 @@ export function AuthModal() {
             </div>
             <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-              <span>{t('ক্লাউডফ্লেয়ার ডি১-এ সংরক্ষিত পূর্ববর্তী প্রশ্ন ও সমাধান', 'History and solutions secured on Cloudflare D1')}</span>
+              <span>{t('চাইলে প্রশ্নের ইতিহাস অ্যাকাউন্টে রাখুন, যেকোনো সময় মুছুন', 'Keep your question history in your account if you want, delete it any time')}</span>
             </div>
           </div>
         </div>

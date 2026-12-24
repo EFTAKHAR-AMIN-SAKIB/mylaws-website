@@ -1,0 +1,4642 @@
+{
+  "constitution-11": {
+    "why": "Article 11 is in Part II (state policy), which article 8(2) says is not judicially enforceable; forum sent people to a writ",
+    "forum": "Principle of state policy, not enforceable in court by itself (Article 8(2)); for a specific grievance use the relevant statute or fundamental right",
+    "checkIn": {
+      "constitution-8": "shall not be judicially enforceable"
+    }
+  },
+  "constitution-30": {
+    "why": "text names the President (prior approval), not a writ court; shared DNA (State binds, private disputes) does not fit a duty placed on the citizen",
+    "doesNotApplyWhen": "Awards or honours that do not come from a foreign state.",
+    "forum": "President of Bangladesh (prior approval)",
+    "check": [
+      "without the prior approval of the President",
+      "from any foreign state"
+    ]
+  },
+  "constitution-33": {
+    "why": "'crpc 61' is the number of another section, held separately as crpc-61",
+    "removeKeywords": [
+      "crpc 61"
+    ]
+  },
+  "constitution-36": {
+    "why": "'পুনর্বাসন' means rehabilitation; the text gives a right to leave and re-enter",
+    "removeKeywords": [
+      "দেশত্যাগ ও পুনর্বাসন"
+    ],
+    "addKeywords": [
+      "দেশত্যাগ ও পুনঃপ্রবেশ"
+    ],
+    "check": [
+      "to leave and re-enter Bangladesh"
+    ]
+  },
+  "constitution-42": {
+    "why": "'no forced acquisition' states a rule the text does not have: acquisition is allowed by authority of law",
+    "removeKeywords": [
+      "no forced acquisition"
+    ],
+    "addKeywords": [
+      "no acquisition without authority of law"
+    ],
+    "check": [
+      "save by authority of law"
+    ]
+  },
+  "constitution-1": {
+    "why": "names the Republic; sends nobody to a writ court",
+    "forum": ""
+  },
+  "constitution-2": {
+    "why": "defines the territory; sends nobody to a writ court",
+    "forum": ""
+  },
+  "constitution-3": {
+    "why": "states the state language; sends nobody to a writ court",
+    "forum": ""
+  },
+  "constitution-4": {
+    "why": "describes anthem, flag and emblem; sends nobody to a writ court",
+    "forum": ""
+  },
+  "constitution-4a": {
+    "why": "display of a portrait; sends nobody to a writ court",
+    "forum": ""
+  },
+  "constitution-5": {
+    "why": "names the capital; sends nobody to a writ court",
+    "forum": ""
+  },
+  "constitution-7a": {
+    "why": "creates an offence (sedition); text names no court and a writ is not the route",
+    "forum": ""
+  },
+  "constitution-48": {
+    "why": "office of President; text gives no role to a writ court or administrative authority, and clause (3) bars court inquiry into the Prime Minister's advice",
+    "forum": ""
+  },
+  "constitution-49": {
+    "why": "mercy power belongs to the President, not the High Court or an administrative authority",
+    "forum": "রাষ্ট্রপতি",
+    "check": [
+      "The President shall have power to grant pardons"
+    ]
+  },
+  "constitution-50": {
+    "why": "term of the President; no role for a writ court or administrative authority",
+    "forum": ""
+  },
+  "constitution-51": {
+    "why": "forum sent people to the High Court although the President is not answerable in any court; only the Government can be proceeded against",
+    "forum": "রাষ্ট্রপতির বিরুদ্ধে কোনো আদালতে যাওয়া যায় না; সরকারের বিরুদ্ধে কার্যধারা নেওয়া যায় (অনুচ্ছেদ ৫১(১))",
+    "check": [
+      "the President shall not be answerable in any court",
+      "shall not prejudice the right of any person to take proceedings against the Government"
+    ]
+  },
+  "constitution-52": {
+    "why": "impeachment is moved and decided in Parliament, not by writ",
+    "forum": "জাতীয় সংসদ (স্পীকারের নিকট প্রস্তাবের নোটিশ)",
+    "check": [
+      "signed by a majority of the total number of members of Parliament and delivered to the Speaker"
+    ]
+  },
+  "constitution-53": {
+    "why": "removal for incapacity is decided by Parliament, not by writ",
+    "forum": "জাতীয় সংসদ (স্পীকারের নিকট প্রস্তাবের নোটিশ)",
+    "check": [
+      "signed by a majority of the total number of members of Parliament, is delivered to the Speaker"
+    ]
+  },
+  "constitution-54": {
+    "why": "Speaker acting as President; no role for a writ court or administrative authority",
+    "forum": ""
+  },
+  "constitution-55": {
+    "why": "composition of the Cabinet; no role for a writ court or administrative authority",
+    "forum": ""
+  },
+  "constitution-56": {
+    "why": "ministers are appointed by the President; forum named the High Court and administrative authorities",
+    "forum": "রাষ্ট্রপতি (নিয়োগ)",
+    "check": [
+      "shall be made by the President"
+    ]
+  },
+  "constitution-57": {
+    "why": "resignation or dissolution goes to the President, not to a writ court",
+    "forum": "রাষ্ট্রপতি",
+    "check": [
+      "placing his resignation in the hands of the President"
+    ]
+  },
+  "constitution-58": {
+    "why": "resignation and termination go through the Prime Minister and President",
+    "forum": "প্রধানমন্ত্রী / রাষ্ট্রপতি",
+    "check": [
+      "placing his resignation in the hands of the Prime Minister for submission to the President"
+    ]
+  },
+  "constitution-61": {
+    "why": "supreme command; no role for a writ court or administrative authority",
+    "forum": ""
+  },
+  "constitution-62": {
+    "why": "law-making power on defence services; no role for a writ court or administrative authority",
+    "forum": ""
+  },
+  "constitution-63": {
+    "why": "text names Parliament (assent to war), not a writ court",
+    "forum": "জাতীয় সংসদ (সম্মতি)",
+    "check": [
+      "except with the assent of Parliament"
+    ]
+  },
+  "constitution-64": {
+    "why": "office of Attorney-General; no role for a writ court or administrative authority",
+    "forum": ""
+  },
+  "constitution-66": {
+    "why": "text sends disqualification disputes to the Election Commission, whose decision is final",
+    "forum": "নির্বাচন কমিশন (সদস্যের অযোগ্যতার বিরোধে; সিদ্ধান্ত চূড়ান্ত — অনুচ্ছেদ ৬৬(৪))",
+    "check": [
+      "the dispute shall be referred to the Election Commission to hear and determine it and the decision of the Commission on such reference shall be final"
+    ]
+  },
+  "constitution-67": {
+    "why": "resignation goes to the Speaker; disputes on disqualification go to the Election Commission under article 66(4)",
+    "forum": "স্পীকার (পদত্যাগপত্র) / নির্বাচন কমিশন (অযোগ্যতার বিরোধে — অনুচ্ছেদ ৬৬(৪))",
+    "check": [
+      "resign his seat by writing under his hand addressed to the Speaker"
+    ],
+    "checkIn": {
+      "constitution-66": "the dispute shall be referred to the Election Commission"
+    }
+  },
+  "constitution-70": {
+    "why": "article 66(4) sends disputes on vacating a seat under article 70 to the Election Commission",
+    "forum": "নির্বাচন কমিশন (অনুচ্ছেদ ৬৬(৪); সিদ্ধান্ত চূড়ান্ত)",
+    "checkIn": {
+      "constitution-66": "whether a member of Parliament should vacate his seat pursuant to article 70, the dispute shall be referred to the Election Commission"
+    }
+  },
+  "constitution-71": {
+    "why": "text names the Chief Election Commissioner for the declaration",
+    "forum": "প্রধান নির্বাচন কমিশনার (কোন আসন রাখবেন তার ঘোষণা)",
+    "check": [
+      "shall deliver to the Chief Election Commissioner a signed declaration"
+    ]
+  },
+  "constitution-78": {
+    "why": "forum named the High Court although the text bars courts from questioning proceedings in Parliament",
+    "forum": "জাতীয় সংসদ (সংসদের কার্যধারার বৈধতা নিয়ে আদালতে প্রশ্ন তোলা যায় না)",
+    "check": [
+      "The validity of the proceedings in Parliament shall not be questioned in any court"
+    ]
+  },
+  "constitution-81": {
+    "why": "forum named the High Court although the Speaker's certificate cannot be questioned in any court",
+    "forum": "স্পীকার (অর্থবিলের সার্টিফিকেট চূড়ান্ত; আদালতে প্রশ্ন তোলা যায় না)",
+    "check": [
+      "such certificate shall be conclusive for all purposes and shall not be questioned in any court"
+    ]
+  },
+  "constitution-95": {
+    "why": "judges are appointed by the President; neither the Supreme Court as a forum nor the administrative tribunal has this role",
+    "forum": "রাষ্ট্রপতি (প্রধান বিচারপতির সঙ্গে পরামর্শ করে অন্য বিচারক নিয়োগ)",
+    "check": [
+      "the other Judges shall be appointed by the President after consultation with the Chief Justice"
+    ]
+  },
+  "constitution-96": {
+    "why": "text gives removal to the President on a resolution of Parliament, not to the courts or administrative tribunal",
+    "forum": "রাষ্ট্রপতি (জাতীয় সংসদের প্রস্তাবক্রমে)",
+    "check": [
+      "except by an order of the President passed pursuant to a resolution of Parliament"
+    ],
+    "note": "follows the stored text; whether clauses (2)-(4) are still the operative version should be checked by a person"
+  },
+  "constitution-98": {
+    "why": "additional judges are appointed by the President",
+    "forum": "রাষ্ট্রপতি",
+    "check": [
+      "the President may appoint one or more duly qualified persons to be Additional Judges"
+    ]
+  },
+  "constitution-106": {
+    "why": "only the President can refer a question, and only to the Appellate Division; forum included the High Court Division and administrative tribunal",
+    "forum": "আপিল বিভাগ (শুধু রাষ্ট্রপতি প্রশ্ন পাঠাতে পারেন)",
+    "check": [
+      "he may refer the question to the Appellate Division for consideration"
+    ]
+  },
+  "constitution-115": {
+    "why": "appointments are made by the President",
+    "forum": "রাষ্ট্রপতি",
+    "check": [
+      "shall be made by the President in accordance with rules made by him"
+    ]
+  },
+  "constitution-116": {
+    "why": "control and discipline vest in the President in consultation with the Supreme Court; administrative tribunal has no role in the text",
+    "forum": "রাষ্ট্রপতি (সুপ্রিম কোর্টের সঙ্গে পরামর্শক্রমে)",
+    "check": [
+      "shall vest in the President and shall be exercised by him in consultation with the Supreme Court"
+    ]
+  },
+  "constitution-125": {
+    "why": "an election can be questioned only by an election petition to the authority set by law; forum offered the High Court and Election Commission",
+    "forum": "আইনে নির্ধারিত কর্তৃপক্ষের কাছে নির্বাচনী দরখাস্ত (অনুচ্ছেদ ১২৫(খ))",
+    "check": [
+      "except by an election petition presented to such authority and in such manner as may be provided for by or under any law made by Parliament"
+    ]
+  },
+  "constitution-141": {
+    "why": "shared emergency DNA (curtailing rights in normal times) has nothing to do with the Public Service Commission's annual report",
+    "doesNotApplyWhen": "অন্য কোনো প্রতিষ্ঠান বা কোম্পানির বার্ষিক প্রতিবেদন; এটি শুধু সরকারি কর্ম কমিশনের প্রতিবেদন নিয়ে।",
+    "check": [
+      "Each commission shall, not later than the first day of March each year, prepare and submit to the President a report"
+    ]
+  },
+  "constitution-141a": {
+    "why": "text gives the proclamation to the President and its approval to Parliament, not to a writ court",
+    "forum": "রাষ্ট্রপতি (প্রধানমন্ত্রীর প্রতিস্বাক্ষরসহ) / জাতীয় সংসদ (অনুমোদন)",
+    "check": [
+      "prior counter signature of the Prime Minister",
+      "approved by a resolution of Parliament"
+    ]
+  },
+  "constitution-141c": {
+    "why": "forum sent people to a writ although this article suspends the right to move any court for the rights named in the order",
+    "forum": "রাষ্ট্রপতির আদেশে উল্লিখিত অধিকারের জন্য আদেশ চলাকালে আদালতে যাওয়ার অধিকার স্থগিত থাকে",
+    "check": [
+      "the right to move any court for the enforcement of such of the rights conferred by Part III",
+      "shall remain suspended"
+    ]
+  },
+  "constitution-142": {
+    "why": "text gives no Supreme Court role; amendment is by Parliament with the President's assent",
+    "forum": "জাতীয় সংসদ / রাষ্ট্রপতি (সম্মতি)",
+    "check": [
+      "by Act of Parliament",
+      "presented to the President for his assent"
+    ],
+    "note": "Supreme Court review of amendments is not stated in the stored articles (see 7B, 26(3)); keep the old value if the owner wants that case-law point"
+  },
+  "constitution-145a": {
+    "why": "treaties go to the President and Parliament, not to a civil court",
+    "forum": "রাষ্ট্রপতি / জাতীয় সংসদ",
+    "check": [
+      "shall be submitted to the President, who shall cause them to be laid before Parliament"
+    ]
+  },
+  "constitution-147": {
+    "why": "pay of high office-holders is set by Act of Parliament; civil court has no role",
+    "forum": ""
+  },
+  "constitution-148": {
+    "why": "oaths of office; civil court has no role",
+    "forum": ""
+  },
+  "constitution-149": {
+    "why": "saving clause; sends nobody to a civil court",
+    "forum": ""
+  },
+  "constitution-150": {
+    "why": "transitional provisions; sends nobody to a civil court",
+    "forum": ""
+  },
+  "constitution-151": {
+    "why": "repeal clause; sends nobody to a civil court",
+    "forum": ""
+  },
+  "constitution-152": {
+    "why": "definitions; sends nobody to a civil court",
+    "forum": ""
+  },
+  "constitution-153": {
+    "why": "citation and commencement; sends nobody to a civil court",
+    "forum": ""
+  },
+  "property-54a": {
+    "why": "a suit to enforce a contract belongs to the Specific Relief Act (sra-21a); this section only requires writing, registration and a time",
+    "removeKeywords": [
+      "চুক্তি বলবতের মামলা"
+    ],
+    "addKeywords": [
+      "বায়না দলিল রেজিস্ট্রি"
+    ],
+    "check": [
+      "can be made only by an instrument in writing and registered under the Registration Act, 1908"
+    ]
+  },
+  "property-122b": {
+    "why": "keyword says cancelling a heba, but the section covers only section 122A gifts and its own DNA excludes ordinary heba",
+    "removeKeywords": [
+      "হেবা বাতিল জেলা জজ"
+    ],
+    "addKeywords": [
+      "ভোগাধিকার দান বাতিল জেলা জজ"
+    ],
+    "check": [
+      "A gift under section 122A shall be irrevocable after registration",
+      "the District Judge may, upon an application by the other party"
+    ]
+  },
+  "disability-31": {
+    "why": "DNA credits section 5 to the Election Commission; it is section 5 of the National Identity Registration Act 2010",
+    "doesNotApplyWhen": "জাতীয় পরিচয়পত্র বা এনআইডি (জাতীয় পরিচয় নিবন্ধন আইন ২০১০-এর ধারা ৫)।",
+    "checkIn": {
+      "nid-5": "জাতীয় পরিচয়পত্র পাইবার অধিকারী হইবেন"
+    }
+  },
+  "disability-37": {
+    "why": "forum cites ss.38-39 for the police, but s.38 (read on bdlaws) makes these offences non-cognizable and triable by a first class Judicial Magistrate on the aggrieved person's case",
+    "forum": "প্রথম শ্রেণির বিচারিক ম্যাজিস্ট্রেট আদালত (ধারা ৩৮; অপরাধ অ-আমলযোগ্য)",
+    "check": [
+      "উহা এই আইনের অধীন অপরাধ হইবে"
+    ],
+    "note": "s.38 is not in the corpus; read at https://bdlaws.minlaw.gov.bd/act-1126/section-43021.html"
+  },
+  "ata-18": {
+    "why": "no 'Anti-Terrorism Act 2026' exists in the corpus; the Act is of 2009, amended in 2026",
+    "removeKeywords": [
+      "anti terrorism act 2026 section 18 20 ban entity activities social media press"
+    ],
+    "addKeywords": [
+      "anti terrorism act 2009 section 18 20 ban entity activities social media press"
+    ],
+    "check": [
+      "সত্তার যাবতীয় কার্যক্রম নিষিদ্ধ ঘোষণা করিতে পারিবে"
+    ]
+  },
+  "ata-28": {
+    "why": "DNA shows an internal id (act-888) instead of the law's name",
+    "doesNotApplyWhen": "আইন-শৃঙ্খলা বিঘ্নকারী অপরাধ (দ্রুত বিচার) আইন ২০০২-এর মামলা।",
+    "check": [
+      "কেবল এই আইনের অধীন অপরাধের মামলার বিচার করিবে"
+    ]
+  },
+  "partition-3": {
+    "why": "pre-emption (অগ্রক্রয়) is section 96 of the State Acquisition and Tenancy Act (sat-96); here a sharer buys only when a sale is requested in a partition suit",
+    "removeKeywords": [
+      "বাটোয়ারা অগ্রক্রয়"
+    ]
+  },
+  "partition-4": {
+    "why": "pre-emption against an outside buyer is sat-96; this section works only when that buyer sues for partition of a dwelling-house",
+    "removeKeywords": [
+      "বহিরাগত ক্রেতা প্রাক-ক্রয়"
+    ],
+    "addKeywords": [
+      "বহিরাগত ক্রেতার বাটোয়ারা মামলা"
+    ],
+    "check": [
+      "such transferee sues for partition"
+    ]
+  },
+  "nid-11": {
+    "why": "DNA says banks, SIM and passport already lawfully require an NID; the text says nobody may be compelled or denied a service until a notification under sub-section (1)",
+    "doesNotApplyWhen": "এনআইডি পাওয়া, সংশোধন বা হারানো কার্ড তোলার নিয়ম (ধারা ৫, ৮ ও ৯)।",
+    "check": [
+      "উপ-ধারা (১) এর অধীন প্রজ্ঞাপন জারি না করা পর্যন্ত"
+    ],
+    "checkIn": {
+      "nid-9": "নূতন জাতীয় পরিচয়পত্রের জন্য আবেদন করিতে পারিবেন"
+    },
+    "note": "btrc-sim-limit does tie SIM registration to an NID; no support found for banks, and the passport charter also accepts a birth certificate at some ages"
+  },
+  "coop-23a": {
+    "why": "Bangladesh Bank has no role in this section; the text names the Registrar, and section 86 needs the Registrar's complaint",
+    "forum": "নিবন্ধক (সমবায় অধিদপ্তর) / আদালত (নিবন্ধকের লিখিত অভিযোগে, ধারা ৮৬)",
+    "check": [
+      "উহার নাম সংশোধন করিয়া নিবন্ধককে অবহিত করিতে হইবে"
+    ],
+    "checkIn": {
+      "coop-86": "লিখিত অভিযোগ ছাড়া কোন আদালত"
+    }
+  },
+  "coop-23b": {
+    "why": "keywords attach the 7 years/10 lakh penalty to cooperative fraud; the text punishes banking without Bangladesh Bank approval",
+    "removeKeywords": [
+      "7 years jail 10 lakh fine samity fraud",
+      "সমবায় প্রতারণা ৭ বছর জেল ১০ লক্ষ টাকা"
+    ],
+    "addKeywords": [
+      "samity illegal banking 7 years jail 10 lakh fine",
+      "সমিতির অবৈধ ব্যাংকিং ৭ বছর জেল ১০ লক্ষ টাকা"
+    ],
+    "check": [
+      "পূর্বানুমোদন ব্যতিরেকে ব্যাংকিং ব্যবসা পরিচালনা করিতে পারিবে না"
+    ]
+  },
+  "blast-guidelines-arrest-54": {
+    "why": "DNA describes what the guideline covers, and its '15 points' is not in the text",
+    "doesNotApplyWhen": "আদালতের পরোয়ানায় গ্রেফতার; এই নির্দেশনা ৫৪ ধারায় বিনা পরোয়ানায় গ্রেফতার নিয়ে।",
+    "check": [
+      "carrying out arrest under section 54"
+    ]
+  },
+  "blast-guidelines-remand-167": {
+    "why": "DNA describes what the guideline covers, its '15 points' is not in the text, and it speaks of arrest warrants, not remand",
+    "doesNotApplyWhen": "জেল হেফাজতে থাকা বা জামিনের আবেদন; এই নির্দেশনা ১৬৭ ধারায় পুলিশ হেফাজত (রিমান্ড) নিয়ে।",
+    "check": [
+      "Detention in police custody (remand) under Section 167 of the CrPC"
+    ]
+  },
+  "labour-107": {
+    "why": "keywords describe overlapping shifts; TEXT bars work on vehicles beyond the permitted hours",
+    "removeKeywords": [
+      "shift overlap",
+      "ekadhik shift nisheedh",
+      "overlapping shifts",
+      "shift change rules",
+      "shift timing regulation"
+    ],
+    "addKeywords": [
+      "vehicle work beyond permitted hours",
+      "যানবাহনে অতিরিক্ত সময় কাজ",
+      "একাধিক যানবাহনে কাজ"
+    ],
+    "check": [
+      "কোন শ্রমিক কোন যানবাহনে বা একাধিক যানবাহনে কাজ করিবেন না"
+    ]
+  },
+  "labour-120": {
+    "why": "wages under s.2(45), which this section builds on, exclude housing, travel and other items, so 'all allowances included' is false",
+    "removeKeywords": [
+      "all allowances included"
+    ],
+    "note": "s.2(45) read on the bdlaws page of the Act (clauses ka to gha); it is not in the corpus"
+  },
+  "labour-13": {
+    "why": "section is closure because of an illegal strike; a lock-out is a separate matter (s.211) and is not in TEXT",
+    "removeKeywords": [
+      "lock out"
+    ]
+  },
+  "labour-130": {
+    "why": "court-ordered and income tax deductions are s.125(2)(cha)/(ja), not the three heads in this section; no 50 percent ceiling in TEXT",
+    "removeKeywords": [
+      "court attachment wages",
+      "income tax deduction",
+      "50 percent ceiling"
+    ],
+    "addKeywords": [
+      "cooperative insurance deduction wages"
+    ],
+    "check": [
+      "ধারা-১২৫ (২) (ঞ), (ট) এবং (ঠ) এর অধীন"
+    ],
+    "checkIn": {
+      "labour-125": "সরকার কর্তৃক অনুমোদিত কোন সমবায় সমিতিকে প্রদানের জন্য"
+    }
+  },
+  "labour-131": {
+    "why": "TEXT no longer sends unpaid wages of a dead or missing worker to the Labour Court; they go to the welfare foundation fund",
+    "removeKeywords": [
+      "deceased dues labour court"
+    ],
+    "addKeywords": [
+      "শ্রমিক কল্যাণ ফাউন্ডেশন তহবিল"
+    ],
+    "check": [
+      "‘শ্রমিক কল্যাণ ফাউন্ডেশন তহবিল’ এ জমা প্রদান করিতে হইবে"
+    ]
+  },
+  "labour-134": {
+    "why": "TEXT is a joint application by the unpaid workers; it gives a union no claim (union applications are s.213)",
+    "removeKeywords": [
+      "union joint claim"
+    ]
+  },
+  "labour-135": {
+    "why": "the employer must deposit the whole sum ordered, not 50 percent",
+    "removeKeywords": [
+      "50 percent deposit"
+    ],
+    "addKeywords": [
+      "employer full deposit before appeal"
+    ],
+    "check": [
+      "সেই অর্থ শ্রম আদালতে জমা দিয়াছেন"
+    ]
+  },
+  "labour-137": {
+    "why": "TEXT is only recovery from the employer when another responsible person does not pay; certificate cases, public demand recovery and distress warrants are not in it",
+    "removeKeywords": [
+      "certificate case",
+      "public demand recovery",
+      "distress warrant wages"
+    ]
+  },
+  "labour-15": {
+    "why": "TEXT exempts establishments with fewer than five workers; it says nothing of seasonal ones",
+    "removeKeywords": [
+      "seasonal establishment"
+    ]
+  },
+  "labour-2-65": {
+    "why": "the definition does not deal with civil servants; their service cases belong to admin-trib-4",
+    "removeKeywords": [
+      "additional secretary government ministry labour court",
+      "civil servant excluded labour act"
+    ],
+    "note": "DNA D1 already points civil servants to the Administrative Tribunal",
+    "addKeywords": [
+      "who can sue in labour court",
+      "labour act 2006 applies to whom"
+    ]
+  },
+  "labour-25": {
+    "why": "the limit in TEXT is one-tenth of wages, not 1/32",
+    "removeKeywords": [
+      "1/32 wage limit"
+    ],
+    "addKeywords": [
+      "1/10 wage limit fine",
+      "মজুরীর এক দশমাংশ জরিমানা"
+    ],
+    "check": [
+      "প্রদেয় মজুরীর এক দশমাংশের অধিক"
+    ]
+  },
+  "labour-26": {
+    "why": "retrenchment (chhantai) is s.20; this section is termination 'other than' the ways given elsewhere in the chapter",
+    "removeKeywords": [
+      "chhattai",
+      "ছাঁটাই"
+    ],
+    "note": "people also use the word loosely for any firing; moved to labour-20"
+  },
+  "labour-20": {
+    "why": "receives the Bangla word for retrenchment that was stored on labour-26",
+    "addKeywords": [
+      "ছাঁটাই"
+    ],
+    "check": [
+      "কোন প্রতিষ্ঠান হইতে ছাঁটাই করা যাইবে"
+    ]
+  },
+  "labour-27": {
+    "why": "5 years and 14 days are the old scale; TEXT now gives 7, 15 and 30 days with steps at 3 and 10 years",
+    "removeKeywords": [
+      "resignation gratuity 5 years 10 years",
+      "চাকরি ছাড়লে সুবিধা ১৪ দিন ৩০ দিন"
+    ],
+    "addKeywords": [
+      "resignation compensation 3 years 10 years",
+      "চাকরি ছাড়লে সুবিধা ৭ দিন ১৫ দিন ৩০ দিন"
+    ],
+    "check": [
+      "৭ (সাত) দিনের মজুরি",
+      "১৫ (পনের) দিনের মজুরি",
+      "যদি তিনি ৩ (তিন) বৎসরের বেশি কিন্তু ১০ (দশ) বছরের কম"
+    ]
+  },
+  "labour-28a": {
+    "why": "TEXT has no tripartite committee and no compensation; the government settles the relationship by rules",
+    "removeKeywords": [
+      "tripokkhio committee",
+      "factory destruction compensation"
+    ]
+  },
+  "labour-29": {
+    "why": "section is about provident funds only; pensions are another subject",
+    "removeKeywords": [
+      "pension fund"
+    ]
+  },
+  "labour-46": {
+    "why": "s.33 covers only matters under its own chapter (chapter 2), so it is not the route for maternity benefit",
+    "forum": "DIFE হটলাইন ১৬৩৫৭ / শ্রম আদালত",
+    "checkIn": {
+      "labour-33": "এই অধ্যায়ের অধীন কোন বিষয় সম্পর্কে যদি কোন অভিযোগ থাকে",
+      "labour-213": "কোন অধিকার প্রয়োগের জন্য শ্রম আদালতে দরখাস্ত করিতে পারিবেন"
+    }
+  },
+  "labour-48": {
+    "why": "TEXT has no 16 weeks; the Act now gives 120 days (s.46)",
+    "removeKeywords": [
+      "16 weeks wages"
+    ],
+    "addKeywords": [
+      "maternity daily wage divide by 26"
+    ],
+    "check": [
+      "২৬ (ছাব্বিশ) দ্বারা ভাগ করিতে হইবে"
+    ]
+  },
+  "labour-50": {
+    "why": "TEXT does not make the dismissal void; it only keeps the maternity benefit alive",
+    "removeKeywords": [
+      "void dismissal pregnancy"
+    ],
+    "addKeywords": [
+      "maternity benefit after dismissal"
+    ],
+    "check": [
+      "উহা হইতে তিনি বঞ্চিত হইবেন না"
+    ]
+  },
+  "labour-91": {
+    "why": "toilets are s.59; TEXT is bathing and washing facilities",
+    "removeKeywords": [
+      "toilet and washroom"
+    ],
+    "addKeywords": [
+      "factory bathroom washing facility",
+      "গোসলখানা"
+    ],
+    "check": [
+      "উপযুক্ত গোসলখানা ও ধৌতকরণের সুবিধা"
+    ],
+    "note": "s.59 seen on the bdlaws page of the Act; it is not in the corpus"
+  },
+  "labour-93": {
+    "why": "the threshold in TEXT is more than 25 workers, not 50",
+    "removeKeywords": [
+      "50 shromik rest room"
+    ],
+    "addKeywords": [
+      "25 shromik rest room"
+    ],
+    "check": [
+      "সাধারণত ২৫ (পঁচিশ) জনের অধিক শ্রমিক"
+    ]
+  },
+  "labour-95": {
+    "why": "receives the tea-garden schooling words wrongly stored on labour-96; schooling is in clause (kha) here",
+    "addKeywords": [
+      "tea garden school",
+      "cha shromik shishu shikkha"
+    ],
+    "check": [
+      "ছয় হইতে বারো বছর বয়সী শিশু সন্তানগণের"
+    ]
+  },
+  "labour-96": {
+    "why": "all keywords are about schooling (s.95); TEXT is housing for tea garden workers",
+    "removeKeywords": [
+      "cha bagan shikkha",
+      "tea garden school",
+      "cha shromik shishu shikkha",
+      "free school tea workers",
+      "tea estate school"
+    ],
+    "addKeywords": [
+      "tea garden worker housing",
+      "cha bagan bashosthan",
+      "চা বাগানের শ্রমিকের ঘর"
+    ],
+    "check": [
+      "তাহার পরিবারের জন্য গৃহায়নের সুবিধার ব্যবস্থা করিবেন"
+    ]
+  },
+  "labour-97": {
+    "why": "all keywords are about medical care of newspaper workers (s.98); TEXT is daily necessities in tea gardens",
+    "removeKeywords": [
+      "shongbadpotro shromik chikitsa",
+      "newspaper workers medical care",
+      "journalist medical benefits",
+      "press workers",
+      "medical expense reimbursement"
+    ],
+    "addKeywords": [
+      "tea garden daily necessities",
+      "cha bagan nittoproyojonio jinish",
+      "চা বাগানে নিত্যপ্রয়োজনীয় জিনিস"
+    ],
+    "check": [
+      "তাহাদের দৈনন্দিন প্রয়োজনীয় জিনিস প্রাপ্তির সুবিধার ব্যবস্থা করিবেন"
+    ]
+  },
+  "labour-98": {
+    "why": "all keywords are about group insurance (s.99); TEXT is medical care for newspaper workers and dependants",
+    "removeKeywords": [
+      "newspaper group insurance",
+      "shongbadpotro group bima",
+      "press bima",
+      "journalist insurance",
+      "mandatory group life newspaper"
+    ],
+    "addKeywords": [
+      "newspaper workers medical care",
+      "shongbadpotro shromik chikitsa",
+      "journalist medical benefits"
+    ],
+    "check": [
+      "সংবাদপত্র প্রতিষ্ঠানের খরচে"
+    ]
+  },
+  "labour-196a": {
+    "why": "DIFE has no part in anti-union discrimination; under s.196Kha the Director General of the Department of Labour gives the orders",
+    "forum": "শ্রম অধিদপ্তর / শ্রম আদালত",
+    "check": [
+      "এন্টি-ট্রেড ইউনিয়ন ডিসক্রিমিনেশন বিষয়ক তদন্ত কার্যক্রম"
+    ],
+    "checkIn": {
+      "labour-213": "কোন অধিকার প্রয়োগের জন্য শ্রম আদালতে দরখাস্ত করিতে পারিবেন"
+    },
+    "note": "s.196Kha read on the bdlaws page of the Act; it is not in the corpus"
+  },
+  "contract-65": {
+    "why": "DNA shuts out the party who broke the contract, but illustration (c) gives the singer who wilfully stayed away her pay for the nights sung",
+    "doesNotApplyWhen": "চুক্তি বাতিল হয়নি, শুধু ভঙ্গ হওয়ায় ক্ষতিপূরণ চাইলে (সেখানে ধারা ৭৩ প্রযোজ্য)।",
+    "check": [
+      "When an agreement is discovered to be void, or when a contact becomes void",
+      "B must pay A for the five nights on which she had sung"
+    ],
+    "checkIn": {
+      "contract-73": "When a contract has been broken, the party who suffers by such breach is entitled to receive"
+    }
+  },
+  "vat-13": {
+    "why": "the consumer directorate has no role in displaying VAT certificates; VAT officers impose the penalty (s.85)",
+    "forum": "মূসক কমিশনারেট / জাতীয় রাজস্ব বোর্ড (NBR ভ্যাট গোয়েন্দা)",
+    "checkIn": {
+      "vat-85": "নিবন্ধন বা টার্নওভার কর সনদপত্র যথাস্থানে প্রদর্শন না করিবার ব্যর্থতা বা অনিয়ম"
+    }
+  },
+  "vat-51": {
+    "why": "the consumer directorate has no role in tax invoices; VAT officers impose the penalty (s.85)",
+    "forum": "এনবিআর মূসক গোয়েন্দা / সংশ্লিষ্ট মূসক কমিশনারেট",
+    "checkIn": {
+      "vat-85": "উৎসে কর কর্তন সনদপত্র প্রদান না করিবার ব্যর্থতা বা অনিয়ম"
+    }
+  },
+  "arb-43": {
+    "why": "bias of the arbitrator is not a ground in TEXT; the ground is fraud or corruption",
+    "removeKeywords": [
+      "fraud bias arbitrator",
+      "পক্ষপাতদুষ্ট সালিস রায় বাতিল"
+    ],
+    "addKeywords": [
+      "fraud corruption arbitral award",
+      "দুর্নীতি প্রভাবিত সালিসী রোয়েদাদ"
+    ],
+    "check": [
+      "সালিসী রোয়েদাদ তঞ্চকতা বা দুর্নীতি দ্বারা প্ররোচিত বা প্রভাবান্বিত"
+    ]
+  },
+  "customs-226": {
+    "why": "TEXT is the appeal to the tribunal; the High Court is not in it",
+    "removeKeywords": [
+      "customs 2023 tribunal high court"
+    ],
+    "addKeywords": [
+      "customs tribunal appeal 90 days"
+    ],
+    "check": [
+      "[৯০ (নব্বই) দিনের] মধ্যে আপিল দায়ের করিতে হইবে"
+    ]
+  },
+  "admin-trib-10": {
+    "why": "keywords are the exclusive jurisdiction of s.4, not this bar on challenging tribunal orders; DNA offers a writ exception that Articles 102(5) and 117(2) rule out; forum should be the appeal body of s.6",
+    "removeKeywords": [
+      "bar jurisdiction civil court service matter",
+      "civil servant cannot sue civil court",
+      "সরকারি চাকরির মামলা দেওয়ানি আদালতে বারিত",
+      "শ্রম আদালতে সরকারি কর্মচারী নয়"
+    ],
+    "addKeywords": [
+      "administrative tribunal order challenge in court",
+      "ট্রাইব্যুনালের আদেশ আদালতে চ্যালেঞ্জ"
+    ],
+    "doesNotApplyWhen": "বেসরকারি প্রতিষ্ঠানের শ্রমিকের মামলা (বাংলাদেশ শ্রম আইন ২০০৬)।",
+    "forum": "প্রশাসনিক আপিল ট্রাইব্যুনাল (ধারা ৬ অনুযায়ী আপিল); অন্য কোনো আদালতে নয়",
+    "check": [
+      "no proceedings, order or decision of a Tribunal shall be liable to be challenged"
+    ],
+    "checkIn": {
+      "admin-trib-6": "prefer an appeal to the Administrative Appellate Tribunal",
+      "constitution-102-1": "a tribunal to which article 117 applies",
+      "constitution-117": "no court shall entertain any proceedings or make any order",
+      "labour-213": "কোন অধিকার প্রয়োগের জন্য শ্রম আদালতে দরখাস্ত করিতে পারিবেন"
+    },
+    "note": "whether the Supreme Court still allows a writ in rare cases is case law, not in the corpus"
+  },
+  "epz-labour-137": {
+    "why": "BEPZA zonal office has no role here; TEXT makes the ordinary Labour Court and Labour Appellate Tribunal act until the EPZ ones are formed",
+    "forum": "শ্রম আদালত (ইপিজেড শ্রম আদালত গঠিত না হওয়া পর্যন্ত) / শ্রম আপিল ট্রাইব্যুনাল",
+    "check": [
+      "ইপিজেড শ্রম আদালত ও ইপিজেড শ্রম আপিল ট্রাইব্যুনাল গঠিত না হওয়া পর্যন্ত",
+      "যথাক্রমে ইপিজেড শ্রম আদালত এবং ইপিজেড শ্রম আপিল ট্রাইব্যুনাল হিসাবে গণ্য হইবে"
+    ]
+  },
+  "mra-15": {
+    "why": "offences under the Act are non-cognizable and a court takes them only on the Authority's written complaint (ss.41-42), so the police station and magistrate are not where a citizen goes",
+    "forum": "মাইক্রোক্রেডিট রেগুলেটরী অথরিটি (MRA)",
+    "check": [
+      "কর্তৃপক্ষের সনদ ব্যতীত কোন ক্ষুদ্রঋণ প্রতিষ্ঠান"
+    ],
+    "note": "ss.41-42 read on the bdlaws page of the Act; they are not in the corpus"
+  },
+  "mra-17": {
+    "why": "TEXT is licence conditions and the ban on transfer; it gives borrowers no complaint route or protection from harassment",
+    "removeKeywords": [
+      "ngo microcredit borrower complaint",
+      "এনজিও কিস্তি হয়রানি",
+      "ক্ষুদ্রঋণ গ্রাহক সুরক্ষা"
+    ],
+    "addKeywords": [
+      "mra license transfer ban",
+      "ক্ষুদ্রঋণ সনদ হস্তান্তর"
+    ],
+    "check": [
+      "হস্তান্তরযোগ্য হইবে না এবং এইরূপ হস্তান্তর ফলবলবিহীন (void) হইবে"
+    ],
+    "note": "no other corpus entry covers harassment over NGO instalments, so such questions lose this (wrong) landing place"
+  },
+  "btrc-sim-limit": {
+    "why": "DNA cites Telecom Act s.67, which is about obstructing or diverting telecommunication, not fake SIM registration",
+    "doesNotApplyWhen": "অন্যের এনআইডিতে নিবন্ধিত সিম দিয়ে মোবাইল ব্যাংকিং, হুন্ডি বা জুয়া চালানোর অপরাধ (সাইবার সুরক্ষা আইন ২০২৬ ধারা ২১)।",
+    "checkIn": {
+      "cyber-prot-21": "অন্যের জাতীয় পরিচয়পত্রে নিবন্ধিত সিম ব্যবহার করিয়া মোবাইল ব্যাংকিং পরিচালনা",
+      "telecom-67": "টেলিযোগাযোগে বাধা দিলে বা প্রতিবন্ধকতা সৃষ্টি করিলে"
+    }
+  },
+  "shariat-3": {
+    "why": "TEXT has no one-third limit on wills",
+    "removeKeywords": [
+      "muslim wasiyat one third"
+    ],
+    "addKeywords": [
+      "muslim wasiyat declaration"
+    ],
+    "check": [
+      "adoption, wills and legacies were also specified"
+    ]
+  },
+  "dpdp-7": {
+    "why": "financial data is not on the Act's list of sensitive personal data (s.2 definition, read on bdlaws)",
+    "removeKeywords": [
+      "biometric health financial privacy bangladesh"
+    ],
+    "addKeywords": [
+      "biometric health data privacy bangladesh"
+    ],
+    "check": [
+      "উপাত্তধারীর কোনো সংবেদনশীল ব্যক্তিগত উপাত্ত প্রক্রিয়া",
+      "স্বাস্থ্যকর্মী কর্তৃক চিকিৎসার দায়িত্ব পালন"
+    ],
+    "note": "the definition section is not in the corpus"
+  },
+  "food-safety-10": {
+    "why": "Section 10 is resignation and removal of the chairman/members; meetings and quorum are section 12",
+    "removeKeywords": [
+      "BFSA meetings",
+      "quorum",
+      "shova bfsa",
+      "কর্তৃপক্ষের সভা",
+      "কোরাম"
+    ],
+    "addKeywords": [
+      "BFSA chairman resignation removal",
+      "চেয়ারম্যান বা সদস্যের পদত্যাগ ও অপসারণ"
+    ],
+    "check": [
+      "চেয়ারম্যান বা কোন সদস্যকে তাহার পদ হইতে অপসারণ"
+    ]
+  },
+  "food-safety-11": {
+    "why": "Section 11 is only who acts as chairman when the post is vacant; powers and functions are section 13",
+    "removeKeywords": [
+      "BFSA powers",
+      "food standards",
+      "supply chain safety",
+      "khomota o karjaboli",
+      "কর্তৃপক্ষের ক্ষমতা ও কার্যাবলী",
+      "খাদ্য মান"
+    ],
+    "addKeywords": [
+      "acting chairman BFSA",
+      "চেয়ারম্যানের পদ শূন্য"
+    ],
+    "check": [
+      "চেয়ারম্যানের পদ শূন্য হইলে",
+      "জ্যেষ্ঠতম সদস্য সাময়িকভাবে চেয়ারম্যানের দায়িত্ব পালন করিবেন"
+    ]
+  },
+  "food-safety-12": {
+    "why": "Section 12 is the Authority's meetings; technical committees are section 17",
+    "removeKeywords": [
+      "Technical Committee",
+      "scientific risk analysis",
+      "karigori komiti",
+      "কারিগরি কমিটি",
+      "বৈজ্ঞানিক ঝুঁকি"
+    ],
+    "addKeywords": [
+      "BFSA meetings",
+      "কর্তৃপক্ষের সভা",
+      "কোরাম"
+    ],
+    "check": [
+      "কর্তৃপক্ষ উহার সভার কার্যপদ্ধতি",
+      "সভার কোরাম হইবে"
+    ]
+  },
+  "food-safety-13": {
+    "why": "Section 13 is the Authority's duties and functions; it sets up no scientific panel",
+    "removeKeywords": [
+      "scientific panels",
+      "scientific panel",
+      "সাইন্টিফিক প্যানেল"
+    ],
+    "addKeywords": [
+      "BFSA duties and functions",
+      "কর্তৃপক্ষের দায়িত্ব ও কার্যাবলী"
+    ],
+    "check": [
+      "কর্তৃপক্ষের প্রধান দায়িত্ব ও কার্যাবলী"
+    ]
+  },
+  "food-safety-14": {
+    "why": "Section 14 is the secretary, staff and departments; other committees are section 18 and it has nothing on crisis investigation",
+    "removeKeywords": [
+      "ad hoc committees",
+      "emergency investigation",
+      "bishesh komiti",
+      "বিশেষ কমিটি",
+      "খাদ্য সংকট তদন্ত"
+    ],
+    "addKeywords": [
+      "BFSA secretary and staff",
+      "কর্তৃপক্ষের সচিব",
+      "সাংগঠনিক কাঠামো"
+    ],
+    "check": [
+      "কর্তৃপক্ষের একজন সচিব থাকিবেন",
+      "সাংগঠনিক কাঠামো"
+    ]
+  },
+  "food-safety-15": {
+    "why": "Section 15 forms the central coordination committee; secretary and staff appointment is section 14",
+    "removeKeywords": [
+      "secretary appointment",
+      "scientific officers",
+      "kormokorta niog",
+      "সচিব ও কর্মকর্তা নিয়োগ"
+    ],
+    "addKeywords": [
+      "food safety coordination committee",
+      "সমন্বয় কমিটি"
+    ],
+    "check": [
+      "কেন্দ্রীয় নিরাপদ খাদ্য ব্যবস্থাপনা সমন্বয় কমিটি"
+    ]
+  },
+  "food-safety-16": {
+    "why": "Section 16 is coordination committee meetings; it has nothing on service conditions or pay",
+    "removeKeywords": [
+      "service conditions",
+      "remuneration",
+      "chakrir shortoboli",
+      "চাকরির শর্তাবলী",
+      "বেতন ভাতা"
+    ],
+    "addKeywords": [
+      "coordination committee meeting",
+      "সমন্বয় কমিটির সভা"
+    ],
+    "check": [
+      "সমন্বয় কমিটির চেয়ারপারসন",
+      "বৎসরে কমপক্ষে ৩ (তিন) বার"
+    ]
+  },
+  "food-safety-17": {
+    "why": "Section 17 is technical committees, not hiring consultants or toxicologists",
+    "removeKeywords": [
+      "consultants",
+      "poramorshok",
+      "বিশেষজ্ঞ পরামর্শক",
+      "টক্সিকোলজিস্ট"
+    ],
+    "addKeywords": [
+      "technical committee",
+      "karigori komiti",
+      "কারিগরি কমিটি"
+    ],
+    "check": [
+      "প্রয়োজনীয় সংখ্যক কারিগরি কমিটি গঠন"
+    ]
+  },
+  "food-safety-18": {
+    "why": "Section 18 is forming other committees; it gives the chairman no powers",
+    "removeKeywords": [
+      "Chairman powers",
+      "executive administration",
+      "chairmanner khomota",
+      "চেয়ারম্যানের ক্ষমতা"
+    ],
+    "addKeywords": [
+      "other committees BFSA",
+      "অন্যান্য কমিটি গঠন"
+    ],
+    "check": [
+      "অন্যান্য কমিটি গঠন"
+    ]
+  },
+  "food-safety-19": {
+    "why": "Section 19 is directions to other bodies; the fund is section 20 and testing fees are not here",
+    "removeKeywords": [
+      "BFSA Fund",
+      "testing fees",
+      "bfsa tohovil",
+      "কর্তৃপক্ষের তহবিল"
+    ],
+    "addKeywords": [
+      "BFSA directions to other agencies",
+      "অন্য সংস্থাকে নির্দেশনা"
+    ],
+    "check": [
+      "প্রয়োজনীয় নির্দেশনা প্রদান করিতে পারিবে",
+      "উক্ত নির্দেশনা অনুযায়ী কার্যসম্পাদনে বাধ্য থাকিবে"
+    ]
+  },
+  "food-safety-28": {
+    "why": "Text is about industrial oil, waste and adulterants kept on food premises; pesticides are sections 23 and 30",
+    "removeKeywords": [
+      "pesticides near food"
+    ]
+  },
+  "food-safety-4": {
+    "why": "The council meets at least twice a year; the Bangla keyword means once in two years",
+    "removeKeywords": [
+      "দ্বিবার্ষিক সভা"
+    ],
+    "addKeywords": [
+      "বছরে দুইবার সভা"
+    ],
+    "check": [
+      "বৎসরে কমপক্ষে ২ (দুই) বার পরিষদের সভা"
+    ]
+  },
+  "food-safety-48": {
+    "why": "The sample is divided into four parts, not three",
+    "removeKeywords": [
+      "three samples",
+      "তিন ভাগে নমুনা"
+    ],
+    "addKeywords": [
+      "four sample parts",
+      "চার ভাগে নমুনা"
+    ],
+    "check": [
+      "নমুনাকে চারটি অংশে বিভক্ত করিবেন"
+    ]
+  },
+  "food-safety-57": {
+    "why": "Section 57 is seized goods put before a magistrate; on-the-spot destruction of perishables is section 56",
+    "removeKeywords": [
+      "perishable disposal"
+    ],
+    "addKeywords": [
+      "seized goods before magistrate"
+    ],
+    "check": [
+      "ম্যাজিষ্ট্রেটের সম্মুখে উপস্থাপন করা হইবে"
+    ]
+  },
+  "food-safety-63": {
+    "why": "The section spares an innocent seller from action altogether; it does not reduce a sentence",
+    "removeKeywords": [
+      "সাজা লাঘব"
+    ],
+    "addKeywords": [
+      "না জেনে ভেজাল বিক্রি",
+      "দায় হইতে অব্যাহতি"
+    ],
+    "check": [
+      "এই ধারার অধীন দায় হইতে অব্যাহতিপ্রাপ্ত",
+      "জ্ঞাতসারে সংশ্লিষ্টতা না থাকার"
+    ]
+  },
+  "food-safety-64": {
+    "why": "Text names a first class magistrate or metropolitan magistrate court, not a senior judicial magistrate",
+    "removeKeywords": [
+      "Senior Judicial Magistrate"
+    ],
+    "addKeywords": [
+      "first class magistrate food court"
+    ],
+    "check": [
+      "প্রথম শ্রেণীর ম্যাজিস্ট্রেট আদালত"
+    ]
+  },
+  "food-safety-68": {
+    "why": "The limit is 90 working days, not 90 days",
+    "removeKeywords": [
+      "90 days limit",
+      "৯০ দিনের মধ্যে তদন্ত"
+    ],
+    "addKeywords": [
+      "90 working days investigation",
+      "৯০ কার্যদিবস তদন্ত"
+    ],
+    "check": [
+      "৯০ (নববই) কার্যদিবসের মধ্যে"
+    ]
+  },
+  "food-safety-70": {
+    "why": "Text only applies the CrPC to search and arrest; it states no power to break locks",
+    "removeKeywords": [
+      "break locks",
+      "তালা ভাঙার ক্ষমতা"
+    ]
+  },
+  "food-safety-71": {
+    "why": "Text sends the arrested person or goods to the nearest police station; no 24 hour rule, court production, custody or malkhana",
+    "removeKeywords": [
+      "24 hours production",
+      "judicial custody",
+      "malkhana",
+      "২৪ ঘণ্টার মধ্যে সোপর্দ",
+      "আদালতে হাজির"
+    ],
+    "addKeywords": [
+      "arrested person sent to police station",
+      "গ্রেফতারকৃত ব্যক্তিকে থানায় প্রেরণ"
+    ],
+    "check": [
+      "নিকটস্থ থানার ভারপ্রাপ্ত কর্মকর্তার নিকট প্রেরণ করিতে হইবে"
+    ]
+  },
+  "food-safety-76": {
+    "why": "Text says the competent civil court; no joint district judge",
+    "removeKeywords": [
+      "joint district judge"
+    ],
+    "addKeywords": [
+      "five times compensation food",
+      "৫ গুণ ক্ষতিপূরণ"
+    ],
+    "check": [
+      "উপযুক্ত দেওয়ানী আদালতে",
+      "অনূর্ধ্ব ৫ (পাঁচ) গুণ আর্থিক ক্ষতিপূরণ"
+    ]
+  },
+  "food-safety-77": {
+    "why": "The civil appeal goes to the District Judge within 90 days, not to the High Court or Supreme Court",
+    "removeKeywords": [
+      "high court division",
+      "supreme court",
+      "হাইকোর্টে সিভিল আপিল"
+    ],
+    "addKeywords": [
+      "district judge appeal",
+      "জেলা জজের আদালতে আপীল"
+    ],
+    "check": [
+      "জেলা জজের আদালতে আপীল"
+    ]
+  },
+  "food-safety-78": {
+    "why": "Text has no power to summon witnesses; it is a complaint to the Authority and an administrative fine",
+    "removeKeywords": [
+      "summoning witnesses",
+      "সাক্ষী তলব"
+    ],
+    "addKeywords": [
+      "administrative fine 3 lakh",
+      "প্রশাসনিক জরিমানা"
+    ],
+    "check": [
+      "অনধিক ৩ (তিন) লক্ষ টাকা প্রশাসনিক জরিমানা"
+    ]
+  },
+  "food-safety-79": {
+    "why": "The appeal lies to the Government; text names no ministry",
+    "removeKeywords": [
+      "ministry of food",
+      "মন্ত্রণালয়ে আপিল"
+    ],
+    "addKeywords": [
+      "appeal to government",
+      "সরকারের নিকট আপীল"
+    ],
+    "check": [
+      "সরকারের নিকট আপীল দায়ের"
+    ]
+  },
+  "food-safety-8": {
+    "why": "Section 8 is only the four year term; disqualification is section 9, resignation and removal section 10",
+    "removeKeywords": [
+      "disqualification",
+      "member removal",
+      "resignation",
+      "shodossho oyoggota",
+      "সদস্য অপসারণ"
+    ],
+    "addKeywords": [
+      "term of office",
+      "চেয়ারম্যানের মেয়াদ",
+      "সদস্য মেয়াদ"
+    ],
+    "check": [
+      "৪ (চার) বৎসর পর্যন্ত স্বীয় পদে বহাল থাকিবেন"
+    ]
+  },
+  "food-safety-9": {
+    "why": "Section 9 is qualifications and disqualifications; the term of office is section 8",
+    "removeKeywords": [
+      "tenure",
+      "term of office",
+      "meyadh",
+      "চেয়ারম্যানের মেয়াদ",
+      "সদস্য মেয়াদ"
+    ],
+    "addKeywords": [
+      "chairman member qualification",
+      "disqualification",
+      "চেয়ারম্যান ও সদস্যের যোগ্যতা"
+    ],
+    "check": [
+      "চেয়ারম্যান হিসাবে নিয়োগ লাভের যোগ্য হইবেন",
+      "চেয়ারম্যান ও সদস্য পদে নিয়োগ লাভের যোগ্য হইবেন না"
+    ]
+  },
+  "food-safety-81": {
+    "why": "Text is failure of duty handled by departmental discipline; it has nothing on corruption",
+    "removeKeywords": [
+      "corruption liability",
+      "দুর্নীতি"
+    ],
+    "addKeywords": [
+      "departmental action against officer",
+      "বিভাগীয় শৃঙ্খলামূলক কার্যক্রম"
+    ],
+    "check": [
+      "বিভাগীয় শৃঙ্খলামূলক কার্যক্রম"
+    ]
+  },
+  "food-safety-82": {
+    "why": "Text names ministries, departments and local government, not police or customs",
+    "removeKeywords": [
+      "police customs support"
+    ]
+  },
+  "cyber-prot-31": {
+    "why": "Sub-sections (1) and (2) cover investigation of every offence under the Act; only the 24 hour magistrate check is limited to sections 21, 25 and 26",
+    "doesNotApplyWhen": "ধারা ২১, ২৫ ও ২৬ ছাড়া অন্য ধারার মামলায় ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের যাচাইয়ের নিয়মটি নেই (তবে তদন্তের সাধারণ নিয়ম সব ধারার মামলায় চলে)।",
+    "check": [
+      "এই আইনের অধীন সংঘটিত কোনো অপরাধ তদন্ত করিবেন",
+      "তবে ধারা ২১, ২৫ ও ২৬ এ বর্ণিত অপরাধের অভিযোগে মামলা দায়ের হইলে"
+    ]
+  },
+  "cyber-prot-35": {
+    "why": "Article 33 production is before the nearest magistrate or the tribunal; text gives the High Court no role",
+    "forum": "নিকটস্থ ম্যাজিস্ট্রেট / সাইবার ট্রাইব্যুনাল",
+    "check": [
+      "নিকটস্থ ম্যাজিস্ট্রেট বা ট্রাইব্যুনালে হাজির করিবেন"
+    ]
+  },
+  "land-crime-12": {
+    "why": "Section 12 is filling public or government land; wetland filling is section 6E of the Environment Conservation Act",
+    "removeKeywords": [
+      "wetland filling penalty"
+    ],
+    "addKeywords": [
+      "government land filling penalty"
+    ],
+    "check": [
+      "জনসাধারণের ব্যবহার্য কোনো ভূমি আংশিক বা সম্পূর্ণভাবে ভরাট করিয়া"
+    ],
+    "checkIn": {
+      "env-6e": "জলাধার হিসাবে চিহ্নিত জায়গা ভরাট"
+    }
+  },
+  "land-crime-14": {
+    "why": "Section 14 is the Deputy Commissioner removing occupation or fill and restoring land; no preventive orders or equipment seizure",
+    "removeKeywords": [
+      "preventive land orders",
+      "oporadh protirodh bebostha",
+      "equipment seizure land",
+      "অপরাধ প্রতিরোধ ব্যবস্থা"
+    ],
+    "addKeywords": [
+      "deputy commissioner remove illegal occupation",
+      "জেলা প্রশাসক অবৈধ দখল অপসারণ"
+    ],
+    "check": [
+      "জেলা প্রশাসক সংশ্লিষ্ট ভূমি হইতে বেআইনী দখল, স্থাপনা, প্রতিবন্ধকতা"
+    ]
+  },
+  "land-crime-4": {
+    "why": "Section 4 is land fraud; forged deeds are section 5 and forcible occupation is sections 7 and 8. Selling more than one's own share is here (clause ga), not in section 6",
+    "removeKeywords": [
+      "land grabbing via forged deed",
+      "forged deed under land crime act 2023",
+      "জাল দলিল তৈরি",
+      "জোরপূর্বক দখল",
+      "পৈতৃক জমি দখল",
+      "land grabbing",
+      "ভূমি দখল"
+    ],
+    "addKeywords": [
+      "অন্যের জমি নিজের বলে বিক্রি",
+      "co-sharer excess sale",
+      "শরিকের অতিরিক্ত জমি বিক্রি",
+      "নিজের ভাগের বেশি পৈতৃক জমি"
+    ],
+    "check": [
+      "স্বীয় মালিকানাধীন ভূমির অতিরিক্ত ভূমি বা অন্যের মালিকানাধীন ভূমি"
+    ],
+    "note": "Routing tests may rely on the removed or moved words; run them after applying."
+  },
+  "land-crime-5": {
+    "why": "Section 5 is deed forgery; occupation of land is sections 7 and 8",
+    "removeKeywords": [
+      "land grabbing",
+      "ভূমি দখল"
+    ],
+    "addKeywords": [
+      "forged deed under land crime act 2023"
+    ],
+    "check": [
+      "কোনো মিথ্যা দলিল বা কোনো মিথ্যা দলিলের অংশবিশেষ প্রস্তুতকরণ"
+    ]
+  },
+  "land-crime-6": {
+    "why": "Text is about recording proven forged deeds, sending suspected fraud to court, and no sale without the latest khatian; a co-sharer selling beyond their share is section 4(1)(ga), and partition is not here",
+    "removeKeywords": [
+      "co-sharer excess sale",
+      "shorik jomi bikri",
+      "partition prevention",
+      "শরিকের অতিরিক্ত জমি বিক্রি",
+      "নিজের ভাগের বেশি পৈতৃক জমি",
+      "অন্য শরিকদের না জানিয়ে",
+      "পৈতৃক জমি এক শরিক গোপনে বিক্রি",
+      "শরিক গোপনে বিক্রি"
+    ],
+    "addKeywords": [
+      "no land sale without khatian",
+      "খতিয়ান ছাড়া জমি বিক্রি",
+      "জাল দলিল রেকর্ডে লিপিবদ্ধ"
+    ],
+    "check": [
+      "বলবৎ সর্বশেষ খতিয়ান না থাকিলে",
+      "প্রতারণা বা জালিয়াতির মাধ্যমে সৃজিত বা প্রস্তুতকৃত মর্মে সংশ্লিষ্ট নথি, রেজিস্টার বা রেকর্ডপত্রে লিপিবদ্ধ"
+    ],
+    "checkIn": {
+      "land-crime-4": "স্বীয় মালিকানাধীন ভূমির অতিরিক্ত ভূমি"
+    },
+    "note": "Routing tests may rely on the co-sharer words; they are moved to land-crime-4."
+  },
+  "land-crime-7": {
+    "why": "Making a forged deed is section 5; section 7 is unlawful possession",
+    "removeKeywords": [
+      "forged deed under land crime act 2023"
+    ]
+  },
+  "mflo-11a": {
+    "why": "Section 11A is about criminal offences tried by the court of the area; the Arbitration Council tries no offence",
+    "forum": "Court of the area where the offence was committed, or where the complainant or the accused lives or last lived",
+    "check": [
+      "shall be tried by a Court within the local limits of whose jurisdiction",
+      "the complainant or the accused resides or last resided"
+    ]
+  },
+  "mflo-12": {
+    "why": "This only amends the 1929 Act; a person asking about child marriage today needs the 2017 Act held in the corpus",
+    "removeKeywords": [
+      "balyabibaho"
+    ],
+    "note": "The amended 1929 Act is no longer the child marriage law in the corpus (child-marriage-2 etc. are the 2017 Act); consider saying so in the entry."
+  },
+  "mflo-4": {
+    "why": "The shared DNA limits the Ordinance to marriage, divorce, polygamy and maintenance, which excludes this very inheritance rule; the Arbitration Council and Family Court are given no role in succession",
+    "doesNotApplyWhen": "হিন্দু, খ্রিস্টান বা অন্য অমুসলিম নাগরিকের উত্তরাধিকার; আর সন্তান মারা যাওয়ার আগেই সম্পত্তির মালিক মারা গেলে।",
+    "forum": "",
+    "check": [
+      "In the event of the death of any son or daughter of the propositus before the opening of succession"
+    ],
+    "checkIn": {
+      "mflo-1": "applies to all Muslim citizens"
+    }
+  },
+  "mflo-5": {
+    "why": "Section 5 is omitted; marriage registration is in the 1974 Act (mmr-3, mmr-5), so these words lead to an empty section and the forum misleads",
+    "removeKeywords": [
+      "marriage registration",
+      "nikah kazi",
+      "kabin registration",
+      "বিবাহ রেজিস্ট্রেশন",
+      "কাজী রেজিস্ট্রি",
+      "কাবিননামা"
+    ],
+    "addKeywords": [
+      "mflo section 5 omitted"
+    ],
+    "forum": "",
+    "check": [
+      "Omitted by section 15 of the Muslim Marriages and Divorces (Registration) Act, 1974"
+    ],
+    "checkIn": {
+      "mmr-3": "every marriage solemnized under Muslim law shall be registered"
+    },
+    "note": "legalStatus is active although the section is omitted."
+  },
+  "mflo-9": {
+    "why": "Text covers only a wife's maintenance; a child's maintenance is not in it",
+    "removeKeywords": [
+      "child support",
+      "সন্তানের ভরণপোষণ"
+    ]
+  },
+  "mflo-9-enforcement": {
+    "why": "The entry is section 9(3), the keyword says 9(2)",
+    "removeKeywords": [
+      "মুসলিম পারিবারিক আইন ধারা ৯(২)"
+    ],
+    "addKeywords": [
+      "মুসলিম পারিবারিক আইন ধারা ৯(৩)"
+    ],
+    "check": [
+      "(3) Any amount payable under sub-section (1) or (2)"
+    ]
+  },
+  "landref-6": {
+    "why": "Text says only a competent court; it gives the District Judge or High Court no specific role",
+    "forum": "উপযুক্ত আদালত (দেওয়ানি আদালত)",
+    "check": [
+      "উপযুক্ত আদালতের আদেশ ব্যতিরেকে"
+    ]
+  },
+  "landref-13": {
+    "why": "Section 13 sends nobody to an authority, section 16 gives the prescribed authority only crop, contract-ending and storage disputes, and AC Land/UNO are not named",
+    "forum": "",
+    "check": [
+      "বর্গাদারকে লিখিতভাবে এই মর্মে প্রস্তাব করিবেন"
+    ],
+    "checkIn": {
+      "landref-16": "(খ) বর্গাচুক্তির অবসান; এবং (গ) উৎপন্ন ফসলের গোলাজাত ও মাড়াইয়ের স্থান নির্ধারণ"
+    }
+  },
+  "passport-6": {
+    "why": "The appeal in Article 10 is against the authority's orders, not against police harassment during verification",
+    "doesNotApplyWhen": "পুলিশ ভেরিফিকেশনে হয়রানির অভিযোগ; আর পাসপোর্ট না দেওয়ার আদেশের বিরুদ্ধে আপিলের নিয়ম অনুচ্ছেদ ১০-এ আছে।",
+    "checkIn": {
+      "passport-10": "may prefer an appeal against that order"
+    }
+  },
+  "passport-10": {
+    "why": "The bar covers any order made by the Government; the text does not say gazetted",
+    "doesNotApplyWhen": "সরকারের নিজের দেওয়া আদেশ (এর বিরুদ্ধে এই অনুচ্ছেদে আপিল চলে না)।",
+    "check": [
+      "no appeal shall lie against any order made by the Government"
+    ]
+  },
+  "legalaid-11": {
+    "why": "Section 11 is only the district committee's meetings; getting a free lawyer is section 16",
+    "removeKeywords": [
+      "district legal aid",
+      "free government lawyer",
+      "panel advocate 16699",
+      "জেলা লিগ্যাল এইড",
+      "বিনামূল্যে সরকারি আইনজীবী"
+    ],
+    "addKeywords": [
+      "district legal aid committee meeting",
+      "জেলা লিগ্যাল এইড কমিটির সভা"
+    ],
+    "check": [
+      "প্রতি মাসে কমপক্ষে ১ (এক) বার কমিটির সভা"
+    ]
+  },
+  "legalaid-20": {
+    "why": "Section 20 is reports from the Directorate and its offices; it has nothing on who is eligible",
+    "removeKeywords": [
+      "legal aid eligibility",
+      "free lawyer criteria",
+      "dusto nari aini shohayota",
+      "লিগ্যাল এইড যোগ্যতা",
+      "দরিদ্রদের আইনি সহায়তা"
+    ],
+    "addKeywords": [
+      "legal aid directorate report",
+      "অধিদপ্তরের প্রতিবেদন বা বিবরণী"
+    ],
+    "check": [
+      "প্রতিবেদন বা বিবরণী আহ্বান করিতে পারিবে"
+    ]
+  },
+  "legalaid-24": {
+    "why": "Section 24 is the power to make regulations; mediation is sections 21B and 21C",
+    "removeKeywords": [
+      "legal aid adr",
+      "mediation",
+      "apos mimangsha",
+      "free mediation",
+      "বিকল্প বিরোধ নিষ্পত্তি",
+      "আপস"
+    ],
+    "addKeywords": [
+      "legal aid regulations",
+      "আইনগত সহায়তা প্রবিধান প্রণয়ন"
+    ],
+    "check": [
+      "প্রবিধান প্রণয়ন করিতে পারিবে"
+    ],
+    "checkIn": {
+      "legalaid-21b": "মধ্যস্থতার মাধ্যমে নিষ্পত্তির উদ্দেশ্যে আবেদন করিতে হইবে"
+    }
+  },
+  "legalaid-9": {
+    "why": "Section 9 lists the district committee's members; getting a free lawyer is section 16",
+    "removeKeywords": [
+      "free panel lawyer",
+      "সরকারি আইনজীবী"
+    ],
+    "addKeywords": [
+      "district legal aid committee members",
+      "জেলা কমিটির সদস্য"
+    ],
+    "check": [
+      "একটি জেলা কমিটি থাকিবে"
+    ]
+  },
+  "pouro-53": {
+    "why": "Text gives the citizen charter to the pourashava and guidelines to the Government; the Deputy Commissioner has no role",
+    "forum": "পৌরসভা",
+    "check": [
+      "প্রতিটি পৌরসভা নির্ধারিত পদ্ধতি অনুসরণ করিয়া"
+    ]
+  },
+  "pouro-79": {
+    "why": "Text does not list diagnostic centres (the City Corporation Act does); only the pourashava registers, with no civil surgeon or mobile court",
+    "removeKeywords": [
+      "pourashava private clinic diagnostic coaching registration",
+      "পৌরসভা ক্লিনিক ডায়াগনস্টিক কোচিং নিবন্ধন"
+    ],
+    "addKeywords": [
+      "pourashava private hospital clinic coaching registration",
+      "পৌরসভা ক্লিনিক কোচিং সেন্টার নিবন্ধন"
+    ],
+    "forum": "পৌরসভা",
+    "check": [
+      "টিউটোরিয়াল স্কুল, কোচিং সেন্টার, প্রাইভেট হাসপাতাল বা ক্লিনিক",
+      "পৌরসভা প্রয়োজনীয় তদন্ত করিয়া সন্তোষজনক বিবেচিত হইলে উহা নিবন্ধন করিবে"
+    ]
+  },
+  "pouro-104": {
+    "why": "The standing committee's decision is final under this section, so pointing on to a section 118 appeal contradicts it",
+    "forum": "পৌর মেয়র ও সংশ্লিষ্ট স্থায়ী কমিটি (কমিটির সিদ্ধান্ত চূড়ান্ত)",
+    "check": [
+      "এই বিষয়ে কমিটির সিদ্ধান্ত চূড়ান্ত বলিয়া গণ্য হইবে"
+    ]
+  },
+  "dep-protect-4": {
+    "why": "Garbled double negative: it reads as if co-operatives and wallets were covered",
+    "doesNotApplyWhen": "সদস্য প্রতিষ্ঠান নয় এমন জায়গায় রাখা টাকা, যেমন অনুমোদনহীন সমবায় সমিতি বা অবৈধ স্কিম।",
+    "check": [
+      "সদস্য প্রতিষ্ঠানের আমানত সুরক্ষা সংক্রান্ত"
+    ]
+  },
+  "dep-protect-21": {
+    "why": "Payment of the excess from liquidation assets is not in this section or any held section of the act",
+    "doesNotApplyWhen": "একই ব্যাংকে একজন আমানতকারীর ২ লক্ষ টাকার বেশি যে অংশ, তা এই সুরক্ষার মধ্যে পড়ে না।",
+    "check": [
+      "প্রত্যেক আমানতকারীর জন্য সুরক্ষিত আমানতের সর্বোচ্চ সীমা হইবে ২ (দুই) লক্ষ টাকা"
+    ]
+  },
+  "children-2013-33": {
+    "why": "Joint trial of a child with an adult is not in this section's text (it bars death, life and ordinary jail sentences).",
+    "removeKeywords": [
+      "no joint trial"
+    ]
+  },
+  "children-2013-44": {
+    "why": "Section is about arrest; police bail is s.52 and court bail s.29.",
+    "removeKeywords": [
+      "child bail",
+      "shishur jamin",
+      "শিশু জামিন"
+    ],
+    "addKeywords": [
+      "child arrest",
+      "shishu greftar",
+      "শিশুকে হাতকড়া"
+    ],
+    "check": [
+      "গ্রেফতার করিবার পর কোন শিশুকে হাতকড়া"
+    ]
+  },
+  "children-2013-52": {
+    "why": "Takes the bail keywords wrongly placed on s.44.",
+    "addKeywords": [
+      "child bail",
+      "shishur jamin",
+      "শিশু জামিন"
+    ],
+    "check": [
+      "জামিনে মুক্তি প্রদান করিতে পারিবেন"
+    ]
+  },
+  "children-2013-61": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes adults who run the institution.",
+    "doesNotApplyWhen": "বৈধ প্রত্যয়নপত্র আছে এবং নির্ধারিত শর্তও পূরণ করে এমন প্রতিষ্ঠান চালানো এই ধারায় অপরাধ নয়।",
+    "check": [
+      "বৈধ প্রত্যয়নপত্র ব্যতীত ধারা ৬০ এ উল্লিখিত কোন প্রতিষ্ঠান পরিচালনা করা",
+      "শর্ত পূরণ করিতে ব্যর্থ"
+    ]
+  },
+  "children-2013-70": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the adult carer.",
+    "doesNotApplyWhen": "শিশুটি যার হেফাজত, দায়িত্ব বা পরিচর্যায় নেই, এমন ব্যক্তির আঘাত বা নির্যাতন এই ধারায় পড়ে না।",
+    "check": [
+      "তাহার হেফাজতে, দায়িত্বে বা পরিচর্যায় থাকা কোন শিশুকে"
+    ]
+  },
+  "children-2013-71": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the adult who uses a child for begging.",
+    "doesNotApplyWhen": "ভিক্ষা নয়, কাজে নিয়োগের কথা বলে শিশুকে শোষণ করা (ধারা ৮০)।",
+    "check": [
+      "কোন শিশুকে ভিক্ষার উদ্দেশ্যে নিয়োগ করেন"
+    ],
+    "checkIn": {
+      "children-2013-80": "কাজে নিয়োগের কথা বলিয়া হস্তগত করে"
+    }
+  },
+  "children-2013-72": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the adult carer.",
+    "doesNotApplyWhen": "শিশুর দেখাশোনার দায়িত্বে নেই এমন ব্যক্তির প্রকাশ্যে নেশাগ্রস্ত হওয়া।",
+    "check": [
+      "শিশুর দেখাশুনার দায়িত্বে থাকাকালে"
+    ]
+  },
+  "children-2013-73": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the person who gives the drug.",
+    "doesNotApplyWhen": "অসুস্থতা বা জরুরি কারণে যোগ্য ডাক্তারের আদেশে শিশুকে ওষুধ দেওয়া।",
+    "check": [
+      "উপযুক্ত যোগ্যতাসম্পন্ন ডাক্তারের আদেশ ব্যতীত"
+    ]
+  },
+  "children-2013-74": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the adult who takes or admits the child.",
+    "doesNotApplyWhen": "শিশুকে সরাসরি মাদকদ্রব্য বা নেশার ওষুধ দেওয়া (ধারা ৭৩)।",
+    "check": [
+      "ঔষধ বিক্রয়ের স্থানে লইয়া যায়"
+    ],
+    "checkIn": {
+      "children-2013-73": "কোন শিশুকে নেশাগ্রস্তকারী মাদকদ্রব্য বা ঔষধ প্রদান করে"
+    }
+  },
+  "children-2013-75": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the person who incites the child.",
+    "doesNotApplyWhen": "শিশুর কাছ থেকে কোনো জিনিস বন্ধক নেওয়া (ধারা ৭৬)।",
+    "check": [
+      "ঋণ গ্রহণ করিতে"
+    ],
+    "checkIn": {
+      "children-2013-76": "বন্ধক গ্রহণ করিলে"
+    }
+  },
+  "children-2013-76": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the person who takes the pledge.",
+    "doesNotApplyWhen": "শিশুকে বাজি ধরতে বা ঋণ নিতে উসকানি দেওয়া (ধারা ৭৫)।",
+    "check": [
+      "বন্ধক গ্রহণ করিলে"
+    ],
+    "checkIn": {
+      "children-2013-75": "উসকানি প্রদান করে"
+    },
+    "note": "The heading also says 'purchase' (ক্রয়) but the stored text only punishes taking a pledge."
+  },
+  "children-2013-77": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the person who allows it.",
+    "doesNotApplyWhen": "৪ বছর বা তার কম বয়সী শিশু; শিশুকে যৌনবৃত্তিতে নামানো বা উৎসাহ দেওয়া ধারা ৭৮-এর বিষয়।",
+    "check": [
+      "৪ (চার) বৎসরের অধিক বয়সের কোন শিশুকে"
+    ],
+    "checkIn": {
+      "children-2013-78": "যৌনবৃত্তিতে প্রবৃত্ত করিলে"
+    }
+  },
+  "children-2013-78": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the adult guardian or carer.",
+    "doesNotApplyWhen": "শিশুকে ধর্ষণ বা যৌন পীড়নের বিচার (নারী ও শিশু নির্যাতন দমন আইন, ধারা ৯ ও ১০)।",
+    "checkIn": {
+      "nari-shishu-9": "কোন নারী বা শিশুকে ধর্ষণ করেন",
+      "nari-shishu-10": "কোন নারী বা শিশুর যৌন অঙ্গ"
+    }
+  },
+  "children-2013-79": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the person who uses the child.",
+    "doesNotApplyWhen": "শিশু নিজে কোনো অপরাধে অভিযুক্ত হলে তার বিচার (শিশু-আদালত, ধারা ১৬)।",
+    "check": [
+      "কোন শিশুর দ্বারা আগ্নেয়াস্ত্র"
+    ],
+    "checkIn": {
+      "children-2013-16": "শিশু কর্তৃক সংঘটিত যে কোনো অপরাধের বিচার"
+    }
+  },
+  "children-2013-80": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the adult exploiter.",
+    "doesNotApplyWhen": "শিশুকে দিয়ে ভিক্ষা করানো (ধারা ৭১)।",
+    "check": [
+      "কার্যতঃ শিশুকে নিজ স্বার্থে শোষণ করে"
+    ],
+    "checkIn": {
+      "children-2013-71": "কোন শিশুর দ্বারা ভিক্ষা করান"
+    }
+  },
+  "children-2013-81": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the person or company that publishes.",
+    "doesNotApplyWhen": "শিশুকে শনাক্ত করা যায় না এমন সংবাদ, অথবা শিশু-আদালতের অনুমতি নিয়ে প্রকাশ (ধারা ২৮)।",
+    "check": [
+      "প্রত্যক্ষ বা পরোক্ষভাবে শনাক্ত করা যায়"
+    ],
+    "checkIn": {
+      "children-2013-28": "প্রকাশের অনুমতি প্রদান করিতে পারিবে"
+    }
+  },
+  "children-2013-82": {
+    "why": "Shared DNA sends every adult accused to the CrPC/Penal Code, but this section itself punishes the person who helps the escape.",
+    "doesNotApplyWhen": "শিশু নিজে পালিয়ে গেলে; তাতে শিশুর কোনো অপরাধ হয় না (ধারা ৬৯)।",
+    "check": [
+      "পলায়ন করিতে সাহায্য করিলে"
+    ],
+    "checkIn": {
+      "children-2013-69": "উক্ত শিশু কোন অপরাধ করিয়াছে বলিয়া গণ্য হইবে না"
+    }
+  },
+  "children-2013-83": {
+    "why": "Shared DNA sends every adult to the CrPC/Penal Code, but this section itself makes the informant pay compensation.",
+    "doesNotApplyWhen": "আদালতে শিশু সম্পর্কে দেওয়া সত্য তথ্য, যা বিরক্তিকর বা তুচ্ছ নয়।",
+    "check": [
+      "মিথ্যা, বিরক্তিকর বা তুচ্ছ প্রকৃতির"
+    ]
+  },
+  "domestic-4": {
+    "why": "Section is the police officer's duty to inform; the enforcement officer is s.5-6.",
+    "removeKeywords": [
+      "protection officer",
+      "shurokkha kormokorta",
+      "upazila women affairs",
+      "মহিলা বিষয়ক কর্মকর্তা",
+      "সুরক্ষা কর্মকর্তা"
+    ]
+  },
+  "domestic-7": {
+    "why": "Takes the medical report subject wrongly placed on s.9.",
+    "addKeywords": [
+      "স্বাস্থ্য পরীক্ষার রিপোর্ট"
+    ],
+    "check": [
+      "স্বাস্থ্য পরীক্ষার রিপোর্ট"
+    ]
+  },
+  "domestic-9": {
+    "why": "Text only requires treatment; medical reports are dealt with in s.6 and s.7.",
+    "removeKeywords": [
+      "মেডিকেল রিপোর্ট"
+    ]
+  },
+  "domestic-12": {
+    "why": "Section only says where to file; the protection order itself is s.14.",
+    "removeKeywords": [
+      "protection order magistrate",
+      "shurokkha adesh",
+      "সুরক্ষা আদেশ"
+    ]
+  },
+  "domestic-14": {
+    "why": "Residence and eviction words belong to the residence order in s.15.",
+    "removeKeywords": [
+      "residence order",
+      "eviction protection",
+      "matrimonial home",
+      "bari theke ber kore deoya",
+      "বাড়ি থেকে বের করে দেওয়া",
+      "বসবাসের অধিকার",
+      "রেসিডেন্স অর্ডার"
+    ]
+  },
+  "domestic-15": {
+    "why": "Money, treatment cost and maintenance belong to the compensation order in s.16; takes the eviction words from s.14 and s.16.",
+    "removeKeywords": [
+      "monetary relief",
+      "medical expenses",
+      "maintenance order",
+      "khotipuron",
+      "চিকিৎসা ব্যয়",
+      "আর্থিক ক্ষতিপূরণ",
+      "ভরণপোষণ"
+    ],
+    "addKeywords": [
+      "bari theke ber kore deoya",
+      "বাড়ি থেকে বের করে দেওয়া",
+      "রেসিডেন্স অর্ডার"
+    ],
+    "check": [
+      "বেদখল করা বা ভোগ দখলে কোনরূপ বাধা"
+    ]
+  },
+  "domestic-16": {
+    "why": "Residence and eviction words belong to s.15; this section is compensation and maintenance.",
+    "removeKeywords": [
+      "shared household",
+      "residence order",
+      "bari theke ber kore deya",
+      "যৌথ বসতবাড়ি",
+      "বাড়ি থেকে তাড়িয়ে দেওয়া"
+    ],
+    "addKeywords": [
+      "আর্থিক ক্ষতিপূরণ",
+      "চিকিৎসা খরচ"
+    ],
+    "check": [
+      "আর্থিক ক্ষতিপূরণ সংক্ষুব্ধ ব্যক্তিকে",
+      "ক্ষতির জন্য চিকিৎসা খরচ"
+    ]
+  },
+  "domestic-17": {
+    "why": "Takes the child custody words wrongly placed on s.19.",
+    "addKeywords": [
+      "সন্তানের হেফাজত",
+      "shontaner hefazot",
+      "বাচ্চার জিম্মাদারি"
+    ],
+    "check": [
+      "সাময়িক নিরাপদ হেফাজতে রাখিবার আদেশ"
+    ]
+  },
+  "domestic-19": {
+    "why": "Child custody is s.17; this section is how long orders last and how they are changed.",
+    "removeKeywords": [
+      "child custody temporary",
+      "shontaner hefazot",
+      "custody order",
+      "সন্তানের হেফাজত",
+      "বাচ্চার জিম্মাদারি"
+    ]
+  },
+  "domestic-27": {
+    "why": "Text is about dismissal for the applicant's absence and restoring it, not frivolous applications (s.32).",
+    "removeKeywords": [
+      "frivolous application"
+    ],
+    "addKeywords": [
+      "restore dismissed application",
+      "খারিজ আবেদন আবার চালু"
+    ],
+    "check": [
+      "আবেদনকারীর অনুপস্থিতির কারণে কোন আবেদন খারিজ হইলে"
+    ]
+  },
+  "domestic-28": {
+    "why": "Appeal goes to the Chief Judicial / Chief Metropolitan Magistrate, not the Sessions Court.",
+    "removeKeywords": [
+      "appeal sessions court",
+      "দায়রা আদালত আপিল"
+    ],
+    "addKeywords": [
+      "appeal chief judicial magistrate",
+      "চীফ জুডিসিয়াল ম্যাজিস্ট্রেট আপিল"
+    ],
+    "check": [
+      "চীফ মেট্রোপলিটন ম্যাজিস্ট্রেট আদালতে আপীল করিতে পারিবে"
+    ]
+  },
+  "domestic-30": {
+    "why": "DNA points to s.15 as a protection order; s.30 punishes only breach of a protection order, which means the s.14 order. Also takes the penalty words from s.32.",
+    "addKeywords": [
+      "domestic violence penalty",
+      "পারিবারিক সহিংসতা শাস্তি"
+    ],
+    "doesNotApplyWhen": "আদালত আগে কোনো সুরক্ষা আদেশ না দিয়ে থাকলে; তখন আগে ধারা ১১ অনুযায়ী আবেদন করে ধারা ১৪-এর সুরক্ষা আদেশ নিতে হয়।",
+    "check": [
+      "সুরক্ষা আদেশ বা উহার কোন শর্ত লঙ্ঘন করিলে"
+    ],
+    "checkIn": {
+      "domestic-2": "অর্থ ধারা ১৪ এর অধীন প্রদত্ত কোন আদেশ",
+      "domestic-11": "এই আইনের অধীন প্রতিকার পাইবার জন্য আবেদন"
+    }
+  },
+  "domestic-32": {
+    "why": "Breach of a protection order and its penalty are s.30; this section punishes false applications.",
+    "removeKeywords": [
+      "breach of protection order",
+      "domestic violence penalty",
+      "shurokkha vongho",
+      "সুরক্ষা আদেশ লঙ্ঘন",
+      "পারিবারিক সহিংসতা শাস্তি"
+    ]
+  },
+  "domestic-33": {
+    "why": "Text only makes enforcement officers public servants; it gives no good-faith protection or indemnity.",
+    "removeKeywords": [
+      "public servant indemnity",
+      "সরল বিশ্বাসে কৃত কাজ",
+      "good faith protection"
+    ],
+    "addKeywords": [
+      "enforcement officer public servant"
+    ],
+    "check": [
+      "জনসেবক বলিয়া গণ্য হইবে"
+    ]
+  },
+  "domestic-36": {
+    "why": "The text gives only the power to make rules; the 2013 rules are neither named here nor held in the corpus.",
+    "removeKeywords": [
+      "dv rules 2013"
+    ]
+  },
+  "nari-shishu-11a": {
+    "why": "First half of the DNA lists what the Act and this section DO cover (dowry injury) as if excluded.",
+    "doesNotApplyWhen": "যৌতুক ছাড়া অন্য কারণে মারধর বা মৃত্যু; সুরক্ষা বা বসবাস আদেশ চাইলে পারিবারিক সহিংসতা আইন ২০১০।",
+    "check": [
+      "যৌতুকের জন্য উক্ত নারীর মৃত্যু ঘটান"
+    ],
+    "checkIn": {
+      "domestic-14": "সুরক্ষা আদেশ প্রদান করিতে পারিবে",
+      "domestic-15": "বসবাস আদেশ প্রদান করিতে পারিবে"
+    }
+  },
+  "nari-shishu-11b": {
+    "why": "First half of the DNA lists what the Act and this section DO cover (grievous hurt for dowry) as if excluded.",
+    "doesNotApplyWhen": "যৌতুক ছাড়া অন্য কারণে মারধর বা জখম; সুরক্ষা বা বসবাস আদেশ চাইলে পারিবারিক সহিংসতা আইন ২০১০।",
+    "check": [
+      "যৌতুকের জন্য উক্ত নারীর মৃত্যু ঘটান"
+    ],
+    "checkIn": {
+      "domestic-14": "সুরক্ষা আদেশ প্রদান করিতে পারিবে",
+      "domestic-15": "বসবাস আদেশ প্রদান করিতে পারিবে"
+    }
+  },
+  "special-marriage-1872-1": {
+    "why": "Text only says the Act extends to Bangladesh; who may marry across religions is s.2.",
+    "removeKeywords": [
+      "interfaith marriage bangladesh",
+      "ভিন্ন ধর্মের বিয়ে",
+      "ধর্ম পরিবর্তন ছাড়া বিয়ে"
+    ]
+  },
+  "special-marriage-1872-2": {
+    "why": "Takes the interfaith words from s.1. The ages here (18/14) are not today's minimum marriage age, which is in the Child Marriage Restraint Act 2017 s.2.",
+    "removeKeywords": [
+      "minimum age marriage"
+    ],
+    "addKeywords": [
+      "interfaith marriage bangladesh",
+      "ভিন্ন ধর্মের বিয়ে"
+    ],
+    "check": [
+      "between persons each of whom professes one or other of the following religions"
+    ],
+    "checkIn": {
+      "child-marriage-2": "২১ (একুশ) বৎসর পূর্ণ করেন নাই এমন কোনো পুরুষ"
+    },
+    "note": "The model should be warned that the 18/14 ages in this text are overtaken by child-marriage-2 (21/18); the shared DNA does not say so."
+  },
+  "special-marriage-1872-4": {
+    "why": "The fourteen days here are prior residence in the district; the 14-day wait after notice is s.6.",
+    "removeKeywords": [
+      "14 days notice",
+      "১৪ দিনের নোটিশ"
+    ],
+    "addKeywords": [
+      "14 days residence before notice"
+    ],
+    "check": [
+      "has resided for fourteen days before such notice is given"
+    ]
+  },
+  "special-marriage-1872-6": {
+    "why": "Takes the 14-day notice words wrongly placed on s.4.",
+    "addKeywords": [
+      "14 days notice",
+      "১৪ দিনের নোটিশ"
+    ],
+    "check": [
+      "Fourteen days after notice of an intended marriage has been given under section 4, such marriage may be solemnized"
+    ]
+  },
+  "special-marriage-1872-7": {
+    "why": "Text says any Civil Court having local jurisdiction, not the district court.",
+    "removeKeywords": [
+      "district court suit"
+    ],
+    "addKeywords": [
+      "civil court suit against marriage"
+    ],
+    "check": [
+      "may file a suit in any Civil Court having local jurisdiction"
+    ]
+  },
+  "special-marriage-1872-13": {
+    "why": "Text does not make the certificate conclusive proof; s.14 only makes the book admissible as evidence.",
+    "removeKeywords": [
+      "conclusive proof marriage"
+    ]
+  },
+  "special-marriage-1872-18": {
+    "why": "Text is about which prohibited-degree rules bind children of these marriages when they marry, not legitimacy or inheritance (inheritance is s.24).",
+    "removeKeywords": [
+      "legitimacy of children",
+      "child inheritance",
+      "সন্তানের বৈধতা",
+      "উত্তরাধিকার অধিকার"
+    ],
+    "addKeywords": [
+      "marriage of children of special marriage",
+      "prohibited degrees for children"
+    ],
+    "check": [
+      "shall, if they marry under this Act, be deemed to be subject to the law to which their fathers were subject as to the prohibition of marriages"
+    ]
+  },
+  "rti-7": {
+    "why": "Section 7 has no exception that corruption or public-interest information must always be given.",
+    "doesNotApplyWhen": "এই ধারার তালিকায় নেই এমন তথ্য; তা চাইতে ধারা ৮ অনুযায়ী দায়িত্বপ্রাপ্ত কর্মকর্তার কাছে আবেদন করতে হয়।",
+    "check": [
+      "নিম্নলিখিত তথ্যসমূহ প্রদান করিতে বাধ্য থাকিবে না"
+    ],
+    "checkIn": {
+      "rti-8": "সংশ্লিষ্ট দায়িত্বপ্রাপ্ত কর্মকর্তার নিকট তথ্য চাহিয়া"
+    }
+  },
+  "rti-25": {
+    "why": "DNA says an appeal must always come first, but s.25(1)(ka) and (2) allow a direct complaint at any time on the s.13(1) grounds.",
+    "doesNotApplyWhen": "প্রথমবার তথ্য চাওয়ার আবেদন (সেটি ধারা ৮ অনুযায়ী দায়িত্বপ্রাপ্ত কর্মকর্তার কাছে করতে হয়)।",
+    "check": [
+      "ধারা ১৩ এর উপ-ধারা (১) এ উল্লিখিত কারণে তথ্য প্রাপ্ত না হইলে",
+      "দফা (ক) তে উল্লিখিত বিষয়ে যে কোন সময়"
+    ],
+    "checkIn": {
+      "rti-8": "সংশ্লিষ্ট দায়িত্বপ্রাপ্ত কর্মকর্তার নিকট তথ্য চাহিয়া"
+    },
+    "note": "s.13(1), read on bdlaws (act-1011/section-39085), includes refusal and no reply in time. The Bangla title 'আপিলের পরও' has the same limit."
+  },
+  "psa-25": {
+    "why": "GRS and the ministry are not named in the Act; s.26 names who hears a refused or delayed service request.",
+    "forum": "প্রতিকারকারী কর্তৃপক্ষ, নির্ধারিত না থাকলে সেবাদানকারী কর্মচারীর অব্যবহিত ঊর্ধ্বতন কর্তৃপক্ষ (ধারা ২৬)",
+    "checkIn": {
+      "psa-26": "সেবা প্রদানকারী কর্মচারীর অব্যবহিত ঊর্ধ্বতন কর্তৃপক্ষ প্রতিকারকারী কর্তৃপক্ষ"
+    }
+  },
+  "psa-41": {
+    "why": "There is no 'দুদক আদালত' in the text; prior permission is given by the Government or the appointing authority.",
+    "forum": "সরকার বা নিয়োগকারী কর্তৃপক্ষ (গ্রেফতারের পূর্বানুমতি) / বিচারকারী আদালত",
+    "check": [
+      "সরকার বা নিয়োগকারী কর্তৃপক্ষের পূর্বানুমতি গ্রহণ করিতে হইবে",
+      "বিচারকারী আদালতের"
+    ]
+  },
+  "psa-50": {
+    "why": "The accounts office has no role in the text or in the Act as held; s.26 gives the remedy for delay.",
+    "forum": "নিয়োগকারী কর্তৃপক্ষ; দেরি হলে প্রতিকারকারী কর্তৃপক্ষ (ধারা ২৬) / প্রশাসনিক ট্রাইব্যুনাল",
+    "checkIn": {
+      "psa-26": "প্রতিকারকারী কর্তৃপক্ষের নিকট উহার প্রতিকার চাহিয়া আবেদন",
+      "admin-trib-4": "including pension rights"
+    },
+    "note": "The accounts office does pay pensions in practice, but no stored text says so."
+  },
+  "fera-4": {
+    "why": "'Special Tribunal' is not the body: the Act's own Tribunal under s.23A tries these offences.",
+    "forum": "বাংলাদেশ ব্যাংক / ট্রাইব্যুনাল (ধারা ২৩ক, দায়রা জজ)",
+    "checkIn": {
+      "fera-23": "be tried by a Tribunal constituted by section 23A"
+    },
+    "note": "s.23A read on bdlaws (act-218/section-3379): every Sessions Judge is the Tribunal."
+  },
+  "fera-5": {
+    "why": "BFIU has no role under this Act, and the trial body is the s.23A Tribunal, not a 'Special Tribunal'.",
+    "forum": "বাংলাদেশ ব্যাংক / ট্রাইব্যুনাল (ধারা ২৩ক, দায়রা জজ)",
+    "check": [
+      "granted conditionally or unconditionally by the Bangladesh Bank"
+    ],
+    "checkIn": {
+      "fera-23": "be tried by a Tribunal constituted by section 23A"
+    },
+    "note": "s.23A read on bdlaws (act-218/section-3379): every Sessions Judge is the Tribunal."
+  },
+  "fera-23": {
+    "why": "'Special Tribunal' is not the body: the text names the Tribunal constituted by s.23A.",
+    "forum": "ট্রাইব্যুনাল (ধারা ২৩ক, দায়রা জজ) / বাংলাদেশ ব্যাংক",
+    "check": [
+      "be tried by a Tribunal constituted by section 23A"
+    ],
+    "note": "s.23A read on bdlaws (act-218/section-3379): every Sessions Judge is the Tribunal."
+  },
+  "poa-6": {
+    "why": "An unregistered irrevocable power is exactly what this section deals with (registration is compulsory), so the DNA reads as the opposite.",
+    "doesNotApplyWhen": "অপ্রত্যাহারযোগ্য নয় এমন সাধারণ পাওয়ার অব অ্যাটর্নি বাতিল বা অবসান (ধারা ১১)।",
+    "check": [
+      "অপ্রত্যাহারযোগ্য পাওয়ার অব অ্যাটর্নির রেজিস্ট্রেশন বাধ্যতামূলক"
+    ],
+    "checkIn": {
+      "poa-11": "সাধারণ পাওয়ার অব অ্যাটর্নি দাতা"
+    }
+  },
+  "cc-112": {
+    "why": "The text requires city corporation registration only; the clinic licence is a separate law (Private Clinics Ordinance 1982 s.8) and the health directorate has no role here.",
+    "removeKeywords": [
+      "diagnostic center license dhaka",
+      "সিটি কর্পোরেশন হাসপাতাল লাইসেন্স"
+    ],
+    "addKeywords": [
+      "diagnostic center registration city corporation",
+      "সিটি কর্পোরেশন হাসপাতাল নিবন্ধন"
+    ],
+    "forum": "সিটি কর্পোরেশন",
+    "check": [
+      "কর্পোরেশনের নিবন্ধন ব্যতীত কোন প্রাইভেট হাসপাতাল"
+    ],
+    "checkIn": {
+      "clinic-8": "No person shall establish a private clinic without a licence"
+    }
+  },
+  "cc-116": {
+    "why": "Text says the Government's decision is final and cannot be questioned in any court, so naming a High Court writ contradicts it.",
+    "forum": "সরকার (স্থানীয় সরকার বিভাগ)",
+    "check": [
+      "সরকারের নিকট আপিল করিতে পারিবেন",
+      "কোন আদালতে কোন প্রশ্ন উত্থাপন করা যাইবে না"
+    ],
+    "note": "A writ under Constitution art. 102 may still be argued; this section does not give it."
+  },
+  "disapp-4": {
+    "why": "No special tribunal exists under this Act: s.19 gives trial only to the Sessions Judge Court, and s.14 sends complaints to the police station, then the Magistrate.",
+    "forum": "থানা, থানা না নিলে ম্যাজিস্ট্রেট আদালত (ধারা ১৪) -> দায়রা জজ আদালত (ধারা ১৯) / হাইকোর্ট বিভাগ (হ্যাবিয়াস কর্পাস)",
+    "checkIn": {
+      "disapp-16": "এই আইনের অধীন এখতিয়ারসম্পন্ন আদালত",
+      "crpc-491": "illegally or improperly detained in public or private custody"
+    },
+    "note": "ss.14 and 19 are not in the corpus; read on bdlaws act-1737/section-59594 and section-59602 ('কেবল এখতিয়ারসম্পন্ন দায়রা জজ আদালত কর্তৃক বিচার্য হইবে'). NHRC dropped because this Act's sections read give it no role; nhrc-14 does take human rights complaints, so it could be kept."
+  },
+  "disapp-5": {
+    "why": "Trial body is the Sessions Judge Court (s.19), not a tribunal.",
+    "forum": "দায়রা জজ আদালত (ধারা ১৯); অভিযোগ থানায়, থানা না নিলে ম্যাজিস্ট্রেট আদালতে (ধারা ১৪)",
+    "checkIn": {
+      "disapp-16": "এই আইনের অধীন এখতিয়ারসম্পন্ন আদালত"
+    },
+    "note": "Support is on bdlaws act-1737/section-59602 (s.19) and section-59594 (s.14), not in the corpus."
+  },
+  "disapp-6": {
+    "why": "Trial body is the Sessions Judge Court (s.19), not a special tribunal.",
+    "forum": "দায়রা জজ আদালত (ধারা ১৯); অভিযোগ থানায়, থানা না নিলে ম্যাজিস্ট্রেট আদালতে (ধারা ১৪)",
+    "checkIn": {
+      "disapp-16": "এই আইনের অধীন এখতিয়ারসম্পন্ন আদালত"
+    },
+    "note": "Support is on bdlaws act-1737/section-59602 (s.19) and section-59594 (s.14), not in the corpus."
+  },
+  "disapp-8": {
+    "why": "No special tribunal exists under this Act; the court named is the Sessions Judge Court (s.19).",
+    "forum": "থানা, থানা না নিলে ম্যাজিস্ট্রেট আদালত (ধারা ১৪) -> দায়রা জজ আদালত (ধারা ১৯)",
+    "checkIn": {
+      "disapp-16": "এই আইনের অধীন এখতিয়ারসম্পন্ন আদালত"
+    },
+    "note": "Support is on bdlaws act-1737/section-59602 (s.19) and section-59594 (s.14), not in the corpus. s.19(1) speaks of the offence of গুম; s.21 also calls the trial court the দায়রা আদালত for offences under the Act."
+  },
+  "ecommerce-anti-lottery-2021": {
+    "why": "Shared DNA says it applies only after advance payment; this ban does not depend on any payment.",
+    "doesNotApplyWhen": "লটারি, জুয়া বা MLM নয় এমন সাধারণ মূল্যছাড় বা অফার।",
+    "check": [
+      "ডিসকাউন্ট বা অফারের নামে কোনো প্রকার লটারি"
+    ]
+  },
+  "ecommerce-delivery-tracking-2021": {
+    "why": "Shared DNA says it applies only after advance payment; tracking is due on order confirmation and handover.",
+    "doesNotApplyWhen": "ডেলিভারির সময়সীমা পার হওয়া বা অগ্রিম টাকা ফেরত (অনুচ্ছেদ ৩.১.৪ ও ৩.১.৫)।",
+    "check": [
+      "অর্ডার নিশ্চিতকরণের সাথে সাথে"
+    ],
+    "checkIn": {
+      "ecommerce-delivery-2021": "১০ দিনের মধ্যে সম্পূর্ণ মূল্য ফেরত দিতে হইবে"
+    }
+  },
+  "ecommerce-hidden-charges-2021": {
+    "why": "Shared DNA says it applies only after advance payment; this clause is about the price shown at checkout.",
+    "doesNotApplyWhen": "চেকআউট পেজের চূড়ান্ত মূল্যে আগেই দেখানো ডেলিভারি ফি।",
+    "check": [
+      "চেকআউট পেজে প্রদর্শিত চূড়ান্ত মূল্যের অতিরিক্ত"
+    ]
+  },
+  "ecommerce-inventory-custody-2021": {
+    "why": "Shared DNA says it applies only after advance payment; this clause bars taking the order or price in the first place.",
+    "doesNotApplyWhen": "ডেলিভারিতে দেরি বা অগ্রিম টাকা ফেরত (অনুচ্ছেদ ৩.১.৪ ও ৩.১.৫)।",
+    "check": [
+      "পণ্যের অর্ডার বা মূল্য গ্রহণ করা যাইবে না"
+    ],
+    "checkIn": {
+      "ecommerce-delivery-2021": "১০ দিনের মধ্যে সম্পূর্ণ মূল্য ফেরত দিতে হইবে"
+    }
+  },
+  "ecommerce-product-disclosure-2021": {
+    "why": "Shared DNA says it applies only after advance payment, but this is a pre-purchase duty; mismatched goods are clause 3.5.1.",
+    "removeKeywords": [
+      "mismatched online order",
+      "chobir shathe mil nai",
+      "ভুল সাইজ ডেলিভারি"
+    ],
+    "doesNotApplyWhen": "ভুল, ত্রুটিযুক্ত বা গরমিল পণ্য বদল বা টাকা ফেরত (অনুচ্ছেদ ৩.৫.১)।",
+    "check": [
+      "প্রদর্শিত পণ্যের বিবরণ"
+    ],
+    "checkIn": {
+      "ecommerce-return-replace-2021": "পণ্য বদল অথবা সম্পূর্ণ অর্থ ফেরত প্রদান করিতে হইবে"
+    }
+  },
+  "ecommerce-return-replace-2021": {
+    "why": "Text has no unboxing video rule; shared DNA limits it to advance payment, which the text does not. Takes the mismatch words from clause 3.1.1.",
+    "removeKeywords": [
+      "unboxing video evidence"
+    ],
+    "addKeywords": [
+      "mismatched online order",
+      "chobir shathe mil nai",
+      "ভুল সাইজ ডেলিভারি"
+    ],
+    "doesNotApplyWhen": "পণ্য একেবারেই না পাওয়া বা ডেলিভারিতে দেরি (অনুচ্ছেদ ৩.১.৪ ও ৩.১.৫)।",
+    "check": [
+      "ভিন্ন সাইজ বা বিজ্ঞাপনে বর্ণিত বৈশিষ্ট্যের সাথে গরমিল"
+    ],
+    "checkIn": {
+      "ecommerce-delivery-2021": "পণ্য সরবরাহ করিতে হইবে"
+    }
+  },
+  "bmdc-29": {
+    "why": "The health directorate has no role in this section or in the Act as held.",
+    "forum": "বাংলাদেশ মেডিকেল ও ডেন্টাল কাউন্সিল (BMDC) / আদালত",
+    "check": [
+      "উক্ত লংঘন হইবে একটি অপরাধ"
+    ],
+    "checkIn": {
+      "bmdc-23": "কাউন্সিল উক্ত ব্যক্তির নিবন্ধন বাতিলক্রমে"
+    }
+  },
+  "sra-8": {
+    "why": "TEXT has no 12-year limit; the old DNA also called Land Crime Act s.8 a criminal remedy (it is an application to the Executive Magistrate) and gave a 6-month limit that neither s.8 nor s.9 states",
+    "removeKeywords": [
+      "title suit 12 years",
+      "দখল পুনরুদ্ধার ১২ বছর"
+    ],
+    "doesNotApplyWhen": "স্বত্ব প্রমাণ না করে শুধু সম্মতি ছাড়া বেদখলের কারণে দখল ফেরতের মামলা (এই আইনের ধারা ৯), বা এক্সিকিউটিভ ম্যাজিস্ট্রেটের কাছে দখল পুনরুদ্ধারের আবেদন (ভূমি অপরাধ আইন ধারা ৮)।",
+    "check": [
+      "A person entitled to the possession of specific immoveable property may recover it"
+    ],
+    "checkIn": {
+      "sra-9": "dispossessed without his consent of immoveable property",
+      "land-crime-8": "এক্সিকিউটিভ ম্যাজিস্ট্রেটের নিকট আবেদন করিতে পারিবেন"
+    },
+    "note": "12 years is the limit in arts. 142/144 of the Limitation Act schedule according to this entry's own caution; the schedule itself is not in the corpus, so only the keywords go."
+  },
+  "sra-9": {
+    "why": "TEXT states neither 6 months nor 12 years, and the old DNA told the reader they must file a '12-year' suit under s.8; TEXT excludes suits against the Government and leaves title suits open",
+    "removeKeywords": [
+      "6 months dispossession",
+      "bedokhol mamla 6 mash",
+      "বেদখল ৬ মাস"
+    ],
+    "addKeywords": [
+      "dispossessed without consent",
+      "সম্মতি ছাড়া বেদখল"
+    ],
+    "doesNotApplyWhen": "সরকারের বিরুদ্ধে মামলা, বা স্বত্ব প্রমাণ করে দখল ফেরতের মামলা (এই আইনের ধারা ৮)।",
+    "check": [
+      "dispossessed without his consent",
+      "No suit under this section shall be brought against the Government",
+      "suing to establish his title to such property"
+    ],
+    "checkIn": {
+      "sra-8": "A person entitled to the possession of specific immoveable property may recover it"
+    },
+    "note": "The 6-month limit (Limitation Act schedule art. 3) is in this entry's own caution and is important to a user. If the caution counts as enough support, keep the 6-month keywords and put 'বেদখলের ৬ মাস পার হলে' back in the DNA; the '12-year' wording should go either way."
+  },
+  "sra-12": {
+    "why": "states a 1-year limitation period that TEXT does not have",
+    "removeKeywords": [
+      "১ বছর তামাদি"
+    ],
+    "note": "Figure agrees with the entry's own caution (art. 113), but is not in TEXT."
+  },
+  "sra-31": {
+    "why": "states a 3-year limitation period that TEXT does not have",
+    "removeKeywords": [
+      "৩ বছর তামাদি"
+    ],
+    "note": "Figure agrees with the entry's own caution (arts. 95/96), but is not in TEXT."
+  },
+  "sra-35": {
+    "why": "states a 3-year limitation period that TEXT does not have and that contradicts the entry's own caution (1 year, art. 114)",
+    "removeKeywords": [
+      "৩ বছর তামাদি"
+    ]
+  },
+  "sra-39": {
+    "why": "states a 3-year limitation period that TEXT does not have",
+    "removeKeywords": [
+      "৩ বছর তামাদি"
+    ],
+    "note": "Figure agrees with the entry's own caution (art. 91), but is not in TEXT."
+  },
+  "sra-42": {
+    "why": "states a 6-year limitation period that TEXT does not have",
+    "removeKeywords": [
+      "৬ বছর তামাদি"
+    ],
+    "note": "Figure agrees with the entry's own caution (art. 120), but is not in TEXT."
+  },
+  "sra-30": {
+    "why": "enforcement of arbitration awards is Arbitration Act 2001 s.44 (arb-44); s.30 only applies the specific-performance rules to awards and will directions",
+    "removeKeywords": [
+      "arbitration award enforcement"
+    ],
+    "addKeywords": [
+      "specific performance of award"
+    ],
+    "check": [
+      "apply to awards and to directions in a will or codicil"
+    ]
+  },
+  "sra-37": {
+    "why": "TEXT gives rescission and cancellation in the alternative, not a refund of earnest money (return of deposit is s.18(d))",
+    "removeKeywords": [
+      "refund earnest money"
+    ]
+  },
+  "sra-44": {
+    "why": "TEXT refers to the Code of Civil Procedure generally and names no Order 40; a CPC order question belongs to the CPC entries",
+    "removeKeywords": [
+      "order 40 cpc"
+    ]
+  },
+  "sra-53": {
+    "why": "TEXT refers to the Code of Civil Procedure generally and names no Order 39 rule 2; that question belongs to the CPC entries (cpc-94, cpc-121)",
+    "removeKeywords": [
+      "order 39 rule 2 cpc"
+    ]
+  },
+  "sra-54": {
+    "why": "an immediate injunction is a temporary one (ss.52-53, CPC); s.54 covers only perpetual injunctions, granted by decree after hearing",
+    "removeKeywords": [
+      "তাৎক্ষণিক নিষেধাজ্ঞা পাওয়ার নিয়ম"
+    ]
+  },
+  "telecom-66": {
+    "why": "the substituted s.66 punishes false or fraudulent distress signals, messages and data; nuisance calls are s.70, obscene or menacing messages s.69, consumer complaints ss.59/59A, fake profiles the Cyber Protection Act",
+    "removeKeywords": [
+      "nuisance call",
+      "harassing sms",
+      "telecom harassment",
+      "obscene call",
+      "বিরক্তিকর কল",
+      "অশ্লীল মেসেজ",
+      "nuisance calls",
+      "obscene calls",
+      "offensive message",
+      "btrc complaint",
+      "অশ্লীল বার্তা",
+      "মোবাইল ফোনে হুমকি",
+      "টেলিফোন হয়রানি",
+      "Amar name fake profile khule kharap post kortese ar vulgar massage pathayসে",
+      "An unknown number keeps calling me late at night with obscene and sexually harassing comments"
+    ],
+    "addKeywords": [
+      "false distress signal",
+      "মিথ্যা বিপদ সংকেত",
+      "প্রতারণামূলক বার্তা প্রেরণ"
+    ],
+    "check": [
+      "মিথ্যা বা প্রতারণামূলক বিপদ সংকেত, বার্তা বা আহ্বান"
+    ],
+    "note": "The useful phrases are moved to telecom-69 and telecom-70 below; routing tests may expect telecom-66 for them."
+  },
+  "telecom-67": {
+    "why": "the substituted s.67 punishes obstructing, blocking or diverting telecommunication; it says nothing about fake or unregistered SIMs (see btrc-sim-verification-16001, btrc-sim-limit, cyber-prot-21)",
+    "removeKeywords": [
+      "fake sim",
+      "biometric sim check",
+      "unregistered sim",
+      "ভুয়া সিম",
+      "সিম জালিয়াতি",
+      "illegal sim card",
+      "biometric sim fraud",
+      "sim registration violation",
+      "অবৈধ সিম",
+      "ভুয়া সিম কার্ড",
+      "আমার জাতীয় পরিচয়পত্র জালিয়াতি করে অপরিচিত ব্যক্তি ৩টি ভুয়া সিম তুলে ব্যবহার করছে"
+    ],
+    "addKeywords": [
+      "obstructing telecommunication",
+      "টেলিযোগাযোগে বাধা",
+      "টেলিযোগাযোগ ভিন্ন পথে প্রবাহিত করা"
+    ],
+    "check": [
+      "বেতার যোগাযোগ বা টেলিযোগাযোগে বাধা দিলে",
+      "উহাকে ভিন্ন পথে প্রবাহিত করিলে"
+    ],
+    "note": "The entry's caution also talks about fake SIMs (*16001#), the same wrong subject."
+  },
+  "telecom-69": {
+    "why": "obscene-message keyword was on s.66 but belongs here; the DNA calls defamation a non-offence, which no Cyber Protection Act entry in the corpus says, while Penal Code ss.499-500 still punish it",
+    "addKeywords": [
+      "অশ্লীল বার্তা"
+    ],
+    "doesNotApplyWhen": "সাধারণ মানহানি (দণ্ডবিধি ধারা ৪৯৯ ও ৫০০)।",
+    "check": [
+      "অশ্লীল, ভীতি প্রদর্শনমূলক বা গুরুতরভাবে অপমানকর কোন বার্তা"
+    ],
+    "checkIn": {
+      "penal-500": "Whoever defames another shall be punished"
+    }
+  },
+  "telecom-70": {
+    "why": "nuisance-call keywords were on s.66 but the repeated-call offence is here",
+    "addKeywords": [
+      "nuisance call",
+      "বিরক্তিকর কল",
+      "টেলিফোন হয়রানি",
+      "unknown number keeps calling me late at night"
+    ],
+    "check": [
+      "বারবার সফল বা বিফল টেলি-সংযোগ স্থাপন",
+      "বিরক্তিকর হয় বা ক্ষতি করে"
+    ]
+  },
+  "telecom-82b": {
+    "why": "TEXT sends arbitrable disputes to arbitration under the Arbitration Act 2001; BTRC has no role in it",
+    "forum": "সালিস ট্রাইব্যুনাল (সালিস আইন ২০০১)",
+    "check": [
+      "সালিস আইন, ২০০১ (২০০১ সনের ১ নং আইন) অনুযায়ী নিষ্পত্তিযোগ্য হইবে"
+    ]
+  },
+  "narcotics-2018-39": {
+    "why": "the tribunal under s.44A tries only offences carrying 5 years or more, s.39 carries at most 1 year; the Act gives the NHRC no role",
+    "forum": "এখতিয়ারসম্পন্ন আদালত (মাদকদ্রব্য নিয়ন্ত্রণ আইন ধারা ৪৪)",
+    "check": [
+      "অনূর্ধ্ব ১ (এক) বৎসর কারাদণ্ডে"
+    ],
+    "checkIn": {
+      "narcotics-2018-44a": [
+        "অন্যূন ৫ (পাঁচ) বৎসর বা ততোধিক মেয়াদের কারাদণ্ড",
+        "ধারা ৪৪ এ উল্লিখিত এখতিয়ারসম্পন্ন আদালতের"
+      ]
+    },
+    "note": "Section 44 itself is not in the corpus; it is named in s.44A."
+  },
+  "copyright-2023-70": {
+    "why": "TEXT has no software backup-copy exception (the entry's own caution says so)",
+    "removeKeywords": [
+      "software backup copy exception",
+      "legal backup software",
+      "সফটওয়্যার ব্যাকআপ কপি"
+    ],
+    "addKeywords": [
+      "braille copy copyright",
+      "দৃষ্টি প্রতিবন্ধীদের ব্রেইল বই"
+    ],
+    "check": [
+      "দৃষ্টি প্রতিবন্ধীদের পাঠ বা ব্যবহার উপযোগী ব্রেইল"
+    ]
+  },
+  "copyright-2023-105": {
+    "why": "TEXT punishes making or holding a plate or digital copy in order to produce infringing copies, not merely possessing pirated software",
+    "removeKeywords": [
+      "possession pirated software",
+      "cracked installer custody",
+      "পাইরেটেড সফটওয়্যার রাখা সাজা"
+    ],
+    "addKeywords": [
+      "plates for making infringing copies",
+      "নকল অনুলিপি তৈরির প্লেট দখলে রাখা"
+    ],
+    "check": [
+      "অনুলিপি তৈরি করিবার উদ্দেশ্যে কোনো প্লেট"
+    ]
+  },
+  "whistleblower-13": {
+    "why": "the compensation goes to the person harmed by false information and is recovered from the discloser, not paid to the whistleblower",
+    "removeKeywords": [
+      "compensation to whistleblower"
+    ],
+    "addKeywords": [
+      "compensation for person harmed by false information"
+    ],
+    "check": [
+      "মিথ্যা তথ্য প্রকাশের কারণে ক্ষতিগ্রস্ত ব্যক্তির জন্য ক্ষতিপূরণ"
+    ]
+  },
+  "whistleblower-14": {
+    "why": "the reward is given by the competent authority as it sees fit; TEXT promises no state award and no money",
+    "removeKeywords": [
+      "state honour citation",
+      "রাষ্ট্রীয় পুরস্কার",
+      "আর্থিক সম্মাননা"
+    ],
+    "addKeywords": [
+      "তথ্য প্রকাশকারীর পুরস্কার"
+    ],
+    "check": [
+      "তথ্য প্রকাশকারীকে যথাযথ পুরস্কার বা সম্মাননা"
+    ]
+  },
+  "whistleblower-6": {
+    "why": "TEXT says only 'the prescribed time'; it has no 30-day or 90-day limit",
+    "removeKeywords": [
+      "90 days timeline",
+      "৩০ দিন অনুসন্ধান",
+      "৯০ দিনের তদন্ত"
+    ]
+  },
+  "migrants-14a": {
+    "why": "TEXT only lets agents appoint registered sub-agents; visa fraud is s.31",
+    "removeKeywords": [
+      "dalal visa fraud law bangladesh"
+    ]
+  },
+  "migrants-15": {
+    "why": "TEXT lists the agent's duties and sets no liability for fraud; that is s.31",
+    "removeKeywords": [
+      "এজেন্সির প্রতারণা দায়"
+    ]
+  },
+  "child-marriage-2017-7": {
+    "why": "hotline 109 is not in TEXT, and people using it want to stop a marriage (s.4); the DNA described what the Act covers as if it were excluded",
+    "removeKeywords": [
+      "109 hotline",
+      "১০৯ হেল্পলাইন"
+    ],
+    "doesNotApplyWhen": "বাল্যবিবাহ বন্ধ করা (এই আইনের ধারা ৪ ও ৫), বাবা-মা বা অভিভাবকের শাস্তি (ধারা ৮), কিংবা প্রাপ্তবয়স্কদের বিবাহবিচ্ছেদ বা ভরণপোষণ।",
+    "check": [
+      "প্রাপ্ত বয়স্ক কোন নারী বা পুরুষ বাল্যবিবাহ করিলে"
+    ],
+    "checkIn": {
+      "child-marriage-4": "উক্ত বিবাহ বন্ধ করিবেন",
+      "child-marriage-5": "উক্ত বিবাহের উপর নিষেধাজ্ঞা আরোপ করিতে পারিবে",
+      "child-marriage-8": "পিতা-মাতা, অভিভাবক অথবা অন্য কোন ব্যক্তি"
+    }
+  },
+  "cyber-crime-reporting": {
+    "why": "the phone keyword is one digit off the number in TEXT, CTTC is not named in TEXT, and the DNA excluded police complaints although this entry sends people to the police",
+    "removeKeywords": [
+      "cttc",
+      "01799000555"
+    ],
+    "addKeywords": [
+      "০১৭৯৯০০৫৫৫৫"
+    ],
+    "doesNotApplyWhen": "সাইবার অপরাধের শাস্তি (সাইবার সুরক্ষা আইন ২০২৬) বা থানায় এফআইআর নথিভুক্ত করার নিয়ম (ফৌজদারি কার্যবিধি ধারা ১৫৪)।",
+    "check": [
+      "০১৭৯৯০০৫৫৫৫"
+    ],
+    "checkIn": {
+      "cyber-prot-22": "সাইবার স্পেস ব্যবহার করিয়া প্রতারণা",
+      "crpc-154": "shall be reduced to writing by him or under his direction"
+    },
+    "note": "I did not verify which number is really the CID's; the keyword is only aligned with TEXT."
+  },
+  "police-44-gd": {
+    "why": "reads as the opposite: it listed the GD itself, which is what this section covers, as not covered",
+    "doesNotApplyWhen": "আমলযোগ্য অপরাধে থানায় মামলা বা এফআইআর করা (ফৌজদারি কার্যবিধি ধারা ১৫৪)।",
+    "check": [
+      "to keep a general diary"
+    ],
+    "checkIn": {
+      "crpc-154": "Every information relating to the commission of a cognizable offence"
+    }
+  },
+  "penal-324": {
+    "why": "Threatening with a knife is not in s.324, which needs hurt actually caused; threats are ss.503/506 and gestures s.351",
+    "removeKeywords": [
+      "churi diye voy dekhano"
+    ]
+  },
+  "penal-341": {
+    "why": "Confinement is s.342, not restraint under s.341",
+    "removeKeywords": [
+      "confined"
+    ]
+  },
+  "penal-379": {
+    "why": "Snatching is robbery (ss.390/392), which this entry's own doesNotApplyWhen excludes; a lost phone is not theft (s.378 illustration g)",
+    "removeKeywords": [
+      "snatching",
+      "ছিনতাই",
+      "lost phone",
+      "হারিয়ে গেছে"
+    ],
+    "note": "Penal-390/392 already carry the snatching words; check that routing tests for a lost phone or plain 'chintai' still land somewhere sensible."
+  },
+  "penal-384": {
+    "why": "Cites the Cyber Protection Ordinance 2025, repealed by the Cyber Protection Act 2026 s.51; the current section is s.25",
+    "doesNotApplyWhen": "অন্তরঙ্গ ছবি বা ভিডিও দেখিয়ে ব্ল্যাকমেইল করলে (সেখানে পর্নোগ্রাফি আইন ধারা ৮ ও সাইবার সুরক্ষা আইন ২০২৬ ধারা ২৫ প্রযোজ্য)।",
+    "checkIn": {
+      "cyber-prot-51": "সাইবার সুরক্ষা অধ্যাদেশ, ২০২৫",
+      "cyber-prot-25": "ব্ল্যাকমেইলিং",
+      "pornography-8": "ভয়ভীতির মাধ্যমে অর্থ আদায়"
+    }
+  },
+  "penal-419": {
+    "why": "doesNotApplyWhen describes a covered case and cites the repealed 2025 Ordinance; hacking an account is Cyber Protection Act 2026 s.18, not personation",
+    "removeKeywords": [
+      "ফেসবুক হ্যাক"
+    ],
+    "doesNotApplyWhen": "অন্যের পরিচয় না নিয়ে করা সাধারণ প্রতারণা (ধারা ৪১৭/৪২০); আইডি হ্যাকিং (সাইবার সুরক্ষা আইন ২০২৬ ধারা ১৮)।",
+    "check": [
+      "cheats by personation"
+    ],
+    "checkIn": {
+      "cyber-prot-18": "বে-আইনি প্রবেশ (হ্যাকিং)",
+      "penal-417": "Whoever cheats shall be punished"
+    },
+    "note": "Online fraud with a fake ID can also fall under Cyber Protection Act 2026 s.22."
+  },
+  "penal-506": {
+    "why": "doesNotApplyWhen was advice about saving evidence for phone or online threats, which the section does cover; it named no excluded case",
+    "doesNotApplyWhen": "ভয় দেখিয়ে চাঁদা বা সম্পত্তি আদায় (ধারা ৩৮৪/৩৮৫); সামনে দাঁড়িয়ে মারার ভঙ্গি করা (ধারা ৩৫১/৩৫২)।",
+    "check": [
+      "the offence of criminal intimidation"
+    ],
+    "checkIn": {
+      "penal-385": "in order to the committing of extortion",
+      "penal-351": "makes any gesture"
+    }
+  },
+  "penal-509": {
+    "why": "Helpline 109 is not in the text",
+    "removeKeywords": [
+      "১০৯ হেল্পলাইন"
+    ]
+  },
+  "penal-365": {
+    "why": "Enforced disappearance (gum) is a separate offence under the Enforced Disappearance Act 2026 s.4",
+    "removeKeywords": [
+      "গুম বা গোপনে আটকে রাখা"
+    ],
+    "addKeywords": [
+      "অপহরণ করে গোপনে আটকে রাখা"
+    ],
+    "check": [
+      "kidnaps or abducts any person with intent to cause that person to be secretly and wrongfully confined"
+    ],
+    "checkIn": {
+      "disapp-4": "'গুম' হিসেবে গণ্য হইবে"
+    }
+  },
+  "real-estate-7": {
+    "why": "The shared value limits the Act to registered developers, but s.7(2) covers landowners who are not developers",
+    "doesNotApplyWhen": "বিক্রির উদ্দেশ্য ছাড়া শুধু নিজের ব্যবহারের জন্য নিজের জমিতে বাড়ি নির্মাণ।",
+    "check": [
+      "রিয়েল এস্টেট ডেভেলপার বা বাণিজ্যিক প্রতিষ্ঠান না হইয়াও",
+      "ক্রয়-বিক্রয়ের উদ্দেশ্যে"
+    ]
+  },
+  "real-estate-10": {
+    "why": "The shared value says the Act is for developer-buyer disputes, but this section is about the landowner and the developer",
+    "doesNotApplyWhen": "ফ্ল্যাট ক্রেতার সঙ্গে ডেভেলপারের চুক্তির শর্ত (ধারা ৮); সাধারণ বাড়িওয়ালা-ভাড়াটিয়া বিরোধ।",
+    "check": [
+      "ভূমির মালিক রিয়েল এস্টেট উন্নয়নের লক্ষ্যে ডেভেলপারের সহিত"
+    ],
+    "checkIn": {
+      "real-estate-8": "রিয়েল এস্টেট উন্নয়ন ও ক্রয়-বিক্রয় সংক্রান্ত বিস্তারিত শর্ত"
+    }
+  },
+  "real-estate-11": {
+    "why": "Use of the roof is not in the text",
+    "removeKeywords": [
+      "chhad byabohar"
+    ]
+  },
+  "real-estate-12": {
+    "why": "The text requires payment through a bank; it says nothing of a pay order or money receipt",
+    "removeKeywords": [
+      "pay order money receipt flat"
+    ],
+    "addKeywords": [
+      "ফ্ল্যাটের মূল্য ব্যাংকের মাধ্যমে পরিশোধ"
+    ],
+    "check": [
+      "মূল্য ব্যাংকের মাধ্যমে পরিশোধ করিবে"
+    ]
+  },
+  "real-estate-19": {
+    "why": "The shared value says the Act is for registered developers, but this section punishes doing business without registration",
+    "doesNotApplyWhen": "নিবন্ধিত ডেভেলপার ফ্ল্যাট হস্তান্তরে দেরি করলে (ধারা ১৫)।",
+    "check": [
+      "নিবন্ধন গ্রহণ না করিয়া"
+    ],
+    "checkIn": {
+      "real-estate-15": "ডেভেলপার রিয়েল এস্টেট হস্তান্তরে ব্যর্থ হইলে"
+    }
+  },
+  "real-estate-24": {
+    "why": "The section punishes selling the promised flat to someone else, not altering it; changing the allotted flat is s.8(3)",
+    "removeKeywords": [
+      "altering contracted apartment penalty",
+      "ফ্ল্যাট পরিবর্তন দণ্ড"
+    ],
+    "addKeywords": [
+      "ফ্ল্যাট অন্যের কাছে বিক্রির দণ্ড"
+    ],
+    "check": [
+      "ক্রেতার অজ্ঞাতে, অবৈধভাবে লাভবান হইবার উদ্দেশ্যে, অন্যত্র বিক্রয় করিলে"
+    ]
+  },
+  "real-estate-28": {
+    "why": "The shared value says the Act is for developer-buyer disputes, but this section punishes a landowner who withholds the land from the developer",
+    "doesNotApplyWhen": "ডেভেলপার ভূমির মালিকের অংশ বুঝিয়ে না দিলে (ধারা ৩০); ডেভেলপারের সঙ্গে চুক্তি নেই এমন জমির দখল বিরোধ।",
+    "check": [
+      "কোন ভূমির মালিক রিয়েল এস্টেট উন্নয়ন ও ব্যবস্থাপনার জন্য চুক্তিবদ্ধ হইবার পর"
+    ],
+    "checkIn": {
+      "real-estate-30": "ভূমির মালিকের অংশ ভূমির মালিকের অনুকূলে হস্তান্তর না করিলে"
+    }
+  },
+  "real-estate-29": {
+    "why": "The shared value says the Act is for developer-buyer disputes, but this section punishes a landowner who cancels the power of attorney without notice",
+    "doesNotApplyWhen": "অন্তত ৩০ দিন আগে নোটিশ দিয়ে আম-মোক্তারনামা বাতিল; ডেভেলপার ছাড়া অন্য কাউকে দেওয়া আম-মোক্তারনামা।",
+    "check": [
+      "অন্যূন ৩০ (ত্রিশ) দিন পূর্বে নোটিশ না দিয়া বাতিল করিলে",
+      "ডেভেলপারের অনুকূলে সম্পাদিত"
+    ]
+  },
+  "real-estate-30": {
+    "why": "The shared value says the Act is for developer-buyer disputes, but this section protects the landowner's share",
+    "doesNotApplyWhen": "ফ্ল্যাট ক্রেতাকে হস্তান্তরে দেরি (ধারা ১৫); ভূমির মালিক ডেভেলপারকে জমির দখল না দিলে (ধারা ২৮)।",
+    "check": [
+      "ভূমির মালিকের অংশ ভূমির মালিকের অনুকূলে হস্তান্তর না করিলে"
+    ],
+    "checkIn": {
+      "real-estate-15": "ডেভেলপার রিয়েল এস্টেট হস্তান্তরে ব্যর্থ হইলে",
+      "real-estate-28": "ভূমির দখল ডেভেলপারের অনুকূলে হস্তান্তর না করিলে"
+    }
+  },
+  "real-estate-32": {
+    "why": "The section only makes offences compoundable, bailable and non-cognizable; which magistrate tries them is s.33, and nothing here is about a court taking cognizance",
+    "removeKeywords": [
+      "cognizance real estate offenses",
+      "magistrate trial apartment fraud",
+      "oporadh bicharartho grohon",
+      "অপরাধ আমলে গ্রহণ"
+    ],
+    "addKeywords": [
+      "developer offence bailable compoundable",
+      "ডেভেলপার মামলা জামিনযোগ্য"
+    ],
+    "check": [
+      "আপোষযোগ্য (compoundable),জামিনযোগ্য(bailable)এবং অ-আমলযোগ্য (non-cognizable)হইবে"
+    ]
+  },
+  "real-estate-34": {
+    "why": "No 20 lakh figure in the text; it allows any penalty the Act permits",
+    "removeKeywords": [
+      "20 lakh taka fine magistrate"
+    ]
+  },
+  "real-estate-36": {
+    "why": "REHAB has no role; disputes go to settlement and then an arbitral tribunal the parties form",
+    "removeKeywords": [
+      "rehab arbitration dispute resolution",
+      "বিরোধ নিষ্পত্তি সালিস রিহ্যাব"
+    ],
+    "addKeywords": [
+      "developer dispute arbitration tribunal",
+      "ডেভেলপার বিরোধ সালিসী ট্রাইব্যুনাল"
+    ],
+    "check": [
+      "সালিসী ট্রাইব্যুনালে যাওয়ার অভিপ্রায়"
+    ]
+  },
+  "real-estate-38": {
+    "why": "The text gives a power to make rules; it names no 2011 rules",
+    "removeKeywords": [
+      "real estate rules 2011"
+    ]
+  },
+  "pornography-1": {
+    "why": "Short title sends nobody anywhere, and the Act gives no role to a Cyber Tribunal (s.11: criminal court or a notified tribunal)",
+    "forum": "",
+    "checkIn": {
+      "pornography-11": "কোন বিশেষ আদালত বা ট্রাইব্যুনালকে"
+    }
+  },
+  "pornography-2": {
+    "why": "Definitions send nobody anywhere, and the Act gives no role to a Cyber Tribunal",
+    "forum": "",
+    "checkIn": {
+      "pornography-11": "কোন বিশেষ আদালত বা ট্রাইব্যুনালকে"
+    }
+  },
+  "pornography-3": {
+    "why": "Overriding clause sends nobody anywhere, and the Act gives no role to a Cyber Tribunal",
+    "forum": "",
+    "checkIn": {
+      "pornography-11": "কোন বিশেষ আদালত বা ট্রাইব্যুনালকে"
+    }
+  },
+  "pornography-4": {
+    "why": "Bail is s.10, not this prohibition",
+    "removeKeywords": [
+      "non-bailable pornography",
+      "অ-জামিনযোগ্য"
+    ]
+  },
+  "pornography-5": {
+    "why": "No 60 days in the text (30 working days, then 15, then 30 more); investigation is by a police officer, not a tribunal",
+    "removeKeywords": [
+      "৩০ দিন ৬০ দিন তদন্ত"
+    ],
+    "addKeywords": [
+      "৩০ কার্যদিবস তদন্ত পর্নোগ্রাফি"
+    ],
+    "forum": "পুলিশ (সাব-ইন্সপেক্টর বা তার ওপরের কর্মকর্তা); শেষ দফা সময় বাড়াতে আদালতের অনুমোদন",
+    "check": [
+      "পুলিশ সাব-ইন্সপেক্টর বা তাহার সমপদমর্যাদার নিম্নে নহেন",
+      "৩০ (ত্রিশ) কার্যদিবস",
+      "আদালতের অনুমোদনক্রমে"
+    ]
+  },
+  "pornography-6": {
+    "why": "The text says searches follow the CrPC procedure; it gives no power to search without a warrant. It names police of sub-inspector rank or an authorised person, not a tribunal",
+    "removeKeywords": [
+      "search without warrant pornography",
+      "বিনা পরোয়ানায় তল্লাশী পর্নোগ্রাফি"
+    ],
+    "addKeywords": [
+      "পর্নোগ্রাফি মামলায় তল্লাশী ও গ্রেফতার"
+    ],
+    "forum": "পুলিশ (সাব-ইন্সপেক্টর বা তার ওপরের কর্মকর্তা) বা সরকারের ক্ষমতাপ্রাপ্ত ব্যক্তি বা কর্তৃপক্ষ",
+    "check": [
+      "ফৌজদারী কার্যবিধিতে বর্ণিত পদ্ধতি অনুসরণ করিয়া",
+      "পুলিশ সাব-ইন্সপেক্টর এর নিম্নে নহেন"
+    ]
+  },
+  "pornography-7": {
+    "why": "CID is not named in the text",
+    "removeKeywords": [
+      "সিআইডি ফরেনসিক"
+    ]
+  },
+  "pornography-8": {
+    "why": "doesNotApplyWhen cites the repealed 2025 Ordinance and sends defamation to it; the Act gives no role to a Cyber Tribunal or hotline 109 (s.11: criminal court or a notified tribunal)",
+    "doesNotApplyWhen": "নগ্নতা বা পর্নোগ্রাফি ছাড়া সাধারণ মানহানি (দণ্ডবিধি ধারা ৫০০) বা আইডি হ্যাকিং (সাইবার সুরক্ষা আইন ২০২৬ ধারা ১৮)।",
+    "forum": "থানা (এফআইআর — ৯৯৯) / ফৌজদারি আদালত, বা সরকার গেজেটে ক্ষমতা দিলে বিশেষ আদালত বা ট্রাইব্যুনাল",
+    "checkIn": {
+      "pornography-11": "কোন বিশেষ আদালত বা ট্রাইব্যুনালকে",
+      "pornography-10": "আমলযোগ্য (Cognizable)",
+      "cyber-prot-18": "বে-আইনি প্রবেশ (হ্যাকিং)",
+      "cyber-prot-51": "সাইবার সুরক্ষা অধ্যাদেশ, ২০২৫",
+      "penal-500": "Whoever defames another"
+    }
+  },
+  "pornography-8-4": {
+    "why": "s.8(4) is public nuisance by display; internet supply is s.8(3) and publicity s.8(5)",
+    "removeKeywords": [
+      "internet pornography distribution",
+      "social media porn link",
+      "পর্নোগ্রাফি প্রচার দণ্ড"
+    ],
+    "addKeywords": [
+      "পর্নোগ্রাফি প্রদর্শন গণউপদ্রব",
+      "showing pornography in public"
+    ],
+    "check": [
+      "পর্নোগ্রাফি প্রদর্শনের মাধ্যমে গণউপদ্রব সৃষ্টি করিলে"
+    ]
+  },
+  "pornography-8-5": {
+    "why": "s.8(5) has no company liability rule; it is sale, hire, distribution, publicity and keeping",
+    "removeKeywords": [
+      "corporate liability pornography",
+      "কোম্পানির দায় পর্নোগ্রাফি"
+    ],
+    "addKeywords": [
+      "পর্নোগ্রাফি বিক্রয় ভাড়া বিতরণ",
+      "selling or distributing pornography"
+    ],
+    "check": [
+      "পর্নোগ্রাফি বিক্রয়, ভাড়া, বিতরণ, সরবরাহ"
+    ]
+  },
+  "pornography-9": {
+    "why": "Medical or anatomy books are not in the exception; it covers religious books, images, idols and natural works of art",
+    "removeKeywords": [
+      "medical textbook anatomy",
+      "চিকিৎসা শিক্ষা বই"
+    ],
+    "addKeywords": [
+      "ধর্মীয় বই ও প্রতিমা ব্যতিক্রম"
+    ],
+    "check": [
+      "ধর্মীয় উদ্দেশ্যে সংরক্ষিত বা ব্যবহৃত কোন পুস্তক"
+    ]
+  },
+  "pornography-11": {
+    "why": "The text has no 180-day limit and no in-camera trial",
+    "removeKeywords": [
+      "pornography trial 180 days",
+      "in camera trial pornography",
+      "ক্যামেরা ট্রায়াল",
+      "১৮০ দিনের বিচার"
+    ],
+    "addKeywords": [
+      "pornography case trial court",
+      "পর্নোগ্রাফি মামলার বিচার কোন আদালতে"
+    ],
+    "check": [
+      "অপরাধের বিচার ফৌজদারী কার্যবিধিতে বর্ণিত পদ্ধতি অনুযায়ী"
+    ]
+  },
+  "pornography-12": {
+    "why": "The text says the court having jurisdiction, not the High Court",
+    "removeKeywords": [
+      "high court appeal pornography"
+    ]
+  },
+  "pornography-14": {
+    "why": "Rule-making power sends nobody anywhere, and the Act gives no role to a Cyber Tribunal",
+    "forum": "",
+    "checkIn": {
+      "pornography-11": "কোন বিশেষ আদালত বা ট্রাইব্যুনালকে"
+    }
+  },
+  "pornography-15": {
+    "why": "The keyword says the English text prevails; the Bangla text does. The section sends nobody anywhere",
+    "removeKeywords": [
+      "ইংরেজি পাঠ প্রাধান্য"
+    ],
+    "addKeywords": [
+      "বাংলা পাঠ প্রাধান্য"
+    ],
+    "forum": "",
+    "check": [
+      "বাংলা পাঠ প্রাধান্য পাইবে"
+    ]
+  },
+  "tax-286": {
+    "why": "The first half ('filing an accepted return and appealing for no reason') is not a rule in the text; the actual bar is s.286(4)",
+    "doesNotApplyWhen": "দ্বিতীয় আপিল (কর আপিল ট্রাইব্যুনালে, ধারা ২৯১); করারোপিত শেয়ার আয় হিসাবে ধরা আয়।",
+    "check": [
+      "করারোপিত শেয়ার আয় হিসাবে পরিগণিত কোনো আয়ের ক্ষেত্রে আপিল করা যাইবে না"
+    ],
+    "checkIn": {
+      "tax-291": "আপিল ট্রাইব্যুনালে আপিল করিতে পারিবেন"
+    }
+  },
+  "bldg-3c": {
+    "why": "The Department of Environment has no role in this section; sanction is by the Authorised Officer or a Committee with prior approval of the Government or its notified authority",
+    "forum": "অনুমোদিত কর্মকর্তা বা কমিটি (সরকার বা সরকার-নির্ধারিত কর্তৃপক্ষের পূর্বানুমোদনসহ) / ফৌজদারি আদালত (ধারা ১২)",
+    "check": [
+      "without the previous approval of the Government or such other authority"
+    ],
+    "checkIn": {
+      "bldg-12": "contravening the provision of section 3C"
+    },
+    "note": "The Department of Environment does act on hill cutting under its own Act (env-6b)."
+  },
+  "bldg-18a": {
+    "why": "The Fire Service is not named in the text and has no role under this Act",
+    "forum": "অনুমোদিত কর্মকর্তা (রাজউক/পৌরসভা); কোড লঙ্ঘনের মামলা ফৌজদারি আদালতে (ধারা ১২)",
+    "checkIn": {
+      "bldg-12": "constructing a building in contravention to any provision of the Bangladesh Building Code made under section 18A"
+    }
+  },
+  "drugs-2023-38": {
+    "why": "RAB is not given a role by the text or the Act",
+    "forum": "ঔষধ আদালত / ঔষধ প্রশাসন অধিদপ্তর (DGDA) / মোবাইল কোর্ট / থানা",
+    "check": [
+      "নকল ঔষধ বা নকল কসমেটিকস্ উৎপাদন করিতে"
+    ],
+    "checkIn": {
+      "drugs-2023-63": "মোবাইল কোর্ট দণ্ড আরোপ করিতে পারিবে",
+      "drugs-2023-59": "আমলযোগ্য ও অজামিনযোগ্য"
+    }
+  },
+  "drugs-2023-59": {
+    "why": "The Sessions Judge has no trial role; s.61(2) of the Act gives non-bailable items to the Drug Court and bailable ones to the Chief Judicial/Metropolitan or Special Magistrate",
+    "forum": "ঔষধ আদালত (অজামিনযোগ্য অপরাধ) / চীফ জুডিসিয়াল, চীফ মেট্রোপলিটন বা স্পেশাল ম্যাজিস্ট্রেট (জামিনযোগ্য অপরাধ)",
+    "check": [
+      "অআমলযোগ্য ও জামিনযোগ্য হইবে",
+      "আমলযোগ্য ও অজামিনযোগ্য হইবে"
+    ],
+    "note": "s.61 is not in the corpus; read at https://bdlaws.minlaw.gov.bd/act-1447/section-52518.html"
+  },
+  "clinic-8": {
+    "why": "The section requires a licence for a private clinic only; it says nothing of diagnostic centres",
+    "removeKeywords": [
+      "অবৈধ ক্লিনিক ডায়াগনস্টিক বন্ধ"
+    ],
+    "addKeywords": [
+      "লাইসেন্সবিহীন অবৈধ ক্লিনিক"
+    ],
+    "check": [
+      "No person shall establish a private clinic without a licence"
+    ]
+  },
+  "consumer-23": {
+    "why": "Text gives only the investigation powers of an officer in charge of a police station; no summoning of witnesses or civil court powers.",
+    "removeKeywords": [
+      "summon witnesses",
+      "civil court powers",
+      "সাক্ষী তলব"
+    ],
+    "addKeywords": [
+      "থানার ভারপ্রাপ্ত কর্মকর্তার অনুরূপ ক্ষমতা"
+    ],
+    "check": [
+      "থানার ভারপ্রাপ্ত কর্মকর্তার অনুরূপ ক্ষমতা"
+    ]
+  },
+  "consumer-34": {
+    "why": "Text allows use, transfer, destruction or other disposal of perishables; it has no auction.",
+    "removeKeywords": [
+      "emergency auction",
+      "তাৎক্ষণিক নিলাম"
+    ]
+  },
+  "consumer-35": {
+    "why": "Text has no auction; the Director General uses, transfers or destroys the goods.",
+    "removeKeywords": [
+      "state auction"
+    ]
+  },
+  "consumer-43": {
+    "why": "Section is about prohibited production processes; formalin in food is Food Safety Act s.23 (and mixing is s.42 here), and cosmetics are not mentioned.",
+    "removeKeywords": [
+      "formalin",
+      "ভেজাল কসমেটিকস"
+    ],
+    "addKeywords": [
+      "নিষিদ্ধ প্রক্রিয়ায় পণ্য উৎপাদন"
+    ],
+    "check": [
+      "কোন পণ্য উৎপাদন বা প্রক্রিয়াকরণ করিলে"
+    ]
+  },
+  "consumer-45": {
+    "why": "Section punishes not delivering the promised goods or service; it says nothing about cash memos or receipts.",
+    "removeKeywords": [
+      "refusal of cash memo",
+      "cash memo receipt",
+      "receipt not given",
+      "ক্যাশ মেমো দেয় না",
+      "রসিদ প্রদানে অস্বীকৃতি"
+    ],
+    "note": "No section of this act in the corpus deals with refusing a cash memo, so such questions will have no direct target after removal."
+  },
+  "consumer-48": {
+    "why": "DNA gives s.46 for tampered scales; s.46 is short weight and s.47 is the tampered weighing device.",
+    "doesNotApplyWhen": "ওজনে কম দেওয়া (ধারা ৪৬), বাটখারা বা ওজন যন্ত্রে কারচুপি (ধারা ৪৭) বা অতিরিক্ত দাম রাখা (ধারা ৪০)।",
+    "checkIn": {
+      "consumer-46": "প্রতিশ্রুত ওজন অপেক্ষা কম ওজনে",
+      "consumer-47": "বাটখারা বা ওজন পরিমাপক যন্ত্র",
+      "consumer-40": "নির্ধারিত মূল্য অপেক্ষা অধিক মূল্যে"
+    }
+  },
+  "consumer-56": {
+    "why": "Forfeiture here is ordered by the trial court, not by the Directorate.",
+    "forum": "প্রথম শ্রেণীর ম্যাজিস্ট্রেট / মেট্রোপলিটন ম্যাজিস্ট্রেট আদালত",
+    "check": [
+      "আদালত যথাযথ মনে করিলে"
+    ],
+    "checkIn": {
+      "consumer-57": "প্রথম শ্রেণীর ম্যাজিস্ট্রেট কিংবা মেট্রোপলিটন ম্যাজিস্ট্রেট কর্তৃক বিচার্য"
+    }
+  },
+  "consumer-60": {
+    "why": "Text sets only the 30-day limit; it does not require a cash memo or speak of evidence.",
+    "removeKeywords": [
+      "cash memo required for complaint",
+      "cash memo evidence",
+      "ক্যাশ মেমো প্রমাণ"
+    ],
+    "addKeywords": [
+      "file complaint to dncrp months after buying",
+      "late consumer complaint",
+      "administrative consumer complaint"
+    ],
+    "check": [
+      "৩০ (ত্রিশ) দিনের মধ্যে"
+    ]
+  },
+  "consumer-61": {
+    "why": "The limit here is 90 days for the charge sheet; the 30-day complaint limit is s.60.",
+    "removeKeywords": [
+      "30 days limitation",
+      "৩০ দিনের তামাদি",
+      "অভিযোগের সময়সীমা"
+    ],
+    "addKeywords": [
+      "90 days charge sheet consumer case",
+      "৯০ দিনের মধ্যে অভিযোগপত্র"
+    ],
+    "check": [
+      "৯০ (নব্বই) দিনের মধ্যে মামলা দায়েরের নিমিত্ত অভিযোগপত্র দাখিল করা না হইলে"
+    ]
+  },
+  "consumer-63": {
+    "why": "Text lets the magistrate impose any punishment the act allows; it does not enhance fines.",
+    "removeKeywords": [
+      "fine enhancement"
+    ]
+  },
+  "consumer-69": {
+    "why": "Text gives the District Magistrate the Director General's powers; it does not mention mobile courts.",
+    "removeKeywords": [
+      "ভ্রাম্যমাণ আদালত পরিচালনা"
+    ],
+    "addKeywords": [
+      "জেলা ম্যাজিস্ট্রেটের মহাপরিচালকের ক্ষমতা"
+    ],
+    "check": [
+      "ঐ সকল ক্ষমতা ও কার্যাদি কোন জেলার স্থানীয় অধিক্ষেত্রে উক্ত জেলার জেলা ম্যাজিস্ট্রেটের থাকিবে"
+    ]
+  },
+  "consumer-70": {
+    "why": "The complainant's 25% share is s.76(4); the 25% here is an extra recovery cost charged to the offender.",
+    "removeKeywords": [
+      "২৫% প্রাপ্তি"
+    ]
+  },
+  "consumer-72": {
+    "why": "Text names no drug administration; adulterated or fake medicine cases go under Special Powers Act s.25C.",
+    "removeKeywords": [
+      "drug administration",
+      "ড্রাগ প্রশাসন"
+    ],
+    "addKeywords": [
+      "ভেজাল নকল ঔষধ মামলা বিশেষ ক্ষমতা আইন ২৫সি"
+    ],
+    "check": [
+      "ঔষধে ভেজাল মিশ্রণ বা নকল ঔষধ প্রস্তুত",
+      "Special Powers Act, 1974 (Act No XIV of 1974) এর section 25C এর অধীন মামলা দায়ের করিতে হইবে"
+    ]
+  },
+  "consumer-78": {
+    "why": "Keywords describe government immunity (s.77); this section protects innocent sellers, shopkeepers and hawkers.",
+    "removeKeywords": [
+      "government liability exemption",
+      "sovereign immunity",
+      "shorkarer daymukti",
+      "সরকারি দায়মুক্তি"
+    ],
+    "addKeywords": [
+      "seller not liable",
+      "hawker not liable",
+      "বিক্রেতার দায়মুক্তি",
+      "হকার ফেরিওয়ালা দায়ী নয়",
+      "dokandar er daymukti"
+    ],
+    "check": [
+      "কোন বিক্রেতার জ্ঞাতসারে সংশ্লিষ্টতা না থাকিলে",
+      "হকার বা ফেরিওয়ালা হিসাবে বিক্রয় করিলে"
+    ]
+  },
+  "consumer-81": {
+    "why": "The Council, not the Directorate, makes regulations.",
+    "removeKeywords": [
+      "directorate regulations",
+      "অধিদপ্তরের প্রবিধান"
+    ],
+    "addKeywords": [
+      "পরিষদের প্রবিধান প্রণয়ন"
+    ],
+    "check": [
+      "পরিষদ, সরকারের পূর্বানুমোদনক্রমে"
+    ]
+  },
+  "premises-rent-16": {
+    "why": "Standard rent can be re-fixed every two years, not three.",
+    "removeKeywords": [
+      "duration standard rent 3 years"
+    ],
+    "addKeywords": [
+      "standard rent re-fixed every 2 years",
+      "দুই বছর পর মানসম্মত ভাড়া পুনঃনির্ধারণ"
+    ],
+    "check": [
+      "প্রতি দুই বত্সর পর নিয়ন্ত্রক কর্তৃক"
+    ]
+  },
+  "premises-rent-22": {
+    "why": "Text is about repairs to stop a building deteriorating, not dangerous buildings.",
+    "removeKeywords": [
+      "dangerous building repairs dc",
+      "bipojjonok bari meramot"
+    ],
+    "addKeywords": [
+      "বাড়ীর ক্রমাবনতি রোধে মেরামত"
+    ],
+    "check": [
+      "কোন বাড়ীর ক্রমাবনতি রোধ করার জন্য উহার মেরামত প্রয়োজন"
+    ]
+  },
+  "premises-rent-26": {
+    "why": "Penalty is for not handing over vacant possession; subletting itself is not punished here (it is an eviction ground in s.18).",
+    "removeKeywords": [
+      "illegal sublet penalty"
+    ]
+  },
+  "premises-rent-3": {
+    "why": "Text lets the government appoint any person as Controller; it names no assistant judge or court.",
+    "removeKeywords": [
+      "assistant judge rent court"
+    ]
+  },
+  "premises-rent-4": {
+    "why": "Text sets a hearing time limit; there is no summary inquiry.",
+    "removeKeywords": [
+      "summary inquiry rent"
+    ],
+    "addKeywords": [
+      "ভাড়া দরখাস্ত শুনানী তিন মাস"
+    ],
+    "check": [
+      "প্রত্যেকটি দরখাস্তের শুনানী তিন মাসের মধ্যে সম্পন্ন করিতে হইবে"
+    ]
+  },
+  "premises-rent-6": {
+    "why": "Notice before entry is 48 hours, not 24.",
+    "removeKeywords": [
+      "24 hours notice inspection"
+    ],
+    "addKeywords": [
+      "48 hours notice inspection"
+    ],
+    "check": [
+      "কমপক্ষে ৪৮ ঘণ্টা পূর্বে লিখিত নোটিশের মাধ্যমে"
+    ]
+  },
+  "rent-control-7": {
+    "why": "A receipt question belongs to s.13 (penalty s.27); this section is only about rent above standard rent.",
+    "removeKeywords": [
+      "বাড়িওয়ালা প্রতি মাসে ভাড়া নিচ্ছে কিন্তু কোনো লিখিত রসিদ দেয় না"
+    ]
+  },
+  "sat-143": {
+    "why": "DNA lists mutation (s.143), the very subject of this section, as not covered; the 1170 taka fee is not in the text.",
+    "removeKeywords": [
+      "1170 taka"
+    ],
+    "doesNotApplyWhen": "জাল দলিল বাতিল (সুনির্দিষ্ট প্রতিকার আইন ধারা ৩৯), জরিপের চূড়ান্ত খতিয়ানের ভুল (ধারা ১৪৫এ) বা অগ্রক্রয় (ধারা ৯৬)।",
+    "checkIn": {
+      "sra-39": "may sue to have it adjudged void",
+      "sat-145a": "suits arising out of the final publication of the last revised record-of-rights",
+      "sat-96": "apply to the Court for the said portion or share to be sold"
+    }
+  },
+  "sat-143a": {
+    "why": "The section is omitted, so it sends nobody to any forum.",
+    "forum": ""
+  },
+  "cyber-21": {
+    "why": "Section is about propaganda against the Liberation War, Father of the Nation, anthem or flag, not cyber sabotage or terrorism (s.27).",
+    "removeKeywords": [
+      "cyber sabotage",
+      "digital terrorism",
+      "cyber nashokota",
+      "সাইবার নাশকতা",
+      "ডিজিটাল নাশকতা"
+    ],
+    "addKeywords": [
+      "মুক্তিযুদ্ধ নিয়ে কুৎসামূলক প্রচারণা",
+      "জাতীয় সংগীত জাতীয় পতাকা বিদ্বেষ প্রচারণা",
+      "liberation war propaganda online"
+    ],
+    "check": [
+      "জাতীয় সংগীত বা জাতীয় পতাকা সম্পর্কে বিদ্বেষ, বিভ্রান্তি ও কুৎসামূলক প্রচারণা"
+    ]
+  },
+  "cyber-22": {
+    "why": "Section is digital forgery; it has nothing on extortion, ransomware or blackmail.",
+    "removeKeywords": [
+      "cyber extortion",
+      "ransomware",
+      "digital blackmail",
+      "সাইবার চাঁদাবাজি",
+      "ডিজিটাল মুক্তিপণ"
+    ],
+    "addKeywords": [
+      "digital forgery",
+      "ডিজিটাল জালিয়াতি",
+      "ইলেকট্রনিক জালিয়াতি"
+    ],
+    "check": [
+      "ডিজিটাল বা ইলেকট্রনিক জালিয়াতি"
+    ]
+  },
+  "cyber-23": {
+    "why": "Digital forgery (জালিয়াতি) is s.22; this section is fraud (প্রতারণা).",
+    "removeKeywords": [
+      "ডিজিটাল জালিয়াতি"
+    ],
+    "addKeywords": [
+      "ডিজিটাল প্রতারণা"
+    ],
+    "check": [
+      "ডিজিটাল বা ইলেকট্রনিক প্রতারণা"
+    ]
+  },
+  "cyber-24": {
+    "why": "Digital fraud in general is s.23; this section is taking another person's identity.",
+    "removeKeywords": [
+      "ডিজিটাল প্রতারণা"
+    ],
+    "addKeywords": [
+      "অন্যের পরিচয় ধারণ",
+      "online impersonation"
+    ],
+    "check": [
+      "অপর কোনো ব্যক্তির পরিচয় ধারণ করেন"
+    ]
+  },
+  "cyber-25": {
+    "why": "DNA calls the 2025 Ordinance the law in force; it was itself repealed and the Cyber Protection Act 2026 is now in force.",
+    "doesNotApplyWhen": "নতুন অভিযোগ বা চলমান মামলা; সাইবার নিরাপত্তা আইন ২০২৩ রহিত, এখন সাইবার সুরক্ষা আইন, ২০২৬ কার্যকর।",
+    "checkIn": {
+      "cyber-protection-core": [
+        "সাইবার নিরাপত্তা আইন, ২০২৩ (২০২৩ সনের ৩৯ নং আইন), অতঃপর উক্ত আইন বলিয়া উল্লিখিত, এতদ্দ্বারা রহিত করা হইল",
+        "উক্ত আইনের ধারা ২১, ২৪, ২৫"
+      ],
+      "cyber-prot-51": "সাইবার সুরক্ষা অধ্যাদেশ, ২০২৫ (২০২৫ সনের ২৫ নং অধ্যাদেশ)"
+    }
+  },
+  "cyber-28": {
+    "why": "Penal Code religious offences are another law; they pull such questions to this repealed section.",
+    "removeKeywords": [
+      "penal code 295a",
+      "ধর্মীয় অবমাননা দণ্ডবিধি"
+    ],
+    "addKeywords": [
+      "ওয়েবসাইটে ধর্মীয় অনুভূতিতে আঘাত"
+    ],
+    "check": [
+      "ধর্মীয় মূল্যবোধ বা অনুভূতিতে আঘাত করিবার"
+    ],
+    "note": "The corpus holds no Penal Code s.295A, so such questions have no direct target."
+  },
+  "cyber-30": {
+    "why": "Text is about e-transactions without authority; it has nothing on forging digital signatures.",
+    "removeKeywords": [
+      "digital signature forgery",
+      "ডিজিটাল স্বাক্ষর জাল"
+    ],
+    "addKeywords": [
+      "অবৈধ ই-ট্রানজেকশন"
+    ],
+    "check": [
+      "আইনানুগ কর্তৃত্ব ব্যতিরেকে ই-ট্রানজেকশন করেন"
+    ]
+  },
+  "cyber-31": {
+    "why": "Penal Code s.153 is another law and is not in the text.",
+    "removeKeywords": [
+      "দণ্ডবিধি ১৫৩ ধারা"
+    ],
+    "addKeywords": [
+      "অনলাইনে সাম্প্রদায়িক সম্প্রীতি বিনষ্ট"
+    ],
+    "check": [
+      "সাম্প্রদায়িক সম্প্রীতি বিনষ্ট করে"
+    ]
+  },
+  "cyber-32": {
+    "why": "Section is hacking; leaking confidential or medical information by staff is not in it.",
+    "removeKeywords": [
+      "privacy leak",
+      "confidential data leak",
+      "ডাটা ফাঁস",
+      "গোপনীয়তা লঙ্ঘন",
+      "hospital receptionist",
+      "leaked medical records",
+      "রোগীর তথ্য ফাঁস",
+      "গোপনীয় তথ্য ফাঁস"
+    ],
+    "addKeywords": [
+      "hacking punishment",
+      "হ্যাকিং",
+      "হ্যাকিংয়ের শাস্তি",
+      "তথ্য ভাণ্ডারের তথ্য চুরি"
+    ],
+    "check": [
+      "যদি কোনো ব্যক্তি হ্যাকিং করেন",
+      "কম্পিউটার তথ্য ভাণ্ডারের কোনো তথ্য চুরি"
+    ]
+  },
+  "cyber-33": {
+    "why": "Section is about helping commit an offence, not keeping or leaking data.",
+    "removeKeywords": [
+      "illegal data retention",
+      "database leak",
+      "goponio tottho dharon",
+      "ডাটাবেজ চুরি",
+      "গোপনীয় ডাটা ধারণ"
+    ],
+    "addKeywords": [
+      "abetting cyber offence",
+      "সাইবার অপরাধে সহায়তা"
+    ],
+    "check": [
+      "কোনো অপরাধ সংঘটনে সহায়তা করেন"
+    ]
+  },
+  "drugs-control-13": {
+    "why": "Text requires pharmacist supervision; it does not deal with a pharmacy licence.",
+    "removeKeywords": [
+      "pharmacy license",
+      "ফার্মেসির লাইসেন্স"
+    ]
+  },
+  "drugs-control-17": {
+    "why": "Adulterated drugs are punished under s.16; this section is only sub-standard drugs.",
+    "removeKeywords": [
+      "adulterated medicine",
+      "ভেজাল ঔষধের শাস্তি"
+    ]
+  },
+  "drugs-control-22": {
+    "why": "Text requires a report by the licensing authority or its authorised officer; no drug superintendent or inspector is named.",
+    "removeKeywords": [
+      "drug superintendent complaint",
+      "drug inspector report"
+    ],
+    "addKeywords": [
+      "licensing authority written report drug court"
+    ],
+    "check": [
+      "except on a report in writing made by the licensing authority"
+    ]
+  },
+  "drugs-control-5": {
+    "why": "Section is registration of a medicine with the licensing authority; it gives no drug licence and does not name DGDA.",
+    "removeKeywords": [
+      "DGDA registration",
+      "ড্রাগ লাইসেন্স"
+    ]
+  },
+  "drugs-control-8": {
+    "why": "Section bans the scheduled medicines; it has no essential drug list.",
+    "removeKeywords": [
+      "essential drug list"
+    ]
+  },
+  "env-6a": {
+    "why": "No penalty in this section; polythene penalties are in s.15.",
+    "removeKeywords": [
+      "পলিথিন ব্যবহার দণ্ড"
+    ]
+  },
+  "env-6b": {
+    "why": "No penalty in this section (it is in s.15); district administration has no role in the text or in the act as held.",
+    "removeKeywords": [
+      "পাহাড় কাটার শাস্তি"
+    ],
+    "forum": "পরিবেশ অধিদপ্তর / পরিবেশ আদালত",
+    "check": [
+      "অধিদপ্তরের ছাড়পত্র গ্রহণক্রমে"
+    ],
+    "checkIn": {
+      "env-17": "পরিবেশ আদালতে মামলা দায়ের করিতে পারিবেন"
+    },
+    "note": "The forum change is optional: the DC may act under other laws, but not under this section."
+  },
+  "env-6e": {
+    "why": "No penalty in this section (it is in s.15); DC and AC Land have no role in the text or in the act as held.",
+    "removeKeywords": [
+      "খাল বিল ভরাট শাস্তি"
+    ],
+    "forum": "পরিবেশ অধিদপ্তর / পরিবেশ আদালত",
+    "check": [
+      "অধিদপ্তরের ছাড়পত্র গ্রহণক্রমে"
+    ],
+    "checkIn": {
+      "env-17": "পরিবেশ আদালতে মামলা দায়ের করিতে পারিবেন"
+    },
+    "note": "The forum change is optional, as for env-6b."
+  },
+  "env-12": {
+    "why": "DNA claims small cottage work is exempt from clearance; the text has no exemption and the corpus does not hold the Rules.",
+    "doesNotApplyWhen": "দূষণের প্রতিকার চেয়ে আবেদন (ধারা ৮) বা পরিবেশ আদালতে ক্ষতিপূরণের মামলা (ধারা ১৭)।",
+    "checkIn": {
+      "env-8": "ক্ষতি বা সম্ভাব্য ক্ষতির প্রতিকারের জন্য মহাপরিচালককে",
+      "env-17": "পরিবেশ আদালতে মামলা দায়ের করিতে পারিবেন"
+    }
+  },
+  "guardians-41": {
+    "why": "Text says powers cease when the ward stops being a minor and gives no age; the figure 18 is not in it.",
+    "removeKeywords": [
+      "majority 18 years",
+      "১৮ বছর বয়সে অভিভাবকত্ব শেষ"
+    ],
+    "addKeywords": [
+      "নাবালক সাবালক হলে অভিভাবকত্ব শেষ",
+      "guardian powers cease"
+    ],
+    "check": [
+      "by the ward ceasing to be a minor"
+    ],
+    "note": "The age of majority may differ where a court has appointed a guardian; the corpus does not hold the Majority Act."
+  },
+  "parents-care-2013-3": {
+    "why": "'Child support' is maintenance of a child, a family court matter; this section is children maintaining parents.",
+    "removeKeywords": [
+      "mandatory child support parents"
+    ],
+    "addKeywords": [
+      "children must maintain parents"
+    ],
+    "check": [
+      "প্রত্যেক সন্তানকে তাহার পিতা-মাতার ভরণ-পোষণ নিশ্চিত করিতে হইবে"
+    ]
+  },
+  "speedy-trib-6": {
+    "why": "Text gives the transfer power to the Government by gazette notification; it names no ministry.",
+    "forum": "সরকার (গেজেট প্রজ্ঞাপনে মামলা স্থানান্তর) / দ্রুত বিচার ট্রাইব্যুনাল",
+    "check": [
+      "সরকার, সরকারী গেজেটে প্রজ্ঞাপন দ্বারা, যে মামলা দ্রুত বিচার ট্রাইব্যুনালে স্থানান্তর করিবে"
+    ]
+  },
+  "speedy-trib-10": {
+    "why": "High Court Division has no role here; an unfinished case goes back to the court it came from.",
+    "forum": "দ্রুত বিচার ট্রাইব্যুনাল / সময় শেষ হলে যে আদালত থেকে মামলা এসেছিল সেই আদালত",
+    "check": [
+      "মামলাটি যে আদালত হইতে দ্রুত বিচার ট্রাইব্যুনালে স্থানান্তরিত করা হইয়াছিল সেই আদালতে"
+    ]
+  },
+  "mmr-3": {
+    "why": "Registration is done by the Nikah Registrar; the act gives the Family Court no role in it.",
+    "forum": "লাইসেন্সধারী নিকাহ রেজিস্ট্রার (কাজী)",
+    "check": [
+      "shall be registered in accordance with the provisions of this Act"
+    ],
+    "checkIn": {
+      "mmr-5": "report it to the concerned Nikah Registrar"
+    }
+  },
+  "mmr-9": {
+    "why": "The Nikah Registrar gives the copy; the Law Ministry has no role in the text.",
+    "forum": "নিকাহ রেজিস্ট্রার / জেলা রেজিস্ট্রার",
+    "check": [
+      "the Nikah Registrar shall deliver to the parties concerned an attested copy"
+    ],
+    "note": "District Registrar kept: s.10 of the act (bdlaws act-476/section-12231, not in the corpus) puts Nikah Registrars under the Registrar's superintendence and control."
+  },
+  "crpc-154": {
+    "why": "CR (complaint) case is the subject of section 200; section 154 only covers recording a cognizable offence at the police station",
+    "removeKeywords": [
+      "সিআর মামলা",
+      "cr case remedy"
+    ]
+  },
+  "crpc-161": {
+    "why": "Whether a court may convict on a police statement is not in s.161; evidence-25 and evidence-26 deal with it",
+    "removeKeywords": [
+      "solely based on a police statement",
+      "can a magistrate convict solely based on police statement"
+    ],
+    "note": "tests/pilot_benchmark.test.ts rights-09 uses this wording and expects crpc-161; the forced-to-sign keywords are kept, though TEXT has no signing rule either"
+  },
+  "crpc-496": {
+    "why": "TEXT has no one-year figure; bailability is not tied to a one-year term here",
+    "removeKeywords": [
+      "1 year imprisonment bailable"
+    ],
+    "note": "tests/pilot_benchmark.test.ts rights-05 uses this wording"
+  },
+  "crpc-497": {
+    "why": "Anticipatory bail belongs to section 498; s.497 is for a person arrested, detained or brought before a Court",
+    "removeKeywords": [
+      "anticipatory bail"
+    ]
+  },
+  "crpc-61": {
+    "why": "DNA stated the section's own rule instead of an exclusion, and was wrong as an absolute: s.167 orders and journey time are excepted",
+    "doesNotApplyWhen": "ম্যাজিস্ট্রেটের ধারা ১৬৭-এর আদেশে রিমান্ড বা হেফাজত, অথবা পরোয়ানামূলে গ্রেপ্তারের ক্ষেত্রে।",
+    "check": [
+      "a person arrested without warrant",
+      "in the absence of a special order of a Magistrate under section 167"
+    ]
+  },
+  "crpc-100": {
+    "why": "TEXT also names an Executive Magistrate and any first class Magistrate; the forum left them out",
+    "forum": "মেট্রোপলিটন ম্যাজিস্ট্রেট / প্রথম শ্রেণির ম্যাজিস্ট্রেট / নির্বাহী ম্যাজিস্ট্রেট",
+    "check": [
+      "Magistrate of the first class",
+      "an Executive Magistrate"
+    ]
+  },
+  "crpc-174": {
+    "why": "TEXT gives inquests to the Executive or District Magistrate; a Judicial Magistrate has no role in it",
+    "forum": "থানা (UD Case) / নির্বাহী ম্যাজিস্ট্রেট / জেলা ম্যাজিস্ট্রেট",
+    "check": [
+      "any District Magistrate or any other Executive Magistrate specially empowered"
+    ]
+  },
+  "bsti-6": {
+    "why": "Keywords belong to section 7 (management by the Council); s.6 lists BSTI's functions",
+    "removeKeywords": [
+      "administration",
+      "BSTI Council",
+      "porichalona",
+      "পরিচালনা ও প্রশাসন",
+      "কাউন্সিল"
+    ],
+    "addKeywords": [
+      "bsti functions",
+      "বিএসটিআই কার্যাবলী",
+      "জাতীয় মান প্রণয়ন"
+    ],
+    "check": [
+      "ইনস্টিটিউশনের কার্যাবলি হইবে নিম্নরূপ"
+    ]
+  },
+  "bsti-7": {
+    "why": "Keywords belong to section 8 (composition of the Council)",
+    "removeKeywords": [
+      "council composition",
+      "minister of industries",
+      "fbcci representation",
+      "council gothon",
+      "কাউন্সিল গঠন"
+    ],
+    "addKeywords": [
+      "BSTI Council",
+      "পরিচালনা ও প্রশাসন"
+    ],
+    "check": [
+      "পরিচালনা ও প্রশাসনের দায়িত্ব একটি পরিষদের উপর ন্যস্ত"
+    ]
+  },
+  "bsti-8": {
+    "why": "TEXT has no disqualification or moral turpitude rule; it sets who sits on the Council, their term and resignation",
+    "removeKeywords": [
+      "disqualification",
+      "moral turpitude",
+      "member oyoggota",
+      "সদস্য অযোগ্যতা"
+    ],
+    "addKeywords": [
+      "council composition",
+      "পরিষদ গঠন",
+      "সদস্য মেয়াদ"
+    ],
+    "check": [
+      "সদস্যগণের সমন্বয়ে পরিষদ গঠিত হইবে"
+    ]
+  },
+  "bsti-9": {
+    "why": "Term and resignation of members are in section 8; s.9 is about Council meetings",
+    "removeKeywords": [
+      "tenure",
+      "resignation",
+      "shodossho meyadh",
+      "সদস্য মেয়াদ",
+      "পদত্যাগ"
+    ],
+    "addKeywords": [
+      "council meetings",
+      "quorum",
+      "পরিষদের সভা"
+    ],
+    "check": [
+      "পরিষদের সভা অনুষ্ঠিত হইবে",
+      "সভার কোরাম হইবে"
+    ]
+  },
+  "bsti-10": {
+    "why": "Council meetings and quorum are in section 9; s.10 lets the Council form committees",
+    "removeKeywords": [
+      "council meetings",
+      "quorum",
+      "shova",
+      "কাউন্সিলের সভা",
+      "দ্বিবার্ষিক সভা"
+    ],
+    "addKeywords": [
+      "bsti committee",
+      "কমিটি গঠন"
+    ],
+    "check": [
+      "এক বা একাধিক কমিটি গঠন করিতে পারিবে"
+    ]
+  },
+  "bsti-11": {
+    "why": "Functions and national standards are in section 6; s.11 is about associating outsiders with the Council or a committee",
+    "removeKeywords": [
+      "BSTI powers",
+      "national standards",
+      "BDS certification",
+      "bsti karjaboli",
+      "বিএসটিআই কার্যাবলী",
+      "জাতীয় মান প্রণয়ন"
+    ],
+    "addKeywords": [
+      "non-member in bsti council",
+      "পরিষদের সহিত সম্পৃক্ত ব্যক্তি"
+    ],
+    "check": [
+      "যে কোনো ব্যক্তিকে উহার সহিত সম্পৃক্ত করিতে পারিবে"
+    ]
+  },
+  "bsti-12": {
+    "why": "Committees are in section 10; s.12 is about the Director General",
+    "removeKeywords": [
+      "technical committee",
+      "standards committee",
+      "komiti",
+      "কমিটি গঠন",
+      "টেকনিক্যাল কমিটি"
+    ],
+    "addKeywords": [
+      "Director General BSTI",
+      "DG BSTI",
+      "মহাপরিচালক বিএসটিআই",
+      "প্রধান নির্বাহী"
+    ],
+    "check": [
+      "ইনস্টিটিউশনের একজন মহাপরিচালক থাকিবেন",
+      "প্রধান নির্বাহী হইবেন"
+    ]
+  },
+  "bsti-13": {
+    "why": "The Director General is in section 12; s.13 is about appointing employees",
+    "removeKeywords": [
+      "Director General BSTI",
+      "DG BSTI",
+      "mohaporichalok bsti",
+      "মহাপরিচালক বিএসটিআই",
+      "প্রধান নির্বাহী"
+    ],
+    "addKeywords": [
+      "bsti employee appointment",
+      "কর্মচারী নিয়োগ"
+    ],
+    "check": [
+      "প্রয়োজনীয় সংখ্যক কর্মচারী নিয়োগ করিতে পারিবে"
+    ]
+  },
+  "bsti-14": {
+    "why": "Staff appointment is in section 13; s.14 is about authenticating orders and documents by signature",
+    "removeKeywords": [
+      "officer appointment",
+      "scientific officers",
+      "kormokorta niog",
+      "কর্মকর্তা নিয়োগ",
+      "পরীক্ষক"
+    ],
+    "addKeywords": [
+      "authentication of bsti orders",
+      "আদেশ প্রমাণীকরণ"
+    ],
+    "check": [
+      "স্বাক্ষরের মাধ্যমে প্রমাণীকৃত হইবে"
+    ]
+  },
+  "bsti-27": {
+    "why": "Selling mandatory products without BSTI certification is sections 21 and 29; s.27 punishes breach of ss.15, 18 and 19 (misuse of the mark or name)",
+    "removeKeywords": [
+      "mandatory bsti",
+      "bsti chara bikri",
+      "বাধ্যতামূলক পণ্য"
+    ],
+    "addKeywords": [
+      "fake bsti mark penalty",
+      "ভুয়া বিএসটিআই মানচিহ্নের শাস্তি"
+    ],
+    "check": [
+      "ধারা ১৫, ১৮ বা ১৯ এর কোনো বিধান লঙ্ঘন"
+    ],
+    "checkIn": {
+      "bsti-15": "স্ট্যান্ডার্ড মার্ক অথবা উহার কোনো অনুকরণ ব্যবহার করিতে পারিবে না"
+    }
+  },
+  "bsti-38": {
+    "why": "TEXT has no search, seizure or seizure list; it is the power to close a factory or premises, with appeal in 30 days",
+    "removeKeywords": [
+      "search and seizure",
+      "seizure list",
+      "tollashi",
+      "তল্লাশি ও জব্দকরণ",
+      "জব্দ তালিকা"
+    ],
+    "addKeywords": [
+      "bsti factory closure",
+      "কারখানা বন্ধ",
+      "কারখানা বন্ধের বিরুদ্ধে আপিল"
+    ],
+    "check": [
+      "উৎপাদনকারী কারখানা",
+      "৩০ (ত্রিশ) দিনের মধ্যে সরকারের নিকট আপিল"
+    ]
+  },
+  "bsti-39": {
+    "why": "TEXT has nothing on company or director liability; it is about help from law enforcement and other authorities",
+    "removeKeywords": [
+      "company offense",
+      "corporate liability",
+      "director liability",
+      "companyr oporadh",
+      "কোম্পানী কর্তৃক অপরাধ",
+      "পরিচালকের দায়"
+    ],
+    "addKeywords": [
+      "police assistance to bsti",
+      "আইন প্রয়োগকারী সংস্থার সহায়তা"
+    ],
+    "check": [
+      "আইন প্রয়োগকারী সংস্থা",
+      "সহায়তা প্রদান করিতে বাধ্য থাকিবে"
+    ]
+  },
+  "bsti-40": {
+    "why": "TEXT has no compounding of offences; it is about product testing and reports for a fee",
+    "removeKeywords": [
+      "compounding",
+      "settlement of offense",
+      "aposh nishpotti",
+      "অপরাধ আপোষযোগ্যতা"
+    ],
+    "addKeywords": [
+      "bsti product test",
+      "bsti test report",
+      "পণ্য পরীক্ষার আবেদন"
+    ],
+    "check": [
+      "পরীক্ষান্তে প্রতিবেদন এবং তথ্য প্রদান করিতে পারিবে"
+    ]
+  },
+  "bsti-45": {
+    "why": "TEXT has no good-faith indemnity; it is the removal of difficulties power",
+    "removeKeywords": [
+      "indemnity",
+      "good faith protection",
+      "shorol bishashe kaj",
+      "সরল বিশ্বাসে কৃত কার্য",
+      "দায়মুক্তি"
+    ],
+    "addKeywords": [
+      "removal of difficulties",
+      "অসুবিধা দূরীকরণ"
+    ],
+    "check": [
+      "অসুবিধা দূর করিতে পারিবে"
+    ]
+  },
+  "bsti-47": {
+    "why": "Help from police and other authorities is section 39; s.47 is about public servants failing in their duty",
+    "removeKeywords": [
+      "customs assistance",
+      "police aid",
+      "shohayota",
+      "পুলিশ ও শুল্ক কর্তৃপক্ষের সহায়তা"
+    ],
+    "addKeywords": [
+      "public servant failure of duty",
+      "দায়িত্ব পালনে ব্যর্থতা"
+    ],
+    "check": [
+      "জ্ঞাতসারে দায়িত্ব পালনে ব্যর্থ হইলে"
+    ]
+  },
+  "bsti-48": {
+    "why": "Rule making is section 49; s.48 is about amending the Schedule",
+    "removeKeywords": [
+      "rule making power",
+      "government rules",
+      "bidhi pronoyon",
+      "বিধি প্রণয়নের ক্ষমতা"
+    ],
+    "addKeywords": [
+      "amendment of schedule",
+      "তপশিল সংশোধন"
+    ],
+    "check": [
+      "এই আইনের তপশিল সংশোধন করিতে পারিবে"
+    ]
+  },
+  "bsti-49": {
+    "why": "Regulations are section 50; s.49 is the Government's rule-making power",
+    "removeKeywords": [
+      "regulation making power",
+      "internal regulations",
+      "probidhan",
+      "প্রবিধান প্রণয়নের ক্ষমতা"
+    ],
+    "addKeywords": [
+      "rule making power",
+      "বিধি প্রণয়নের ক্ষমতা"
+    ],
+    "check": [
+      "এইরূপ বিধি প্রণয়ন করিতে পারিবে"
+    ]
+  },
+  "bsti-50": {
+    "why": "Removal of difficulties is section 45; s.50 is BSTI's regulation-making power",
+    "removeKeywords": [
+      "removal of difficulties",
+      "clarification orders",
+      "oshposhtota durikoron",
+      "অস্পষ্টতা দূরীকরণ"
+    ],
+    "addKeywords": [
+      "regulation making power",
+      "প্রবিধান প্রণয়নের ক্ষমতা"
+    ],
+    "check": [
+      "এইরূপ প্রবিধান প্রণয়ন করিতে পারিবে"
+    ]
+  },
+  "evidence-45a": {
+    "why": "TEXT gives no role to a CID laboratory; the expert's report is addressed to the Court",
+    "forum": "বিচারিক আদালত (Trial Court)",
+    "check": [
+      "An expert's report shall be addressed to the Court"
+    ]
+  },
+  "evidence-32": {
+    "why": "DNA limited the section to dead persons; TEXT also covers living persons who cannot be found, cannot testify or cannot be brought without unreasonable delay or expense",
+    "doesNotApplyWhen": "বক্তা জীবিত, সাক্ষ্য দিতে সক্ষম এবং তাকে আদালতে হাজির করা সম্ভব হলে তার আগের কথা এই ধারায় প্রমাণ হিসেবে চলে না।",
+    "check": [
+      "who cannot be found, or who has become incapable of giving evidence"
+    ]
+  },
+  "succession-1925-1": {
+    "why": "Succession certificates are sections 370 to 389; s.1 is only the short title",
+    "removeKeywords": [
+      "succession certificate bangladesh"
+    ]
+  },
+  "succession-1925-214": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs fall outside; TEXT covers any person claiming on succession to a deceased person's debt",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এই ধারায় ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); কৃষিজমির খাজনা বা মুনাফার পাওনাও এর বাইরে।",
+    "check": [
+      "a person claiming on succession",
+      "except rent, revenue or profits payable in respect of land used for agricultural purposes"
+    ]
+  },
+  "succession-1925-370": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit and concerns only debts and securities",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "with respect to any debt or security"
+    ],
+    "checkIn": {
+      "succession-1925-387": "No decision under this Part upon any question of right between any parties shall be held to bar the trial"
+    },
+    "note": "The same shared-DNA problem and the same replacement apply to all of Part X (371 to 389)"
+  },
+  "succession-1925-371": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; TEXT turns only on where the deceased lived or left property",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "may grant a certificate under this Part"
+    ],
+    "checkIn": {
+      "succession-1925-370": "with respect to any debt or security"
+    }
+  },
+  "succession-1925-372": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot apply. Death certificates belong to the birth and death registration law, and a local warishan certificate is a different paper from the District Judge's certificate",
+    "removeKeywords": [
+      "ওয়ারিশান সনদ",
+      "মৃত্যু সনদ"
+    ],
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "the debts and securities in respect of which the certificate is applied for"
+    ],
+    "note": "No corpus entry covers the union parishad warishan certificate; courtfees-sch1-11 already treats it as separate"
+  },
+  "succession-1925-373": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "decide in a summary manner the right to the certificate"
+    ],
+    "checkIn": {
+      "succession-1925-370": "with respect to any debt or security"
+    }
+  },
+  "succession-1925-374": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "specify the debts and securities set forth in the application"
+    ]
+  },
+  "succession-1925-375": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "rendering an account of debts and securities received by him"
+    ]
+  },
+  "succession-1925-376": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "extend the certificate to any debt or security not originally specified therein"
+    ]
+  },
+  "succession-1925-377": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "checkIn": {
+      "succession-1925-370": "with respect to any debt or security"
+    }
+  },
+  "succession-1925-378": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "any power with respect to a security specified in the certificate"
+    ],
+    "checkIn": {
+      "succession-1925-370": "with respect to any debt or security"
+    }
+  },
+  "succession-1925-379": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; TEXT speaks of any successor or heir of the deceased",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "made by a successor or an heir of the deceased"
+    ],
+    "checkIn": {
+      "succession-1925-370": "with respect to any debt or security"
+    }
+  },
+  "succession-1925-380": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "checkIn": {
+      "succession-1925-370": "with respect to any debt or security"
+    }
+  },
+  "succession-1925-381": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "with respect to the debts and securities specified therein"
+    ]
+  },
+  "succession-1925-382": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "checkIn": {
+      "succession-1925-370": "with respect to any debt or security"
+    }
+  },
+  "succession-1925-383": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "debts or securities specified in the certificate"
+    ]
+  },
+  "succession-1925-384": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "checkIn": {
+      "succession-1925-370": "with respect to any debt or security"
+    }
+  },
+  "succession-1925-385": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "checkIn": {
+      "succession-1925-370": "with respect to any debt or security"
+    }
+  },
+  "succession-1925-386": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "as regards debts and securities specified in the superseded or invalid certificate"
+    ]
+  },
+  "succession-1925-387": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "check": [
+      "to account therefore to the person lawfully entitled thereto"
+    ]
+  },
+  "succession-1925-388": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "checkIn": {
+      "succession-1925-370": "with respect to any debt or security"
+    }
+  },
+  "succession-1925-389": {
+    "why": "Shared DNA reads as if Muslim and Hindu heirs cannot use a succession certificate; Part X has no such limit",
+    "doesNotApplyWhen": "কোন ওয়ারিশ কত অংশ পাবেন তা এখানে ঠিক হয় না (সেটি নিজ নিজ ব্যক্তিগত আইনে); সাকসেশন সার্টিফিকেট শুধু মৃত ব্যক্তির পাওনা ও সিকিউরিটির জন্য, জমির জন্য নয়।",
+    "checkIn": {
+      "succession-1925-370": "with respect to any debt or security"
+    }
+  },
+  "private-univ-2010-40": {
+    "why": "TEXT is only about registration numbers and records; a withheld certificate goes by complaint to the UGC under section 48",
+    "removeKeywords": [
+      "transcript withheld private university",
+      "সনদ আটকে রাখা"
+    ]
+  },
+  "comp-106": {
+    "why": "TEXT requires a special resolution, not an extraordinary one",
+    "removeKeywords": [
+      "extraordinary resolution removal director"
+    ],
+    "addKeywords": [
+      "special resolution removal director"
+    ],
+    "check": [
+      "কোম্পানী উহার বিশেষ সিদ্ধান্তবলে"
+    ]
+  },
+  "provident-funds-1925-5": {
+    "why": "DNA sent savings-certificate nominees to Bank Company Act s.103, which covers only deposits held with a bank",
+    "doesNotApplyWhen": "ব্যাংক হিসাবের নমিনি (ব্যাংক-কোম্পানী আইন ধারা ১০৩ দেখুন); সঞ্চয়পত্রের নমিনি; বেসরকারি তহবিল।",
+    "check": [
+      "a Government or Railway Provident Fund"
+    ],
+    "checkIn": {
+      "bank-103": "ব্যাংক-কোম্পানীর নিকট রক্ষিত কোন আমানত"
+    }
+  },
+  "gram-4": {
+    "why": "DNA pointed to a dispute-settlement board Act that the corpus does not hold",
+    "doesNotApplyWhen": "সিটি কর্পোরেশন বা পৌরসভা এলাকার বিরোধে; গ্রাম আদালতের আবেদন শুধু ইউনিয়ন পরিষদের চেয়ারম্যানের কাছে হয়।",
+    "check": [
+      "সংশ্লিষ্ট ইউনিয়ন পরিষদের চেয়ারম্যানের নিকট"
+    ]
+  },
+  "custodial-torture-13": {
+    "why": "DNA opened by describing what the section does cover (torture in custody) as if excluded",
+    "doesNotApplyWhen": "সাধারণ নাগরিকের মধ্যকার মারামারি, যেখানে সরকারি হেফাজত জড়িত নয় (সেখানে দণ্ডবিধি প্রযোজ্য)।",
+    "check": [
+      "কোনো ব্যক্তি অপর কোনো ব্যক্তিকে নির্যাতন করিলে"
+    ],
+    "note": "The custody limit comes from the act's definitions, which the corpus does not hold; it is carried over from the old DNA and torture-prevention-3 and -15"
+  },
+  "torture-prevention-8": {
+    "why": "DNA cited CrPC 167B, which the corpus does not have; the general investigation time limit is CrPC 173B",
+    "doesNotApplyWhen": "সাধারণ দণ্ডবিধি মামলার তদন্তে (সেখানে CrPC ধারা ১৭৩খ প্রযোজ্য)।",
+    "checkIn": {
+      "crpc-173b": "every investigation under this Chapter shall be completed within sixty working days"
+    }
+  },
+  "arms-1878-20a": {
+    "why": "TEXT covers only an intention to commit murder; dacoity is not in it",
+    "removeKeywords": [
+      "murder dacoity firearms",
+      "অস্ত্রসহ ডাকাতি মৃত্যুদণ্ড"
+    ],
+    "addKeywords": [
+      "firearm intended for murder",
+      "খুনের উদ্দেশ্যে অস্ত্র রাখা"
+    ],
+    "check": [
+      "should be used for the commission of any offence of murder"
+    ]
+  },
+  "acquisition-16": {
+    "why": "TEXT only says the private body bears the incidental costs; the 300 percent premium is section 9(2).",
+    "removeKeywords": [
+      "private acquisition 300 percent"
+    ],
+    "addKeywords": [
+      "private acquisition incidental costs"
+    ],
+    "check": [
+      "অধিগ্রহণ বাবদ আনুষঙ্গিক খরচাদি নির্বাহ হইবে"
+    ]
+  },
+  "acquisition-17": {
+    "why": "Restriction on the purpose of use is section 19; this section is the agreement and the transfer deed.",
+    "removeKeywords": [
+      "purpose restriction"
+    ],
+    "addKeywords": [
+      "agreement with dc before private acquisition"
+    ],
+    "check": [
+      "জেলা প্রশাসকের সহিত একটি চুক্তি সম্পাদন করিতে হইবে"
+    ]
+  },
+  "acquisition-19": {
+    "why": "TEXT has no surplus-land rule; surrender follows from misuse or non-use for the stated purpose.",
+    "removeKeywords": [
+      "surplus land surrender dc"
+    ],
+    "addKeywords": [
+      "acquired land not used for purpose surrender dc"
+    ],
+    "check": [
+      "উদ্দেশ্যে ব্যবহার না করিলে"
+    ]
+  },
+  "acquisition-32": {
+    "why": "TEXT limits the inquiry to the objections raised in the application, not to compensation only.",
+    "removeKeywords": [
+      "compensation determination only"
+    ],
+    "addKeywords": [
+      "arbitrator limited to objections in application"
+    ],
+    "check": [
+      "কেবল দাখিলকৃত আবেদনে উল্লিখিত আপত্তির বিষয়ের মধ্যে সীমাবদ্ধ থাকিবে"
+    ]
+  },
+  "acquisition-33": {
+    "why": "The 200/300 percent premium is section 9; this section's own figure is the 10 percent ceiling over the DC's award.",
+    "removeKeywords": [
+      "200 300 premium arbitrator"
+    ],
+    "addKeywords": [
+      "arbitrator 10 percent ceiling over dc award"
+    ],
+    "check": [
+      "শতকরা ১০ (দশ) ভাগের অধিক ক্ষতিপূরণ কোনো মালিকের জন্য নির্ধারণ করা যাইবে না"
+    ]
+  },
+  "acquisition-36": {
+    "why": "TEXT gives no 30-day limit or any other limit for filing the appeal; the only period is 60 working days for disposal.",
+    "removeKeywords": [
+      "appeal arbitrator award 30 days",
+      "section 36 appeal limitation",
+      "আরবিট্রেটর আপিল ৩০ দিন"
+    ],
+    "addKeywords": [
+      "appeal against arbitrator award",
+      "appeal disposal 60 working days"
+    ],
+    "check": [
+      "অনধিক ৬০ (ষাট) কার্যদিবসের মধ্যে আপিল নিষ্পত্তি করিয়া"
+    ]
+  },
+  "acquisition-37": {
+    "why": "This section has no interest; the 10 percent yearly addition is in sections 34(2) and 36(5).",
+    "removeKeywords": [
+      "additional compensation with interest",
+      "otirikto khotipuron shud",
+      "অতিরিক্ত ক্ষতিপূরণ সুদ"
+    ],
+    "addKeywords": [
+      "additional compensation deposit one month"
+    ],
+    "check": [
+      "উক্ত অতিরিক্ত অর্থ জমা প্রদানের জন্য নোটিশ প্রদান করিবেন"
+    ]
+  },
+  "acquisition-43": {
+    "why": "TEXT punishes disobeying orders and obstruction; it says nothing about false compensation claims.",
+    "removeKeywords": [
+      "penalty false compensation claim",
+      "দণ্ড ভুয়া দাবি"
+    ],
+    "addKeywords": [
+      "penalty disobeying acquisition order"
+    ],
+    "check": [
+      "এই আইনের অধীন প্রদত্ত কোনো আদেশ অমান্য করিলে"
+    ]
+  },
+  "acquisition-44": {
+    "why": "TEXT gives the DC power to use force; it does not mention the police.",
+    "removeKeywords": [
+      "police assistance land takeover"
+    ],
+    "addKeywords": [
+      "dc force land takeover"
+    ],
+    "check": [
+      "প্রয়োজন অনুযায়ী বল (Force) প্রয়োগ করিতে পারিবেন"
+    ]
+  },
+  "acquisition-45": {
+    "why": "TEXT exempts the award from stamp duty and its copy from fees; court fees are not mentioned.",
+    "removeKeywords": [
+      "exemption stamp duty court fees"
+    ],
+    "addKeywords": [
+      "award stamp duty exemption copy without fee"
+    ],
+    "check": [
+      "উহার অনুলিপির জন্য স্বার্থসংশ্লিষ্ট ব্যক্তি বা দাবিদারের উপর কোনো প্রকার ফি আরোপ করা যাইবে না"
+    ]
+  },
+  "family-court-2023-10": {
+    "why": "Reconciliation before trial is section 11; this section is about non-appearance.",
+    "removeKeywords": [
+      "pre-trial reconciliation",
+      "family court settlement",
+      "aposh prochesta",
+      "আপোষ প্রচেষ্টা",
+      "পারিবারিক সমঝোতা"
+    ]
+  },
+  "family-court-2023-11": {
+    "why": "The court must only try for a compromise where possible; compromise is not mandatory.",
+    "removeKeywords": [
+      "বাধ্যতামূলক আপস"
+    ],
+    "addKeywords": [
+      "আপোষ বা মীমাংসার চেষ্টা"
+    ],
+    "check": [
+      "আপোষ বা মীমাংসার চেষ্টা করিবে"
+    ]
+  },
+  "family-court-2023-13": {
+    "why": "Decree execution and recovery of dower or maintenance are section 17; this section is about evidence.",
+    "removeKeywords": [
+      "decree execution",
+      "maintenance recovery",
+      "dower attachment",
+      "ডিক্রি জারি",
+      "দেনমোহর আদায়",
+      "ভরণপোষণ আদায়"
+    ]
+  },
+  "family-court-2023-15": {
+    "why": "TEXT does not bar an appeal from a compromise decree, and the bars listed in section 19 do not include it.",
+    "removeKeywords": [
+      "no appeal compromise"
+    ]
+  },
+  "family-court-2023-16": {
+    "why": "Appeals and the 30-day limit are sections 18 and 19; this section is about writing the judgment.",
+    "removeKeywords": [
+      "family court appeal",
+      "30 days appeal limitation",
+      "জেলা জজ আপিল",
+      "পারিবারিক আপিল"
+    ]
+  },
+  "family-court-2023-17": {
+    "why": "TEXT recovers money like a civil money decree or a magistrate's fine, not as a public demand.",
+    "removeKeywords": [
+      "পাবলিক ডিমান্ড"
+    ],
+    "addKeywords": [
+      "ডিক্রির টাকা কিস্তিতে পরিশোধ"
+    ],
+    "check": [
+      "ডিক্রির অর্থ কিস্তিতে পরিশোধ করিবার আদেশ"
+    ]
+  },
+  "family-court-2023-22": {
+    "why": "Exclusion of the CPC and the short procedure are section 28; this section is the power to summon.",
+    "removeKeywords": [
+      "cpc excluded",
+      "summary family trial",
+      "সংক্ষিপ্ত বিচার পদ্ধতি"
+    ]
+  },
+  "family-court-2023-24": {
+    "why": "TEXT allows an authorised representative, not appearance through a lawyer.",
+    "removeKeywords": [
+      "আইনজীবীর মাধ্যমে হাজিরা"
+    ],
+    "addKeywords": [
+      "প্রতিনিধির মাধ্যমে হাজিরা"
+    ],
+    "check": [
+      "ক্ষমতাপ্রাপ্ত কোনো প্রতিনিধিকে তাহার পক্ষে আদালতের সম্মুখে উপস্থিত হইবার অনুমতি"
+    ]
+  },
+  "family-court-2023-27": {
+    "why": "The child's welfare test is Guardians and Wards Act section 17; this section only makes the Family Court the District Court under that Act.",
+    "removeKeywords": [
+      "paramount welfare child"
+    ]
+  },
+  "family-court-2023-29": {
+    "why": "The Government makes the rules, not the Supreme Court.",
+    "removeKeywords": [
+      "supreme court family rules"
+    ],
+    "addKeywords": [
+      "government family court rules"
+    ],
+    "check": [
+      "সরকার, সরকারি গেজেটে প্রজ্ঞাপন দ্বারা, বিধি প্রণয়ন করিতে পারিবে"
+    ]
+  },
+  "cpc-11": {
+    "why": "TEXT does not say that a pending appeal takes the case out of the section; Explanation II says competence is judged irrespective of any right of appeal.",
+    "doesNotApplyWhen": "আগের মামলায় বিষয়টি শুনানি করে চূড়ান্তভাবে নিষ্পত্তি না হলে; আগের মামলা এখনও চলমান থাকলে ধারা ১০ প্রযোজ্য।",
+    "check": [
+      "has been heard and finally decided by such Court"
+    ],
+    "checkIn": {
+      "cpc-10": "where such suit is pending in the same or any other Court in Bangladesh"
+    }
+  },
+  "artharin-32": {
+    "why": "The security is 10 percent in TEXT, not 25 percent.",
+    "removeKeywords": [
+      "25 percent deposit artha rin",
+      "অর্থঋণ ২৫ শতাংশ জমা"
+    ],
+    "addKeywords": [
+      "10 percent security artha rin third party claim",
+      "অর্থঋণ ১০ শতাংশ জামানত"
+    ],
+    "check": [
+      "১০% এর সমপরিমাণ জামানত বা বন্ড দাখিল করিবে"
+    ]
+  },
+  "ict-5": {
+    "why": "The cyber tribunal tries only offences under the Act (s.68(3)); validity of a signature is a civil matter.",
+    "forum": "সার্টিফাইং অথরিটি নিয়ন্ত্রক (CCA) / দেওয়ানি আদালত",
+    "checkIn": {
+      "ict-68": "উক্ত ট্রাইব্যুনাল কেবল এই আইনের অধীন অপরাধের মামলার বিচার করিবে",
+      "cpc-9": "jurisdiction to try all suits of a civil nature"
+    }
+  },
+  "ict-6": {
+    "why": "TEXT lifts the writing requirement of any other law and excludes no document, so 'registered sale deed or will' is unsupported as an exception; what it leaves untouched is registration. The cyber tribunal tries only offences.",
+    "doesNotApplyWhen": "দলিল রেজিস্ট্রি করার বাধ্যবাধকতা (রেজিস্ট্রেশন আইন ১৯০৮ ধারা ১৭); এই ধারা কেবল লিখিত আকারের শর্ত নিয়ে।",
+    "forum": "দেওয়ানি আদালত / আরবিট্রেশন",
+    "check": [
+      "লিখিত বা মুদ্রিত আকারে লিপিবদ্ধ করিবার শর্ত থাকিলে"
+    ],
+    "checkIn": {
+      "registration-17": "The following documents shall be registered",
+      "ict-68": "উক্ত ট্রাইব্যুনাল কেবল এই আইনের অধীন অপরাধের মামলার বিচার করিবে"
+    },
+    "note": "The old DNA is a cautious practical statement; the change is about what the TEXT itself supports."
+  },
+  "ict-8": {
+    "why": "Section 11 (bdlaws act-950/section-28822) says no office can be compelled to accept electronic documents or payments; it is not about a process not yet introduced.",
+    "doesNotApplyWhen": "কোনো সরকারি অফিসকে অনলাইনে আবেদন বা টাকা নিতে বাধ্য করতে চাইলে; এই ধারা শুধু ইলেকট্রনিক পদ্ধতির সুযোগ দেয়, বাধ্য করে না।",
+    "check": [
+      "নির্ধারিত ইলেক্ট্রনিক পদ্ধতিতে সম্পাদন করা যাইবে"
+    ],
+    "note": "Section 11 is not in the corpus; read on bdlaws."
+  },
+  "ict-13": {
+    "why": "The consumer directorate has no role in attributing an electronic record under this Act.",
+    "forum": "দেওয়ানি আদালত / সালিস",
+    "checkIn": {
+      "cpc-9": "jurisdiction to try all suits of a civil nature"
+    }
+  },
+  "ict-16": {
+    "why": "The cyber tribunal tries only offences under the Act (s.68(3)); the status of a record is not an offence.",
+    "forum": "দেওয়ানি আদালত",
+    "checkIn": {
+      "ict-68": "উক্ত ট্রাইব্যুনাল কেবল এই আইনের অধীন অপরাধের মামলার বিচার করিবে",
+      "cpc-9": "jurisdiction to try all suits of a civil nature"
+    }
+  },
+  "ict-17": {
+    "why": "The cyber tribunal tries only offences under the Act (s.68(3)); the validity of a signature is not an offence.",
+    "forum": "সার্টিফাইং অথরিটি নিয়ন্ত্রক (CCA) / দেওয়ানি আদালত",
+    "checkIn": {
+      "ict-68": "উক্ত ট্রাইব্যুনাল কেবল এই আইনের অধীন অপরাধের মামলার বিচার করিবে",
+      "cpc-9": "jurisdiction to try all suits of a civil nature"
+    }
+  },
+  "ict-79": {
+    "why": "BTRC has no role here; the section is a defence to liability for offences under this Act, which the cyber tribunal tries.",
+    "forum": "সাইবার ট্রাইব্যুনাল",
+    "check": [
+      "সংশ্লিষ্ট অপরাধ বা লংঘন তাহার অজ্ঞাতসারে ঘটিয়াছে"
+    ],
+    "checkIn": {
+      "ict-68": "উক্ত ট্রাইব্যুনাল কেবল এই আইনের অধীন অপরাধের মামলার বিচার করিবে"
+    }
+  },
+  "essential-commodities-14": {
+    "why": "TEXT creates no presumption of hoarding; it puts on the accused the burden of proving a permit or licence.",
+    "removeKeywords": [
+      "presumption of hoarding"
+    ],
+    "addKeywords": [
+      "burden of proving permit or licence"
+    ],
+    "check": [
+      "the burden of proving that he has such authority, permit, licence or other document, shall be on him"
+    ]
+  },
+  "essential-commodities-3": {
+    "why": "TEXT has no storage quota; it allows orders forcing stock holders to sell stock.",
+    "removeKeywords": [
+      "storage quota"
+    ],
+    "addKeywords": [
+      "order to sell stock"
+    ],
+    "check": [
+      "for requiring any person holding stock"
+    ]
+  },
+  "essential-commodities-9": {
+    "why": "TEXT is about false statements and records; it does not deal with a hidden warehouse.",
+    "removeKeywords": [
+      "গোপন গুদাম"
+    ],
+    "addKeywords": [
+      "মিথ্যা হিসাব খাতা"
+    ],
+    "check": [
+      "makes any statement as aforesaid in any book, account, record"
+    ]
+  },
+  "birth-death-13": {
+    "why": "TEXT gives late registration to the registrar; neither the Act nor the 2018 Rules in the corpus give the UNO a role in it (the UNO appears only in section 15 corrections).",
+    "forum": "স্থানীয় নিবন্ধক অফিস",
+    "check": [
+      "জন্ম বা মৃত্যুর তথ্য নিবন্ধকের নিকট প্রেরণ করা না হইলে"
+    ]
+  },
+  "gambling-4": {
+    "why": "It reads as the opposite: it lists 'other illegal gambling' as excluded, which is what the section covers. The Act's definition of gambling also includes lotteries (s.2(6), bdlaws act-1727/section-58949).",
+    "doesNotApplyWhen": "অনলাইন জুয়া (ধারা ৫ ও ১৬) বা অনলাইন বেটিং (ধারা ৬ ও ১৭), যেগুলোর জন্য আলাদা ধারা আছে।",
+    "checkIn": {
+      "gambling-5": "অনলাইন জুয়া বা দূরবর্তী জুয়ার সাথে সম্পৃক্ত হইলে",
+      "gambling-6": "অনলাইন বেটিং এর সাথে সম্পৃক্ত হইলে",
+      "gambling-16": "ধারা ৫ এ বর্ণিত অনলাইন জুয়া",
+      "gambling-17": "ধারা ৬ এ বর্ণিত অনলাইন বেটিং"
+    }
+  },
+  "gambling-5": {
+    "why": "Betting is section 6. Section 32 (bdlaws act-1727/section-58980) gives online gambling to the cyber tribunal, not an ordinary magistrate.",
+    "removeKeywords": [
+      "casino app ludo betting legal status"
+    ],
+    "addKeywords": [
+      "online gambling app legal status"
+    ],
+    "forum": "থানা / সাইবার ট্রাইব্যুনাল (ধারা ৩২) / মোবাইল কোর্ট (ধারা ৩৩, তফসিলভুক্ত হলে)",
+    "check": [
+      "অনলাইন জুয়া বা দূরবর্তী জুয়ার সাথে সম্পৃক্ত হইলে"
+    ],
+    "note": "Sections 32 and 33 are not in the corpus; read on bdlaws. Section 2(3) there puts casino betting under online betting."
+  },
+  "gambling-6": {
+    "why": "BTRC has no role in this offence; section 32 (bdlaws act-1727/section-58980) gives online betting to the cyber tribunal.",
+    "forum": "থানা / সাইবার ট্রাইব্যুনাল (ধারা ৩২)",
+    "check": [
+      "অনলাইন বেটিং এর সাথে সম্পৃক্ত হইলে তাহা হইবে অপরাধ"
+    ],
+    "note": "Section 32 is not in the corpus; read on bdlaws."
+  },
+  "gambling-11": {
+    "why": "BTRC has no role in this offence; section 32 (bdlaws act-1727/section-58980) sends offences committed through cyberspace to the cyber tribunal and the rest to the ordinary criminal court.",
+    "forum": "থানা / সাইবার ট্রাইব্যুনাল (অনলাইনে হলে) / ফৌজদারি আদালত",
+    "check": [
+      "referral campaign করিলে তাহা হইবে অপরাধ"
+    ],
+    "note": "Section 32 is not in the corpus; read on bdlaws."
+  },
+  "gambling-16": {
+    "why": "Section 32 (bdlaws act-1727/section-58980) gives online gambling to the cyber tribunal; a magistrate is not the trial court.",
+    "forum": "সাইবার ট্রাইব্যুনাল (ধারা ৩২) / মোবাইল কোর্ট (ধারা ৩৩, তফসিলভুক্ত হলে)",
+    "check": [
+      "ধারা ৫ এ বর্ণিত অনলাইন জুয়া"
+    ],
+    "note": "Sections 32 and 33 are not in the corpus; read on bdlaws."
+  },
+  "gambling-17": {
+    "why": "Section 32 (bdlaws act-1727/section-58980) names the cyber tribunal for online betting; the present value names no court in particular.",
+    "forum": "থানা / সাইবার ট্রাইব্যুনাল (ধারা ৩২)",
+    "check": [
+      "ধারা ৬ এ বর্ণিত অনলাইন বেটিং"
+    ],
+    "note": "Section 32 is not in the corpus; read on bdlaws."
+  },
+  "gambling-38": {
+    "why": "TEXT gives the power to the Government or the authority it designates; BTRC, cyber police and the cyber agency are not named.",
+    "removeKeywords": [
+      "btrc block betting app social channel"
+    ],
+    "addKeywords": [
+      "block betting app social channel"
+    ],
+    "forum": "সরকার বা সরকারের নির্ধারিত কর্তৃপক্ষ",
+    "check": [
+      "সরকার বা তদকর্তৃক নির্ধারিত কর্তৃপক্ষ"
+    ],
+    "note": "BTRC may in practice be the designated authority; no designation was seen."
+  },
+  "gambling-39": {
+    "why": "TEXT gives the power to the court only; BFIU and the police have no such power here.",
+    "forum": "আদালত",
+    "check": [
+      "আদালত উক্ত ব্যাংক অ্যাকাউন্ট"
+    ]
+  },
+  "admin-trib-4": {
+    "why": "the words for a government officer's service dispute belong here, not on the Labour Act definition of a worker",
+    "addKeywords": [
+      "government officer promotion case",
+      "ministry secretary sue government service",
+      "government officer labour court or tribunal"
+    ],
+    "check": [
+      "any person in the service of the Republic",
+      "exclusive jurisdiction"
+    ]
+  }
+}

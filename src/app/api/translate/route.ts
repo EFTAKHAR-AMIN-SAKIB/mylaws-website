@@ -12,6 +12,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { planRetrieval, type ChatTurn } from '@/lib/answerRetrieval';
 import { createLegalWorkflow } from '@/lib/workflow';
+import { isSmallTalk } from '@/lib/everydayAnswers';
 import { emergencyStep, isImmediateDanger, isSelfHarmRisk, selfHarmStep } from '@/lib/emergency';
 import { generateMetaVerifiedAnswer, isMetaConfigured } from '@/lib/meta';
 import { checkRateLimitShared } from '@/lib/rateLimit';
@@ -23,7 +24,6 @@ import {
   generateFollowUpResponse,
   generateGreetingResponse,
   isCapabilityQuery,
-  isGeneralOrIrrelevantQuery,
   isGreetingQuery,
 } from '@/lib/followup';
 import { provisions, type Provision } from '@/data/legal';
@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
 async function regenerate(req: NextRequest) {
   const isTestRunner = process.env.NODE_ENV === 'test' || process.env.VITEST === 'true';
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || req.headers.get('x-real-ip') || '127.0.0.1';
-  if (!isTestRunner && !(await checkRateLimitShared(`translate:${ip}`, 10))) {
+  if (!isTestRunner && !(await checkRateLimitShared(`translate:${ip}`, 60))) {
     return json({ error: 'Too many requests. Please wait a minute.' }, 429);
   }
 
@@ -142,7 +142,7 @@ async function regenerate(req: NextRequest) {
   if (isCapabilityQuery(question)) {
     return json({ targetLang, provenance: 'fixed_text', translated: { directAnswer: generateCapabilityResponse(targetLang).directAnswer } });
   }
-  if (isGeneralOrIrrelevantQuery(question)) {
+  if (isSmallTalk(question)) {
     return json({
       targetLang,
       provenance: 'fixed_text',
@@ -196,7 +196,7 @@ async function regenerate(req: NextRequest) {
   let reservation: QuotaReservation | null = null;
   if (user && workflow.status !== 'clarifying') {
     reservation = await reserveQuota(user.uid, DAILY_LIMIT);
-    const decision = await decideQuota(reservation, ip, 'translate', { skipLimiter: isTestRunner });
+    const decision = await decideQuota(reservation, user.uid, 'translate', { skipLimiter: isTestRunner });
     if (!decision.allow) reservation = null;
   }
   if (user && reservation) {

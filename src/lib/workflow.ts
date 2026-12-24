@@ -1,11 +1,11 @@
 import { withEmergencyStep } from './emergency';
 import { provisions, CORPUS_VERSION, type Lang, type Provision } from '../data/legal';
+import { everydayWorkflow, familyDemandsMoney, isSmallTalk, matchEveryday } from './everydayAnswers';
 import { missingSectionRequest, parseSectionRequest, provisionsForSection } from './sectionLookup';
 import { nationalLegalAid, difeOffice, policeGdOffice, dncrpOffice, womenChildHelpline } from '../data/offices';
 import {
   isGreetingQuery,
   isCapabilityQuery,
-  isGeneralOrIrrelevantQuery,
   generateGreetingResponse,
   generateCapabilityResponse,
   generateGeneralConversationalResponse,
@@ -66,7 +66,7 @@ export function isTerminationQuestion(text: string): boolean {
     /\b(chakri|chakuri|job)\s+(theke|hote)\s+(ber|bad|baad|sorie|soriye|shoriye|chatai|chhatai|borkhasto)\b/i.test(t) ||
     /\b(chakri|chakuri|job)\s+(chole\s+)?(gese|geche|gechhe|kheye|nai\s+kore|not\s+kore)\b/i.test(t) ||
     /\b(borkhasto|chatai|chhatai|chakrichyuto)\b/i.test(t) ||
-    /\bfire\s+(kor(e|se|che|chhe)|dise|diyeche|diyechhe|dilo)\b/i.test(t) ||
+    /\b(?:fire|terminate)\s+(kor(e|se|che|chhe)|dise|diyeche|diyechhe|dilo)\b/i.test(t) ||
     (jobWord && /\bnotice\s+(chara|charai|chhara|na\s+diye)\b/i.test(t));
   return enShape || enWithJob || bn || banglish;
 }
@@ -172,7 +172,7 @@ export function isAmbiguousOrVagueQuery(text: string): boolean {
 
   const specificTerms = /জমি|বেতন|চাকরি|ভাড়া|বাড়ি|দখল|মারধর|চুরি|ছিনতাই|পণ্য|ওষুধ|টাকা|চেক|ডিভোর্স|দেনমোহর|ভরণপোষণ|পুলিশ|জিডি|সাইবার|হ্যাক|দোকান|ক্যাশ|মেমো|আইনজীবী|উকিল|লিগ্যাল এইড|১৬৬৯৯|আইনগত সহায়তা|আইনি সহায়তা|অসচ্ছল|blackmail|theft|salary|rent|land|evict|assault|cheating|fraud|wage|stolen|arrest|bail|lawyer|advocate|legal aid|16699|indigent/u;
 
-  if (isGreetingQuery(text) || isCapabilityQuery(text) || isGeneralOrIrrelevantQuery(text)) {
+  if (isGreetingQuery(text) || isCapabilityQuery(text) || isSmallTalk(text)) {
     return false;
   }
 
@@ -228,8 +228,9 @@ function familyViolenceWorkflow(
   query: string
 ): AnswerResult {
   const t = query.normalize('NFC');
-  const violence = isDomesticViolenceText(t);
-  const dowry = DOWRY_RE.test(t);
+  const dowry = DOWRY_RE.test(t) || (!isDomesticViolenceText(t) && familyDemandsMoney(t));
+  // Routed here without a word the older patterns know ("jamai mod kheye pitay"): it is violence.
+  const violence = isDomesticViolenceText(t) || !dowry;
 
   const explanation: Claim[] = [];
   if (violence) {
@@ -629,8 +630,8 @@ function workplaceInjuryWorkflow(
     {
       id: 'step-injury-dife',
       text: isBn
-        ? 'মালিক ক্ষতিপূরণ না দিলে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরে (DIFE, হেল্পলাইন ১৬১০৪) অভিযোগ করুন, আর শ্রম আদালতে দাবির জন্য বিনামূল্যে সরকারি আইনজীবী পেতে ১৬৬৯৯-এ ফোন করুন।'
-        : 'If the employer does not pay, complain to the Department of Inspection for Factories and Establishments (DIFE, helpline 16104), and call 16699 for a free government lawyer to claim in the Labour Court.',
+        ? 'মালিক ক্ষতিপূরণ না দিলে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরে (DIFE, হেল্পলাইন ১৬৩৫৭) অভিযোগ করুন, আর শ্রম আদালতে দাবির জন্য বিনামূল্যে সরকারি আইনজীবী পেতে ১৬৬৯৯-এ ফোন করুন।'
+        : 'If the employer does not pay, complain to the Department of Inspection for Factories and Establishments (DIFE, helpline 16357), and call 16699 for a free government lawyer to claim in the Labour Court.',
       sourceIds: [],
       officeId: difeOffice.id,
     },
@@ -1645,6 +1646,10 @@ export function oneQuestionAtMost(result: AnswerResult): AnswerResult {
   return result;
 }
 
+/** Everyday problems that stay Bangladeshi matters when the other person is in another country. */
+const ABROAD_OK = new Set(['overseas_broker', 'husband_absent', 'maintenance', 'second_wife', 'dower', 'talaq_procedure', 'wife_divorce', 'sister_share',
+  'bank_money', 'wrong_number', 'scam', 'online_shop', 'fb_hacked', 'fake_id', 'phone_abuse', 'phone_threat']);
+
 function createLegalWorkflowCore(
   request: AnswerRequest,
   mode: ExecutionMode = 'online',
@@ -1737,7 +1742,7 @@ function createLegalWorkflowCore(
   }
 
   // 0.6 General / Casual Out-of-Scope Handling
-  if (isGeneralOrIrrelevantQuery(originalMessage)) {
+  if (isSmallTalk(originalMessage)) {
     const generalRes = generateGeneralConversationalResponse(originalMessage, language);
     return {
       schemaVersion: 1,
@@ -1760,6 +1765,31 @@ function createLegalWorkflowCore(
       },
     };
   }
+
+  // "US"/"UK" only in capitals: "not telling us where he is" is not about America (audit 2026-12-21).
+  const foreignMention =
+    /\b(india|kolkata|delhi|mumbai|pakistan|london|dubai|usa|california|singapore|america|canada|foreign|international)\b|ভারত|কলকাতা|দিল্লি|আমেরিকা|বিদেশ/i.test(originalMessage) ||
+    /\b(?:US|UK|U\.S\.|U\.K\.)\b/.test(originalMessage);
+
+  // Another country's law asked about from Bangladesh ("a US tax return", "UK visa") is still foreign law.
+  const asksForeignLaw =
+    /\b(?:US|UK|U\.S\.|U\.K\.)\s+(?:tax|taxes|visa|law|laws|court|citizenship|immigration|green\s*card|passport|IRS)\b/.test(originalMessage) ||
+    /\b(?:american|british|indian|canadian|australian|usa|uk)\s+(?:tax|taxes|visa|law|laws|court|citizenship|immigration|green\s*card|passport)\b|\b(?:IRS|green\s*card)\b/i.test(originalMessage);
+
+  // 0.65 The problems people bring most often each have a written answer (everydayContent.ts). The current message
+  // decides first; earlier turns only when this message is a follow-up that names no problem itself. A question
+  // about a named section, or about another country's law, is never one of these.
+  // Something that happened abroad stays outside, except a family or broker problem whose person is abroad.
+  const everydayFor = (text: string) => {
+    const match = matchEveryday(text, hasHistory);
+    return match && foreignMention && !('id' in match && ABROAD_OK.has(match.id)) ? null : match;
+  };
+  const everydayAllowed = !asksForeignLaw && !parseSectionRequest(originalMessage);
+  const everyday = everydayAllowed ? everydayFor(originalMessage) || (hasHistory ? everydayFor(effectiveQuery) : null) : null;
+  if (everyday && 'id' in everyday) {
+    return everydayWorkflow(everyday.id, request, mode, isBn, accumulatedFacts, SOURCE_VERSION);
+  }
+  const hint = everyday && 'hint' in everyday ? everyday.hint : null;
 
   // 0.7 Vague / Ambiguous Legal Inquiries requiring factual clarification (only for initial turn without history)
   if (!hasHistory && isAmbiguousOrVagueQuery(originalMessage) && accumulatedFacts.length === 0) {
@@ -1874,16 +1904,6 @@ function createLegalWorkflowCore(
   const isAdmiraltyOrMaritime =
     /\b(admiralty|maritime|vessel|collision|collided|container\s+vessel|high\s+seas|international\s+waters)\b/i.test(originalMessage);
 
-  // "US"/"UK" only in capitals: "not telling us where he is" is not about America (audit 2026-12-21).
-  const foreignMention =
-    /\b(india|kolkata|delhi|mumbai|pakistan|london|dubai|usa|california|singapore|america|canada|foreign|international)\b|ভারত|কলকাতা|দিল্লি|আমেরিকা|বিদেশ/i.test(originalMessage) ||
-    /\b(?:US|UK|U\.S\.|U\.K\.)\b/.test(originalMessage);
-
-  // Another country's law asked about from Bangladesh ("a US tax return", "UK visa") is still foreign law.
-  const asksForeignLaw =
-    /\b(?:US|UK|U\.S\.|U\.K\.)\s+(?:tax|taxes|visa|law|laws|court|citizenship|immigration|green\s*card|passport|IRS)\b/.test(originalMessage) ||
-    /\b(?:american|british|indian|canadian|australian|usa|uk)\s+(?:tax|taxes|visa|law|laws|court|citizenship|immigration|green\s*card|passport)\b|\b(?:IRS|green\s*card)\b/i.test(originalMessage);
-
   const outside =
     isExplicitForeignWorkplace || isAdmiraltyOrMaritime || asksForeignLaw || (foreignMention && !mentionsBangladeshLoc && !mentionsTradeContext);
 
@@ -1968,7 +1988,7 @@ function createLegalWorkflowCore(
 
   // Detect specific topics
   const hasWorkFacts = accumulatedFacts.some((f) => f.fieldId === 'employment' || f.fieldId === 'workplace');
-  const isWork = isWorkQuestion(effectiveQuery) || hasWorkFacts;
+  const isWork = hint === 'wages' || hint === 'termination' || isWorkQuestion(effectiveQuery) || hasWorkFacts;
   const isConsumer = isConsumerQuestion(effectiveQuery);
 
   const isLegalAid =
@@ -1978,14 +1998,14 @@ function createLegalWorkflowCore(
 
   const isRights =
     !isLegalAid &&
-    (/\b(arrest\w*|without\s+warrant|lockup|24\s+hours|48\s+hours|magistrate|remand|bail|habeas|illegal\s+detention|detained|in\s+police\s+custody)\b/i.test(effectiveQuery) ||
+    (hint === 'arrest' || /\b(arrest\w*|without\s+warrant|lockup|24\s+hours|48\s+hours|magistrate|remand|bail|habeas|illegal\s+detention|detained|in\s+police\s+custody)\b/i.test(effectiveQuery) ||
     /গ্রেফতার|গ্রেপ্তার|ওয়ারেন্ট|পরোয়ানা|ওয়ারেন্ট ছাড়া|পরোয়ানা ছাড়া|লকআপ|২৪ ঘণ্টা|৪৮ ঘণ্টা|ম্যাজিস্ট্রেট|রিমান্ড|জামিন|হেবিয়াস করপাস|আটক|হাজত/u.test(effectiveQuery) ||
     candidateProvisions.some((p) => (p.id === 'const-33-arrest' || p.id === 'crpc-61' || p.id === 'crpc-46a' || p.id === 'crpc-54' || p.id === 'crpc-167a') && !/\b(jomi|land|baba|mara|property|khotian|mutation)\b/i.test(effectiveQuery) && !/জমি|বাবা|মারা|সম্পত্তি|খতিয়ান|নামজারি/u.test(effectiveQuery)));
 
   // Violence or a dowry demand in the family gets its own answer (protection order, 999), never the
   // dower template. Only the citizen's words decide this, not a retrieval hit.
   const isFamilyViolence =
-    !isLegalAid && (isDomesticViolenceText(effectiveQuery) || DOWRY_RE.test(effectiveQuery.normalize('NFC')));
+    !isLegalAid && (hint === 'family_violence' || isDomesticViolenceText(effectiveQuery) || DOWRY_RE.test(effectiveQuery.normalize('NFC')));
 
   // The dower/maintenance/divorce template applies only when the citizen raises one of those matters
   // (or names a spouse), not because a family provision was retrieved for "I want to file a complaint".
@@ -2011,7 +2031,7 @@ function createLegalWorkflowCore(
     // The digital template is about blackmail with private images. A cyber law in the search results is not
     // enough (audit 2026-12-21: a bKash OTP scam got "intimate photo blackmail"); other online problems
     // are answered from the sections found.
-    CYBER_BLACKMAIL_RE.test(effectiveQuery.normalize('NFC'));
+    CYBER_BLACKMAIL_RE.test(effectiveQuery.normalize('NFC')) || (hint === 'blackmail' && !isLegalAid && !isRights);
 
   const isGd = !isLegalAid && !isRights && !isDigital && !isLand && !isFamily && isGdQuestion(effectiveQuery);
 
@@ -2022,7 +2042,8 @@ function createLegalWorkflowCore(
     return familyViolenceWorkflow(request, mode, isBn, accumulatedFacts, effectiveQuery);
   }
 
-  const harassmentRaw = !isLegalAid ? harassmentKind(effectiveQuery) : null;
+  const hintedHarassment = hint === 'office_harassment' ? 'workplace' : hint === 'street_harassment' ? 'street' : null;
+  const harassmentRaw = !isLegalAid ? hintedHarassment || harassmentKind(effectiveQuery) : null;
   const harassment = harassmentRaw === 'abduction' && POLICE_TOOK_RE.test(effectiveQuery.normalize('NFC')) ? null : harassmentRaw;
   if (harassment) {
     return harassmentAbductionWorkflow(request, mode, isBn, accumulatedFacts, harassment);
@@ -2035,7 +2056,7 @@ function createLegalWorkflowCore(
 
   if (isWork) {
     // A job that was ended is a different question from unpaid wages (Labour Act ss.23-33).
-    if (isTerminationQuestion(effectiveQuery)) {
+    if (hint === 'termination' || isTerminationQuestion(effectiveQuery)) {
       return terminationWorkflow(request, mode, isBn, accumulatedFacts);
     }
     const workplaceFact = accumulatedFacts.find((f) => f.fieldId === 'workplace' && f.value.trim().length > 0);
@@ -2530,22 +2551,22 @@ function createLegalWorkflowCore(
   // DOMAIN 2: CONSUMER FRAUD, EXPIRED MEDICINE & STATUTORY REMEDIES
   // -------------------------------------------------------------
   // A landlord keeping a tenant's advance: rent law and legal-aid mediation, not a consumer refund.
-  if (!isLegalAid && !isRights && !isFamilyViolence && isRentAdvanceQuestion(effectiveQuery)) {
+  if (!isLegalAid && !isRights && !isFamilyViolence && (hint === 'rent_advance' || isRentAdvanceQuestion(effectiveQuery))) {
     return rentAdvanceWorkflow(request, mode, isBn, accumulatedFacts);
   }
   // A landlord pushing a tenant out is rent law, never a land dispossession case.
-  if (!isLegalAid && !isRights && !isFamilyViolence && isTenantEvictionQuestion(effectiveQuery)) {
+  if (!isLegalAid && !isRights && !isFamilyViolence && (hint === 'eviction' || isTenantEvictionQuestion(effectiveQuery))) {
     return tenantEvictionWorkflow(request, mode, isBn, accumulatedFacts);
   }
 
   // Money taken from a wallet or bank account is its own matter, not a consumer dispute or sextortion.
-  if (!isLegalAid && !isRights && isMfsFraudQuestion(effectiveQuery)) {
+  if (!isLegalAid && !isRights && (hint === 'mfs' || isMfsFraudQuestion(effectiveQuery))) {
     return mfsFraudWorkflow(request, mode, isBn, accumulatedFacts);
   }
 
   // Everyday street and phone problems each get their own answer (audit 2026-12-21: snatching got the
   // assault sections, a traffic fine the threat template, harassment a telecom false-signal section).
-  if (!isLegalAid && !isRights && !isFamilyViolence && isSnatchingQuestion(effectiveQuery)) {
+  if (!isLegalAid && !isRights && !isFamilyViolence && (hint === 'snatching' || isSnatchingQuestion(effectiveQuery))) {
     return snatchingWorkflow(request, mode, isBn, accumulatedFacts, effectiveQuery);
   }
   if (!isLegalAid && !isRights && isTrafficLicenceQuestion(effectiveQuery)) {
@@ -4417,8 +4438,8 @@ function createLegalWorkflowCore(
             {
               id: 'step-retrieved-forum',
               text: isBn
-                ? `প্রযোজ্য কর্তৃপক্ষ বা ফোরামে যোগাযোগ করুন: ${forumHint}${deadlineHint ? ` (সময়সীমা: ${deadlineHint})` : ''}।`
-                : `Approach the appropriate forum/authority: ${forumHint}${deadlineHint ? ` (Deadline: ${deadlineHint})` : ''}.`,
+                ? `এ বিষয়ে যেখানে যেতে হয়: ${forumHint}${deadlineHint ? ` (সময়সীমা: ${deadlineHint})` : ''}।`
+                : `Where to go about this: ${forumHint}${deadlineHint ? ` (Deadline: ${deadlineHint})` : ''}.`,
               sourceIds: [topP.id],
             },
           ]
@@ -4426,23 +4447,11 @@ function createLegalWorkflowCore(
       {
         id: 'step-retrieved-2',
         text: isBn
-          ? 'সরকারি জাতীয় আইনি সহায়তা হেল্পলাইনে (16699) যোগাযোগ করে আপনার এলাকার প্রযোজ্য সেবা সম্পর্কে বিনামূল্যে পরামর্শ নিন।'
-          : 'Contact National Legal Aid at 16699 to discover available governmental legal services in your area.',
+          ? 'নিশ্চিত হতে ১৬৬৯৯ নম্বরে ফোন করে ঘটনাটা খুলে বলুন; সরকারি এই আইনি পরামর্শে কোনো টাকা লাগে না।'
+          : 'To be sure, call 16699 and explain what happened; this government legal advice is free.',
         sourceIds: [],
         officeId: nationalLegalAid.id,
       },
-    ];
-
-    const rightsList: string[] = [
-      isBn
-        ? `${topAct} (${topP.section}) অনুযায়ী প্রযোজ্য আইনি প্রতিকার ও সুরক্ষার অধিকার।`
-        : `Statutory protection under ${topAct} (${topP.section}).`,
-      ...(forumHint
-        ? [isBn ? `আবেদন/বিচার ফোরাম: ${forumHint}` : `Where to apply: ${forumHint}`]
-        : []),
-      isBn
-        ? 'সরকারি জাতীয় আইনি সহায়তা সংস্থা (16699) থেকে বিনামূল্যে পরামর্শ গ্রহণের সুযোগ।'
-        : 'Access to free government legal aid via 16699.',
     ];
 
     return {
@@ -4464,7 +4473,7 @@ function createLegalWorkflowCore(
       explanation: [
         {
           text: topExplanation || (isBn
-            ? `${topAct}-এর ${topP.section} অনুযায়ী: "${topQuote}"`
+            ? `${topAct}-এর ${topP.section} অনুযায়ী: "${topQuote}"`
             : `Under ${topAct} (${topP.section}): "${topQuote}"`),
           sourceIds: [topP.id],
         },
@@ -4477,8 +4486,8 @@ function createLegalWorkflowCore(
       ],
       limitations: [
         isBn
-          ? 'এই পরামর্শটি সরকারি গেজেটভুক্ত প্রামাণ্য বিধান থেকে সংগৃহীত। আদালতের চূড়ান্ত প্রক্রিয়ার জন্য আইনজীবীর সহায়তা নিন।'
-          : 'This guidance is grounded in verified statutory provisions. Consult an advocate for judicial representation.',
+          ? 'এটি আইনের সাধারণ তথ্য। আপনার ঘটনায় ঠিক কোন ধারা খাটবে, তা একজন আইনজীবী বা লিগ্যাল এইড অফিস নিশ্চিত করতে পারবে।'
+          : 'This is general information about the law. A lawyer or the legal aid office can confirm which section fits your case.',
       ],
       sourcePackVersion: SOURCE_VERSION,
       allowedDraftOptions: [],
@@ -4491,11 +4500,11 @@ function createLegalWorkflowCore(
       },
       plainLanguageExplanation: {
         heading: `${topAct} (${topP.section})`,
-        meaning: topExplanation ? `${topAct}, ${topP.section}: ${topExplanation}` : topQuote,
-        userRightsAndOptions: rightsList,
-        whatToDoNext: isBn
-          ? `${forumHint ? `${forumHint}-এ ` : ''}প্রয়োজনীয় কাগজপত্র নিয়ে যোগাযোগ করুন এবং প্রয়োজনে 16699 হেল্পলাইনে কল করুন।`
-          : `Organize your documents${forumHint ? ` for ${forumHint}` : ''} and consult the National Legal Aid Hotline at 16699.`,
+        meaning: topExplanation
+          ? `${topExplanation} (${topAct}, ${topP.section})`
+          : topQuote,
+        userRightsAndOptions: [],
+        whatToDoNext: checklistSteps[0].text,
       },
     };
   }
@@ -4521,15 +4530,15 @@ function createLegalWorkflowCore(
       {
         id: 'step-gen-1',
         text: isBn
-          ? 'ঘটনা সম্পর্কিত মূল তারিখ, লেনদেনের প্রমাণ এবং যোগাযোগের তথ্য লিপিবদ্ধ ও সংরক্ষণ করুন।'
-          : 'Record relevant transaction dates, communication logs, and supporting documents.',
+          ? 'কী হয়েছে, কবে হয়েছে আর কে জড়িত, লিখে রাখুন। কাগজ, রসিদ, মেসেজ বা ছবি থাকলে সেগুলোও রেখে দিন।'
+          : 'Write down what happened, when, and who was involved. Keep any papers, receipts, messages or photos.',
         sourceIds: [],
       },
       {
         id: 'step-gen-2',
         text: isBn
-          ? 'জাতীয় আইনি সহায়তা হেল্পলাইনে (১৬৬৯৯) যোগাযোগ করে আপনার এলাকার প্রযোজ্য সরকারি সেবা সম্পর্কে বিনামূল্যে পরামর্শ নিন।'
-          : 'Contact National Legal Aid at 16699 to discover available governmental legal services in your area.',
+          ? '১৬৬৯৯ নম্বরে ফোন করে ঘটনাটা খুলে বলুন; সরকারি এই আইনি পরামর্শে কোনো টাকা লাগে না।'
+          : 'Call 16699 and explain what happened; this government legal advice is free.',
         sourceIds: [],
         officeId: nationalLegalAid.id,
       },
@@ -4538,23 +4547,23 @@ function createLegalWorkflowCore(
     explanation: [
       {
         text: isBn
-          ? 'আপনার প্রশ্নের সাথে সরাসরি মেলে এমন কোনো ধারা আমাদের যাচাই-করা আইনের তালিকায় পাওয়া যায়নি, তাই নির্দিষ্ট আইনি উত্তর দিতে পারছি না। ঘটনাটা আরেকটু বিস্তারিত লিখলে (কী হয়েছে, কে করেছে, কোথায়) আমরা আবার খুঁজে দেখতে পারি; অথবা বিনামূল্যে পরামর্শের জন্য ১৬৬৯৯-এ ফোন করুন।'
-          : 'We did not find a section in our list of checked law that directly matches your question, so we cannot give a specific legal answer. If you describe what happened in a little more detail (what happened, who did it, where), we can search again; or call 16699 for free advice.',
+          ? 'এই প্রশ্নের সঙ্গে সরাসরি মেলে এমন আইনের ধারা এখনো খুঁজে পাইনি, তাই আন্দাজে কিছু বলছি না। কী হয়েছে, কে করেছে আর কোথায়, একটু খুলে লিখলে আবার খুঁজে দেখব।'
+          : 'I have not found a section of law that directly matches this question, so I will not guess. Tell me a little more about what happened, who did it and where, and I will look again.',
         sourceIds: [],
       },
     ],
     limitations: [
       isBn
-        ? 'বর্তমানে MyLaws শ্রম অধিকার, সাধারণ ডায়েরি, ভোক্তা অধিকার ও মৌলিক সাংবিধানিক অধিকারের নির্বাচিত বিধানসমূহ সমর্থন করে। অন্যান্য বিষয়ে সরাসরি আইনি পরামর্শের জন্য আইনজীবীর স্মরণাপন্ন হোন।'
-        : 'Currently MyLaws covers selected labour, general diary, consumer, and fundamental rights provisions. For other areas, consult a licensed advocate.',
+        ? 'বাংলাদেশের সব আইন এখনো MyLaws-এ নেই। জরুরি হলে একজন আইনজীবী বা লিগ্যাল এইড অফিসের সঙ্গে কথা বলুন।'
+        : 'MyLaws does not yet hold every law of Bangladesh. If it is urgent, talk to a lawyer or the legal aid office.',
     ],
     sourcePackVersion: SOURCE_VERSION,
     allowedDraftOptions: [], // NO DRAFT OFFERED FOR GENERIC / UNVERIFIED DOMAINS
     problemSummary: {
-      identifiedIssue: isBn ? 'আইনি অধিকার ও সুরক্ষা পর্যালোচনা' : 'Legal Rights & Statutory Review',
+      identifiedIssue: isBn ? 'আরেকটু জানা দরকার' : 'A little more detail needed',
       understanding: isBn
-        ? 'আপনার প্রশ্নের সাথে সরাসরি মেলে এমন যাচাইকৃত ধারা পাওয়া যায়নি। বাংলাদেশের আইনে যে কোনো বিরোধ বা অধিকার লঙ্ঘনের ক্ষেত্রে আইনের আশ্রয় নেওয়ার সাংবিধানিক অধিকার আছে।'
-        : 'We did not find a verified section that directly matches your question. Under Bangladesh law, everyone has a constitutional right to the protection of the law.',
+        ? 'আপনার প্রশ্নটা পেয়েছি, কিন্তু ঠিক কোন আইনে পড়বে এখনো নিশ্চিত হতে পারিনি।'
+        : 'I have your question, but I am not yet sure which law it falls under.',
       additionalInfoNeeded: [],
     },
     plainLanguageExplanation: {
@@ -4562,25 +4571,19 @@ function createLegalWorkflowCore(
         ? 'নির্দিষ্ট ধারা পাওয়া যায়নি'
         : 'No matching law section found',
       meaning: isBn
-        ? 'আপনার প্রশ্নের সাথে মেলে এমন নির্দিষ্ট ধারা আমাদের যাচাই-করা তালিকায় নেই। ঘটনাটা আরেকটু বিস্তারিত লিখুন, অথবা বিনামূল্যে পরামর্শের জন্য ১৬৬৯৯-এ ফোন করুন।'
-        : 'Our list of checked law has no section that matches your question. Describe what happened in a little more detail, or call 16699 for free advice.',
-      userRightsAndOptions: isBn
-        ? [
-            'সরকারি জাতীয় আইনি সহায়তা সংস্থা (১৬৬৯৯) থেকে বিনামূল্যে পরামর্শ ও আইনজীবী সেবা গ্রহণের সুযোগ।'
-          ]
-        : [
-            'Access to free government legal aid and panel attorneys via 16699.'
-          ],
+        ? 'ভুল আইন বলার চেয়ে আন্দাজ না করাই ভালো। কী হয়েছে, কে করেছে আর কোথায়, একটু খুলে লিখুন; আমি আবার খুঁজে দেখব।'
+        : 'It is better not to guess than to give you the wrong law. Tell me a little more about what happened, who did it and where, and I will look again.',
+      userRightsAndOptions: [],
       whatToDoNext: isBn
-        ? 'আপনার কাছে থাকা নথিপত্র সংগ্রহ করুন এবং জাতীয় আইনি সহায়তা হেল্পলাইনে (১৬৬৯৯) যোগাযোগ করুন।'
-        : 'Organize your documents and consult the National Legal Aid Hotline at 16699.'
+        ? 'ঘটনাটা একটু খুলে লিখুন, অথবা ১৬৬৯৯ নম্বরে ফোন করুন।'
+        : 'Write a little more about what happened, or call 16699.',
     },
   };
 }
 
 
 /**
- * Digest forums are written once, sometimes in Bangla ("শ্রম আদালত (Labour Court) / DIFE 16104").
+ * Digest forums are written once, sometimes in Bangla ("শ্রম আদালত (Labour Court) / DIFE 16357").
  * Bangla answers use them as written. English answers keep only English: a Bangla part with an
  * English gloss in brackets becomes the gloss, a Bangla-only part is dropped, and if nothing English
  * is left the hint is omitted rather than shown in the wrong language.

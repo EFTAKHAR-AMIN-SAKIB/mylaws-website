@@ -71,7 +71,7 @@ describe('Grounding is enforced on the whole visible answer', () => {
 
   it('allows numbers that come from curated context rules supplied to the model', () => {
     const r = validateGroundedModelAnswer(
-      'Call the DIFE helpline 16104. A shop gets 1.5 days of weekly holiday.',
+      'Call the DIFE helpline 16357. A shop gets 1.5 days of weekly holiday.',
       ['labour-123'],
       [byId('labour-123')],
       ['Labour Act 2006: Weekly holidays belong to Section 103 (1 day for factories, 1.5 days for shops).']

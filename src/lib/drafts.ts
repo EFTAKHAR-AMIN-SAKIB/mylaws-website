@@ -60,6 +60,35 @@ const FIELD_ALIASES: Record<string, string> = Object.fromEntries(
   Object.entries(DRAFT_TEMPLATES.fields).flatMap(([key, f]) => (f.aliases ?? []).map((a) => [a, key]))
 );
 
+/**
+ * The field [fieldId] fills in a draft of [type]. The template's own field always wins; an old id (chequeDetails, or
+ * date on a bail petition) is mapped only when this template has the field it stands for.
+ */
+export function canonicalDraftFieldKey(fieldId: string, type: DocumentType): string {
+  const own = new Set(getDraftFields(type).map((f) => f.key));
+  if (own.has(fieldId)) return fieldId;
+  const target = FIELD_ALIASES[fieldId];
+  return target && own.has(target) ? target : fieldId;
+}
+
+/**
+ * The values a draft of [type] is filled with. Values saved under the template's own field ids go in first; old ids
+ * then fill only what is still blank. Among several values for one field, the first that is not blank is kept.
+ */
+export function resolveDraftValues(
+  type: DocumentType,
+  fields: ReadonlyArray<{ fieldId: string; value?: unknown }>
+): Record<string, string> {
+  const values: Record<string, string> = {};
+  const fill = (key: string, value: unknown) => {
+    if (typeof value === 'string' && !values[key]?.trim()) values[key] = value;
+  };
+  const keyed = fields.map((f) => ({ ...f, key: canonicalDraftFieldKey(f.fieldId, type) }));
+  for (const f of keyed) if (f.key === f.fieldId) fill(f.key, f.value);
+  for (const f of keyed) if (f.key !== f.fieldId) fill(f.key, f.value);
+  return values;
+}
+
 /** The form fields of a draft type in order, with labels, kinds and options (choice fields). */
 export function getDraftFields(type: DocumentType): DraftFieldSpec[] {
   return templateFields(DRAFT_TEMPLATES, type);
@@ -232,11 +261,7 @@ export function prepareDraftDocument(
   facts: DraftFacts,
   id: string = crypto.randomUUID()
 ): DraftDocument {
-  const values: Record<string, string> = {};
-  for (const f of facts.fields) {
-    const key = FIELD_ALIASES[f.fieldId] ?? f.fieldId;
-    if (typeof f.value === 'string' && (values[key] === undefined || !values[key].trim())) values[key] = f.value;
-  }
+  const values = resolveDraftValues(type, facts.fields);
 
   const { paragraphs, unresolved } = renderTemplate(DRAFT_TEMPLATES, type, values);
   const recipientField = getDraftFields(type).some((f) => f.key === 'recipient');
@@ -271,8 +296,8 @@ export function assembleDraftPlainText(
   const hasPlaceholders = doc.unresolvedPlaceholders.length > 0 || (customBody ? customBody.includes('[') : false);
   const statusLabel =
     hasPlaceholders || !reviewed
-      ? 'অসম্পূর্ণ খসড়া / Incomplete draft\n\n'
-      : 'তথ্য পর্যালোচিত খসড়া / Reviewed draft\n\n';
+      ? 'অসম্পূর্ণ খসড়া\n\n'
+      : 'যাচাই করা খসড়া\n\n';
 
   const body = customBody || doc.paragraphs.join('\n\n');
   const footerLegalDisclaimer =
@@ -281,9 +306,4 @@ export function assembleDraftPlainText(
     'দাখিলের পূর্বে প্রয়োজনীয় কোর্ট ফি, এখতিয়ার ও তথ্যসমূহ বিজ্ঞ আইনজীবী বা সংশ্লিষ্ট দপ্তরে যাচাই করিয়া লইবেন।';
 
   return headerNotice + statusLabel + body + footerLegalDisclaimer;
-}
-
-/** The field id the templates use for [fieldId] (an old id such as chequeDetails maps to chequeNo). */
-export function canonicalDraftFieldKey(fieldId: string): string {
-  return FIELD_ALIASES[fieldId] ?? fieldId;
 }

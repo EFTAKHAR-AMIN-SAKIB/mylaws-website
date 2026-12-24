@@ -429,9 +429,18 @@
       "answerHash": "b462e129eaf76e94"
     },
     "minimum_wage:bn": {
-      "decision": "keep",
-      "note": "BLA s.148 binding minimum wage; s.289 up to 1 year or Tk 10,000 for the employer; DIFE 16104. Correct.",
-      "answerHash": "de1f9e1be147317c"
+      "decision": "fix",
+      "note": "BLA s.148 binding minimum wage; s.289 penalty; s.132. Changed 2026-12-23: the Tk 10,000 fine was out of date (s.289 now says Tk 20,000 to Tk 50,000, as amended in 2026) and the DIFE helpline is 16357 on dife.gov.bd.",
+      "answerHash": "de1f9e1be147317c",
+      "fixed": {
+        "answer": "গার্মেন্টসে সরকার ঘোষিত নিম্নতম মজুরির চেয়ে কম বেতন দেওয়া বেআইনি। বাংলাদেশ শ্রম আইন, 2006-এর ধারা 148 অনুযায়ী ঘোষিত নিম্নতম মজুরি সব মালিকের জন্য অবশ্য পালনীয়। ধারা 289 অনুযায়ী কম মজুরি দিলে মালিকের 1 বছর পর্যন্ত জেল, বা 20,000 থেকে 50,000 টাকা জরিমানা, কিংবা দুটিই হতে পারে, আর আদালত ঘাটতির টাকা শ্রমিককে দেওয়ার আদেশও দিতে পারে। আপনি কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরে (DIFE) 16357 নম্বরে ফোন করে বা লিখিত অভিযোগ দিয়ে সাহায্য চাইতে পারেন। প্রয়োজনে শ্রম আদালতেও যেতে পারেন। কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
+        "checklist": [
+          "আপনার বেতন স্লিপ, আইডি কার্ড এবং হাজিরা কার্ড সংগ্রহ করুন",
+          "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE)-এর 16357 নম্বরে ফোন করে অভিযোগ জানান",
+          "DIFE অফিসে গিয়ে লিখিত অভিযোগ জমা দিন যাতে তারা মধ্যস্থতা করতে পারে",
+          "প্রয়োজনে বিনা খরচে আইনি সহায়তার জন্য সরকারি আইন সহায়তা হেল্পলাইন 16699 নম্বরে কল করুন"
+        ]
+      }
     },
     "mutation:bn": {
       "decision": "keep",
@@ -439,8 +448,18 @@
       "answerHash": "3626c48204f708de"
     },
     "mutation:en": {
-      "decision": "keep",
-      "note": "s.143, s.143B, fee Tk 1,170 as stated in the cited source. Correct.",
+      "decision": "fix",
+      "note": "The Tk 1,170 fee and \"every inheritor must apply\" came from an old explanation, not from s.143 (official text: the Collector keeps the record up to date, including mutation after inheritance). Both removed 2026-12-23.",
+      "fixed": {
+        "answer": "To get land mutated into your name after your father's passing, apply for mutation (namjari) at the Assistant Commissioner (Land) office or online at mutation.land.gov.bd. Under Section 143 of the State Acquisition and Tenancy Act, 1950 the record-of-rights (khatian) is kept up to date by entering mutations after transfer or inheritance. Check the current fee on the portal. If there are multiple heirs, a registered partition deed under Section 143B helps to divide the property amicably before the records are updated.",
+        "checklist": [
+          "Collect your father's death certificate, original land deeds, and the latest khatian",
+          "Obtain a legal heir certificate from your local Union Parishad or City Corporation office",
+          "Prepare a registered heirs' partition deed if other family members share the property",
+          "Submit a mutation application online at mutation.land.gov.bd or through the Assistant Commissioner (Land) office",
+          "Check the current government fee on the portal and pay it there"
+        ]
+      },
       "answerHash": "4969218872d0e194"
     },
     "online_not_delivered:bn": {
@@ -664,8 +683,13 @@
       "answerHash": "3dac6ba41a1f5faa"
     },
     "theft_loss_gd:police_refuse:en": {
-      "decision": "keep",
-      "note": "CrPC s.154 duty on the OC; SP; C.R. case under s.200. Correct.",
+      "decision": "fix",
+      "note": "CrPC s.154 duty on the OC; SP; C.R. case under s.200. Correct. s.200 was not cited: crpc-200 added 2026-12-23.",
+      "fixed": {
+        "addSourceIds": [
+          "crpc-200"
+        ]
+      },
       "answerHash": "c8bc67d7a668d94c"
     },
     "inheritance_share:en": {
@@ -674,9 +698,18 @@
       "answerHash": "ba2e6bc3ff91129f"
     },
     "minimum_wage:en": {
-      "decision": "keep",
-      "note": "BLA s.148 binding; RMG floor BDT 12,500 from the gazette source; s.289 up to 1 year or Tk 10,000 on the employer; s.132. Correct.",
-      "answerHash": "e4e5b98431cb1215"
+      "decision": "fix",
+      "note": "BLA s.148 binding; RMG floor Tk 12,500 (Grade 4) from the gazette; s.289 penalty; s.132. Changed 2026-12-23: the Tk 10,000 fine was out of date (s.289 now says Tk 20,000 to Tk 50,000, as amended in 2026) and the DIFE helpline is 16357 on dife.gov.bd.",
+      "answerHash": "e4e5b98431cb1215",
+      "fixed": {
+        "answer": "No, this is not allowed. You must be paid at least the legal minimum. Section 148 of the Labour Act 2006 says the declared minimum wage is binding on every employer. For the lowest garment grade the floor is BDT 12,500 per month from 1 December 2023. Under section 289, paying less can bring up to 1 year in jail, a fine of BDT 20,000 to BDT 50,000, or both, and the court can order the shortfall paid to you. You can also claim arrears in the Labour Court within 12 months, and it can add up to 25% as compensation. If your workplace is inside an EPZ, different rules and a different complaint office apply.",
+        "checklist": [
+          "Keep your pay slips, appointment letter and bank messages showing what you got",
+          "Call the DIFE helpline 16357 or visit the local labour office with your papers",
+          "File a written claim in the Labour Court within 12 months for arrears plus extra",
+          "Call free legal aid 16699 if you cannot afford a lawyer"
+        ]
+      }
     },
     "bribe_government_service:en": {
       "decision": "keep",

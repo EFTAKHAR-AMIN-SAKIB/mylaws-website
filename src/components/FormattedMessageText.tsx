@@ -1,4 +1,5 @@
 import React from 'react';
+import { answerTextClass } from '@/lib/answerTextClass';
 
 interface FormattedMessageTextProps {
   text: string;
@@ -167,9 +168,10 @@ export function FormattedMessageText({
   if (!text) return null;
 
   const blocks = parseBlocks(text);
+  const textClass = answerTextClass(text, density === 'compact');
 
   return (
-    <div className={`space-y-3 font-hind leading-relaxed ${className}`}>
+    <div className={`max-w-[46rem] space-y-3.5 ${textClass} ${className}`}>
       {blocks.map((block, bIdx) => {
         const isLast = bIdx === blocks.length - 1;
 
@@ -181,8 +183,8 @@ export function FormattedMessageText({
                 density === 'compact' ? 'my-1' : 'my-1.5'
               } pl-1 sm:pl-2`}
             >
-              <span className="h-2 w-2 rounded-full bg-accent-light ring-2 ring-accent-light/20 shrink-0 mt-2 shadow-2xs" />
-              <div className="flex-1 text-sm sm:text-base text-primary-light font-hind leading-relaxed">
+              <span className="h-2 w-2 rounded-full bg-accent-light ring-2 ring-accent-light/20 shrink-0 mt-[0.65em] shadow-2xs" />
+              <div className="flex-1">
                 {block.title && (
                   <strong className="font-bold text-accent-light dark:text-accent-dark font-anek mr-1.5 inline">
                     {block.title}{' '}
@@ -203,9 +205,9 @@ export function FormattedMessageText({
               key={bIdx}
               className={`flex items-start gap-3 ${
                 density === 'compact' ? 'my-1.5 p-2.5' : 'my-2 p-3'
-              } rounded-xl bg-bg-light/60 border border-border-light/70 text-sm sm:text-base text-primary-light font-hind leading-relaxed`}
+              } rounded-xl bg-bg-light/60 border border-border-light/70`}
             >
-              <div className="h-5 w-5 rounded-full bg-accent-light/15 text-accent-light flex items-center justify-center shrink-0 mt-0.5 font-bold font-anek text-xs">
+              <div className="h-5 w-5 rounded-full bg-accent-light/15 text-accent-light flex items-center justify-center shrink-0 mt-1 font-bold font-anek text-xs">
                 {block.number}
               </div>
               <div className="flex-1">
@@ -225,10 +227,7 @@ export function FormattedMessageText({
 
         // Paragraph
         return (
-          <p
-            key={bIdx}
-            className="text-sm sm:text-base text-primary-light font-hind leading-relaxed"
-          >
+          <p key={bIdx}>
             {renderInline(block.content)}
             {isLast && trailingCursor}
           </p>

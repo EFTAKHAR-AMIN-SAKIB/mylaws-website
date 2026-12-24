@@ -70,10 +70,21 @@ export default function ApplicationPage() {
   const apkFileName = (apk.apkUrl || '').split('/').pop() || 'MyLaws.apk';
   const apkSizeMb = apk.fileSizeBytes ? (apk.fileSizeBytes / (1024 * 1024)).toFixed(1) : null;
   const bnDigits = (s: string) => s.replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
-  const sizeLabel = apkSizeMb ? t(`${bnDigits(apkSizeMb)} MB`, `${apkSizeMb} MB`) : '';
+  const sizeLabel = apkSizeMb ? t(`${bnDigits(apkSizeMb)} এমবি`, `${apkSizeMb} MB`) : '';
   const isDebugSigned = apk.signing === 'debug';
   const isDirectDownload = apk.distribution !== 'play_store';
   const [copiedChecksum, setCopiedChecksum] = React.useState(false);
+
+  // "About this build" is open on wide screens and folded on phones, where it is several screens long.
+  // A link to it (the SHA-256 check) always opens it.
+  const buildDetailsRef = React.useRef<HTMLDetailsElement>(null);
+  React.useEffect(() => {
+    const el = buildDetailsRef.current;
+    if (el && window.location.hash !== '#about-build' && window.matchMedia('(max-width: 639px)').matches) el.open = false;
+  }, []);
+  const openBuildDetails = () => {
+    if (buildDetailsRef.current) buildDetailsRef.current.open = true;
+  };
 
   const handleCopyChecksum = () => {
     const checksum = content.experimentalRelease.manifest.sha256Checksum || '';
@@ -174,7 +185,7 @@ export default function ApplicationPage() {
         '11': 'নভেম্বর',
         '12': 'ডিসেম্বর',
       };
-      return `${parseInt(day, 10)} ${bnMonths[month] || month}, ${year}`;
+      return bnDigits(`${parseInt(day, 10)} ${bnMonths[month] || month}, ${year}`);
     }
     const enDate = new Date(`${dateStr}T00:00:00`);
     return enDate.toLocaleDateString('en-US', {
@@ -188,7 +199,7 @@ export default function ApplicationPage() {
     <div className="min-h-screen flex flex-col bg-bg-light text-primary-light transition-colors bg-parchment-grid">
       <Header />
 
-      <main className="flex-1 py-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-16 sm:space-y-20">
+      <main className="flex-1 pt-5 pb-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-12 sm:space-y-20">
         
         {/* ========================================================================= */}
         {/* SECTION 1: CENTERPIECE BETA APK DOWNLOAD & PLAY STORE COMING SOON HERO    */}
@@ -219,8 +230,8 @@ export default function ApplicationPage() {
           <div className="rounded-3xl border border-[#DDD3C1] bg-surface-cardLight p-4 sm:p-8 shadow-[0_14px_40px_-14px_rgba(22,20,18,0.10),0_2px_6px_rgba(22,20,18,0.04)] text-left space-y-5 sm:space-y-6">
 
             {/* App Identity Header Row */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-border-light/80">
-              <div className="flex items-center gap-4 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 sm:pb-6 border-b border-border-light/80">
+              <div className="hidden sm:flex items-center gap-4 min-w-0">
                 <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl bg-[#FAF7F1] border border-[#D8CBB5] shadow-sm p-2 flex items-center justify-center shrink-0">
                   <Image
                     src="/images/logo-icon.png"
@@ -287,7 +298,7 @@ export default function ApplicationPage() {
                     href={apk.apkUrl || '#'}
                     download={apkFileName}
                     data-testid="apk-download"
-                    className="group w-full flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-1 rounded-xl bg-[#161412] hover:bg-[#2C2722] active:scale-[0.98] text-[#FBF9F5] px-3.5 sm:px-4 py-3 text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light cursor-pointer"
+                    className="group w-full flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-between gap-x-2 gap-y-1 rounded-xl bg-[#161412] hover:bg-[#2C2722] active:scale-[0.98] text-[#FBF9F5] px-3.5 sm:px-4 py-3 text-sm font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light cursor-pointer"
                     title={isDebugSigned ? t('প্রিভিউ এপিকে ডাউনলোড করুন', 'Download the preview APK') : t('বেটা এপিকে ডাউনলোড করুন', 'Download Beta APK')}
                   >
                     <span className="inline-flex items-center gap-2 whitespace-nowrap">
@@ -309,6 +320,7 @@ export default function ApplicationPage() {
                     <span>{t('সরাসরি .apk · বিনামূল্যে', 'Direct .apk · Free')}</span>
                     <a
                       href="#about-build"
+                      onClick={openBuildDetails}
                       className="inline-flex items-center gap-1 font-semibold text-accent-light hover:underline whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light rounded"
                     >
                       <span>{t('SHA-256 যাচাই', 'Verify SHA-256')}</span>
@@ -340,7 +352,7 @@ export default function ApplicationPage() {
                   <div
                     role="status"
                     aria-label={t('গুগল প্লে স্টোরে শীঘ্রই আসছে', 'Coming soon on Google Play')}
-                    className="flex items-center justify-between gap-3 w-full px-4 py-2.5 rounded-xl border border-dashed border-[#D3C7B5] bg-[#FAF8F5] select-none"
+                    className="hidden sm:flex items-center justify-between gap-3 w-full px-4 py-2.5 rounded-xl border border-dashed border-[#D3C7B5] bg-[#FAF8F5] select-none"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <GooglePlayMark className="h-6 w-6 shrink-0" />
@@ -487,7 +499,7 @@ export default function ApplicationPage() {
         <section
           id="progress"
           aria-labelledby="progress-heading"
-          className="scroll-mt-24 p-6 sm:p-8 rounded-3xl border border-border-light/90 bg-surface-light shadow-sm space-y-8"
+          className="scroll-mt-24 sm:p-8 sm:rounded-3xl sm:border border-border-light/90 sm:bg-surface-light sm:shadow-sm space-y-6 sm:space-y-8"
         >
           {/* Section Header */}
           <div className="space-y-2 border-b border-border-light/60 pb-6">
@@ -514,11 +526,11 @@ export default function ApplicationPage() {
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
               <span className="text-xs sm:text-sm font-semibold text-primary-light font-hind">
-                {t('সামগ্রিক উন্নয়ন অগ্রগতি (Already Completed)', 'Overall development progress (Already Completed)')}
+                {t('সামগ্রিক উন্নয়ন অগ্রগতি', 'Overall development progress (Already Completed)')}
               </span>
               <span className="text-lg sm:text-2xl font-bold font-anek text-accent-light shrink-0">
                 {lang === 'bn'
-                  ? `ইতিমধ্যেই ${progressPercent}% সম্পন্ন`
+                  ? `ইতিমধ্যেই ${bnDigits(String(progressPercent))}% সম্পন্ন`
                   : `Already ${progressPercent}% Completed`}
               </span>
             </div>
@@ -558,7 +570,7 @@ export default function ApplicationPage() {
 
           {/* Latest Engineering Note */}
           {content.progress.latestUpdateNote && (
-            <div className="p-4 rounded-2xl bg-bg-light/70 border border-border-light/80 text-xs space-y-1.5 font-hind shadow-xs">
+            <div className="hidden sm:block p-4 rounded-2xl bg-bg-light/70 border border-border-light/80 text-xs space-y-1.5 font-hind shadow-xs">
               <div className="flex items-center gap-1.5 font-bold text-accent-light">
                 <Info className="h-3.5 w-3.5 shrink-0" />
                 <span>{t('সাম্প্রতিক কাজের বিবরণ', 'Latest Engineering Update')}</span>
@@ -572,17 +584,17 @@ export default function ApplicationPage() {
           )}
 
           {/* Milestone Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 sm:gap-4 max-sm:divide-y max-sm:divide-border-light">
             {content.progress.milestones.map((milestone) => {
               const badge = getStatusBadge(milestone.status);
               const BadgeIcon = badge.icon;
               return (
                 <div
                   key={milestone.id}
-                  className="p-5 rounded-2xl bg-surface-cardLight border border-border-light/80 hover:border-accent-light/50 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-300 space-y-3 shadow-xs"
+                  className="py-3 sm:p-5 sm:rounded-2xl sm:bg-surface-cardLight sm:border border-border-light/80 sm:hover:border-accent-light/50 sm:hover:-translate-y-0.5 sm:hover:shadow-sm transition-all duration-300 space-y-3 sm:shadow-xs"
                 >
-                  <div className="flex items-start justify-between gap-2.5 flex-wrap sm:flex-nowrap">
-                    <h3 className="font-anek text-base font-bold text-primary-light">
+                  <div className="flex items-center sm:items-start justify-between gap-2.5">
+                    <h3 className="min-w-0 font-anek text-base font-bold text-primary-light">
                       {lang === 'bn' ? milestone.titleBn : milestone.titleEn}
                     </h3>
                     <span
@@ -592,7 +604,7 @@ export default function ApplicationPage() {
                       <span>{badge.label}</span>
                     </span>
                   </div>
-                  <p className="font-hind text-xs text-secondary-light leading-relaxed">
+                  <p className="hidden sm:block font-hind text-xs text-secondary-light leading-relaxed">
                     {lang === 'bn'
                       ? milestone.descriptionBn
                       : milestone.descriptionEn}
@@ -623,15 +635,15 @@ export default function ApplicationPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5">
             {content.benefits.items.map((item) => {
               const IconComp = getBenefitIcon(item.iconName);
               return (
                 <div
                   key={item.id}
-                  className="p-6 rounded-2xl bg-surface-light border border-border-light/80 hover:border-accent-light/50 hover:-translate-y-1 hover:shadow-sm transition-all duration-300 space-y-3.5 shadow-xs"
+                  className="p-4 sm:p-6 rounded-2xl bg-surface-cardLight sm:bg-surface-light border border-border-light/80 hover:border-accent-light/50 hover:-translate-y-1 hover:shadow-sm transition-all duration-300 space-y-1.5 sm:space-y-3.5 sm:shadow-xs"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="hidden sm:flex items-center justify-between">
                     <div className="h-10 w-10 rounded-xl bg-accent-light/10 border border-accent-light/20 flex items-center justify-center text-accent-light">
                       <IconComp className="h-5 w-5" />
                     </div>
@@ -736,7 +748,8 @@ export default function ApplicationPage() {
         {content.experimentalRelease.enabled && (
           <section id="about-build" aria-labelledby="tech-details-heading" className="scroll-mt-24 pt-4">
             <details
-              className="group border border-border-light/90 rounded-3xl bg-surface-light/80 p-5 sm:p-7 transition-all open:bg-surface-light open:shadow-sm"
+              ref={buildDetailsRef}
+              className="group border border-border-light/90 rounded-2xl sm:rounded-3xl bg-surface-light/80 p-5 sm:p-7 transition-all open:bg-surface-light open:shadow-sm"
               open
             >
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none select-none">

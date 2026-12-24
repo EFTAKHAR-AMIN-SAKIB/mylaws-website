@@ -119,7 +119,7 @@ const SECTION_BEFORE =
   /(?:\b(?:sections?|secs?\.?|ss?\.|articles?|arts?\.?|rules?|order)\s*|(?:ধারা|ধারার|ধারায়|ধারায়|অনুচ্ছেদ|অনুচ্ছেদের|বিধি)\s*)(\d+[A-Za-z]?)/giu;
 const SECTION_AFTER = /(\d+[A-Za-z]?)\s*(?:নং|নম্বর)?\s*(?:ধারা|অনুচ্ছেদ)/gu;
 const QUANTITY = new RegExp(`(?:৳\\s*)?(\\d+(?:\\.\\d+)?)\\s*(?:\\(?[^\\d\\s)]{0,12}\\)?\\s*)?${UNIT_PATTERN}`, 'giu');
-const STANDALONE_LONG = /(?<![\d.])(\d{3,6})(?![\d.])/g;
+const STANDALONE_LONG = /(?<![\d.])(\d{3,6})(?!\d|\.\d)/g;
 /**
  * Phone-like numbers: 7+ digits in a row, or a Bangladeshi number written with spaces or dashes
  * ("01712-345678", "+880 1712 345678"). A phone number is a claim like any other: it must be in the
@@ -154,6 +154,19 @@ function directoryPhones(): Set<string> {
 export interface UngroundedClaim {
   kind: 'section' | 'quantity' | 'number';
   value: string;
+}
+
+/**
+ * Company helplines checked on the company's own contact page. A model may state one only in a sentence that
+ * names that company. bKash: bkash.com/en/help/contact-us (2026-12-23).
+ */
+export const PROVIDER_HELPLINES = [{ number: 16247, name: 'bKash', mentions: /\bbkash\b|বিকাশ/iu }] as const;
+
+/** Prompt lines for the companies this question names (empty when none). */
+export function providerHelplineGuidance(question: string): string[] {
+  return PROVIDER_HELPLINES.filter((p) => p.mentions.test(question)).map(
+    (p) => `   - The official ${p.name} helpline is ${p.number}. You may give it, always naming ${p.name} in the same sentence. Give no other company number.`
+  );
 }
 
 let cachedHelplines: Set<number> | null = null;
@@ -198,16 +211,81 @@ export function provisionGroundingText(p: Provision): string {
     .join(' \n ');
 }
 
+type FactUnit = 'money' | 'day' | 'week' | 'month' | 'year' | null;
+
+function factUnit(quantity: string): FactUnit {
+  if (/taka|tk|bdt|৳|lakh|lac|crore|thousand|টাকা|হাজার|লক্ষ|লাখ|কোটি/i.test(quantity)) return 'money';
+  if (/week|সপ্তাহ/i.test(quantity)) return 'week';
+  if (/month|মাস/i.test(quantity)) return 'month';
+  if (/year|yr|বছর|বৎসর/i.test(quantity)) return 'year';
+  if (/working|কার্য|কর্ম/i.test(quantity)) return null;
+  if (/day|দিন/i.test(quantity)) return 'day';
+  return null;
+}
+
+/** "20,000 taka" and "২০ হাজার টাকা" give the same key; null when the unit is not a money amount or a time. */
+function factKey(quantity: string): string | null {
+  const unit = factUnit(quantity);
+  const values = [...collectNumbers(quantity)];
+  return unit && values.length > 0 ? `${unit}:${Math.max(...values)}` : null;
+}
+
+function userFactKeys(userTexts: string[]): Set<string> {
+  const out = new Set<string>();
+  for (const t of userTexts) {
+    for (const m of normalizeDigits(t || '').matchAll(QUANTITY)) {
+      const key = factKey(m[0]);
+      if (key) out.add(key);
+    }
+  }
+  return out;
+}
+
+// Wording that turns an amount into a penalty, fee, entitlement or limit, and wording that turns a period into a rule.
+const AMOUNT_RULE =
+  /\b(?:fine[ds]?|penalt\w*|punish\w*|jail|prison\w*|imprison\w*|fees?|up\s*to|at\s*(?:most|least)|maximum|minimum|limit|compensation|entitled)\b|জরিমানা|অর্থদণ্ড|দণ্ডে|দণ্ডনীয়|কারাদণ্ড|শাস্তি|সাজা|জেল|(?:^|\s)ফি(?:\s|$)|অনধিক|সর্বোচ্চ|সর্বনিম্ন|ন্যূনতম|ক্ষতিপূরণ|পর্যন্ত/iu;
+const PERIOD_RULE =
+  /\b(?:within|deadline|must|sections?|articles?|acts?|law|notice|before|after|every|per)\b|মধ্যে|ভেতর|ভিতর|সময়সীমা|মেয়াদ|ধারা|অনুচ্ছেদ|আইন|বিধি|নোটিশ|আগে|পরে|প্রতি/iu;
+
+const AMOUNT_RULE_NFC = new RegExp(AMOUNT_RULE.source.normalize('NFC'), 'iu');
+const PERIOD_RULE_NFC = new RegExp(PERIOD_RULE.source.normalize('NFC'), 'iu');
+
+/** The sentence of `text` around `at` (a full stop inside a number does not end it). */
+function sentenceAround(text: string, at: number): string {
+  let start = 0;
+  for (const m of text.matchAll(/[।?!\n]|\.(?=\s|$)/gu)) {
+    if (m.index >= at) return text.slice(start, m.index);
+    start = m.index + 1;
+  }
+  return text.slice(start);
+}
+
 /**
  * Returns the numeric claims in `answer` that are not supported by `groundingTexts`.
  * An empty array means every legal number in the answer is traceable to supplied context.
+ *
+ * `userTexts` are the citizen's own messages. The answer may repeat an amount or a period they gave ("the
+ * 20,000 taka you lost", "3 months of unpaid salary"), but only as their fact: never in a sentence that states
+ * a penalty, fee or limit, and a period never in a sentence about the law or a deadline.
  */
-export function findUngroundedClaims(answer: string, groundingTexts: string[]): UngroundedClaim[] {
+export function findUngroundedClaims(
+  answer: string,
+  groundingTexts: string[],
+  userTexts: string[] = []
+): UngroundedClaim[] {
   const text = normalizeDigits(answer || '');
   if (!text.trim()) return [];
 
   const supported = new Set<number>();
   for (const g of groundingTexts) for (const n of collectNumbers(g)) supported.add(n);
+  const ownFacts = userFactKeys(userTexts);
+  const isOwnFact = (quantity: string, index: number): boolean => {
+    const key = factKey(quantity);
+    if (!key || !ownFacts.has(key)) return false;
+    const sentence = sentenceAround(text, index).normalize('NFC');
+    if (AMOUNT_RULE_NFC.test(sentence)) return false;
+    return key.startsWith('money:') || !PERIOD_RULE_NFC.test(sentence);
+  };
   const helplines = verifiedHelplineNumbers();
   const years = actYears();
   const thisYear = new Date().getFullYear();
@@ -259,7 +337,7 @@ export function findUngroundedClaims(answer: string, groundingTexts: string[]): 
     const values = collectNumbers(raw);
     values.add(base);
     const ok = [...values].some((v) => supported.has(v));
-    if (!ok) push('quantity', raw.trim());
+    if (!ok && !isOwnFact(raw, q.index)) push('quantity', raw.trim());
   }
 
   STANDALONE_LONG.lastIndex = 0;
@@ -268,6 +346,7 @@ export function findUngroundedClaims(answer: string, groundingTexts: string[]): 
     if (isConsumed(s.index)) continue;
     const n = Number(s[1]);
     if (supported.has(n) || helplines.has(n)) continue;
+    if (PROVIDER_HELPLINES.some((p) => p.number === n && p.mentions.test(sentenceAround(text, s!.index)))) continue;
     if (n >= 1800 && n <= thisYear + 1 && (years.has(n) || n >= thisYear - 1)) continue;
     push('number', s[1]);
   }

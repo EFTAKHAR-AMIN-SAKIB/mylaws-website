@@ -2,7 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import { findProvision } from '@/components/SourceDrawer';
+import { useApp } from '@/components/AppContext';
 import { fetchProvision } from '@/lib/provisionClientCache';
+import { sectionLabel } from '@/lib/sectionLabel';
 
 export function getSourceLabel(sid: string, currentLang: 'en' | 'bn'): string {
   const prov = findProvision(sid);
@@ -13,15 +15,8 @@ export function getSourceLabel(sid: string, currentLang: 'en' | 'bn'): string {
       prov.id === 'consumer-76' && prov.section === 'Section 76(1)'
         ? 'Section 76(1)–(4)'
         : prov.section;
-    // "Section 379" reads as "ধারা 379" in Bangla (likewise article, rule, clause), shown after a dot.
-    const section =
-      currentLang === 'bn' && normalizedSection
-        ? normalizedSection
-            .replace(/^section\s*/i, 'ধারা ')
-            .replace(/^article\s*/i, 'অনুচ্ছেদ ')
-            .replace(/^rule\s*/i, 'বিধি ')
-            .replace(/^clause\s*/i, 'দফা ')
-        : normalizedSection;
+    // "Section 379" reads as "ধারা ৩৭৯" in Bangla, shown after a dot.
+    const section = sectionLabel(normalizedSection ?? '', currentLang);
     return section ? `${shortAct} · ${section}` : shortAct;
   }
   return sid;
@@ -33,6 +28,7 @@ export function getSourceLabel(sid: string, currentLang: 'en' | 'bn'): string {
  * the chip just says "law section".
  */
 export function SourceChipLabel({ sid, lang }: { sid: string; lang: 'en' | 'bn' }) {
+  const { num } = useApp();
   const known = Boolean(findProvision(sid));
   const [, setLoaded] = useState(0);
   useEffect(() => {
@@ -45,5 +41,5 @@ export function SourceChipLabel({ sid, lang }: { sid: string; lang: 'en' | 'bn' 
       live = false;
     };
   }, [sid, known]);
-  return <span>{known ? getSourceLabel(sid, lang) : lang === 'bn' ? 'আইনি ধারা' : 'Law section'}</span>;
+  return <span>{known ? num(getSourceLabel(sid, lang)) : lang === 'bn' ? 'আইনি ধারা' : 'Law section'}</span>;
 }

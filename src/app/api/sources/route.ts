@@ -42,6 +42,11 @@ export async function GET(req: NextRequest) {
       p.categories && p.categories.length > 0 ? p.categories.includes(category) : p.category === category
     );
   }
+  // A plain listing (no search) puts the "short title and commencement" sections last: they tell a reader nothing.
+  if (!id && !ids && !q?.trim()) {
+    const isShortTitle = (title: string) => title.startsWith('সংক্ষিপ্ত শির');
+    results = [...results.filter((p) => !isShortTitle(p.title.bn)), ...results.filter((p) => isShortTitle(p.title.bn))];
+  }
 
   const total = results.length;
   const paged = id || ids ? results : results.slice((page - 1) * pageSize, page * pageSize);

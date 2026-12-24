@@ -205,6 +205,9 @@ export interface AnswerResult {
   disclaimer?: string;
   followUpQuestion?: string;
   // Conversational Multi-turn Response
+  /** Only the 999 or self-harm guidance: the sender could not be answered now (blockedReason). No quota, no model. */
+  emergencyOnly?: boolean;
+  blockedReason?: 'session_expired' | 'guest_limit' | 'network_limit' | 'quota_exceeded' | 'rate_limited';
   isFollowUp?: boolean;
   isGreeting?: boolean;
   isCapability?: boolean;

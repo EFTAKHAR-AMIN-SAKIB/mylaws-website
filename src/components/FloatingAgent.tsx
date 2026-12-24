@@ -20,6 +20,7 @@ import { useApp } from './AppContext';
 import { useAuth } from './AuthContext';
 import { JusticeGavelAvatar } from './JusticeGavelAvatar';
 import { getStoredConversations, type StoredConversation } from '@/lib/conversations';
+import { urgentKind } from '@/lib/emergency';
 
 const DRAFT_KEY = 'mylaws_agent_draft';
 
@@ -140,6 +141,8 @@ export function FloatingAgent() {
     if (hidden) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      // The launcher is only on screen from Tailwind's lg up; below that the tab bar opens the assistant.
+      if (!window.matchMedia('(min-width: 1024px)').matches) return;
       const target = e.target as HTMLElement | null;
       if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
       e.preventDefault();
@@ -194,7 +197,7 @@ export function FloatingAgent() {
   ];
 
   const statusLine = !user
-    ? t('প্রথমবার পাঠালে Google দিয়ে সাইন-ইন করতে হবে · প্রতিদিন ৩০টি প্রশ্ন ফ্রি', 'You’ll sign in with Google once · 30 free questions a day')
+    ? t('বাংলাদেশের যাচাইকৃত আইন ও করণীয় ধাপ সাথে সাথেই জানুন', 'Get verified Bangladesh statutes and clear steps right away')
     : outOfQuota
       ? t('আজকের প্রশ্ন শেষ — রাত ১২টায় আবার চালু হবে', 'Today’s questions are used up — they refresh at midnight')
       : t(
@@ -205,7 +208,7 @@ export function FloatingAgent() {
   return (
     <div
       ref={containerRef}
-      className="no-print fixed bottom-[5.25rem] right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3"
+      className="no-print hidden lg:flex fixed bottom-6 right-6 z-50 flex-col items-end gap-3"
     >
       {isOpen && (
         <div
@@ -228,7 +231,7 @@ export function FloatingAgent() {
                   id="mylaws-agent-title"
                   className={`mt-1 text-[15px] font-bold leading-tight text-[#231F1C] dark:text-[#F1EDE1] ${lang === 'bn' ? 'font-hind' : 'font-display'}`}
                 >
-                  {t('MyLaws এআই-কে জিজ্ঞাসা করুন', 'Ask MyLaws AI')}
+                  {t('আপনার সমস্যা লিখুন', 'Ask MyLaws AI')}
                 </h2>
               </div>
             </div>
@@ -257,7 +260,7 @@ export function FloatingAgent() {
                       <Icon className="h-3 w-3" aria-hidden="true" />
                     </span>
                     <span className="font-semibold leading-tight">
-                      <span className="sr-only">{i + 1}. </span>
+                      <span className="sr-only">{num(`${i + 1}.`)} </span>
                       {step.label}
                     </span>
                   </li>
@@ -297,14 +300,14 @@ export function FloatingAgent() {
                 />
                 <div className="flex items-center justify-between gap-2 px-2.5 pb-2.5">
                   <span className="hidden sm:inline text-[10.5px] font-hind text-[#9A8C78]">
-                    {t('Enter = পাঠান · Shift+Enter = নতুন লাইন', 'Enter to send · Shift+Enter for a new line')}
+                    {t('এন্টার চাপলে প্রশ্ন যাবে', 'Enter to send · Shift+Enter for a new line')}
                   </span>
                   <span className="sm:hidden text-[10.5px] font-hind text-[#9A8C78]">
-                    {t('বাংলা বা English', 'Bangla or English')}
+                    {t('বাংলা বা ইংরেজিতে', 'Bangla or English')}
                   </span>
                   <button
                     type="submit"
-                    disabled={!trimmed || sending || outOfQuota}
+                    disabled={!trimmed || sending || (outOfQuota && !urgentKind(trimmed))}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-[#231F1C] px-3.5 py-2 text-xs font-bold font-hind text-[#FDF6E7] shadow-sm transition-all hover:bg-[#825A23] active:scale-95 disabled:cursor-not-allowed disabled:bg-[#D9CDB8] disabled:text-[#8B7D6B] disabled:shadow-none cursor-pointer dark:bg-[#E8CF9C] dark:text-[#231F1C] dark:hover:bg-[#F4E2BD] dark:disabled:bg-[#3A3129] dark:disabled:text-[#7A6E5E]"
                   >
                     {sending ? (
@@ -404,7 +407,7 @@ export function FloatingAgent() {
         onClick={() => (isOpen ? close() : setIsOpen(true))}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        aria-label={isOpen ? t('এআই সহকারী বন্ধ করুন', 'Close MyLaws AI') : t('MyLaws এআই-কে জিজ্ঞাসা করুন', 'Ask MyLaws AI')}
+        aria-label={isOpen ? t('এআই সহকারী বন্ধ করুন', 'Close MyLaws AI') : t('আপনার সমস্যা লিখুন', 'Ask MyLaws AI')}
         className={`agent-launcher group relative flex items-center gap-3 rounded-full border bg-[#FFFCF5]/95 p-1.5 sm:pr-4 text-left backdrop-blur-md transition-all duration-200 cursor-pointer active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A77A3A] dark:bg-[#1F1B17]/95 ${
           isOpen
             ? 'border-[#A77A3A] shadow-[0_10px_28px_-12px_rgba(46,33,22,0.5)]'

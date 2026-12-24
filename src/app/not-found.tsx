@@ -15,7 +15,7 @@ export default function NotFound() {
       </div>
 
       <span className="font-cinzel text-xs font-bold tracking-widest text-accent-light uppercase mb-2">
-        404 — {t('পাতাটি পাওয়া যায়নি', 'PAGE NOT FOUND')}
+        {t('৪০৪', '404')} — {t('পাতাটি পাওয়া যায়নি', 'PAGE NOT FOUND')}
       </span>
 
       <h1 className="font-anek text-2xl sm:text-4xl font-extrabold text-[#231F1C] mb-3">

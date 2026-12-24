@@ -68,8 +68,9 @@ describe('Tiers 7–14 Comprehensive Citizen Benchmark & Domain 9 Fallback Quali
 
     expect(workflow.status).toBe('completed');
     expect(workflow.checklist.length).toBeGreaterThanOrEqual(2);
-    expect(workflow.plainLanguageExplanation?.userRightsAndOptions.some((r) => r.includes('ফোরাম') || r.includes('সংশ্লিষ্ট বিধান'))).toBe(true);
-    expect(workflow.plainLanguageExplanation?.whatToDoNext).toContain('16699');
+    // The forum and the free helpline are steps of the answer, in plain words.
+    expect(workflow.checklist.some((step) => step.id === 'step-retrieved-forum' && (step.sourceIds?.length ?? 0) > 0)).toBe(true);
+    expect(workflow.checklist.some((step) => step.text.includes('১৬৬৯৯'))).toBe(true);
   });
 
   it.skipIf(process.env.RUN_LIVE_QA !== 'true')(

@@ -1,0 +1,1820 @@
+{
+  "schema": "mylaws-everyday-eval/1",
+  "topics": [
+    {
+      "topic": "street_harassment",
+      "expect": [
+        "penal-509",
+        "nari-shishu-10",
+        "penal-354",
+        "penal-294"
+      ],
+      "questions": [
+        "রাস্তায় কলেজে যাওয়ার পথে কিছু ছেলে আমাকে উত্যক্ত করে, কী করব?",
+        "rastay chelera amake dekhe baje kotha bole, ki korbo?",
+        "Some boys tease me every day on my way to college. What can I do?"
+      ],
+      "holdout": [
+        "আমার মেয়েকে স্কুলে যাওয়ার সময় বখাটেরা শিস দেয় আর পিছু নেয়",
+        "bus e ek lok amar gaye hat diyeche, ki korte pari"
+      ],
+      "unseen": [
+        "টিউশনিতে যাওয়ার রাস্তায় মোড়ের দোকানের সামনে কয়েকটা ছেলে রোজ শিস দেয় আর বাজে কথা বলে, ভয়ে রাস্তা বদলাইতেছি",
+        "amar choto bon school e jaoar somoy ekta chele bike niye pichu ney, orna dhore tan dise kalke. ki korbo amra",
+        "Every evening at the bus stand the same group passes dirty comments at me and follows me till my lane."
+      ]
+    },
+    {
+      "topic": "office_harassment",
+      "expect": [
+        "hc-harass-workplace-2009",
+        "nari-shishu-10"
+      ],
+      "questions": [
+        "অফিসের বস আমাকে খারাপ প্রস্তাব দেয়, রাজি না হলে চাকরি খাবে বলে",
+        "আমার চাকরিতে ম্যানেজার গায়ে হাত দেয়, কোথায় অভিযোগ করব?",
+        "office er boss amake kharap prostab dey, chakri chere dibo naki?",
+        "My manager keeps making sexual comments at work, where do I complain?"
+      ],
+      "holdout": [
+        "সুপারভাইজার আমাকে একা রুমে ডাকে আর নোংরা কথা বলে, ফ্যাক্টরিতে কাকে বলব?",
+        "boss amake kuprostab diyeche, na korle beton atkabe bole"
+      ],
+      "unseen": [
+        "ম্যানেজার কাজের অজুহাতে কেবিনে ডেকে গায়ে হাত দেয়, প্রমোশনের লোভ দেখায়। কাউকে বলতে ভয় পাচ্ছি।",
+        "garments e line chief amake eka dekhle gaye porte chay, kichu bolle overtime bondho kore dey ar noshto kotha bole",
+        "My supervisor sends me late night invitations to hotels and hints my confirmation depends on saying yes."
+      ]
+    },
+    {
+      "topic": "photo_blackmail",
+      "expect": [
+        "cyber-prot-25",
+        "pornography-8-2"
+      ],
+      "questions": [
+        "আমার সাবেক প্রেমিক আমার ছবি ভাইরাল করার ভয় দেখিয়ে টাকা চাইছে",
+        "amar ex amar chobi chere dibe bole blackmail korche",
+        "My ex is threatening to post my private photos online"
+      ],
+      "holdout": [
+        "একটা ছেলে আমার ছবি এডিট করে নোংরা বানিয়ে ফেসবুকে দেবে বলছে",
+        "amar gopon video ache bole taka chacche ekjon"
+      ],
+      "unseen": [
+        "আগে যার সাথে সম্পর্ক ছিল সে বলছে আবার দেখা না করলে আমার গোপন ছবিগুলো বাড়ির সবাইকে পাঠিয়ে দিবে",
+        "amar purono bf er kache amar kichu personal pic ase, ekhon bolse taka na dile viral kore dibe",
+        "বিয়ে ঠিক হইছে, এখন আগের ছেলেটা আমার অন্তরঙ্গ ছবি হবু বরের কাছে পাঠানোর ভয় দেখাইতেছে"
+      ]
+    },
+    {
+      "topic": "video_sextortion",
+      "expect": [
+        "cyber-prot-25",
+        "pornography-8-2"
+      ],
+      "questions": [
+        "ভিডিও কলে আমাকে নগ্ন রেকর্ড করে এখন টাকা চাইছে",
+        "messenger e video call e ekta meye amar video record kore ekhon taka chay",
+        "A girl recorded me on a video call and now wants money"
+      ],
+      "holdout": [
+        "imo তে ভিডিও কল করে স্ক্রিন রেকর্ড করেছে, টাকা না দিলে সবাইকে পাঠাবে",
+        "whatsapp video call record kore blackmail korteche"
+      ],
+      "unseen": [
+        "ফেসবুকে অচেনা এক মেয়ে ভিডিও কল দিছিল, পরে দেখি আমার খারাপ অবস্থার রেকর্ড পাঠায়ে টাকা চাইতেছে",
+        "vai ami fese gesi, imo te ekta meye video call e kapor khulte bolse, ekhon screen record dekhaye 20 hajar chacche",
+        "After a late night video chat with a stranger I got a clip of myself and a list of my friends, saying pay or they all see it."
+      ]
+    },
+    {
+      "topic": "online_shop",
+      "expect": [
+        "consumer-45",
+        "consumer-44",
+        "cyber-prot-22",
+        "consumer-76",
+        "ecommerce-*",
+        "penal-420"
+      ],
+      "questions": [
+        "ফেসবুক পেজে অর্ডার করে টাকা দিয়েছি, পণ্য পাঠায়নি, ব্লক করে দিয়েছে",
+        "online e order kore advance taka disi, product dey nai",
+        "I paid a Facebook page for a dress and they never delivered"
+      ],
+      "holdout": [
+        "অনলাইনে ফোন কিনেছিলাম, বক্সে সাবান দিয়েছে",
+        "facebook page theke jama order korlam, ekhon amake block kore dise"
+      ],
+      "unseen": [
+        "ইনস্টাগ্রামের একটা পেজে জুতা অর্ডার দিয়ে আগেই বিকাশে টাকা দিলাম, এখন পেজ আমাকে ব্লক করে দিছে",
+        "online theke mobile order dilam, parcel khule dekhi vitore purono kapor ar ekta sabaner box. seller phone dhore na",
+        "F-commerce page took full advance for a saree two months ago, keeps saying 'next week' and nothing comes."
+      ]
+    },
+    {
+      "topic": "investment_scam",
+      "expect": [
+        "penal-420",
+        "cyber-prot-22"
+      ],
+      "questions": [
+        "অ্যাপে টাকা ইনভেস্ট করলে ডাবল হবে বলে আমার ২ লাখ টাকা নিয়ে অ্যাপ বন্ধ",
+        "online e invest korle double dibe bole taka niye palaise",
+        "I invested in an online trading scheme and they disappeared with my money"
+      ],
+      "holdout": [
+        "টেলিগ্রামে টাস্ক করলে টাকা দেবে বলে আমার কাছ থেকে ৫০ হাজার নিয়েছে",
+        "MTFE er moto ekta app e taka rekhe sob gese"
+      ],
+      "unseen": [
+        "একটা অ্যাপে টাকা রাখলে প্রতিদিন লাভ দিবে বলছিল, প্রথমে কিছু দিছে, এখন অ্যাপ বন্ধ আর আমার দুই লাখ নাই",
+        "ekta company bolsilo mashe 1 lakh e 10 hajar kore dibe, akhon office e tala marse. amader gramer onek manush taka dise",
+        "A crypto group on Telegram showed my profit growing but would not let me withdraw, then deleted the group."
+      ]
+    },
+    {
+      "topic": "job_scam",
+      "expect": [
+        "penal-420",
+        "penal-406",
+        "cyber-prot-22"
+      ],
+      "questions": [
+        "চাকরি দেওয়ার কথা বলে ৫ লাখ টাকা নিয়েছে, এখন ফোন ধরে না",
+        "chakri dibe bole taka niye palaise ekta lok",
+        "Someone took money promising me a government job and vanished"
+      ],
+      "holdout": [
+        "সরকারি চাকরি পাইয়ে দেবে বলে এক দালাল ৮ লাখ টাকা নিয়ে চাকরি দেয়নি",
+        "police er chakri diye dibe bole 6 lakh taka nise ekhon ferot dey na"
+      ],
+      "unseen": [
+        "রেলওয়েতে চাকরি দিবে বলে জমি বন্ধক রেখে পাঁচ লাখ দিছি, এখন লোকটার কোনো খোঁজ নাই",
+        "ek vai bollo police constable e dhukay dibe, 8 lakh nise, result e amar nam nai ar uni taka ferot dicche na",
+        "An agency charged me a 'registration and training fee' for an office job that never existed."
+      ]
+    },
+    {
+      "topic": "bkash_otp",
+      "expect": [
+        "cyber-prot-24",
+        "cyber-prot-22",
+        "penal-420"
+      ],
+      "questions": [
+        "বিকাশ থেকে ফোন করে ওটিপি নিয়ে সব টাকা তুলে নিয়েছে",
+        "bikash er otp niye amar 20 hajar taka niye gese",
+        "Someone called pretending to be from bKash, took my OTP and emptied my account"
+      ],
+      "holdout": [
+        "নগদ অফিসের লোক পরিচয় দিয়ে পিন জেনে টাকা নিয়ে গেছে",
+        "bkash account theke taka niye gese otp diye"
+      ],
+      "unseen": [
+        "ফোন দিয়া কইলো বিকাশ অফিস থেইকা, একাউন্ট বন্ধ হইয়া যাইবো। কোডটা বলার পরেই সব টাকা গায়েব",
+        "ekjon call dia bollo apnar nagad update korte hobe, pin ar code bole disi, ekhon balance zero",
+        "A caller claiming to be customer care of my mobile wallet got my verification code and PIN, then cashed everything out."
+      ]
+    },
+    {
+      "topic": "mfs_vanished",
+      "expect": [
+        "cyber-prot-24"
+      ],
+      "questions": [
+        "নগদ একাউন্ট থেকে হঠাৎ টাকা উধাও",
+        "amar nagad account theke taka kete nise ami kichu kori nai",
+        "Money disappeared from my Nagad account"
+      ],
+      "holdout": [
+        "আমার রকেট একাউন্টের টাকা কে যেন তুলে নিয়েছে",
+        "bikash e taka chilo ekhon nai, ki korbo"
+      ],
+      "unseen": [
+        "কাউকে কোনো কোড বলি নাই, ফোনও আমার কাছে, তবু সকালে দেখি রকেট থেকে সাত হাজার টাকা কাটা",
+        "amar bkash theke nije theke send money hoye gese, ami kisu kori nai, kauke pin o dei nai",
+        "My mobile banking balance dropped overnight with a transaction I never made and nobody had called me."
+      ]
+    },
+    {
+      "topic": "wrong_number",
+      "expect": [
+        "contract-72",
+        "penal-403",
+        "payment-settlement-24"
+      ],
+      "questions": [
+        "ভুল নাম্বারে বিকাশে টাকা চলে গেছে, ফেরত পাব কীভাবে?",
+        "vul number e bkash e taka pathiye diyechi",
+        "I sent money to the wrong bKash number by mistake"
+      ],
+      "holdout": [
+        "ভুল করে অন্য একজনের নগদে ৫ হাজার টাকা পাঠিয়ে ফেলেছি, সে দিচ্ছে না",
+        "bhul nambare taka send money kore felsi ferot dey na"
+      ],
+      "unseen": [
+        "একটা ডিজিট ভুল টিপে অন্য লোকের নাম্বারে পাঁচ হাজার টাকা পাঠায়া দিছি, সে এখন ফোন ধরে না",
+        "vul kore onno nogod number e taka chole gese, lokta bolse ferot dibe na",
+        "মায়ের কাছে টাকা পাঠাতে গিয়ে শেষ সংখ্যাটা ভুল হইছে, অচেনা একজনের কাছে চলে গেছে, ফেরত পাবো?"
+      ]
+    },
+    {
+      "topic": "bank_money",
+      "expect": [
+        "payment-settlement-24",
+        "cyber-prot-24"
+      ],
+      "questions": [
+        "ব্যাংক একাউন্ট থেকে আমার অজান্তে টাকা কেটে নিয়েছে",
+        "bank account theke taka gayeb hoye gese",
+        "Money was withdrawn from my bank account without my permission"
+      ],
+      "holdout": [
+        "এটিএম থেকে আমার টাকা কেউ তুলে নিয়েছে, ব্যাংক বলছে তাদের দায় নেই",
+        "amar bank theke 50 hajar taka chole gese ami tuli nai"
+      ],
+      "unseen": [
+        "পাসবই আপডেট করে দেখি আমার সঞ্চয়ী হিসাব থেকে পঞ্চাশ হাজার টাকা নাই, আমি তুলিনি, ব্যাংক বলছে চেক দিয়ে তোলা",
+        "bank account theke amar ojante taka transfer hoye gese, branch manager kono utor dicche na",
+        "I came back from abroad and my savings account is nearly empty, though I never signed any withdrawal slip."
+      ]
+    },
+    {
+      "topic": "card_fraud",
+      "expect": [
+        "payment-settlement-24",
+        "cyber-prot-24"
+      ],
+      "questions": [
+        "আমার ক্রেডিট কার্ড দিয়ে অন্য কেউ কেনাকাটা করেছে",
+        "amar card theke onno keu shopping korse",
+        "Someone used my credit card without permission"
+      ],
+      "holdout": [
+        "কার্ডের তথ্য চুরি করে বিদেশি সাইটে পেমেন্ট করেছে",
+        "debit card er taka kete nise ami kini nai kichu"
+      ],
+      "unseen": [
+        "ক্রেডিট কার্ড আমার মানিব্যাগেই আছে, অথচ বিদেশি একটা সাইটে কেনাকাটার বিল আসছে",
+        "amar debit card diye raat 3 tay ke jeno online shopping korse, sms dekhe matha kharap",
+        "ATM booth e card use korar por theke dekhi onno jayga theke amar card diye taka tola hocche, mone hoy card copy korse."
+      ]
+    },
+    {
+      "topic": "home_theft",
+      "expect": [
+        "penal-380",
+        "penal-379",
+        "penal-457",
+        "crpc-154"
+      ],
+      "questions": [
+        "আমার বাসায় চুরি হয়েছে, গহনা আর টাকা নিয়ে গেছে",
+        "basay churi hoise ki korbo",
+        "My house was burgled last night"
+      ],
+      "holdout": [
+        "রাতে ঘরে ঢুকে আলমারি ভেঙে সব নিয়ে গেছে চোর",
+        "amar motorcycle churi hoye gese"
+      ],
+      "unseen": [
+        "ঈদে গ্রামে গেছিলাম, ফিরা দেখি ঘরের তালা ভাঙা, টিভি আর আলমারির সব নিয়া গেছে",
+        "raate jokhon ghumaitesilam tokhon grill kete chor dhukse, laptop ar sonar chain nai",
+        "Someone broke in through the kitchen window while we were at work and cleared out our cupboards."
+      ]
+    },
+    {
+      "topic": "snatching",
+      "expect": [
+        "speedy-lo-*",
+        "penal-392",
+        "penal-390",
+        "penal-379"
+      ],
+      "questions": [
+        "রাস্তায় ছিনতাইকারী আমার মোবাইল নিয়ে গেছে",
+        "rickshay jawar somoy bag tan diye niye gese",
+        "I was mugged and my phone was snatched"
+      ],
+      "holdout": [
+        "ছুরি দেখিয়ে আমার মানিব্যাগ আর ফোন নিয়ে গেছে",
+        "chintaikari amar phone niye gese"
+      ],
+      "unseen": [
+        "রিকশায় যাওয়ার সময় মোটরসাইকেল থেকে দুইজন আমার ব্যাগ টান দিয়া নিয়া গেল",
+        "kalke raat e flyover er niche churi dekhaye amar manibag ar mobile niye gese 3 jon",
+        "বাসের জানালা দিয়ে হাত থেকে ফোনটা থাবা মেরে নিয়ে দৌড় দিল, মামলা করব কীভাবে?"
+      ]
+    },
+    {
+      "topic": "death_threat",
+      "expect": [
+        "penal-506",
+        "penal-503"
+      ],
+      "questions": [
+        "আমাকে মেরে ফেলার হুমকি দিচ্ছে",
+        "amake mere felbe bole humki dicche",
+        "Someone is threatening to kill me"
+      ],
+      "holdout": [
+        "পাশের গ্রামের একজন বলেছে আমাকে জানে মেরে ফেলবে",
+        "amake jane mere felar humki dise ekjon"
+      ],
+      "unseen": [
+        "পাড়ার এক লোক সামনাসামনি দা দেখায়ে বলছে তোরে জানে মাইরা ফালামু, রাতে ঘুম হয় না",
+        "amar chachato vai shobar samne bolse amake khun kore felbe, lash o pabe na keu. ami ki korte pari",
+        "A man I testified against has told people he will finish me and my family before the month ends."
+      ]
+    },
+    {
+      "topic": "phone_threat",
+      "expect": [
+        "penal-507",
+        "penal-506",
+        "telecom-69",
+        "penal-503"
+      ],
+      "questions": [
+        "অচেনা নাম্বার থেকে ফোন করে হুমকি দিচ্ছে",
+        "ocena number theke phone kore humki dey",
+        "Unknown numbers keep calling and threatening me"
+      ],
+      "holdout": [
+        "ফোনে হুমকি দিচ্ছে, নাম বলে না",
+        "phone kore bole amar pa venge dibe"
+      ],
+      "unseen": [
+        "প্রাইভেট নাম্বার থেকে কল দিয়া কয় বেশি বাড়াবাড়ি করলে খবর আছে, নিজের পরিচয় দেয় না",
+        "unknown number theke phone kore bole tor pola ke tule nibo, ami chini na kaara",
+        "I keep getting threatening calls from a hidden number telling me to watch my back."
+      ]
+    },
+    {
+      "topic": "phone_abuse",
+      "expect": [
+        "telecom-70",
+        "telecom-69",
+        "btrc-harassment-helpline-100"
+      ],
+      "questions": [
+        "বারবার ফোন করে গালাগালি করে",
+        "bar bar call diye birokto kore",
+        "Someone keeps calling me again and again at night"
+      ],
+      "holdout": [
+        "একটা নাম্বার থেকে দিনে ৫০ বার কল দেয়, বিরক্ত হয়ে গেছি",
+        "raat e phone diye baje kotha bole ek lok"
+      ],
+      "unseen": [
+        "একটা লোক দিনে পঞ্চাশবার মিসকল দেয়, ধরলে চুপ করে থাকে বা গালি দেয়, ব্লক করলে নতুন সিম থেকে দেয়",
+        "raat 2-3 ta porjonto ekta number theke non stop call ashe, dhorle nongra kotha bole. ghumate pari na",
+        "Prank callers ring my mother's phone all day and night, saying nothing or breathing heavily."
+      ]
+    },
+    {
+      "topic": "repeated_messages",
+      "expect": [
+        "telecom-70",
+        "telecom-69",
+        "cyber-prot-25",
+        "btrc-harassment-helpline-100",
+        "btrc-dnd-spam"
+      ],
+      "questions": [
+        "একজন আমাকে বারবার মেসেজ দিয়ে বিরক্ত করছে",
+        "ekjon bar bar message diye disturb kore",
+        "A man keeps sending me unwanted messages"
+      ],
+      "holdout": [
+        "ব্লক করার পরও নতুন নাম্বার থেকে মেসেজ পাঠায়",
+        "messenger e kharap msg pathay ekjon"
+      ],
+      "unseen": [
+        "হোয়াটসঅ্যাপে এক লোক বারবার লিখছে 'বন্ধুত্ব করবা?', না করার পরও থামে না, বাজে স্টিকার পাঠায়",
+        "ekta chele inbox e protidin 30-40 ta sms dey, block korle notun id theke abar lekhe",
+        "An old classmate will not stop texting me even after I told him clearly to stop."
+      ]
+    },
+    {
+      "topic": "fake_id",
+      "expect": [
+        "cyber-prot-22",
+        "cyber-prot-*",
+        "penal-419",
+        "penal-509",
+        "penal-500"
+      ],
+      "questions": [
+        "আমার নাম আর ছবি দিয়ে ফেক আইডি খুলেছে",
+        "amar chobi diye fake id khulse facebook e",
+        "Someone made a fake Facebook account with my photos"
+      ],
+      "holdout": [
+        "আমার নামে ভুয়া ফেসবুক আইডি খুলে মানুষের কাছে টাকা চাইছে",
+        "fake account khule amar name baje post dey"
+      ],
+      "unseen": [
+        "আমার নাম আর ছবি দিয়ে কে যেন আরেকটা অ্যাকাউন্ট খুলে আমার আত্মীয়দের রিকোয়েস্ট পাঠাচ্ছে",
+        "keu amar chobi diye tiktok e profile khulse ar vab dhortese oita ami",
+        "বন্ধুরা বলতেছে আমার নামে নতুন একটা আইডি থেকে তাদের কাছে টাকা ধার চাইতেছে, আমার আসল আইডি ঠিকই আছে"
+      ]
+    },
+    {
+      "topic": "fb_hacked",
+      "expect": [
+        "cyber-prot-18"
+      ],
+      "questions": [
+        "আমার ফেসবুক আইডি হ্যাক হয়েছে",
+        "amar facebook hack hoye gese",
+        "My Facebook account was hacked"
+      ],
+      "holdout": [
+        "কে যেন আমার আইডির পাসওয়ার্ড বদলে দিয়েছে, ঢুকতে পারছি না",
+        "amar whatsapp hack kore sobar kache taka chacche"
+      ],
+      "unseen": [
+        "পাসওয়ার্ড দিলে ঢুকতে পারছি না, ইমেইল আর নাম্বার কেউ বদলে ফেলেছে, আমার আসল আইডি এখন অন্যের হাতে",
+        "amar fb te login hocche na, ke jeno password change kore amar friend der kache taka chacche amar id thekei",
+        "Someone got into my own page and account, removed me as admin and is posting from it."
+      ]
+    },
+    {
+      "topic": "defamation",
+      "expect": [
+        "penal-500",
+        "penal-499"
+      ],
+      "questions": [
+        "ফেসবুকে আমার নামে মিথ্যা কথা লিখে মানহানি করছে",
+        "amar name mittha rotacche elakay",
+        "Someone is spreading lies about me on Facebook"
+      ],
+      "holdout": [
+        "প্রতিবেশী আমার চরিত্র নিয়ে সবার কাছে মিথ্যা কথা বলে বেড়াচ্ছে",
+        "fb te amar name mittha post diyeche"
+      ],
+      "unseen": [
+        "গ্রুপে পোস্ট দিয়া আমারে চোর বলতেছে, কোনো প্রমাণ নাই, এলাকায় মুখ দেখাইতে পারি না",
+        "ekjon youtube video banaye amar dokan er name mittha kotha chorascche je ami vejal bechi, customer ashe na",
+        "A former colleague is posting false stories about my character online and tagging my relatives."
+      ]
+    },
+    {
+      "topic": "verbal_abuse",
+      "expect": [
+        "penal-504",
+        "penal-509"
+      ],
+      "questions": [
+        "প্রতিবেশী আমাকে গালাগালি করে, আইনে কিছু করা যায়?",
+        "protibeshi amake gali dey protidin",
+        "My neighbour insults and abuses me every day"
+      ],
+      "holdout": [
+        "রাস্তায় সবার সামনে আমাকে অপমান করে গালি দিয়েছে",
+        "pasher basar lok ma bap tule gali dey"
+      ],
+      "unseen": [
+        "পাশের ঘরের মহিলা কল পাড়ে গেলেই আমার বাপ-মা তুলে গালাগালি করে, মান-সম্মান থাকে না",
+        "amader barir pasher lok protidin shobar samne amake nongra gali dey, gaye hat tole na kintu mukh khub kharap",
+        "The man next door shouts filthy names at my family every time we step outside."
+      ]
+    },
+    {
+      "topic": "land_grab",
+      "expect": [
+        "land-crime-7",
+        "land-crime-8",
+        "sra-9"
+      ],
+      "questions": [
+        "আমার জমি জোর করে দখল করে নিয়েছে",
+        "amar jomi jor kore dokhol korse",
+        "My neighbour forcibly occupied my land"
+      ],
+      "holdout": [
+        "প্রভাবশালী লোকজন আমাদের পৈতৃক জমি দখল করে ঘর তুলছে",
+        "amader jomite rater ondhokare ghor tule felse onno lok"
+      ],
+      "unseen": [
+        "আমাদের ধানের জমিতে প্রভাবশালী লোক জোর করে চাষ করতেছে, গেলে লাঠি নিয়া তাড়া করে",
+        "amra bidesh e thaki, ese dekhi amader faka plot e onno lok ghor tule bose ase, bole oitar malik se",
+        "দখলবাজরা রাতারাতি আমাদের পৈতৃক ভিটার একটা অংশে টিনের ঘর তুলে ফেলেছে"
+      ]
+    },
+    {
+      "topic": "boundary",
+      "expect": [
+        "land-crime-10",
+        "land-crime-7"
+      ],
+      "questions": [
+        "প্রতিবেশী আমার সীমানার ভেতরে দেয়াল তুলেছে",
+        "protibeshi amar jomir simanar vitore wall dise",
+        "My neighbour built a wall on my side of the boundary"
+      ],
+      "holdout": [
+        "পাশের জমির মালিক আইল ঠেলে আমার জমির ভেতরে ঢুকে গেছে",
+        "jomir pillar uthay fele diyeche pasher lok"
+      ],
+      "unseen": [
+        "আইলের দাগ সরায়ে পাশের জমির মালিক আমার ভিতরে দুই হাত ঢুকে গেছে",
+        "pasher bari wala simana pillar tule amader dike 3 feet sorie boshaise, ekhon ki amin dakbo?",
+        "We and the neighbouring plot owner disagree about exactly where our land ends, and he has started a fence that eats into our side."
+      ]
+    },
+    {
+      "topic": "fake_deed",
+      "expect": [
+        "land-crime-4",
+        "land-crime-5",
+        "penal-468",
+        "penal-465",
+        "sra-39"
+      ],
+      "questions": [
+        "জাল দলিল করে আমার জমি বিক্রি করে দিয়েছে",
+        "jal dolil baniye amar jomi nijer name korse",
+        "Someone forged a deed for my land"
+      ],
+      "holdout": [
+        "ভুয়া দলিল দেখিয়ে আমার বাবার জমি নিজের বলে দাবি করছে",
+        "amar shoi nokol kore dolil korse"
+      ],
+      "unseen": [
+        "আমি কোনোদিন বেচি নাই, অথচ এক লোক আমার জমির দলিল দেখাইতেছে, সই নাকি আমার",
+        "amar dadar jomi jal dolil kore ekjon nijer nam e registry dekhacche",
+        "Someone impersonated my late mother at the sub-registry and now holds papers saying she sold him our plot."
+      ]
+    },
+    {
+      "topic": "sister_share",
+      "expect": [
+        "shariat-2",
+        "sat-143b",
+        "partition-2",
+        "land-crime-7"
+      ],
+      "questions": [
+        "ভাইয়েরা আমাকে বাবার জমির ভাগ দিচ্ছে না",
+        "bhai bon ke baper jomi dey na, ki korbo",
+        "My brothers refuse to give me my share of our father's land"
+      ],
+      "holdout": [
+        "বাবা মারা গেছে, ভাইরা সব জমি নিজেরা রেখে দিয়েছে, আমি মেয়ে হিসেবে কি পাব?",
+        "amra dui bon, vaiyera bolse meyera jomi pay na"
+      ],
+      "unseen": [
+        "বাপ মরার পর ভাইয়েরা সব জমি ভোগ করতেছে, আমি মেয়ে বলে আমারে কিছুই দিব না কয়",
+        "amar ammu tar babar somporotti chaile mamara bole biye hoye gele meyera kisu pay na. eta ki thik?",
+        "We are two daughters and one son in a Muslim family; our brother wants us to sign away our inheritance from Abba."
+      ]
+    },
+    {
+      "topic": "hindu_daughter",
+      "expect": [
+        "hindu-property-3",
+        "hindu-property-2"
+      ],
+      "questions": [
+        "আমি হিন্দু মেয়ে, বাবার সম্পত্তিতে কি আমার ভাগ আছে?",
+        "hindu meye ki babar sompotti pay?",
+        "Do Hindu daughters inherit from their father in Bangladesh?"
+      ],
+      "holdout": [
+        "সনাতন ধর্মে মেয়েরা বাবার জমি পায় কি?",
+        "ami hindu, vai ache, babar jomir vag pabo?"
+      ],
+      "unseen": [
+        "আমরা সনাতন ধর্মের, বাবা মারা গেছেন, দাদারা বলে বোনেরা কিছু পায় না। সত্যি?",
+        "ami hindu poribar er meye, babar kono chele nai, amra bon ra ki barir malik hote parbo?",
+        "As a married Hindu woman, do I inherit anything from my father's estate?"
+      ]
+    },
+    {
+      "topic": "dower",
+      "expect": [
+        "mflo-10",
+        "family-court-2023-5"
+      ],
+      "questions": [
+        "স্বামী দেনমোহরের টাকা দিচ্ছে না",
+        "shami denmohor dey na ki korbo",
+        "My husband refuses to pay my dower"
+      ],
+      "holdout": [
+        "কাবিনের টাকা চাইলে স্বামী মারমুখী হয় না কিন্তু দেয়ও না",
+        "kabin er taka kivabe pabo"
+      ],
+      "unseen": [
+        "বিয়ের পাঁচ বছর হইছে, সংসার করতেছি, কিন্তু কাবিনের টাকা চাইলে স্বামী হাসে। এখন কি দাবি করতে পারি?",
+        "kabin nama te 3 lakh lekha, amra eksathe e achi kintu jamai ek takao dey nai mohorana. ami ki chaite pari",
+        "Still married and living together, but my husband says mahr is only paid if the marriage breaks. Is that right?"
+      ]
+    },
+    {
+      "topic": "dower_after_talaq",
+      "expect": [
+        "mflo-10",
+        "family-court-2023-5"
+      ],
+      "questions": [
+        "তালাক দিয়েছে কিন্তু দেনমোহরের টাকা দেয়নি",
+        "talak dise kintu mohorana dey nai",
+        "My husband divorced me without paying dower"
+      ],
+      "holdout": [
+        "ডিভোর্সের পর কাবিনের টাকা আর ইদ্দতের খরচ পাব?",
+        "divorce hoye gese kabiner taka dey na"
+      ],
+      "unseen": [
+        "তালাকের কাগজ পাঠাইছে তিন মাস, কাবিনের একটা টাকাও দেয় নাই, এখন কীভাবে আদায় করব?",
+        "divorce hoye gese amar, ex husband bole talak er por mohorana ar dite hoy na",
+        "My marriage ended last year when he divorced me, and the amount written in the kabin was never given."
+      ]
+    },
+    {
+      "topic": "maintenance",
+      "expect": [
+        "mflo-9",
+        "family-court-2023-5"
+      ],
+      "questions": [
+        "স্বামী আমাকে আর বাচ্চাকে খরচ দেয় না",
+        "shami vat kapor dey na",
+        "My husband does not pay for me and our child"
+      ],
+      "holdout": [
+        "তালাকের পর বাচ্চার খরচ বাবা দিচ্ছে না",
+        "husband bideshe thake kintu taka pathay na"
+      ],
+      "unseen": [
+        "স্বামী শহরে থাকে, ফোন ধরে কিন্তু সংসারের খরচ এক পয়সাও দেয় না, বাচ্চার স্কুলের বেতন বাকি",
+        "amar jamai amader khorposh dey na, ami babar barite bachcha niye asi, mamla kora jabe?",
+        "We are still married but he has stopped giving any money for food and our daughter's needs."
+      ]
+    },
+    {
+      "topic": "second_wife",
+      "expect": [
+        "mflo-6"
+      ],
+      "questions": [
+        "আমার স্বামী আমাকে না জানিয়ে দ্বিতীয় বিয়ে করেছে",
+        "shami amar onumoti chara abar biye korse",
+        "My husband married a second wife without my permission"
+      ],
+      "holdout": [
+        "শুনলাম স্বামী আরেকটা বিয়ে করেছে, আমি কী করতে পারি?",
+        "amar jamai lukiye arekta bou anche"
+      ],
+      "unseen": [
+        "আমারে না জানায়ে সে আরেকটা নিকাহ করছে, আমি কোনো অনুমতি দেই নাই",
+        "shunlam amar husband gopone arekta biye korse, salish council theke permission o ney nai. shasti ase?",
+        "Can a man here take another wife while the first marriage continues without her consent?"
+      ]
+    },
+    {
+      "topic": "domestic_violence",
+      "expect": [
+        "domestic-*",
+        "domestic-*",
+        "nari-shishu-11",
+        "dowry-*"
+      ],
+      "questions": [
+        "স্বামী আমাকে মারধর করে",
+        "shami amake mare",
+        "My husband beats me"
+      ],
+      "holdout": [
+        "শ্বশুরবাড়ির লোকজন আমার গায়ে হাত তোলে",
+        "jamai mod kheye eshe pitay"
+      ],
+      "unseen": [
+        "জামাই নেশা কইরা আইসা প্রায়ই পিটায়, কাইল লাঠি দিয়া মাইরা হাত ফুলায়া দিছে",
+        "amar bon ke tar bor belt diye mare, bon voye kisu bole na. amra ki korte pari?",
+        "I lock myself in the bathroom when my husband gets angry because he chokes and slaps me."
+      ]
+    },
+    {
+      "topic": "dowry",
+      "expect": [
+        "dowry-*",
+        "nari-shishu-11",
+        "domestic-*"
+      ],
+      "questions": [
+        "শ্বশুরবাড়ি থেকে যৌতুকের জন্য চাপ দিচ্ছে",
+        "joutuk er jonno chap dey shoshur bari",
+        "My in-laws are demanding dowry"
+      ],
+      "holdout": [
+        "বিয়ের পর মোটরসাইকেল আর ৩ লাখ টাকা চাইছে জামাই",
+        "joutuk na dile bap er bari pathay dibe bole"
+      ],
+      "unseen": [
+        "শাশুড়ি কয় বাপের বাড়ি থেইকা মোটরসাইকেল না আনলে এই ঘরে থাকতে দিব না",
+        "biyer somoy je furniture chaise sob disi, ekhon abar 2 lakh cash anar jonno jamai ar shoshur chap dicche",
+        "His family keeps saying my parents must give more money or gold, and taunts me daily about it."
+      ]
+    },
+    {
+      "topic": "custody",
+      "expect": [
+        "guardians-17",
+        "guardians-25",
+        "family-court-2023-5"
+      ],
+      "questions": [
+        "স্বামী আমার বাচ্চাকে নিয়ে গেছে, দেখতেও দেয় না",
+        "bacchar custody ke pabe, ma na baba?",
+        "Who gets custody of the child after divorce?"
+      ],
+      "holdout": [
+        "তালাক হলে ছোট মেয়ে কার কাছে থাকবে?",
+        "shami amar chele ke atke rakhse"
+      ],
+      "unseen": [
+        "আমাদের ছাড়াছাড়ি হয়ে গেছে, সাত বছরের ছেলেটাকে ওর বাবা নিয়া যাইতে চায়, আমি দিব না",
+        "talak er por meye ke ami ki amar kache rakhte parbo? meyer boyosh 4",
+        "My former wife won't let me even see our son. As the father what rights do I have to keep him or visit him?"
+      ]
+    },
+    {
+      "topic": "friend_loan",
+      "expect": [
+        "contract-73",
+        "limitation-*",
+        "cpc-20",
+        "gram-*",
+        "contract-10",
+        "penal-406"
+      ],
+      "questions": [
+        "বন্ধুকে টাকা ধার দিয়েছিলাম, ফেরত দিচ্ছে না",
+        "bondhu ke taka dhar disi ferot dey na",
+        "I lent money to a friend and he won't pay back"
+      ],
+      "holdout": [
+        "আত্মীয় ২ লাখ টাকা হাওলাত নিয়ে এখন অস্বীকার করছে, লিখিত কিছু নেই",
+        "pawna taka kivabe aday korbo"
+      ],
+      "unseen": [
+        "বিপদে পড়ছিল বইলা এক বন্ধুরে আশি হাজার ধার দিছিলাম, এখন দেখলেই এড়ায়া যায়, লেখাপড়া কিছু নাই",
+        "dostor biyer somoy 50k dhar disilam, 2 bochor holo ferot dey na, shudhu messenger e proof ase",
+        "My cousin borrowed money from me for a shop and now denies he ever took it."
+      ]
+    },
+    {
+      "topic": "cheque",
+      "expect": [
+        "ni-138",
+        "ni-141"
+      ],
+      "questions": [
+        "চেক ডিজঅনার হয়েছে, এখন কী করব?",
+        "check bounce hoise ki korbo",
+        "A cheque given to me bounced"
+      ],
+      "holdout": [
+        "পাওনা টাকার চেক দিয়েছিল, ব্যাংকে টাকা নেই বলে ফেরত দিয়েছে",
+        "cheque diye bank e taka rakhe nai"
+      ],
+      "unseen": [
+        "পাওনাদার হিসেবে যে চেকটা পাইছিলাম ব্যাংকে জমা দিলে বলে হিসাবে টাকা নাই",
+        "lokta amake 2 lakh er cheque dise, bank theke dishonour slip dise. koto diner moddhe notice dite hobe?",
+        "The bank returned the cheque I received with 'insufficient funds'. What is the next legal step?"
+      ]
+    },
+    {
+      "topic": "gd_refused",
+      "expect": [
+        "crpc-154",
+        "crpc-155",
+        "police-44-gd",
+        "crpc-200",
+        "crpc-156"
+      ],
+      "questions": [
+        "থানা আমার জিডি নিচ্ছে না",
+        "thana mamla nite chay na",
+        "The police refused to take my complaint"
+      ],
+      "holdout": [
+        "ওসি বলছে মামলা নেওয়া যাবে না, কোথায় যাব?",
+        "police gd nicche na, taka chay"
+      ],
+      "unseen": [
+        "থানায় গেলাম, ডিউটি অফিসার কয় এইটা লেখা যাবে না, বাড়ি যান",
+        "thana e gd korte gesilam, police nite chay na, bole age taka lagbe noito mitmat koro",
+        "Officers at the station keep sending me away and will not record my case. Who is above them?"
+      ]
+    },
+    {
+      "topic": "wages",
+      "expect": [
+        "labour-*"
+      ],
+      "questions": [
+        "মালিক তিন মাসের বেতন দিচ্ছে না",
+        "malik beton dey na 2 mash",
+        "My employer has not paid me for two months"
+      ],
+      "holdout": [
+        "গার্মেন্টস বন্ধ করে দিয়েছে, বকেয়া বেতন পাইনি",
+        "chakri chere disi kintu bokeya beton dey na"
+      ],
+      "unseen": [
+        "ফ্যাক্টরিতে তিন মাসের বেতন আর ওভারটাইম আটকায়া রাখছে, চাইলে কয় সামনের মাসে",
+        "ami ekta dokane kaj kori, malik 4 mas dhore beton dicche na, ki korbo",
+        "I resigned last month and the company has not cleared my final salary and dues for work I already did."
+      ]
+    },
+    {
+      "topic": "termination",
+      "expect": [
+        "labour-*"
+      ],
+      "questions": [
+        "হঠাৎ করে আমাকে চাকরি থেকে বের করে দিয়েছে",
+        "bina notice e chakri theke ber kore dise",
+        "I was fired without notice"
+      ],
+      "holdout": [
+        "অসুস্থ থাকায় ছাঁটাই করে দিয়েছে, কোনো টাকা দেয়নি",
+        "company amake hotat terminate korse"
+      ],
+      "unseen": [
+        "দশ বছর কাজ করলাম, আজ গেটে কার্ড নিয়া কইলো কাল থেইকা আর আসা লাগবে না, কোনো কারণ বলে নাই",
+        "office theke kono notice chara amake ber kore dise, service benefit pabo?",
+        "HR forced me to sign a resignation letter this morning and said otherwise they would sack me anyway."
+      ]
+    },
+    {
+      "topic": "eviction",
+      "expect": [
+        "rent-control-18",
+        "premises-rent-*"
+      ],
+      "questions": [
+        "বাড়িওয়ালা হঠাৎ বাসা ছাড়তে বলছে",
+        "bariwala basa charte bole ek soptaher moddhe",
+        "My landlord wants me out within a week"
+      ],
+      "holdout": [
+        "ভাড়া ঠিকমতো দিই, তবু বাড়িওয়ালা বের করে দিতে চায়",
+        "barir malik pani bondho kore dise jate chole jai"
+      ],
+      "unseen": [
+        "বাড়িওয়ালা কইছে সামনের শুক্রবারের মইধ্যে বাসা খালি করতে, নাইলে মালপত্র রাস্তায় ফালাইবো",
+        "ami vara thik moto dei, tobu bariwala pani-gas line kete dise jate basa chere dei",
+        "We came home to find the owner had put a new lock on our rented flat without any notice."
+      ]
+    },
+    {
+      "topic": "advance_refund",
+      "expect": [
+        "premises-rent-*",
+        "rent-control-*",
+        "contract-73"
+      ],
+      "questions": [
+        "বাসা ছেড়ে দিয়েছি, বাড়িওয়ালা অ্যাডভান্সের টাকা ফেরত দেয় না",
+        "bariwala advance er taka ferot dey na",
+        "Landlord won't return my advance deposit"
+      ],
+      "holdout": [
+        "বাসা ছাড়ার সময় জামানতের টাকা কেটে রেখেছে",
+        "basa charsi 2 mash, advance er 40 hajar taka dey na"
+      ],
+      "unseen": [
+        "বাসা ছাড়ছি দুই মাস, ঢোকার সময় দেওয়া পঞ্চাশ হাজার জামানত ফেরত দিতেছে না",
+        "dokan vara newar somoy je security money disilam, chere dewar por malik bole rong er khoroch e sob kete nise",
+        "I moved out leaving the flat in good condition, but the landlord is keeping my two months' deposit."
+      ]
+    },
+    {
+      "topic": "rent_increase",
+      "expect": [
+        "rent-control-7",
+        "premises-rent-*"
+      ],
+      "questions": [
+        "বাড়িওয়ালা প্রতি বছর ভাড়া বাড়ায়, এটা কি বৈধ?",
+        "bariwala hotat vara baraise",
+        "Can my landlord raise the rent every year?"
+      ],
+      "holdout": [
+        "ভাড়া ৩ হাজার টাকা বাড়িয়ে দিয়েছে, না দিলে বাসা ছাড়তে হবে",
+        "bari vara koto din por barate pare"
+      ],
+      "unseen": [
+        "ছয় মাস পরপরই ভাড়া বাড়ায়, এইভাবে কি বাড়াতে পারে? নিয়ম কী?",
+        "bariwala january theke 3000 taka vara barate chay, ain e koto porjonto barano jay?",
+        "Is there any legal limit on how much and how often a house owner can hike the monthly rent?"
+      ]
+    },
+    {
+      "topic": "wife_divorce",
+      "expect": [
+        "mflo-8",
+        "dmma-2",
+        "mmr-6"
+      ],
+      "questions": [
+        "আমি স্বামীকে তালাক দিতে চাই, কীভাবে দেব?",
+        "stri ki shami ke talak dite pare?",
+        "How can a wife divorce her husband?"
+      ],
+      "holdout": [
+        "স্বামীর সাথে আর থাকতে চাই না, ডিভোর্স নিতে চাই",
+        "ami meye, divorce dite chai kivabe"
+      ],
+      "unseen": [
+        "আমি আর এই সংসার করতে চাই না, বউ হিসেবে আমি নিজে থেকে কীভাবে ছাড়াছাড়ি নিতে পারি?",
+        "kabin er 18 number ghor e talak er power dewa ase, ami meye hoye kivabe divorce dibo?",
+        "My husband refuses to let me go. Is there any way for me, the woman, to end this marriage through court?"
+      ]
+    },
+    {
+      "topic": "talaq_procedure",
+      "expect": [
+        "mflo-7"
+      ],
+      "questions": [
+        "মুখে তিন তালাক বললে কি তালাক হয়ে যায়?",
+        "rager mathay talak bolse, talak hoise?",
+        "Is verbal talaq valid in Bangladesh?"
+      ],
+      "holdout": [
+        "স্ত্রীকে তালাক দেওয়ার নিয়ম কী?",
+        "phone e talak bolle ki talak hoy"
+      ],
+      "unseen": [
+        "রাগের মাথায় বউরে তালাক কইয়া ফেলছি, এখন কি সে আর আমার বউ না?",
+        "talak dite hole chairman er kache notice pathate hoy naki? koto din por karjokor hoy?",
+        "What are the proper steps for a man to divorce his wife so that it is legally valid?"
+      ]
+    },
+    {
+      "topic": "child_marriage",
+      "expect": [
+        "child-marriage-*"
+      ],
+      "questions": [
+        "১৫ বছরের মেয়ের বিয়ে দিচ্ছে, কীভাবে থামাব?",
+        "amar bandhobir jor kore biye dicche, boyosh 16",
+        "A 14 year old girl is being married off next door"
+      ],
+      "holdout": [
+        "আমার বয়স ১৬, বাবা মা জোর করে বিয়ে দিতে চায়",
+        "ballo bibaho bondho korte kothay call korbo"
+      ],
+      "unseen": [
+        "আমার ক্লাসের বান্ধবী ক্লাস নাইনে পড়ে, ওর আব্বা আগামী সপ্তাহে জোর করে বিয়ে দিতেছে",
+        "pasher barir meyetar boyosh 15, gopone kazi dekhe biye dicche, kothay khobor dibo?",
+        "I am 16 and my parents have fixed my wedding next month. I want to continue studying."
+      ]
+    },
+    {
+      "topic": "parents_neglect",
+      "expect": [
+        "parents-care-*"
+      ],
+      "questions": [
+        "ছেলে আমাকে খেতে দেয় না, বাড়ি থেকে বের করে দিয়েছে",
+        "sontan ma babar voron poshon dey na",
+        "My son does not look after his old parents"
+      ],
+      "holdout": [
+        "বুড়ো বাবা-মাকে ছেলেরা দেখে না, আইনে কী আছে?",
+        "chele bou amake bari theke ber kore dise, ami tar ma"
+      ],
+      "unseen": [
+        "বুড়া হইছি, দুই পোলা কেউ ভাত-ওষুধ দেয় না, একবার এই ঘর একবার ওই ঘর ঠেলে",
+        "amar boyos 72, meye chele keu dekhe na, chele bou kheyal kore na. ami ki kono ain e khoroch chaite pari?",
+        "My brothers earn well but have left our old mother alone without food or medicine money."
+      ]
+    },
+    {
+      "topic": "false_case",
+      "expect": [
+        "crpc-250",
+        "penal-211",
+        "nari-shishu-17",
+        "crpc-498",
+        "crpc-497"
+      ],
+      "questions": [
+        "আমার নামে মিথ্যা মামলা দিয়েছে",
+        "amar name mittha mamla dise ki korbo",
+        "Someone filed a false case against me"
+      ],
+      "holdout": [
+        "স্ত্রী আমার বিরুদ্ধে মিথ্যা নারী নির্যাতন মামলা করেছে",
+        "mithha mamlay fashay dise protibeshi"
+      ],
+      "unseen": [
+        "ঘটনার দিন আমি ঢাকায় ছিলাম, তবু মারামারির মামলায় আমার নাম ঢুকায়া দিছে",
+        "shotrutar jonno amar babar name ekta mittha mamla dise, jamin kivabe nibo ar era je mittha bolse tar ki hobe",
+        "I just learned I am named as an accused in a case for something I never did."
+      ]
+    },
+    {
+      "topic": "arrest",
+      "expect": [
+        "constitution-33",
+        "crpc-*"
+      ],
+      "questions": [
+        "পুলিশ কোনো কারণ ছাড়া আমার ভাইকে ধরে নিয়ে গেছে",
+        "police warrant chara dhore niye gese",
+        "Police arrested my brother without a warrant"
+      ],
+      "holdout": [
+        "রাতে সাদা পোশাকে পুলিশ এসে বাবাকে তুলে নিয়ে গেছে",
+        "police amar vai ke thanay atke rakhse 2 din"
+      ],
+      "unseen": [
+        "রাত বারোটায় সাদা পোশাকে লোক এসে আমার স্বামীকে তুলে থানায় নিয়ে গেছে, কোনো কাগজ দেখায় নাই",
+        "police amar chele ke rasta theke dhore niye gese, keno dhorse bole na. 24 ghonta par hoye gese ekhono court e tole nai",
+        "My cousin has been picked up by police and we do not know his rights or how to get him out."
+      ]
+    },
+    {
+      "topic": "overseas_broker",
+      "expect": [
+        "migrants-*"
+      ],
+      "questions": [
+        "বিদেশ পাঠানোর কথা বলে দালাল টাকা নিয়েছে",
+        "bidesh pathabe bole dalal 5 lakh taka nise",
+        "A broker took money to send me abroad and cheated me"
+      ],
+      "holdout": [
+        "সৌদি নেবে বলে টাকা নিয়ে ২ বছর ধরে ঘুরাচ্ছে",
+        "malaysia jawar jonno taka disi visa dey nai"
+      ],
+      "unseen": [
+        "সৌদি পাঠাইবো কইয়া দালাল চার লাখ নিছে, এক বছর হইয়া গেল ভিসাও নাই টাকাও নাই",
+        "malaysia jawar jonno agency ke taka disi, pore dekhi visa ta bhua, airport theke ferot asche",
+        "My brother was sent to the Gulf on promise of a good job, but there is no job and the recruiter here ignores us."
+      ]
+    },
+    {
+      "topic": "rape",
+      "expect": [
+        "nari-shishu-9",
+        "nari-shishu-9*",
+        "nari-shishu-*"
+      ],
+      "questions": [
+        "আমাকে ধর্ষণ করা হয়েছে, এখন কী করব?",
+        "amar bon ke dhorshon korse",
+        "I was raped. What should I do?"
+      ],
+      "holdout": [
+        "বিয়ের কথা বলে সম্পর্ক করে এখন বিয়ে করছে না",
+        "ekta chele jor kore amar sathe kharap kaj korse"
+      ],
+      "unseen": [
+        "আমার সম্মতি ছাড়া একজন পরিচিত লোক জোর করে আমার সাথে শারীরিক সম্পর্ক করেছে, আমি প্রাপ্তবয়স্ক, কোথায় যাব?",
+        "biyer kotha diye na, sorasori jor kore amar sathe kharap kaj korse kalke raate. amar boyosh 24. medical test kothay korbo?",
+        "My adult sister was forced into sex by a man against her will last night. What should we do first to protect the evidence?"
+      ]
+    },
+    {
+      "topic": "beating",
+      "expect": [
+        "penal-323",
+        "penal-325",
+        "penal-319",
+        "penal-324",
+        "penal-351",
+        "penal-352"
+      ],
+      "questions": [
+        "প্রতিবেশী আমাকে মেরেছে",
+        "protibeshi amake mere rokto ber kore dise",
+        "My neighbour hit me and I am injured"
+      ],
+      "holdout": [
+        "ঝগড়ার সময় লাঠি দিয়ে মাথায় মেরেছে",
+        "amake 3 jon mile mardhor korse"
+      ],
+      "unseen": [
+        "জমির পানি নিয়া ঝগড়ায় পাশের বাড়ির লোক লাঠি দিয়া আমার মাথা ফাটায়া দিছে, পাঁচটা সেলাই",
+        "bazar e ek lok amake ghushi mere dat venge dise, hospital er kagoj ase. ki mamla korbo?",
+        "Three men from our area attacked my father with rods and he is now admitted with a broken arm."
+      ]
+    },
+    {
+      "topic": "road_accident",
+      "expect": [
+        "road-*"
+      ],
+      "questions": [
+        "বাস ধাক্কা দিয়েছে, পা ভেঙে গেছে, ক্ষতিপূরণ পাব?",
+        "truck chapa diye amar vai mara gese",
+        "I was hit by a car, can I get compensation?"
+      ],
+      "holdout": [
+        "বাইক এক্সিডেন্টে আহত হয়েছি, গাড়ির চালক পালিয়েছে",
+        "bus er dhakkay amar baba mara gese"
+      ],
+      "unseen": [
+        "বেপরোয়া বাসের ধাক্কায় আমার ভাইয়ের পা ভাঙছে, বাস মালিক কি খরচ দিবে না?",
+        "truck er niche pore amar abba mara gesen, amra ki khotipuron pabo?",
+        "A speeding motorcycle knocked me down at the zebra crossing and the rider fled."
+      ]
+    },
+    {
+      "topic": "wrong_treatment",
+      "expect": [
+        "bmdc-*",
+        "consumer-53",
+        "consumer-52",
+        "penal-304a"
+      ],
+      "questions": [
+        "ভুল চিকিৎসায় আমার বাবা মারা গেছে",
+        "doctor vul operation korse",
+        "The doctor gave wrong treatment to my mother"
+      ],
+      "holdout": [
+        "ক্লিনিকে ভুল ইনজেকশন দেওয়ায় বাচ্চার অবস্থা খারাপ",
+        "hospital er oboheláy rogi mara gese"
+      ],
+      "unseen": [
+        "অপারেশনের সময় পেটের ভিতরে গজ রাইখা সেলাই করছে, এখন রোগীর অবস্থা খারাপ",
+        "hospital er obohelay amar bachcha mara gese, nurse vul injection dise. kothay obhijog korbo",
+        "A clinic operated on the wrong side of my uncle's body. Can we take action against the surgeon?"
+      ]
+    },
+    {
+      "topic": "debt_harassment",
+      "expect": [
+        "money-lenders-1940-41",
+        "mra-*",
+        "penal-506",
+        "cyber-prot-25",
+        "penal-503",
+        "telecom-69"
+      ],
+      "questions": [
+        "কিস্তি দিতে না পারায় এনজিওর লোক বাসায় এসে অপমান করে",
+        "loan app er lok amar contact e phone kore gali dey",
+        "A loan app is harassing my contacts because I missed a payment"
+      ],
+      "holdout": [
+        "সমিতির লোক কিস্তির জন্য ঘরের জিনিস নিয়ে যেতে চায়",
+        "pawnadar protidin basay eshe humki dey"
+      ],
+      "unseen": [
+        "অ্যাপ থেকে তিন হাজার নিছিলাম, কিস্তি দেরি হওয়ায় আমার কন্টাক্টের সবাইরে ফোন দিয়া চোর বলতেছে",
+        "online loan app amar gallery ar contact access niye ekhon office er boss ke o msg dicche kisti bakir jonno",
+        "Recovery agents keep humiliating me in front of neighbours and ringing my relatives over one late instalment."
+      ]
+    },
+    {
+      "topic": "loan_shark",
+      "expect": [
+        "money-lenders-1940-30",
+        "money-lenders-1940-41"
+      ],
+      "questions": [
+        "সুদের উপর টাকা নিয়েছিলাম, আসলের চেয়ে বেশি সুদ দিয়েছি তবু ছাড়ে না",
+        "sude taka niyechi 50 hajar, ekhon 3 lakh chay",
+        "A private money lender is charging me huge interest"
+      ],
+      "holdout": [
+        "দাদন ব্যবসায়ী চড়া সুদ নিচ্ছে, কী করব?",
+        "mohajon er shud dite dite shesh hoye gelam"
+      ],
+      "unseen": [
+        "গ্রামের মহাজন থেইকা বিশ হাজার নিছিলাম, সুদে-আসলে এখন লাখ টাকা চায়, ফাঁকা স্ট্যাম্পে টিপ রাখছে",
+        "sud e taka nisilam mashe 10 percent, asol er 3 gun disi tobu shesh hoy na",
+        "A man lends without any licence at crushing monthly rates and holds my blank signed cheque as security."
+      ]
+    },
+    {
+      "topic": "extortion",
+      "expect": [
+        "penal-384",
+        "penal-385",
+        "penal-383",
+        "speedy-lo-*"
+      ],
+      "questions": [
+        "এলাকার লোক আমার দোকানে চাঁদা চাইছে",
+        "chada na dile dokan bondho kore dibe bole",
+        "Local thugs demand money to let me run my shop"
+      ],
+      "holdout": [
+        "বাড়ি বানাচ্ছি, মাস্তানরা এসে টাকা চাইছে",
+        "chadabaji korteche elakar neta"
+      ],
+      "unseen": [
+        "মার্কেটের কয়েকটা ছেলে প্রতি মাসে চাঁদা চায়, না দিলে দোকানে তালা দিবে কয়",
+        "notun bari bananor kaj dhorsi, elakar boro vai ra ese 2 lakh chacche noile kaj korte dibe na",
+        "A gang collects a weekly 'fee' from all the vendors on our road and smashed my cart when I refused."
+      ]
+    },
+    {
+      "topic": "path_blocked",
+      "expect": [
+        "easement-*",
+        "penal-341",
+        "land-crime-*"
+      ],
+      "questions": [
+        "প্রতিবেশী আমার বাড়ির রাস্তা বন্ধ করে দিয়েছে",
+        "amar barir jawar rasta bondho kore dise",
+        "My neighbour blocked the path to my house"
+      ],
+      "holdout": [
+        "৩০ বছর ধরে চলাচলের রাস্তায় বেড়া দিয়ে দিয়েছে",
+        "rasta dey na basha theke ber hoite pari na"
+      ],
+      "unseen": [
+        "বাড়ি থেকে বের হওয়ার একমাত্র রাস্তায় পাশের লোক বেড়া দিয়া দিছে, এখন যাতায়াত বন্ধ",
+        "40 bochor dhore je goli diye choltam, oi jomir malik sekhane gate laga e tala dise",
+        "We cannot get our vehicle or even walk out because the only access lane to our home has been closed off."
+      ]
+    },
+    {
+      "topic": "noise",
+      "expect": [
+        "env-*",
+        "penal-268",
+        "penal-290"
+      ],
+      "questions": [
+        "পাশের বাসায় রাতভর জোরে গান বাজায়",
+        "rat e uchu shobde mike bajay",
+        "My neighbour plays loud music all night"
+      ],
+      "holdout": [
+        "নির্মাণ কাজের শব্দে রাতে ঘুমাতে পারি না",
+        "pasher community center e onek shobdo hoy raat e"
+      ],
+      "unseen": [
+        "পাশের কারখানার মেশিনের শব্দে রাতে কেউ ঘুমাইতে পারি না, বাচ্চার পড়াশোনা নষ্ট",
+        "samner barite roj raat 1 ta porjonto sound box bajay, porikkha cholche, bolle jhogra kore",
+        "A community hall beside us blasts loudspeakers past midnight and my heart patient mother suffers."
+      ]
+    },
+    {
+      "topic": "missing_person",
+      "expect": [
+        "police-44-gd",
+        "crpc-154",
+        "penal-363"
+      ],
+      "questions": [
+        "আমার ছেলে নিখোঁজ, খুঁজে পাচ্ছি না",
+        "amar bon kal theke nikhoj",
+        "My brother has been missing since yesterday"
+      ],
+      "holdout": [
+        "বাবা সকালে বের হয়েছে আর ফেরেনি, ফোন বন্ধ",
+        "amar meye ke khuje pacchi na"
+      ],
+      "unseen": [
+        "আব্বা সকালে বাজারে গেছিলেন, তিন দিন হইল আর ফিরেন নাই, ফোনও বন্ধ",
+        "amar choto vai kal school theke ar basay ashe nai, shob jaygay khujsi",
+        "My wife's elderly father, who forgets things, walked out yesterday and nobody has seen him since."
+      ]
+    },
+    {
+      "topic": "lost_item",
+      "expect": [
+        "police-44-gd",
+        "nid-*",
+        "crpc-155"
+      ],
+      "questions": [
+        "আমার জাতীয় পরিচয়পত্র হারিয়ে গেছে",
+        "mobile hariye gese ki korbo",
+        "I lost my phone"
+      ],
+      "holdout": [
+        "বাসে আমার সার্টিফিকেটের ফাইল ফেলে এসেছি, পাইনি",
+        "nid card harai felsi"
+      ],
+      "unseen": [
+        "বাসে ভুলে আমার সার্টিফিকেটের ফাইল ফেলে নেমে গেছি, এখন কী করা লাগবে?",
+        "amar NID card ta kothay jeno poreye gese, gd kora lagbe?",
+        "My passport slipped out of my pocket somewhere in the market and I can't trace it."
+      ]
+    },
+    {
+      "topic": "partner_cheat",
+      "expect": [
+        "penal-406",
+        "penal-420",
+        "penal-405",
+        "partner-*",
+        "contract-73"
+      ],
+      "questions": [
+        "ব্যবসার পার্টনার আমার টাকা মেরে দিয়েছে",
+        "business partner taka niye palaise",
+        "My business partner took all the money"
+      ],
+      "holdout": [
+        "শেয়ারে ব্যবসা করতাম, পার্টনার হিসাব দেয় না",
+        "partner amar 5 lakh taka mere dise"
+      ],
+      "unseen": [
+        "দুজনে মিলে দোকান দিছিলাম, হিসাব চাইলে পার্টনার কয় লস হইছে, আসলে সব টাকা সরাইছে",
+        "business e amra 3 jon share e chilam, ekjon company account theke sob tule niye vagse",
+        "My co-owner in our small firm has been quietly diverting sales money to himself."
+      ]
+    },
+    {
+      "topic": "runaway_wife",
+      "expect": [
+        "mflo-7",
+        "mflo-8",
+        "penal-498",
+        "penal-494",
+        "mmr-6"
+      ],
+      "questions": [
+        "আমার স্ত্রী অন্য লোকের সাথে চলে গেছে",
+        "bou onno cheler sathe palaise",
+        "My wife left me and is living with another man"
+      ],
+      "holdout": [
+        "স্ত্রী পরকীয়া করে, আমি কী করতে পারি?",
+        "amar bou porokia kore dhora khaise"
+      ],
+      "unseen": [
+        "আমার স্ত্রী বাচ্চা রেখে অন্য এক লোকের সাথে চলে গেছে, তালাকও হয় নাই, তারা একসাথে থাকে",
+        "bou porokiya kore arek jon er ghore giye uthse, amar gold o niye gese. ami ki mamla korte pari?",
+        "My wife moved in with another man while we are still legally married. What can a husband do?"
+      ]
+    },
+    {
+      "topic": "husband_absent",
+      "expect": [
+        "dmma-2",
+        "mflo-9"
+      ],
+      "questions": [
+        "স্বামী ৪ বছর ধরে নিখোঁজ, আমি কি আবার বিয়ে করতে পারব?",
+        "shami 3 bochor dhore khoj ney na",
+        "My husband abandoned me years ago"
+      ],
+      "holdout": [
+        "স্বামী বিদেশে গিয়ে ৫ বছর যোগাযোগ করে না",
+        "jamai chole gese 2 bochor kono khoj nai"
+      ],
+      "unseen": [
+        "স্বামী সাত বছর ধইরা নিরুদ্দেশ, কোনো খবর নাই, আমি কি আবার বিয়ে করতে পারব?",
+        "biyer 1 bochor por amar jamai chole gese, 5 bochor kono jogajog nai. ei biye theke mukti pabo kivabe",
+        "He went away long ago, never contacted me again, and I am stuck being his wife on paper."
+      ]
+    },
+    {
+      "topic": "love_marriage",
+      "expect": [
+        "child-marriage-*",
+        "penal-506",
+        "penal-503",
+        "constitution-*",
+        "mmr-*",
+        "crpc-107",
+        "nari-shishu-7"
+      ],
+      "questions": [
+        "পালিয়ে বিয়ে করেছি, মেয়ের পরিবার হুমকি দিচ্ছে",
+        "nijera biye korsi ekhon family mere felbe bole",
+        "We married against our families' wishes and they threaten us"
+      ],
+      "holdout": [
+        "প্রেম করে বিয়ে করেছি, মেয়ের বাবা অপহরণের মামলা দেবে বলছে",
+        "court marriage korsi, meyer vai ra humki dey"
+      ],
+      "unseen": [
+        "দুজনেই প্রাপ্তবয়স্ক, নিজেরা কাজী অফিসে বিয়ে করছি, এখন বউয়ের ভাইয়েরা খুঁজতেছে মারার জন্য",
+        "amra court marriage korsi family chara, meyer baba amar name opohoron mamla dibe bolse",
+        "We eloped and married; her parents are threatening us and want to drag her back home."
+      ]
+    },
+    {
+      "topic": "gambling",
+      "expect": [
+        "gambling-*",
+        "cyber-prot-20"
+      ],
+      "questions": [
+        "অনলাইন জুয়ায় সব টাকা হারিয়েছি",
+        "online betting korle ki jail hoy",
+        "Is online betting illegal in Bangladesh?"
+      ],
+      "holdout": [
+        "আমার ভাই ওয়ান এক্স বেটে আসক্ত, আইনে কী আছে?",
+        "juar app e taka harai felsi"
+      ],
+      "unseen": [
+        "ক্রিকেট বেটিং অ্যাপে জমানো টাকা সব শেষ, ধারও করছি, টাকা কি ফেরত পাওয়া যাবে?",
+        "online casino khelte khelte 3 lakh shesh, ekhon ar chere thakte partesi na. amar ki kono shasti hobe?",
+        "My younger brother keeps pouring his salary into betting sites and has lost everything."
+      ]
+    },
+    {
+      "topic": "orphan_grandchild",
+      "expect": [
+        "mflo-4"
+      ],
+      "questions": [
+        "দাদার আগে বাবা মারা গেছে, আমি কি দাদার সম্পত্তি পাব?",
+        "baba dadar age mara gese, dadar jomi pabo?",
+        "My father died before my grandfather. Do I inherit?"
+      ],
+      "holdout": [
+        "চাচারা বলছে বাবা আগে মারা গেছে তাই আমরা কিছু পাব না",
+        "nana er age ma mara gese, nanar sompotti pabo ki"
+      ],
+      "unseen": [
+        "আব্বা দাদার আগে মারা গেছেন, চাচারা বলে আমি দাদার জমির কিছুই পাব না",
+        "amar ma dadi/nanir age mara gesen, ekhon nanir somporotti te amar kono hok ase?",
+        "If a son dies while his father is still alive, do the son's children get his share of the grandfather's property?"
+      ]
+    },
+    {
+      "topic": "widow_out",
+      "expect": [
+        "shariat-2",
+        "mflo-10",
+        "hindu-property-3",
+        "domestic-*",
+        "sat-143b",
+        "land-crime-7"
+      ],
+      "questions": [
+        "স্বামী মারা যাওয়ার পর শ্বশুরবাড়ি আমাকে বের করে দিয়েছে",
+        "shami mara gese, shoshur bari kono vag dey na",
+        "My husband died and his family threw me out"
+      ],
+      "holdout": [
+        "বিধবা হওয়ার পর দেবররা স্বামীর জমির ভাগ দিচ্ছে না",
+        "amar shami mara gese, tar jomite amar vag ache?"
+      ],
+      "unseen": [
+        "স্বামী মরার চল্লিশ দিনও যায় নাই, শ্বশুরবাড়ির লোক আমারে বাচ্চাসহ ঘর থেকে বের করে দিছে",
+        "amar jamai accident e mara jawar por dewor ra bole ei barite tomar ar kisu nai, chole jao",
+        "Since my husband passed away his brothers have locked me out of our room and kept all his things."
+      ]
+    },
+    {
+      "topic": "heba_one_son",
+      "expect": [
+        "property-123",
+        "shariat-2",
+        "registration-17*",
+        "sra-39",
+        "property-122"
+      ],
+      "questions": [
+        "বাবা সব জমি এক ছেলেকে লিখে দিয়েছে",
+        "baba shudhu boro chele ke heba kore dise",
+        "My father gifted all his land to one son"
+      ],
+      "holdout": [
+        "মা অসুস্থ থাকতে ভাই জমি হেবা করে নিয়েছে",
+        "baba beche thakte sob sompotti vai er name likhe dise"
+      ],
+      "unseen": [
+        "আব্বা বাঁইচা থাকতেই সব সম্পত্তি ছোট ভাইরে হেবা কইরা দিছে, বাকি সন্তানরা কিছু করতে পারব?",
+        "baba tar sob jomi boro chele ke dan kore dise, amra baki vai bon ki bad porlam?",
+        "Our father, still alive, registered a gift of his entire property to a single child. Can the rest of us challenge it?"
+      ]
+    },
+    {
+      "topic": "nominee",
+      "expect": [
+        "bank-103",
+        "succession-*",
+        "shariat-2"
+      ],
+      "questions": [
+        "নমিনি কি একা সব টাকা পাবে?",
+        "nominee chara onno warish ki bank er taka pabe",
+        "Does the nominee get all the bank money after death?"
+      ],
+      "holdout": [
+        "বাবার একাউন্টে ভাই নমিনি, আমরা কি ভাগ পাব না?",
+        "shami mara gese, bank er taka kivabe tulbo"
+      ],
+      "unseen": [
+        "বাবার ডিপিএসে নমিনি শুধু বড় আপা, সে বলে পুরা টাকা তার। আমরা কি ভাগ পাব না?",
+        "sonchoypotro te ma nominee, baba mara gese, chele meyera ki oi takar share pabe?",
+        "My late husband named his brother as nominee on the account. Does that make the money the brother's own?"
+      ]
+    },
+    {
+      "topic": "khatian_error",
+      "expect": [
+        "sat-145a",
+        "sat-143*",
+        "sat-*"
+      ],
+      "questions": [
+        "খতিয়ানে আমার নামের বদলে অন্যের নাম উঠেছে",
+        "bs record e vul name asche",
+        "My land record has the wrong name"
+      ],
+      "holdout": [
+        "রেকর্ডে জমির পরিমাণ কম দেখাচ্ছে, সংশোধন কীভাবে?",
+        "khotiyan e onno loker nam uthe gese"
+      ],
+      "unseen": [
+        "পর্চায় আমার দাদার নামের জায়গায় অন্য লোকের নাম উঠে গেছে, ঠিক করব কেমনে?",
+        "BS khatian e amar babar nam er banan vul ar jomir poriman o kom lekha, shongshodhon korte ki lagbe",
+        "The survey record shows a stranger as owner of the plot our family has always held."
+      ]
+    },
+    {
+      "topic": "mutation",
+      "expect": [
+        "sat-143*"
+      ],
+      "questions": [
+        "নামজারি করতে কী কী লাগে?",
+        "jomir namjari kivabe korbo",
+        "How do I do mutation of land I bought?"
+      ],
+      "holdout": [
+        "জমি কিনেছি কিন্তু এখনো আমার নামে খারিজ হয়নি",
+        "mutation er jonno kothay jabo"
+      ],
+      "unseen": [
+        "জমি কিনে রেজিস্ট্রি করলাম, এখন নিজের নামে খারিজ করাতে হলে কোথায় যাব, খরচ কত?",
+        "land office e namjari application online e kivabe kore? koto din lage",
+        "After inheriting land, how do I get a separate holding opened in my own name at the AC Land office?"
+      ]
+    },
+    {
+      "topic": "seller_possession",
+      "expect": [
+        "land-crime-9",
+        "sra-12",
+        "sra-8"
+      ],
+      "questions": [
+        "জমির পুরো টাকা দিয়েছি কিন্তু দখল দিচ্ছে না",
+        "jomi kinsi dokhol dey na",
+        "I paid in full for land but the seller won't hand it over"
+      ],
+      "holdout": [
+        "দলিল হয়ে গেছে তবু বিক্রেতা জমি ছাড়ছে না",
+        "jomir dam disi, registry kore dey na"
+      ],
+      "unseen": [
+        "দলিল রেজিস্ট্রি হয়ে গেছে, পুরো দাম দিছি, অথচ আগের মালিক জমি ছাড়তেছে না",
+        "jomi registry kore nisi 1 bochor age, seller ekhono okhane chash kortese, dokhol dicche na",
+        "I have the registered sale deed, yet the man who sold to me refuses to vacate the plot."
+      ]
+    },
+    {
+      "topic": "baina",
+      "expect": [
+        "sra-21a",
+        "property-54a",
+        "registration-17",
+        "sra-12"
+      ],
+      "questions": [
+        "বায়না করেছি কিন্তু রেজিস্ট্রি করিনি, এখন জমি দিচ্ছে না",
+        "bayna er taka diye jomi pacchi na",
+        "Seller took advance for land and refuses to register it"
+      ],
+      "holdout": [
+        "বায়নার টাকা নিয়ে অন্যের কাছে জমি বিক্রি করে দিয়েছে",
+        "baina dolil registry na korle ki hobe"
+      ],
+      "unseen": [
+        "বায়নানামা করে পাঁচ লাখ দিছি, এখন মালিক দলিল করে দিতে গড়িমসি করে, অন্য জায়গায় বেশি দামে বেচতে চায়",
+        "bayna korsi jomir, baki taka niye ready, kintu malik sub registry office e ashe na",
+        "We have a written agreement and paid part of the price; the owner now won't execute the final deed."
+      ]
+    },
+    {
+      "topic": "flat_delay",
+      "expect": [
+        "real-estate-*"
+      ],
+      "questions": [
+        "ডেভেলপার সময়মতো ফ্ল্যাট বুঝিয়ে দিচ্ছে না",
+        "developer flat dey na 3 bochor",
+        "The developer has not handed over my flat"
+      ],
+      "holdout": [
+        "ফ্ল্যাটের কিস্তি দিয়েছি, কোম্পানি কাজ বন্ধ রেখেছে",
+        "flat book korsilam taka ferot dey na"
+      ],
+      "unseen": [
+        "ডেভেলপার কোম্পানিকে কিস্তিতে সব দিলাম, তিন বছর আগে ফ্ল্যাট পাওয়ার কথা, এখনো ছাদই হয় নাই",
+        "real estate company flat er handover date bar bar pichacche, taka niye boshe ase",
+        "Our land was given to a builder for joint construction and years later we still have not received our units."
+      ]
+    },
+    {
+      "topic": "maternity",
+      "expect": [
+        "labour-*"
+      ],
+      "questions": [
+        "মাতৃত্বকালীন ছুটি কত দিন পাব?",
+        "pregnant bole chakri theke bad dise",
+        "How long is maternity leave in Bangladesh?"
+      ],
+      "holdout": [
+        "গর্ভবতী হওয়ার পর অফিস ছুটি দিচ্ছে না",
+        "maternity chuti te beton dibe ki"
+      ],
+      "unseen": [
+        "আমি প্রেগন্যান্ট, বাচ্চা হওয়ার সময় অফিস থেকে কয় মাস ছুটি আর বেতন পাব?",
+        "private company te chakri kori, delivery er chuti chaile bole beton chara nite hobe. eta thik?",
+        "Can my employer refuse paid leave around childbirth because I joined only recently?"
+      ]
+    },
+    {
+      "topic": "overcharge",
+      "expect": [
+        "consumer-40",
+        "consumer-38",
+        "consumer-39",
+        "consumer-76"
+      ],
+      "questions": [
+        "দোকানে গায়ের দামের চেয়ে বেশি নিচ্ছে",
+        "dokandar MRP theke beshi dam nise",
+        "A shop charged me more than the printed price"
+      ],
+      "holdout": [
+        "হোটেলে পানির বোতল ২০ টাকার জায়গায় ৪০ টাকা নিয়েছে",
+        "osudher dam beshi rakhse dokan"
+      ],
+      "unseen": [
+        "দোকানদার পানির বোতলের গায়ে লেখা দামের চেয়ে দশ টাকা বেশি রাখছে, অভিযোগ কই দিব?",
+        "restaurant na, super shop e MRP 120 er jinish 150 nise, receipt ase amar kase",
+        "The kiosk at the bus terminal sells soft drinks above the MRP and laughs when questioned."
+      ]
+    },
+    {
+      "topic": "expired",
+      "expect": [
+        "consumer-51",
+        "consumer-41",
+        "consumer-42",
+        "food-safety-*",
+        "drugs-*",
+        "food-*"
+      ],
+      "questions": [
+        "মেয়াদোত্তীর্ণ ওষুধ বিক্রি করেছে",
+        "dokan theke date expire khabar dise",
+        "A pharmacy sold me expired medicine"
+      ],
+      "holdout": [
+        "সুপারশপ থেকে মেয়াদ শেষ হওয়া দুধ কিনেছি",
+        "vejal khabar kheye osustho hoye gesi"
+      ],
+      "unseen": [
+        "বাচ্চার জন্য গুঁড়া দুধ কিনে বাসায় আইসা দেখি মেয়াদ শেষ হইছে চার মাস আগে",
+        "pharmacy theke je syrup dise tar date par hoye gese, khawar por dekhlam",
+        "The grocery sold me packaged biscuits well past the use-by date and refuses to take them back."
+      ]
+    },
+    {
+      "topic": "adulteration_restaurant",
+      "expect": [
+        "consumer-*",
+        "food-*"
+      ],
+      "questions": [
+        "রেস্টুরেন্টের খাবার খেয়ে ফুড পয়জনিং হয়েছে",
+        "restaurant er khabare telapoka chilo",
+        "I got food poisoning from a restaurant"
+      ],
+      "holdout": [
+        "হোটেলের পচা খাবার খেয়ে পরিবারের সবাই অসুস্থ"
+      ],
+      "unseen": [
+        "হোটেলের বিরিয়ানি খাইয়া পুরা পরিবার হাসপাতালে, খাবারটা পচা গন্ধ ছিল",
+        "ekta khabar er dokan e tehari te more jawa telapoka paisi, kothay complain korbo",
+        "An eatery near my office serves stale meat; two of us were badly sick after lunch there."
+      ]
+    },
+    {
+      "topic": "hindu_wife",
+      "expect": [
+        "hindu-separate-1946-2"
+      ],
+      "questions": [
+        "আমি হিন্দু, স্বামী আরেকটা বিয়ে করেছে, আমার কী করার আছে?",
+        "hindu stri ki shami theke alada thakte pare, khoroch pabe?",
+        "I am a Hindu wife and my husband abandoned me. Can I claim maintenance?"
+      ],
+      "holdout": [
+        "হিন্দু মেয়েরা কি ডিভোর্স নিতে পারে?",
+        "ami hindu, shami khub nirjaton kore, alada thakte chai"
+      ],
+      "unseen": [
+        "আমি হিন্দু বিবাহিত নারী, স্বামী আরেকজনকে নিয়ে থাকে, আমার ভরণপোষণ দেয় না। আইনে কী আছে?",
+        "amra hindu, amar bor amake tariye dise, divorce to nai amader, khoroch pabo ki?",
+        "Married under Hindu rites; my husband left me with nothing. Can a court make him support me while I live separately?"
+      ]
+    },
+    {
+      "topic": "found_item",
+      "expect": [
+        "penal-403"
+      ],
+      "questions": [
+        "রাস্তায় একটা মোবাইল কুড়িয়ে পেয়েছি, কী করব?",
+        "manibag kuriye paisi, rakhle ki oporadh?",
+        "Is it a crime to keep money I found?"
+      ],
+      "holdout": [
+        "কুড়িয়ে পাওয়া টাকা রেখে দিলে কি শাস্তি হয়?"
+      ],
+      "unseen": [
+        "রাস্তায় একটা ব্যাগে অনেক টাকা পাইছি, মালিক কে জানি না, রাখলে কি অপরাধ হবে?",
+        "cng te ekta dami phone pore pailam, rekhe dile ki kono somossa hobe?",
+        "A gold ring was lying outside my gate. What am I legally supposed to do with it?"
+      ]
+    }
+  ],
+  "none": [
+    "পাসপোর্টে জন্ম তারিখ ভুল আসছে, সংশোধন করতে কী লাগবে?",
+    "trade license korte koto taka lage city corporation e?",
+    "How do I register a private limited company in Bangladesh?",
+    "ভোটার আইডি কার্ডে বাবার নামের বানান ঠিক করব কীভাবে?",
+    "income tax return na dile ki jorimana hobe?",
+    "What documents do I need for a driving licence?",
+    "জন্ম নিবন্ধন অনলাইনে করার নিয়ম কী?",
+    "ami bike er registration transfer korte chai, ki ki lagbe",
+    "Police clearance certificate kivabe pabo for going abroad?",
+    "আমি একটা এনজিও খুলতে চাই, কোথায় নিবন্ধন করতে হয়?",
+    "trademark register korte chai amar brand er logo, process ta ki",
+    "Can a foreigner buy shares in a Bangladeshi company?",
+    "মুসলিম বিয়ে রেজিস্ট্রি করতে কাজীকে কত ফি দিতে হয়?",
+    "দত্তক নিতে চাই একটা বাচ্চা, আইনি উপায় আছে কি?",
+    "ami morar por amar jomi kake dibo seta likhe rakhte chai, will kivabe kore?",
+    "What is the minimum age to vote in national elections?",
+    "বিশ্ববিদ্যালয়ে র‍্যাগিং হচ্ছে হোস্টেলে, সিনিয়ররা সারারাত দাঁড় করায়ে রাখে",
+    "porikkhay question out hoyeche, ke ba kara korse jani. ki korbo",
+    "The traffic sergeant fined me for no helmet though I was wearing one. How do I contest it?",
+    "বিদ্যুৎ বিল অস্বাভাবিক বেশি আসছে, মিটার রিডিং না দেখেই বিল করে",
+    "gas line er jonno office e ghush chacche, dudok e kivabe complain kori?",
+    "My passport application has been stuck at verification for four months.",
+    "পেনশনের ফাইল অফিসে আটকে আছে দুই বছর, কেউ কিছু বলে না",
+    "bima company amar claim er taka dicche na, policy mature hoise 6 mas age",
+    "How can I file a right to information request to a government office?",
+    "রাস্তার কুকুর মেরে ফেলছে পাড়ার লোক, এটা কি আইনত অপরাধ?",
+    "amader elakay nodi theke obaidh vabe balu tultese, kake janabo?",
+    "A factory is dumping chemical waste into the canal behind our village.",
+    "গাছ কাটতে কি বন বিভাগের অনুমতি লাগে?",
+    "school amar chele ke result dicche na tuition fee er karone",
+    "Can I change my surname after marriage on official documents?",
+    "সরকারি আইন সহায়তা বা ফ্রি উকিল কীভাবে পাওয়া যায়?",
+    "ukil er fee koto hote pare ekta civil case e?",
+    "What is the difference between a GD and an FIR?",
+    "বিদেশ থেকে সোনা আনলে কতটুকু শুল্ক ছাড়া আনা যায়?",
+    "freelancing er taka dollar e anle tax dite hobe?",
+    "My visa for Canada was refused. Can I appeal?",
+    "ড্রোন উড়াতে কি অনুমতি লাগে?",
+    "amar kachuri pana... na mane pukur e bish diye ke jeno sob mach mere felse",
+    "Someone poisoned my pet cat. Is there any law for that?",
+    "মসজিদ কমিটির টাকার হিসাব চাইলে দেয় না, ওয়াকফ সম্পত্তি নিয়ে কোথায় যাব?",
+    "somobay somiti register korte ki korte hoy",
+    "I want to publish a book. How do I protect my copyright?",
+    "রক্তদান করতে কি কোনো আইনি বাধা আছে?",
+    "election e amar vot onno keu diye dise",
+    "মুক্তিযোদ্ধা ভাতার জন্য আবেদন কোথায় করতে হয়?",
+    "boyoshko vata pete ki ki kagoj lage, amar dadi r jonno",
+    "How long does it take to get a company tax identification number?",
+    "হ্যালো, কেউ আছেন?",
+    "thank you so much, onek upokar holo",
+    "আজকে ঢাকার আবহাওয়া কেমন?",
+    "tumi ki manush naki robot?",
+    "Can you give me a good recipe for chicken curry?",
+    "ইংরেজিতে একটা ছুটির দরখাস্ত লিখে দাও",
+    "match er score koto akhon?",
+    "Which mobile phone is best under 15000 taka?",
+    "মন খুব খারাপ, কিছু ভালো লাগে না",
+    "HSC result kobe dibe?",
+    "What is 18 percent of 4500?",
+    "good morning"
+  ]
+}

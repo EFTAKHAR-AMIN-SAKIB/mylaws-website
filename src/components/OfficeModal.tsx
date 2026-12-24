@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { useApp } from './AppContext';
 import { useEscapeKey } from '@/lib/useEscapeKey';
 import { findOffice } from '@/data/offices';
@@ -20,7 +21,8 @@ export function OfficeModal({ officeId, onClose }: OfficeModalProps) {
 
   const office = findOffice(officeId);
 
-  return (
+  // Drawn on <body>, so the bottom menu and the floating button stay underneath it.
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs transition-opacity"
       role="dialog"
@@ -44,7 +46,7 @@ export function OfficeModal({ officeId, onClose }: OfficeModalProps) {
           <button
             onClick={onClose}
             className="rounded-lg p-1.5 text-secondary-light hover:bg-border-light/40 active-press transition-colors"
-            aria-label="Close modal"
+            aria-label={t('বন্ধ করুন', 'Close')}
           >
             <X className="h-5 w-5" />
           </button>
@@ -131,6 +133,7 @@ export function OfficeModal({ officeId, onClose }: OfficeModalProps) {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

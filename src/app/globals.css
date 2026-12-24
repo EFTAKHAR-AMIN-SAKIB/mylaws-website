@@ -128,7 +128,7 @@ html, body {
   border: 1px solid #d8c7a6;
   background-color: #fbf8f2;
   font-family: var(--font-hind), sans-serif;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: #5c4319;
@@ -1155,7 +1155,7 @@ html, body {
 }
 
 @media (max-width: 640px) {
-  .ps-stage { height: 560px; perspective-origin: 50% 50%; }
+  .ps-stage { height: 512px; perspective-origin: 50% 50%; }
   .ps-phone { scale: 0.8; }
   .ps-callout { font-size: 11px; padding: 6px 10px; }
   .ps-callout-ask,
@@ -1226,48 +1226,19 @@ html, body {
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     #how-it-works .text-center:first-child,
-    #topics-covered .text-center:first-child,
     #how-it-works .lg\:grid > *,
-    #topics-covered .grid > *,
     .ps-section .text-center:first-child {
       animation: mylaws-reveal linear both;
       animation-timeline: view();
       animation-range: entry 5% cover 24%;
     }
-    #how-it-works .lg\:grid > :nth-child(3n + 2),
-    #topics-covered .grid > :nth-child(3n + 2) { animation-range: entry 10% cover 28%; }
-    #how-it-works .lg\:grid > :nth-child(3n + 3),
-    #topics-covered .grid > :nth-child(3n + 3) { animation-range: entry 15% cover 32%; }
+    #how-it-works .lg\:grid > :nth-child(3n + 2) { animation-range: entry 10% cover 28%; }
+    #how-it-works .lg\:grid > :nth-child(3n + 3) { animation-range: entry 15% cover 32%; }
   }
 }
 @keyframes mylaws-reveal {
   from { opacity: 0; transform: translateY(22px) scale(0.985); }
   to { opacity: 1; transform: none; }
-}
-
-/* Legal Aid scratch-note: ruled legal pad, margin ink line, dog-ear fold & animated SVG brush */
-.scratch-note-pad {
-  background-color: #FFF9E6;
-  background-image:
-    linear-gradient(90deg, transparent 38px, rgba(185, 78, 56, 0.24) 38px, rgba(185, 78, 56, 0.24) 39.5px, transparent 39.5px),
-    repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(130, 90, 35, 0.11) 27px, rgba(130, 90, 35, 0.11) 28px);
-  box-shadow:
-    0 12px 28px -12px rgba(46, 33, 22, 0.22),
-    0 2px 6px rgba(46, 33, 22, 0.08);
-}
-.scratch-note-tape {
-  background: linear-gradient(90deg, rgba(236, 219, 178, 0.72), rgba(247, 236, 206, 0.88), rgba(232, 212, 168, 0.72));
-  box-shadow: 0 2px 6px rgba(46, 33, 22, 0.12);
-}
-.scratch-ink-draw {
-  stroke-dasharray: 260;
-  stroke-dashoffset: 0;
-  animation: scratch-stroke-loop 4.5s ease-in-out infinite;
-}
-@keyframes scratch-stroke-loop {
-  0%, 15% { stroke-dashoffset: 260; opacity: 0.45; }
-  45%, 80% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0.85; }
 }
 
 /* Floating MyLaws AI launcher: a slow gold halo, and a panel that rises from the launcher */
@@ -1289,57 +1260,10 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scratch-ink-draw,
   .agent-halo,
   .agent-panel {
     animation: none;
   }
-}
-
-/* Legal Aid compact editorial note: kinetic underline + gentle shimmer on key phrase */
-.legal-note-kinetic {
-  position: relative;
-  display: inline-block;
-  background: linear-gradient(110deg, #5C3F17 0%, #9A6F32 45%, #3B2710 60%, #7C531D 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: legal-note-shimmer 5.5s ease-in-out infinite;
-}
-.legal-note-kinetic::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2.5px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #825A23, #D4A74A, #825A23);
-  background-size: 200% auto;
-  transform-origin: left center;
-  animation: legal-note-underline 4s ease-in-out infinite;
-}
-@keyframes legal-note-shimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-@keyframes legal-note-underline {
-  0%, 100% { background-position: 0% 50%; transform: scaleX(0.96); opacity: 0.85; }
-  50% { background-position: 100% 50%; transform: scaleX(1); opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .legal-note-kinetic,
-  .legal-note-kinetic::after {
-    animation: none;
-  }
-}
-/* Keep Bangla diacritics razor-sharp while preserving the animated kinetic underline */
-html[lang='bn'] .legal-note-kinetic {
-  background: none;
-  -webkit-background-clip: border-box;
-  background-clip: border-box;
-  color: #5C3F17;
 }
 
 /* Bangla is never letter-spaced: tracking splits vowel signs and conjuncts from their letters ("স র া স রি").
@@ -1412,7 +1336,7 @@ html[lang='bn'] [class*='tracking-'] { letter-spacing: normal; }
    - Reading text: Noto Sans Bengali, taller line height (vowel signs above and below the line need room).
    - Headings: Noto Serif Bengali at weight 700 (the 800/900 Anek weights clogged conjuncts like ক্লি, স্যা).
    - No synthetic italics (Bangla has no italic; slanting breaks the matra line).
-   - Nothing under 13px: 10-12px Bangla is hard to read on phones.
+   - Labels are at least 14px and reading text at least 16px (see the size rules below).
    - Cinzel (Latin-only small caps) labels fall back to the Bangla sans, without uppercase or tracking. */
 html[lang='bn'] {
   --font-hind: var(--font-bn-sans);
@@ -1434,19 +1358,32 @@ html[lang='bn'] :is(h1, h2, h3, .font-display):is(.font-extrabold, .font-black) 
 html[lang='bn'] :is(h4, h5, h6) { font-family: var(--font-bn-sans), sans-serif; font-weight: 600; line-height: 1.5; }
 html[lang='bn'] :is(p, li, label, dd, td) { line-height: 1.75; }
 html[lang='bn'] :is(.italic, em, i) { font-style: normal; }
+/* Explicit opt-in italic slant for Bangla hero accent lines, matching the English italic accent style. */
+html[lang='bn'] .bn-italic {
+  font-style: italic;
+  font-synthesis-style: auto;
+}
 html[lang='bn'] .font-cinzel {
   font-family: var(--font-bn-sans), var(--font-cinzel), sans-serif;
   text-transform: none;
   font-weight: 600;
 }
 html[lang='bn'] .uppercase { text-transform: none; }
-html[lang='bn'] :is(.text-xs, .text-\[9px\], .text-\[10px\], .text-\[11px\], .text-\[12px\]) { font-size: 0.8125rem; line-height: 1.6; }
+/* Sizes: labels 14px, reading text (text-sm, and any paragraph) 16px. :where() keeps these as light as the
+   Tailwind classes they adjust, so a larger size set for wider screens (sm:text-lg) still wins. */
+:where(html[lang='bn']) :is(.text-xs, .text-\[9px\], .text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[12px\], .text-\[13px\], .text-\[13\.5px\]) { font-size: 0.875rem; line-height: 1.6; }
+:where(html[lang='bn']) :is(.text-sm, .text-\[15px\]),
+:where(html[lang='bn'] p):is(.text-xs, .text-\[10px\], .text-\[11px\], .text-\[13px\], .text-\[13\.5px\]) { font-size: 1rem; line-height: 1.7; }
+@media (min-width: 640px) {
+  :where(html[lang='bn']) .sm\:text-xs.sm\:text-xs { font-size: 0.875rem; line-height: 1.6; }
+  :where(html[lang='bn']) .sm\:text-sm.sm\:text-sm,
+  :where(html[lang='bn']) .sm\:text-\[14\.5px\].sm\:text-\[14\.5px\],
+  :where(html[lang='bn'] p).sm\:text-xs.sm\:text-xs { font-size: 1rem; line-height: 1.7; }
+}
 html[lang='bn'] :is(button, a, input, textarea, select) { line-height: 1.5; }
 html[lang='bn'] :is(input, textarea)::placeholder { line-height: 1.5; }
 /* Leading set for Latin display text is too tight for Bangla. */
 html[lang='bn'] :is(.leading-none, .leading-tight, .leading-snug, [class*='leading-[1.1'], [class*='leading-[1.0']) { line-height: 1.35; }
-/* Bangla glyphs look smaller than Latin at the same size: 14px reading text goes to 15px. */
-html[lang='bn'] .text-sm { font-size: 0.9375rem; line-height: 1.7; }
 
 /* ==========================================================================
    Trust section (TrustPillars.tsx): kinetic typography + sketchy editorial vibe.
@@ -2003,4 +1940,66 @@ html[lang='bn'] .text-sm { font-size: 0.9375rem; line-height: 1.7; }
   .reasoning-spin {
     animation-duration: 2.4s;
   }
+}
+
+/* Answer text: larger, darker and more open than labels, on phones too (answerTextClass.ts). */
+.answer-text {
+  font-family: var(--font-hind), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--primary-text);
+}
+.answer-text-compact {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.answer-text-latin,
+.answer-text-latin strong {
+  font-family: var(--font-inter), var(--font-hind), system-ui, sans-serif;
+  letter-spacing: -0.003em;
+  line-height: 1.68;
+}
+@media (min-width: 640px) {
+  .answer-text { font-size: 1.0625rem; }
+  .answer-text-compact { font-size: 1rem; }
+}
+
+/* ---------- Phones (below Tailwind's sm): calmer landing page ----------
+   Flat backgrounds, one accent per headline and nothing hidden until it is scrolled to.
+   Tablet and desktop keep the full treatment above. */
+@media (max-width: 639px) {
+  .home-ambient,
+  .ps-aurora,
+  .ps-hint,
+  .ps-callout { display: none; }
+
+  .ps-section { background: #F6F1E7; }
+  .ps-section .text-center:first-child { animation: none; }
+  /* The phone is drawn at 80%, so its box is taller than the stage: center it instead of pushing it down. */
+  .ps-stage { height: 490px; grid-template-rows: minmax(0, 1fr); }
+
+  .tp-section { background: transparent; }
+  .tp-eyebrow,
+  .tp-sketch-underline,
+  .tp-sketch-circle,
+  .tp-sketch-spark { display: none; }
+  .tp-kline + .tp-kline { margin-top: 2px; }
+  .tp-kword,
+  .tp-card { opacity: 1; transform: none; transition: none; }
+  .tp-kword-muted { color: inherit; font-weight: inherit; }
+  .tp-kword-underline,
+  .tp-kword-circle { padding: 0; margin: 0; color: var(--tp-bronze); }
+  .tp-kword-hilite { display: none; }
+  .tp-card,
+  .tp-card:hover { padding: 18px; border: 1px solid #E7E2D6; border-radius: 16px; box-shadow: none; }
+
+  /* English labels are 12px on desktop; a phone needs the same 14px and 16px floor the Bangla rules set. */
+  :where(html[lang='en']) :is(.text-xs, .text-\[10px\], .text-\[11px\]) { font-size: 0.875rem; line-height: 1.5; }
+  :where(html[lang='en'] p):is(.text-xs, .text-sm) { font-size: 1rem; line-height: 1.6; }
+
+  /* Footer links: finger-sized rows. */
+  .site-footer ul > li { margin-top: 0; }
+  .site-footer ul a { display: inline-flex; align-items: center; min-height: 40px; }
+
+  .tp-btn-ghost { align-self: flex-start; padding: 10px 0; border: 0; background: none; color: var(--tp-bronze); font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; }
 }

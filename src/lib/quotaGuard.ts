@@ -3,7 +3,7 @@
  *
  * - reserved: go ahead.
  * - exceeded: refuse with 429 quota_exceeded.
- * - unavailable (D1 down or slow): keep answering, but only under a per-IP fail-safe limit of
+ * - unavailable (D1 down or slow): keep answering, but only under a per-user fail-safe limit of
  *   FAILSAFE_PER_HOUR questions an hour, and log the failure. Before this, a D1 outage removed the
  *   daily limit entirely (fail open) and nothing was logged.
  *
@@ -22,7 +22,7 @@ export type QuotaDecision =
 
 export async function decideQuota(
   reservation: QuotaReservation,
-  ip: string,
+  caller: string,
   route: string,
   deps: { limiter?: (key: string, limit: number, windowMs: number) => Promise<boolean>; skipLimiter?: boolean } = {}
 ): Promise<QuotaDecision> {
@@ -30,7 +30,7 @@ export async function decideQuota(
   if (reservation.status === 'exceeded') return { allow: false, reason: 'quota_exceeded' };
 
   const limiter = deps.limiter ?? checkRateLimitShared;
-  const ok = deps.skipLimiter ? true : await limiter(`quota-failsafe:${ip}`, FAILSAFE_PER_HOUR, HOUR_MS);
+  const ok = deps.skipLimiter ? true : await limiter(`quota-failsafe:${caller}`, FAILSAFE_PER_HOUR, HOUR_MS);
   logEvent('warn', 'quota_check_failed', { route, outcome: ok ? 'failsafe_allowed' : 'failsafe_limited' });
   return ok ? { allow: true, failSafe: true } : { allow: false, reason: 'failsafe_limited' };
 }

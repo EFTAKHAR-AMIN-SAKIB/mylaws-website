@@ -5,6 +5,7 @@ import { useApp } from './AppContext';
 import type { ChecklistStep, DocumentType } from '@/types/contracts';
 import { toEnglishNum } from '@/lib/followup';
 import { detectDraftType } from '@/lib/drafts';
+import { answerTextClass } from '@/lib/answerTextClass';
 import { SourceChipLabel } from './SourceChipLabel';
 import {
   CheckCircle2,
@@ -39,7 +40,7 @@ export function Checklist({
   asDropdown = false,
   defaultOpen = false,
 }: ChecklistProps) {
-  const { t, lang } = useApp();
+  const { t, lang, num } = useApp();
   const [completed, setCompleted] = useState<Record<string, boolean>>({});
 
   // Reset completion state when caseId changes so steps from a previous query don't bleed over
@@ -60,7 +61,7 @@ export function Checklist({
       <div className="space-y-2.5">
         {steps.map((step, idx) => {
           const isDone = !!completed[step.id];
-          const numLabel = `${idx + 1}.`;
+          const numLabel = num(`${idx + 1}.`);
           const stepDraftType = step.draftType || detectDraftType(step.text);
 
           return (
@@ -87,7 +88,7 @@ export function Checklist({
                     </span>
                     <label
                       htmlFor={`chk-${step.id}`}
-                      className={`block text-xs sm:text-sm cursor-pointer leading-relaxed ${
+                      className={`block cursor-pointer ${answerTextClass(step.text, true)} ${
                         isDone
                           ? 'line-through opacity-70 text-secondary-light'
                           : 'font-medium text-primary-light'
@@ -189,16 +190,16 @@ export function Checklist({
                 <CheckCircle2 className="h-3.5 w-3.5" />
               </div>
               <span className="font-semibold text-primary-light font-anek">
-                {t('আপনি এখন যে পদক্ষেপ নিবেন:', 'Immediate Steps You Should Take:')}
+                {t('এখন আপনার করণীয়:', 'Immediate Steps You Should Take:')}
               </span>
               <span className="text-xs font-normal text-secondary-light font-hind hidden sm:inline-block">
-                • {steps.length} {t('টি পদক্ষেপ', 'actionable steps')}
+                • {t(`${num(String(steps.length))}টি পদক্ষেপ`, `${steps.length} actionable steps`)}
               </span>
             </div>
 
             <div className="flex items-center gap-2 text-accent-light shrink-0">
               <span className="px-2.5 py-0.5 rounded-full text-xs font-hind font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
-                {completedCount} / {steps.length} {t('সম্পন্ন', 'completed')}
+                {num(`${completedCount} / ${steps.length}`)} {t('সম্পন্ন', 'completed')}
               </span>
               <span className="text-xs font-hind font-semibold group-open:hidden hidden sm:inline">
                 {t('দেখুন', 'Expand')}
@@ -223,10 +224,10 @@ export function Checklist({
           <div className="flex items-center justify-between pb-1">
             <h4 className="font-anek text-sm sm:text-base font-bold text-primary-light flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-accent-light shrink-0" />
-              <span>{t('আপনি এখন যে পদক্ষেপ নিবেন:', 'Immediate Steps You Should Take:')}</span>
+              <span>{t('এখন আপনার করণীয়:', 'Immediate Steps You Should Take:')}</span>
             </h4>
             <span className="text-xs text-secondary-light font-hind">
-              {completedCount} / {steps.length} {t('সম্পন্ন', 'completed')}
+              {num(`${completedCount} / ${steps.length}`)} {t('সম্পন্ন', 'completed')}
             </span>
           </div>
         )}
@@ -241,10 +242,10 @@ export function Checklist({
       <div className="flex items-center justify-between">
         <h3 className="font-cinzel text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-primary-light dark:text-accent-dark flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 text-accent-light dark:text-accent-dark" />
-          <span>{t('আপনি এখন যা করতে পারেন (Action Checklist)', 'ACTION CHECKLIST')}</span>
+          <span>{t('আপনি এখন যা করতে পারেন', 'ACTION CHECKLIST')}</span>
         </h3>
         <span className="text-xs text-secondary-light dark:text-secondary-dark font-cinzel">
-          {Object.values(completed).filter(Boolean).length} / {steps.length} {t('সম্পন্ন', 'COMPLETED')}
+          {num(`${completedCount} / ${steps.length}`)} {t('সম্পন্ন', 'COMPLETED')}
         </span>
       </div>
 
@@ -273,7 +274,7 @@ export function Checklist({
                 <div className="flex-1 space-y-2.5">
                   <label
                     htmlFor={`chk-${step.id}`}
-                    className={`block text-xs sm:text-sm cursor-pointer leading-relaxed ${
+                    className={`block cursor-pointer ${answerTextClass(step.text, true)} ${
                       isDone
                         ? 'line-through opacity-70 text-secondary-light dark:text-secondary-dark'
                         : 'font-medium text-primary-light dark:text-primary-dark'

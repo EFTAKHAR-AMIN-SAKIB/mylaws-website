@@ -106,6 +106,19 @@ describe('meaning checks in the online pipeline', () => {
     await expect(generateMetaVerifiedAnswer(QUESTION, sources, 'en', undefined, { useCache: false })).rejects.toThrow(/judge_wrong_party/);
   });
 
+  it('writes the answer once more after a wrong verdict, and keeps it only when the judge clears it', async () => {
+    process.env.MEANING_JUDGE = 'on';
+    const wrong = JSON.stringify({ problems: [{ kind: 'wrong_party', quote: 'x' }] });
+    const run = async (secondVerdict: string) => {
+      const replies = [answerReply(GOOD), modelReply(wrong), answerReply(GOOD), modelReply(secondVerdict)];
+      const f = vi.fn(async () => replies.shift() ?? modelReply(wrong));
+      vi.stubGlobal('fetch', f);
+      return generateMetaVerifiedAnswer(QUESTION, sources, 'en', undefined, { useCache: false });
+    };
+    expect((await run('{"problems":[]}')).answer).toBe(GOOD);
+    await expect(run(wrong)).rejects.toThrow(/judge_wrong_party/);
+  });
+
   it('keeps the answer when the judge finds nothing', async () => {
     process.env.MEANING_JUDGE = 'on';
     let call = 0;

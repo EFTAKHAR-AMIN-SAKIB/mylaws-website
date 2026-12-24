@@ -184,6 +184,21 @@ export function isSyntheticTestUid(uid: string): boolean {
 }
 
 /**
+ * Questions the synthetic accounts asked today, kept in this process only, so the counter on a local site
+ * goes down as it does for a real user. Restarting the dev server starts it again. Test runs are not counted.
+ */
+const localUsage = ((globalThis as { __mylawsLocalUsage?: Map<string, number> }).__mylawsLocalUsage ??= new Map());
+
+function localUsed(userId: string, day: string): number {
+  return localUsage.get(`${userId}:${day}`) ?? 0;
+}
+
+function addLocalUse(userId: string, day: string, by: 1 | -1): void {
+  if (process.env.VITEST === 'true') return;
+  localUsage.set(`${userId}:${day}`, Math.max(0, localUsed(userId, day) + by));
+}
+
+/**
  * Upsert user into Cloudflare D1
  */
 export async function upsertD1User(user: {
@@ -242,7 +257,7 @@ export async function getUserQuotaStatus(
   userId: string,
   dailyLimit = DEFAULT_DAILY_LIMIT
 ): Promise<UserQuotaStatus> {
-  if (isSyntheticTestUid(userId)) return { dailyLimit, usedToday: 0, remaining: dailyLimit, canQuery: true };
+  if (isSyntheticTestUid(userId)) return quotaFrom(localUsed(userId, bangladeshDateString()), dailyLimit);
   const todayStr = bangladeshDateString();
 
   const rows = await queryD1<any>(
@@ -288,10 +303,18 @@ function quotaFrom(usedToday: number, limit: number): UserQuotaStatus {
  * then fails gives the slot back with refundQuota. Never fails open by itself: when D1 does not answer
  * it says 'unavailable'.
  */
-export async function reserveQuota(userId: string, dailyLimit = DEFAULT_DAILY_LIMIT): Promise<QuotaReservation> {
+export async function reserveQuota(
+  userId: string,
+  dailyLimit = DEFAULT_DAILY_LIMIT,
+  now?: Date
+): Promise<QuotaReservation> {
   const limit = dailyLimit;
-  const day = bangladeshDateString();
-  if (isSyntheticTestUid(userId)) return { status: 'reserved', day, quota: quotaFrom(0, limit) };
+  const day = bangladeshDateString(now);
+  if (isSyntheticTestUid(userId)) {
+    if (localUsed(userId, day) >= limit) return { status: 'exceeded', quota: quotaFrom(limit, limit) };
+    addLocalUse(userId, day, 1);
+    return { status: 'reserved', day, quota: quotaFrom(localUsed(userId, day), limit) };
+  }
   const p = [day, day, new Date().toISOString(), userId, day, limit];
 
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -311,14 +334,19 @@ export async function reserveQuota(userId: string, dailyLimit = DEFAULT_DAILY_LI
       if (!quota.canQuery || attempt > 0) return { status: 'exceeded', quota: quotaFrom(Math.max(used, limit), limit) };
       continue; // the day rolled over between the two statements: try once more
     }
-    if (!(await upsertD1User({ id: userId }))) return { status: 'unavailable' };
+    if (!(await upsertD1User({ id: userId, provider: userId.startsWith('guest:') ? 'guest' : undefined }))) {
+      return { status: 'unavailable' };
+    }
   }
   return { status: 'exceeded', quota: quotaFrom(limit, limit) };
 }
 
 /** Gives back a slot taken by reserveQuota on the same Bangladesh day. False if D1 did not answer. */
 export async function refundQuota(userId: string, day: string): Promise<boolean> {
-  if (isSyntheticTestUid(userId)) return true;
+  if (isSyntheticTestUid(userId)) {
+    addLocalUse(userId, day, -1);
+    return true;
+  }
   const res = await queryD1(
     `UPDATE users
         SET dailyQueryCount = dailyQueryCount - 1,

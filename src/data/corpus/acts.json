@@ -1213,11 +1213,11 @@
     "categories": [
       "work"
     ],
-    "officialUrl": "https://dife.gov.bd/site/view/policies/",
+    "officialUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dife/2024/12/084d5a3a58984960882540101fc36d4c.pdf",
     "legalStatus": "active",
     "notes": {
-      "en": "Statutory operational rules under Section 351 of Bangladesh Labour Act 2006 detailing exact calculation formulas for gratuity, maternity benefits, 208-hour overtime divisor, domestic inquiry procedures, and subsistence allowances.",
-      "bn": "বাংলাদেশ শ্রম আইন, ২০০৬ এর অধীনে প্রণীত বিধিমালা; গ্র্যাচুইটি হিসাবের গাণিতিক সূত্র, প্রসূতি কল্যাণ সুবিধার পদ্ধতি ও কিস্তি, ২০৮ ঘণ্টার ওভারটাইম মানক বিভাজক এবং তদন্তকালীন খোরাকী ভাতা।"
+      "en": "Rules made under section 351 of the Labour Act 2006, amended by S.R.O. No. 284-Law/2022. In the corpus: overtime rate (rule 102), misconduct inquiry (rule 29), maternity benefit calculation (rules 38-39A), lay-off and retrenchment notices (rules 25-27) and festival holidays (rule 110).",
+      "bn": "শ্রম আইন, ২০০৬ এর ধারা ৩৫১ অনুযায়ী করা বিধিমালা; এস.আর.ও. ২৮৪-আইন/২০২২ দ্বারা সংশোধিত। এখানে আছে ওভারটাইমের হার (বিধি ১০২), অসদাচরণের তদন্ত (বিধি ২৯), প্রসূতি কল্যাণ সুবিধার হিসাব (বিধি ৩৮-৩৯ক), লে-অফ ও ছাঁটাইয়ের নোটিশ (বিধি ২৫-২৭) এবং উৎসব ছুটি (বিধি ১১০)।"
     }
   },
   {
@@ -1338,16 +1338,16 @@
       "en": "Minimum Wages Gazette for RMG Sector, 2023",
       "bn": "পোশাক খাতের নিম্নতম মজুরি গেজেট, ২০২৩"
     },
-    "actNumber": "S.R.O. No. 340-Law/2023",
+    "actNumber": "Notification No. 40.00.0000.016.32.021.13.30 (Bangladesh Gazette, 20 December 2023)",
     "year": 2023,
     "categories": [
       "work"
     ],
-    "officialUrl": "http://www.mwb.gov.bd/site/view/gazette/",
+    "officialUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-mole/2024/12/efbe9ba775b546a88c3a7eb11b66eb0f.pdf",
     "legalStatus": "active",
     "notes": {
-      "en": "Ministry of Labour statutory minimum wage gazette establishing BDT 12,500 gross entry wage for garment workers, 5-grade pay scale, breakdown of basic/house rent/medical/food, mandatory 5% annual increment, and apprentice rules.",
-      "bn": "শ্রম ও কর্মসংস্থান মন্ত্রণালয় কর্তৃক জারিকৃত তৈরি পোশাক খাতের ন্যূনতম মজুরি গেজেট; সহকারী অপারেটরের সর্বনিম্ন ১২,৫০০ টাকা মোট মজুরি, ৫টি গ্রেডের পে-স্কেল, মূল মজুরি ও ভাতার অনুপাত, বাধ্যতামূলক ৫% বার্ষিক ইনক্রিমেন্ট এবং শিক্ষানবিশ মজুরি।"
+      "en": "Labour ministry notification under section 140 of the Labour Act: four wage grades for garment workers from Tk 12,500 (Grade 4) to Tk 15,035 (Grade 1), separate staff grades, apprentice pay of Tk 9,875 and a 5% yearly rise on basic wage, in force from 1 December 2023.",
+      "bn": "শ্রম আইনের ধারা ১৪০ অনুযায়ী শ্রম মন্ত্রণালয়ের প্রজ্ঞাপন: পোশাক শ্রমিকের চারটি গ্রেডে মজুরি ১২,৫০০ টাকা (গ্রেড-৪) থেকে ১৫,০৩৫ টাকা (গ্রেড-১), কর্মচারীদের আলাদা গ্রেড, শিক্ষানবিশের ৯,৮৭৫ টাকা এবং মূল মজুরিতে বছরে ৫% বৃদ্ধি; ১ ডিসেম্বর ২০২৩ থেকে কার্যকর।"
     }
   },
   {
@@ -2400,6 +2400,62 @@
     "notes": {
       "en": "No private university may be set up or run, and no foreign-university course offered, without the Government's provisional permission or certificate (s.3); open to all eligible students (s.4); 6% free-tuition seats (s.9(4)); approved campus only, no other branch (s.13); UGC approval of programmes (s.35); registration number on certificates (s.40); fee structure reported to the UGC (s.42); inspection and compensation to students on UGC direction (s.46); UGC inquiry on an aggrieved person's application within 60 days, and cancellation (s.48); offences up to 5 years or 10 lakh taka (s.49). The \"Commission\" is the University Grants Commission of Bangladesh (s.2(11)).",
       "bn": "সরকারের সাময়িক অনুমতিপত্র বা সনদপত্র ছাড়া বেসরকারী বিশ্ববিদ্যালয় স্থাপন, পরিচালনা বা বিদেশী বিশ্ববিদ্যালয়ের কোর্স চালানো যায় না (ধারা ৩); সকল যোগ্য শিক্ষার্থীর জন্য উন্মুক্ত (ধারা ৪); ৬% আসনে টিউশন ফি মওকুফ (ধারা ৯(৪)); শুধু অনুমোদিত ক্যাম্পাস, অন্য কোনো শাখা নয় (ধারা ১৩); প্রোগ্রামে ইউজিসির অনুমোদন (ধারা ৩৫); সনদে রেজিস্ট্রেশন নম্বর (ধারা ৪০); ফি কাঠামো ইউজিসিকে জানানো (ধারা ৪২); পরিদর্শন ও ইউজিসির নির্দেশে শিক্ষার্থীকে ক্ষতিপূরণ (ধারা ৪৬); সংক্ষুব্ধ ব্যক্তির আবেদনে ৬০ দিনে ইউজিসির তদন্ত ও সনদপত্র বাতিল (ধারা ৪৮); অপরাধে অনূর্ধ্ব ৫ বছর বা ১০ লক্ষ টাকা (ধারা ৪৯)। \"কমিশন\" মানে বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি) (ধারা ২(১১))।"
+    }
+  },
+  {
+    "id": "act_payment_settlement_2024",
+    "name": {
+      "en": "Payment and Settlement Systems Act, 2024",
+      "bn": "পরিশোধ ও নিষ্পত্তি ব্যবস্থা আইন, ২০২৪"
+    },
+    "actNumber": "Act IX of 2024",
+    "year": 2024,
+    "categories": [
+      "digital",
+      "consumer"
+    ],
+    "officialUrl": "https://bdlaws.minlaw.gov.bd/act-1496.html",
+    "legalStatus": "active",
+    "notes": {
+      "en": "Banks, mobile financial services and other payment providers. In force from 31 December 2024 (ss.18(4) and 31 from 12 August 2024). Providers answer jointly for their staff and agents (s.11); an unauthorised, mistaken or fraudulent payment can be taken back from the recipient (s.24).",
+      "bn": "ব্যাংক, মোবাইল আর্থিক সেবা ও অন্য পরিশোধ সেবাদানকারীদের আইন। ৩১ ডিসেম্বর ২০২৪ থেকে কার্যকর (ধারা ১৮(৪) ও ৩১ কার্যকর ১২ আগস্ট ২০২৪ থেকে)। প্রতিষ্ঠান তার কর্মচারী ও এজেন্টের কাজের জন্য যৌথভাবে দায়ী (ধারা ১১); অননুমোদিত, ভুল বা অসদুপায়ে যাওয়া টাকা প্রাপকের হিসাব থেকে ফেরত নেওয়া যায় (ধারা ২৪)।"
+    }
+  },
+  {
+    "id": "act_money_lenders_1940",
+    "name": {
+      "en": "The Money-Lenders Act, 1940",
+      "bn": "মহাজনি আইন, ১৯৪০"
+    },
+    "actNumber": "Act X of 1940",
+    "year": 1940,
+    "categories": [
+      "consumer",
+      "rights"
+    ],
+    "officialUrl": "https://bdlaws.minlaw.gov.bd/act-186.html",
+    "legalStatus": "active",
+    "notes": {
+      "en": "Private money-lending. Limits what a borrower can be made to pay (s.30) and punishes molesting a debtor (s.41). Bank loans, co-operative loans, commercial loans and some others are outside its definition of a loan (s.2(12)).",
+      "bn": "ব্যক্তিগত সুদের কারবার। ঋণগ্রহীতার কাছ থেকে সর্বোচ্চ কত আদায় করা যায় (ধারা ৩০) এবং দেনাদারকে হয়রানির শাস্তি (ধারা ৪১)। ব্যাংক, সমবায় সমিতি ও ব্যবসায়িক ঋণসহ কিছু ঋণ এর সংজ্ঞার বাইরে (ধারা ২(১২))।"
+    }
+  },
+  {
+    "id": "act_hindu_separate_residence_1946",
+    "name": {
+      "en": "The Hindu Married Women's Right to Separate Residence and Maintenance Act, 1946",
+      "bn": "হিন্দু বিবাহিত নারীর পৃথক বসবাস ও ভরণপোষণের অধিকার আইন, ১৯৪৬"
+    },
+    "actNumber": "Act XIX of 1946",
+    "year": 1946,
+    "categories": [
+      "family"
+    ],
+    "officialUrl": "https://bdlaws.minlaw.gov.bd/act-214.html",
+    "legalStatus": "active",
+    "notes": {
+      "en": "The grounds on which a Hindu wife can live apart and still be maintained by her husband (s.2), and how the court fixes the amount (s.3).",
+      "bn": "কোন কোন কারণে হিন্দু স্ত্রী আলাদা থেকেও স্বামীর কাছ থেকে ভরণপোষণ পান (ধারা ২) এবং আদালত কীভাবে পরিমাণ ঠিক করে (ধারা ৩)।"
     }
   }
 ]

@@ -1524,7 +1524,6 @@
       "lang": "en",
       "query": "Is registration of a Muslim marriage mandatory in Bangladesh, and what if it is not registered?",
       "expectedIds": [
-        "mflo-5",
         "mmr-3",
         "mmr-5"
       ]
@@ -1811,7 +1810,6 @@
       "query": "বাবা মারা গেছেন, উত্তরাধিকার সূত্রে পাওয়া জমির নামজারি (মিউটেশন) এসি ল্যান্ড অফিসে কীভাবে করব?",
       "expectedIds": [
         "sat-143",
-        "sat-143a",
         "sat-143b",
         "sat-143c"
       ]

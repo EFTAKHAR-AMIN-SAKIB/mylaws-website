@@ -325,6 +325,43 @@ class AppLocalizationsBn extends AppLocalizations {
       'বেটা মডেল, ৪ জিবি বা তার বেশি র‍্যামের ফোনের জন্য (৬ জিবি বা বেশি হলে আরও দ্রুত চলে)। এটি শুধু আপনার ফোনে চলে এবং এখনো পরীক্ষাধীন: এর লেখা প্রতিটি উত্তর আইন ভাণ্ডারের সাথে মেলানো হয়, না মিললে নিয়মভিত্তিক উত্তর দেখানো হয়। পরবর্তী আপডেটে আরও বেশি ফোনের জন্য একটি হালকা (Lightweight) মডেল এবং সবচেয়ে শক্তিশালী ফোনের জন্য একটি প্রো (Pro) মডেল যোগ হবে। কোনো ভুল দেখলে জানান।';
 
   @override
+  String get thinkingPreparing => 'উত্তর তৈরি হচ্ছে…';
+
+  @override
+  String get thinkingStep1 => 'প্রশ্নটি বোঝা হচ্ছে';
+
+  @override
+  String get thinkingStep1Desc =>
+      'আপনার ঘটনার জরুরি তথ্যগুলো চিহ্নিত করা হচ্ছে';
+
+  @override
+  String get thinkingStep2 => 'সংশ্লিষ্ট আইন খোঁজা হচ্ছে';
+
+  @override
+  String get thinkingStep2Desc =>
+      'বাংলাদেশের আইনের ধারাগুলোর মধ্যে খোঁজা হচ্ছে';
+
+  @override
+  String get thinkingStep3 => 'আইনের সাথে মিলিয়ে দেখা হচ্ছে';
+
+  @override
+  String get thinkingStep3Desc =>
+      'প্রতিটি ধারা, সময়সীমা ও শাস্তি মূল উৎসের সাথে যাচাই করা হচ্ছে';
+
+  @override
+  String get thinkingStep4 => 'করণীয় ধাপ সাজানো হচ্ছে';
+
+  @override
+  String get thinkingStep4Desc => 'কোথায় যাবেন, কী লাগবে: সহজ ভাষায়';
+
+  @override
+  String get thinkingSlow =>
+      'উত্তরটি আইনের সাথে মিলিয়ে দেখা হচ্ছে, আর কয়েক সেকেন্ড লাগতে পারে।';
+
+  @override
+  String get thinkingStop => 'থামান';
+
+  @override
   String get thinkingOfflineLoading => 'আপনার ফোনের এআই চালু হচ্ছে';
 
   @override

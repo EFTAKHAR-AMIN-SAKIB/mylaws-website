@@ -12,7 +12,7 @@ describe('Claim-level grounding (numbers, sections, helplines)', () => {
 
   it('accepts an answer whose deadline and section come from the cited provision', () => {
     const src = [provisionGroundingText(byId('labour-123'))];
-    const answer = 'শ্রম আইনের ধারা 123 অনুযায়ী মজুরি মেয়াদ শেষ হওয়ার 7 কর্মদিবসের মধ্যে বেতন দিতে হয়; চাকরি শেষ হলে 30 কর্মদিবসের মধ্যে সব মজুরি। DIFE হেল্পলাইন 16104।';
+    const answer = 'শ্রম আইনের ধারা 123 অনুযায়ী মজুরি মেয়াদ শেষ হওয়ার 7 কর্মদিবসের মধ্যে বেতন দিতে হয়; চাকরি শেষ হলে 30 কর্মদিবসের মধ্যে সব মজুরি। DIFE হেল্পলাইন 16357।';
     expect(findUngroundedClaims(answer, src)).toEqual([]);
   });
 

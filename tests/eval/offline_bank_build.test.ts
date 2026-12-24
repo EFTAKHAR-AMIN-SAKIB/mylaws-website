@@ -127,6 +127,12 @@ export function offlineAnswerText(answer: string, lang: Lang): string {
   return sentences.join(' ');
 }
 
+/**
+ * Helpline numbers that were wrong when the answers were generated. DIFE lists 16357 on dife.gov.bd and
+ * lima.dife.gov.bd (read 2026-12-23); 16104 is on neither. The generated and reviewed texts stay as they were written.
+ */
+const correctHelpline = (t: string) => t.replace(/16104/g, '16357').replace(/১৬১০৪/g, '১৬৩৫৭');
+
 export function checkAnswer(a: Pick<BankAnswer, 'understanding' | 'answer' | 'checklist' | 'sourceIds'>, question: string, lang: Lang, history: Turn[] = []) {
   const cited = a.sourceIds.map((id) => byId.get(id)).filter(Boolean) as typeof provisions;
   const visible = [a.understanding, a.answer, ...a.checklist].filter(Boolean).join('\n');
@@ -203,9 +209,9 @@ describe.skipIf(!RUN)('offline bank build', () => {
         if (review?.fixed?.addSourceIds?.includes(id)) reasons.push(`hand-check added off-topic source ${id}`);
       }
       const a: BankAnswer = {
-        understanding: review?.fixed?.understanding ?? e.understanding,
-        answer: offlineAnswerText(review?.fixed?.answer ?? e.answer, e.lang),
-        checklist: review?.fixed?.checklist ?? e.checklist,
+        understanding: correctHelpline(review?.fixed?.understanding ?? e.understanding),
+        answer: correctHelpline(offlineAnswerText(review?.fixed?.answer ?? e.answer, e.lang)),
+        checklist: (review?.fixed?.checklist ?? e.checklist).map(correctHelpline),
         sourceIds: ids,
         origin: e.engineProvenance,
         handChecked: !!review,

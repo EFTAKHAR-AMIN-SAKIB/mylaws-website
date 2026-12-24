@@ -67,7 +67,7 @@ export function LegalReasoningIndicator() {
         <span className="font-cinzel text-xs font-bold text-primary-light tracking-wide">
           {t('MyLaws আইনি সহকারী', 'MyLaws Legal Assistant')}
         </span>
-        <span className="text-xs text-secondary-light/80 font-hind">{t('উত্তর তৈরি হচ্ছে…', 'Preparing your answer…')}</span>
+        <span className="text-xs text-secondary-light font-hind">{t('উত্তর তৈরি হচ্ছে…', 'Preparing your answer…')}</span>
       </div>
 
       <div className="relative overflow-hidden rounded-2xl border border-border-light bg-white/80 px-4 py-3.5 sm:px-5 sm:py-4 shadow-[0_1px_2px_rgba(74,69,62,0.05),0_8px_24px_-14px_rgba(74,69,62,0.22)]">
@@ -108,13 +108,13 @@ export function LegalReasoningIndicator() {
                         ? 'font-semibold text-primary-light'
                         : state === 'done'
                           ? 'text-secondary-light'
-                          : 'text-secondary-light/45'
+                          : 'text-secondary-light/70'
                     }`}
                   >
                     {stage.title}
                   </p>
                   {state === 'active' && (
-                    <p key={`d-${i}`} className="reasoning-detail font-hind text-xs leading-5 text-secondary-light/85">
+                    <p key={`d-${i}`} className="reasoning-detail font-hind text-xs leading-5 text-secondary-light">
                       {stage.detail}
                     </p>
                   )}
@@ -125,7 +125,7 @@ export function LegalReasoningIndicator() {
         </ol>
 
         {slow && (
-          <p className="reasoning-detail mt-3 border-t border-border-light/70 pt-2.5 font-hind text-xs text-secondary-light/80">
+          <p className="reasoning-detail mt-3 border-t border-border-light/70 pt-2.5 font-hind text-xs text-secondary-light">
             {t(
               'উত্তরটি আইনের সাথে মিলিয়ে দেখা হচ্ছে, আর কয়েক সেকেন্ড লাগতে পারে।',
               'The answer is being checked against the law; this can take a few more seconds.'

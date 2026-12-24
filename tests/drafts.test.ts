@@ -4,6 +4,8 @@ import {
   assembleDraftPlainText,
   getRequiredFields,
   getDraftTitle,
+  getDraftFields,
+  DRAFT_CATALOG,
 } from '../src/lib/drafts';
 import type { DraftFacts } from '../src/types/contracts';
 
@@ -72,7 +74,7 @@ describe('Bangla Complaint & GD Draft Generator', () => {
     const doc = prepareDraftDocument('gd', facts);
     const unreviewedText = assembleDraftPlainText(doc, false);
     expect(unreviewedText).toContain('খসড়া — জমা দেওয়ার আগে তথ্য যাচাই করুন');
-    expect(unreviewedText).toContain('অসম্পূর্ণ খসড়া / Incomplete draft');
+    expect(unreviewedText).toContain('অসম্পূর্ণ খসড়া\n');
 
     // Fully reviewed text
     const reviewedText = assembleDraftPlainText(
@@ -80,6 +82,54 @@ describe('Bangla Complaint & GD Draft Generator', () => {
       true,
       'সম্পূর্ণ বিবরণ'
     );
-    expect(reviewedText).toContain('তথ্য পর্যালোচিত খসড়া / Reviewed draft');
+    expect(reviewedText).toContain('যাচাই করা খসড়া\n');
+  });
+});
+
+describe("A template's own field wins over an old field id", () => {
+  const fact = (fieldId: string, value: string) => ({
+    fieldId,
+    value,
+    status: 'user_confirmed' as const,
+    provenance: 'user',
+  });
+  const withDate = DRAFT_CATALOG.map((d) => d.id).filter((id) => getDraftFields(id).some((f) => f.key === 'date'));
+
+  it('covers every template that asks for a date', () => {
+    expect(withDate).toEqual(expect.arrayContaining(['gd', 'dncrp', 'domestic_violence', 'family_maintenance']));
+    expect(withDate).not.toContain('bail_petition');
+  });
+
+  it.each(withDate)('%s: a typed date reaches the draft and its placeholder goes', (type) => {
+    const before = prepareDraftDocument(type, { fields: [] });
+    const after = prepareDraftDocument(type, { fields: [fact('date', '১২ ডিসেম্বর ২০২৬')] });
+    expect(after.paragraphs.join('\n')).toContain('১২ ডিসেম্বর ২০২৬');
+    expect(after.unresolvedPlaceholders).not.toContain('date');
+    if (getRequiredFields(type).includes('date')) expect(before.unresolvedPlaceholders).toContain('date');
+  });
+
+  it('still reads the arrest date of an old bail draft saved as date', () => {
+    const doc = prepareDraftDocument('bail_petition', { fields: [fact('date', '৫ নভেম্বর ২০২৬')] });
+    expect(doc.paragraphs.join('\n')).toContain('৫ নভেম্বর ২০২৬');
+    expect(doc.unresolvedPlaceholders).not.toContain('arrestDate');
+  });
+
+  it('prefers arrestDate to an old date in the same bail draft, whichever comes first', () => {
+    for (const fields of [
+      [fact('date', '১ জানুয়ারি ২০২৬'), fact('arrestDate', '৫ নভেম্বর ২০২৬')],
+      [fact('arrestDate', '৫ নভেম্বর ২০২৬'), fact('date', '১ জানুয়ারি ২০২৬')],
+    ]) {
+      const text = prepareDraftDocument('bail_petition', { fields }).paragraphs.join('\n');
+      expect(text).toContain('৫ নভেম্বর ২০২৬');
+      expect(text).not.toContain('১ জানুয়ারি ২০২৬');
+    }
+  });
+
+  it('still maps the old cheque field ids', () => {
+    const doc = prepareDraftDocument('cheque_dishonour', {
+      fields: [fact('chequeDetails', 'চেক নং ১২৩৪৫'), fact('bankMemoDate', '৩ ডিসেম্বর ২০২৬')],
+    });
+    expect(doc.paragraphs.join('\n')).toContain('চেক নং ১২৩৪৫');
+    expect(doc.paragraphs.join('\n')).toContain('৩ ডিসেম্বর ২০২৬');
   });
 });

@@ -126,8 +126,8 @@ export interface Procedure {
 }
 
 export const CORPUS_VERSION = "2026.12.06-tier14-official-text-pass5";
-export const CORPUS_HASH = "6ef9cb0189761ac65454c8300bbfc9b09f94389fb0c0c931a8d563cb236647ea";
-export const PUBLISHED_AT = "2026-12-22T10:51:24.460Z";
+export const CORPUS_HASH = "7725905d623014d68e3c1f7e90d69ae35625433d62d02105414df3b6039f255e";
+export const PUBLISHED_AT = "2026-12-23T10:34:07.489Z";
 export const CORPUS_PUBLISHED_AT = PUBLISHED_AT;
 
 export const canonicalActs: ActMetadata[] = readCorpusJson<ActMetadata[]>('acts.json');
