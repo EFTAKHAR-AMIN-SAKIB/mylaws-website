@@ -40,33 +40,32 @@ export const legalPackManifest: PackState = {
 
 /**
  * The APK offered on /download. Built with the release upload keystore and distributed as a direct
- * download from GitHub Releases (tag release-1.2.3) ahead of the Play Store release.
+ * download from GitHub Releases (tag release-1.2.4) ahead of the Play Store release.
  * The file is a GitHub Release asset, not part of the Vercel build, so a Git-triggered deployment
  * serves the same download as a CLI one. fileSizeBytes and sha256Checksum are checked against the
  * local build in release/<file> by tests/audit_regression.test.ts when it is present, and against
  * the downloaded asset by scripts/smoke_deployment.mjs.
  */
 export const androidReleaseManifest: AndroidReleaseManifest = {
-  version: '1.2.3',
-  versionCode: 7,
-  releaseDate: '2026-12-19',
+  version: '1.2.4',
+  versionCode: 8,
+  releaseDate: '2026-12-24',
   status: 'available',
   signing: 'release',
   distribution: 'direct_download_preview',
-  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.3/MyLaws-1.2.3-release.apk',
-  fileSizeBytes: 72579820,
-  sha256Checksum: 'fa9898602a8efa1b67ac5ac6e6ec8a967ab6b4d10d39811945b55f23fba25d6b',
+  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.4/MyLaws-1.2.4-release.apk',
+  fileSizeBytes: 72720588,
+  sha256Checksum: 'a075dc6db9f0dd7d7ed9f38f90d431278de769b32503a620b275b4c0050efde9',
   minimumAndroidVersion: 'Android 8.0 (API level 26)',
   recommendedRam: 'Not yet measured on low-RAM phones',
   // Only devices this exact build was actually run on.
-  testedDevices: ['Xiaomi 24116RACCG, Android 16 (arm64), Robi 4G: installed as an update over earlier builds; online answers, translation and drafts checked'],
+  testedDevices: [],
   changeLog: [
-    'Online answers work on mobile data again: the app now talks to www.mylaws.app. On some networks the old address never answered, so every question fell back to the offline answer after 35 seconds.',
-    'Show in Bangla / English translates the answer you are reading, in simpler everyday Bangla, instead of writing a new offline answer.',
-    'Without internet, greetings and "what can you do" get a short welcome instead of an unrelated law.',
-    'Drafts: 14 templates from one checked catalog (the same as the website), updated with the law pack; selected options are now readable and the preview always shows what you typed.',
-    'Saved conversations show when each answer came, with the date for older ones, instead of the current time.',
-    'A cleaner, calmer design across the app, settings and the drawer.',
-    'Installs as an update over 1.2.2 and keeps your conversations, sign-in and downloaded AI model.',
+    'Labour helpline corrected to 16357, the number the Department of Inspection (DIFE) lists on its own site. The app gave 16104 before.',
+    'The law texts were checked again against the official bdlaws text, and new sections were added: birth and death registration rules, succession certificates, pensions and provident funds, primary education, exam offences and private universities (1,831 sections from 129 laws).',
+    'Offline answers use the corrected texts. A number at the end of an English sentence is now checked against the law like any other number.',
+    'Drafts: 15 templates, with a new petition for a succession certificate.',
+    'While an answer is prepared, the app shows the same steps as the website and ticks them off one by one; the gavel animation is gone.',
+    'Installs as an update over 1.2.3 and keeps your conversations, sign-in and downloaded AI model.',
   ],
 };
