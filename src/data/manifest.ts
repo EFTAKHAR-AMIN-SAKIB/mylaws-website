@@ -59,7 +59,7 @@ export const androidReleaseManifest: AndroidReleaseManifest = {
   minimumAndroidVersion: 'Android 8.0 (API level 26)',
   recommendedRam: 'Not yet measured on low-RAM phones',
   // Only devices this exact build was actually run on.
-  testedDevices: [],
+  testedDevices: ['Xiaomi 24116RACCG, Android 16 (arm64), Wi-Fi: installed as an update over 1.2.3 (conversations and sign-in kept); an online answer and an offline answer by the on-phone AI checked, the offline one with helpline 16357'],
   changeLog: [
     'Labour helpline corrected to 16357, the number the Department of Inspection (DIFE) lists on its own site. The app gave 16104 before.',
     'The law texts were checked again against the official bdlaws text, and new sections were added: birth and death registration rules, succession certificates, pensions and provident funds, primary education, exam offences and private universities (1,831 sections from 129 laws).',
