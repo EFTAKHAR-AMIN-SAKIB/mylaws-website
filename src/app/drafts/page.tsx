@@ -10,12 +10,14 @@ import {
   getDraftFields,
   getRequiredFields,
   canonicalDraftFieldKey,
+  resolveDraftValues,
   getDraftTitle,
   getDefaultRecipient,
   DRAFT_CATALOG,
   type DraftTypeMetadata,
 } from '@/lib/drafts';
 import { exportElementToA4Pdf } from '@/lib/pdf';
+import { dateLabel } from '@/lib/sectionLabel';
 import type { DocumentType, DraftDocument, DraftFacts, FactValue } from '@/types/contracts';
 import {
   FileText,
@@ -38,12 +40,15 @@ import {
 } from 'lucide-react';
 
 export default function DraftsPage() {
-  const { lang, t } = useApp();
+  const { lang, t, num } = useApp();
 
   // A first visit opens on the template list (the general diary underneath), not on one sensitive form.
   const [docType, setDocType] = useState<DocumentType>('gd');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [isTemplateSelectorOpen, setIsTemplateSelectorOpen] = useState(true);
+  // null = not touched yet: the list is open from tablet width up and closed on phones, where it would push
+  // the form several screens down. CSS decides, so the first paint is already right.
+  const [templateListOpen, setTemplateListOpen] = useState<boolean | null>(null);
+  const templateBarRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState<Record<string, string>>({
     name: '',
     contact: '',
@@ -63,7 +68,7 @@ export default function DraftsPage() {
     chronology: '',
     assistance: '',
     attachments: '',
-    applicationDate: new Date().toISOString().split('T')[0],
+    applicationDate: dateLabel(new Date().toISOString(), 'bn'), // the drafts are always in Bangla
   });
 
   const [reviewed, setReviewed] = useState(false);
@@ -76,15 +81,24 @@ export default function DraftsPage() {
 
   const printRef = useRef<HTMLDivElement>(null);
 
-  // Load any pending draft from session storage (e.g. if navigated from /ask)
+  // Load any pending draft from session storage (e.g. if navigated from /ask), or open the template a topic
+  // page linked to (/drafts?type=gd).
   useEffect(() => {
+    const linked = DRAFT_CATALOG.find((d) => d.id === new URLSearchParams(window.location.search).get('type'));
+    if (linked) {
+      setDocType(linked.id);
+      setTemplateListOpen(false);
+      setFormData((prev) => ({ ...prev, recipient: getDefaultRecipient(linked.id) }));
+      return;
+    }
     try {
       const stored = sessionStorage.getItem('mylaws_pending_draft');
       if (stored) {
         const parsed = JSON.parse(stored);
+        const draftType: DocumentType = DRAFT_CATALOG.some((d) => d.id === parsed.type) ? parsed.type : 'gd';
         if (parsed.type && DRAFT_CATALOG.some((d) => d.id === parsed.type)) {
           setDocType(parsed.type);
-          setIsTemplateSelectorOpen(false);
+          setTemplateListOpen(false);
           setFormData((prev) => ({
             ...prev,
             recipient: getDefaultRecipient(parsed.type),
@@ -93,15 +107,14 @@ export default function DraftsPage() {
         if (parsed.facts && Array.isArray(parsed.facts)) {
           setFormData((prev) => {
             const updated: Record<string, string> = { ...prev };
-            parsed.facts.forEach((f: FactValue) => {
-              if (f.fieldId && f.value) {
-                updated[canonicalDraftFieldKey(f.fieldId)] = f.value;
-              }
-            });
+            const saved = resolveDraftValues(draftType, parsed.facts.filter((f: FactValue) => f?.fieldId && f.value));
+            for (const [key, value] of Object.entries(saved)) {
+              if (value.trim()) updated[key] = value;
+            }
             // Facts the citizen wrote in the chat fill only fields that are still empty.
             if (parsed.extracted && typeof parsed.extracted === 'object') {
               for (const [k, v] of Object.entries(parsed.extracted as Record<string, unknown>)) {
-                const key = canonicalDraftFieldKey(k);
+                const key = canonicalDraftFieldKey(k, draftType);
                 if (typeof v === 'string' && v.trim() && !updated[key]) updated[key] = v.trim();
               }
             }
@@ -124,7 +137,11 @@ export default function DraftsPage() {
       ...prev,
       recipient: getDefaultRecipient(newType),
     }));
-    setIsTemplateSelectorOpen(false); // smoothly collapse once chosen
+    setTemplateListOpen(false); // smoothly collapse once chosen
+    // On phones the list is long: bring the chosen application back into view once the list has closed.
+    if (window.matchMedia('(max-width: 639px)').matches) {
+      window.requestAnimationFrame(() => templateBarRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' }));
+    }
     setReviewed(false);
   };
 
@@ -133,13 +150,17 @@ export default function DraftsPage() {
     setReviewed(false); // Invalidate review status upon editing
   };
 
+  // Only the fields this template asks for: a date typed for another draft type must not turn up in this one.
   const currentFacts: DraftFacts = {
-    fields: Object.entries(formData).map(([k, v]) => ({
-      fieldId: k,
-      value: v,
-      status: v.trim() ? 'user_confirmed' : 'unknown',
-      provenance: 'user_editor',
-    })),
+    fields: getDraftFields(docType).map(({ key }) => {
+      const value = formData[key] ?? '';
+      return {
+        fieldId: key,
+        value,
+        status: value.trim() ? 'user_confirmed' : 'unknown',
+        provenance: 'user_editor',
+      };
+    }),
   };
 
   const doc: DraftDocument = prepareDraftDocument(docType, currentFacts);
@@ -291,29 +312,29 @@ export default function DraftsPage() {
         <div className="no-print pb-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
-              <h1 className="font-anek text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-primary-light flex items-center gap-2">
-                <Scale className="h-6 w-6 text-accent-light shrink-0" />
-                <span>{t('আইনি দরখাস্ত ও অভিযোগ খসড়া স্টুডিও', 'Context-Aware Legal Draft Studio')}</span>
+              <h1 className="font-anek text-2xl md:text-3xl font-extrabold tracking-tight text-primary-light flex items-center gap-2">
+                <Scale className="hidden sm:block h-6 w-6 text-accent-light shrink-0" />
+                <span>{t('আবেদন তৈরি করুন', 'Create an Application')}</span>
               </h1>
               <p className="font-hind text-xs sm:text-sm text-secondary-light mt-0.5">
                 {t(
-                  'আপনার মামলার তথ্যের ভিত্তিতে আদালত ও প্রশাসনিক দপ্তরের জন্য প্রস্তুতকৃত প্রমিত খসড়া।',
-                  'Standard legal drafts tailored to your facts, ready for review and A4 export.'
+                  'নিজের তথ্য লিখুন। থানা, আদালত বা সরকারি অফিসের জন্য আবেদনের খসড়া তৈরি হবে।',
+                  'Fill in your details to get a draft for the police station, court or government office.'
                 )}
               </p>
             </div>
 
             {/* Overall Progress Meter */}
-            <div className="self-start sm:self-auto min-w-[200px]">
+            <div className="max-sm:pt-1 sm:self-auto min-w-[200px]">
               <div className="flex items-center justify-between text-xs font-hind mb-1">
                 <span className="text-secondary-light font-medium">
                   {t('তথ্য পূরণের অগ্রগতি:', 'Progress:')}
                 </span>
                 <span className={`font-bold font-anek ${isComplete ? 'text-emerald-700' : 'text-accent-light'}`}>
-                  {filledCount} / {requiredFields.length} ({progressPercent}%)
+                  {num(`${filledCount} / ${requiredFields.length} (${progressPercent}%)`)}
                 </span>
               </div>
-              <div className="w-full h-2 rounded-full bg-border-light/80 overflow-hidden shadow-inner">
+              <div className="w-full h-1.5 sm:h-2 rounded-full bg-border-light/80 overflow-hidden sm:shadow-inner">
                 <div
                   className={`h-full transition-all duration-300 rounded-full ${
                     isComplete ? 'bg-emerald-600' : 'bg-accent-light'
@@ -325,10 +346,10 @@ export default function DraftsPage() {
           </div>
 
           {/* Compact & Expandable Active Template Bar */}
-          <div className="rounded-2xl border border-border-light bg-surface-cardLight shadow-xs overflow-hidden transition-all">
+          <div ref={templateBarRef} className="scroll-mt-20 rounded-2xl border border-border-light bg-surface-cardLight shadow-xs overflow-hidden transition-all">
             <div className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-accent-light/10 text-accent-light flex items-center justify-center shrink-0 border border-accent-light/25">
+                <div className="hidden sm:flex h-10 w-10 rounded-xl bg-accent-light/10 text-accent-light items-center justify-center shrink-0 border border-accent-light/25">
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
@@ -347,10 +368,10 @@ export default function DraftsPage() {
                       {t(activeMetadata.categoryLabelBn, activeMetadata.categoryLabelEn)}
                     </span>
                     <span className="text-xs text-secondary-light font-hind hidden sm:inline-block">
-                      • {t('নির্বাচিত ফরম্যাট', 'Active Format')}
+                      • {t('এখন যেটি লিখছেন', 'Active Format')}
                     </span>
                   </div>
-                  <h3 className="font-anek font-bold text-xs sm:text-sm text-primary-light mt-0.5 line-clamp-1">
+                  <h3 className="font-anek font-bold text-xs sm:text-sm text-primary-light mt-0.5">
                     {t(activeMetadata.titleBn, activeMetadata.titleEn)}
                   </h3>
                 </div>
@@ -358,27 +379,32 @@ export default function DraftsPage() {
 
               <button
                 type="button"
-                onClick={() => setIsTemplateSelectorOpen(!isTemplateSelectorOpen)}
+                onClick={() =>
+                  setTemplateListOpen((open) => !(open ?? window.matchMedia('(min-width: 640px)').matches))
+                }
                 className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-accent-light/35 bg-surface-light text-accent-light hover:bg-accent-light hover:text-white transition-all text-xs font-semibold font-anek shadow-2xs active-press shrink-0 cursor-pointer self-stretch sm:self-auto"
               >
                 <Edit3 className="h-3.5 w-3.5" />
-                <span>
-                  {isTemplateSelectorOpen ? t('ফরম্যাট তালিকা বন্ধ করুন', 'Close Template List') : t('টেমপ্লেট পরিবর্তন করুন', 'Change Template')}
-                </span>
+                {templateListOpen !== true && (
+                  <span className={templateListOpen === null ? 'sm:hidden' : ''}>{t('অন্য আবেদন বেছে নিন', 'Change Template')}</span>
+                )}
+                {templateListOpen !== false && (
+                  <span className={templateListOpen === null ? 'hidden sm:inline' : ''}>{t('তালিকা বন্ধ করুন', 'Close Template List')}</span>
+                )}
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    isTemplateSelectorOpen ? 'rotate-180' : ''
+                    templateListOpen === null ? 'sm:rotate-180' : templateListOpen ? 'rotate-180' : ''
                   }`}
                 />
               </button>
             </div>
 
             {/* Expandable Template Grid */}
-            {isTemplateSelectorOpen && (
-              <div className="border-t border-border-light/80 p-3.5 sm:p-5 bg-surface-light/60 space-y-3.5 animate-in slide-in-from-top-2 duration-200">
+            {templateListOpen !== false && (
+              <div className={`${templateListOpen === null ? 'max-sm:hidden ' : ''}border-t border-border-light/80 p-3.5 sm:p-5 bg-surface-light/60 space-y-3.5 animate-in slide-in-from-top-2 duration-200`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-secondary-light font-cinzel">
-                    {t('প্রমিত আইনি ফরম্যাট থেকে বেছে নিন', 'AVAILABLE LEGAL TEMPLATES')}
+                    {t('কোন আবেদন দরকার, বেছে নিন', 'AVAILABLE LEGAL TEMPLATES')}
                   </span>
 
                   {/* Category Filter Pills */}
@@ -406,7 +432,7 @@ export default function DraftsPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto pr-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:max-h-72 sm:overflow-y-auto sm:pr-1">
                   {filteredCatalog.map((item) => {
                     const isActive = docType === item.id;
                     return (
@@ -421,7 +447,8 @@ export default function DraftsPage() {
                         }`}
                       >
                         <div className="space-y-1">
-                          <div className="flex items-center justify-between gap-1">
+                          {/* The filter above already names the groups; on phones the tag on every card is only noise */}
+                          <div className="hidden sm:flex items-center justify-between gap-1">
                             <span
                               className={`text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
                                 item.category === 'court'
@@ -437,7 +464,7 @@ export default function DraftsPage() {
                             </span>
                             {isActive && <Check className="h-3.5 w-3.5 text-accent-light shrink-0" />}
                           </div>
-                          <h4 className="font-anek font-bold text-xs text-primary-light line-clamp-1">
+                          <h4 className="font-anek font-bold text-xs max-sm:text-base text-primary-light">
                             {t(item.titleBn, item.titleEn)}
                           </h4>
                         </div>
@@ -466,7 +493,7 @@ export default function DraftsPage() {
           >
             <Edit3 className="h-3.5 w-3.5 shrink-0" />
             <span>{t('তথ্য পূরণ', 'Edit Details')}</span>
-            <span className="text-xs opacity-80">({filledCount}/{requiredFields.length})</span>
+            <span className="text-xs opacity-80">({num(`${filledCount}/${requiredFields.length}`)})</span>
           </button>
           <button
             type="button"
@@ -478,7 +505,7 @@ export default function DraftsPage() {
             }`}
           >
             <Eye className="h-3.5 w-3.5 shrink-0" />
-            <span>{t('খসড়া প্রাকদর্শন (A4)', 'Preview Draft')}</span>
+            <span>{t('খসড়া দেখুন', 'Preview Draft')}</span>
           </button>
         </div>
 
@@ -600,7 +627,7 @@ export default function DraftsPage() {
                     className="w-full py-2.5 rounded-xl bg-accent-light text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow active-press"
                   >
                     <Eye className="h-4 w-4" />
-                    <span>{t('সম্পূর্ণ খসড়া প্রাকদর্শন দেখুন', 'View A4 Draft Preview')}</span>
+                    <span>{t('খসড়া দেখুন', 'View A4 Draft Preview')}</span>
                   </button>
                 </div>
               </div>
@@ -620,8 +647,8 @@ export default function DraftsPage() {
                   }`}
                 >
                   {reviewed && isComplete
-                    ? t('তথ্য পর্যালোচিত খসড়া / Reviewed', 'REVIEWED DRAFT')
-                    : t('অসম্পূর্ণ খসড়া / Incomplete', 'INCOMPLETE DRAFT')}
+                    ? t('যাচাই করা খসড়া', 'REVIEWED DRAFT')
+                    : t('অসম্পূর্ণ খসড়া', 'INCOMPLETE DRAFT')}
                 </span>
               </div>
 
@@ -651,7 +678,7 @@ export default function DraftsPage() {
                   className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-accent-light text-white text-xs font-semibold shadow hover:opacity-90 disabled:opacity-50 transition-all cursor-pointer active-press"
                 >
                   <Download className="h-3.5 w-3.5" />
-                  <span>{exportingPdf ? t('পিডিএফ হচ্ছে...', 'Generating...') : t('A4 PDF ডাউনলোড', 'Download PDF')}</span>
+                  <span>{exportingPdf ? t('পিডিএফ হচ্ছে...', 'Generating...') : t('পিডিএফ ডাউনলোড', 'Download PDF')}</span>
                 </button>
               </div>
             </div>
@@ -667,7 +694,7 @@ export default function DraftsPage() {
                   type="button"
                   onClick={() => setExportError(null)}
                   className="text-red-600 hover:text-red-900 text-xs font-bold px-2 py-0.5 rounded cursor-pointer"
-                  aria-label="Dismiss error"
+                  aria-label={t('বন্ধ করুন', 'Dismiss error')}
                 >
                   ✕
                 </button>
@@ -693,19 +720,19 @@ export default function DraftsPage() {
             <div className="no-print p-4 rounded-2xl border border-border-light bg-surface-cardLight text-xs text-secondary-light space-y-2 shadow-2xs lg:shrink-0">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-light/60 pb-2">
                 <span>
-                  <strong className="text-primary-light font-medium">{t('আইনি ফরম্যাট:', 'Legal Format:')}</strong>{' '}
+                  <strong className="text-primary-light font-medium">{t('আবেদনের ধরন:', 'Legal Format:')}</strong>{' '}
                   <span className="font-anek text-xs font-semibold text-accent-light">
                     {t(activeMetadata.titleBn, activeMetadata.titleEn)}
                   </span>
                 </span>
                 <span className={`text-xs font-semibold px-2 py-0.5 rounded ${isComplete ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
-                  {isComplete ? t('দাখিলযোগ্য খসড়া প্রস্তুত', 'Ready for filing') : t('তথ্য অসম্পূর্ণ', 'Details pending')}
+                  {isComplete ? t('সব তথ্য পূরণ হয়েছে', 'All details filled in') : t('কিছু তথ্য বাকি', 'Details pending')}
                 </span>
               </div>
               <p className="text-xs leading-relaxed text-secondary-light/90 font-hind">
                 <strong className="text-primary-light font-medium">{t('নির্দেশিকা:', 'Notice:')}</strong>{' '}
                 {t(
-                  'এটি MyLaws দ্বারা প্রস্তুতকৃত একটি প্রমিত আইনি কাঠামো। সংশ্লিষ্ট আদালত, ভূমি অফিস বা থানায় দাখিলের পূর্বে নাম, ঠিকানা ও কোর্ট ফি নিজে অথবা বিজ্ঞ আইনজীবীর মাধ্যমে যাচাই করে নিন।',
+                  'এটি একটি খসড়া। থানা, আদালত বা ভূমি অফিসে জমা দেওয়ার আগে নাম, ঠিকানা ও কোর্ট ফি নিজে বা আইনজীবীকে দিয়ে মিলিয়ে নিন।',
                   'This draft template is prepared by MyLaws for formal filing. Verify party details, jurisdiction, and court fees with a lawyer prior to submission.'
                 )}
               </p>
@@ -736,7 +763,7 @@ export default function DraftsPage() {
                 className="flex-1 py-2 px-3 rounded-xl bg-accent-light text-white text-xs font-semibold flex items-center justify-center gap-1 shadow-sm active-press disabled:opacity-50 cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span>{exportingPdf ? t('তৈরি হচ্ছে...', '...') : t('PDF ডাউনলোড', 'PDF')}</span>
+                <span>{exportingPdf ? t('তৈরি হচ্ছে...', '...') : t('পিডিএফ', 'PDF')}</span>
               </button>
             </div>
           </div>

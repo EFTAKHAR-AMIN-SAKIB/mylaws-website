@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useApp } from './AppContext';
 import { useEscapeKey } from '@/lib/useEscapeKey';
 import type { Provision } from '@/data/legal';
 import { fetchProvision, getCachedProvision } from '@/lib/provisionClientCache';
+import { dateLabel, plainTitle, sectionLabel } from '@/lib/sectionLabel';
 import { X, ExternalLink, ShieldCheck, AlertCircle, Calendar } from 'lucide-react';
 
 interface SourceDrawerProps {
@@ -19,7 +21,7 @@ export function findProvision(sourceId: string | null | undefined): Provision | 
 }
 
 export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
-  const { lang, t } = useApp();
+  const { lang, t, num } = useApp();
   const [provision, setProvision] = useState<Provision | undefined>(() => getCachedProvision(sourceId));
   const [loading, setLoading] = useState(false);
 
@@ -49,7 +51,8 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
 
   if (!sourceId) return null;
 
-  return (
+  // Drawn on <body>, so the bottom menu and the floating button stay underneath it.
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs transition-opacity"
       role="dialog"
@@ -67,13 +70,13 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-accent-light" />
             <h3 className="text-sm font-bold text-primary-light">
-              {t('যাচাইকৃত মূল আইনি বিধান', 'Verified Legal Provision')}
+              {t('আইনের ধারা', 'Section of the law')}
             </h3>
           </div>
           <button
             onClick={onClose}
             className="rounded-lg p-1.5 text-secondary-light hover:bg-border-light/40 active-press transition-colors"
-            aria-label="Close modal"
+            aria-label={t('বন্ধ করুন', 'Close')}
           >
             <X className="h-5 w-5" />
           </button>
@@ -86,17 +89,17 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
               {/* Instrument & Section Title */}
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-accent-light dark:text-accent-dark">
-                  {provision.act[lang]}
+                  {num(provision.act[lang])}
                 </span>
                 <h4 className="text-lg font-bold font-display text-primary-light dark:text-primary-dark mt-0.5">
-                  {provision.section} — {provision.title[lang]}
+                  {num(sectionLabel(provision.section, lang))}: {num(plainTitle(provision.title[lang]))}
                 </h4>
               </div>
 
               {/* Verbatim Excerpt */}
               <div className="p-4 rounded-xl bg-surface-cardLight border border-border-light/80 border-l-4 border-l-accent-light space-y-2 shadow-2xs">
                 <span className="text-xs sm:text-xs uppercase font-bold text-accent-light tracking-wider font-cinzel block">
-                  {t('সরকারি গেজেট/পোর্টাল থেকে মূল উদ্ধৃতি (Verbatim Excerpt):', 'Verbatim Excerpt from Official Portal:')}
+                  {t('আইনের মূল পাঠ থেকে:', 'From the text of the law:')}
                 </span>
                 <p className="font-sans text-[13.5px] sm:text-sm font-normal not-italic leading-relaxed text-[#231F1C] tracking-normal select-text">
                   &ldquo;{provision.quote}&rdquo;
@@ -106,10 +109,10 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
               {/* Plain Language Explanation */}
               <div className="space-y-1 text-xs">
                 <h5 className="font-semibold text-primary-light dark:text-primary-dark">
-                  {t('সহজ ভাষার বিশ্লেষণ:', 'Plain Language Explanation:')}
+                  {t('সহজ ভাষায়:', 'In plain words:')}
                 </h5>
                 <p className="text-secondary-light dark:text-secondary-dark leading-relaxed">
-                  {provision.explanation[lang]}
+                  {num(provision.explanation[lang])}
                 </p>
               </div>
 
@@ -118,10 +121,10 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
                 <AlertCircle className="h-4 w-4 text-accent-light dark:text-accent-dark shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <span className="font-semibold text-primary-light dark:text-primary-dark">
-                    {t('আইনি সীমাবদ্ধতা ও সতর্কতা:', 'Legal Boundary & Caveat:')}
+                    {t('খেয়াল রাখুন:', 'Keep in mind:')}
                   </span>
                   <p className="text-secondary-light dark:text-secondary-dark leading-relaxed">
-                    {provision.caution[lang]}
+                    {num(provision.caution[lang])}
                   </p>
                 </div>
               </div>
@@ -131,8 +134,8 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
                 <div className="flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5 text-accent-light dark:text-accent-dark" />
                   <span>
-                    {t('সরকারি পোর্টাল দেখার তারিখ: ', 'Source consulted: ')}
-                    <span className="font-medium text-primary-light dark:text-primary-dark">{provision.checkedOn}</span>
+                    {t('পাঠ সংগ্রহের তারিখ: ', 'Retrieved: ')}
+                    <span className="font-medium text-primary-light dark:text-primary-dark">{num(dateLabel(provision.checkedOn, lang))}</span>
                   </span>
                 </div>
 
@@ -142,18 +145,19 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-semibold text-accent-light dark:text-accent-dark hover:underline"
                 >
-                  <span>{t('bdlaws সরকারি পোর্টালে সম্পূর্ণ পাঠ দেখুন', 'View on bdlaws Portal')}</span>
+                  <span>{t('সরকারি সাইটে পুরো পাঠ দেখুন', 'Read it on the official site')}</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
             </>
           ) : (
             <div className="text-center py-8 text-secondary-light dark:text-secondary-dark">
-              <p>{t('উৎসটির বিস্তারিত তথ্য পাওয়া যায়নি।', 'Source details could not be found.')}</p>
+              <p>{t('ধারাটি পাওয়া যায়নি।', 'This section could not be found.')}</p>
             </div>
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
