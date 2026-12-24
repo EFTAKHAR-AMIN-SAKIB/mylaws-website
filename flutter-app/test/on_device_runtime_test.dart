@@ -34,6 +34,11 @@ void main() {
     expect(OfflineGroundingValidator.ungroundedClaims('ধারা 123', [bn.groundingText]), isEmpty);
   });
 
+  test('a number at the end of an English sentence is still checked', () {
+    expect(OfflineGroundingValidator.ungroundedClaims('Call 54321.', ['Section 7 of the Act.']), contains('54321'));
+    expect(OfflineGroundingValidator.ungroundedClaims('Call 54321.', ['Call 54321 for help.']), isEmpty);
+  });
+
   test('the runtime is offered only on Android 11+ arm64 with enough RAM (and storage for downloads)', () {
     const spec = OnDeviceModels.gemma4E2b;
     expect(OnDeviceModelGate.check(spec, phone()), isEmpty);

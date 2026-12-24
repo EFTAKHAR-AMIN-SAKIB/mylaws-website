@@ -180,7 +180,8 @@ class OfflineGroundingValidator {
       r'(\d+(?:\.\d+)?)\s*(?:working\s*days?|days?|months?|years?|hours?|taka|tk|bdt|%|lakh|crore|'
       r'কার্যদিবস|দিন|মাস|বছর|ঘণ্টা|টাকা|লক্ষ|লাখ|কোটি|হাজার|শতাংশ)',
       caseSensitive: false);
-  static final RegExp _longNumber = RegExp(r'(?<![\d.])(\d{3,6})(?![\d.])');
+  // A number right before a full stop ("call 12345.") is still checked; only a decimal ("1.5") is skipped.
+  static final RegExp _longNumber = RegExp(r'(?<![\d.])(\d{3,6})(?!\d|\.\d)');
 
   static List<String> ungroundedClaims(String answer, List<String> groundingTexts) {
     final text = normalizeDigits(answer);

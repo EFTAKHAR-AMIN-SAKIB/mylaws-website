@@ -3,7 +3,7 @@
 MyLaws (`আমার অধিকার ও আইন`) is a citizen-first legal guide for Bangladesh, built to live in your pocket and work even when your internet connection does not. It explains everyday rights in plain, polite Bangla (`আপনি`) and English, cites the exact statutory provisions from the Bangladesh Code, walks you through what to do next, and helps you prepare printable A4 legal drafts.
 
 - **Website:** [www.mylaws.app](https://www.mylaws.app)
-- **Version:** `1.2.3+7`
+- **Version:** `1.2.4+8`
 - **Stack:** Flutter 3.27+, Dart 3.6+, Riverpod, GoRouter, LiteRT-LM (`flutter_edge_ai_litertlm`)
 - **Targets:** Android 8.0+ (API 26+, target API 36) and Flutter Web
 
