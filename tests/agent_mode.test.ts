@@ -205,6 +205,9 @@ describe('dates in the application', () => {
     const now = Date.parse('2026-12-25T20:00:00Z'); // the 26th in Dhaka
     expect(withRealDates('গতকাল সন্ধ্যা ৭টা', now)).toMatch(/^২৫ ডিসেম্বর,? ২০২৬ সন্ধ্যা ৭টা$/);
     expect(withRealDates('আজ সকালে', now)).toMatch(/^২৬ ডিসেম্বর/);
+    expect(withRealDates('2026-12-24T19:00:00', now)).toMatch(/^২৪ ডিসেম্বর,? ২০২৬, সন্ধ্যা ৭:০০$/);
+    expect(withRealDates('2026-12-24', now)).toMatch(/^২৪ ডিসেম্বর,? ২০২৬$/);
+    expect(withRealDates('ফোন 01700-000000, কেস 2026-99-99', now)).toBe('ফোন 01700-000000, কেস 2026-99-99');
     expect(withRealDates('সমাজের লোকজন', now)).toBe('সমাজের লোকজন');
     expect(withRealDates('গতকাল (২৪ ডিসেম্বর)', now)).toBe('গতকাল (২৪ ডিসেম্বর)');
   });

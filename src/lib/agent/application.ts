@@ -1,6 +1,6 @@
 /** The agent's application tools. They run in the browser with the same templates as /drafts; nothing is uploaded. */
 import { DRAFT_CATALOG, getDefaultRecipient, getDraftFields, prepareDraftDocument } from '@/lib/drafts';
-import { dateLabel } from '@/lib/sectionLabel';
+import { dateLabel, timeLabel } from '@/lib/sectionLabel';
 import type { DocumentType } from '@/types/contracts';
 
 export function applicationType(raw: unknown): DocumentType | null {
@@ -9,8 +9,17 @@ export function applicationType(raw: unknown): DocumentType | null {
 
 const bnDate = (daysAgo: number, now: number) => dateLabel(new Date(now + 6 * 3_600_000 - daysAgo * 86_400_000).toISOString(), 'bn');
 
-/** An application is read days later: "yesterday" must be a real date. */
-export function withRealDates(text: string, now: number = Date.now()): string {
+/** "2026-12-24T19:00:00", as models like to write, in the words of a Bangla application. */
+const ISO_DATE = /(?<!\d)(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?(?!\d)/g;
+const isoInWords = (raw: string, y: string, m: string, d: string, h?: string, min?: string): string => {
+  if (+m < 1 || +m > 12 || +d < 1 || +d > 31 || (h && +h > 23)) return raw;
+  const date = dateLabel(`${y}-${m}-${d}`, 'bn');
+  return h && min ? `${date}, ${timeLabel(new Date(+y, +m - 1, +d, +h, +min), 'bn')}` : date;
+};
+
+/** An application is read days later, by a person: real dates, in words. */
+export function withRealDates(raw: string, now: number = Date.now()): string {
+  const text = raw.replace(ISO_DATE, isoInWords);
   const alone = (word: string) => new RegExp(`(?<![\\p{L}\\p{M}])(?:${word})(?![\\p{L}\\p{M}])`, 'gu');
   // Already dated, as in "গতকাল (২৪ ডিসেম্বর)": leave it.
   if (/[০-৯0-9]\s*(?:জানুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর)/u.test(text)) return text;
