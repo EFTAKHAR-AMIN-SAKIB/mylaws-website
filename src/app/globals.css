@@ -392,6 +392,29 @@ html, body {
     background: #ffffff !important;
     color: #000000 !important;
   }
+
+  /* Draft evidence photos: one page each, caption and photo together (page.tsx in src/app/drafts).
+     Without the next two rules Chrome cuts off the last photos: it does not count the space the page breaks add
+     inside a clipped body with flex columns. */
+  html, body, .printable-document {
+    overflow: visible !important;
+  }
+  body:has(.evidence-page) .min-h-screen {
+    display: block !important;
+    min-height: 0 !important;
+  }
+  .evidence-page {
+    break-before: page;
+    break-inside: avoid;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+  .evidence-page img {
+    max-height: 200mm;
+    width: auto;
+    margin-top: 4mm !important;
+  }
 }
 
 /* ========================================================
