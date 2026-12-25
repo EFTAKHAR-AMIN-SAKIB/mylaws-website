@@ -1,4 +1,5 @@
 import React from 'react';
+import { ChevronRight } from 'lucide-react';
 import { useApp } from '@/components/AppContext';
 import { journeySentence, PHASES } from '@/data/roadmap';
 import { InkSegment } from './Rail';
@@ -53,6 +54,7 @@ export function JourneyOverview() {
                     <span className={`rm-stop-title ${heading}`}>{t(phase.title.bn, phase.title.en)}</span>{' '}
                     <StatusLabel status={phase.status} />{' '}
                     <span className="rm-caption">{t(phase.caption.bn, phase.caption.en)}</span>
+                    <ChevronRight className="rm-stop-chevron h-4 w-4 shrink-0" aria-hidden="true" />
                   </span>
                 </a>
               </li>

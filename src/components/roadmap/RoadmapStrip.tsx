@@ -14,9 +14,12 @@ export function RoadmapStrip() {
   return (
     <section id="roadmap" aria-labelledby="roadmap-strip-title" className="rm-strip scroll-mt-16">
       <div className="mx-auto flex max-w-7xl flex-col gap-x-10 gap-y-4 px-4 py-7 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        <h2 id="roadmap-strip-title" className={`${lang === 'bn' ? 'font-anek' : 'font-display'} text-xl font-bold text-primary-light`}>
-          {t(sentence.bn, sentence.en)}
-        </h2>
+        <div className="space-y-1">
+          <p className="rm-eyebrow">{t('আমাদের যাত্রা', 'Our journey')}</p>
+          <h2 id="roadmap-strip-title" className={`${lang === 'bn' ? 'font-anek' : 'font-display'} text-xl font-bold text-primary-light`}>
+            {t(sentence.bn, sentence.en)}
+          </h2>
+        </div>
         {/* The sentence above says the same in words. */}
         <div className="rm-strip-line" aria-hidden="true">
           {PHASES.map((phase, i) => (
@@ -26,7 +29,7 @@ export function RoadmapStrip() {
             </React.Fragment>
           ))}
         </div>
-        <Link href="/roadmap" className="rm-link self-start lg:self-auto">
+        <Link href="/roadmap" className="rm-link self-stretch sm:self-start lg:self-auto">
           {t('পুরো যাত্রাটা দেখুন', 'See our journey')}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>

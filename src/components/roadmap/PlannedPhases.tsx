@@ -20,12 +20,13 @@ export function PlannedPhases() {
         <ol className="rm-rail rm-rail-planned mt-6 sm:mt-10" style={{ '--rm-columns': `repeat(${planned.length}, minmax(0, 1fr))` } as React.CSSProperties}>
           {planned.map((phase, i) => (
             <li key={phase.id} id={`phase-${phase.id}`} className="rm-stop rm-anchor">
-              <span className="rm-track">
+              <span className="rm-track rm-planned-track">
                 <PhaseMark status={phase.status} number={num(String(phase.id))} />
                 {i < planned.length - 1 && <InkSegment solid={false} index={i + 1} />}
               </span>
               <article aria-labelledby={`phase-${phase.id}-title`} className="rm-plan-card">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <PhaseMark status={phase.status} number={num(String(phase.id))} className="rm-mark-sm sm:hidden" />
                   <span className="rm-number">{t(`ধাপ ${num(String(phase.id))}`, `Phase ${phase.id}`)}</span>
                   <StatusLabel status={phase.status} />
                 </div>
@@ -35,6 +36,11 @@ export function PlannedPhases() {
                 <p className="rm-summary">{t(phase.summary.bn, phase.summary.en)}</p>
                 <TaskList phase={phase} className="mt-4" />
               </article>
+              {i < planned.length - 1 && (
+                <span className="rm-planned-joiner" aria-hidden="true">
+                  <InkSegment solid={false} index={i + 1} />
+                </span>
+              )}
             </li>
           ))}
         </ol>
