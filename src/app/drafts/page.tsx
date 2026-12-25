@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '@/components/AppContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { EvidencePhotos } from '@/components/EvidencePhotos';
 import {
   prepareDraftDocument,
   assembleDraftPlainText,
@@ -17,6 +18,7 @@ import {
   type DraftTypeMetadata,
 } from '@/lib/drafts';
 import { exportElementToA4Pdf } from '@/lib/pdf';
+import { attachmentsText, evidenceCaption, type EvidencePhoto } from '@/lib/evidence';
 import { dateLabel } from '@/lib/sectionLabel';
 import type { DocumentType, DraftDocument, DraftFacts, FactValue } from '@/types/contracts';
 import {
@@ -75,6 +77,10 @@ export default function DraftsPage() {
   const [copied, setCopied] = useState(false);
   const [exportingPdf, setExportingPdf] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
+
+  // Evidence photos live only here, in memory: never uploaded, stored or logged.
+  const [photos, setPhotos] = useState<EvidencePhoto[]>([]);
+  const [photosBusy, setPhotosBusy] = useState(false);
 
   // Mobile view tab toggle: 'edit' or 'preview'
   const [mobileTab, setMobileTab] = useState<'edit' | 'preview'>('edit');
@@ -150,10 +156,16 @@ export default function DraftsPage() {
     setReviewed(false); // Invalidate review status upon editing
   };
 
+  const handlePhotosChange = (update: (prev: EvidencePhoto[]) => EvidencePhoto[]) => {
+    setPhotos(update);
+    setReviewed(false);
+  };
+
   // Only the fields this template asks for: a date typed for another draft type must not turn up in this one.
   const currentFacts: DraftFacts = {
     fields: getDraftFields(docType).map(({ key }) => {
-      const value = formData[key] ?? '';
+      const typed = formData[key] ?? '';
+      const value = key === 'attachments' ? attachmentsText(typed, photos) : typed;
       return {
         fieldId: key,
         value,
@@ -288,7 +300,8 @@ export default function DraftsPage() {
 
       await exportElementToA4Pdf(
         printRef.current,
-        `MyLaws_${docType.toUpperCase()}_Draft.pdf`
+        `MyLaws_${docType.toUpperCase()}_Draft.pdf`,
+        photos.map((photo, i) => ({ ...photo, caption: evidenceCaption(i, photo) }))
       );
     } catch (err: any) {
       console.error('PDF export failed:', err);
@@ -603,6 +616,8 @@ export default function DraftsPage() {
                 );
               })}
 
+              <EvidencePhotos photos={photos} onChange={handlePhotosChange} busy={photosBusy} onBusyChange={setPhotosBusy} />
+
               {/* Factual Review Confirmation Card */}
               <div className="p-4 rounded-2xl border border-border-light bg-surface-cardLight shadow-xs">
                 <label className="flex items-start gap-3 cursor-pointer text-xs text-secondary-light font-hind">
@@ -664,8 +679,9 @@ export default function DraftsPage() {
 
                 <button
                   type="button"
+                  disabled={photosBusy}
                   onClick={handlePrint}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border-light text-xs font-medium text-secondary-light hover:text-primary-light hover:border-accent-light/40 bg-surface-light transition-all cursor-pointer shadow-2xs active-press"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-border-light text-xs font-medium text-secondary-light hover:text-primary-light hover:border-accent-light/40 bg-surface-light transition-all cursor-pointer shadow-2xs active-press disabled:opacity-50"
                 >
                   <Printer className="h-3.5 w-3.5 text-accent-light" />
                   <span>{t('প্রিন্ট', 'Print')}</span>
@@ -673,7 +689,7 @@ export default function DraftsPage() {
 
                 <button
                   type="button"
-                  disabled={exportingPdf}
+                  disabled={exportingPdf || photosBusy}
                   onClick={handlePdfExport}
                   className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-accent-light text-white text-xs font-semibold shadow hover:opacity-90 disabled:opacity-50 transition-all cursor-pointer active-press"
                 >
@@ -714,6 +730,15 @@ export default function DraftsPage() {
                   </div>
                 ))}
               </div>
+
+              {/* Evidence pages: seen here and printed one per page. The PDF adds the photos itself (src/lib/pdf.ts). */}
+              {photos.map((photo, i) => (
+                <figure key={photo.id} data-html2canvas-ignore className="evidence-page border-t border-dashed border-border-light pt-5">
+                  <figcaption className="font-semibold break-words">{evidenceCaption(i, photo)}</figcaption>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo.url} alt={evidenceCaption(i, photo)} className="mt-3 mx-auto max-w-full h-auto" />
+                </figure>
+              ))}
             </div>
 
             {/* Legal Notice Footer Card */}
@@ -750,15 +775,16 @@ export default function DraftsPage() {
               </button>
               <button
                 type="button"
+                disabled={photosBusy}
                 onClick={handlePrint}
-                className="py-2 px-3 rounded-xl border border-border-light text-xs font-semibold flex items-center justify-center gap-1 active-press bg-surface-light text-secondary-light cursor-pointer shadow-2xs"
+                className="py-2 px-3 rounded-xl border border-border-light text-xs font-semibold flex items-center justify-center gap-1 active-press bg-surface-light text-secondary-light cursor-pointer shadow-2xs disabled:opacity-50"
               >
                 <Printer className="h-3.5 w-3.5 text-accent-light" />
                 <span>{t('প্রিন্ট', 'Print')}</span>
               </button>
               <button
                 type="button"
-                disabled={exportingPdf}
+                disabled={exportingPdf || photosBusy}
                 onClick={handlePdfExport}
                 className="flex-1 py-2 px-3 rounded-xl bg-accent-light text-white text-xs font-semibold flex items-center justify-center gap-1 shadow-sm active-press disabled:opacity-50 cursor-pointer"
               >

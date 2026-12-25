@@ -113,7 +113,7 @@ Full details live on [`/privacy`](https://www.mylaws.app/privacy) (`src/app/priv
 - **Interactive Landing Page (`/`)**: 3D Turntable Scales hero, interactive 3D Phone Preview (`PhoneShowcase.tsx`), kinetic & annotated **Built for Trust** section (`TrustPillars.tsx`) highlighting Zero AI Hallucination and Local-First Privacy, and interactive topic explorer.
 - **Bilingual Legal Assistant (`/ask`)**: Multi-turn consultation in Bangla, English, and Banglish with `JusticeGavelAvatar`, verifiable statutory drawer, local + optional D1 history, one-click `Purge All`, and faithful Bangla/English answer translation.
 - **Statutory Sources Directory (`/sources`)**: Searchable library of 1,736 verified provisions across 115 Acts with category filters and direct links to `bdlaws.minlaw.gov.bd`.
-- **Bangla Draft Studio (`/drafts`)**: 10 web templates (Police GD, DIFE Labour, DNCRP Consumer, Family Court, Domestic Violence, Land Crime, SRA s.9, Mutation, NI Act s.138, Bail) with live preview and client-side A4 PDF export.
+- **Bangla Draft Studio (`/drafts`)**: 10 web templates (Police GD, DIFE Labour, DNCRP Consumer, Family Court, Domestic Violence, Land Crime, SRA s.9, Mutation, NI Act s.138, Bail) with live preview and client-side A4 PDF export. Up to 6 evidence photos (receipt, screenshot, product) can be added as captioned pages; they are resized on the device and never uploaded.
 - **Legal Help Guide (`/lawyers`)**: Official guidance for National Legal Aid (**16699**), district legal aid offices, and verifying licensed advocates.
 - **Android Download (`/download`)**: Preview APK download with manifest-verified size and SHA-256 checksum.
 

@@ -49,7 +49,7 @@ export default function PrivacyPage() {
           </p>
 
           <p className="text-xs text-secondary-light/80 font-hind">
-            {t('সর্বশেষ হালনাগাদ: ২৪ ডিসেম্বর ২০২৬', 'Last updated: 24 December 2026')}
+            {t('সর্বশেষ হালনাগাদ: ২৫ ডিসেম্বর ২০২৬', 'Last updated: 25 December 2026')}
           </p>
         </div>
 
@@ -64,8 +64,8 @@ export default function PrivacyPage() {
             </div>
             <p className="text-xs text-secondary-light font-hind leading-relaxed">
               {t(
-                'কথোপকথন ও সেটিংস ব্রাউজারে থাকে; খসড়া কেবল মেমোরিতে থাকে ও PDF ডিভাইসেই তৈরি হয়। সাইন ইন ছাড়াও দিনে কয়েকটি প্রশ্ন করা যায়।',
-                'Chats and settings stay in browser storage; drafts stay in memory and PDFs render locally. You can ask a few questions a day without signing in.'
+                'কথোপকথন ও সেটিংস ব্রাউজারে থাকে; খসড়া ও প্রমাণের ছবি কেবল মেমোরিতে থাকে ও PDF ডিভাইসেই তৈরি হয়। সাইন ইন ছাড়াও দিনে কয়েকটি প্রশ্ন করা যায়।',
+                'Chats and settings stay in browser storage; drafts and evidence photos stay in memory and PDFs render locally. You can ask a few questions a day without signing in.'
               )}
             </p>
           </div>
@@ -156,6 +156,12 @@ export default function PrivacyPage() {
                 {t(
                   'খসড়া ও A4 PDF: Draft Studio (/drafts)-এ লেখা আপনার নাম, ফোন নম্বর, ঠিকানা ও ঘটনার বিবরণ কেবল ব্রাউজারের অস্থায়ী মেমোরিতে থাকে (পেজ রিফ্রেশ বা বন্ধ করলে মুছে যায়) এবং A4 PDF সরাসরি আপনার ডিভাইসেই তৈরি হয়। /ask থেকে খসড়ায় তথ্য স্থানান্তরের জন্য সাময়িকভাবে sessionStorage ব্যবহৃত হয়। খসড়া কখনোই ক্লাউডে বা Cloudflare D1-এ সংরক্ষিত হয় না।',
                   'Drafts & A4 PDFs: personal details entered in Draft Studio (/drafts) live only in temporary browser memory (cleared when you refresh or close the tab), and A4 PDFs are rendered locally on your device. Moving a draft handoff from /ask to /drafts briefly uses sessionStorage. Drafts are never stored in Cloudflare D1.'
+                )}
+              </li>
+              <li>
+                {t(
+                  'প্রমাণের ছবি: /drafts-এ রসিদ, স্ক্রিনশট বা পণ্যের ছবি যোগ করলে তা আপনার ডিভাইসেই ছোট করে নতুন JPEG ছবি বানানো হয়, এতে ছবির ভেতরের লোকেশন ও ক্যামেরার তথ্য বাদ পড়ে। তবে ছবিতে যা দেখা যায় (নাম, ফোন নম্বর, ঠিকানা) তা থেকে যায়। ছবি, ছবির নাম ও লেনদেন নম্বর আমাদের সার্ভারে যায় না, ব্রাউজারের স্টোরেজেও রাখা হয় না। পেজ রিফ্রেশ বা বন্ধ করলে মুছে যায়। ডাউনলোড করা PDF আপনার ডিভাইসে থাকে, সেটি কাকে দেবেন তা আপনিই ঠিক করেন।',
+                  'Evidence photos: when you add a receipt, screenshot or product photo in /drafts, your device makes a smaller new JPEG of it, which leaves out the location and camera details stored in the original file. Whatever can be seen in the photo (names, phone numbers, addresses) stays visible. Photos, their labels and transaction IDs are never sent to our servers or kept in browser storage, and are cleared when you refresh or close the page. The PDF you download stays on your device, and you decide who gets it.'
                 )}
               </li>
               <li>
@@ -324,8 +330,8 @@ export default function PrivacyPage() {
             </h2>
             <p>
               {t(
-                'MyLaws ওয়েবসাইট ও অ্যান্ড্রয়েড অ্যাপে কোনো বিজ্ঞাপন নেটওয়ার্ক, অ্যানালিটিক্স বা ব্যবহারকারীর আচরণ ট্র্যাকিং নেই। ওয়েবসাইটের ফন্টগুলো সার্ভার থেকেই পরিবেশন করা হয় এবং ব্রাউজারে ক্যামেরা, মাইক্রোফোন ও লোকেশন নীতিগতভাবে বন্ধ রাখা হয়। আরও জানতে ',
-                'Neither the MyLaws website nor the Android app uses ad networks, analytics SDKs, or behavioral tracking. Website fonts are self hosted at build time, and browser camera, microphone, and geolocation permissions are disabled by security policy. You can also review our '
+                'MyLaws ওয়েবসাইট ও অ্যান্ড্রয়েড অ্যাপে কোনো বিজ্ঞাপন নেটওয়ার্ক, অ্যানালিটিক্স বা ব্যবহারকারীর আচরণ ট্র্যাকিং নেই। ওয়েবসাইটের ফন্টগুলো সার্ভার থেকেই পরিবেশন করা হয় এবং ব্রাউজারে ক্যামেরা, মাইক্রোফোন ও লোকেশন নীতিগতভাবে বন্ধ রাখা হয়। আবেদনে ছবি যোগ করতে আপনার ফোনের নিজের ক্যামেরা অ্যাপ বা গ্যালারি খোলে; ওয়েবসাইট শুধু আপনার বেছে দেওয়া ছবিটিই পায়। আরও জানতে ',
+                'Neither the MyLaws website nor the Android app uses ad networks, analytics SDKs, or behavioral tracking. Website fonts are self hosted at build time, and browser camera, microphone, and geolocation permissions are disabled by security policy. Adding a photo to a draft opens your phone\'s own camera app or gallery, and the website receives only the photos you choose. You can also review our '
               )}
               <Link href="/sources" className="text-accent-light font-semibold underline underline-offset-2">
                 {t('আইন ও বিষয়', 'Laws & Topics')}
