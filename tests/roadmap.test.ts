@@ -7,6 +7,7 @@ import {
   nextPhase,
   PHASES,
   PLANNED_NOTE,
+  READY_EXAMPLE,
   roadmapProgress,
   STATUS_LABEL,
   tasksDone,
@@ -23,7 +24,7 @@ function pairs(value: unknown): Pair[] {
   if ('bn' in value && 'en' in value) return [value as Pair];
   return Object.values(value).flatMap(pairs);
 }
-const ALL_TEXT = pairs([PHASES, STATUS_LABEL, PLANNED_NOTE, AGENT_CONCEPT, journeySentence(), PHASES.map(tasksDone)]);
+const ALL_TEXT = pairs([PHASES, STATUS_LABEL, PLANNED_NOTE, READY_EXAMPLE, AGENT_CONCEPT, journeySentence(), PHASES.map(tasksDone)]);
 
 describe('roadmap data', () => {
   it('has six phases in order', () => {
@@ -36,18 +37,18 @@ describe('roadmap data', () => {
     expect(nextPhase()?.title.en).toBe('Agent Mode');
   });
 
-  it('calculates progress from the completed phases', () => {
-    expect(roadmapProgress()).toEqual({ total: 6, done: 2, percent: 33, remaining: 67 });
-    expect(roadmapProgress(withStatus(3, 'complete'))).toEqual({ total: 6, done: 3, percent: 50, remaining: 50 });
-    expect(roadmapProgress([])).toEqual({ total: 0, done: 0, percent: 0, remaining: 100 });
+  it('counts the completed phases', () => {
+    expect(roadmapProgress()).toEqual({ total: 6, done: 2 });
+    expect(roadmapProgress(withStatus(3, 'complete'))).toEqual({ total: 6, done: 3 });
+    expect(roadmapProgress([])).toEqual({ total: 0, done: 0 });
   });
 
   it('writes the summary sentence from the data', () => {
     expect(journeySentence()).toEqual({
-      bn: '৬টি ফেজের ২টি সম্পূর্ণ। এরপর এজেন্ট মোড।',
+      bn: '৬টা ধাপের ২টা শেষ। এরপর আসছে এজেন্ট মোড।',
       en: '2 of 6 phases complete. Agent Mode is next.',
     });
-    expect(tasksDone(PHASES[0])).toEqual({ bn: '৪টির ৪টি কাজ শেষ', en: '4 of 4 done' });
+    expect(tasksDone(PHASES[0])).toEqual({ bn: '৪টা কাজের ৪টাই শেষ', en: '4 of 4 done' });
   });
 
   it('has all tasks done in a complete phase, and never in the others', () => {

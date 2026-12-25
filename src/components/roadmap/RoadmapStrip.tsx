@@ -27,7 +27,7 @@ export function RoadmapStrip() {
           ))}
         </div>
         <Link href="/roadmap" className="rm-link self-start lg:self-auto">
-          {t('আমাদের যাত্রা দেখুন', 'See our journey')}
+          {t('পুরো যাত্রাটা দেখুন', 'See our journey')}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>

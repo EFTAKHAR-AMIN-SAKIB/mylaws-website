@@ -2146,7 +2146,6 @@ html[lang='bn'] :is(.leading-none, .leading-tight, .leading-snug, [class*='leadi
 
 /* Overview */
 .rm-overview { padding: 16px 0 28px; }
-.rm-overview-head { display: grid; gap: 10px; }
 .rm-eyebrow {
   font-family: var(--font-cinzel), serif;
   font-size: 0.875rem;
@@ -2160,44 +2159,23 @@ html[lang='bn'] .rm-page .rm-eyebrow {
   letter-spacing: normal;
   line-height: 1.6;
 }
+.rm-page .rm-title {
+  margin-top: 2px;
+  font-size: 1.875rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
 .rm-page .rm-sentence {
   margin-top: 4px;
   font-family: var(--font-hind), sans-serif;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.6;
   font-weight: 600;
   color: var(--rm-ink);
-  text-wrap: balance;
 }
-.rm-page .rm-progress-figure {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  line-height: 1.2;
-}
-.rm-count {
-  display: block;
-  height: 1.1em;
-  overflow: hidden;
-  font-family: var(--font-anek), sans-serif;
-  font-size: 3rem;
-  line-height: 1.1;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.rm-count-column { display: block; }
-.rm-count-column > span { display: block; height: 1.1em; }
-.rm-count-column > span::before { content: attr(data-value); }
-.rm-progress-words { display: grid; font-family: var(--font-hind), sans-serif; }
-.rm-progress-done { font-size: 1.125rem; line-height: 1.5; font-weight: 700; }
-.rm-progress-left { font-size: 1rem; line-height: 1.5; color: var(--rm-soft); }
-.rm-page .rm-progress-note {
-  font-family: var(--font-hind), sans-serif;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--rm-soft);
-}
-.rm-rail-overview { margin-top: 14px; }
+.rm-rail-overview { margin-top: 20px; }
 .rm-stop-link { border-radius: 12px; text-decoration: none; }
 .rm-stop-link:focus-visible { outline: 2px solid var(--rm-bronze); outline-offset: 2px; }
 .rm-stop-text {
@@ -2226,6 +2204,7 @@ html[lang='bn'] .rm-page .rm-eyebrow {
   font-size: 1rem;
   line-height: 1.5;
   color: var(--rm-soft);
+  text-wrap: balance;
 }
 .rm-stop-link:hover .rm-stop-title { text-decoration-color: var(--rm-bronze); }
 .rm-stop-next .rm-stop-title { font-size: 1.375rem; }
@@ -2250,6 +2229,72 @@ html[lang='bn'] .rm-page .rm-eyebrow {
   color: var(--rm-soft);
   text-wrap: pretty;
 }
+/* What a finished phase looks like in use */
+.rm-picture {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 18px;
+  border: 1.5px dashed var(--rm-line);
+  border-radius: 16px;
+  background: var(--rm-paper);
+}
+.rm-page .rm-picture p { font-family: var(--font-hind), sans-serif; line-height: 1.6; }
+.rm-picture .rm-picture-question {
+  justify-self: end;
+  border-color: var(--rm-sand);
+  border-radius: 14px 4px 14px 14px;
+  background: #F4ECE0;
+}
+.rm-picture-reply {
+  justify-self: start;
+  padding: 12px 14px;
+  border: 1px solid var(--rm-line);
+  border-radius: 4px 14px 14px 14px;
+  background: #FFFFFF;
+  font-size: 1rem;
+}
+.rm-cite,
+.rm-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-hind), sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--rm-bronze);
+}
+.rm-cite { margin-top: 8px; }
+.rm-sheet {
+  width: min(100%, 340px);
+  justify-self: center;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--rm-line);
+  background: #FFFFFF;
+  box-shadow: 4px 4px 0 var(--rm-line);
+}
+.rm-page .rm-picture .rm-sheet-title { text-align: center; font-size: 1rem; font-weight: 700; }
+.rm-sheet-body { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.rm-sheet-lines { flex: 1; min-width: 0; height: 60px; }
+.rm-sheet-lines path { stroke: var(--rm-bronze); stroke-width: 1.8; stroke-linecap: round; opacity: 0.6; }
+.rm-photo {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--rm-sand);
+  border-radius: 4px;
+  font-family: var(--font-hind), sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--rm-soft);
+}
+.rm-photo svg { color: var(--rm-bronze); }
+.rm-print { justify-self: center; }
 .rm-tasks { display: grid; gap: 10px; }
 .rm-page .rm-tasks li {
   display: flex;
@@ -2432,10 +2477,8 @@ html[lang='bn'] .rm-page .rm-eyebrow {
 
 @media (min-width: 640px) {
   .rm-overview { padding: 40px 0 48px; }
-  .rm-overview-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 40px; }
-  .rm-page .rm-sentence { margin-top: 10px; font-size: 1.25rem; }
-  .rm-count { font-size: 4.5rem; }
-  .rm-progress-done { font-size: 1.375rem; }
+  .rm-page .rm-title { margin-top: 6px; font-size: 2.75rem; }
+  .rm-page .rm-sentence { margin-top: 8px; font-size: 1.375rem; }
   .rm-rail-overview { margin-top: 32px; }
   .rm-card { padding: 32px; }
   .rm-plan-card { padding: 26px; }
@@ -2450,18 +2493,16 @@ html[lang='bn'] .rm-page .rm-eyebrow {
   .rm-overview {
     display: flex;
     align-items: center;
-    min-height: min(calc(100svh - 62px), 860px);
+    min-height: min(calc(100svh - 62px), 740px);
     padding: 32px 0;
   }
-  .rm-count { font-size: 6rem; }
-  .rm-progress-done { font-size: 1.625rem; }
-  .rm-progress-left { font-size: 1.125rem; }
-  .rm-page .rm-sentence { font-size: 1.5rem; }
+  .rm-page .rm-title { font-size: 3.25rem; }
+  .rm-page .rm-sentence { font-size: 1.625rem; }
 
   /* The line runs across: each stop is a column, and its piece of the line fills the rest of the width */
-  .rm-rail { display: grid; grid-template-columns: repeat(var(--rm-cols), minmax(0, 1fr)); }
+  .rm-rail { display: grid; grid-template-columns: var(--rm-columns); }
   .rm-rail > li { display: flex; flex-direction: column; }
-  .rm-rail-overview { margin-top: clamp(28px, 7svh, 72px); }
+  .rm-rail-overview { margin-top: clamp(28px, 7svh, 64px); }
   .rm-stop { display: flex; flex-direction: column; flex: 1; }
   .rm-track { flex-direction: row; height: 68px; }
   .rm-seg { width: auto; height: 16px; min-height: 0; }
@@ -2471,7 +2512,7 @@ html[lang='bn'] .rm-page .rm-eyebrow {
   .rm-mark { width: 44px; height: 44px; }
   .rm-mark-next { width: 64px; height: 64px; }
   .rm-mark-sm { width: 36px; height: 36px; }
-  .rm-stop-text { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-right: 12px; padding: 8px 2px 8px 0; border-radius: 8px; }
+  .rm-stop-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-right: 12px; padding: 8px 2px 8px 0; border-radius: 8px; }
   /* Focus frames the stop's own text, so it never cuts through the next column */
   .rm-stop-link:focus-visible { outline: none; }
   .rm-stop-link:focus-visible .rm-stop-text { outline: 2px solid var(--rm-bronze); outline-offset: 5px; }
@@ -2481,19 +2522,23 @@ html[lang='bn'] .rm-page .rm-eyebrow {
   .rm-stop-title { font-size: 1.1875rem; }
   .rm-stop-next .rm-stop-title { font-size: 1.5rem; line-height: 1.3; }
   .rm-rail-planned .rm-stop:not(:last-child) .rm-plan-card { margin-bottom: 0; }
+  .rm-picture { min-height: 206px; }
   .rm-plan-card { flex: 1; margin-top: 12px; margin-right: 20px; }
   .rm-rail-planned .rm-stop:last-child .rm-plan-card { margin-right: 0; }
 }
 @media (min-width: 1280px) {
-  .rm-page .rm-sentence { margin-top: 16px; font-size: 1.75rem; }
-  .rm-count { font-size: 7rem; }
-  .rm-rail-overview .rm-stop-title { font-size: 1.25rem; }
-  .rm-rail-overview .rm-stop-next .rm-stop-title { font-size: 1.75rem; }
+  .rm-page .rm-title { font-size: 4rem; line-height: 1.25; }
+  .rm-page .rm-sentence { margin-top: 12px; font-size: 1.875rem; }
+  .rm-rail-overview .rm-stop-title { font-size: 1.3125rem; }
+  .rm-rail-overview .rm-stop-next .rm-stop-title { font-size: 2.125rem; }
+  .rm-rail-overview .rm-stop-next .rm-caption { font-size: 1.125rem; }
+  .rm-rail-overview .rm-track { height: 80px; }
+  .rm-rail-overview .rm-mark { width: 48px; height: 48px; }
+  .rm-rail-overview .rm-mark-next { width: 76px; height: 76px; }
 }
 
 /* Motion: the opening plays once, the case file once when it is reached. Nothing loops. */
 @keyframes rm-draw { from { stroke-dashoffset: 1; } }
-@keyframes rm-count { from { transform: translateY(0); } }
 @keyframes rm-pulse {
   from { transform: scale(0.9); opacity: 0.7; }
   to { transform: scale(1.55); opacity: 0; }
@@ -2503,7 +2548,6 @@ html[lang='bn'] .rm-page .rm-eyebrow {
   .rm-live .rm-ink { animation: rm-draw 500ms cubic-bezier(0.45, 0.05, 0.4, 1) var(--rm-delay, 0ms) backwards; }
   .rm-live .rm-tick { animation: rm-draw 280ms ease-out var(--rm-delay, 0ms) backwards; }
   .rm-live .rm-pulse { animation: rm-pulse 700ms ease-out var(--rm-delay, 0ms) 1 backwards; }
-  .rm-live .rm-count-column { animation-name: rm-count; animation-fill-mode: backwards; }
   .rm-concept.is-playing .rm-msg { animation: rm-arrive 420ms var(--rm-ease) var(--rm-delay, 0ms) backwards; }
   .rm-concept.is-playing .rm-writing path { animation: rm-draw 600ms ease-in-out var(--rm-delay, 0ms) backwards; }
   /* An English page is hidden until React has switched it from Bangla; the opening waits for that. */

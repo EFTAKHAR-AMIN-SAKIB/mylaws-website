@@ -12,12 +12,12 @@ export function PlannedPhases() {
   if (planned.length === 0) return null;
 
   return (
-    <section aria-labelledby="rm-planned-title" className="py-12 sm:py-20">
+    <section aria-labelledby="rm-planned-title" className="py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 id="rm-planned-title" className={`${heading} text-2xl sm:text-4xl font-bold text-primary-light`}>
-          {t('আমরা যেদিকে যাচ্ছি', 'Where we are going')}
+          {t('তারপর যা যা আসবে', 'Where we are going')}
         </h2>
-        <ol className="rm-rail rm-rail-planned mt-6 sm:mt-10" style={{ '--rm-cols': planned.length } as React.CSSProperties}>
+        <ol className="rm-rail rm-rail-planned mt-6 sm:mt-10" style={{ '--rm-columns': `repeat(${planned.length}, minmax(0, 1fr))` } as React.CSSProperties}>
           {planned.map((phase, i) => (
             <li key={phase.id} id={`phase-${phase.id}`} className="rm-stop rm-anchor">
               <span className="rm-track">
@@ -26,7 +26,7 @@ export function PlannedPhases() {
               </span>
               <article aria-labelledby={`phase-${phase.id}-title`} className="rm-plan-card">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <span className="rm-number">{t(`ফেজ ${num(String(phase.id))}`, `Phase ${phase.id}`)}</span>
+                  <span className="rm-number">{t(`ধাপ ${num(String(phase.id))}`, `Phase ${phase.id}`)}</span>
                   <StatusLabel status={phase.status} />
                 </div>
                 <h3 id={`phase-${phase.id}-title`} className={`${heading} mt-3 text-xl sm:text-2xl font-bold text-primary-light`}>

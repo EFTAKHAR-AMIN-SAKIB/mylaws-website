@@ -58,12 +58,12 @@ export default function RoadmapPage() {
         <PlannedPhases />
 
         <section aria-labelledby="rm-close-title" className="border-t border-border-light">
-          <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-16 lg:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-14 lg:px-8">
             <h2
               id="rm-close-title"
               className={`${lang === 'bn' ? 'font-anek' : 'font-display'} text-2xl font-bold text-primary-light sm:text-3xl [text-wrap:balance]`}
             >
-              {t('যা তৈরি আছে, এখনই ব্যবহার করুন।', 'Use what is ready today.')}
+              {t('যেটুকু তৈরি, এখনই কাজে লাগান।', 'Use what is ready today.')}
             </h2>
             <Link href="/ask" className="rm-btn">
               {t('প্রশ্ন করুন', 'Ask a question')}

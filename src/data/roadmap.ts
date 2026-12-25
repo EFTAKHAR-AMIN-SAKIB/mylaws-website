@@ -4,9 +4,11 @@ import { toBanglaNum } from '@/lib/text';
 
 /**
  * The only place for the content and status of the MyLaws roadmap. /roadmap and the strip on the home page
- * read everything from here: change one `status` and the counts, percentage, marks and line all follow.
+ * read everything from here: change one `status` and the counts, marks and line all follow.
  *
- * Rules for this text: no launch dates, no typed percentages, and nothing in a phase that is not complete may
+ * The Bangla is written the way people talk: short, everyday words, no office language.
+ *
+ * Rules for this text: no launch dates, no percentages, and nothing in a phase that is not complete may
  * read as if it can be used today. Checked by tests/roadmap.test.ts.
  */
 export type PhaseStatus = 'complete' | 'next' | 'planned';
@@ -29,35 +31,41 @@ export interface Phase {
 }
 
 export const STATUS_LABEL: Record<PhaseStatus, Pair> = {
-  complete: { bn: 'সম্পূর্ণ', en: 'Complete' },
+  complete: { bn: 'হয়ে গেছে', en: 'Complete' },
   next: { bn: 'এরপর', en: 'Next' },
-  planned: { bn: 'পরিকল্পনায়', en: 'Planned' },
+  planned: { bn: 'পরে আসবে', en: 'Planned' },
 };
 
 export const PHASES: readonly Phase[] = [
   {
     id: 1,
     status: 'complete',
-    title: { bn: 'আইন বোঝা', en: 'Understand the Law' },
-    caption: { bn: 'আইন বুঝুন', en: 'Understand the law' },
+    title: { bn: 'আইন বুঝুন', en: 'Understand the Law' },
+    caption: { bn: 'প্রশ্ন করলেই সহজ উত্তর', en: 'Ask, get a plain answer' },
     summary: {
-      bn: 'নিজের ভাষায় প্রশ্ন করুন, আইনের ধারাসহ সহজ উত্তর পান।',
+      bn: 'নিজের মতো করে প্রশ্ন করুন। আইনে কী আছে, সহজ করে বুঝিয়ে দেবে।',
       en: 'Ask in your own words and get a plain answer with the law behind it.',
     },
     tasks: [
-      { done: true, text: { bn: 'বাংলা, ইংরেজি আর বাংলিশে প্রশ্ন', en: 'Questions in Bangla, English and Banglish' } },
+      {
+        done: true,
+        text: { bn: 'বাংলা, ইংরেজি বা বাংলিশ, যেভাবে খুশি লিখুন', en: 'Questions in Bangla, English and Banglish' },
+      },
       {
         done: true,
         text: {
-          bn: `${CORPUS.actsBn}টি আইনের ${CORPUS.provisionsBn}টি ধারা`,
+          bn: `${CORPUS.actsBn}টি আইনের ${CORPUS.provisionsBn}টি ধারা আছে`,
           en: `${CORPUS.provisionsEn} sections from ${CORPUS.actsEn} Acts`,
         },
       },
-      { done: true, text: { bn: 'উত্তর থেকেই মূল ধারা পড়া যায়', en: 'Open the original section from the answer' } },
+      {
+        done: true,
+        text: { bn: 'উত্তর থেকেই আসল ধারাটা খুলে পড়া যায়', en: 'Open the original section from the answer' },
+      },
       {
         done: true,
         text: {
-          bn: 'উৎসে নেই এমন ধারা থাকলে উত্তর বাতিল',
+          bn: 'যে ধারা আমাদের কাছে নেই, সেটা দেখালে উত্তর বাদ',
           en: 'Answers citing a section not in our sources are rejected',
         },
       },
@@ -67,174 +75,174 @@ export const PHASES: readonly Phase[] = [
   {
     id: 2,
     status: 'complete',
-    title: { bn: 'অ্যাপ ও আবেদন', en: 'App and Applications' },
-    caption: { bn: 'কাগজ তৈরি করুন', en: 'Prepare the papers' },
+    title: { bn: 'অ্যাপ আর আবেদন', en: 'App and Applications' },
+    caption: { bn: 'আবেদন বানান, প্রিন্ট করুন', en: 'Prepare it, print it' },
     summary: {
-      bn: 'ইন্টারনেট ছাড়াও সহায়তা, আর প্রিন্ট করার মতো তৈরি আবেদন।',
-      en: 'Help that works without internet, and applications ready to print.',
+      bn: 'দরকারি আবেদন নিজেই বানিয়ে ফেলুন, তারপর সোজা প্রিন্ট।',
+      en: 'Prepare the application you need, ready to print.',
     },
     tasks: [
-      { done: true, text: { bn: 'অফলাইনেও চলে এমন অ্যান্ড্রয়েড অ্যাপ', en: 'Android app that also works offline' } },
+      { done: true, text: { bn: 'অ্যান্ড্রয়েড অ্যাপ নেট ছাড়াও চলে', en: 'Android app that also works offline' } },
       {
         done: true,
         text: {
-          bn: 'জিডি, শ্রম, ভোক্তাসহ নানা আবেদন A4 PDF-এ',
+          bn: 'জিডি, চাকরি, ভোক্তা অভিযোগসহ নানা আবেদন, A4 PDF-এ',
           en: 'GD, labour, consumer and other applications as A4 PDF',
         },
       },
       {
         done: true,
-        text: { bn: 'ওয়েবসাইটে একই PDF-এ প্রমাণের ছবি', en: 'Evidence photos in the same PDF, on the website' },
+        text: { bn: 'ওয়েবসাইটে প্রমাণের ছবিও একই PDF-এ দেওয়া যায়', en: 'Evidence photos in the same PDF, on the website' },
       },
       {
         done: true,
         text: {
-          bn: `জন্ম নিবন্ধন, এনআইডি, পাসপোর্টসহ ${CORPUS.proceduresBn}টি সেবার নির্দেশনা`,
-          en: `Step-by-step guides for ${CORPUS.proceduresEn} services, including birth registration, NID and passport`,
+          bn: `জন্ম নিবন্ধন, এনআইডি, পাসপোর্টসহ ${CORPUS.proceduresBn}টি কাজের গাইড`,
+          en: `Guides for ${CORPUS.proceduresEn} services, including birth registration, NID and passport`,
         },
       },
     ],
-    link: { href: '/drafts', label: { bn: 'আবেদন তৈরি করুন', en: 'Prepare an application' } },
+    link: { href: '/drafts', label: { bn: 'আবেদন বানান', en: 'Prepare an application' } },
   },
   {
     id: 3,
     status: 'next',
     title: { bn: 'এজেন্ট মোড', en: 'Agent Mode' },
-    caption: { bn: 'এজেন্ট সব গুছিয়ে দেয়', en: 'The agent prepares everything' },
+    caption: { bn: 'আপনি বলবেন, এজেন্ট গুছিয়ে দেবে', en: 'You talk, the agent prepares everything' },
     summary: {
-      bn: 'এখন MyLaws-এ চ্যাট আছে। এরপর একটি এজেন্ট সরাসরি কথা বলে সমস্যা বুঝবে আর সব কাগজ গুছিয়ে দেবে।',
+      bn: 'এখন আপনি লিখে প্রশ্ন করেন। এরপর এজেন্ট আপনার সাথে কথা বলবে, সমস্যাটা বুঝে সব কাগজ গুছিয়ে দেবে।',
       en: 'Today MyLaws has chat. Next, an agent will talk with you in real time, understand the problem and prepare everything.',
     },
     tasks: [
       {
         done: false,
-        text: { bn: 'প্রশ্ন করে তথ্য ও কাগজপত্র জোগাড়', en: 'Asks questions to collect the facts and papers' },
+        text: { bn: 'কী কী জানা দরকার, নিজেই জিজ্ঞেস করবে', en: 'Asks questions to collect the facts and papers' },
       },
       {
         done: false,
         text: {
-          bn: 'এক কেস ফাইলে আবেদন, কাগজের তালিকা ও সময়সীমা',
+          bn: 'আবেদন, কাগজের লিস্ট আর শেষ তারিখ, সব এক ফাইলে',
           en: 'One case file: application, document list, deadlines',
         },
       },
-      { done: false, text: { bn: 'বাংলায় সরাসরি কথা বলা', en: 'Live voice conversation in Bangla' } },
+      { done: false, text: { bn: 'বাংলায় মুখে কথা বলা যাবে', en: 'Live voice conversation in Bangla' } },
       {
         done: false,
-        text: { bn: 'পেশাদার আইনজীবী দিয়ে আইনি লেখা যাচাই', en: 'Legal content reviewed by practising lawyers' },
+        text: { bn: 'আইনের লেখাগুলো আইনজীবীরা দেখে দেবেন', en: 'Legal content reviewed by practising lawyers' },
       },
-      { done: false, text: { bn: 'গুগল প্লেতে অ্যাপ প্রকাশ', en: 'App published on Google Play' } },
+      { done: false, text: { bn: 'অ্যাপ পাওয়া যাবে গুগল প্লেতে', en: 'App published on Google Play' } },
     ],
   },
   {
     id: 4,
     status: 'planned',
-    title: { bn: 'ভেরিফাইড আইনজীবী', en: 'Verified Lawyers' },
-    caption: { bn: 'সঠিক আইনজীবী খুঁজুন', en: 'Find the right lawyer' },
+    title: { bn: 'আইনজীবী খুঁজুন', en: 'Verified Lawyers' },
+    caption: { bn: 'নিজের এলাকাতেই', en: 'Find the right lawyer' },
     summary: {
-      bn: 'আইনজীবী দরকার হলে MyLaws আপনার এলাকার যাচাই করা আইনজীবীর খোঁজ দেবে।',
+      bn: 'আইনজীবী লাগবে? আপনার এলাকার যাচাই করা আইনজীবীর খোঁজ পাবেন এখানেই।',
       en: 'When you need a lawyer, MyLaws will suggest verified lawyers in your area.',
     },
     tasks: [
       {
         done: false,
-        text: { bn: 'সনদ ও বার কাউন্সিলে তালিকাভুক্তি যাচাই', en: 'Certificate and Bar Council enrolment checked' },
+        text: { bn: 'সনদ আর বার কাউন্সিলের তালিকা মিলিয়ে দেখা হবে', en: 'Certificate and Bar Council enrolment checked' },
       },
-      { done: false, text: { bn: 'জেলা ও সমস্যার ধরন দিয়ে খোঁজা', en: 'Search by district and type of problem' } },
       {
         done: false,
         text: {
-          bn: 'খরচ চালাতে না পারলে আগে সরকারি সহায়তা (১৬৬৯৯)',
+          bn: 'খরচ দিতে না পারলে আগে সরকারি সাহায্য (১৬৬৯৯)',
           en: 'Government legal aid (16699) first if you cannot pay',
         },
       },
       {
         done: false,
-        text: { bn: 'শুরু ১ বা ২ জেলায়, তারপর সারা দেশে', en: 'Start in 1 or 2 districts, then nationwide' },
+        text: { bn: 'শুরু হবে ১-২টা জেলায়, পরে সারা দেশে', en: 'Start in 1 or 2 districts, then nationwide' },
       },
     ],
   },
   {
     id: 5,
     status: 'planned',
-    title: { bn: 'আইনজীবীর পরামর্শ', en: 'Talk to a Lawyer' },
-    caption: { bn: 'আইনজীবীর সাথে কথা বলুন', en: 'Talk to the lawyer' },
+    title: { bn: 'পরামর্শ নিন', en: 'Talk to a Lawyer' },
+    caption: { bn: 'আইনজীবীর সাথে কলে', en: 'Advice from home' },
     summary: {
-      bn: 'নির্দিষ্ট ফিতে অনলাইনে আইনজীবীর সাথে কথা বলা।',
-      en: 'Speak with a lawyer online for a fixed fee.',
+      bn: 'ঘরে বসেই অডিও বা ভিডিও কলে আইনজীবীর সাথে কথা বলবেন। ফি আগে থেকেই ঠিক করা।',
+      en: 'Speak with a lawyer by audio or video call, for a fixed fee.',
     },
     tasks: [
-      { done: false, text: { bn: 'বুকিংয়ের আগেই ফি দেখা যাবে', en: 'Fee shown before booking' } },
-      { done: false, text: { bn: 'অডিও ও ভিডিও কল', en: 'Audio and video calls' } },
-      { done: false, text: { bn: 'অনুমতি দিলে তবেই কেস ফাইল শেয়ার', en: 'Case file shared only if you allow it' } },
-      { done: false, text: { bn: 'টাকা ফেরত ও অভিযোগের স্পষ্ট নিয়ম', en: 'Clear refund and complaint rules' } },
+      { done: false, text: { bn: 'বুক করার আগেই ফি দেখে নেবেন', en: 'Fee shown before booking' } },
+      { done: false, text: { bn: 'আপনি রাজি হলে তবেই কেস ফাইল দেখানো হবে', en: 'Case file shared only if you allow it' } },
+      { done: false, text: { bn: 'টাকা ফেরত আর অভিযোগের নিয়ম পরিষ্কার থাকবে', en: 'Clear refund and complaint rules' } },
     ],
   },
   {
     id: 6,
     status: 'planned',
-    title: { bn: 'কেস পোস্ট', en: 'Post Your Case' },
-    caption: { bn: 'কেসের জন্য আইনজীবী নিন', en: 'Hire a lawyer for the case' },
+    title: { bn: 'কেস পোস্ট করুন', en: 'Post Your Case' },
+    caption: { bn: 'আইনজীবী বেছে নিন', en: 'Hire a lawyer for the case' },
     summary: {
-      bn: 'পরিস্থিতি ও বাজেট জানান। আগ্রহী আইনজীবীরা সাড়া দেবেন, বেছে নেবেন আপনি।',
+      bn: 'সমস্যা আর বাজেট লিখে দেবেন। আইনজীবীরা সাড়া দিলে নিজের পছন্দমতো একজন বেছে নেবেন।',
       en: 'Post your situation and budget. Interested lawyers respond, and you choose one.',
     },
     tasks: [
-      { done: false, text: { bn: 'নাম-পরিচয় ছাড়াই পোস্ট', en: 'Posted without your name or identity' } },
-      { done: false, text: { bn: 'দেখবেন শুধু যাচাই করা আইনজীবী', en: 'Seen only by verified lawyers' } },
-      {
-        done: false,
-        text: { bn: 'সাড়া দেওয়া আইনজীবীদের থেকে আপনার পছন্দ', en: 'Choose from the lawyers who respond' },
-      },
-      { done: false, text: { bn: 'ফি ও শর্ত সরাসরি দুজনে ঠিক করবেন', en: 'Fee and terms agreed directly' } },
+      { done: false, text: { bn: 'পোস্টে আপনার নাম-পরিচয় থাকবে না', en: 'Posted without your name or identity' } },
+      { done: false, text: { bn: 'দেখবেন শুধু যাচাই করা আইনজীবীরা', en: 'Seen only by verified lawyers' } },
+      { done: false, text: { bn: 'ফি আর শর্ত নিজেরাই কথা বলে ঠিক করবেন', en: 'Fee and terms agreed directly' } },
     ],
   },
 ];
 
 /** Shown under the planned phases. It names three phases, so it changes when their number does. */
 export const PLANNED_NOTE: Pair = {
-  bn: 'এই তিনটি ফেজ চালুর আগে বার কাউন্সিলের নিয়ম নিয়ে আইনি মতামত নেওয়া হবে।',
+  bn: 'এই তিনটা ধাপ চালু করার আগে বার কাউন্সিলের নিয়ম নিয়ে আমরা আইনি পরামর্শ নেব।',
   en: 'We will take legal advice on Bar Council rules before launching these three phases.',
 };
 
+/**
+ * Small pictures of what already works. The answer is the same example TrustPillars shows on the home page
+ * (Penal Code, section 379).
+ */
+export const READY_EXAMPLE = {
+  question: { bn: 'চুরি করলে কী শাস্তি হয়?', en: 'What is the punishment for theft?' },
+  answer: {
+    bn: 'সর্বোচ্চ ৩ বছর জেল, জরিমানা, অথবা দুটোই।',
+    en: 'Up to 3 years in prison, a fine, or both.',
+  },
+  section: { bn: 'দণ্ডবিধি, ধারা ৩৭৯', en: 'Penal Code, s. 379' },
+  paper: { bn: 'সাধারণ ডায়েরি (জিডি)', en: 'General Diary (GD)' },
+  photo: { bn: 'প্রমাণের ছবি', en: 'Evidence photo' },
+  print: { bn: 'প্রিন্টের জন্য রেডি', en: 'Ready to print' },
+} as const;
+
 /** The Agent Mode illustration: a concept, never a working feature. */
 export const AGENT_CONCEPT = {
-  label: { bn: 'ধারণাচিত্র, এখনো চালু হয়নি', en: 'Concept, not available yet' },
+  label: { bn: 'এটা শুধু ধারণা, এখনো চালু হয়নি', en: 'Concept, not available yet' },
   promise: {
-    bn: 'এজেন্ট গুছিয়ে দেয়। কী জমা বা পাঠানো হবে, সেই সিদ্ধান্ত আপনার।',
+    bn: 'এজেন্ট সব গুছিয়ে দেবে। তবে কী জমা দেবেন বা পাঠাবেন, সেটা ঠিক করবেন আপনি।',
     en: 'The agent prepares. You decide what is submitted or sent.',
   },
   agent: { bn: 'এজেন্ট', en: 'Agent' },
-  citizen: { bn: 'নাগরিক', en: 'Citizen' },
+  citizen: { bn: 'আপনি', en: 'You' },
   messages: [
-    { from: 'agent', text: { bn: 'কত মাসের বেতন বাকি?', en: 'How many months of salary are unpaid?' } },
+    { from: 'agent', text: { bn: 'কয় মাসের বেতন বাকি?', en: 'How many months of salary are unpaid?' } },
     { from: 'citizen', text: { bn: 'দুই মাসের।', en: 'Two months.' } },
     {
       from: 'agent',
-      text: { bn: 'নিয়োগপত্র বা পরিচয়পত্র আছে?', en: 'Do you have an appointment letter or an ID card?' },
+      text: { bn: 'নিয়োগপত্র বা আইডি কার্ড আছে?', en: 'Do you have an appointment letter or an ID card?' },
     },
-    { from: 'citizen', text: { bn: 'পরিচয়পত্র আছে।', en: 'I have an ID card.' } },
+    { from: 'citizen', text: { bn: 'আইডি কার্ড আছে।', en: 'I have an ID card.' } },
   ],
   file: { bn: 'কেস ফাইল', en: 'Case file' },
   rows: [
     { bn: 'আবেদনের খসড়া', en: 'Draft application' },
-    { bn: 'কাগজের তালিকা', en: 'Document list' },
-    { bn: 'সময়সীমা', en: 'Deadlines' },
+    { bn: 'কাগজের লিস্ট', en: 'Document list' },
+    { bn: 'শেষ তারিখ', en: 'Deadlines' },
   ],
 } as const;
 
-export interface RoadmapProgress {
-  total: number;
-  done: number;
-  /** Whole percent, counted by completed phases. */
-  percent: number;
-  remaining: number;
-}
-
-export function roadmapProgress(phases: readonly Phase[] = PHASES): RoadmapProgress {
-  const total = phases.length;
-  const done = phases.filter((p) => p.status === 'complete').length;
-  const percent = total === 0 ? 0 : Math.round((done / total) * 100);
-  return { total, done, percent, remaining: 100 - percent };
+/** How many phases there are, and how many are complete. */
+export function roadmapProgress(phases: readonly Phase[] = PHASES): { total: number; done: number } {
+  return { total: phases.length, done: phases.filter((p) => p.status === 'complete').length };
 }
 
 export const nextPhase = (phases: readonly Phase[] = PHASES): Phase | undefined =>
@@ -245,7 +253,7 @@ export function journeySentence(phases: readonly Phase[] = PHASES): Pair {
   const { total, done } = roadmapProgress(phases);
   const next = nextPhase(phases);
   return {
-    bn: `${toBanglaNum(total)}টি ফেজের ${toBanglaNum(done)}টি সম্পূর্ণ।${next ? ` এরপর ${next.title.bn}।` : ''}`,
+    bn: `${toBanglaNum(total)}টা ধাপের ${toBanglaNum(done)}টা শেষ।${next ? ` এরপর আসছে ${next.title.bn}।` : ''}`,
     en: `${done} of ${total} phases complete.${next ? ` ${next.title.en} is next.` : ''}`,
   };
 }
@@ -255,7 +263,7 @@ export function tasksDone(phase: Phase): Pair {
   const total = phase.tasks.length;
   const done = phase.tasks.filter((task) => task.done).length;
   return {
-    bn: `${toBanglaNum(total)}টির ${toBanglaNum(done)}টি কাজ শেষ`,
+    bn: `${toBanglaNum(total)}টা কাজের ${toBanglaNum(done)}টাই শেষ`,
     en: `${done} of ${total} done`,
   };
 }
