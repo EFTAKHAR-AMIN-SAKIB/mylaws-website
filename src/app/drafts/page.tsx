@@ -616,7 +616,7 @@ export default function DraftsPage() {
                 );
               })}
 
-              <EvidencePhotos photos={photos} onChange={handlePhotosChange} busy={photosBusy} onBusyChange={setPhotosBusy} />
+              <EvidencePhotos docType={docType} photos={photos} onChange={handlePhotosChange} busy={photosBusy} onBusyChange={setPhotosBusy} />
 
               {/* Factual Review Confirmation Card */}
               <div className="p-4 rounded-2xl border border-border-light bg-surface-cardLight shadow-xs">

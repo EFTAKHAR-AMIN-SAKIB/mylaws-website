@@ -16,6 +16,8 @@ import {
   type EvidencePhoto,
   type EvidenceProblem,
 } from '@/lib/evidence';
+import { EVIDENCE_HINTS } from '@/lib/evidenceHints';
+import type { DocumentType } from '@/types/contracts';
 
 interface Notice {
   problem: EvidenceProblem | 'limit';
@@ -24,6 +26,8 @@ interface Notice {
 }
 
 interface Props {
+  /** The chosen application: it decides which photos are suggested. */
+  docType: DocumentType;
   photos: EvidencePhoto[];
   /** Called with an updater, like a state setter: photos are added one by one while others may be edited. */
   onChange: (update: (photos: EvidencePhoto[]) => EvidencePhoto[]) => void;
@@ -35,8 +39,9 @@ interface Props {
  * The evidence photos of a draft: add, label, reorder and remove. Photos are kept in this page's memory only; nothing
  * is uploaded or stored.
  */
-export function EvidencePhotos({ photos, onChange, busy, onBusyChange }: Props) {
+export function EvidencePhotos({ docType, photos, onChange, busy, onBusyChange }: Props) {
   const { t, num } = useApp();
+  const hint = EVIDENCE_HINTS[docType];
   const [notices, setNotices] = useState<Notice[]>([]);
   const [progress, setProgress] = useState({ at: 0, of: 0 });
   const mounted = useRef(true);
@@ -150,12 +155,22 @@ export function EvidencePhotos({ photos, onChange, busy, onBusyChange }: Props) 
         </span>
       </div>
 
-      <p className="text-xs text-secondary-light font-hind leading-relaxed">
-        {t(
-          'রসিদ, চ্যাটের স্ক্রিনশট বা নষ্ট পণ্যের ছবি যোগ করুন। আবেদনের পরে প্রতিটি ছবি আলাদা পাতায় বসবে, আর ছবির নাম সংযুক্ত কাগজপত্রের তালিকায় নিজে থেকেই উঠবে।',
-          'Add photos such as a receipt, a chat screenshot or a damaged product. Each one gets its own page after the application, and its name is added to the attachment list for you.'
-        )}
-      </p>
+      <div className="text-xs font-hind leading-relaxed space-y-2">
+        <p id="evidence-examples" className="font-semibold text-primary-light">
+          {t('এই আবেদনে যেসব ছবি কাজে লাগতে পারে:', 'Photos that can help with this application:')}
+        </p>
+        <ul aria-labelledby="evidence-examples" className="list-disc pl-4 space-y-1 text-secondary-light marker:text-accent-light">
+          {hint.examples.map((example) => (
+            <li key={example.en}>{t(example.bn, example.en)}</li>
+          ))}
+        </ul>
+        <p className="text-secondary-light">
+          {t(
+            'এগুলোর মধ্যে যা আপনার কাছে আছে, তার ছবি দিন। আবেদনের পরে প্রতিটি ছবি আলাদা পাতায় বসবে, আর ছবির নাম সংযুক্ত কাগজপত্রের তালিকায় নিজে থেকেই উঠবে।',
+            'Add photos of the ones you have. Each photo gets its own page after the application, and its name is added to the attachment list for you.'
+          )}
+        </p>
+      </div>
 
       {photos.length > 0 && (
         <ol className="space-y-3">
@@ -181,7 +196,7 @@ export function EvidencePhotos({ photos, onChange, busy, onBusyChange }: Props) 
                         value={photo.label}
                         maxLength={MAX_LABEL_LENGTH}
                         onChange={(e) => edit(photo.id, { label: e.target.value })}
-                        placeholder={t('যেমন: ক্রয়ের রসিদ', 'e.g. ক্রয়ের রসিদ')}
+                        placeholder={t(`যেমন: ${hint.label}`, `e.g. ${hint.label}`)}
                         className={inputClass}
                       />
                     </div>
@@ -295,8 +310,8 @@ export function EvidencePhotos({ photos, onChange, busy, onBusyChange }: Props) 
         <ShieldCheck className="h-4 w-4 text-accent-light shrink-0 mt-0.5" />
         <p>
           {t(
-            'ছবি কোথাও আপলোড হয় না, আপনার ফোন বা কম্পিউটারেই থাকে। পাতাটি বন্ধ বা রিফ্রেশ করলে এখান থেকে মুছে যাবে। মূল রসিদ, পণ্য ও আসল ছবি নিজের কাছে রেখে দিন, পরে দেখাতে হতে পারে।',
-            'Photos are not uploaded. They stay on your phone or computer, and are cleared from this page when you close or refresh it. Keep the original receipt, product and photos; you may have to show them later.'
+            'ছবি কোথাও আপলোড হয় না, আপনার ফোন বা কম্পিউটারেই থাকে। পাতাটি বন্ধ বা রিফ্রেশ করলে এখান থেকে মুছে যাবে। মূল কাগজ, জিনিস ও আসল ছবি নিজের কাছে রেখে দিন, পরে দেখাতে হতে পারে।',
+            'Photos are not uploaded. They stay on your phone or computer, and are cleared from this page when you close or refresh it. Keep the original papers, items and photos; you may have to show them later.'
           )}
         </p>
       </div>

@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { DRAFT_CATALOG, DRAFT_TEMPLATES, prepareDraftDocument } from '@/lib/drafts';
-import { attachmentsText, evidenceCaption, isCompleteImage, outputSize, readImageHeader, isVeryTall } from '@/lib/evidence';
+import { attachmentsText, evidenceCaption, isCompleteImage, MAX_LABEL_LENGTH, outputSize, readImageHeader, isVeryTall } from '@/lib/evidence';
+import { EVIDENCE_HINTS } from '@/lib/evidenceHints';
 import { findPageEnds, placePhoto, wrapText } from '@/lib/pdf';
 import type { DocumentType, DraftFacts } from '@/types/contracts';
 
@@ -74,6 +75,31 @@ describe('every draft template with evidence', () => {
     const text = draftText(id, attachmentsText('পণ্যের মোড়ক', [receipt]));
     expect(text).toContain(`${evidenceCaption(0, receipt)}\nপণ্যের মোড়ক`);
     expect(text).not.toContain(defaultList(id));
+  });
+});
+
+describe('suggested photos', () => {
+  it('every application has its own suggestions, in both languages', () => {
+    expect(Object.keys(EVIDENCE_HINTS).sort()).toEqual(DRAFT_CATALOG.map((d) => d.id).sort());
+    const lists = Object.values(EVIDENCE_HINTS).map((h) => h.examples.map((e) => e.bn).join('|'));
+    expect(new Set(lists).size).toBe(lists.length);
+    for (const [id, { examples, label }] of Object.entries(EVIDENCE_HINTS)) {
+      expect(examples.length, id).toBeGreaterThanOrEqual(2);
+      expect(examples.length, id).toBeLessThanOrEqual(4);
+      for (const { bn, en } of examples) {
+        expect(bn, id).toMatch(/[\u0980-\u09FF]/);
+        expect(en, id).toMatch(/^[\x20-\x7E]+$/);
+      }
+      expect(label.length, id).toBeLessThanOrEqual(MAX_LABEL_LENGTH);
+    }
+  });
+
+  it('suggests photos of goods only for a consumer complaint', () => {
+    const text = (id: DocumentType) => EVIDENCE_HINTS[id].examples.map((e) => e.bn).join(' ');
+    expect(text('dncrp')).toContain('পণ্যের ছবি');
+    expect(text('gd')).toContain('হুমকি');
+    expect(text('dife')).toContain('বেতনের রসিদ');
+    for (const { id } of DRAFT_CATALOG) if (id !== 'dncrp') expect(text(id), id).not.toContain('পণ্য');
   });
 });
 
