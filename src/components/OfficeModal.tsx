@@ -24,7 +24,7 @@ export function OfficeModal({ officeId, onClose }: OfficeModalProps) {
   // Drawn on <body>, so the bottom menu and the floating button stay underneath it.
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm transition-opacity"
       role="dialog"
       aria-modal="true"
       onClick={(e) => {
@@ -74,9 +74,12 @@ export function OfficeModal({ officeId, onClose }: OfficeModalProps) {
                       <span className="font-semibold text-primary-light dark:text-primary-dark">
                         {t('হটলাইন / টেলিফোন:', 'Hotline / Phone:')}
                       </span>
-                      <p className="text-secondary-light dark:text-secondary-dark font-mono text-sm">
+                      <a
+                        href={`tel:${office.phone.replace(/[^\d+]/g, '')}`}
+                        className="text-accent-light hover:underline font-mono text-sm font-semibold"
+                      >
                         {office.phone}
-                      </p>
+                      </a>
                     </div>
                   </div>
                 )}

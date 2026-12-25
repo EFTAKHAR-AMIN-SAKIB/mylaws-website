@@ -149,7 +149,7 @@ export function TypewriterText({
   // Inline cursor at the exact tip of the current character
   const trailingCursorNode = isTyping ? (
     <span
-      className="inline-block w-1.5 h-4 ml-1 bg-accent-light dark:bg-accent-dark animate-pulse align-middle rounded-xs shadow-2xs"
+      className="inline-block w-1.5 h-4 ml-1 bg-chat-ink animate-pulse align-middle rounded-sm shadow-sm"
       aria-hidden="true"
     />
   ) : null;
@@ -169,7 +169,7 @@ export function TypewriterText({
           <button
             onClick={handleSkip}
             type="button"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-anek font-semibold bg-accent-light/10 text-accent-light hover:bg-accent-light/20 transition-all border border-accent-light/30 shadow-2xs cursor-pointer select-none"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-anek font-semibold bg-chat-soft text-chat-ink hover:bg-chat-ink hover:text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] border border-chat-line hover:border-chat-ink shadow-[0_1px_2px_rgba(16,35,50,0.04)] cursor-pointer select-none"
             title={isBn ? skipLabelBn : skipLabelEn}
           >
             <FastForward className="h-3 w-3" />

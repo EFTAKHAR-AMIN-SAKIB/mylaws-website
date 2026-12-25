@@ -67,10 +67,10 @@ export function Checklist({
           return (
             <div
               key={step.id}
-              className={`p-3.5 sm:p-4 rounded-2xl border transition-all ${
+              className={`p-3.5 sm:p-4 rounded-xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isDone
-                  ? 'bg-accent-light/10 border-accent-light/30'
-                  : 'bg-bg-light/80 border-border-light/80 hover:border-accent-light/40'
+                  ? 'bg-chat-user/55 border-chat-userLine'
+                  : 'bg-white border-chat-line hover:border-chat-ink/30 shadow-[0_1px_2px_rgba(16,35,50,0.03)]'
               }`}
             >
               <div className="flex items-start gap-3">
@@ -79,11 +79,11 @@ export function Checklist({
                   id={`chk-${step.id}`}
                   checked={isDone}
                   onChange={() => toggle(step.id)}
-                  className="mt-1 h-4 w-4 rounded accent-accent-light cursor-pointer shrink-0"
+                  className="mt-1 h-4 w-4 rounded accent-chat-ink cursor-pointer shrink-0"
                 />
                 <div className="flex-1 space-y-2">
                   <div className="flex items-start gap-2">
-                    <span className="font-bold text-xs sm:text-sm text-accent-light font-anek shrink-0 mt-0.5">
+                    <span className="font-bold text-xs sm:text-sm text-chat-ink font-anek shrink-0 mt-0.5">
                       {numLabel}
                     </span>
                     <label
@@ -91,7 +91,7 @@ export function Checklist({
                       className={`block cursor-pointer ${answerTextClass(step.text, true)} ${
                         isDone
                           ? 'line-through opacity-70 text-secondary-light'
-                          : 'font-medium text-primary-light'
+                          : 'font-medium text-chat-ink'
                       }`}
                     >
                       {toEnglishNum(step.text)}
@@ -101,8 +101,8 @@ export function Checklist({
                   {/* Conditions & Badges */}
                   <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs">
                     {step.condition && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-surface-light border border-border-light text-secondary-light">
-                        <HelpCircle className="h-3 w-3 text-secondary-light/80" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-chat-soft border border-chat-line text-secondary-light">
+                        <HelpCircle className="h-3 w-3 text-secondary-light" />
                         <span>{toEnglishNum(step.condition)}</span>
                       </span>
                     )}
@@ -113,7 +113,7 @@ export function Checklist({
                         key={srcId}
                         type="button"
                         onClick={() => onOpenSource(srcId)}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-accent-light/10 text-accent-light border border-accent-light/20 hover:bg-accent-light hover:text-white transition-all font-hind font-semibold cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-chat-soft text-chat-ink border border-chat-line hover:bg-chat-ink hover:text-white hover:border-chat-ink transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] font-hind font-semibold cursor-pointer"
                       >
                         <Shield className="h-3 w-3 shrink-0" />
                         <SourceChipLabel sid={srcId} lang={lang} />
@@ -126,7 +126,7 @@ export function Checklist({
                         key={step.officeId}
                         type="button"
                         onClick={() => onOpenOffice(step.officeId!)}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-accent-light/10 text-accent-light border border-accent-light/20 hover:bg-accent-light hover:text-white transition-all font-medium cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-chat-soft text-chat-ink border border-chat-line hover:bg-chat-ink hover:text-white hover:border-chat-ink transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] font-medium cursor-pointer"
                       >
                         <Building className="h-3 w-3" />
                         <span>{t('সরকারি দপ্তর ও হেল্পলাইন', 'Verified Office')}</span>
@@ -136,10 +136,10 @@ export function Checklist({
 
                   {/* Evidence lists */}
                   {(step.requiredDocuments?.length || step.helpfulEvidence?.length) ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-xs text-secondary-light border-t border-border-light/60">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-xs text-secondary-light border-t border-chat-line">
                       {step.requiredDocuments && step.requiredDocuments.length > 0 && (
                         <div>
-                          <span className="font-semibold text-primary-light">
+                          <span className="font-semibold text-chat-ink">
                             {t('প্রয়োজনীয় নথি: ', 'Required Docs: ')}
                           </span>
                           <span>{step.requiredDocuments.join(', ')}</span>
@@ -147,7 +147,7 @@ export function Checklist({
                       )}
                       {step.helpfulEvidence && step.helpfulEvidence.length > 0 && (
                         <div>
-                          <span className="font-semibold text-primary-light">
+                          <span className="font-semibold text-chat-ink">
                             {t('সহায়ক প্রমাণ: ', 'Helpful Evidence: ')}
                           </span>
                           <span>{step.helpfulEvidence.join(', ')}</span>
@@ -162,10 +162,10 @@ export function Checklist({
                       <button
                         type="button"
                         onClick={() => onStartDraft(stepDraftType, step.text)}
-                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-accent-light/10 hover:bg-accent-light text-accent-light hover:text-white transition-all text-xs font-semibold font-anek border border-accent-light/25 shadow-2xs cursor-pointer group active-press"
+                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-chat-soft hover:bg-chat-ink text-chat-ink hover:text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] text-xs font-semibold font-anek border border-chat-line hover:border-chat-ink shadow-[0_1px_2px_rgba(16,35,50,0.04)] cursor-pointer group active-press"
                       >
                         <FileText className="h-3.5 w-3.5 text-accent-light group-hover:text-white transition-colors" />
-                        <span>{t('এই আবেদনের খসড়া তৈরি করুন', 'Draft This Application')}</span>
+                        <span>{t('এই আবেদনের খসড়া তৈরি করুন', 'Draft this application')}</span>
                         <ArrowRight className="h-3 w-3 opacity-70 group-hover:translate-x-0.5 transition-transform" />
                       </button>
                     </div>
@@ -179,39 +179,55 @@ export function Checklist({
     );
 
     if (asDropdown) {
+      const progressPct = steps.length > 0 ? Math.round((completedCount / steps.length) * 100) : 0;
       return (
         <details
           open={defaultOpen}
-          className="group rounded-2xl border border-border-light/80 bg-surface-light/60 hover:border-accent-light/40 transition-all shadow-2xs overflow-hidden"
+          className="group rounded-2xl border border-chat-line bg-chat-soft/55 hover:border-chat-ink/30 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_1px_2px_rgba(16,35,50,0.04)] overflow-hidden"
         >
-          <summary className="flex items-center justify-between gap-3 p-3.5 sm:p-4 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden text-xs sm:text-sm font-anek font-bold text-primary-light hover:bg-bg-light/60 transition-colors">
-            <div className="flex items-center gap-2.5">
-              <div className="h-6 w-6 rounded-lg bg-accent-light/10 text-accent-light flex items-center justify-center shrink-0">
-                <CheckCircle2 className="h-3.5 w-3.5" />
+          <summary className="relative flex items-center justify-between gap-3 p-3.5 sm:p-4 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden text-xs sm:text-sm font-anek font-bold text-chat-ink hover:bg-chat-soft transition-colors">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-6 w-6 rounded-lg bg-white border border-chat-line text-chat-ink flex items-center justify-center shrink-0">
+                <CheckCircle2 className="h-3.5 w-3.5 text-accent-light" />
               </div>
-              <span className="font-semibold text-primary-light font-anek">
-                {t('এখন আপনার করণীয়:', 'Immediate Steps You Should Take:')}
+              <span className="font-semibold text-chat-ink font-anek whitespace-nowrap">
+                <span className="sm:hidden">{t('এখন করণীয়:', 'Next steps:')}</span>
+                <span className="hidden sm:inline">{t('এখন আপনার করণীয়:', 'Immediate steps to take:')}</span>
               </span>
-              <span className="text-xs font-normal text-secondary-light font-hind hidden sm:inline-block">
+              <span className="text-xs font-normal text-secondary-light font-hind hidden sm:inline-block whitespace-nowrap">
                 • {t(`${num(String(steps.length))}টি পদক্ষেপ`, `${steps.length} actionable steps`)}
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-accent-light shrink-0">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-hind font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
-                {num(`${completedCount} / ${steps.length}`)} {t('সম্পন্ন', 'completed')}
+            <div className="flex items-center gap-2 text-chat-ink shrink-0">
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-xs font-hind font-semibold border whitespace-nowrap ${
+                  completedCount > 0 && completedCount === steps.length
+                    ? 'bg-chat-verifiedBg text-chat-verifiedText border-chat-verifiedLine'
+                    : 'bg-white text-chat-ink border-chat-line'
+                }`}
+              >
+                {num(`${completedCount} / ${steps.length}`)} {t('সম্পন্ন', 'done')}
               </span>
-              <span className="text-xs font-hind font-semibold group-open:hidden hidden sm:inline">
+              <span className="text-xs font-hind font-semibold text-secondary-light group-open:hidden hidden sm:inline">
                 {t('দেখুন', 'Expand')}
               </span>
-              <span className="text-xs font-hind font-semibold hidden group-open:inline">
+              <span className="text-xs font-hind font-semibold text-secondary-light hidden group-open:inline">
                 {t('সংক্ষেপ করুন', 'Collapse')}
               </span>
-              <ChevronDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-180" />
+              <ChevronDown className="h-4 w-4 text-secondary-light transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180" />
             </div>
+
+            {completedCount > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-0 h-[2px] bg-chat-ink transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ width: `${progressPct}%` }}
+              />
+            )}
           </summary>
 
-          <div className="p-3.5 sm:p-4 border-t border-border-light/60 bg-surface-cardLight/50">
+          <div className="p-3 sm:p-4 border-t border-chat-line bg-chat-soft/35">
             {listMarkup}
           </div>
         </details>
@@ -345,7 +361,7 @@ export function Checklist({
                       <button
                         type="button"
                         onClick={() => onStartDraft(stepDraftType, step.text)}
-                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-accent-light/10 hover:bg-accent-light text-accent-light hover:text-white transition-all text-xs font-semibold font-anek border border-accent-light/25 shadow-2xs cursor-pointer group active-press"
+                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-accent-light/10 hover:bg-accent-light text-accent-light hover:text-white transition-all text-xs font-semibold font-anek border border-accent-light/25 shadow-[0_1px_2px_rgba(16,35,50,0.04)] cursor-pointer group active-press"
                       >
                         <FileText className="h-3.5 w-3.5 text-accent-light group-hover:text-white transition-colors" />
                         <span>{t('এই আবেদনের খসড়া তৈরি করুন', 'Draft This Application')}</span>

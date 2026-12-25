@@ -40,6 +40,23 @@ const config: Config = {
           accentLight: "#D3C7B5",
           accentDark: "#D3C7B5",
         },
+        // The assistant chat (/ask), matched to the phone app (flutter-app/lib/core/theme/app_colors.dart).
+        // Navy ink = actions and the AI label; sand = the citizen's own message; bronze (accent) = links and marks.
+        chat: {
+          ink: "#102332",
+          inkHover: "#1F4560",
+          user: "#F4ECE0",
+          userLine: "#DCC9A8",
+          soft: "#F4F1E9",
+          line: "#E2DCCE",
+          control: "#807568",
+          ai: "#EAF0F4",
+          aiLine: "#C9D7E0",
+          aiText: "#1F4560",
+          verifiedBg: "#EBF5EE",
+          verifiedLine: "#C3DFC9",
+          verifiedText: "#1B5E34",
+        },
       },
       fontFamily: {
         display: ["var(--font-anek)", "var(--font-cinzel)", "serif"],

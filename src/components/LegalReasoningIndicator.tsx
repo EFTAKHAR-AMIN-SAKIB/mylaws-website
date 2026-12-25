@@ -57,46 +57,56 @@ export function LegalReasoningIndicator() {
   return (
     <div className="reasoning-in space-y-2.5" role="status" aria-live="polite">
       {/* Same identity row as an answer, so the answer appears where the eye already is. */}
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2.5 min-w-0">
         <div className="relative h-8 w-8 shrink-0">
-          <span className="reasoning-halo absolute inset-0 rounded-full bg-accent-light/20" aria-hidden="true" />
-          <div className="relative h-8 w-8 rounded-full bg-accent-light/15 border border-accent-light/30 p-1 flex items-center justify-center shadow-2xs">
+          <span className="reasoning-halo absolute inset-0 rounded-full bg-chat-ink/15" aria-hidden="true" />
+          <div className="relative h-8 w-8 rounded-full bg-chat-soft border border-chat-line p-1 flex items-center justify-center shadow-[0_1px_2px_rgba(16,35,50,0.05)]">
             <Image src="/images/mylaws-assistant-avatar.png" alt="" width={32} height={32} className="w-full h-full object-contain" />
           </div>
         </div>
-        <span className="font-cinzel text-xs font-bold text-primary-light tracking-wide">
-          {t('MyLaws আইনি সহকারী', 'MyLaws Legal Assistant')}
+        <span className="font-cinzel text-xs font-bold text-chat-ink tracking-wide whitespace-nowrap">
+          <span className="sm:hidden">{t('MyLaws সহকারী', 'MyLaws')}</span>
+          <span className="hidden sm:inline">{t('MyLaws সহকারী', 'MyLaws Legal Assistant')}</span>
         </span>
-        <span className="text-xs text-secondary-light font-hind">{t('উত্তর তৈরি হচ্ছে…', 'Preparing your answer…')}</span>
+        <span className="text-xs text-secondary-light font-hind truncate">{t('উত্তর তৈরি হচ্ছে…', 'Preparing your answer…')}</span>
       </div>
 
-      <div className="relative overflow-hidden rounded-2xl border border-border-light bg-white/80 px-4 py-3.5 sm:px-5 sm:py-4 shadow-[0_1px_2px_rgba(74,69,62,0.05),0_8px_24px_-14px_rgba(74,69,62,0.22)]">
+      <div className="relative overflow-hidden rounded-2xl border border-chat-line bg-white px-4 py-4 sm:px-5 sm:py-5 ask-card-shadow">
         {/* A slow, thin progress glide along the top edge. */}
-        <div className="absolute inset-x-0 top-0 h-[2px] overflow-hidden bg-border-light/40" aria-hidden="true">
-          <div className="reasoning-glide h-full w-1/3 bg-gradient-to-r from-transparent via-accent-light/70 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-[2px] overflow-hidden bg-chat-soft" aria-hidden="true">
+          <div className="reasoning-glide h-full w-1/3 bg-gradient-to-r from-transparent via-chat-ink/60 to-transparent" />
         </div>
 
-        <ol className="space-y-2.5">
+        <ol className="space-y-3">
           {stages.map((stage, i) => {
             const state = i < active ? 'done' : i === active ? 'active' : 'pending';
+            const isLast = i === stages.length - 1;
             return (
               <li key={i} className="relative flex gap-3">
                 <div className="relative flex w-5 shrink-0 flex-col items-center">
+                  {!isLast && (
+                    <span
+                      aria-hidden="true"
+                      className={`absolute top-6 -bottom-3 w-[1.5px] transition-colors duration-300 ${
+                        state === 'done' ? 'bg-chat-ink/35' : 'bg-chat-line'
+                      }`}
+                    />
+                  )}
                   <span className="relative mt-0.5 flex h-5 w-5 items-center justify-center">
                     {state === 'done' && (
-                      <span className="reasoning-check flex h-5 w-5 items-center justify-center rounded-full bg-accent-light text-white">
+                      <span className="reasoning-check flex h-5 w-5 items-center justify-center rounded-full bg-chat-ink text-white">
                         <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                       </span>
                     )}
                     {state === 'active' && (
                       <>
-                        <span className="absolute inset-0 rounded-full border-2 border-accent-light/20" aria-hidden="true" />
-                        <span className="reasoning-spin absolute inset-0 rounded-full border-2 border-transparent border-t-accent-light" aria-hidden="true" />
+                        <span className="absolute inset-0 rounded-full border-2 border-chat-line" aria-hidden="true" />
+                        <span className="reasoning-spin absolute inset-0 rounded-full border-2 border-transparent border-t-chat-ink" aria-hidden="true" />
                         <span className="h-1.5 w-1.5 rounded-full bg-accent-light" aria-hidden="true" />
                       </>
                     )}
                     {state === 'pending' && (
-                      <span className="h-2 w-2 rounded-full border border-secondary-light/35" aria-hidden="true" />
+                      <span className="h-2.5 w-2.5 rounded-full border border-chat-control/60 bg-white" aria-hidden="true" />
                     )}
                   </span>
                 </div>
@@ -105,10 +115,10 @@ export function LegalReasoningIndicator() {
                   <p
                     className={`font-hind text-sm leading-6 transition-colors duration-300 ${
                       state === 'active'
-                        ? 'font-semibold text-primary-light'
+                        ? 'font-semibold text-chat-ink'
                         : state === 'done'
                           ? 'text-secondary-light'
-                          : 'text-secondary-light/70'
+                          : 'text-secondary-light/85'
                     }`}
                   >
                     {stage.title}
@@ -125,7 +135,7 @@ export function LegalReasoningIndicator() {
         </ol>
 
         {slow && (
-          <p className="reasoning-detail mt-3 border-t border-border-light/70 pt-2.5 font-hind text-xs text-secondary-light">
+          <p className="reasoning-detail mt-3.5 border-t border-chat-line pt-2.5 font-hind text-xs text-secondary-light">
             {t(
               'উত্তরটি আইনের সাথে মিলিয়ে দেখা হচ্ছে, আর কয়েক সেকেন্ড লাগতে পারে।',
               'The answer is being checked against the law; this can take a few more seconds.'

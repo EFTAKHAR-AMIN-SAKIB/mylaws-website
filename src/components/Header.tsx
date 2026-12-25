@@ -141,7 +141,7 @@ export function Header() {
       }
     } catch {}
     if (pathname === '/ask') {
-      window.location.href = '/ask?new=1';
+      window.dispatchEvent(new CustomEvent('mylaws:new-chat'));
     } else {
       router.push('/ask?new=1');
     }

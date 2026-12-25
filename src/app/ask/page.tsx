@@ -84,6 +84,7 @@ import {
 } from 'lucide-react';
 import { answerTextClass } from '@/lib/answerTextClass';
 import { scrollBehavior } from '@/lib/motion';
+import { useEscapeKey } from '@/lib/useEscapeKey';
 import { extractDraftFacts } from '@/lib/draftFactExtractor';
 import { clearPendingQuestion, readPendingQuestion, savePendingQuestion } from '@/lib/pendingQuestion';
 import { urgentKind, type UrgentKind } from '@/lib/emergency';
@@ -272,11 +273,13 @@ function AskContent() {
     }
   };
 
+  const copyTimerRef = useRef<number | null>(null);
   const handleCopyTurn = async (turnId: string, content: string) => {
     try {
       await navigator.clipboard.writeText(content);
       setCopiedTurnId(turnId);
-      setTimeout(() => setCopiedTurnId(null), 2000);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedTurnId(null), 2000);
     } catch {}
   };
 
@@ -285,6 +288,9 @@ function AskContent() {
   const chatEndRef = useRef<HTMLDivElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const activeRequestIdRef = useRef<string | null>(null);
+  // Reference to prevent duplicate URL / demo triggers
+  const hasHandledUrlRef = useRef<string | null>(null);
+  const hasLoadedDemoRef = useRef<string | null>(null);
 
   // Auto-resize textarea helper
   const handleTextareaInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
@@ -303,14 +309,24 @@ function AskContent() {
       setShowScrollBottom(distanceFromBottom > 180 && chatTurns.length > 0);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, [chatTurns.length]);
 
-  // Visual preview mode for layout inspection (?demo=1)
+  // Visual preview mode for layout inspection (?demo=1 or ?demo=complete).
+  // Guarded so clicking "New chat" never re-populates the demo preview.
   useEffect(() => {
     if (!searchParams) return;
-    if (searchParams.get('demo') === '1' && chatTurns.length === 0) {
+    const demoParam = searchParams.get('demo');
+    if (!demoParam || hasLoadedDemoRef.current === demoParam || hasLoadedDemoRef.current === 'cleared' || chatTurns.length > 0) return;
+
+    if (demoParam === '1') {
+      hasLoadedDemoRef.current = demoParam;
       setChatTurns([
         {
           id: 'turn-demo-1',
@@ -320,13 +336,18 @@ function AskContent() {
         },
       ]);
       setStatus('finding_sources');
-    } else if (searchParams.get('demo') === 'complete' && chatTurns.length === 0) {
+      return;
+    }
+
+    if (demoParam === 'complete') {
+      hasLoadedDemoRef.current = demoParam;
+      let cancelled = false;
       // Layout preview: the deterministic engine runs on the server (dev and preview deployments only), so
       // the corpus never enters a browser chunk.
       void fetch(`/api/dev/demo-answer?lang=${lang}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((demo: { query: string; result: any } | null) => {
-          if (!demo) return;
+          if (cancelled || !demo || hasLoadedDemoRef.current === 'cleared') return;
           registerProvisions(demo.result.relevantProvisions);
           setChatTurns([
             { id: 'turn-demo-user', role: 'user', content: demo.query, timestamp: new Date().toISOString() },
@@ -341,6 +362,9 @@ function AskContent() {
           setStatus('ready');
         })
         .catch(() => {});
+      return () => {
+        cancelled = true;
+      };
     }
   }, [searchParams, chatTurns.length, lang]);
 
@@ -371,22 +395,71 @@ function AskContent() {
     }
   };
 
-  // Cleanup abort controller on unmount
+  // Cleanup abort controller and timers on unmount
   useEffect(() => {
     return () => {
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
       }
+      if (copyTimerRef.current) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      if (composerFlashTimerRef.current) {
+        window.clearTimeout(composerFlashTimerRef.current);
+      }
     };
   }, []);
 
 
-  // Smooth scroll to bottom whenever a new turn is added or status changes
+  // Smooth scroll to bottom whenever a new turn is added or status changes (skip for demo preview so it opens at top)
   useEffect(() => {
-    if (chatTurns.length > 0) {
+    if (chatTurns.length > 0 && chatTurns[0]?.id !== 'turn-demo-user') {
       chatEndRef.current?.scrollIntoView({ behavior: scrollBehavior() });
     }
   }, [chatTurns, status]);
+
+  const handleStopRequest = useCallback(() => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+    activeRequestIdRef.current = null;
+    setChatTurns((prev) => {
+      const last = prev[prev.length - 1];
+      if (last && last.role === 'user' && !last.id.startsWith('turn-demo-')) {
+        setInput(last.content);
+        return prev.slice(0, -1);
+      }
+      return prev;
+    });
+    setStatus('ready');
+    setStreamingTurnId(null);
+    setStreamingStage('done');
+  }, []);
+
+  const closeConfirmWipe = useCallback(() => {
+    if (!isDeleting) setShowConfirmWipe(false);
+  }, [isDeleting]);
+
+  const closeHistoryDrawer = useCallback(() => {
+    setHistoryOpen(false);
+    setIsSelectMode(false);
+    setSelectedIds([]);
+  }, []);
+
+  useEscapeKey(showConfirmWipe, closeConfirmWipe);
+  useEscapeKey(historyOpen && !showConfirmWipe, closeHistoryDrawer);
+
+  // Lock body scroll while the History Drawer or Wipe Confirmation Modal is open
+  useEffect(() => {
+    if (historyOpen || showConfirmWipe) {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+  }, [historyOpen, showConfirmWipe]);
 
   // Load user query history (Local Device Conversations & Cloudflare D1)
   const fetchHistory = useCallback(async () => {
@@ -458,14 +531,16 @@ function AskContent() {
 
   // Delete single conversation from BOTH local and cloud
   const handleDeleteSingle = async (id: string) => {
+    const deletedActive = getActiveConversationId() === id;
+
     // 1. Delete from local storage
     deleteStoredConversation(id);
     const updatedLocal = getStoredConversations();
     setLocalConversations(updatedLocal);
 
-    // If active conversation was deleted, clear active state
-    if (getActiveConversationId() === id) {
-      clearActiveConversationSession();
+    // If the currently displayed conversation was deleted, reset the thread cleanly
+    if (deletedActive) {
+      handleClearCase();
     }
 
     // 2. If user is signed in, also delete from Cloudflare D1
@@ -492,7 +567,6 @@ function AskContent() {
       return;
     }
 
-
     setPrivacyMessage(t('আলোচনাটি স্থানীয় ও ক্লাউড থেকে স্থায়ীভাবে মুছে ফেলা হয়েছে।', 'Conversation permanently deleted from local device and cloud.'));
     setTimeout(() => setPrivacyMessage(null), 3000);
   };
@@ -502,15 +576,19 @@ function AskContent() {
     if (selectedIds.length === 0) return;
     setIsDeleting(true);
 
+    const activeIdBefore = getActiveConversationId();
+    const deletedActive = Boolean(activeIdBefore && selectedIds.includes(activeIdBefore));
+
     // 1. Delete all selected from local storage
     for (const id of selectedIds) {
       deleteStoredConversation(id);
-      if (getActiveConversationId() === id) {
-        clearActiveConversationSession();
-      }
     }
     const updatedLocal = getStoredConversations();
     setLocalConversations(updatedLocal);
+
+    if (deletedActive) {
+      handleClearCase();
+    }
 
     // 2. If user is signed in, delete from Cloudflare D1
     let cloudFailed = false;
@@ -551,13 +629,37 @@ function AskContent() {
   const handlePurgeAllHistory = async () => {
     setIsDeleting(true);
 
-    // 1. Clear all local storage
+    // 1. Clear all local storage & reset active chat state atomically
     clearAllStoredConversations();
     setLocalConversations([]);
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+    activeRequestIdRef.current = null;
+    hasLoadedDemoRef.current = 'cleared';
+    hasHandledUrlRef.current = 'cleared';
     clearActiveConversationSession();
+    clearPendingQuestion();
+    try {
+      sessionStorage.removeItem('mylaws_pending_draft');
+    } catch {}
     setChatTurns([]);
     setInput('');
     setStatus('ready');
+    setErrorMsg(null);
+    setUrgentHelp(null);
+    setClarificationAnswers({});
+    setStreamingTurnId(null);
+    setStreamingStage('done');
+    setTranslatedTurns({});
+    setSelectedSourceId(null);
+    setSelectedOfficeId(null);
+    setCopiedTurnId(null);
+    setShowScrollBottom(false);
+    if (typeof window !== 'undefined' && window.location.search) {
+      router.replace('/ask', { scroll: false });
+    }
 
     // 2. If user is signed in, purge entire Cloudflare D1 user history
     let cloudFailed = false;
@@ -682,23 +784,38 @@ function AskContent() {
     }, 30);
   };
 
-  const handleClearCase = () => {
+  const handleClearCase = useCallback(() => {
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
+      abortControllerRef.current = null;
     }
+    activeRequestIdRef.current = null;
+    hasLoadedDemoRef.current = 'cleared';
+    hasHandledUrlRef.current = 'cleared';
     setChatTurns([]);
     setInput('');
     setStatus('ready');
     setErrorMsg(null);
     setUrgentHelp(null);
     setClarificationAnswers({});
-    setHistoryOpen(false);
+    setStreamingTurnId(null);
+    setStreamingStage('done');
+    setTranslatedTurns({});
+    setSelectedSourceId(null);
+    setSelectedOfficeId(null);
+    setCopiedTurnId(null);
+    setShowScrollBottom(false);
+    closeHistoryDrawer();
     clearActiveConversationSession();
+    clearPendingQuestion();
     try {
       sessionStorage.removeItem('mylaws_pending_draft');
     } catch {}
     if (bottomInputRef.current) {
       bottomInputRef.current.style.height = 'auto';
+    }
+    if (typeof window !== 'undefined' && window.location.search) {
+      router.replace('/ask', { scroll: false });
     }
     window.scrollTo({ top: 0 });
     window.setTimeout(() => {
@@ -707,7 +824,49 @@ function AskContent() {
         topInputRef.current.focus();
       }
     }, 50);
-  };
+  }, [closeHistoryDrawer, router]);
+
+  const loadConversationTurns = useCallback(
+    (turns: ChatTurn[], id: string) => {
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+        abortControllerRef.current = null;
+      }
+      activeRequestIdRef.current = null;
+      hasLoadedDemoRef.current = 'cleared';
+      hasHandledUrlRef.current = id;
+      setErrorMsg(null);
+      setUrgentHelp(null);
+      setClarificationAnswers({});
+      setTranslatedTurns({});
+      setStreamingTurnId(null);
+      setStreamingStage('done');
+      setCopiedTurnId(null);
+      setSelectedSourceId(null);
+      setSelectedOfficeId(null);
+      setInput('');
+      setChatTurns(turns);
+      setActiveConversationId(id);
+      setStatus('ready');
+      closeHistoryDrawer();
+      if (typeof window !== 'undefined' && window.location.search) {
+        router.replace('/ask', { scroll: false });
+      }
+      window.scrollTo({ top: 0 });
+    },
+    [closeHistoryDrawer, router]
+  );
+
+  // Listen for global custom event to start a new chat from Header without reloading the page
+  useEffect(() => {
+    const handleNewChatEvent = () => {
+      handleClearCase();
+    };
+    window.addEventListener('mylaws:new-chat', handleNewChatEvent);
+    return () => {
+      window.removeEventListener('mylaws:new-chat', handleNewChatEvent);
+    };
+  }, [handleClearCase]);
 
   const handleAsk = async (
     customMessage?: string,
@@ -1045,13 +1204,10 @@ function AskContent() {
     router.push('/drafts');
   };
 
-  // Reference to prevent duplicate URL triggers
-  const hasHandledUrlRef = useRef<string | null>(null);
-
   // Persist conversation turns to localStorage once confirmed (never persist an unconfirmed
   // optimistic turn that might be gated by 401 before an answer arrives).
   useEffect(() => {
-    if (status === 'submitted') return;
+    if (status === 'submitted' || status === 'finding_sources') return;
     if (chatTurns.length > 0 && !chatTurns[0]?.id?.startsWith('turn-demo-')) {
       saveConversation(chatTurns);
     }
@@ -1208,19 +1364,19 @@ function AskContent() {
       </Suspense>
       <Header />
 
-      <main className={`flex-1 w-full mx-auto px-3 sm:px-4 ${isChatMode ? 'max-w-3xl py-2 sm:py-4 pb-52 sm:pb-52' : 'max-w-4xl py-2 md:py-6 flex flex-col justify-between md:justify-center md:h-auto' + (urgentHelp ? '' : ' h-[calc(100dvh-12rem)]')}`}>
+      <main className={`flex-1 w-full mx-auto px-3 sm:px-4 ${isChatMode ? 'max-w-3xl py-2 sm:py-4 pb-28 lg:pb-36' : 'max-w-4xl py-2 md:py-6 flex flex-col justify-between md:justify-center md:h-auto' + (urgentHelp ? '' : ' h-[calc(100dvh-12rem)]')}`}>
 
         {/* ============================================================
             INITIAL COMPOSER HERO (Claude Style - Shown only before conversation starts)
             ============================================================ */}
         {!isChatMode && (
           <div className="flex-1 flex flex-col justify-between md:justify-center max-w-3xl mx-auto w-full px-2 sm:px-4 py-2 md:py-8 animate-in fade-in duration-300 h-full">
-            {/* Top / Center Greeting (Clean Claude style - centered typography, no emblem) */}
-            <div className="flex flex-col items-center text-center space-y-2 my-auto md:my-0 md:mb-8 px-2">
-              <h1 className="font-cinzel text-2xl sm:text-4xl font-bold tracking-tight text-primary-light leading-snug">
+            {/* Top / Center Greeting */}
+            <div className="flex flex-col items-center text-center gap-2.5 sm:gap-3 my-auto md:my-0 md:mb-8 px-2">
+              <h1 className="font-cinzel text-2xl sm:text-4xl font-bold tracking-tight text-chat-ink leading-snug text-balance">
                 {getGreeting()}
               </h1>
-              <p className="hidden sm:block font-hind text-xs sm:text-sm text-secondary-light max-w-md">
+              <p className="font-hind text-sm text-secondary-light max-w-lg text-pretty">
                 {t(
                   'আপনার আইনি পরিস্থিতি বা সমস্যাটি খুলে বলুন—আমরা যাচাইকৃত আইন, করণীয় ধাপ ও প্রস্তুত খসড়া দেব।',
                   'Describe your situation or legal question—we provide verified statutes, actionable steps, and drafts.'
@@ -1231,7 +1387,7 @@ function AskContent() {
             {/* Asking Chat Box (Down on mobile like Claude, centered on desktop - unified in one div) */}
             <div className="w-full pb-2 lg:pb-0">
               {urgentPanel}
-              <div data-testid="ask-composer" className={`composer-card w-full rounded-2xl sm:rounded-3xl border border-border-light bg-surface-cardLight p-3.5 sm:p-4 ${composerFlash ? 'composer-filled' : ''}`}>
+              <div data-testid="ask-composer" className={`composer-card w-full rounded-2xl sm:rounded-3xl border border-chat-line bg-white p-3.5 sm:p-4 ${composerFlash ? 'composer-filled' : ''}`}>
                 <textarea
                   id="top-legal-input"
                   ref={topInputRef}
@@ -1240,7 +1396,7 @@ function AskContent() {
                   onInput={handleTextareaInput}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey && (typeof window === 'undefined' || window.innerWidth > 768)) {
+                    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && (typeof window === 'undefined' || window.innerWidth > 768)) {
                       e.preventDefault();
                       if (status !== 'submitted' && status !== 'finding_sources' && input.trim()) {
                         handleAsk();
@@ -1251,29 +1407,69 @@ function AskContent() {
                     'আপনার আইনি পরিস্থিতি বা প্রশ্নটি লিখুন...',
                     'Describe your situation or legal question...'
                   )}
-                  className="w-full resize-none border-none bg-transparent p-1 text-base sm:text-base text-primary-light placeholder-secondary-light/80 focus:outline-none min-h-[56px] sm:min-h-[72px] leading-relaxed"
+                  className="w-full resize-none border-none bg-transparent p-1 text-base font-medium text-[#09131C] placeholder:text-secondary-light focus:outline-none min-h-[56px] sm:min-h-[72px] leading-relaxed"
                 />
 
-                {/* Start screen: nothing to close yet, so only the send button (Enter also sends). */}
-                <div className="flex items-center justify-end pt-1">
-                  <button
-                    type="button"
-                    disabled={status === 'submitted' || status === 'finding_sources' || !input.trim()}
-                    onClick={() => handleAsk()}
-                    className={`tap-target ml-auto h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 ${
-                      status === 'submitted' || status === 'finding_sources' || !input.trim()
-                        ? 'bg-zinc-100 text-zinc-400 border border-zinc-200 cursor-not-allowed'
-                        : 'send-ready bg-black text-white hover:bg-zinc-800 shadow-md hover:shadow-lg active:scale-95'
-                    }`}
-                    title={t('প্রশ্ন পাঠান (Enter)', 'Send question (Enter)')}
-                    aria-label={t('প্রশ্ন পাঠান', 'Send question')}
-                  >
-                    {status === 'submitted' || status === 'finding_sources' ? (
-                      <Loader2 className="h-4 w-4 animate-spin text-zinc-500" />
-                    ) : (
-                      <ArrowUp className="h-4 w-4 stroke-[2.5]" />
+                {/* Composer Footer Bar: History + Quota on left, Enter hint + Send/Stop on right */}
+                <div className="flex items-center justify-between gap-2 pt-2 mt-1 border-t border-chat-line/80">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <button
+                      type="button"
+                      onClick={fetchHistory}
+                      className="tap-target inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-hind font-medium text-secondary-light hover:text-chat-ink hover:bg-chat-soft transition-colors duration-200 cursor-pointer"
+                    >
+                      <History className="h-3.5 w-3.5 shrink-0" />
+                      <span>{t('ইতিহাস', 'History')}</span>
+                    </button>
+                    {user && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (remainingQuestions <= 0) setQuotaModalOpen(true);
+                        }}
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-hind border whitespace-nowrap ${
+                          remainingQuestions <= 0
+                            ? 'border-amber-300 bg-amber-50 text-amber-800 font-semibold cursor-pointer hover:underline'
+                            : 'border-chat-line bg-chat-soft text-secondary-light'
+                        }`}
+                        title={remainingQuestions <= 0 ? t('বিস্তারিত দেখুন', 'View quota details') : undefined}
+                      >
+                        {t(`বাকি ${formattedRemaining}/${formattedDailyLimit}`, `${formattedRemaining}/${formattedDailyLimit} left`)}
+                      </button>
                     )}
-                  </button>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <span className="hidden sm:inline text-xs text-secondary-light font-hind select-none">
+                      {t('Enter ↵ পাঠাতে', 'Enter ↵ to send')}
+                    </span>
+                    {status === 'submitted' || status === 'finding_sources' ? (
+                      <button
+                        type="button"
+                        onClick={handleStopRequest}
+                        className="tap-target h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center bg-chat-ink text-white hover:bg-chat-inkHover shadow-md active:scale-95 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shrink-0"
+                        title={t('থামান', 'Stop')}
+                        aria-label={t('উত্তর তৈরি থামান', 'Stop generating')}
+                      >
+                        <Square className="h-3.5 w-3.5 fill-current" />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={!input.trim()}
+                        onClick={() => handleAsk()}
+                        className={`tap-target h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 ${
+                          !input.trim()
+                            ? 'bg-chat-soft text-chat-control border border-chat-line cursor-not-allowed'
+                            : 'send-ready bg-chat-ink text-white hover:bg-chat-inkHover shadow-md hover:shadow-lg active:scale-95 cursor-pointer'
+                        }`}
+                        title={t('প্রশ্ন পাঠান (Enter)', 'Send question (Enter)')}
+                        aria-label={t('প্রশ্ন পাঠান', 'Send question')}
+                      >
+                        <ArrowUp className="h-4 w-4 stroke-[2.5]" />
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -1282,7 +1478,7 @@ function AskContent() {
                 data-testid="ask-suggestions"
                 role="group"
                 aria-label={t('সাধারণ প্রশ্ন', 'Common questions')}
-                className="no-scrollbar mt-4 sm:mt-5 flex md:flex-wrap md:justify-center gap-1.5 sm:gap-2 overflow-x-auto md:overflow-visible px-1 py-1 -mx-1"
+                className="no-scrollbar mt-4 sm:mt-5 flex md:flex-wrap md:justify-center gap-2 overflow-x-auto md:overflow-visible px-1 py-1 -mx-1"
               >
                 {exampleChips.map((chip, idx) => (
                   <button
@@ -1290,14 +1486,14 @@ function AskContent() {
                     type="button"
                     onClick={() => fillFromSuggestion(chip.query)}
                     title={chip.query}
-                    className="chip-suggest shrink-0 whitespace-nowrap rounded-full border border-border-light/80 bg-transparent px-3 py-1 text-[13px] leading-6 text-secondary-light font-hind hover:border-accent-light/50 hover:bg-surface-cardLight hover:text-primary-light cursor-pointer active-press"
+                    className="chip-suggest shrink-0 whitespace-nowrap rounded-full border border-chat-line bg-white px-3.5 py-1.5 text-xs sm:text-sm leading-6 text-primary-light font-hind shadow-[0_1px_2px_rgba(16,35,50,0.04)] hover:border-chat-ink/40 hover:bg-chat-soft hover:text-chat-ink cursor-pointer active-press"
                   >
                     {chip.label}
                   </button>
                 ))}
               </div>
 
-              <p className="hidden md:block mt-8 text-center text-[11px] text-secondary-light/60 font-hind">
+              <p className="hidden md:block mt-7 text-center text-xs text-secondary-light font-hind">
                 {t(
                   'উত্তরগুলো সরকারি আইনের পাঠ থেকে তৈরি। আদালতে ব্যবহারের আগে মূল আইন মিলিয়ে নিন।',
                   'MyLaws analyzes official statutory gazettes. Verify official legal gazettes for formal court proceedings.'
@@ -1329,17 +1525,33 @@ function AskContent() {
                     USER MESSAGE BUBBLE
                     ------------------------------------------------------ */}
                 {turn.role === 'user' && (
-                  <div className="flex items-start justify-end gap-3 max-w-2xl ml-auto animate-message-in">
-                    <div className="space-y-1.5 text-right">
+                  <div className="group/user flex items-start justify-end gap-3 max-w-2xl ml-auto animate-message-in">
+                    <div className="space-y-1.5 text-right min-w-0">
                       <div className="flex items-center justify-end gap-2 text-xs text-secondary-light font-hind">
+                        <button
+                          type="button"
+                          onClick={() => handleCopyTurn(turn.id, turn.content)}
+                          className="tap-target inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-secondary-light hover:text-chat-ink hover:bg-chat-soft transition-colors sm:opacity-0 sm:group-hover/user:opacity-100 focus-visible:opacity-100 cursor-pointer"
+                          title={t('প্রশ্ন কপি করুন', 'Copy question')}
+                          aria-label={t('প্রশ্ন কপি করুন', 'Copy question')}
+                        >
+                          {copiedTurnId === turn.id ? (
+                            <>
+                              <Check className="h-3 w-3 text-chat-verifiedText" />
+                              <span className="text-chat-verifiedText font-medium">{t('কপি হয়েছে', 'Copied')}</span>
+                            </>
+                          ) : (
+                            <Copy className="h-3 w-3" />
+                          )}
+                        </button>
                         <span>{timeLabel(turn.timestamp, lang)}</span>
-                        <span className="hidden sm:inline font-semibold text-primary-light">{user?.displayName || t('আপনি', 'You')}</span>
+                        <span className="hidden sm:inline font-semibold text-chat-ink">{user?.displayName || t('আপনি', 'You')}</span>
                       </div>
-                      <div className="p-4 sm:p-5 rounded-2xl rounded-tr-xs bg-accent-light font-hind text-[15px] sm:text-base text-white shadow-sm leading-relaxed text-left whitespace-pre-wrap transition-transform duration-200 hover:scale-[1.005]">
+                      <div className="p-4 sm:p-5 rounded-2xl rounded-br-md bg-chat-user border border-chat-userLine font-hind font-medium text-[15px] sm:text-base text-[#09131C] shadow-[0_1px_2px_rgba(16,35,50,0.05)] leading-relaxed text-left whitespace-pre-wrap break-words">
                         {turn.content}
                       </div>
                     </div>
-                    <div className="hidden sm:flex h-8 w-8 rounded-full bg-accent-light/20 border border-accent-light/40 items-center justify-center shrink-0 mt-4 text-accent-light shadow-2xs">
+                    <div className="hidden sm:flex h-8 w-8 rounded-full bg-chat-user border border-chat-userLine items-center justify-center shrink-0 mt-5 text-accent-light shadow-[0_1px_2px_rgba(16,35,50,0.05)]">
                       <User className="h-4 w-4" />
                     </div>
                   </div>
@@ -1349,12 +1561,12 @@ function AskContent() {
                     ASSISTANT MESSAGE WITH CANONICAL 4-STEP CARDS
                     ------------------------------------------------------ */}
                 {turn.role === 'assistant' && (
-                  <div className="space-y-6 animate-message-in">
+                  <div className="space-y-3 animate-message-in">
                     {/* Top Assistant Persona Banner & Quick Copy / Translate Action Bar */}
-                    <div className="flex items-center justify-between gap-2.5 pb-1">
+                    <div className="flex items-center justify-between gap-2 pb-0.5">
                       {/* Left: Persona Identity & Timestamp */}
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="h-8 w-8 rounded-full bg-accent-light/15 border border-accent-light/30 p-1 flex items-center justify-center shrink-0 shadow-2xs">
+                      <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                        <div className="h-8 w-8 rounded-full bg-chat-soft border border-chat-line p-1 flex items-center justify-center shrink-0 shadow-[0_1px_2px_rgba(16,35,50,0.05)]">
                           <Image
                             src="/images/mylaws-assistant-avatar.png"
                             alt="MyLaws"
@@ -1365,8 +1577,9 @@ function AskContent() {
                           />
                         </div>
                         <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 min-w-0">
-                          <span className="font-cinzel text-xs font-bold text-primary-light tracking-wide truncate">
-                            {t('MyLaws সহকারী', 'MyLaws Legal Assistant')}
+                          <span className="font-cinzel text-xs font-bold text-chat-ink tracking-wide whitespace-nowrap">
+                            <span className="sm:hidden">{t('MyLaws সহকারী', 'MyLaws')}</span>
+                            <span className="hidden sm:inline">{t('MyLaws সহকারী', 'MyLaws Legal Assistant')}</span>
                           </span>
                           <span className="text-xs text-secondary-light font-hind whitespace-nowrap shrink-0">
                             {timeLabel(turn.timestamp, lang)}
@@ -1389,7 +1602,7 @@ function AskContent() {
                             return (
                               <>
                               {transState?.error && !transState.isLoading && (
-                                <span role="status" className="text-[11px] font-hind text-zinc-500 max-w-[11rem] leading-tight text-right">
+                                <span role="status" className="text-[11px] font-hind text-secondary-light max-w-[11rem] leading-tight text-right">
                                   {transState.error === 'signin'
                                     ? t('অনুবাদ দেখতে সাইন ইন করুন', 'Sign in to translate')
                                     : t('অনুবাদ করা যায়নি, আবার চেষ্টা করুন', 'Could not translate, try again')}
@@ -1399,10 +1612,10 @@ function AskContent() {
                                 type="button"
                                 onClick={() => handleToggleTranslate(turn.id, turn.result!)}
                                 disabled={transState?.isLoading}
-                                className={`tap-target h-7 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-lg text-xs font-hind font-semibold border transition-all active:scale-95 cursor-pointer shadow-2xs ${
+                                className={`tap-target min-h-[32px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-lg text-xs font-hind font-semibold border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 cursor-pointer shadow-[0_1px_2px_rgba(16,35,50,0.04)] ${
                                   transState?.isTranslated
-                                    ? 'border-black bg-black text-white font-bold ring-2 ring-black/10 shadow-xs'
-                                    : 'border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-900 hover:text-white hover:border-zinc-900'
+                                    ? 'border-chat-ink bg-chat-ink text-white font-bold ring-2 ring-chat-ink/15 shadow-sm'
+                                    : 'border-chat-line bg-white text-chat-ink hover:bg-chat-inkHover hover:text-white hover:border-chat-inkHover'
                                 }`}
                                 title={
                                   transState?.isTranslated
@@ -1412,7 +1625,7 @@ function AskContent() {
                               >
                                 {transState?.isLoading ? (
                                   <>
-                                    <Loader2 className="h-3.5 w-3.5 animate-spin text-zinc-600" />
+                                    <Loader2 className="h-3.5 w-3.5 animate-spin text-secondary-light" />
                                     <span className="text-xs whitespace-nowrap">{t('অনুবাদ হচ্ছে...', 'Translating...')}</span>
                                   </>
                                 ) : transState?.isTranslated ? (
@@ -1452,21 +1665,21 @@ function AskContent() {
                               const copyText = rawCopy.replace(/\*\*/g, '').trim();
                               handleCopyTurn(turn.id, copyText);
                             }}
-                            className={`tap-target h-7 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-hind border transition-all active:scale-95 cursor-pointer shadow-2xs ${
+                            className={`tap-target min-h-[32px] inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-hind border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 cursor-pointer shadow-[0_1px_2px_rgba(16,35,50,0.04)] ${
                               copiedTurnId === turn.id
-                                ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 font-bold'
-                                : 'border-zinc-200 bg-white text-zinc-700 hover:text-black hover:border-zinc-400'
+                                ? 'border-chat-verifiedLine bg-chat-verifiedBg text-chat-verifiedText font-bold'
+                                : 'border-chat-line bg-white text-chat-ink hover:bg-chat-soft hover:border-chat-ink/30'
                             }`}
                             title={t('উত্তর কপি করুন', 'Copy response')}
                           >
                             {copiedTurnId === turn.id ? (
                               <>
-                                <Check className="h-3.5 w-3.5 text-emerald-600" />
-                                <span className="text-emerald-700 font-semibold text-xs whitespace-nowrap">{t('কপি হয়েছে', 'Copied')}</span>
+                                <Check className="h-3.5 w-3.5 text-chat-verifiedText" />
+                                <span className="text-chat-verifiedText font-semibold text-xs whitespace-nowrap">{t('কপি হয়েছে', 'Copied')}</span>
                               </>
                             ) : (
                               <>
-                                <Copy className="h-3.5 w-3.5 text-zinc-600" />
+                                <Copy className="h-3.5 w-3.5 text-secondary-light" />
                                 <span className="text-xs font-medium whitespace-nowrap">{t('কপি', 'Copy')}</span>
                               </>
                             )}
@@ -1486,15 +1699,15 @@ function AskContent() {
                       </div>
                     ) : turn.result ? (
                       turn.result.isFollowUp && turn.result.followUpResponse ? (
-                        <div className="space-y-4">
-                          {/* Top Contextual Badge */}
-                          <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl border border-border-light bg-surface-light shadow-2xs">
-                            <div className="flex items-center gap-2.5">
-                              <span className="p-1.5 rounded-lg bg-accent-light/10 text-accent-light">
-                                <MessageSquare className="h-4 w-4" />
+                        <div className="rounded-2xl sm:rounded-3xl border border-chat-line bg-white ask-card-shadow overflow-hidden">
+                          {/* Editorial Header Strip */}
+                          <div className="flex flex-wrap items-center justify-between gap-2.5 bg-chat-soft/75 border-b border-chat-line px-4 sm:px-7 py-3.5 sm:py-4">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <span className="h-7 w-7 rounded-lg bg-accent-light/10 border border-accent-light/20 text-accent-light flex items-center justify-center shrink-0">
+                                <MessageSquare className="h-3.5 w-3.5" />
                               </span>
-                              <div>
-                                <span className="text-xs font-bold text-primary-light font-anek block">
+                              <div className="min-w-0">
+                                <span className="text-xs sm:text-sm font-bold text-chat-ink font-anek block leading-snug">
                                   {turn.result.isGreeting
                                     ? t('স্বাগতম ও পরিচিতি', 'Welcome & Introduction')
                                     : turn.result.isCapability
@@ -1503,7 +1716,7 @@ function AskContent() {
                                     ? t('সাধারণ আলোচনা ও প্রশ্নোত্তর', 'General Conversation')
                                     : t('প্রাসঙ্গিক আইনি উত্তর ও বিশদ তথ্য', 'Contextual Legal Follow-Up')}
                                 </span>
-                                <span className="text-xs text-secondary-light font-hind">
+                                <span className="text-xs text-secondary-light font-hind block">
                                   {turn.result.isGreeting
                                     ? t('আপনার আইনি সহকারী সেবায় প্রস্তুত', 'Your legal assistant is ready to help')
                                     : turn.result.isCapability
@@ -1516,7 +1729,7 @@ function AskContent() {
                             </div>
 
                             {/* Provenance Badge */}
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 shrink-0">
                               {turn.result.groundingLevel === 'general_guidance' ? (
                                 <span
                                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200"
@@ -1525,31 +1738,31 @@ function AskContent() {
                                     'Our verified law list has no specific section for this. This is general information; call 16699 for free legal aid before acting.'
                                   )}
                                 >
-                                  <AlertTriangle className="h-3 w-3" />
+                                  <AlertTriangle className="h-3 w-3 shrink-0" />
                                   <span>{t('সাধারণ তথ্য — নির্দিষ্ট ধারা পাওয়া যায়নি', 'General guidance — no specific law section found')}</span>
                                 </span>
                               ) : turn.result.isOutOfScope || turn.result.isGreeting || turn.result.isCapability ? (
                                 // No law is involved in these replies, so they must not claim a check against verified law.
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-700 border border-zinc-200">
-                                  <Cpu className="h-3 w-3" />
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-secondary-light border border-chat-line">
+                                  <Cpu className="h-3 w-3 shrink-0" />
                                   <span>{t('সাধারণ উত্তর — আইনি তথ্য নয়', 'General reply — not legal information')}</span>
                                 </span>
                               ) : turn.result.engineProvenance === 'online_meta' ? (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
-                                  <Cpu className="h-3 w-3" />
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-chat-ai text-chat-aiText border border-chat-aiLine">
+                                  <Cpu className="h-3 w-3 shrink-0" />
                                   <span>{t('এআই-সহায়িত, যাচাই-করা আইনের ধারা থেকে', 'AI-assisted, checked against verified law')}</span>
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
-                                  <BookmarkCheck className="h-3 w-3" />
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-chat-verifiedBg text-chat-verifiedText border border-chat-verifiedLine">
+                                  <BookmarkCheck className="h-3 w-3 shrink-0" />
                                   <span>{t('আইনের সাথে মেলানো উত্তর', 'Verified statutory guidance')}</span>
                                 </span>
                               )}
                             </div>
                           </div>
 
-                          {/* Main Focused Conversational Response Box */}
-                          <div className="p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-border-light bg-surface-cardLight shadow-sm space-y-4 sm:space-y-5">
+                          {/* Main Focused Conversational Response Body */}
+                          <div className="px-4 sm:px-7 py-5 sm:py-6 space-y-5 sm:space-y-6">
                             {/* Direct Conversational Answer with Letter-by-Letter Typewriter Animation */}
                             <div className="space-y-2">
                               <TypewriterText
@@ -1566,13 +1779,13 @@ function AskContent() {
 
                             {/* Structured Key Points / Documents / Steps - Collapsible Dropdown */}
                             {streamingTurnId !== turn.id && turn.result.followUpResponse.keyPoints && turn.result.followUpResponse.keyPoints.length > 0 && (
-                              <details className="group rounded-2xl border border-border-light/80 bg-surface-light/60 hover:border-accent-light/40 transition-all shadow-2xs overflow-hidden">
-                                <summary className="flex items-center justify-between gap-3 p-3.5 sm:p-4 cursor-pointer select-none list-none text-xs sm:text-sm font-anek font-bold text-primary-light hover:bg-bg-light/60 transition-colors">
+                              <details className="group rounded-2xl border border-chat-line bg-chat-soft/55 hover:border-chat-ink/30 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_1px_2px_rgba(16,35,50,0.04)] overflow-hidden">
+                                <summary className="flex items-center justify-between gap-3 p-3.5 sm:p-4 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden text-xs sm:text-sm font-anek font-bold text-chat-ink hover:bg-chat-soft transition-colors">
                                   <div className="flex items-center gap-2.5">
-                                    <div className="h-6 w-6 rounded-lg bg-accent-light/10 text-accent-light flex items-center justify-center shrink-0">
+                                    <div className="h-6 w-6 rounded-lg bg-white border border-chat-line text-accent-light flex items-center justify-center shrink-0">
                                       <Layers className="h-3.5 w-3.5" />
                                     </div>
-                                    <span className="font-semibold text-primary-light font-anek">
+                                    <span className="font-semibold text-chat-ink font-anek">
                                       {turn.result.isGreeting || turn.result.isCapability
                                         ? t('MyLaws কীভাবে সাহায্য করে (৪টি মূল স্তম্ভ দেখুন)', 'How MyLaws assists you (View 4 core pillars)')
                                         : t('প্রাসঙ্গিক ধাপ ও দিকনির্দেশনা দেখুন', 'View relevant steps & guidance')}
@@ -1581,18 +1794,18 @@ function AskContent() {
                                       • {t('ক্লিক করে জানুন', 'Click to view')}
                                     </span>
                                   </div>
-                                  <div className="flex items-center gap-1.5 text-accent-light shrink-0">
+                                  <div className="flex items-center gap-1.5 text-secondary-light shrink-0">
                                     <span className="text-xs font-hind font-semibold group-open:hidden">
                                       {t('দেখুন', 'Expand')}
                                     </span>
                                     <span className="text-xs font-hind font-semibold hidden group-open:inline">
                                       {t('সংক্ষেপ করুন', 'Collapse')}
                                     </span>
-                                    <ChevronDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-180" />
+                                    <ChevronDown className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180" />
                                   </div>
                                 </summary>
 
-                                <div className="p-3.5 sm:p-4 pt-1 sm:pt-2 border-t border-border-light/40 space-y-2.5 bg-bg-light/30">
+                                <div className="p-3 sm:p-4 border-t border-chat-line space-y-2.5 bg-chat-soft/35">
                                   {turn.result.followUpResponse.keyPoints.map((point, pIdx) => {
                                     const colonIdx = point.indexOf(':');
                                     const hasColon = colonIdx > -1 && colonIdx < 45;
@@ -1602,15 +1815,15 @@ function AskContent() {
                                     return (
                                       <div
                                         key={pIdx}
-                                        className="flex items-start gap-3 p-3 rounded-xl bg-surface-cardLight border border-border-light/70 text-xs sm:text-sm font-hind text-primary-light leading-relaxed transition-all hover:border-accent-light/30 shadow-2xs"
+                                        className="flex items-start gap-3 p-3 rounded-xl bg-white border border-chat-line text-xs sm:text-sm font-hind text-chat-ink leading-relaxed transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-chat-ink/30 shadow-[0_1px_2px_rgba(16,35,50,0.03)]"
                                       >
-                                        <div className="h-5 w-5 rounded-full bg-accent-light/15 text-accent-light flex items-center justify-center shrink-0 mt-0.5 font-bold font-anek text-xs">
+                                        <div className="h-5 w-5 rounded-full bg-chat-soft border border-chat-line text-chat-ink flex items-center justify-center shrink-0 mt-0.5 font-bold font-anek text-xs">
                                           {pIdx + 1}
                                         </div>
                                         <div className="flex-1 leading-relaxed">
                                           {hasColon ? (
                                             <>
-                                              <strong className="font-bold text-accent-light dark:text-accent-dark font-anek mr-1.5">
+                                              <strong className="font-bold text-accent-light font-anek mr-1.5">
                                                 {num(title)}
                                               </strong>
                                               <span className="text-primary-light">{num(desc)}</span>
@@ -1628,10 +1841,10 @@ function AskContent() {
 
                             {/* Suggested Next Step Callout */}
                             {turn.result.followUpResponse.suggestedNextStep && (
-                              <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-600/20 text-xs sm:text-sm text-amber-900 dark:text-amber-200 flex items-start gap-3">
-                                <Info className="h-4 w-4 shrink-0 text-amber-700 mt-0.5" />
+                              <div className="p-4 rounded-2xl bg-chat-user/55 border border-chat-userLine text-xs sm:text-sm text-chat-ink flex items-start gap-3">
+                                <Info className="h-4 w-4 shrink-0 text-accent-light mt-0.5" />
                                 <div className="space-y-1">
-                                  <span className="font-bold font-anek block">{t('পরবর্তী করণীয় পদক্ষেপ:', 'Recommended Next Step:')}</span>
+                                  <span className="font-bold font-anek block text-chat-ink">{t('পরবর্তী করণীয় পদক্ষেপ:', 'Recommended next step:')}</span>
                                   <p className={answerTextClass(turn.result.followUpResponse.suggestedNextStep, true)}>
                                     {num(turn.result.followUpResponse.suggestedNextStep)}
                                   </p>
@@ -1641,7 +1854,7 @@ function AskContent() {
 
                             {/* Interactive Suggested Legal Topics */}
                             {turn.result.followUpResponse.suggestedTopics && turn.result.followUpResponse.suggestedTopics.length > 0 && (
-                              <div className="pt-3 border-t border-border-light/60 space-y-2.5">
+                              <div className="pt-3 border-t border-chat-line space-y-2.5">
                                 <span className="text-xs font-hind text-secondary-light font-semibold flex items-center gap-1.5">
                                   <Sparkles className="h-3 w-3 text-accent-light" />
                                   {t('যেসব আইনি বিষয়ে জানতে পারেন:', 'Suggested legal topics to explore:')}
@@ -1653,14 +1866,19 @@ function AskContent() {
                                       type="button"
                                       onClick={() => {
                                         setInput(topic.query);
-                                        if (bottomInputRef.current) {
-                                          bottomInputRef.current.focus();
-                                        }
+                                        window.setTimeout(() => {
+                                          const el = bottomInputRef.current;
+                                          if (!el) return;
+                                          el.focus();
+                                          el.style.height = 'auto';
+                                          el.style.height = `${Math.min(el.scrollHeight, 140)}px`;
+                                          el.setSelectionRange(topic.query.length, topic.query.length);
+                                        }, 20);
                                       }}
-                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-anek font-medium bg-bg-light/90 border border-border-light hover:border-accent-light/50 hover:bg-accent-light/10 text-primary-light transition-all cursor-pointer shadow-2xs group"
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-anek font-medium bg-chat-soft border border-chat-line hover:border-chat-ink hover:bg-chat-ink hover:text-white text-chat-ink transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shadow-[0_1px_2px_rgba(16,35,50,0.03)] group"
                                     >
-                                      <span className="group-hover:text-accent-light transition-colors">{topic.title}</span>
-                                      <ArrowRight className="h-2.5 w-2.5 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 text-accent-light transition-all" />
+                                      <span>{topic.title}</span>
+                                      <ArrowRight className="h-3 w-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                                     </button>
                                   ))}
                                 </div>
@@ -1669,17 +1887,17 @@ function AskContent() {
 
                             {/* Clickable Statutory Citations */}
                             {streamingTurnId !== turn.id && turn.result.followUpResponse.sourceIds && turn.result.followUpResponse.sourceIds.length > 0 && (
-                              <div className="pt-2 flex flex-wrap items-center gap-2 border-t border-border-light/60">
+                              <div className="pt-3 flex flex-wrap items-center gap-2 border-t border-chat-line">
                                 <span className="text-xs font-hind text-secondary-light flex items-center gap-1">
-                                  <BookOpen className="h-3 w-3" />
-                                  {t('যে আইন থেকে নেওয়া:', 'Cited Statutory Provisions:')}
+                                  <BookOpen className="h-3 w-3 text-accent-light" />
+                                  {t('যে আইন থেকে নেওয়া:', 'Cited statutory provisions:')}
                                 </span>
                                 {turn.result.followUpResponse.sourceIds.map((sid) => (
                                   <button
                                     key={sid}
                                     type="button"
                                     onClick={() => setSelectedSourceId(sid)}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-anek font-semibold bg-accent-light/10 text-accent-light hover:bg-accent-light hover:text-white transition-all cursor-pointer border border-accent-light/20"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-anek font-semibold bg-chat-soft text-chat-ink hover:bg-chat-ink hover:text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer border border-chat-line hover:border-chat-ink"
                                   >
                                     <SourceChipLabel sid={sid} lang={lang} />
                                     <ArrowRight className="h-2.5 w-2.5 opacity-60" />
@@ -1690,16 +1908,21 @@ function AskContent() {
 
                             {/* Optional Draft Offer in follow-up if relevant */}
                             {streamingTurnId !== turn.id && turn.result.draftOffer && (
-                              <div className="pt-3 border-t border-border-light/60 flex items-center justify-between gap-3 flex-wrap">
-                                <span className="text-xs text-secondary-light font-hind">
-                                  {t('এই বিষয়ের আনুষ্ঠানিক আইনি খসড়া ও আবেদনপত্র প্রস্তুত করতে চান?', 'Ready to draft a formal legal petition or application?')}
-                                </span>
+                              <div className="p-4 rounded-2xl bg-chat-user/60 border border-chat-userLine flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div className="flex items-center gap-3 min-w-0">
+                                  <div className="h-9 w-9 rounded-xl bg-white border border-chat-userLine text-accent-light flex items-center justify-center shrink-0">
+                                    <FileText className="h-4 w-4" />
+                                  </div>
+                                  <span className="text-xs sm:text-sm text-chat-ink font-hind font-medium">
+                                    {t('এই বিষয়ের আনুষ্ঠানিক আইনি খসড়া ও আবেদনপত্র প্রস্তুত করতে চান?', 'Ready to draft a formal legal petition or application?')}
+                                  </span>
+                                </div>
                                 <button
                                   type="button"
                                   onClick={() => handleGoToDraft(turn.result!.draftOffer!.documentType, turn.result)}
-                                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent-light text-white text-xs font-cinzel font-bold tracking-wider hover:opacity-90 transition-all cursor-pointer shadow"
+                                  className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-chat-ink hover:bg-chat-inkHover text-white text-xs sm:text-sm font-hind font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shadow-sm active-press"
                                 >
-                                  <span>{t('আবেদন তৈরি করুন', 'PREPARE FORMAL DRAFT')}</span>
+                                  <span>{t('আবেদন তৈরি করুন', 'Prepare formal draft')}</span>
                                   <ArrowRight className="h-3.5 w-3.5" />
                                 </button>
                               </div>
@@ -1707,19 +1930,19 @@ function AskContent() {
 
                             {/* Matched Verified Advocate Recommendation Widget */}
                             {streamingTurnId !== turn.id && (turn.result.followUpResponse.recommendedLawyers && turn.result.followUpResponse.recommendedLawyers.length > 0 ? (
-                              <div className="pt-3 border-t border-border-light/70 space-y-3">
-                                <div className="flex items-center justify-between">
+                              <div className="pt-3 border-t border-chat-line space-y-3">
+                                <div className="flex items-center justify-between gap-2">
                                   <div className="flex items-center gap-2">
-                                    <Scale className="h-4 w-4 text-[#825A23]" />
-                                    <span className="font-anek font-bold text-xs sm:text-sm text-primary-light">
+                                    <Scale className="h-4 w-4 text-accent-light" />
+                                    <span className="font-anek font-bold text-xs sm:text-sm text-chat-ink">
                                       {t('আপনার ঘটনার সাথে মেলে এমন আইনজীবী:', 'Advocates matched to your situation:')}
                                     </span>
                                   </div>
                                   <Link
                                     href={turn.result.followUpResponse.lawyerDomain ? `/lawyers?topic=${turn.result.followUpResponse.lawyerDomain}` : '/lawyers'}
-                                    className="text-xs text-[#825A23] font-bold hover:underline font-anek inline-flex items-center gap-1"
+                                    className="text-xs text-accent-light font-bold hover:underline font-anek inline-flex items-center gap-1 shrink-0"
                                   >
-                                    <span>{t('সব দেখুন', 'View All')}</span>
+                                    <span>{t('সব দেখুন', 'View all')}</span>
                                     <ArrowRight className="h-3 w-3" />
                                   </Link>
                                 </div>
@@ -1728,41 +1951,42 @@ function AskContent() {
                                   {turn.result.followUpResponse.recommendedLawyers.map((lawyer) => (
                                     <div
                                       key={lawyer.id}
-                                      className="p-3 sm:p-3.5 rounded-2xl border border-[#DDD3C1] dark:border-[#38312B] bg-[#FAF7F0] dark:bg-[#1C1815] hover:border-[#9A6F32]/60 transition-all flex flex-col justify-between space-y-2.5 shadow-2xs"
+                                      className="p-3.5 rounded-2xl border border-chat-line bg-chat-soft/55 hover:border-chat-ink/35 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between space-y-2.5 shadow-[0_1px_2px_rgba(16,35,50,0.03)]"
                                     >
                                       <div className="space-y-1">
                                         <div className="flex items-center justify-between gap-1.5">
-                                          <span className="text-xs font-bold font-anek px-2 py-0.5 rounded-full bg-[#9A6F32]/15 text-[#825A23]">
+                                          <span className="text-xs font-bold font-anek px-2 py-0.5 rounded-full bg-chat-user border border-chat-userLine text-accent-light">
                                             {lawyer.district}
                                           </span>
-                                          <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-0.5">
+                                          <span className="text-xs text-chat-verifiedText font-semibold flex items-center gap-1">
                                             <CheckCircle2 className="h-3 w-3" />
                                             <span>{t('সনদ যাচাইকৃত', 'Verified')}</span>
                                           </span>
                                         </div>
 
-                                        <h5 className="font-anek font-bold text-xs sm:text-sm text-[#231F1C] dark:text-[#F1EDE1] leading-snug">
+                                        <h5 className="font-anek font-bold text-xs sm:text-sm text-chat-ink leading-snug">
                                           {lang === 'bn' ? lawyer.nameBn : lawyer.nameEn}
                                         </h5>
-                                        <p className="text-xs text-[#5A534A] dark:text-[#B5ADA3] font-hind truncate">
+                                        <p className="text-xs text-secondary-light font-hind truncate">
                                           {lawyer.barCouncilId} • {lawyer.experienceYears}+ {t('বছর অভিজ্ঞতা', 'yrs exp')}
                                         </p>
-                                        <p className="text-xs text-[#5A534A] dark:text-[#B5ADA3] font-hind line-clamp-1">
-                                          📍 {lang === 'bn' ? lawyer.chamberAddressBn : lawyer.chamberAddressEn}
+                                        <p className="text-xs text-secondary-light font-hind flex items-center gap-1 min-w-0">
+                                          <MapPin className="h-3.5 w-3.5 shrink-0 text-accent-light" />
+                                          <span className="truncate">{lang === 'bn' ? lawyer.chamberAddressBn : lawyer.chamberAddressEn}</span>
                                         </p>
                                       </div>
 
-                                      <div className="pt-2 border-t border-border-light/60 flex items-center gap-2">
+                                      <div className="pt-2 border-t border-chat-line flex items-center gap-2">
                                         <a
                                           href={`tel:${lawyer.phone}`}
-                                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#825A23] text-white text-xs font-anek font-bold hover:bg-[#6E4B1C] transition-colors shadow-2xs active-press"
+                                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-chat-ink text-white text-xs font-hind font-semibold hover:bg-chat-inkHover transition-colors duration-200 shadow-sm active-press"
                                         >
-                                          <Phone className="h-3 w-3" />
-                                          <span>{t('সরাসরি কল', 'Call')} ({lawyer.phone})</span>
+                                          <Phone className="h-3 w-3 shrink-0" />
+                                          <span className="truncate">{t('সরাসরি কল', 'Call')} ({lawyer.phone})</span>
                                         </a>
                                         <Link
                                           href={`/lawyers?district=${encodeURIComponent(lawyer.district)}`}
-                                          className="inline-flex items-center justify-center py-1.5 px-2.5 rounded-xl border border-border-light bg-surface-cardLight text-xs font-anek font-semibold text-secondary-light hover:text-[#825A23] transition-colors"
+                                          className="inline-flex items-center justify-center py-2 px-3 rounded-xl border border-chat-line bg-white text-xs font-hind font-semibold text-chat-ink hover:bg-chat-soft transition-colors"
                                         >
                                           <span>{t('চেম্বার', 'Chamber')}</span>
                                         </Link>
@@ -1772,14 +1996,20 @@ function AskContent() {
                                 </div>
                               </div>
                             ) : (
-                              <div className="pt-2 border-t border-border-light/50 flex items-center justify-between gap-2 text-xs font-hind">
+                              <div className="pt-3 border-t border-chat-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-hind">
                                 <span className="text-secondary-light flex items-center gap-1.5">
-                                  <Scale className="h-3.5 w-3.5 text-[#825A23]" />
-                                  <span>{t('আইনজীবী দরকার? টাকা না থাকলে ১৬৬৯৯।', "Need a lawyer? Can't afford one? Call 16699.")}</span>
+                                  <Scale className="h-3.5 w-3.5 text-accent-light shrink-0" />
+                                  <span>
+                                    {t('আইনজীবী দরকার? টাকা না থাকলে ', "Need a lawyer? Can't afford one? Call ")}
+                                    <a href="tel:16699" className="font-bold text-chat-ink underline decoration-accent-light/60 underline-offset-2 hover:text-accent-light">
+                                      {t('১৬৬৯৯', '16699')}
+                                    </a>
+                                    {t(' নম্বরে কল করুন।', '.')}
+                                  </span>
                                 </span>
                                 <Link
                                   href="/lawyers"
-                                  className="text-accent-light font-bold hover:underline inline-flex items-center gap-1 font-anek"
+                                  className="text-accent-light font-bold hover:underline inline-flex items-center gap-1 font-anek shrink-0"
                                 >
                                   <span>{t('আইনি সাহায্য', 'Legal help')}</span>
                                   <ArrowRight className="h-3 w-3" />
@@ -1789,25 +2019,19 @@ function AskContent() {
                           </div>
                         </div>
                       ) : (
-                        <div className="p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-border-light bg-surface-cardLight shadow-sm space-y-5 sm:space-y-6 text-primary-light">
-                          {/* Top Meta Bar: Issue & Provenance */}
-                          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-light/60 pb-3.5">
-                            <div className="flex items-center gap-2.5">
-                              <span className="hidden sm:flex p-1 rounded-lg bg-accent-light/10 text-accent-light items-center justify-center w-7 h-7 shrink-0">
-                                <Image
-                                  src="/images/mylaws-assistant-avatar.png"
-                                  alt=""
-                                  width={20}
-                                  height={20}
-                                  className="w-full h-full object-contain"
-                                />
+                        <div className="rounded-2xl sm:rounded-3xl border border-chat-line bg-white ask-card-shadow text-chat-ink overflow-hidden">
+                          {/* Editorial Header Strip: Issue & Provenance */}
+                          <div className="flex flex-wrap items-center justify-between gap-2.5 bg-chat-soft/75 border-b border-chat-line px-4 sm:px-7 py-3.5 sm:py-4">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <span className="h-7 w-7 rounded-lg bg-accent-light/10 border border-accent-light/20 text-accent-light flex items-center justify-center shrink-0">
+                                <Scale className="h-4 w-4" />
                               </span>
-                              <span className="text-xs sm:text-sm font-bold text-primary-light font-anek">
+                              <span className="text-xs sm:text-sm font-bold text-chat-ink font-anek leading-snug">
                                 {num(turn.result.problemSummary?.identifiedIssue) || t('আইনি অধিকার পর্যালোচনা', 'Legal Applicability Review')}
                               </span>
                             </div>
 
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 shrink-0">
                               {turn.result.groundingLevel === 'general_guidance' ? (
                                 <span
                                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200"
@@ -1816,28 +2040,30 @@ function AskContent() {
                                     'Our verified law list has no specific section for this. This is general information; call 16699 for free legal aid before acting.'
                                   )}
                                 >
-                                  <AlertTriangle className="h-3 w-3" />
+                                  <AlertTriangle className="h-3 w-3 shrink-0" />
                                   <span>{t('সাধারণ তথ্য — নির্দিষ্ট ধারা পাওয়া যায়নি', 'General guidance — no specific law section found')}</span>
                                 </span>
                               ) : turn.result.isOutOfScope || turn.result.isGreeting || turn.result.isCapability ? (
                                 // No law is involved in these replies, so they must not claim a check against verified law.
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-700 border border-zinc-200">
-                                  <Cpu className="h-3 w-3" />
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-secondary-light border border-chat-line">
+                                  <Cpu className="h-3 w-3 shrink-0" />
                                   <span>{t('সাধারণ উত্তর — আইনি তথ্য নয়', 'General reply — not legal information')}</span>
                                 </span>
                               ) : turn.result.engineProvenance === 'online_meta' ? (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">
-                                  <Cpu className="h-3 w-3" />
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-chat-ai text-chat-aiText border border-chat-aiLine">
+                                  <Cpu className="h-3 w-3 shrink-0" />
                                   <span>{t('এআই-সহায়িত, যাচাই-করা আইনের ধারা থেকে', 'AI-assisted, checked against verified law')}</span>
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-light/10 text-accent-light border border-accent-light/20">
-                                  <BookmarkCheck className="h-3 w-3" />
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-chat-verifiedBg text-chat-verifiedText border border-chat-verifiedLine">
+                                  <BookmarkCheck className="h-3 w-3 shrink-0" />
                                   <span>{t('আইনের সাথে মেলানো উত্তর', 'Verified statutory guidance')}</span>
                                 </span>
                               )}
                             </div>
                           </div>
+
+                          <div className="px-4 sm:px-7 py-5 sm:py-6 space-y-5 sm:space-y-6">
 
                           {/* 1. Conversational Understanding & Empathy with Typewriter Streaming */}
                           <div className="space-y-2">
@@ -1870,7 +2096,7 @@ function AskContent() {
 
                           {/* Clarification Questions (if active in this turn) */}
                           {turn.result.status === 'clarifying' && turn.result.clarificationQuestions && turn.result.clarificationQuestions.length > 0 && (
-                            <div className="p-4 sm:p-5 rounded-2xl border border-amber-300 bg-amber-50/70 shadow-2xs space-y-3.5">
+                            <div className="p-4 sm:p-5 rounded-2xl border border-amber-300 bg-amber-50/70 shadow-[0_1px_2px_rgba(16,35,50,0.04)] space-y-3.5">
                               <div className="flex items-center gap-2 text-amber-900 border-b border-amber-200/80 pb-2.5">
                                 <HelpCircle className="h-4 w-4 text-amber-700 shrink-0" />
                                 <h4 className="font-anek font-bold text-xs sm:text-sm">
@@ -1881,7 +2107,7 @@ function AskContent() {
                               <div className="space-y-3">
                                 {turn.result.clarificationQuestions.map((q: ClarificationQuestion) => (
                                   <div key={q.fieldId} className="space-y-1.5">
-                                    <label className="block text-xs font-hind font-semibold text-primary-light">
+                                    <label className="block text-xs font-hind font-semibold text-chat-ink">
                                       {t(q.question.bn, q.question.en)}
                                     </label>
                                     {q.importance && (q.importance.bn || q.importance.en) && (
@@ -1901,10 +2127,10 @@ function AskContent() {
                                                 [q.fieldId]: opt.value,
                                               }))
                                             }
-                                            className={`text-xs px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
+                                            className={`text-xs px-3 py-1.5 rounded-lg border transition-all duration-200 cursor-pointer ${
                                               clarificationAnswers[q.fieldId] === opt.value
-                                                ? 'border-accent-light bg-accent-light text-white font-medium shadow-xs'
-                                                : 'border-border-light bg-surface-light text-secondary-light hover:border-accent-light/60'
+                                                ? 'border-chat-ink bg-chat-ink text-white font-semibold shadow-sm'
+                                                : 'border-chat-line bg-white text-chat-ink hover:border-chat-ink/40 hover:bg-chat-soft'
                                             }`}
                                           >
                                             {t(opt.label.bn, opt.label.en)}
@@ -1922,7 +2148,7 @@ function AskContent() {
                                           }))
                                         }
                                         placeholder={t('এখানে লিখুন...', 'Type here...')}
-                                        className="w-full text-xs p-2.5 rounded-lg border border-border-light bg-surface-light text-primary-light focus:outline-none focus:ring-1 focus:ring-accent-light"
+                                        className="w-full text-xs sm:text-sm p-2.5 rounded-lg border border-chat-line bg-white text-chat-ink placeholder:text-secondary-light/80 focus:outline-none focus:border-chat-ink/50 focus:ring-2 focus:ring-accent-light/15"
                                       />
                                     )}
                                   </div>
@@ -1932,10 +2158,11 @@ function AskContent() {
                               <div className="pt-1 flex justify-end">
                                 <button
                                   type="button"
+                                  disabled={!Object.values(clarificationAnswers).some((v) => v && v.trim().length > 0)}
                                   onClick={() => handleClarificationSubmit(turn.result!)}
-                                  className="px-4 py-2 rounded-lg bg-accent-light text-white text-xs font-cinzel font-bold tracking-wider hover:opacity-90 transition-all cursor-pointer shadow"
+                                  className="px-4 py-2 rounded-xl bg-chat-ink hover:bg-chat-inkHover text-white text-xs sm:text-sm font-hind font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shadow-sm active-press disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
-                                  {t('তথ্য জমা দিন ও সম্পূর্ণ সমাধান দেখুন', 'SUBMIT & REFRESH ANALYSIS')}
+                                  {t('তথ্য জমা দিন ও সম্পূর্ণ সমাধান দেখুন', 'Submit & refresh analysis')}
                                 </button>
                               </div>
                             </div>
@@ -1943,10 +2170,10 @@ function AskContent() {
 
                           {/* 2. What the Law Says (আইনের মতে ও সংবিধিবদ্ধ বিধান) */}
                           {turn.result.plainLanguageExplanation && (streamingTurnId !== turn.id || streamingStage !== 'understanding') && (
-                            <div className="pt-2 border-t border-border-light/60 space-y-3">
+                            <div className="pt-2 border-t border-chat-line space-y-3">
                               <div className="flex items-center gap-2">
                                 <BookOpen className="h-4 w-4 text-accent-light shrink-0" />
-                                <h4 className="font-anek text-sm sm:text-base font-bold text-primary-light">
+                                <h4 className="font-anek text-sm sm:text-base font-bold text-chat-ink">
                                   {t('আইনের মতে:', 'What the Law Says:')}
                                 </h4>
                               </div>
@@ -1986,14 +2213,14 @@ function AskContent() {
                                   <div className="flex flex-wrap items-center gap-2 pt-1.5">
                                     <span className="text-xs font-hind text-secondary-light flex items-center gap-1">
                                       <Shield className="h-3 w-3 text-accent-light" />
-                                      {t('আইনি উৎস ও ধারা:', 'Statutory Sources:')}
+                                      {t('আইনি উৎস ও ধারা:', 'Statutory sources:')}
                                     </span>
                                     {allSourceIds.map((sid) => (
                                       <button
                                         key={sid}
                                         type="button"
                                         onClick={() => setSelectedSourceId(sid)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-anek font-semibold bg-accent-light/10 text-accent-light hover:bg-accent-light hover:text-white transition-all cursor-pointer border border-accent-light/20 shadow-2xs"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-anek font-semibold bg-chat-soft text-chat-ink hover:bg-chat-ink hover:text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer border border-chat-line hover:border-chat-ink shadow-[0_1px_2px_rgba(16,35,50,0.03)]"
                                         title={t('মূল সরকারি গেজেট ও ধারা দেখুন', 'View official statutory text')}
                                       >
                                         <SourceChipLabel sid={sid} lang={lang} />
@@ -2006,10 +2233,10 @@ function AskContent() {
 
                               {/* Key Caveat / Advice */}
                               {turn.result.plainLanguageExplanation.whatToDoNext && !(turn.result.checklist && turn.result.checklist.length > 0) && (
-                                <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-600/20 text-sm text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
-                                  <Info className="h-4 w-4 shrink-0 text-amber-700 mt-0.5" />
+                                <div className="p-3.5 rounded-2xl bg-chat-user/55 border border-chat-userLine text-sm text-chat-ink flex items-start gap-2.5">
+                                  <Info className="h-4 w-4 shrink-0 text-accent-light mt-0.5" />
                                   <div className="space-y-0.5">
-                                    <span className="font-bold block">{t('জরুরি করণীয়:', 'What to do next:')}</span>
+                                    <span className="font-bold block text-chat-ink">{t('জরুরি করণীয়:', 'What to do next:')}</span>
                                     <span className={`block ${answerTextClass(
                                       (translatedTurns[turn.id]?.isTranslated && translatedTurns[turn.id]?.translatedWhatToDoNext) ||
                                         turn.result.plainLanguageExplanation.whatToDoNext,
@@ -2029,7 +2256,7 @@ function AskContent() {
 
                           {/* 3. Action Steps (আপনি এখন যে পদক্ষেপ নিবেন:-) */}
                           {(streamingTurnId !== turn.id || streamingStage === 'done') && turn.result.checklist && turn.result.checklist.length > 0 && (
-                            <div className="pt-2 border-t border-border-light/60 space-y-3.5">
+                            <div className="pt-2 border-t border-chat-line space-y-3.5">
                               <Checklist
                                 caseId={turn.result.answerId}
                                 steps={
@@ -2068,32 +2295,34 @@ function AskContent() {
                             if (!offer) return null;
 
                             return (
-                              <div className="pt-3 border-t border-border-light/60">
-                                <div className="p-4 sm:p-5 rounded-2xl bg-accent-light/5 border border-accent-light/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                  <div className="space-y-1">
-                                    <div className="flex items-center gap-2">
-                                      <FileText className="h-4 w-4 text-accent-light shrink-0" />
-                                      <h4 className="font-anek font-bold text-sm sm:text-base text-primary-light">
+                              <div className="pt-3 border-t border-chat-line">
+                                <div className="p-4 sm:p-5 rounded-2xl bg-chat-user/60 border border-chat-userLine flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                  <div className="flex items-start gap-3 min-w-0">
+                                    <div className="h-9 w-9 rounded-xl bg-white border border-chat-userLine text-accent-light flex items-center justify-center shrink-0 mt-0.5 shadow-[0_1px_2px_rgba(16,35,50,0.04)]">
+                                      <FileText className="h-4 w-4" />
+                                    </div>
+                                    <div className="space-y-1 min-w-0">
+                                      <h4 className="font-anek font-bold text-sm sm:text-base text-chat-ink leading-snug">
                                         {offer.documentTitle}
                                       </h4>
-                                    </div>
-                                    <p className="font-hind text-xs text-secondary-light">
-                                      {offer.description}
-                                    </p>
-                                    {offer.missingDetails && offer.missingDetails.length > 0 && (
-                                      <p className="text-xs text-secondary-light/90 font-hind pt-1">
-                                        <span className="font-semibold">{t('প্রয়োজনীয় তথ্য: ', 'Details needed: ')}</span>
-                                        {offer.missingDetails.join(' • ')}
+                                      <p className="font-hind text-xs text-secondary-light leading-relaxed">
+                                        {offer.description}
                                       </p>
-                                    )}
+                                      {offer.missingDetails && offer.missingDetails.length > 0 && (
+                                        <p className="text-xs text-secondary-light font-hind pt-1">
+                                          <span className="font-semibold text-chat-ink">{t('প্রয়োজনীয় তথ্য: ', 'Details needed: ')}</span>
+                                          {offer.missingDetails.join(' • ')}
+                                        </p>
+                                      )}
+                                    </div>
                                   </div>
 
                                   <button
                                     type="button"
                                     onClick={() => handleGoToDraft(offer.documentType, turn.result)}
-                                    className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-accent-light text-white text-xs sm:text-sm font-cinzel font-bold tracking-wider hover:opacity-90 transition-all cursor-pointer shadow hover:shadow-md active-press"
+                                    className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-chat-ink hover:bg-chat-inkHover text-white text-xs sm:text-sm font-hind font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shadow-sm hover:shadow-md active-press"
                                   >
-                                    <span>{t('আবেদন তৈরি করুন', 'PREPARE A FORMAL DRAFT')}</span>
+                                    <span>{t('আবেদন তৈরি করুন', 'Prepare formal draft')}</span>
                                     <ArrowRight className="h-4 w-4" />
                                   </button>
                                 </div>
@@ -2103,19 +2332,19 @@ function AskContent() {
 
                           {/* Verified District Advocate Recommendation */}
                           {(streamingTurnId !== turn.id || streamingStage === 'done') && (turn.result.recommendedLawyers && turn.result.recommendedLawyers.length > 0 ? (
-                            <div className="pt-3 border-t border-border-light/70 space-y-3">
-                              <div className="flex items-center justify-between">
+                            <div className="pt-3 border-t border-chat-line space-y-3">
+                              <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-2">
-                                  <Scale className="h-4 w-4 text-[#825A23]" />
-                                  <span className="font-anek font-bold text-xs sm:text-sm text-primary-light">
+                                  <Scale className="h-4 w-4 text-accent-light" />
+                                  <span className="font-anek font-bold text-xs sm:text-sm text-chat-ink">
                                     {t('আপনার ঘটনার সাথে মেলে এমন আইনজীবী:', 'Advocates matched to your situation:')}
                                   </span>
                                 </div>
                                 <Link
                                   href="/lawyers"
-                                  className="text-xs text-[#825A23] font-bold hover:underline font-anek inline-flex items-center gap-1"
+                                  className="text-xs text-accent-light font-bold hover:underline font-anek inline-flex items-center gap-1 shrink-0"
                                 >
-                                  <span>{t('সব দেখুন', 'View All')}</span>
+                                  <span>{t('সব দেখুন', 'View all')}</span>
                                   <ArrowRight className="h-3 w-3" />
                                 </Link>
                               </div>
@@ -2124,41 +2353,42 @@ function AskContent() {
                                 {turn.result.recommendedLawyers.map((lawyer) => (
                                   <div
                                     key={lawyer.id}
-                                    className="p-3 sm:p-3.5 rounded-2xl border border-[#DDD3C1] dark:border-[#38312B] bg-[#FAF7F0] dark:bg-[#1C1815] hover:border-[#9A6F32]/60 transition-all flex flex-col justify-between space-y-2.5 shadow-2xs"
+                                    className="p-3.5 rounded-2xl border border-chat-line bg-chat-soft/55 hover:border-chat-ink/35 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between space-y-2.5 shadow-[0_1px_2px_rgba(16,35,50,0.03)]"
                                   >
                                     <div className="space-y-1">
                                       <div className="flex items-center justify-between gap-1.5">
-                                        <span className="text-xs font-bold font-anek px-2 py-0.5 rounded-full bg-[#9A6F32]/15 text-[#825A23]">
+                                        <span className="text-xs font-bold font-anek px-2 py-0.5 rounded-full bg-chat-user border border-chat-userLine text-accent-light">
                                           {lawyer.district}
                                         </span>
-                                        <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-0.5">
+                                        <span className="text-xs text-chat-verifiedText font-semibold flex items-center gap-1">
                                           <CheckCircle2 className="h-3 w-3" />
                                           <span>{t('সনদ যাচাইকৃত', 'Verified')}</span>
                                         </span>
                                       </div>
 
-                                      <h5 className="font-anek font-bold text-xs sm:text-sm text-[#231F1C] dark:text-[#F1EDE1] leading-snug">
+                                      <h5 className="font-anek font-bold text-xs sm:text-sm text-chat-ink leading-snug">
                                         {lang === 'bn' ? lawyer.nameBn : lawyer.nameEn}
                                       </h5>
-                                      <p className="text-xs text-[#5A534A] dark:text-[#B5ADA3] font-hind truncate">
+                                      <p className="text-xs text-secondary-light font-hind truncate">
                                         {lawyer.barCouncilId} • {lawyer.experienceYears}+ {t('বছর অভিজ্ঞতা', 'yrs exp')}
                                       </p>
-                                      <p className="text-xs text-[#5A534A] dark:text-[#B5ADA3] font-hind line-clamp-1">
-                                        📍 {lang === 'bn' ? lawyer.chamberAddressBn : lawyer.chamberAddressEn}
+                                      <p className="text-xs text-secondary-light font-hind flex items-center gap-1 min-w-0">
+                                        <MapPin className="h-3.5 w-3.5 shrink-0 text-accent-light" />
+                                        <span className="truncate">{lang === 'bn' ? lawyer.chamberAddressBn : lawyer.chamberAddressEn}</span>
                                       </p>
                                     </div>
 
-                                    <div className="pt-2 border-t border-border-light/60 flex items-center gap-2">
+                                    <div className="pt-2 border-t border-chat-line flex items-center gap-2">
                                       <a
                                         href={`tel:${lawyer.phone}`}
-                                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#825A23] text-white text-xs font-anek font-bold hover:bg-[#6E4B1C] transition-colors shadow-2xs active-press"
+                                        className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-chat-ink text-white text-xs font-hind font-semibold hover:bg-chat-inkHover transition-colors duration-200 shadow-sm active-press"
                                       >
-                                        <Phone className="h-3 w-3" />
-                                        <span>{t('সরাসরি কল', 'Call')} ({lawyer.phone})</span>
+                                        <Phone className="h-3 w-3 shrink-0" />
+                                        <span className="truncate">{t('সরাসরি কল', 'Call')} ({lawyer.phone})</span>
                                       </a>
                                       <Link
                                         href={`/lawyers?district=${encodeURIComponent(lawyer.district)}`}
-                                        className="inline-flex items-center justify-center py-1.5 px-2.5 rounded-xl border border-border-light bg-surface-cardLight text-xs font-anek font-semibold text-secondary-light hover:text-[#825A23] transition-colors"
+                                        className="inline-flex items-center justify-center py-2 px-3 rounded-xl border border-chat-line bg-white text-xs font-hind font-semibold text-chat-ink hover:bg-chat-soft transition-colors"
                                       >
                                         <span>{t('চেম্বার', 'Chamber')}</span>
                                       </Link>
@@ -2168,28 +2398,33 @@ function AskContent() {
                               </div>
                             </div>
                           ) : (
-                            <div className="pt-3 border-t border-border-light/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#9A6F32]/5 border border-[#9A6F32]/20">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-chat-soft/65 border border-chat-line">
                               <div className="flex items-start sm:items-center gap-2.5">
-                                <Scale className="h-4 w-4 text-[#825A23] shrink-0 mt-0.5 sm:mt-0" />
+                                <Scale className="h-4 w-4 text-accent-light shrink-0 mt-0.5 sm:mt-0" />
                                 <div className="text-xs font-hind">
-                                  <span className="font-bold text-[#231F1C] dark:text-[#F1EDE1] block sm:inline mr-1.5 font-anek">
+                                  <span className="font-bold text-chat-ink block sm:inline mr-1.5 font-anek">
                                     {t('আইনজীবী দরকার?', 'Need a lawyer?')}
                                   </span>
-                                  <span className="text-[#5A534A] dark:text-[#B5ADA3]">
-                                    {t('টাকা না থাকলে ১৬৬৯৯ নম্বরে ফোন করুন বা জেলা জজ আদালতের লিগ্যাল এইড অফিসে যান।', "Can't afford one? Call 16699 or visit the legal aid office at your district judge court.")}
+                                  <span className="text-secondary-light">
+                                    {t('টাকা না থাকলে ', "Can't afford one? Call ")}
+                                    <a href="tel:16699" className="font-bold text-chat-ink underline decoration-accent-light/60 underline-offset-2 hover:text-accent-light">
+                                      {t('১৬৬৯৯', '16699')}
+                                    </a>
+                                    {t(' নম্বরে ফোন করুন বা জেলা জজ আদালতের লিগ্যাল এইড অফিসে যান।', ' or visit the legal aid office at your district judge court.')}
                                   </span>
                                 </div>
                               </div>
 
                               <Link
                                 href="/lawyers"
-                                className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#9A6F32]/30 bg-surface-cardLight text-xs font-anek font-bold text-[#825A23] hover:bg-[#825A23] hover:text-white transition-all shadow-2xs"
+                                className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-chat-line bg-white text-xs font-hind font-semibold text-chat-ink hover:bg-chat-ink hover:text-white hover:border-chat-ink transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_1px_2px_rgba(16,35,50,0.04)]"
                               >
                                 <span>{t('আইনি সাহায্য', 'Legal help')}</span>
                                 <ArrowRight className="h-3 w-3" />
                               </Link>
                             </div>
                           ))}
+                          </div>
                         </div>
                       )
                     ) : null}
@@ -2216,21 +2451,34 @@ function AskContent() {
           Floats cleanly above MobileBottomNav on mobile, docks at bottom on desktop.
           ============================================================ */}
       {isChatMode && (
-        <div className="fixed bottom-[calc(3.85rem+env(safe-area-inset-bottom,0px))] lg:bottom-0 left-0 right-0 z-30 pointer-events-none pb-1 md:pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 bg-gradient-to-t from-bg-light/95 via-bg-light/80 to-transparent">
-          <div className="max-w-3xl mx-auto px-2.5 sm:px-4 w-full pointer-events-auto">
+        <div className="fixed bottom-[calc(3.85rem+env(safe-area-inset-bottom,0px))] lg:bottom-0 left-0 right-0 z-30 pointer-events-none pb-1 md:pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 bg-gradient-to-t from-bg-light from-60% via-bg-light/90 via-85% to-transparent">
+          <div className="relative max-w-3xl mx-auto px-2.5 sm:px-4 w-full pointer-events-auto">
+            {/* Scroll To Bottom Button anchored on the right above the Send button so it never blocks sentence centers */}
+            {showScrollBottom && (
+              <button
+                type="button"
+                onClick={scrollToBottom}
+                className="absolute -top-11 right-4 sm:right-6 z-40 h-9 w-9 flex items-center justify-center rounded-full bg-white/95 backdrop-blur-sm border border-chat-line shadow-md hover:bg-chat-soft hover:border-chat-ink/40 text-chat-ink active-press transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer animate-in fade-in zoom-in-95"
+                title={t('নিচে যান', 'Scroll to bottom')}
+                aria-label={t('নিচে যান', 'Scroll to bottom')}
+              >
+                <ChevronDown className="h-4 w-4 text-chat-ink" />
+              </button>
+            )}
+
             {/* Docked Asking Card */}
-            <div className="composer-card composer-dock rounded-2xl sm:rounded-3xl border border-zinc-200/90 bg-white/95 backdrop-blur-md p-2 sm:p-2.5">
+            <div className="composer-card composer-dock rounded-2xl sm:rounded-3xl border border-chat-line bg-white/95 backdrop-blur-md p-2 sm:p-2.5">
               <div className="flex items-end gap-1.5 sm:gap-2">
                 {/* Quick Action: Start New Case */}
                 <button
                   type="button"
                   onClick={handleClearCase}
                   data-testid="dock-new-chat"
-                  className="tap-target h-9 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full w-9 sm:w-auto sm:pl-2.5 sm:pr-3.5 bg-zinc-100 hover:bg-zinc-900 text-zinc-700 hover:text-white border border-zinc-200/80 hover:border-zinc-900 transition-all active:scale-95 cursor-pointer shadow-2xs group"
+                  className="tap-target h-9 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full w-9 sm:w-auto sm:pl-2.5 sm:pr-3.5 bg-chat-soft hover:bg-chat-inkHover text-chat-ink hover:text-white border border-chat-line hover:border-chat-inkHover transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 cursor-pointer shadow-[0_1px_2px_rgba(16,35,50,0.04)] group"
                   title={t('এই আলোচনা বন্ধ করে নতুন চ্যাট শুরু করুন', 'Close this conversation and start a new chat')}
                   aria-label={t('নতুন চ্যাট শুরু করুন', 'Start a new chat')}
                 >
-                  <Plus className="h-4 w-4 stroke-[2.2] group-hover:rotate-90 transition-transform duration-200" />
+                  <Plus className="h-4 w-4 stroke-[2.2] group-hover:rotate-90 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
                   <span className="hidden sm:inline text-xs font-semibold font-hind whitespace-nowrap">{t('নতুন চ্যাট', 'New chat')}</span>
                 </button>
 
@@ -2243,7 +2491,7 @@ function AskContent() {
                     onInput={handleTextareaInput}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' && !e.shiftKey && (typeof window === 'undefined' || window.innerWidth > 768)) {
+                      if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && (typeof window === 'undefined' || window.innerWidth > 768)) {
                         e.preventDefault();
                         if (status !== 'submitted' && status !== 'finding_sources' && input.trim()) {
                           handleAsk();
@@ -2254,45 +2502,53 @@ function AskContent() {
                       'অনুসরণমূলক প্রশ্ন বা তথ্য লিখুন...',
                       'Ask a follow-up question...'
                     )}
-                    className="w-full resize-none border-none bg-transparent px-2.5 py-1.5 text-base sm:text-sm text-primary-light placeholder:text-secondary-light/80 focus:outline-none min-h-[38px] max-h-[140px] leading-relaxed"
+                    className="w-full resize-none border-none bg-transparent px-2.5 py-1.5 text-base sm:text-sm font-medium text-[#09131C] placeholder:text-secondary-light focus:outline-none min-h-[38px] max-h-[140px] leading-relaxed"
                   />
                 </div>
 
-                {/* Prominent Send Button (Always visible on the right!) */}
-                <button
-                  type="button"
-                  disabled={status === 'submitted' || status === 'finding_sources' || !input.trim()}
-                  onClick={() => handleAsk()}
-                  className={`tap-target h-9 w-9 sm:h-9.5 sm:w-9.5 rounded-full flex items-center justify-center transition-all shrink-0 ${
-                    status === 'submitted' || status === 'finding_sources' || !input.trim()
-                      ? 'bg-zinc-100 text-zinc-400 border border-zinc-200 cursor-not-allowed'
-                      : 'send-ready bg-black text-white hover:bg-zinc-800 shadow-md hover:shadow-lg active:scale-95 cursor-pointer'
-                  }`}
-                  title={t('পাঠান', 'Send')}
-                  aria-label={t('প্রশ্ন পাঠান', 'Send message')}
-                >
-                  {status === 'submitted' || status === 'finding_sources' ? (
-                    <Loader2 className="h-4 w-4 animate-spin text-zinc-500" />
-                  ) : (
+                {/* Prominent Send / Stop Button (Always visible on the right!) */}
+                {status === 'submitted' || status === 'finding_sources' ? (
+                  <button
+                    type="button"
+                    onClick={handleStopRequest}
+                    className="tap-target h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center bg-chat-ink text-white hover:bg-chat-inkHover shadow-md active:scale-95 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shrink-0"
+                    title={t('থামান', 'Stop')}
+                    aria-label={t('উত্তর তৈরি থামান', 'Stop generating')}
+                  >
+                    <Square className="h-3.5 w-3.5 fill-current" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={!input.trim()}
+                    onClick={() => handleAsk()}
+                    className={`tap-target h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 ${
+                      !input.trim()
+                        ? 'bg-chat-soft text-chat-control border border-chat-line cursor-not-allowed'
+                        : 'send-ready bg-chat-ink text-white hover:bg-chat-inkHover shadow-md hover:shadow-lg active:scale-95 cursor-pointer'
+                    }`}
+                    title={t('পাঠান', 'Send')}
+                    aria-label={t('প্রশ্ন পাঠান', 'Send message')}
+                  >
                     <ArrowUp className="h-4 w-4 stroke-[2.5]" />
-                  )}
-                </button>
+                  </button>
+                )}
               </div>
 
               {/* Sleek Context & Quota Row */}
-              <div className="flex items-center justify-between pt-1.5 mt-1 border-t border-zinc-200/60 px-1 text-xs text-zinc-500">
+              <div className="flex items-center justify-between pt-1.5 mt-1 border-t border-chat-line px-1 text-xs text-secondary-light">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={fetchHistory}
-                    className="tap-target inline-flex items-center gap-1 font-hind text-zinc-500 hover:text-black transition-colors cursor-pointer text-xs group"
+                    className="tap-target inline-flex items-center gap-1 font-hind text-secondary-light hover:text-chat-ink transition-colors cursor-pointer text-xs group"
                   >
-                    <History className="h-3 w-3 text-zinc-500 group-hover:text-black" />
+                    <History className="h-3 w-3 text-secondary-light group-hover:text-chat-ink" />
                     <span>{t('ইতিহাস', 'History')}</span>
                   </button>
                   {user && (
                     <>
-                      <span className="text-border-light/60">•</span>
+                      <span className="text-chat-control">•</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -2300,10 +2556,10 @@ function AskContent() {
                             setQuotaModalOpen(true);
                           }
                         }}
-                        className={`font-hind text-xs sm:text-xs transition-colors ${
+                        className={`font-hind text-xs transition-colors ${
                           remainingQuestions <= 0
-                            ? 'text-amber-600 dark:text-amber-400 font-bold hover:underline cursor-pointer'
-                            : 'text-secondary-light/80'
+                            ? 'text-amber-800 font-bold hover:underline cursor-pointer'
+                            : 'text-secondary-light'
                         }`}
                         title={remainingQuestions <= 0 ? t('বিস্তারিত দেখুন', 'View quota details') : undefined}
                       >
@@ -2314,7 +2570,7 @@ function AskContent() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="hidden md:inline text-xs text-secondary-light/80 font-hind">
+                  <span className="hidden md:inline text-xs text-secondary-light font-hind">
                     {t('Shift+Enter নতুন লাইনের জন্য', 'Shift+Enter for newline')}
                   </span>
                 </div>
@@ -2322,7 +2578,7 @@ function AskContent() {
             </div>
 
             {/* Discreet Disclaimer below dock (Desktop only) */}
-            <p className="text-center text-xs sm:text-xs text-secondary-light/80 font-hind mt-1.5 hidden md:block">
+            <p className="text-center text-xs text-secondary-light font-hind mt-1.5 hidden md:block">
               {t(
                 'উত্তরগুলো সরকারি আইনের পাঠ থেকে তৈরি। আদালতে ব্যবহারের আগে মূল আইন মিলিয়ে নিন।',
                 'MyLaws analyzes official statutory gazettes. Verify official legal gazettes for formal court proceedings.'
@@ -2332,43 +2588,29 @@ function AskContent() {
         </div>
       )}
 
-      {/* Floating Scroll To Bottom Button (Claude Style) */}
-      {showScrollBottom && (
-        <button
-          type="button"
-          onClick={scrollToBottom}
-          className="fixed bottom-[calc(11rem+env(safe-area-inset-bottom,0px))] lg:bottom-36 left-1/2 -translate-x-1/2 z-40 p-2.5 rounded-full bg-surface-cardLight/95 backdrop-blur-md border border-border-light shadow-lg hover:bg-surface-light hover:border-accent-light text-primary-light active-press transition-all cursor-pointer animate-in fade-in zoom-in-95 duration-150"
-          title={t('নিচে যান', 'Scroll to bottom')}
-        >
-          <ChevronDown className="h-4 w-4 text-accent-light" />
-        </button>
-      )}
-
       {/* Desktop footer shown only before conversation starts */}
       {!isChatMode && <div className="hidden md:block"><Footer /></div>}
 
       {/* Question & Conversation History Drawer (Local Storage & Cloud Sync with Privacy Deletion) */}
       {historyOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-end bg-slate-950/50 backdrop-blur-xs transition-opacity"
+          className="fixed inset-0 z-50 flex items-center justify-end bg-slate-950/50 backdrop-blur-sm transition-opacity"
           onClick={(e) => {
             if (e.target === e.currentTarget) {
-              setHistoryOpen(false);
-              setIsSelectMode(false);
-              setSelectedIds([]);
+              closeHistoryDrawer();
             }
           }}
         >
-          <div className="h-full w-full max-w-md bg-surface-light border-l border-border-light shadow-2xl p-5 sm:p-6 flex flex-col justify-between animate-in slide-in-from-right duration-200 overflow-hidden">
+          <div className="h-full w-full max-w-md bg-bg-light border-l border-chat-line shadow-2xl p-5 sm:p-6 flex flex-col justify-between animate-in slide-in-from-right duration-200 overflow-hidden">
             <div className="flex-1 flex flex-col min-h-0">
               {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b border-border-light pb-3">
+              <div className="flex items-center justify-between border-b border-chat-line pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-900 border border-zinc-200">
+                  <div className="h-8 w-8 rounded-lg bg-chat-soft flex items-center justify-center text-chat-ink border border-chat-line">
                     <History className="h-4 w-4" />
                   </div>
                   <div>
-                    <h3 className="font-cinzel text-xs font-bold tracking-wider text-primary-light">
+                    <h3 className="font-cinzel text-xs font-bold tracking-wider text-chat-ink">
                       {t('কথোপকথনের ইতিহাস', 'CONVERSATION HISTORY')}
                     </h3>
                     <p className="text-xs text-secondary-light font-hind">
@@ -2378,12 +2620,8 @@ function AskContent() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => {
-                    setHistoryOpen(false);
-                    setIsSelectMode(false);
-                    setSelectedIds([]);
-                  }}
-                  className="rounded-lg p-1.5 text-secondary-light hover:text-black hover:bg-zinc-200/60 transition-colors cursor-pointer"
+                  onClick={closeHistoryDrawer}
+                  className="rounded-lg p-1.5 text-secondary-light hover:text-chat-ink hover:bg-chat-soft transition-colors cursor-pointer"
                   aria-label={t('ইতিহাস বন্ধ করুন', 'Close History')}
                 >
                   <X className="h-4 w-4" />
@@ -2392,14 +2630,14 @@ function AskContent() {
 
               {/* Privacy Confirmation Alert Banner */}
               {privacyMessage && (
-                <div className="mt-3 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs flex items-center gap-2 animate-in fade-in duration-200">
-                  <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+                <div className="mt-3 p-2.5 rounded-xl bg-chat-verifiedBg border border-chat-verifiedLine text-chat-verifiedText text-xs flex items-center gap-2 animate-in fade-in duration-200">
+                  <ShieldCheck className="h-4 w-4 text-chat-verifiedText shrink-0" />
                   <span className="font-medium font-hind text-xs leading-snug">{privacyMessage}</span>
                 </div>
               )}
 
               {/* Tab Selector: Locally Saved vs Cloud Sync */}
-              <div className="flex items-center gap-1 p-1 mt-3 rounded-xl bg-bg-light border border-border-light/80 shrink-0">
+              <div className="flex items-center gap-1 p-1 mt-3 rounded-xl bg-chat-soft border border-chat-line shrink-0">
                 <button
                   type="button"
                   onClick={() => {
@@ -2408,13 +2646,13 @@ function AskContent() {
                   }}
                   className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold font-hind transition-all cursor-pointer ${
                     historyTab === 'local'
-                      ? 'bg-white text-primary-light shadow-2xs border border-border-light/60 font-bold'
-                      : 'text-secondary-light hover:text-primary-light'
+                      ? 'bg-white text-chat-ink shadow-[0_1px_2px_rgba(16,35,50,0.06)] border border-chat-line font-bold'
+                      : 'text-secondary-light hover:text-chat-ink'
                   }`}
                 >
-                  <Laptop className="h-3.5 w-3.5 text-zinc-700" />
+                  <Laptop className="h-3.5 w-3.5" />
                   <span>{t('এই ডিভাইসে রাখা', 'Locally Saved')}</span>
-                  <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-zinc-100 text-zinc-800 font-bold">
+                  <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs font-mono bg-chat-soft text-chat-ink font-bold">
                     {num(String(localConversations.length))}
                   </span>
                 </button>
@@ -2430,14 +2668,14 @@ function AskContent() {
                   }}
                   className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold font-hind transition-all cursor-pointer ${
                     historyTab === 'cloud'
-                      ? 'bg-white text-primary-light shadow-2xs border border-border-light/60 font-bold'
-                      : 'text-secondary-light hover:text-primary-light'
+                      ? 'bg-white text-chat-ink shadow-[0_1px_2px_rgba(16,35,50,0.06)] border border-chat-line font-bold'
+                      : 'text-secondary-light hover:text-chat-ink'
                   }`}
                 >
-                  <Cloud className="h-3.5 w-3.5 text-zinc-700" />
+                  <Cloud className="h-3.5 w-3.5" />
                   <span>{t('অ্যাকাউন্টে রাখা', 'Cloud Sync')}</span>
                   {historyItems.length > 0 && (
-                    <span className="ml-1 px-1.5 py-0.2 rounded-full text-xs font-mono bg-zinc-100 text-zinc-800 font-bold">
+                    <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs font-mono bg-chat-soft text-chat-ink font-bold">
                       {num(String(historyItems.length))}
                     </span>
                   )}
@@ -2447,18 +2685,18 @@ function AskContent() {
               {/* Privacy Management Action Bar (Selection & Delete) */}
               <div className="flex items-center justify-between pt-2.5 pb-1 text-xs">
                 {isSelectMode ? (
-                  <div className="w-full flex items-center justify-between gap-2 p-1.5 rounded-xl bg-zinc-100/80 border border-zinc-200">
+                  <div className="w-full flex items-center justify-between gap-2 p-1.5 rounded-xl bg-chat-soft border border-chat-line">
                     <button
                       type="button"
                       onClick={handleSelectAll}
-                      className="flex items-center gap-1.5 text-xs font-semibold text-zinc-800 hover:text-black cursor-pointer px-2 py-1 rounded"
+                      className="flex items-center gap-1.5 text-xs font-semibold text-chat-ink hover:text-chat-inkHover cursor-pointer px-2 py-1 rounded"
                     >
                       {selectedIds.length > 0 &&
                       selectedIds.length ===
                         (historyTab === 'local' ? localConversations.length : historyItems.length) ? (
-                        <CheckSquare className="h-4 w-4 text-black" />
+                        <CheckSquare className="h-4 w-4 text-chat-ink" />
                       ) : (
-                        <Square className="h-4 w-4 text-zinc-500" />
+                        <Square className="h-4 w-4 text-secondary-light" />
                       )}
                       <span>
                         {selectedIds.length > 0 &&
@@ -2474,7 +2712,7 @@ function AskContent() {
                         type="button"
                         disabled={selectedIds.length === 0 || isDeleting}
                         onClick={handleDeleteSelected}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-xs transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-xs cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-xs transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm cursor-pointer"
                       >
                         {isDeleting ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -2490,7 +2728,7 @@ function AskContent() {
                           setIsSelectMode(false);
                           setSelectedIds([]);
                         }}
-                        className="px-2 py-1 text-xs text-secondary-light hover:text-black cursor-pointer"
+                        className="px-2 py-1 text-xs text-secondary-light hover:text-chat-ink cursor-pointer"
                       >
                         {t('বাতিল', 'Cancel')}
                       </button>
@@ -2504,9 +2742,9 @@ function AskContent() {
                       disabled={
                         (historyTab === 'local' ? localConversations.length : historyItems.length) === 0
                       }
-                      className="inline-flex items-center gap-1.5 text-secondary-light hover:text-black font-hind text-xs font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-1.5 text-secondary-light hover:text-chat-ink font-hind text-xs font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     >
-                      <CheckSquare className="h-3.5 w-3.5 text-zinc-600" />
+                      <CheckSquare className="h-3.5 w-3.5" />
                       <span>{t('সিলেক্ট করে মুছুন', 'Select & Delete')}</span>
                     </button>
 
@@ -2514,7 +2752,7 @@ function AskContent() {
                       type="button"
                       onClick={() => setShowConfirmWipe(true)}
                       disabled={localConversations.length === 0 && historyItems.length === 0}
-                      className="inline-flex items-center gap-1 text-red-600/80 hover:text-red-700 font-hind text-xs font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-1 text-red-700 hover:text-red-800 font-hind text-xs font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       <ShieldAlert className="h-3.5 w-3.5" />
                       <span>{t('সকল তথ্য মুছুন', 'Purge All')}</span>
@@ -2528,10 +2766,10 @@ function AskContent() {
                 {historyTab === 'local' ? (
                   localConversations.length === 0 ? (
                     <div className="py-14 flex flex-col items-center justify-center text-center px-4">
-                      <div className="h-12 w-12 rounded-full bg-zinc-100 flex items-center justify-center mb-3 text-zinc-400">
+                      <div className="h-12 w-12 rounded-full bg-chat-soft border border-chat-line flex items-center justify-center mb-3 text-secondary-light">
                         <MessageSquare className="h-5 w-5" />
                       </div>
-                      <p className="text-xs font-bold text-primary-light mb-1">
+                      <p className="text-xs font-bold text-chat-ink mb-1">
                         {t('কোনো সংরক্ষিত আলোচনা নেই', 'No Saved Conversations')}
                       </p>
                       <p className="text-xs text-secondary-light max-w-xs leading-relaxed font-hind">
@@ -2557,17 +2795,14 @@ function AskContent() {
                               handleToggleSelectId(conv.id);
                               return;
                             }
-                            setHistoryOpen(false);
-                            setChatTurns(conv.turns);
-                            setActiveConversationId(conv.id);
-                            setStatus('ready');
+                            loadConversationTurns(conv.turns, conv.id);
                           }}
                           className={`group relative rounded-xl border p-3 space-y-2 transition-all cursor-pointer ${
                             isSelected
-                              ? 'border-red-500 bg-red-50/20 ring-1 ring-red-500/20'
+                              ? 'border-red-500 bg-red-50/40 ring-1 ring-red-500/20'
                               : isActive
-                              ? 'border-zinc-900 bg-white ring-1 ring-zinc-900/10 shadow-xs'
-                              : 'border-border-light bg-surface-cardLight hover:border-zinc-400 hover:shadow-2xs'
+                              ? 'border-chat-ink bg-white ring-1 ring-chat-ink/15 shadow-sm'
+                              : 'border-chat-line bg-white hover:border-chat-ink/40 hover:shadow-[0_1px_2px_rgba(16,35,50,0.05)]'
                           }`}
                         >
                           <div className="flex items-center justify-between text-xs">
@@ -2583,12 +2818,12 @@ function AskContent() {
                                   {isSelected ? (
                                     <CheckSquare className="h-4 w-4 text-red-600" />
                                   ) : (
-                                    <Square className="h-4 w-4 text-zinc-400 hover:text-black" />
+                                    <Square className="h-4 w-4 text-secondary-light hover:text-chat-ink" />
                                   )}
                                 </div>
                               )}
                               <div className="flex items-center gap-1.5 text-secondary-light font-hind">
-                                <Clock className="h-3 w-3 text-zinc-500" />
+                                <Clock className="h-3 w-3 text-accent-light" />
                                 <span>
                                   {`${new Date(conv.updatedAt || conv.createdAt).toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-US', { month: 'short', day: 'numeric' })}, ${timeLabel(conv.updatedAt || conv.createdAt, lang)}`}
                                 </span>
@@ -2601,7 +2836,7 @@ function AskContent() {
 
                             <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
                               {isActive && !isSelectMode && (
-                                <span className="rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.2 text-xs font-bold">
+                                <span className="rounded-full bg-chat-verifiedBg text-chat-verifiedText border border-chat-verifiedLine px-2 py-0.5 text-xs font-bold">
                                   {t('বর্তমান', 'Current')}
                                 </span>
                               )}
@@ -2609,7 +2844,7 @@ function AskContent() {
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteSingle(conv.id)}
-                                  className="p-1 rounded text-secondary-light/60 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                                  className="p-1 rounded text-secondary-light hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                                   title={t('এই ডিভাইস ও অ্যাকাউন্ট থেকে মুছুন', 'Delete from both local and cloud')}
                                   aria-label={t('আলোচনা মুছুন', 'Delete conversation')}
                                 >
@@ -2619,18 +2854,16 @@ function AskContent() {
                             </div>
                           </div>
 
-                          <p className="text-xs font-semibold text-primary-light line-clamp-2">
+                          <p className="text-xs font-semibold text-chat-ink line-clamp-2">
                             {title}
                           </p>
 
                           {lastAssistantTurn && (
-                            <p className="text-xs text-secondary-light line-clamp-2 font-hind italic">
-                              &ldquo;
+                            <p className="text-xs text-secondary-light line-clamp-2 font-hind">
                               {lastAssistantTurn.result?.problemSummary?.understanding ||
                                 lastAssistantTurn.result?.followUpResponse?.directAnswer ||
                                 lastAssistantTurn.result?.plainLanguageExplanation?.meaning ||
                                 lastAssistantTurn.content}
-                              &rdquo;
                             </p>
                           )}
                         </div>
@@ -2640,16 +2873,16 @@ function AskContent() {
                 ) : (
                   <>
                   {/* Cloud saving is opt-in; the switch sits where the saved items are. */}
-                  <label className="flex items-start gap-2.5 p-2.5 mb-2 rounded-xl border border-border-light bg-bg-light cursor-pointer">
+                  <label className="flex items-start gap-2.5 p-2.5 mb-2 rounded-xl border border-chat-line bg-chat-soft/60 cursor-pointer">
                     <input
                       type="checkbox"
-                      className="mt-0.5 h-4 w-4 accent-accent-light shrink-0"
+                      className="mt-0.5 h-4 w-4 accent-chat-ink shrink-0"
                       checked={saveHistory}
                       onChange={(e) => setSaveHistory(e.target.checked)}
                       data-testid="drawer-save-history-toggle"
                     />
                     <span className="text-xs font-hind leading-relaxed">
-                      <span className="block font-semibold text-primary-light">
+                      <span className="block font-semibold text-chat-ink">
                         {t('নতুন প্রশ্ন আমার অ্যাকাউন্টে রাখুন', 'Save new questions to my account')}
                       </span>
                       <span className="block text-secondary-light">
@@ -2661,7 +2894,7 @@ function AskContent() {
                   </label>
                   {historyLoading ? (
                     <div className="py-12 flex flex-col items-center justify-center text-secondary-light text-xs gap-2">
-                      <Loader2 className="h-5 w-5 animate-spin text-accent-light" />
+                      <Loader2 className="h-5 w-5 animate-spin text-chat-ink" />
                       <span>{t('তথ্য লোড হচ্ছে...', 'Loading cloud history...')}</span>
                     </div>
                   ) : historyItems.length === 0 ? (
@@ -2677,22 +2910,20 @@ function AskContent() {
                           key={item.id}
                           className={`rounded-xl border p-3 space-y-2 transition-all cursor-pointer ${
                             isSelected
-                              ? 'border-red-500 bg-red-50/20 ring-1 ring-red-500/20'
-                              : 'border-border-light bg-bg-light/60 hover:border-zinc-400'
+                              ? 'border-red-500 bg-red-50/40 ring-1 ring-red-500/20'
+                              : 'border-chat-line bg-white hover:border-chat-ink/40'
                           }`}
                           onClick={() => {
                             if (isSelectMode) {
                               handleToggleSelectId(item.id);
                               return;
                             }
-                            setHistoryOpen(false);
                             const cached = findStoredConversation(item.id, item.question);
                             if (cached && cached.turns && cached.turns.length > 0) {
-                              setChatTurns(cached.turns);
-                              setActiveConversationId(cached.id);
-                              setStatus('ready');
+                              loadConversationTurns(cached.turns, cached.id);
                               return;
                             }
+                            closeHistoryDrawer();
                             handleAsk(item.question);
                           }}
                         >
@@ -2709,7 +2940,7 @@ function AskContent() {
                                   {isSelected ? (
                                     <CheckSquare className="h-4 w-4 text-red-600" />
                                   ) : (
-                                    <Square className="h-4 w-4 text-zinc-400 hover:text-black" />
+                                    <Square className="h-4 w-4 text-secondary-light hover:text-chat-ink" />
                                   )}
                                 </div>
                               )}
@@ -2720,14 +2951,14 @@ function AskContent() {
                             </div>
 
                             <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                              <span className="uppercase text-xs px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-800 font-cinzel font-semibold">
+                              <span className="uppercase text-xs px-1.5 py-0.5 rounded bg-chat-soft text-chat-ink border border-chat-line font-cinzel font-semibold">
                                 {item.engineProvenance}
                               </span>
                               {!isSelectMode && (
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteSingle(item.id)}
-                                  className="p-1 rounded text-secondary-light/60 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                                  className="p-1 rounded text-secondary-light hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                                   title={t('ক্লাউড ও লোকাল থেকে মুছুন', 'Delete from cloud & local')}
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
@@ -2735,7 +2966,7 @@ function AskContent() {
                               )}
                             </div>
                           </div>
-                          <p className="text-xs font-semibold text-primary-light line-clamp-2">
+                          <p className="text-xs font-semibold text-chat-ink line-clamp-2">
                             {item.question}
                           </p>
                         </div>
@@ -2749,22 +2980,20 @@ function AskContent() {
             </div>
 
             {/* Bottom Actions */}
-            <div className="pt-3 border-t border-border-light flex items-center justify-between text-xs">
+            <div className="pt-3 border-t border-chat-line flex items-center justify-between text-xs">
               <button
                 type="button"
                 onClick={() => {
-                  setHistoryOpen(false);
-                  setIsSelectMode(false);
-                  setSelectedIds([]);
+                  closeHistoryDrawer();
                   handleClearCase();
                 }}
-                className="inline-flex items-center gap-1.5 text-primary-light hover:text-black font-semibold font-hind cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-chat-ink hover:text-chat-inkHover font-semibold font-hind cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{t('নতুন আলোচনা শুরু করুন', 'Start New Conversation')}</span>
               </button>
 
-              <span className="text-xs text-secondary-light/80 font-mono">
+              <span className="text-xs text-secondary-light font-mono">
                 {t(`${num(String(localConversations.length))}টি রাখা আছে`, `${localConversations.length} saved locally`)}
               </span>
             </div>
@@ -2775,18 +3004,18 @@ function AskContent() {
       {/* Confirmation Modal for Complete Privacy Wipe */}
       {showConfirmWipe && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 animate-in fade-in duration-150"
           onClick={(e) => {
             if (e.target === e.currentTarget && !isDeleting) setShowConfirmWipe(false);
           }}
         >
-          <div className="w-full max-w-sm rounded-2xl bg-white p-5 border border-zinc-200 shadow-2xl space-y-4">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-5 border border-chat-line shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 shrink-0">
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
-                <h4 className="font-bold text-sm text-primary-light">
+                <h4 className="font-bold text-sm text-chat-ink">
                   {t('সকল সংবেদনশীল তথ্য মুছবেন?', 'Wipe All Sensitive Data?')}
                 </h4>
                 <p className="text-xs text-secondary-light font-hind">
@@ -2795,7 +3024,7 @@ function AskContent() {
               </div>
             </div>
 
-            <p className="text-xs text-secondary-light/90 leading-relaxed font-hind bg-zinc-50 p-3 rounded-xl border border-zinc-200/60">
+            <p className="text-xs text-secondary-light leading-relaxed font-hind bg-chat-soft p-3 rounded-xl border border-chat-line">
               {t(
                 'আপনার আগের সব প্রশ্ন ও আলোচনা এই ব্রাউজার ও আপনার অ্যাকাউন্ট থেকে মুছে যাবে। পরে আর ফেরানো যাবে না।',
                 'All your legal questions, generated drafts, and conversation threads will be permanently wiped from both local storage and cloud database. This cannot be undone.'
@@ -2807,7 +3036,7 @@ function AskContent() {
                 type="button"
                 disabled={isDeleting}
                 onClick={() => setShowConfirmWipe(false)}
-                className="px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer"
+                className="px-3.5 py-2 rounded-xl text-xs font-semibold text-chat-ink hover:bg-chat-soft transition-colors cursor-pointer"
               >
                 {t('বাতিল', 'Cancel')}
               </button>

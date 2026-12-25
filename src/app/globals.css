@@ -1861,37 +1861,40 @@ html[lang='bn'] :is(.leading-none, .leading-tight, .leading-snug, [class*='leadi
 
 /* Ask composer: a soft lift and warm focus glow, and one short glow when a suggested question fills it.
    Calm on purpose: no looping motion, and none at all for people who ask for reduced motion. */
+.ask-card-shadow {
+  box-shadow: 0 1px 2px rgba(16, 35, 50, 0.04), 0 10px 28px -14px rgba(74, 69, 62, 0.16);
+}
 .composer-card {
-  box-shadow: 0 1px 2px rgba(74, 69, 62, 0.06), 0 6px 18px -10px rgba(74, 69, 62, 0.18);
-  transition: box-shadow 220ms ease, border-color 220ms ease;
+  box-shadow: 0 1px 2px rgba(16, 35, 50, 0.05), 0 6px 18px -10px rgba(74, 69, 62, 0.16);
+  transition: box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .composer-card:hover {
-  box-shadow: 0 1px 2px rgba(74, 69, 62, 0.06), 0 10px 26px -12px rgba(74, 69, 62, 0.24);
+  box-shadow: 0 1px 2px rgba(16, 35, 50, 0.06), 0 10px 26px -12px rgba(74, 69, 62, 0.22);
 }
 .composer-card:focus-within {
-  border-color: rgba(130, 90, 35, 0.55);
-  box-shadow: 0 0 0 3px rgba(130, 90, 35, 0.12), 0 12px 30px -14px rgba(74, 69, 62, 0.3);
+  border-color: rgba(16, 35, 50, 0.38);
+  box-shadow: 0 0 0 3px rgba(130, 90, 35, 0.11), 0 12px 30px -14px rgba(74, 69, 62, 0.28);
 }
 .composer-dock {
-  box-shadow: 0 10px 30px -12px rgba(74, 69, 62, 0.28);
+  box-shadow: 0 10px 30px -12px rgba(16, 35, 50, 0.18), 0 1px 3px rgba(16, 35, 50, 0.06);
 }
 .composer-card.composer-filled {
-  animation: composer-filled 900ms ease-out 1;
+  animation: composer-filled 900ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 @keyframes composer-filled {
-  0% { box-shadow: 0 0 0 0 rgba(184, 134, 11, 0.4), 0 12px 30px -14px rgba(74, 69, 62, 0.3); }
-  35% { box-shadow: 0 0 0 6px rgba(184, 134, 11, 0.16), 0 12px 30px -14px rgba(74, 69, 62, 0.3); }
-  100% { box-shadow: 0 0 0 3px rgba(130, 90, 35, 0.12), 0 12px 30px -14px rgba(74, 69, 62, 0.3); }
+  0% { box-shadow: 0 0 0 0 rgba(184, 134, 11, 0.4), 0 12px 30px -14px rgba(74, 69, 62, 0.28); }
+  35% { box-shadow: 0 0 0 6px rgba(184, 134, 11, 0.16), 0 12px 30px -14px rgba(74, 69, 62, 0.28); }
+  100% { box-shadow: 0 0 0 3px rgba(130, 90, 35, 0.11), 0 12px 30px -14px rgba(74, 69, 62, 0.28); }
 }
 .send-ready {
-  animation: send-ready-pop 200ms ease-out 1;
+  animation: send-ready-pop 260ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 @keyframes send-ready-pop {
   from { transform: scale(0.86); }
   to { transform: scale(1); }
 }
 .chip-suggest {
-  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms cubic-bezier(0.22, 1, 0.36, 1), color 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .chip-suggest:hover {
   transform: translateY(-1px);

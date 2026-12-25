@@ -7,7 +7,7 @@ import { useEscapeKey } from '@/lib/useEscapeKey';
 import type { Provision } from '@/data/legal';
 import { fetchProvision, getCachedProvision } from '@/lib/provisionClientCache';
 import { dateLabel, plainTitle, sectionLabel } from '@/lib/sectionLabel';
-import { X, ExternalLink, ShieldCheck, AlertCircle, Calendar } from 'lucide-react';
+import { X, ExternalLink, ShieldCheck, AlertCircle, Calendar, Loader2 } from 'lucide-react';
 
 interface SourceDrawerProps {
   sourceId: string | null;
@@ -54,7 +54,7 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
   // Drawn on <body>, so the bottom menu and the floating button stay underneath it.
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm transition-opacity"
       role="dialog"
       aria-modal="true"
       onClick={(e) => {
@@ -97,7 +97,7 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
               </div>
 
               {/* Verbatim Excerpt */}
-              <div className="p-4 rounded-xl bg-surface-cardLight border border-border-light/80 border-l-4 border-l-accent-light space-y-2 shadow-2xs">
+              <div className="p-4 rounded-xl bg-surface-cardLight border border-border-light/80 border-l-4 border-l-accent-light space-y-2 shadow-sm">
                 <span className="text-xs sm:text-xs uppercase font-bold text-accent-light tracking-wider font-cinzel block">
                   {t('আইনের মূল পাঠ থেকে:', 'From the text of the law:')}
                 </span>
@@ -150,6 +150,11 @@ export function SourceDrawer({ sourceId, onClose }: SourceDrawerProps) {
                 </a>
               </div>
             </>
+          ) : loading ? (
+            <div className="flex flex-col items-center justify-center gap-2.5 py-10 text-secondary-light text-xs">
+              <Loader2 className="h-5 w-5 animate-spin text-accent-light" />
+              <p>{t('আইনের ধারা লোড হচ্ছে...', 'Loading statutory section...')}</p>
+            </div>
           ) : (
             <div className="text-center py-8 text-secondary-light dark:text-secondary-dark">
               <p>{t('ধারাটি পাওয়া যায়নি।', 'This section could not be found.')}</p>

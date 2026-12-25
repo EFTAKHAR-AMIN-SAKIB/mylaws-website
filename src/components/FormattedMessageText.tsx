@@ -183,7 +183,7 @@ export function FormattedMessageText({
                 density === 'compact' ? 'my-1' : 'my-1.5'
               } pl-1 sm:pl-2`}
             >
-              <span className="h-2 w-2 rounded-full bg-accent-light ring-2 ring-accent-light/20 shrink-0 mt-[0.65em] shadow-2xs" />
+              <span className="h-2 w-2 rounded-full bg-accent-light ring-2 ring-accent-light/20 shrink-0 mt-[0.65em] shadow-sm" />
               <div className="flex-1">
                 {block.title && (
                   <strong className="font-bold text-accent-light dark:text-accent-dark font-anek mr-1.5 inline">
@@ -205,9 +205,9 @@ export function FormattedMessageText({
               key={bIdx}
               className={`flex items-start gap-3 ${
                 density === 'compact' ? 'my-1.5 p-2.5' : 'my-2 p-3'
-              } rounded-xl bg-bg-light/60 border border-border-light/70`}
+              } rounded-xl bg-chat-soft/70 border border-chat-line`}
             >
-              <div className="h-5 w-5 rounded-full bg-accent-light/15 text-accent-light flex items-center justify-center shrink-0 mt-1 font-bold font-anek text-xs">
+              <div className="h-5 w-5 rounded-full bg-white border border-chat-line text-chat-ink flex items-center justify-center shrink-0 mt-1 font-bold font-anek text-xs">
                 {block.number}
               </div>
               <div className="flex-1">
