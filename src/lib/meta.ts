@@ -197,9 +197,11 @@ function resolveProviderConfigs(): ProviderConfig[] {
   return ordered;
 }
 
-/** Configured providers' chat endpoints and keys, in failover order. Server-only (src/lib/regionProbe.ts). */
-export function providerEndpoints(): Array<Pick<ProviderConfig, 'id' | 'url' | 'apiKey' | 'extraHeaders'>> {
-  return resolveProviderConfigs().map(({ id, url, apiKey, extraHeaders }) => ({ id, url, apiKey, extraHeaders }));
+export type ProviderEndpoint = Pick<ProviderConfig, 'id' | 'url' | 'apiKey' | 'extraHeaders' | 'models'>;
+
+/** Configured providers' chat endpoints and keys, in failover order. Server-only (src/lib/regionProbe.ts, src/lib/agent/written.ts). */
+export function providerEndpoints(): ProviderEndpoint[] {
+  return resolveProviderConfigs().map(({ id, url, apiKey, extraHeaders, models }) => ({ id, url, apiKey, extraHeaders, models }));
 }
 
 function getCircuitState(id: LLMProviderId): CircuitState | null {

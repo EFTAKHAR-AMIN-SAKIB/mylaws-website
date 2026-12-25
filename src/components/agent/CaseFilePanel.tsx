@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { ArrowRight, Check, Copy, FileText } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { useApp } from '@/components/AppContext';
-import { getSourceLabel, SourceChipLabel } from '@/components/SourceChipLabel';
+import { getSourceLabel } from '@/components/SourceChipLabel';
 import { caseFileText, caseItemCount, type CaseFile } from '@/lib/agent/caseFile';
-import { sendToDraftsPage } from '@/lib/agent/application';
-import { DRAFT_CATALOG, getDraftFields } from '@/lib/drafts';
+import { ApplicationCard } from './ApplicationCard';
+import { LawChips } from './LawChips';
+import { Stages } from './Stages';
 import s from './agent.module.css';
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
@@ -21,11 +21,7 @@ function Part({ title, children }: { title: string; children: React.ReactNode })
 
 export function CaseFilePanel({ file, onOpenLaw }: { file: CaseFile; onOpenLaw: (id: string) => void }) {
   const { lang, t, num } = useApp();
-  const router = useRouter();
   const [copied, setCopied] = useState(false);
-  const app = file.application;
-  const form = app && DRAFT_CATALOG.find((d) => d.id === app.type);
-  const missing = app ? getDraftFields(app.type).filter((f) => app.missing.includes(f.key)) : [];
 
   if (caseItemCount(file) === 0) {
     return (
@@ -54,30 +50,8 @@ export function CaseFilePanel({ file, onOpenLaw }: { file: CaseFile; onOpenLaw: 
     <div className={s.fileBody}>
       {file.title && <p className={s.fileTitle}>{file.title}</p>}
 
-      {app && form && (
-        <div className={s.application}>
-          <p className={s.applicationName}>
-            <FileText className="h-5 w-5 shrink-0" aria-hidden="true" />
-            {t(form.titleBn, form.titleEn)}
-          </p>
-          <p>
-            {missing.length
-              ? `${t('এখনো লাগবে: ', 'Still needed: ')}${missing.map((f) => f[lang]).join(', ')}`
-              : t('সব তথ্য বসানো হয়েছে। জমা দেওয়ার আগে পড়ে মিলিয়ে নিন।', 'All details are in. Read and check it before you submit it.')}
-          </p>
-          <button
-            type="button"
-            className={s.primary}
-            onClick={() => {
-              sendToDraftsPage(app.type, app.values);
-              router.push('/drafts');
-            }}
-          >
-            {t('দরখাস্ত খুলে পড়ুন', 'Open and read it')}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-      )}
+      <Stages file={file} />
+      {file.application && <ApplicationCard application={file.application} />}
 
       {file.nextSteps.length > 0 && (
         <Part title={t('এরপর যা করবেন', 'What to do next')}>
@@ -129,13 +103,7 @@ export function CaseFilePanel({ file, onOpenLaw }: { file: CaseFile; onOpenLaw: 
       )}
       {file.lawIds.length > 0 && (
         <Part title={t('যে আইন কাজে লাগবে', 'Laws that apply')}>
-          <div className={s.chips}>
-            {file.lawIds.map((id) => (
-              <button key={id} type="button" className={s.chip} onClick={() => onOpenLaw(id)}>
-                <SourceChipLabel sid={id} lang={lang} />
-              </button>
-            ))}
-          </div>
+          <LawChips ids={file.lawIds} onOpen={onOpenLaw} />
         </Part>
       )}
 

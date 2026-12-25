@@ -3,6 +3,7 @@
  * sent to our server. Everything here comes from a language model, so every value is checked and cut to size.
  */
 import type { DocumentType } from '@/types/contracts';
+import { withRealDates } from './realDates';
 
 export interface CaseFile {
   title: string;
@@ -33,10 +34,11 @@ function upsert<T>(old: T[], next: T[], key: (row: T) => string, max: number): T
 }
 
 /** Applies one update_case_file call. knownLaws: only sections the law search returned can enter the file. */
-export function applyCaseUpdate(file: CaseFile, args: Record<string, unknown>, knownLaws: ReadonlySet<string>): CaseFile {
-  const facts = list(args.facts).map((f) => ({ label: text(f.label, 60), value: text(f.value, 300) })).filter((f) => f.label && f.value);
+export function applyCaseUpdate(file: CaseFile, args: Record<string, unknown>, knownLaws: ReadonlySet<string>, said = ''): CaseFile {
+  const dated = (v: unknown, max: number) => withRealDates(text(v, max), Date.now(), said);
+  const facts = list(args.facts).map((f) => ({ label: text(f.label, 60), value: dated(f.value, 300) })).filter((f) => f.label && f.value);
   const papers = list(args.papers).map((p) => ({ name: text(p.name, 120), have: p.have === true })).filter((p) => p.name);
-  const dates = list(args.dates).map((d) => ({ what: text(d.what, 160), when: text(d.when, 80) })).filter((d) => d.what && d.when);
+  const dates = list(args.dates).map((d) => ({ what: text(d.what, 160), when: dated(d.when, 80) })).filter((d) => d.what && d.when);
   const laws = (Array.isArray(args.law_ids) ? args.law_ids : []).filter((id): id is string => typeof id === 'string' && knownLaws.has(id));
   const steps = (Array.isArray(args.next_steps) ? args.next_steps : []).map((s) => text(s, 240)).filter(Boolean).slice(0, 4);
   return {

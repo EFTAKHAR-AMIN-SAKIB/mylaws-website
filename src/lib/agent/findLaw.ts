@@ -32,6 +32,9 @@ let byId: Map<string, Provision> | null = null;
 const provisionById = (id: string) => (byId ??= new Map(library.map((p) => [p.id, p]))).get(id);
 const clip = (s: string, max: number) => (s.length > max ? `${s.slice(0, max).replace(/\s+\S*$/u, '')}…` : s);
 
+/** The NID card rules also mention lost things and wrong names; they only help someone who has an NID problem. */
+const ABOUT_NID = /এনআইডি|পরিচয়\s*পত্র|ভোটার|স্মার্ট\s*কার্ড|\b(?:nid|voter|smart card)\b/iu;
+
 export async function findLaw(problem: string, language: 'bn' | 'en'): Promise<FindLawResult> {
   const plan = await planRetrieval(problem, []);
   const found = plan.matches.map((m) => m.provision);
@@ -46,7 +49,9 @@ export async function findLaw(problem: string, language: 'bn' | 'en'): Promise<F
     .filter((p): p is Provision => Boolean(p));
   const acts = new Set(cited.map((p) => p.actId));
   const related = cited.length ? found.filter((p) => acts.has(p.actId)) : found;
-  const provisions = outside ? [] : [...new Map([...cited, ...related.slice(0, 3)].map((p) => [p.id, p])).values()].slice(0, MAX_SECTIONS);
+  const nid = ABOUT_NID.test(problem.normalize('NFC'));
+  const fits = (p: Provision) => nid || !p.id.startsWith('nid-');
+  const provisions = outside ? [] : [...new Map([...cited, ...related.slice(0, 3)].filter(fits).map((p) => [p.id, p])).values()].slice(0, MAX_SECTIONS);
 
   const type = result.draftOffer?.documentType || detectDraftType(problem);
   const draft = outside ? undefined : DRAFT_CATALOG.find((d) => d.id === type);

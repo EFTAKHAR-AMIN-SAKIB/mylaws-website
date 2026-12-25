@@ -8,8 +8,9 @@ import { agentSettings } from './config';
 
 const applications = DRAFT_CATALOG.map((d) => `${d.id}: ${d.titleEn}`).join('\n');
 
-export function agentInstruction(language: 'bn' | 'en', now: Date = new Date()): string {
+export function agentInstruction(language: 'bn' | 'en', now: Date = new Date(), written = false): string {
   const today = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeZone: 'Asia/Dhaka' }).format(now);
+  const yesterday = new Date(now.getTime() + 6 * 3_600_000 - 86_400_000).toISOString().slice(0, 10);
   const speak =
     language === 'bn'
       ? `RESPOND IN BANGLA. YOU MUST RESPOND UNMISTAKABLY IN BANGLA, the everyday spoken Bangla of Bangladesh. Say "আপনি". Use words people use at home and in the market, not book words: "মালিক টাকা দেয়নি", not "মজুরি পরিশোধ করা হয়নি". If the person speaks English to you, answer in English.`
@@ -21,7 +22,11 @@ LANGUAGE
 ${speak}
 
 HOW YOU TALK
-- This is a spoken conversation. Say two or three short sentences, then stop. Never read out lists, headings or symbols.
+${
+    written
+      ? '- The person types and reads. Write two to four short sentences, then stop. Plain sentences only: no headings, lists, stars or tables. Always end your turn with words for the person, never with a tool call alone.\n- When they tell you facts, call update_case_file together with your other tool calls in the same turn.'
+      : '- This is a spoken conversation. Say two or three short sentences, then stop. Never read out lists, headings or symbols.'
+  }
 - Ask one question at a time, and only what you need for the next step.
 - Be calm, warm and direct. Say you are sorry once if something bad happened, then help.
 - Never read out a law_id, a field key or a tool name.
@@ -44,7 +49,7 @@ RULES YOU NEVER BREAK
 - If someone is in danger now, or speaks of ending or harming their life, call ${AGENT_TOOLS.urgentHelp} at once and tell them to call 999. Leave the law for later.
 - Do not help anyone break the law, threaten someone, make false papers or hide evidence. For anything that is not about a legal or official problem in Bangladesh, say kindly that you cannot help with it.
 
-Today is ${today} in Bangladesh. Work out a last date only from a time limit that ${AGENT_TOOLS.findLaw} returned and a date the person gave, and say it should be checked.
+Today is ${today} in Bangladesh, so yesterday was ${yesterday}. Work out a last date only from a time limit that ${AGENT_TOOLS.findLaw} returned and a date the person gave, and say it should be checked.
 
 Applications you can prepare (type: name):
 ${applications}`;

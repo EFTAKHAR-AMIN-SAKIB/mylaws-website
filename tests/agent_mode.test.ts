@@ -9,7 +9,7 @@ import { AGENT_TOOLS } from '@/lib/agent/toolNames';
 import { applyCaseUpdate, caseFileText, caseItemCount, EMPTY_CASE } from '@/lib/agent/caseFile';
 import { betterMicrophone, isVirtualMic, listMicrophones } from '@/lib/agent/microphones';
 import { applicationType, buildApplication, describeApplication, withRealDates } from '@/lib/agent/application';
-import { unmatchedSections } from '@/lib/agent/citations';
+import { namedSections, unmatchedSections } from '@/lib/agent/citations';
 import { addCaption, addLawSearch, addTyped, closeAll, finishLawSearch } from '@/lib/agent/transcript';
 import { LiveClient, type LiveEvent } from '@/lib/agent/liveClient';
 import { pcmToFloat, toBase64 } from '@/lib/agent/audio';
@@ -225,6 +225,31 @@ describe('dates in the application', () => {
     expect(withRealDates('ফোন 01700-000000, কেস 2026-99-99', now)).toBe('ফোন 01700-000000, কেস 2026-99-99');
     expect(withRealDates('সমাজের লোকজন', now)).toBe('সমাজের লোকজন');
     expect(withRealDates('গতকাল (২৪ ডিসেম্বর)', now)).toBe('গতকাল (২৪ ডিসেম্বর)');
+  });
+});
+
+describe('sections the agent named', () => {
+  it('finds them for the case file, and leaves out a number two laws share', () => {
+    const law = (id: string, section: string) => ({ id, section }) as unknown as Parameters<typeof namedSections>[1][number];
+    const found = [law('a', 'Section 123'), law('b', 'Section 124A'), law('c', 'Section 10'), law('d', 'Section 10')];
+    expect(namedSections('শ্রম আইনের ১২৩ ধারা আর ধারা ১২৪ক', found).sort()).toEqual(['a', 'b']);
+    expect(namedSections('১০ ধারা', found)).toEqual([]);
+    expect(namedSections('সাত দিনের মধ্যে', found)).toEqual([]);
+  });
+});
+
+describe('the year in a date', () => {
+  const now = Date.parse('2026-12-25T15:00:00Z');
+  it('corrects last year when the person never said it', () => {
+    expect(withRealDates('2025-12-24 19:00', now, 'গতকাল হারিয়েছে')).toMatch(/^২৪ ডিসেম্বর,? ২০২৬, সন্ধ্যা/);
+    expect(withRealDates('২৪ ডিসেম্বর ২০২৫', now)).toBe('২৪ ডিসেম্বর ২০২৬');
+    expect(withRealDates('২০২৬-১২-২৪ সন্ধ্যা ৭:০০ টা', now)).toMatch(/^২৪ ডিসেম্বর,? ২০২৬ সন্ধ্যা ৭:০০ টা$/);
+  });
+  it('keeps it when the person said it, or when this year would be in the future', () => {
+    expect(withRealDates('২৪ ডিসেম্বর ২০২৫', now, '২০২৫ সালে')).toBe('২৪ ডিসেম্বর ২০২৫');
+    expect(withRealDates('১০ মার্চ ২০২৫', now, 'গত বছর মার্চে')).toBe('১০ মার্চ ২০২৫');
+    expect(withRealDates('২৮ ডিসেম্বর ২০২৫', now)).toBe('২৮ ডিসেম্বর ২০২৫');
+    expect(withRealDates('১০ মার্চ ২০২৩', now)).toBe('১০ মার্চ ২০২৩');
   });
 });
 

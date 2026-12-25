@@ -20,5 +20,9 @@ export function agentSettings() {
     dailyPerAddress: int(process.env.AGENT_DAILY_ADDRESS_SESSIONS, 60, 1, 100_000),
     /** Across everybody: the most calls the site will pay for in one day. */
     dailyTotal: int(process.env.AGENT_DAILY_TOTAL_SESSIONS, 100, 1, 1_000_000),
+    /** Typed talk, in model rounds (one message takes one to four). It uses the chat's models, not a voice line. */
+    dailyRoundsPerUser: int(process.env.AGENT_DAILY_WRITTEN_ROUNDS, 400, 1, 100_000),
+    dailyRoundsPerGuest: int(process.env.AGENT_GUEST_DAILY_WRITTEN_ROUNDS, 120, 1, 100_000),
+    dailyRoundsPerAddress: 3_000,
   };
 }

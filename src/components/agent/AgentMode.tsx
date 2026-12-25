@@ -1,15 +1,17 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUp, FolderOpen, Mic, MicOff, PhoneOff, Square, Trash2, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowUp, FolderOpen, Mic, MicOff, PenLine, PhoneOff, Square, Trash2, Volume2, VolumeX, X } from 'lucide-react';
 import { useApp } from '@/components/AppContext';
 import { useAuth } from '@/components/AuthContext';
-import { SourceChipLabel } from '@/components/SourceChipLabel';
 import { UrgentHelp } from '@/components/UrgentHelp';
 import { caseItemCount } from '@/lib/agent/caseFile';
 import type { TalkEntry } from '@/lib/agent/transcript';
 import { useEscapeKey } from '@/lib/useEscapeKey';
+import { ApplicationCard } from './ApplicationCard';
 import { CaseFilePanel } from './CaseFilePanel';
+import { LawChips } from './LawChips';
+import { Stages } from './Stages';
 import { MAX_TYPED, useAgentCall, type CallProblem } from './useAgentCall';
 import { VoiceRing } from './VoiceRing';
 import s from './agent.module.css';
@@ -41,8 +43,15 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
   // Follow the newest words, unless the person has scrolled up to read.
   useEffect(() => {
     const el = talkRef.current;
-    if (el && followRef.current) el.scrollTop = el.scrollHeight;
-  }, [entries, call.urgent, call.problem, call.micHint, activity]);
+    if (!el || !followRef.current) return;
+    el.scrollTop = el.scrollHeight;
+    // A long written answer comes all at once: show its beginning, not its end.
+    const newest = el.querySelector<HTMLElement>(':scope > [data-newest]');
+    if (phase === 'resting' && newest) {
+      const top = newest.getBoundingClientRect().top - el.getBoundingClientRect().top;
+      if (top < 0) el.scrollTop += top - 12;
+    }
+  }, [entries, call.urgent, call.problem, call.micHint, activity, file.application, phase]);
 
   const { endsAt } = call;
   useEffect(() => {
@@ -54,13 +63,20 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
   }, [endsAt]);
 
   const busy = phase === 'starting';
+  /** The answer to a typed message is on its way (no voice line). */
+  const writing = phase === 'resting' && (activity === 'thinking' || activity === 'searching');
+  const wait = busy || writing || authLoading;
+  const say = async (text: string) => {
+    if (!text.trim() || wait) return false;
+    followRef.current = true;
+    return call.type(text);
+  };
   const send = async () => {
     const text = input;
-    if (!text.trim() || busy || authLoading) return;
-    followRef.current = true;
+    if (!text.trim() || wait) return;
     setInput('');
     if (inputRef.current) inputRef.current.style.height = 'auto';
-    if (!(await call.type(text))) setInput((now) => now || text);
+    if (!(await say(text))) setInput((now) => now || text);
   };
 
   const status = {
@@ -93,14 +109,25 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
           }
         }}
       />
-      <button type="button" className={s.send} disabled={!input.trim() || busy || authLoading} onClick={send} aria-label={t('পাঠান', 'Send')}>
+      <button type="button" className={s.send} disabled={!input.trim() || wait} onClick={send} aria-label={t('পাঠান', 'Send')}>
         <ArrowUp className="h-5 w-5" aria-hidden="true" />
       </button>
     </div>
   );
 
   const problem = call.problem && (
-    <Problem problem={call.problem} onSignIn={() => openAuthModal('login')} onUseChat={onUseChat} onClose={() => call.setProblem(null)} />
+    <Problem
+      problem={call.problem}
+      signedIn={Boolean(user)}
+      onSignIn={() => openAuthModal('login')}
+      onUseChat={onUseChat}
+      onWrite={() => {
+        call.setProblem(null);
+        inputRef.current?.focus();
+      }}
+      onRetry={() => void call.retry()}
+      onClose={() => call.setProblem(null)}
+    />
   );
 
   const micHint = call.micHint && call.micOn && (
@@ -128,12 +155,7 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
     return (
       <div className={s.start} data-testid="agent-start">
         <h1>{t('বলুন, কী হয়েছে?', 'Tell me what happened')}</h1>
-        <p className={s.lead}>
-          {t(
-            'এজেন্ট আপনার কথা শুনবে, প্রশ্ন করবে, আইন খুঁজবে, কাগজ গুছিয়ে দেবে আর দরখাস্ত তৈরি করে দেবে।',
-            'The agent listens, asks questions, finds the law, sorts your papers and prepares your application.'
-          )}
-        </p>
+        <p className={s.lead}>{t('নিজের ভাষায় বলুন বা লিখুন। বাকিটা এজেন্ট আপনার সাথে মিলে গুছিয়ে দেবে।', 'Say it or write it in your own words. The agent works through the rest with you.')}</p>
         <button type="button" className={s.startButton} disabled={busy || authLoading} onClick={() => void call.talk()} data-testid="agent-talk">
           <VoiceRing activity={busy ? 'starting' : 'idle'}>
             <Mic className="h-9 w-9" aria-hidden="true" />
@@ -144,10 +166,26 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
           {call.urgent && <UrgentHelp kind={call.urgent} language={lang} />}
           {problem}
           {composer}
+          <div className={s.starters}>
+            <p id="agent-starters">{t('এমন কিছু হলে চাপ দিয়েই শুরু করুন', 'Is it one of these? Tap to start')}</p>
+            <div role="group" aria-labelledby="agent-starters">
+              {[
+                t('মালিক দুই মাস বেতন দিচ্ছে না', 'My employer has not paid me for two months'),
+                t('ফোন হারিয়ে গেছে, জিডি করতে চাই', 'I lost my phone and want to file a GD'),
+                t('বাড়িওয়ালা অগ্রিমের টাকা ফেরত দিচ্ছে না', 'My landlord will not return my advance'),
+                t('জন্ম নিবন্ধনে নামের বানান ভুল', 'My name is misspelt on my birth certificate'),
+              ].map((text) => (
+                <button key={text} type="button" className={s.starter} disabled={wait} onClick={() => void say(text)}>
+                  {text}
+                </button>
+              ))}
+            </div>
+          </div>
+          <Stages />
           <p className={s.small}>
             {t(
-              'এজেন্ট মানুষ বা আইনজীবী নয়, ভুল হতে পারে। উত্তর তৈরির জন্য আপনার কথা ও লেখা Google-এ যায়; MyLaws জমা রাখে না। এনআইডি নম্বর, পিন বা পাসওয়ার্ড বলবেন না।',
-              'The agent is not a person or a lawyer and can make mistakes. Your voice and words go to Google to make the answer; MyLaws does not keep them. Do not say an NID number, PIN or password.'
+              'এজেন্ট মানুষ বা আইনজীবী নয়, ভুল হতে পারে। উত্তর তৈরির জন্য আপনার কথা যায় Google-এ, আর লেখা যায় আমাদের AI সেবায়; MyLaws জমা রাখে না। এনআইডি নম্বর, পিন বা পাসওয়ার্ড বলবেন না।',
+              'The agent is not a person or a lawyer and can make mistakes. To make the answer, your voice goes to Google and your writing to our AI services; MyLaws does not keep them. Do not say an NID number, PIN or password.'
             )}
           </p>
         </div>
@@ -157,16 +195,18 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
 
   const count = caseItemCount(file);
   const isLive = phase === 'live';
+  const lastWord = [...entries].reverse().find((e) => e.who !== 'law');
+  const suggest = !wait && !input.trim() && lastWord?.who === 'agent' && !lastWord.open && (activity === 'quiet' || activity === 'listening');
   return (
     <div className={s.desk} data-testid="agent-desk">
       <h1 className="sr-only">{t('MyLaws এজেন্ট', 'MyLaws agent')}</h1>
       <div className={s.talkSide}>
         <div className={s.bar}>
-          <VoiceRing activity={isLive ? activity : busy ? 'starting' : 'idle'} level={call.level}>
-            {activity === 'speaking' ? <Volume2 className="h-5 w-5 lg:h-6 lg:w-6" /> : call.micOn ? <Mic className="h-5 w-5 lg:h-6 lg:w-6" /> : <MicOff className="h-5 w-5 lg:h-6 lg:w-6" />}
+          <VoiceRing activity={isLive || writing ? activity : busy ? 'starting' : 'idle'} level={call.level}>
+            {activity === 'speaking' ? <Volume2 className="h-5 w-5 lg:h-6 lg:w-6" /> : call.micOn || busy ? <Mic className="h-5 w-5 lg:h-6 lg:w-6" /> : isLive ? <MicOff className="h-5 w-5 lg:h-6 lg:w-6" /> : <PenLine className="h-5 w-5 lg:h-6 lg:w-6" />}
           </VoiceRing>
           <p className={s.status} role="status">
-            {isLive ? status : busy ? t('লাইন জুড়ছি…', 'Connecting…') : t('কথা থেমে আছে। আবার শুরু করতে পারেন।', 'Paused. You can go on any time.')}
+            {isLive || writing ? status : busy ? t('লাইন জুড়ছি…', 'Connecting…') : t('লিখুন, বা মুখে বলুন', 'Write, or talk')}
             {isLive && minutesLeft !== null && minutesLeft <= 2 && (
               <span>{t(`আর ${num(String(Math.max(1, minutesLeft)))} মিনিট বাকি`, `${Math.max(1, minutesLeft)} min left`)}</span>
             )}
@@ -189,15 +229,26 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
             followRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
           }}
         >
-          {entries.map((e) => (
-            <Entry key={e.id} entry={e} onOpenLaw={onOpenLaw} />
+          {entries.map((e, i) => (
+            <Entry key={e.id} entry={e} newest={i === entries.length - 1 && e.who === 'agent'} onOpenLaw={onOpenLaw} />
           ))}
+          {isLive && !entries.length && <p className={s.opening}>{t('লাইন জুড়েছে। এজেন্ট এখনই কথা শুরু করবে।', 'Connected. The agent is about to speak.')}</p>}
+          {file.application && !writing && <ApplicationCard application={file.application} className={s.inTalk} />}
           {call.urgent && <UrgentHelp kind={call.urgent} language={lang} />}
           {problem}
           {micHint}
         </div>
 
         <div className={s.dock}>
+          {suggest && (
+            <div className={s.asks} role="group" aria-label={t('পরের প্রশ্ন', 'What to ask next')}>
+              {[t('এখন আমি কী করব?', 'What do I do now?'), t('কী কী কাগজ লাগবে?', 'Which papers?'), ...(file.application ? [] : [t('দরখাস্ত তৈরি করে দিন', 'Prepare my application')])].map((text) => (
+                <button key={text} type="button" onClick={() => void say(text)}>
+                  {text}
+                </button>
+              ))}
+            </div>
+          )}
           {composer}
           <div className={s.controls}>
             {isLive ? (
@@ -251,7 +302,7 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
               <>
                 <button type="button" className={s.micOn} disabled={busy || authLoading} onClick={() => void call.talk()}>
                   <Mic className="h-5 w-5" aria-hidden="true" />
-                  <span>{t('আবার কথা বলুন', 'Talk again')}</span>
+                  <span>{t('কথা বলুন', 'Talk')}</span>
                 </button>
                 <button type="button" className={s.control} disabled={busy} onClick={() => setAskClear(true)}>
                   <Trash2 className="h-5 w-5" aria-hidden="true" />
@@ -271,6 +322,7 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
+        <div className={s.filePaper} tabIndex={0} role="group" aria-label={t('কেস ফাইলের লেখা', 'What is in the case file')}>
         <CaseFilePanel
           file={file}
           onOpenLaw={(id) => {
@@ -279,13 +331,14 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
           }}
         />
         <p className={s.fileNote}>{t('এই ফাইল শুধু আপনার এই ব্রাউজার ট্যাবে থাকে।', 'This file stays only in this browser tab.')}</p>
+        </div>
       </aside>
     </div>
   );
 }
 
-function Entry({ entry, onOpenLaw }: { entry: TalkEntry; onOpenLaw: (id: string) => void }) {
-  const { lang, t, num } = useApp();
+function Entry({ entry, newest, onOpenLaw }: { entry: TalkEntry; newest: boolean; onOpenLaw: (id: string) => void }) {
+  const { t, num } = useApp();
   if (entry.who === 'law') {
     const ids = entry.lawIds;
     return (
@@ -297,20 +350,12 @@ function Entry({ entry, onOpenLaw }: { entry: TalkEntry; onOpenLaw: (id: string)
               ? t('এই আইনগুলো মিলতে পারে। চাপ দিলে পড়া যাবে:', 'These sections may fit. Tap one to read it:')
               : t('মেলে এমন ধারা পাইনি।', 'No matching section found.')}
         </p>
-        {!!ids?.length && (
-          <div className={s.chips}>
-            {ids.map((id) => (
-              <button key={id} type="button" className={s.chip} onClick={() => onOpenLaw(id)}>
-                <SourceChipLabel sid={id} lang={lang} />
-              </button>
-            ))}
-          </div>
-        )}
+        {!!ids?.length && <LawChips ids={ids} onOpen={onOpenLaw} />}
       </div>
     );
   }
   return (
-    <div className={entry.who === 'you' ? s.you : s.agent}>
+    <div className={entry.who === 'you' ? s.you : s.agent} data-newest={newest || undefined}>
       <span className="sr-only">{entry.who === 'you' ? t('আপনি: ', 'You: ') : t('এজেন্ট: ', 'Agent: ')}</span>
       <p>{entry.text}</p>
       {!!entry.unmatched?.length && (
@@ -325,9 +370,26 @@ function Entry({ entry, onOpenLaw }: { entry: TalkEntry; onOpenLaw: (id: string)
   );
 }
 
-function Problem({ problem, onSignIn, onUseChat, onClose }: { problem: CallProblem; onSignIn: () => void; onUseChat: () => void; onClose: () => void }) {
+function Problem({
+  problem,
+  signedIn,
+  onSignIn,
+  onUseChat,
+  onWrite,
+  onRetry,
+  onClose,
+}: {
+  problem: CallProblem;
+  signedIn: boolean;
+  onSignIn: () => void;
+  onUseChat: () => void;
+  onWrite: () => void;
+  onRetry: () => void;
+  onClose: () => void;
+}) {
   const { t } = useApp();
   const signIn = { label: t('লগইন করুন', 'Sign in'), run: onSignIn };
+  const write = { label: t('লিখে বলুন', 'Write instead'), run: onWrite };
   const chat = { label: t('চ্যাটে যান', 'Go to Chat'), run: onUseChat };
   const say: Record<CallProblem, { text: string; action?: { label: string; run: () => void } }> = {
     mic_blocked: {
@@ -342,15 +404,19 @@ function Problem({ problem, onSignIn, onUseChat, onClose }: { problem: CallProbl
     },
     mic_failed: { text: t('মাইক কাজ করছে না। অন্য কোনো অ্যাপ মাইক ব্যবহার করছে কি না দেখুন, বা লিখে বলুন।', 'The microphone is not working. Check that no other app is using it, or type.') },
     agent_not_configured: { text: t('এজেন্ট এখনো চালু করা হয়নি। এখন চ্যাটে প্রশ্ন করতে পারেন।', 'The agent is not switched on yet. You can ask in Chat now.'), action: chat },
-    agent_daily_limit: { text: t('আজ এজেন্টের সাথে কথা বলার সীমা শেষ। কাল আবার পারবেন। এখন চ্যাটে প্রশ্ন করতে পারেন।', 'You have used today’s agent talks. You can talk again tomorrow, or ask in Chat now.'), action: chat },
-    agent_guest_limit: { text: t('আজ লগইন ছাড়া কথা বলার সীমা শেষ। লগইন করলে আরও কথা বলতে পারবেন।', 'You have used today’s talks without an account. Sign in to talk more.'), action: signIn },
-    agent_busy: { text: t('আজ অনেকে এজেন্টের সাথে কথা বলেছেন, তাই এখন লাইন খালি নেই। চ্যাটে প্রশ্ন করতে পারেন।', 'Many people used the agent today and no line is free. You can ask in Chat.'), action: chat },
+    agent_daily_limit: { text: t('আজ মুখে কথা বলার সীমা শেষ। লিখে বললে এজেন্ট একইভাবে কাজ করবে।', 'You have used today’s voice calls. Write instead; the agent works the same way.'), action: write },
+    agent_guest_limit: { text: t('আজ লগইন ছাড়া মুখে কথা বলার সীমা শেষ। লগইন করুন, বা লিখে বলুন।', 'You have used today’s voice calls without an account. Sign in, or write instead.'), action: signIn },
+    agent_busy: { text: t('কথা বলার লাইন এখন খালি নেই। লিখে বললে এজেন্ট একইভাবে কাজ করবে।', 'No voice line is free now. Write instead; the agent works the same way.'), action: write },
     rate_limited: { text: t('খুব তাড়াতাড়ি কয়েকবার চেষ্টা হয়েছে। এক মিনিট পরে আবার চেষ্টা করুন।', 'Too many tries in a short time. Try again in a minute.') },
     session_expired: { text: t('আপনার লগইনের মেয়াদ শেষ। আবার লগইন করুন।', 'Your sign-in has expired. Please sign in again.'), action: signIn },
     line_lost: { text: t('লাইন কেটে গেছে। ইন্টারনেট দেখে আবার কথা বলুন। আগের কথা রাখা আছে।', 'The line dropped. Check your internet and talk again. Your talk is kept.') },
-    line_busy: { text: t('এজেন্টের লাইন এখন খালি নেই। একটু পরে আবার চেষ্টা করুন, বা চ্যাটে প্রশ্ন করুন।', 'The agent’s line is busy now. Try again a little later, or ask in Chat.'), action: chat },
+    line_busy: { text: t('কথা বলার লাইন এখন খালি নেই। লিখে বললে এজেন্ট একইভাবে কাজ করবে।', 'No voice line is free now. Write instead; the agent works the same way.'), action: write },
     time_up: { text: t('এই কলের সময় শেষ। আবার কথা বললে এখান থেকেই শুরু হবে।', 'This call’s time is up. Talk again to go on from here.') },
-    agent_unavailable: { text: t('এজেন্টকে এখন পাওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন, বা চ্যাটে প্রশ্ন করুন।', 'The agent cannot be reached now. Try again soon, or ask in Chat.'), action: chat },
+    agent_unavailable: { text: t('কথা বলার লাইন এখন জুড়ছে না। লিখে বললে এজেন্ট একইভাবে কাজ করবে।', 'The voice line cannot be reached now. Write instead; the agent works the same way.'), action: write },
+    write_limit: signedIn
+      ? { text: t('আজ এজেন্টের সাথে লেখার সীমা শেষ। কাল আবার পারবেন, আর এখন চ্যাটে প্রশ্ন করতে পারেন।', 'You have reached today’s limit for writing to the agent. Come back tomorrow, or ask in Chat now.'), action: chat }
+      : { text: t('আজ লগইন ছাড়া লেখার সীমা শেষ। লগইন করলে আরও লিখতে পারবেন।', 'You have reached today’s limit without an account. Sign in to write more.'), action: signIn },
+    no_answer: { text: t('উত্তরটা আনতে পারিনি। ইন্টারনেট আছে কি না দেখে আবার চেষ্টা করুন।', 'The answer did not come through. Check your internet and try again.'), action: { label: t('আবার চেষ্টা করুন', 'Try again'), run: onRetry } },
   };
   const { text, action } = say[problem];
   return (
