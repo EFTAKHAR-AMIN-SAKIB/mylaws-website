@@ -7,6 +7,7 @@ import { resetMemoryGuestUsage } from '@/lib/guestLimit';
 import { agentInstruction, agentLiveSetup, agentToolDeclarations } from '@/lib/agent/setup';
 import { AGENT_TOOLS } from '@/lib/agent/toolNames';
 import { applyCaseUpdate, caseFileText, caseItemCount, EMPTY_CASE } from '@/lib/agent/caseFile';
+import { betterMicrophone, isVirtualMic, listMicrophones } from '@/lib/agent/microphones';
 import { applicationType, buildApplication, describeApplication, withRealDates } from '@/lib/agent/application';
 import { unmatchedSections } from '@/lib/agent/citations';
 import { addCaption, addLawSearch, addTyped, closeAll, finishLawSearch } from '@/lib/agent/transcript';
@@ -197,6 +198,20 @@ describe('the application', () => {
     expect(second.values.name).toBe('রহিমা');
     expect(second.missing).not.toContain('contact');
     expect(second.missing).toContain('address');
+  });
+});
+
+describe('choosing the microphone', () => {
+  const mic = (deviceId: string, label: string) => ({ deviceId, label, kind: 'audioinput' as const });
+  const pc = [mic('default', 'Default - Microphone (Realtek(R) Audio)'), mic('communications', 'Communications - Microphone (Realtek(R) Audio)'), mic('c', 'Microphone (Camo)'), mic('u', 'USB Mic (046d:0825)'), mic('r', 'Microphone (Realtek(R) Audio)')];
+  it('leaves a virtual microphone for the real one the computer uses', () => {
+    expect(betterMicrophone('Microphone (Camo)', pc)).toEqual({ id: 'r', name: 'Microphone (Realtek(R) Audio)' });
+    expect(betterMicrophone('Microphone (Realtek(R) Audio)', pc)).toBeNull();
+    expect(betterMicrophone('Microphone (Camo)', [mic('c', 'Microphone (Camo)')])).toBeNull();
+  });
+  it('lists each microphone once, by a plain name', () => {
+    expect(listMicrophones(pc).map((m) => m.name)).toEqual(['Microphone (Camo)', 'USB Mic', 'Microphone (Realtek(R) Audio)']);
+    expect(['Headset (Camouflage Buds)', 'iPhone Microphone', 'Camo Microphone'].map(isVirtualMic)).toEqual([false, false, true]);
   });
 });
 

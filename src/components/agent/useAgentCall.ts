@@ -7,6 +7,7 @@ import { Mic, MicError, Voice, type MicProblem } from '@/lib/agent/audio';
 import { applicationType, buildApplication, describeApplication } from '@/lib/agent/application';
 import { applyCaseUpdate, EMPTY_CASE, type CaseFile } from '@/lib/agent/caseFile';
 import { unmatchedSections } from '@/lib/agent/citations';
+import { saveMicrophone, savedMicrophone, type Microphone } from '@/lib/agent/microphones';
 import { LiveClient, type LiveEvent, type LivePass, type ToolCall } from '@/lib/agent/liveClient';
 import { AGENT_TOOLS, SILENT_TOOLS } from '@/lib/agent/toolNames';
 import { addCaption, addLawSearch, addTyped, closeAll, finishLawSearch, type TalkEntry } from '@/lib/agent/transcript';
@@ -19,6 +20,8 @@ import { fetchProvision, registerProvisions } from '@/lib/provisionClientCache';
 /** idle: nothing yet. resting: the line is closed but the talk is still here and can go on. */
 export type CallPhase = 'idle' | 'starting' | 'live' | 'resting';
 export type CallActivity = 'listening' | 'thinking' | 'searching' | 'speaking' | 'quiet' | 'reconnecting';
+/** silent: nothing at all comes from this microphone. unheard: there was sound, but no words came back. */
+export type MicHint = 'silent' | 'unheard';
 export type CallProblem =
   | `mic_${MicProblem}`
   | 'agent_not_configured'
@@ -39,6 +42,13 @@ const HANDLE_LIFE_MS = 100 * 60_000;
 const QUIET_MIC_OFF_MS = 100_000;
 const QUIET_MIC_ON_MS = 180_000;
 
+/** Even a quiet voice is above this; a dead or virtual microphone is not. */
+const ANY_SOUND = 0.004;
+const SILENT_AFTER_MS = 5_000;
+const UNHEARD_AFTER_MS = 6_000;
+/** This much loud sound (40 ms pieces) is speech, not a cough. */
+const SPEECH_PIECES = 25;
+
 export const MAX_TYPED = 1500;
 
 export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | null }) {
@@ -50,6 +60,8 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
   const [urgent, setUrgent] = useState<UrgentKind | null>(null);
   const [entries, setEntries] = useState<TalkEntry[]>([]);
   const [file, setFile] = useState<CaseFile>(EMPTY_CASE);
+  const [mics, setMics] = useState<{ current: Microphone; all: Microphone[] } | null>(null);
+  const [micHint, setMicHint] = useState<MicHint | null>(null);
   const activityRef = useRef(activity);
   activityRef.current = activity;
   const [endsAt, setEndsAt] = useState<number | null>(null);
@@ -69,6 +81,10 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     /** When the person was last heard, and when anything last happened. */
     lastLoud: 0,
     lastSign: 0,
+    /** For the hints: when this microphone opened, whether it ever gave a sound, and speech not yet written out. */
+    micSince: 0,
+    micHeard: false,
+    loudPieces: 0,
     skipVoice: false,
     /** The agent owes an answer. */
     waiting: false,
@@ -143,7 +159,9 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     live.mic?.stop();
     live.mic = null;
     live.micLevel = 0;
+    live.loudPieces = 0;
     setMicOn(false);
+    setMicHint(null);
   }, [live]);
 
   /** Closes the line. The talk stays on screen. */
@@ -250,11 +268,14 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
           live.lastSign = Date.now();
           live.waiting = false;
           live.answered = true;
+          live.loudPieces = 0;
           if (!live.skipVoice) live.voice?.play(event.data);
           break;
         case 'you': {
           live.lastSign = Date.now();
           live.skipVoice = false;
+          live.loudPieces = 0;
+          setMicHint(null);
           // A late caption, with the answer already under way, is not a new question.
           if (!live.entries.some((e) => e.who === 'agent' && e.open)) live.answered = live.reminded = false;
           write(addCaption(live.entries, 'you', event.text));
@@ -334,15 +355,24 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
       await mic.start(
         (pcm, level) => {
           live.micLevel = level;
-          if (level > 0.02) live.lastLoud = Date.now();
+          if (level > ANY_SOUND) live.micHeard = true;
+          if (level > 0.02) {
+            live.lastLoud = Date.now();
+            if (!live.voice?.speaking) live.loudPieces++;
+          }
           live.client?.sendAudio(pcm);
         },
         () => {
           stopMic();
           setProblem('mic_failed');
-        }
+        },
+        savedMicrophone()
       );
       if (live.mic !== mic) return false;
+      live.micSince = Date.now();
+      live.micHeard = false;
+      live.loudPieces = 0;
+      setMics({ current: mic.current, all: mic.all });
       setMicOn(true);
       return true;
     } catch (err) {
@@ -351,6 +381,18 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
       return false;
     }
   }, [live, stopMic]);
+
+  /** The person picked another microphone; it is used from now on. */
+  const pickMic = useCallback(
+    async (id: string) => {
+      saveMicrophone(id);
+      stopMic();
+      setProblem(null);
+      if (await startMic()) live.lastSign = Date.now();
+      showActivity();
+    },
+    [live, showActivity, startMic, stopMic]
+  );
 
   /** Opens the line, by voice or with a typed message. Must be called from a tap, a click or a key press. */
   const begin = useCallback(
@@ -502,6 +544,14 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     if (phase !== 'live') return;
     const timer = setInterval(() => {
       if (live.client && activityRef.current !== 'reconnecting') showActivity();
+      const now = Date.now();
+      if (live.mic && live.micSince) {
+        if (!live.micHeard && now - live.micSince > SILENT_AFTER_MS) setMicHint('silent');
+        else if (live.micHeard) {
+          const unheard = live.loudPieces >= SPEECH_PIECES && now - live.lastLoud > UNHEARD_AFTER_MS && !live.voice?.speaking && !live.waiting;
+          setMicHint((hint) => (unheard ? 'unheard' : hint === 'silent' ? null : hint));
+        }
+      }
       if (live.voice?.speaking) return;
       if (Date.now() - live.lastSign > (live.mic ? QUIET_MIC_ON_MS : QUIET_MIC_OFF_MS)) rest();
     }, 300);
@@ -551,5 +601,5 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     return Math.min(1, raw * 6);
   }, [live]);
 
-  return { phase, activity, problem, micOn, voiceOn, urgent, entries, file, endsAt, level, talk, type, toggleMic, toggleVoice, hush, end: rest, clear, setProblem, setUrgent };
+  return { phase, activity, problem, micOn, mics, micHint, pickMic, voiceOn, urgent, entries, file, endsAt, level, talk, type, toggleMic, toggleVoice, hush, end: rest, clear, setProblem, setUrgent };
 }

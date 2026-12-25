@@ -1,3 +1,5 @@
+import { betterMicrophone, listMicrophones, type Microphone } from './microphones';
+
 /** Microphone in, voice out. Both must be created inside a tap or click, or phones keep them silent. */
 export function toBase64(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
@@ -27,15 +29,48 @@ export class Mic {
   private ctx: AudioContext | null = null;
   private stream: MediaStream | null = null;
   private closed = false;
+  /** Known once the person has allowed the microphone. */
+  current: Microphone = { id: '', name: '' };
+  all: Microphone[] = [];
 
-  async start(onSound: (pcmBase64: string, level: number) => void, onLost: () => void): Promise<void> {
+  private open(id?: string | null): Promise<MediaStream> {
+    return navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true, ...(id ? { deviceId: { exact: id } } : {}) },
+    });
+  }
+
+  /** chosen: the microphone this person picked before. Without one, a virtual microphone is swapped for a real one. */
+  private async choose(chosen: string | null): Promise<MediaStream> {
+    if (chosen) {
+      try {
+        return await this.open(chosen);
+      } catch (err) {
+        // Unplugged since then: any other will do.
+        if ((err as Error)?.name === 'NotAllowedError') throw err;
+      }
+    }
+    const first = await this.open();
+    const better = betterMicrophone(first.getAudioTracks()[0]?.label ?? '', await navigator.mediaDevices.enumerateDevices().catch(() => []));
+    if (!better) return first;
+    try {
+      const second = await this.open(better.id);
+      first.getTracks().forEach((track) => track.stop());
+      return second;
+    } catch {
+      return first;
+    }
+  }
+
+  async start(onSound: (pcmBase64: string, level: number) => void, onLost: () => void, chosen: string | null = null): Promise<void> {
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || typeof AudioWorkletNode === 'undefined') throw new MicError('insecure');
     try {
       this.ctx = new AudioContext();
-      this.stream = await navigator.mediaDevices.getUserMedia({
-        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      });
+      this.stream = await this.choose(chosen);
       if (this.closed) return this.release();
+      const track = this.stream.getAudioTracks()[0];
+      this.all = listMicrophones(await navigator.mediaDevices.enumerateDevices().catch(() => []));
+      const id = track?.getSettings().deviceId ?? '';
+      this.current = this.all.find((m) => m.id === id) ?? this.all.find((m) => track?.label.includes(m.name)) ?? { id, name: track?.label ?? '' };
       await this.ctx.audioWorklet.addModule('/agent-mic.js');
       await this.ctx.resume();
       if (this.closed) return this.release();

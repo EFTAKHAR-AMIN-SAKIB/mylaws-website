@@ -42,7 +42,7 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
   useEffect(() => {
     const el = talkRef.current;
     if (el && followRef.current) el.scrollTop = el.scrollHeight;
-  }, [entries, call.urgent, call.problem, activity]);
+  }, [entries, call.urgent, call.problem, call.micHint, activity]);
 
   const { endsAt } = call;
   useEffect(() => {
@@ -101,6 +101,27 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
 
   const problem = call.problem && (
     <Problem problem={call.problem} onSignIn={() => openAuthModal('login')} onUseChat={onUseChat} onClose={() => call.setProblem(null)} />
+  );
+
+  const micHint = call.micHint && call.micOn && (
+    <div className={s.problem} role="alert" data-testid="agent-mic-hint">
+      <p>
+        {call.micHint === 'unheard'
+          ? t('শব্দ পেয়েছি, কিন্তু কথাটা বুঝতে পারিনি। মাইকের কাছে এসে আরেকবার বলুন, বা লিখে বলুন।', 'I heard a sound but could not make out the words. Come closer and say it again, or type.')
+          : t(
+              `এই মাইক থেকে কোনো শব্দ আসছে না${call.mics?.current.name ? `: ${call.mics.current.name}` : ''}। কথা বলে দেখুন, না হলে অন্য মাইক বেছে নিন বা লিখে বলুন।`,
+              `No sound is coming from this microphone${call.mics?.current.name ? `: ${call.mics.current.name}` : ''}. Try speaking; if nothing changes, choose another one or type.`
+            )}
+      </p>
+      {call.micHint === 'silent' &&
+        call.mics?.all
+          .filter((m) => m.id !== call.mics?.current.id)
+          .map((m) => (
+            <button key={m.id} type="button" className={s.problemAction} onClick={() => void call.pickMic(m.id)}>
+              {m.name}
+            </button>
+          ))}
+    </div>
   );
 
   if (phase === 'idle' || (busy && entries.length === 0)) {
@@ -173,6 +194,7 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
           ))}
           {call.urgent && <UrgentHelp kind={call.urgent} language={lang} />}
           {problem}
+          {micHint}
         </div>
 
         <div className={s.dock}>
@@ -180,19 +202,28 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
           <div className={s.controls}>
             {isLive ? (
               <>
-                <button type="button" className={call.micOn ? s.micOn : s.control} aria-pressed={call.micOn} onClick={() => void call.toggleMic()}>
-                  {call.micOn ? <Mic className="h-5 w-5" aria-hidden="true" /> : <MicOff className="h-5 w-5" aria-hidden="true" />}
-                  <span>{call.micOn ? t('মাইক চালু', 'Mic on') : t('মাইক বন্ধ', 'Mic off')}</span>
+                <button type="button" className={call.micOn ? s.control : s.micOn} onClick={() => void call.toggleMic()}>
+                  {call.micOn ? <MicOff className="h-5 w-5" aria-hidden="true" /> : <Mic className="h-5 w-5" aria-hidden="true" />}
+                  <span>{call.micOn ? t('মাইক বন্ধ করুন', 'Turn mic off') : t('মাইক চালু করুন', 'Turn mic on')}</span>
                 </button>
-                <button type="button" className={`${s.control} ${s.iconOnPhone}`} aria-pressed={call.voiceOn} onClick={call.toggleVoice}>
-                  {call.voiceOn ? <Volume2 className="h-5 w-5" aria-hidden="true" /> : <VolumeX className="h-5 w-5" aria-hidden="true" />}
-                  <span>{call.voiceOn ? t('শব্দ চালু', 'Sound on') : t('শব্দ বন্ধ', 'Sound off')}</span>
+                <button type="button" className={`${s.control} ${s.iconOnPhone}`} onClick={call.toggleVoice}>
+                  {call.voiceOn ? <VolumeX className="h-5 w-5" aria-hidden="true" /> : <Volume2 className="h-5 w-5" aria-hidden="true" />}
+                  <span>{call.voiceOn ? t('শব্দ বন্ধ করুন', 'Turn sound off') : t('শব্দ চালু করুন', 'Turn sound on')}</span>
                 </button>
                 {activity === 'speaking' && (
                   <button type="button" className={s.control} onClick={call.hush}>
                     <Square className="h-4 w-4 fill-current" aria-hidden="true" />
                     <span>{t('থামুন', 'Stop')}</span>
                   </button>
+                )}
+                {call.micOn && call.mics && call.mics.all.length > 1 && (
+                  <select className={s.micPick} aria-label={t('কোন মাইক', 'Which microphone')} value={call.mics.current.id} onChange={(e) => void call.pickMic(e.target.value)}>
+                    {call.mics.all.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.name}
+                      </option>
+                    ))}
+                  </select>
                 )}
                 <button type="button" className={`${s.endCall} ${s.iconOnPhone}`} onClick={() => call.end()}>
                   <PhoneOff className="h-5 w-5" aria-hidden="true" />
@@ -317,7 +348,7 @@ function Problem({ problem, onSignIn, onUseChat, onClose }: { problem: CallProbl
     rate_limited: { text: t('খুব তাড়াতাড়ি কয়েকবার চেষ্টা হয়েছে। এক মিনিট পরে আবার চেষ্টা করুন।', 'Too many tries in a short time. Try again in a minute.') },
     session_expired: { text: t('আপনার লগইনের মেয়াদ শেষ। আবার লগইন করুন।', 'Your sign-in has expired. Please sign in again.'), action: signIn },
     line_lost: { text: t('লাইন কেটে গেছে। ইন্টারনেট দেখে আবার কথা বলুন। আগের কথা রাখা আছে।', 'The line dropped. Check your internet and talk again. Your talk is kept.') },
-    line_busy: { text: t('এজেন্টের লাইনে এখন চাপ বেশি। এক মিনিট পরে আবার চেষ্টা করুন, বা চ্যাটে প্রশ্ন করুন।', 'The agent’s line is busy now. Try again in a minute, or ask in Chat.'), action: chat },
+    line_busy: { text: t('এজেন্টের লাইন এখন খালি নেই। একটু পরে আবার চেষ্টা করুন, বা চ্যাটে প্রশ্ন করুন।', 'The agent’s line is busy now. Try again a little later, or ask in Chat.'), action: chat },
     time_up: { text: t('এই কলের সময় শেষ। আবার কথা বললে এখান থেকেই শুরু হবে।', 'This call’s time is up. Talk again to go on from here.') },
     agent_unavailable: { text: t('এজেন্টকে এখন পাওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন, বা চ্যাটে প্রশ্ন করুন।', 'The agent cannot be reached now. Try again soon, or ask in Chat.'), action: chat },
   };

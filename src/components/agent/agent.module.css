@@ -66,6 +66,7 @@
 .control:hover { background: #f4f1e9; }
 .micOn { border-color: #102332; background: #102332; color: #fff; }
 .micOn:hover { background: #1f4560; }
+.micPick { display: none; min-height: 2.75rem; max-width: 13rem; padding: 0 0.75rem; border: 1px solid #e2dcce; border-radius: 999px; background: #fff; font-size: 0.875rem; color: #102332; text-overflow: ellipsis; cursor: pointer; }
 .micOn:disabled, .control:disabled { opacity: 0.6; cursor: default; }
 .endCall { border-color: #e7b9b3; color: #9b1c1c; }
 .endCall:hover { background: #fdf0ee; }
@@ -126,6 +127,7 @@
   .desk { grid-template-columns: minmax(0, 1fr) 23rem; }
   .bar { --ring: 5.25rem; }
   .status { font-size: 1.125rem; }
+  .micPick { display: block; }
   .fileButton, .fileClose { display: none; }
   .file { border-radius: 0.25rem 1rem 1rem 1rem; }
   .you, .agent, .law { max-width: 80%; }
