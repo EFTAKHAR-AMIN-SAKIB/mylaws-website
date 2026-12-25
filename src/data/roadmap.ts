@@ -1,4 +1,3 @@
-import { CORPUS } from '@/data/corpusStats';
 import type { Pair } from '@/data/topics';
 import { toBanglaNum } from '@/lib/text';
 
@@ -8,7 +7,7 @@ import { toBanglaNum } from '@/lib/text';
  *
  * The Bangla is written the way people talk: short, everyday words, no office language.
  *
- * Rules for this text: no launch dates, no percentages, and nothing in a phase that is not complete may
+ * Rules for this text: no launch dates, no percentages, no database sizes (they keep growing), and nothing in a phase that is not complete may
  * read as if it can be used today. Checked by tests/roadmap.test.ts.
  */
 export type PhaseStatus = 'complete' | 'next' | 'planned';
@@ -43,32 +42,13 @@ export const PHASES: readonly Phase[] = [
     title: { bn: 'আইন বুঝুন', en: 'Understand the Law' },
     caption: { bn: 'প্রশ্ন করলেই সহজ উত্তর', en: 'Ask, get a plain answer' },
     summary: {
-      bn: 'নিজের মতো করে প্রশ্ন করুন। আইনে কী আছে, সহজ করে বুঝিয়ে দেবে।',
-      en: 'Ask in your own words and get a plain answer with the law behind it.',
+      bn: 'নিজের সমস্যাটা লিখুন, সহজ ভাষায় উত্তর পাবেন।',
+      en: 'Write your problem and get an answer in simple words.',
     },
     tasks: [
-      {
-        done: true,
-        text: { bn: 'বাংলা, ইংরেজি বা বাংলিশ, যেভাবে খুশি লিখুন', en: 'Questions in Bangla, English and Banglish' },
-      },
-      {
-        done: true,
-        text: {
-          bn: `${CORPUS.actsBn}টি আইনের ${CORPUS.provisionsBn}টি ধারা আছে`,
-          en: `${CORPUS.provisionsEn} sections from ${CORPUS.actsEn} Acts`,
-        },
-      },
-      {
-        done: true,
-        text: { bn: 'উত্তর থেকেই আসল ধারাটা খুলে পড়া যায়', en: 'Open the original section from the answer' },
-      },
-      {
-        done: true,
-        text: {
-          bn: 'যে ধারা আমাদের কাছে নেই, সেটা দেখালে উত্তর বাদ',
-          en: 'Answers citing a section not in our sources are rejected',
-        },
-      },
+      { done: true, text: { bn: 'বাংলা, ইংরেজি বা বাংলিশে লিখুন', en: 'Write in Bangla, English or Banglish' } },
+      { done: true, text: { bn: 'কোন আইন থেকে উত্তর, সেটাও দেখায়', en: 'See which law the answer comes from' } },
+      { done: true, text: { bn: 'আসল ধারাটা খুলে পড়া যায়', en: 'Open and read the original section' } },
     ],
     link: { href: '/ask', label: { bn: 'প্রশ্ন করে দেখুন', en: 'Try asking' } },
   },
@@ -78,29 +58,16 @@ export const PHASES: readonly Phase[] = [
     title: { bn: 'অ্যাপ আর আবেদন', en: 'App and Applications' },
     caption: { bn: 'আবেদন বানান, প্রিন্ট করুন', en: 'Prepare it, print it' },
     summary: {
-      bn: 'দরকারি আবেদন নিজেই বানিয়ে ফেলুন, তারপর সোজা প্রিন্ট।',
-      en: 'Prepare the application you need, ready to print.',
+      bn: 'নিজের তথ্য দিন, আবেদন প্রিন্টের জন্য রেডি।',
+      en: 'Fill in your details and get an application ready to print.',
     },
     tasks: [
+      {
+        done: true,
+        text: { bn: 'জিডি, চাকরি, ভোক্তা অভিযোগসহ নানা আবেদন', en: 'GD, job, consumer complaints and more' },
+      },
+      { done: true, text: { bn: 'এনআইডি, পাসপোর্টের মতো কাজের গাইড', en: 'Guides for NID, passport and more' } },
       { done: true, text: { bn: 'অ্যান্ড্রয়েড অ্যাপ নেট ছাড়াও চলে', en: 'Android app that also works offline' } },
-      {
-        done: true,
-        text: {
-          bn: 'জিডি, চাকরি, ভোক্তা অভিযোগসহ নানা আবেদন, A4 PDF-এ',
-          en: 'GD, labour, consumer and other applications as A4 PDF',
-        },
-      },
-      {
-        done: true,
-        text: { bn: 'ওয়েবসাইটে প্রমাণের ছবিও একই PDF-এ দেওয়া যায়', en: 'Evidence photos in the same PDF, on the website' },
-      },
-      {
-        done: true,
-        text: {
-          bn: `জন্ম নিবন্ধন, এনআইডি, পাসপোর্টসহ ${CORPUS.proceduresBn}টি কাজের গাইড`,
-          en: `Guides for ${CORPUS.proceduresEn} services, including birth registration, NID and passport`,
-        },
-      },
     ],
     link: { href: '/drafts', label: { bn: 'আবেদন বানান', en: 'Prepare an application' } },
   },
@@ -255,15 +222,5 @@ export function journeySentence(phases: readonly Phase[] = PHASES): Pair {
   return {
     bn: `${toBanglaNum(total)}টা ধাপের ${toBanglaNum(done)}টা শেষ।${next ? ` এরপর আসছে ${next.title.bn}।` : ''}`,
     en: `${done} of ${total} phases complete.${next ? ` ${next.title.en} is next.` : ''}`,
-  };
-}
-
-/** "4 of 4 done" for one phase. */
-export function tasksDone(phase: Phase): Pair {
-  const total = phase.tasks.length;
-  const done = phase.tasks.filter((task) => task.done).length;
-  return {
-    bn: `${toBanglaNum(total)}টা কাজের ${toBanglaNum(done)}টাই শেষ`,
-    en: `${done} of ${total} done`,
   };
 }

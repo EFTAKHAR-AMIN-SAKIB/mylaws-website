@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import corpusVersion from '@/data/corpus/version.json';
-import { CORPUS } from '@/data/corpusStats';
 import {
   AGENT_CONCEPT,
   journeySentence,
@@ -10,7 +8,6 @@ import {
   READY_EXAMPLE,
   roadmapProgress,
   STATUS_LABEL,
-  tasksDone,
   type Phase,
 } from '@/data/roadmap';
 import type { Pair } from '@/data/topics';
@@ -24,7 +21,7 @@ function pairs(value: unknown): Pair[] {
   if ('bn' in value && 'en' in value) return [value as Pair];
   return Object.values(value).flatMap(pairs);
 }
-const ALL_TEXT = pairs([PHASES, STATUS_LABEL, PLANNED_NOTE, READY_EXAMPLE, AGENT_CONCEPT, journeySentence(), PHASES.map(tasksDone)]);
+const ALL_TEXT = pairs([PHASES, STATUS_LABEL, PLANNED_NOTE, READY_EXAMPLE, AGENT_CONCEPT, journeySentence()]);
 
 describe('roadmap data', () => {
   it('has six phases in order', () => {
@@ -48,7 +45,6 @@ describe('roadmap data', () => {
       bn: '৬টা ধাপের ২টা শেষ। এরপর আসছে এজেন্ট মোড।',
       en: '2 of 6 phases complete. Agent Mode is next.',
     });
-    expect(tasksDone(PHASES[0])).toEqual({ bn: '৪টা কাজের ৪টাই শেষ', en: '4 of 4 done' });
   });
 
   it('has all tasks done in a complete phase, and never in the others', () => {
@@ -69,11 +65,10 @@ describe('roadmap data', () => {
     }
   });
 
-  it('reads the counts from the corpus', () => {
-    expect(CORPUS.procedures).toBe(corpusVersion.procedureCount);
-    const text = JSON.stringify(PHASES);
-    for (const n of [CORPUS.actsBn, CORPUS.actsEn, CORPUS.provisionsBn, CORPUS.provisionsEn, CORPUS.proceduresBn, CORPUS.proceduresEn]) {
-      expect(text).toContain(n);
+  it('names no database size in what is ready, because it keeps growing', () => {
+    for (const { bn, en } of pairs(PHASES.filter((p) => p.status === 'complete'))) {
+      expect(en).not.toMatch(/\d/);
+      expect(bn).not.toMatch(/[\d০-৯]/);
     }
   });
 

@@ -2314,12 +2314,6 @@ html[lang='bn'] .rm-page .rm-eyebrow {
   margin-top: auto;
   padding-top: 18px;
 }
-.rm-done-count {
-  font-family: var(--font-hind), sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #1B5E34;
-}
 .rm-link {
   display: inline-flex;
   align-items: center;
@@ -2334,6 +2328,17 @@ html[lang='bn'] .rm-page .rm-eyebrow {
   text-underline-offset: 5px;
 }
 .rm-link svg { transition: transform 240ms var(--rm-ease); }
+/* On a phone the card's link is a full-width button, easy to reach with either thumb */
+@media (max-width: 639px) {
+  .rm-card .rm-link {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+    border: 1.5px solid var(--rm-bronze);
+    border-radius: 12px;
+    text-decoration: none;
+  }
+}
 .rm-link:hover svg { transform: translateX(3px); }
 
 /* What comes next: the navy panel */
