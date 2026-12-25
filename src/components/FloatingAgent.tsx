@@ -24,8 +24,9 @@ import { urgentKind } from '@/lib/emergency';
 
 const DRAFT_KEY = 'mylaws_agent_draft';
 
-// Routes where a floating "ask" button makes no sense: the assistant itself and the sign-in flow.
-const HIDDEN_ROUTES = ['/ask', '/login'];
+// Routes where a floating "ask" button makes no sense: the assistant itself and the sign-in flow. On /roadmap
+// it would cover the phases, and that page has its own ways to /ask.
+const HIDDEN_ROUTES = ['/ask', '/login', '/roadmap'];
 
 const STARTERS = [
   {

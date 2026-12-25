@@ -15,4 +15,8 @@ export const CORPUS = {
   provisionsBn: toBn(corpusVersion.provisionCount.toLocaleString('en-US')),
   actsEn: String(corpusVersion.actsCount),
   actsBn: toBn(String(corpusVersion.actsCount)),
+  /** Government services with a step-by-step guide (src/data/corpus/procedures.json). */
+  procedures: corpusVersion.procedureCount,
+  proceduresEn: String(corpusVersion.procedureCount),
+  proceduresBn: toBn(String(corpusVersion.procedureCount)),
 } as const;

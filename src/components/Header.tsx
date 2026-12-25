@@ -26,6 +26,7 @@ import {
   ShieldCheck,
   Clock,
   ArrowRight,
+  Route,
 } from 'lucide-react';
 
 import type { SavedUserQuery } from '@/lib/userDb';
@@ -123,6 +124,7 @@ export function Header() {
     { href: '/ask', label: t('সহকারী', 'ASSISTANT'), icon: Sparkles },
     { href: '/drafts', label: t('খসড়া', 'DRAFTS'), icon: FileText },
     { href: '/sources', label: t('আইন ও বিষয়', 'LAWS & TOPICS'), icon: BookOpen },
+    { href: '/roadmap', label: t('আমাদের যাত্রা', 'ROADMAP'), icon: Route },
   ];
 
   const dailyLimit = quota?.dailyLimit || 30;
@@ -176,7 +178,7 @@ export function Header() {
                 className={`whitespace-nowrap transition-colors relative py-1 ${
                   lang === 'bn'
                     ? 'font-hind font-semibold text-[13px] tracking-wide'
-                    : 'font-cinzel text-xs tracking-[0.18em] uppercase'
+                    : 'font-cinzel text-xs tracking-[0.05em] xl:tracking-[0.18em] uppercase'
                 } ${
                   isActive
                     ? 'text-[#825A23] font-bold'

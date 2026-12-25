@@ -80,6 +80,14 @@ export function Footer() {
                   {t('অ্যান্ড্রয়েড অ্যাপ', 'Android App')}
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/roadmap"
+                  className="text-secondary-light hover:text-accent-light transition-colors"
+                >
+                  {t('আমাদের যাত্রা', 'Our Journey')}
+                </Link>
+              </li>
               {/* Phones: the policies sit here, so both columns stay short */}
               <li className="sm:hidden">
                 <Link href="/privacy" className="text-secondary-light hover:text-accent-light transition-colors">

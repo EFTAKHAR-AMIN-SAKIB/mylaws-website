@@ -8,6 +8,7 @@ import { Footer } from '@/components/Footer';
 import { TurntableScales } from '@/components/TurntableScales';
 import { PhoneShowcase } from '@/components/PhoneShowcase';
 import { TrustPillars } from '@/components/TrustPillars';
+import { RoadmapStrip } from '@/components/roadmap/RoadmapStrip';
 import { TOPIC_ICONS } from '@/components/topicIcons';
 import { HOME_TOPIC_IDS, TOPICS } from '@/data/topics';
 import {
@@ -185,6 +186,9 @@ export default function HomePage() {
 
         {/* Three plain reasons to trust it */}
         <TrustPillars />
+
+        {/* Where MyLaws stands, and the way to /roadmap */}
+        <RoadmapStrip />
 
         {/* Topics: short links into "আইন ও বিষয়" */}
         <section aria-labelledby="home-topics-title" className="border-b border-border-light/80 bg-surface-light/40 py-10 sm:py-16">

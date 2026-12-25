@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/siteUrl';
 
 /** The public pages. Sign-in and the API are left out. */
-const PAGES = ['/', '/ask', '/drafts', '/sources', '/download', '/privacy', '/terms'];
+const PAGES = ['/', '/ask', '/drafts', '/sources', '/roadmap', '/download', '/privacy', '/terms'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.map((path) => ({
