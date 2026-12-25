@@ -19,6 +19,8 @@ const directives: Record<string, string[]> = {
     'https://securetoken.googleapis.com',
     'https://www.googleapis.com',
     'https://apis.google.com',
+    // Agent Mode's live voice line (src/lib/agent/liveClient.ts).
+    'wss://generativelanguage.googleapis.com',
   ],
   'frame-src': ['https://*.firebaseapp.com', 'https://accounts.google.com', 'https://apis.google.com', authFrame],
   'worker-src': ["'self'", 'blob:'],

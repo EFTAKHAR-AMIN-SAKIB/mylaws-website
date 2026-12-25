@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { timeLabel } from '@/lib/sectionLabel';
 import { useApp } from '@/components/AppContext';
@@ -89,11 +90,16 @@ import { extractDraftFacts } from '@/lib/draftFactExtractor';
 import { clearPendingQuestion, readPendingQuestion, savePendingQuestion } from '@/lib/pendingQuestion';
 import { urgentKind, type UrgentKind } from '@/lib/emergency';
 import { UrgentHelp } from '@/components/UrgentHelp';
+import { ModeSwitch } from '@/components/agent/ModeSwitch';
+import { clearTalk, loadAskMode, saveAskMode, type AskMode } from '@/lib/agent/talkStorage';
 import {
   getOrCreateGuestDeviceId,
   isGuestLimitReachedToday,
   markGuestLimitReachedToday,
 } from '@/lib/guestDevice';
+
+// Agent Mode is loaded only when it is chosen, so the chat page stays as light as before.
+const AgentMode = dynamic(() => import('@/components/agent/AgentMode').then((m) => m.AgentMode), { ssr: false });
 
 export interface ChatTurn {
   id: string;
@@ -127,6 +133,22 @@ function AskContent() {
   // null until SearchParamsBridge has read the URL; the URL effects below wait for it.
   const [searchParams, setSearchParams] = useState<URLSearchParams | null>(null);
   const router = useRouter();
+
+  // Chat (question and answer) or Agent (a live talk). The server always draws Chat; a link with ?mode=agent, or the
+  // mode last used in this tab, is applied once the URL is known. A link that brings a question always means Chat.
+  const [mode, setMode] = useState<AskMode>('chat');
+  const modeFromUrlRef = useRef(false);
+  const changeMode = useCallback((next: AskMode) => {
+    setMode(next);
+    saveAskMode(next);
+  }, []);
+  useEffect(() => {
+    if (!searchParams || modeFromUrlRef.current) return;
+    modeFromUrlRef.current = true;
+    if (['q', 'prompt', 'id', 'new', 'openHistory', 'demo'].some((key) => searchParams.has(key))) changeMode('chat');
+    else if (searchParams.get('mode') === 'agent') changeMode('agent');
+    else if (loadAskMode() === 'agent') setMode('agent');
+  }, [searchParams, changeMode]);
 
   // Chat message stream
   const [chatTurns, setChatTurns] = useState<ChatTurn[]>([]);
@@ -644,6 +666,7 @@ function AskContent() {
     try {
       sessionStorage.removeItem('mylaws_pending_draft');
     } catch {}
+    clearTalk();
     setChatTurns([]);
     setInput('');
     setStatus('ready');
@@ -1364,7 +1387,16 @@ function AskContent() {
       </Suspense>
       <Header />
 
-      <main className={`flex-1 w-full mx-auto px-3 sm:px-4 ${isChatMode ? 'max-w-3xl py-2 sm:py-4 pb-28 lg:pb-36' : 'max-w-4xl py-2 md:py-6 flex flex-col justify-between md:justify-center md:h-auto' + (urgentHelp ? '' : ' h-[calc(100dvh-12rem)]')}`}>
+      <div className="w-full px-3 pt-3 sm:pt-4">
+        <ModeSwitch mode={mode} onChange={changeMode} />
+      </div>
+
+      {mode === 'agent' ? (
+        <main className="flex w-full max-w-6xl flex-1 flex-col justify-center mx-auto px-3 sm:px-4 pt-3 pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))] lg:pb-4">
+          <AgentMode onOpenLaw={setSelectedSourceId} onUseChat={() => changeMode('chat')} />
+        </main>
+      ) : (
+      <main className={`flex-1 w-full mx-auto px-3 sm:px-4 ${isChatMode ? 'max-w-3xl py-2 sm:py-4 pb-28 lg:pb-36' : 'max-w-4xl py-2 md:py-6 flex flex-col justify-between md:justify-center md:h-auto' + (urgentHelp ? '' : ' h-[calc(100dvh-15.75rem)]')}`}>
 
         {/* ============================================================
             INITIAL COMPOSER HERO (Claude Style - Shown only before conversation starts)
@@ -2445,12 +2477,13 @@ function AskContent() {
           </div>
         )}
       </main>
+      )}
 
       {/* ============================================================
           FIXED BOTTOM CHAT DOCK (Claude & ChatGPT Mobile App Style)
           Floats cleanly above MobileBottomNav on mobile, docks at bottom on desktop.
           ============================================================ */}
-      {isChatMode && (
+      {mode === 'chat' && isChatMode && (
         <div className="fixed bottom-[calc(3.85rem+env(safe-area-inset-bottom,0px))] lg:bottom-0 left-0 right-0 z-30 pointer-events-none pb-1 md:pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 bg-gradient-to-t from-bg-light from-60% via-bg-light/90 via-85% to-transparent">
           <div className="relative max-w-3xl mx-auto px-2.5 sm:px-4 w-full pointer-events-auto">
             {/* Scroll To Bottom Button anchored on the right above the Send button so it never blocks sentence centers */}
@@ -2589,7 +2622,7 @@ function AskContent() {
       )}
 
       {/* Desktop footer shown only before conversation starts */}
-      {!isChatMode && <div className="hidden md:block"><Footer /></div>}
+      {mode === 'chat' && !isChatMode && <div className="hidden md:block"><Footer /></div>}
 
       {/* Question & Conversation History Drawer (Local Storage & Cloud Sync with Privacy Deletion) */}
       {historyOpen && (

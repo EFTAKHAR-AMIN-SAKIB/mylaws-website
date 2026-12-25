@@ -233,7 +233,7 @@ describe('photos stay on the device', () => {
     expect(shown + read('src/app/drafts/page.tsx')).not.toMatch(/court[- ]ready|আদালতে গ্রহণযোগ্য|সব (?:সরকারি )?পোর্টাল/i);
   });
 
-  it('the camera policy is unchanged', () => {
-    expect(read('next.config.ts')).toContain('camera=(), microphone=(), geolocation=()');
+  it('the camera stays off (the microphone is only for our own Agent Mode)', () => {
+    expect(read('next.config.ts')).toContain('camera=(), microphone=(self), geolocation=()');
   });
 });

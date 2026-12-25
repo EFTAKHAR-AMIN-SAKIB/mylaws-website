@@ -1,0 +1,24 @@
+/** Agent Mode settings (server only). Every value has a safe default; see .env.example. */
+const int = (raw: string | undefined, fallback: number, min: number, max: number) => {
+  const n = parseInt(raw || '', 10);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+};
+
+export function agentApiKey(): string {
+  // A separate key lets voice be billed apart from the chat's Gemini backup; one key for both is fine too.
+  return (process.env.GEMINI_LIVE_API_KEY || process.env.GEMINI_API_KEY || '').trim();
+}
+
+export function agentSettings() {
+  return {
+    model: (process.env.GEMINI_LIVE_MODEL || 'gemini-live-1').trim().replace(/^models\//, ''),
+    voice: (process.env.GEMINI_LIVE_VOICE || 'Kore').trim(),
+    /** How long one call may last. The token stops working after this, whatever the browser does. */
+    minutes: int(process.env.AGENT_SESSION_MINUTES, 15, 2, 30),
+    dailyPerUser: int(process.env.AGENT_DAILY_SESSIONS, 8, 1, 1000),
+    dailyPerGuest: int(process.env.AGENT_GUEST_DAILY_SESSIONS, 2, 1, 1000),
+    dailyPerAddress: int(process.env.AGENT_DAILY_ADDRESS_SESSIONS, 60, 1, 100_000),
+    /** Across everybody: the most calls the site will pay for in one day. */
+    dailyTotal: int(process.env.AGENT_DAILY_TOTAL_SESSIONS, 100, 1, 1_000_000),
+  };
+}

@@ -62,7 +62,8 @@ const nextConfig: NextConfig = {
         { key: "X-Frame-Options", value: "DENY" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        // The microphone is for Agent Mode on /ask; the browser still asks the person first.
+        { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
         { key: "Content-Security-Policy-Report-Only", value: CSP_REPORT_ONLY },
         { key: "Reporting-Endpoints", value: "csp=\"/api/csp-report\"" },
       ],

@@ -243,6 +243,12 @@ export default function PrivacyPage() {
             </p>
             <p>
               {t(
+                'এজেন্টে কথা বললে বা লিখলে নিয়মটা আলাদা। তখন আপনার কণ্ঠ ও লেখা আপনার ব্রাউজার থেকে সরাসরি Google-এ (Gemini) যায়, তাই Google আপনার আইপি ঠিকানাও দেখতে পায় এবং অপব্যবহার ঠেকাতে নিজের নিয়মে কিছুদিন তথ্য রাখতে পারে। আইন খোঁজার জন্য সমস্যার ছোট একটা বর্ণনা আমাদের সার্ভারে আসে; আমরা তা জমা রাখি না, আপনার কণ্ঠ বা কথাও না। কেস ফাইল থাকে শুধু আপনার ওই ব্রাউজার ট্যাবে। আপনি চাপ দিলে তবেই মাইক চালু হয়।',
+                'Agent Mode works differently. When you talk or write to the agent, your voice and words go straight from your browser to Google (Gemini), so Google also sees your IP address and may keep data for a time under its own rules to stop misuse. A short description of the problem comes to our server to search the law; we do not store it, or your voice or your talk. The case file stays only in that browser tab. The microphone turns on only when you press the button.'
+              )}
+            </p>
+            <p>
+              {t(
                 'লগইন ছাড়া প্রশ্ন করলে সার্ভার দুটি গণনা রাখে: একটি আপনার ডিভাইসের, আরেকটি আপনার ইন্টারনেট ঠিকানার (আইপি)। ডিভাইসের গণনা দিনের প্রশ্নের সীমার জন্য; আইপির গণনার সীমা অনেক বেশি, শুধু অপব্যবহার ঠেকাতে। আসল নম্বর বা আইপি ঠিকানা রাখা হয় না; সেগুলো থেকে তৈরি একটি সংকেত (হ্যাশ) রাখা হয়, সাথে শেষ ব্যবহারের তারিখ ও প্রশ্নের সংখ্যা। প্রতিদিন রাত ১২টায় গণনা নতুন করে শুরু হয়। আপনার প্রশ্ন বা উত্তর এই হিসাবে থাকে না।',
                 'When you ask without signing in, the server keeps two counts: one for your device and one for your internet (IP) address. The device count is for the daily question limit; the address count has a much higher limit and only stops abuse. The number itself and the IP address are not stored. A code made from them (a salted hash) is stored with the last date used and the number of questions. Counting starts again every midnight. Your question and answer are not part of this record.'
               )}

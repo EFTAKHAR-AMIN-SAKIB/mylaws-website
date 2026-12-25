@@ -11,6 +11,7 @@ import path from 'path';
 const SECRET_KEYS = [
   'MODEL_API_KEY',
   'GEMINI_API_KEY',
+  'GEMINI_LIVE_API_KEY',
   'GROQ_API_KEY',
   'OPENROUTER_API_KEY',
   'CLOUDFLARE_ACCOUNT_ID',
