@@ -23,7 +23,7 @@ function lastOpen(list: TalkEntry[], who: TalkEntry['who']): number {
 export function addCaption(list: TalkEntry[], who: 'you' | 'agent', piece: string): TalkEntry[] {
   if (!piece) return list;
   const i = lastOpen(list, who);
-  if (i >= 0) return list.map((e, k) => (k === i ? { ...e, text: e.text + piece } : e));
+  if (i >= 0) return list.map((e, k) => (k === i ? { ...e, text: e.text + (/[।?!]$/.test(e.text) && /^\p{L}/u.test(piece) ? ' ' : '') + piece } : e));
   const entry: TalkEntry = { id: nextId(list), who, text: piece.trimStart(), open: true };
   const answer = who === 'you' ? lastOpen(list, 'agent') : -1;
   if (answer >= 0) return cap([...list.slice(0, answer), entry, ...list.slice(answer)]);

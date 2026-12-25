@@ -17,6 +17,29 @@ export const maxDuration = 20;
 const TOKEN_URL = 'https://generativelanguage.googleapis.com/v1beta/auth_tokens';
 type Reserved = Extract<GuestQuotaReservation, { status: 'reserved' }>;
 
+/** A token for one conversation with one model, or null when Google refuses. */
+async function mintToken(key: string, model: string, language: 'bn' | 'en', expiresAt: number, startBy: number) {
+  try {
+    const res = await fetch(TOKEN_URL, {
+      method: 'POST',
+      headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        uses: 1,
+        expireTime: new Date(expiresAt).toISOString(),
+        newSessionExpireTime: new Date(startBy).toISOString(),
+        bidiGenerateContentSetup: agentLiveSetup(language, undefined, model),
+      }),
+      signal: AbortSignal.timeout(12_000),
+    });
+    const data = res.ok ? ((await res.json()) as { name?: unknown }) : null;
+    if (typeof data?.name === 'string' && data.name) return { token: data.name, model: `models/${model}` };
+    logEvent('error', 'agent_token_refused', { status: res.status, model });
+  } catch (err) {
+    logEvent('error', 'agent_token_failed', { ...errorFields(err), model });
+  }
+  return null;
+}
+
 /**
  * Starts one Agent Mode call: counts it against today's limits and returns a short-lived Google token that works
  * only with our model, instructions and tools. The API key stays on the server.
@@ -66,26 +89,15 @@ export async function POST(req: NextRequest) {
 
   const now = Date.now();
   const expiresAt = now + settings.minutes * 60_000;
-  try {
-    const res = await fetch(TOKEN_URL, {
-      method: 'POST',
-      headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        uses: 1,
-        expireTime: new Date(expiresAt).toISOString(),
-        newSessionExpireTime: new Date(now + 60_000).toISOString(),
-        bidiGenerateContentSetup: agentLiveSetup(language),
-      }),
-      signal: AbortSignal.timeout(12_000),
-    });
-    const data = res.ok ? ((await res.json()) as { name?: unknown }) : null;
-    if (typeof data?.name === 'string' && data.name) {
-      logEvent('info', 'agent_session_started', { signedIn: caller.signedIn, language });
-      return reply({ token: data.name, model: `models/${settings.model}`, expiresAt });
-    }
-    logEvent('error', 'agent_token_refused', { status: res.status });
-  } catch (err) {
-    logEvent('error', 'agent_token_failed', errorFields(err));
+  // The backup may be needed at any moment of the call, so its token can still start late.
+  const [first, second] = await Promise.all([
+    mintToken(key, settings.model, language, expiresAt, now + 60_000),
+    settings.backupModel ? mintToken(key, settings.backupModel, language, expiresAt, expiresAt) : null,
+  ]);
+  const main = first ?? second;
+  if (main) {
+    logEvent('info', 'agent_session_started', { signedIn: caller.signedIn, language });
+    return reply({ ...main, expiresAt, ...(first && second ? { backup: second } : {}) });
   }
   await giveBack();
   return reply({ error: 'agent_unavailable' }, 502);

@@ -9,6 +9,8 @@ export interface LivePass {
   token: string;
   model: string;
   expiresAt: number;
+  /** Another model, with its own limit at Google, for when the first one is full. */
+  backup?: { token: string; model: string };
 }
 export interface ToolCall {
   id: string;
@@ -24,6 +26,8 @@ export type LiveEvent =
   | { type: 'interrupted' }
   | { type: 'turnComplete' }
   | { type: 'reconnecting' }
+  /** The backup model took over. needsContext: it knows nothing of the talk so far and must be told. */
+  | { type: 'switched'; pass: LivePass; needsContext: boolean }
   | { type: 'closed'; reason: 'expired' | 'lost' | 'busy' };
 
 const MAX_RETRIES = 3;
@@ -39,7 +43,9 @@ export class LiveClient {
   private setupTimer: ReturnType<typeof setTimeout> | undefined;
   private retryTimer: ReturnType<typeof setTimeout> | undefined;
   private expiryTimer: ReturnType<typeof setTimeout> | undefined;
-  private cancelled = new Set<string>();
+  /** Tool calls the present conversation still waits for. */
+  private asked = new Set<string>();
+  private everReady = false;
 
   constructor(
     private pass: LivePass,
@@ -72,7 +78,7 @@ export class LiveClient {
     this.send({ realtimeInput: { audioStreamEnd: true } }, false);
   }
   toolResult(call: ToolCall, response: Record<string, unknown>, silent = false): void {
-    if (this.cancelled.delete(call.id)) return;
+    if (!this.asked.delete(call.id)) return;
     this.send({ toolResponse: { functionResponses: [{ id: call.id, name: call.name, response, ...(silent ? { scheduling: 'SILENT' } : {}) }] } }, true);
   }
 
@@ -87,8 +93,28 @@ export class LiveClient {
 
   private finish(reason: 'expired' | 'lost' | 'busy'): void {
     if (this.stopped) return;
+    if ((reason === 'busy' || (reason === 'lost' && !this.everReady)) && this.switchToBackup()) return;
     this.close();
     this.onEvent({ type: 'closed', reason });
+  }
+
+  private switchToBackup(): boolean {
+    const { backup, expiresAt } = this.pass;
+    if (!backup || Date.now() > expiresAt - 5_000) return false;
+    clearTimeout(this.setupTimer);
+    clearTimeout(this.retryTimer);
+    this.dropSocket();
+    const needsContext = this.everReady || Boolean(this.handle);
+    // What waited belonged to the old conversation, unless that one never began.
+    if (needsContext) this.queue = [];
+    this.pass = { ...backup, expiresAt };
+    this.handle = null;
+    this.asked.clear();
+    this.everReady = false;
+    this.retries = 0;
+    this.open();
+    this.onEvent({ type: 'switched', pass: this.pass, needsContext });
+    return true;
   }
 
   private dropSocket(): void {
@@ -143,7 +169,7 @@ export class LiveClient {
     }
     if (m.setupComplete) {
       clearTimeout(this.setupTimer);
-      this.ready = true;
+      this.ready = this.everReady = true;
       this.retries = 0;
       const waiting = this.queue;
       this.queue = [];
@@ -164,9 +190,10 @@ export class LiveClient {
       if (c.outputTranscription?.text) this.onEvent({ type: 'agent', text: c.outputTranscription.text });
       if (c.turnComplete) this.onEvent({ type: 'turnComplete' });
     }
-    for (const id of m.toolCallCancellation?.ids ?? []) this.cancelled.add(id);
+    for (const id of m.toolCallCancellation?.ids ?? []) this.asked.delete(id);
     for (const f of m.toolCall?.functionCalls ?? []) {
       if (typeof f?.id === 'string' && typeof f?.name === 'string') {
+        this.asked.add(f.id);
         this.onEvent({ type: 'tool', call: { id: f.id, name: f.name, args: f.args && typeof f.args === 'object' ? f.args : {} } });
       }
     }

@@ -65,6 +65,9 @@ describe('starting a call', () => {
     const body = JSON.parse(text);
     expect(body.token).toBe('auth_tokens/abc');
     expect(body.expiresAt - Date.now()).toBeLessThanOrEqual(15 * 60_000);
+    // A second token, for the model that takes over when the first one is full.
+    expect(body.backup).toEqual({ token: 'auth_tokens/abc', model: 'models/gemini-4-live' });
+    expect(f.mock.calls.map((c) => JSON.parse(String(c[1]?.body)).bidiGenerateContentSetup.model)).toEqual(['models/gemini-live-1', 'models/gemini-4-live']);
     const [url, init] = f.mock.calls[0];
     expect(String(url)).not.toContain(KEY);
     const sent = JSON.parse(String(init?.body));
@@ -238,6 +241,10 @@ describe('sections the agent named', () => {
   });
 });
 
+it('keeps two spoken sentences apart', () => {
+  expect(addCaption(addCaption([], 'agent', 'দেখছি।'), 'agent', 'আইনে আছে').at(-1)?.text).toBe('দেখছি। আইনে আছে');
+});
+
 describe('the year in a date', () => {
   const now = Date.parse('2026-12-25T15:00:00Z');
   it('corrects last year when the person never said it', () => {
@@ -300,11 +307,13 @@ describe('the live line', () => {
       this.onmessage?.({ data: new TextEncoder().encode(JSON.stringify(m)).buffer });
     }
   }
-  const start = (minutes = 15) => {
+  const FULL = { code: 1011, reason: 'You exceeded your current quota' };
+  const start = (minutes = 15, extra: { backup?: { token: string; model: string }; handle?: string } = {}) => {
     vi.useFakeTimers();
     FakeSocket.all = [];
     const events: LiveEvent[] = [];
-    const client = new LiveClient({ token: 'auth_tokens/a b', model: 'models/x', expiresAt: Date.now() + minutes * 60_000 }, (e) => events.push(e), {
+    const client = new LiveClient({ token: 'auth_tokens/a b', model: 'models/x', expiresAt: Date.now() + minutes * 60_000, backup: extra.backup }, (e) => events.push(e), {
+      handle: extra.handle,
       WebSocketImpl: FakeSocket as unknown as typeof WebSocket,
     });
     client.connect();
@@ -354,6 +363,43 @@ describe('the live line', () => {
     expect(events).toEqual([{ type: 'closed', reason: 'busy' }]);
     vi.advanceTimersByTime(5_000);
     expect(FakeSocket.all).toHaveLength(1);
+  });
+
+  const backup = { token: 'auth_tokens/two', model: 'models/y' };
+  it('moves to the backup model when the first is full, with what was waiting', () => {
+    const { client, events, types } = start(15, { backup });
+    client.sendText('হ্যালো');
+    FakeSocket.all[0].onclose?.(FULL);
+    const s = FakeSocket.all[1];
+    expect(s.url).toContain('two');
+    s.onopen?.();
+    s.say({ setupComplete: {} });
+    expect(s.sent).toEqual([{ setup: { model: 'models/y' } }, { realtimeInput: { text: 'হ্যালো' } }]);
+    expect(types()).toEqual(['switched', 'ready']);
+    expect(events[0]).toMatchObject({ needsContext: false, pass: { model: 'models/y' } });
+    s.onclose?.(FULL);
+    expect(events.at(-1)).toEqual({ type: 'closed', reason: 'busy' });
+    expect(FakeSocket.all).toHaveLength(2);
+  });
+  it('moves over in the middle of a talk, and leaves the old talk behind', () => {
+    const { client, events } = start(15, { backup });
+    const a = FakeSocket.all[0];
+    a.say({ setupComplete: {} });
+    a.say({ sessionResumptionUpdate: { newHandle: 'h1' } });
+    a.say({ toolCall: { functionCalls: [{ id: '1', name: 'find_law' }] } });
+    a.onclose?.(FULL);
+    expect(events.at(-1)).toMatchObject({ type: 'switched', needsContext: true });
+    client.sendText('এ পর্যন্ত যা হলো');
+    for (const e of events) if (e.type === 'tool') client.toolResult(e.call, { ok: true });
+    const b = FakeSocket.all[1];
+    b.onopen?.();
+    b.say({ setupComplete: {} });
+    expect(b.sent).toEqual([{ setup: { model: 'models/y' } }, { realtimeInput: { text: 'এ পর্যন্ত যা হলো' } }]);
+  });
+  it('asks for the talk again when a picked-up talk moves to the backup', () => {
+    const { events } = start(15, { backup, handle: 'h1' });
+    FakeSocket.all[0].onclose?.(FULL);
+    expect(events[0]).toMatchObject({ type: 'switched', needsContext: true });
   });
 
   it('does not answer a tool call that was cancelled', () => {

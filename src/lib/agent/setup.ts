@@ -133,8 +133,8 @@ export function agentToolDeclarations(language: 'bn' | 'en') {
 }
 
 /** The first message of a Live API session (BidiGenerateContentSetup). */
-export function agentLiveSetup(language: 'bn' | 'en', now?: Date) {
-  const { model, voice } = agentSettings();
+export function agentLiveSetup(language: 'bn' | 'en', now?: Date, model = agentSettings().model) {
+  const { voice } = agentSettings();
   return {
     model: `models/${model}`,
     generationConfig: {

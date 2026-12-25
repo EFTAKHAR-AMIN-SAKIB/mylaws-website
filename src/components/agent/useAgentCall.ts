@@ -54,6 +54,8 @@ const SPEECH_PIECES = 25;
 
 export const MAX_TYPED = 1500;
 
+const GREET = '[The talk has just started. Greet the person in one short sentence as the MyLaws agent and ask what happened.]';
+
 export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | null }) {
   const [phase, setPhase] = useState<CallPhase>('idle');
   const [activity, setActivity] = useState<CallActivity>('quiet');
@@ -80,6 +82,7 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     found: new Map<string, Provision>(),
     handle: null as string | null,
     handleAt: 0,
+    handleModel: null as string | null,
     micLevel: 0,
     /** When the person was last heard, and when anything last happened. */
     lastLoud: 0,
@@ -136,8 +139,17 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     if (handle) {
       live.handle = handle;
       live.handleAt = Date.now();
+      live.handleModel = live.pass?.model ?? null;
     }
-    if (live.entries.length) saveTalk({ entries: closeAll(live.entries), file: live.file, handle: live.handle, handleAt: live.handleAt });
+    if (live.entries.length) {
+      saveTalk({ entries: closeAll(live.entries), file: live.file, handle: live.handle, handleAt: live.handleAt, handleModel: live.handleModel });
+    }
+  }, [live]);
+
+  /** What a line that does not know this talk is told first. */
+  const talkSoFar = useCallback(() => {
+    const said = live.entries.filter((e) => e.text).slice(-12).map((e) => `${e.who === 'you' ? 'Person' : 'You'}: ${e.text}`).join('\n').slice(-3000);
+    return `[You are carrying on an earlier talk with this person. Case file: ${JSON.stringify({ ...live.file, application: undefined })}\nLast words:\n${said}\nIf their last words are still unanswered, answer them now. Otherwise say in one short sentence that you can go on, and ask the next question.]`;
   }, [live]);
 
   const showActivity = useCallback(() => {
@@ -163,6 +175,7 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     writeFile(saved.file);
     live.handle = saved.handle;
     live.handleAt = saved.handleAt;
+    live.handleModel = saved.handleModel ?? null;
     for (const id of new Set([...saved.entries.flatMap((e) => e.lawIds || []), ...saved.file.lawIds])) {
       void fetchProvision(id).then((p) => p && live.found.set(id, p));
     }
@@ -353,6 +366,22 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
         case 'reconnecting':
           setActivity('reconnecting');
           return;
+        case 'switched':
+          // That model's limit is reached: the backup carries on, and the person hears no more than a short pause.
+          live.pass = event.pass;
+          live.handle = null;
+          live.worked = false;
+          if (event.needsContext) {
+            live.voice?.hush();
+            live.skipVoice = false;
+            write(closeAll(live.entries));
+            live.client?.sendText(live.entries.length ? talkSoFar() : GREET);
+            live.answered = true;
+            live.reminded = false;
+            live.waiting = true;
+            setActivity('reconnecting');
+          }
+          return;
         case 'closed':
           // Never got through: that conversation is gone at Google's side, so the next try starts a new one.
           if (event.reason !== 'expired' && !live.worked) live.pass = null;
@@ -362,7 +391,7 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
       }
       showActivity();
     },
-    [fileNamedLaws, live, remember, rest, runTool, showActivity, write]
+    [fileNamedLaws, live, remember, rest, runTool, showActivity, talkSoFar, write]
   );
 
   const startMic = useCallback(async (): Promise<boolean> => {
@@ -440,7 +469,7 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
       }
       if (run !== live.run) return false;
 
-      const canResume = Boolean(live.handle) && Date.now() - live.handleAt < HANDLE_LIFE_MS;
+      let canResume = Boolean(live.handle) && Date.now() - live.handleAt < HANDLE_LIFE_MS;
       if (!live.pass || live.pass.expiresAt < Date.now() + 30_000 || !canResume) {
         live.pass = null;
         let error: string = 'agent_unavailable';
@@ -462,6 +491,8 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
         }
       }
 
+      canResume &&= live.handleModel === live.pass.model;
+
       live.lastSign = Date.now();
       setEndsAt(live.pass.expiresAt);
       const client = new LiveClient(live.pass, (e) => onEvent(e, run), { handle: canResume ? live.handle : null });
@@ -473,16 +504,15 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
       live.answered = true;
       live.reminded = false;
       if (!canResume && live.entries.length) {
-        const said = live.entries.filter((e) => e.text).slice(-12).map((e) => `${e.who === 'you' ? 'Person' : 'You'}: ${e.text}`).join('\n').slice(-3000);
-        client.sendText(`[You are carrying on an earlier talk with this person. Case file: ${JSON.stringify({ ...live.file, application: undefined })}\nLast words:\n${said}\nIf their last words are still unanswered, answer them now. Otherwise say in one short sentence that you can go on, and ask the next question.]`);
+        client.sendText(talkSoFar());
         live.waiting = true;
       } else if (!live.entries.length) {
-        client.sendText('[The talk has just started. Greet the person in one short sentence as the MyLaws agent and ask what happened.]');
+        client.sendText(GREET);
         live.waiting = true;
       }
       return true;
     },
-    [headers, live, onEvent, rest, showActivity, startMic]
+    [headers, live, onEvent, rest, showActivity, startMic, talkSoFar]
   );
 
   /** Answers what was typed last, without a voice line: no call is used up, and it works when no line is free. */

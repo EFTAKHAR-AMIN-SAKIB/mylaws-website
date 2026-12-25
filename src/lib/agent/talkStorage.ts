@@ -10,6 +10,8 @@ export interface SavedTalk {
   file: CaseFile;
   handle: string | null;
   handleAt: number;
+  /** The model the handle belongs to; another one cannot pick that talk up. */
+  handleModel?: string | null;
 }
 
 export function loadTalk(): SavedTalk | null {
@@ -21,6 +23,7 @@ export function loadTalk(): SavedTalk | null {
       file: { ...EMPTY_CASE, ...raw.file },
       handle: typeof raw.handle === 'string' ? raw.handle : null,
       handleAt: Number(raw.handleAt) || 0,
+      handleModel: typeof raw.handleModel === 'string' ? raw.handleModel : null,
     };
   } catch {
     return null;

@@ -9,9 +9,15 @@ export function agentApiKey(): string {
   return (process.env.GEMINI_LIVE_API_KEY || process.env.GEMINI_API_KEY || '').trim();
 }
 
+const modelName = (raw: string) => raw.trim().replace(/^models\//, '');
+
 export function agentSettings() {
+  const model = modelName(process.env.GEMINI_LIVE_MODEL || 'gemini-live-1');
+  const backup = modelName(process.env.GEMINI_LIVE_BACKUP_MODEL ?? 'gemini-4-live');
   return {
-    model: (process.env.GEMINI_LIVE_MODEL || 'gemini-live-1').trim().replace(/^models\//, ''),
+    model,
+    /** Takes over when Google says the first model's limit is reached: each model has its own. Empty: none. */
+    backupModel: backup && backup !== model ? backup : null,
     voice: (process.env.GEMINI_LIVE_VOICE || 'Kore').trim(),
     /** How long one call may last. The token stops working after this, whatever the browser does. */
     minutes: int(process.env.AGENT_SESSION_MINUTES, 15, 2, 30),
