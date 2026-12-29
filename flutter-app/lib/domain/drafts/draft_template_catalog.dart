@@ -110,6 +110,25 @@ class DraftTemplateCatalog {
     return [for (final f in t.fields) _spec(f)];
   }
 
+  /// Whether field [fieldKey] is active for template [id] given [values].
+  bool isFieldActive(String id, String fieldKey, [Map<String, String> values = const {}]) {
+    final t = _byId[id];
+    if (t == null) return false;
+    final f = t.fields.where((x) => x.key == fieldKey).firstOrNull;
+    if (f == null) return false;
+    return f.when == null || _whenHolds(t, values, f.when!);
+  }
+
+  /// The active form fields of template [id] for [values], in order.
+  List<DraftFieldSpec> activeFieldsOf(String id, [Map<String, String> values = const {}]) {
+    final t = _byId[id];
+    if (t == null) return const [];
+    return [
+      for (final f in t.fields)
+        if (f.when == null || _whenHolds(t, values, f.when!)) _spec(f),
+    ];
+  }
+
   DraftFieldSpec _spec(DraftFieldRef f) {
     final base = fields[f.key];
     return DraftFieldSpec(
@@ -122,6 +141,7 @@ class DraftTemplateCatalog {
       options: base?.options ?? const [],
       aliases: base?.aliases ?? const [],
       defaultValue: f.defaultValue,
+      when: f.when,
     );
   }
 
@@ -136,20 +156,44 @@ class DraftTemplateCatalog {
     for (final p in t.paragraphs) {
       if (p.when != null && !_whenHolds(t, values, p.when!)) continue;
       final local = <String>[];
-      final out = p.text.replaceAllMapped(_tokenRe, (m) {
-        final key = m.group(1)!;
-        if (key == '#') return _numberMark;
-        final filter = m.group(2);
-        final optional = m.group(3) != null;
-        final fallback = m.group(4) ?? '';
-        final spec = specs[key] ?? _spec(DraftFieldRef(key: key));
-        final v = _valueOf(values, spec);
-        if (!v.isEmpty) return _format(spec, v, filter);
-        if (optional) return fallback.trim();
-        local.add(key);
-        final verb = spec.isChoice ? 'বেছে নিন' : 'লিখুন';
-        return '[${spec.bn} $verb]';
-      });
+      final keptLines = <String>[];
+      for (final line in p.text.split('\n')) {
+        var hasNonEmptyToken = false;
+        var hasEmptyOptional = false;
+        final lineUnresolved = <String>[];
+        final outLine = line.replaceAllMapped(_tokenRe, (m) {
+          final key = m.group(1)!;
+          if (key == '#') return _numberMark;
+          final filter = m.group(2);
+          final optional = m.group(3) != null;
+          final fallback = m.group(4) ?? '';
+          final spec = specs[key] ?? _spec(DraftFieldRef(key: key));
+          final v = _valueOf(values, spec);
+          if (!v.isEmpty) {
+            hasNonEmptyToken = true;
+            return _format(spec, v, filter);
+          }
+          if (optional) {
+            final fb = fallback.trim();
+            if (fb.isNotEmpty) {
+              hasNonEmptyToken = true;
+            } else {
+              hasEmptyOptional = true;
+            }
+            return fb;
+          }
+          hasNonEmptyToken = true;
+          lineUnresolved.add(key);
+          final verb = spec.isChoice ? 'বেছে নিন' : 'লিখুন';
+          return '[${spec.bn} $verb]';
+        });
+        if (hasEmptyOptional && !hasNonEmptyToken) continue;
+        for (final k in lineUnresolved) {
+          if (!local.contains(k)) local.add(k);
+        }
+        keptLines.add(outLine);
+      }
+      final out = keptLines.join('\n');
       if (out.replaceAll(_numberMark, '').replaceAll(_blankRe, '').isEmpty) continue;
       final numbered = out.contains(_numberMark) ? out.replaceAll(_numberMark, bnNumber(++number)) : out;
       for (final k in local) {
@@ -315,7 +359,8 @@ class DraftFieldRef {
   final String? bn;
   final String? en;
   final List<String>? defaultValue;
-  const DraftFieldRef({required this.key, this.required = false, this.bn, this.en, this.defaultValue});
+  final DraftCondition? when;
+  const DraftFieldRef({required this.key, this.required = false, this.bn, this.en, this.defaultValue, this.when});
 }
 
 /// A field as the form shows it: its template's labels over the shared ones.
@@ -329,6 +374,7 @@ class DraftFieldSpec {
   final List<DraftOption> options;
   final List<String> aliases;
   final List<String>? defaultValue;
+  final DraftCondition? when;
   const DraftFieldSpec({
     required this.key,
     required this.required,
@@ -339,6 +385,7 @@ class DraftFieldSpec {
     required this.options,
     required this.aliases,
     this.defaultValue,
+    this.when,
   });
 
   bool get isChoice => kind != DraftFieldKind.text;
@@ -410,6 +457,19 @@ class DraftTemplate {
     }
 
     List<String> strings(dynamic v) => [for (final x in (v as List? ?? const [])) x.toString()];
+    DraftCondition? parseWhen(dynamic w, String where) {
+      if (w == null) return null;
+      if (w is Map<String, dynamic> && w['field'] is String) {
+        return DraftCondition(
+          field: w['field'] as String,
+          isAny: w['is'] == null ? null : strings(w['is']),
+          isNot: w['isNot'] == null ? null : strings(w['isNot']),
+          filled: w['filled'] as bool?,
+        );
+      }
+      throw FormatException('draft templates: $where condition');
+    }
+
     final fields = <DraftFieldRef>[];
     for (final f in (j['fields'] as List? ?? const [])) {
       if (f is! Map<String, dynamic> || f['key'] is! String) throw FormatException('draft templates: $id field');
@@ -422,6 +482,7 @@ class DraftTemplate {
         bn: f['bn'] as String?,
         en: f['en'] as String?,
         defaultValue: d == null ? null : (d is List ? strings(d) : [d.toString()]),
+        when: parseWhen(f['when'], '$id field $key'),
       ));
     }
     final paragraphs = <DraftParagraph>[];
@@ -429,19 +490,7 @@ class DraftTemplate {
       if (p is String) {
         paragraphs.add(DraftParagraph(p));
       } else if (p is Map<String, dynamic> && p['text'] is String) {
-        final w = p['when'];
-        DraftCondition? when;
-        if (w is Map<String, dynamic> && w['field'] is String) {
-          when = DraftCondition(
-            field: w['field'] as String,
-            isAny: w['is'] == null ? null : strings(w['is']),
-            isNot: w['isNot'] == null ? null : strings(w['isNot']),
-            filled: w['filled'] as bool?,
-          );
-        } else if (w != null) {
-          throw FormatException('draft templates: $id paragraph condition');
-        }
-        paragraphs.add(DraftParagraph(p['text'] as String, when));
+        paragraphs.add(DraftParagraph(p['text'] as String, parseWhen(p['when'], '$id paragraph')));
       } else {
         throw FormatException('draft templates: $id paragraph');
       }

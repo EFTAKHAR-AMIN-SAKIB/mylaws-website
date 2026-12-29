@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import '../../app/providers.dart';
+import '../../domain/models/fact.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/remote/answer_regenerator.dart';
 import 'assistant_message.dart';
@@ -17,6 +19,7 @@ class ThreadView extends StatefulWidget {
 
   /// Sends a tapped guided-flow reply as the next question.
   final ValueChanged<String>? onQuickReply;
+  final void Function(String text, Fact fact)? onClarify;
 
   /// Edit-and-resend of a user message (message id, new text).
   final void Function(String messageId, String text)? onEditMessage;
@@ -30,6 +33,7 @@ class ThreadView extends StatefulWidget {
     this.onChecklistToggled,
     this.onPrepareDraft,
     this.onQuickReply,
+    this.onClarify,
     this.onEditMessage,
   });
 
@@ -40,6 +44,7 @@ class ThreadView extends StatefulWidget {
 class _ThreadViewState extends State<ThreadView> {
   final ScrollController _scrollController = ScrollController();
   bool _showScrollToBottom = false;
+  final Map<String, GlobalKey> _questionKeys = {};
 
   @override
   void initState() {
@@ -60,7 +65,7 @@ class _ThreadViewState extends State<ThreadView> {
     if (widget.messages.length > oldWidget.messages.length ||
         (widget.isWorking && !oldWidget.isWorking)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _scrollToBottom();
+        if (mounted) _scrollToTurn();
       });
     }
     if (widget.messages.length < oldWidget.messages.length) {
@@ -114,11 +119,25 @@ class _ThreadViewState extends State<ThreadView> {
     }
   }
 
-  void _scrollToBottom() {
+  /// Shows the end, but never pushes the latest question off the top: an answer is read from its first line.
+  void _scrollToTurn() {
+    double? top;
+    final last = widget.messages.lastIndexWhere((m) => m.role == 'user');
+    if (last >= 0) {
+      final question = _questionKeys[widget.messages[last].id]?.currentContext?.findRenderObject();
+      if (question != null && question.attached) {
+        top = RenderAbstractViewport.of(question).getOffsetToReveal(question, 0).offset;
+      }
+    }
+    _scrollToBottom(notPast: top);
+  }
+
+  void _scrollToBottom({double? notPast}) {
     HapticFeedback.lightImpact();
     if (_scrollController.hasClients) {
+      final end = _scrollController.position.maxScrollExtent;
       _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
+        notPast != null && notPast < end ? notPast : end,
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeOut,
       );
@@ -150,6 +169,7 @@ class _ThreadViewState extends State<ThreadView> {
             final message = widget.messages[index];
             final childWidget = message.role == 'user'
                 ? UserBubble(
+                    key: _questionKeys.putIfAbsent(message.id, GlobalKey.new),
                     text: message.text,
                     isBangla: widget.isBangla,
                     onEditSubmitted: widget.onEditMessage == null || widget.isWorking
@@ -165,6 +185,7 @@ class _ThreadViewState extends State<ThreadView> {
                     history: _historyBefore(index),
                     // Guided replies only under the latest answer, and not while a turn is running.
                     onQuickReply: index == widget.messages.length - 1 && !widget.isWorking ? widget.onQuickReply : null,
+                    onClarify: index == widget.messages.length - 1 && !widget.isWorking ? widget.onClarify : null,
                   );
 
             return ThreadMessageEntrance(

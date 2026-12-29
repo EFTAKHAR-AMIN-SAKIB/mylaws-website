@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart' hide Intent;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mylaws/core/theme/app_theme.dart';
+import 'package:mylaws/features/conversation/assistant_message.dart';
+import 'package:mylaws/l10n/app_localizations.dart';
+import 'package:mylaws/app/providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -94,11 +100,44 @@ void main() {
       expect(res.checklist, isEmpty);
     });
 
+    testWidgets('the question the server asks back is shown with its choices, and one tap answers it', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final res = WebAnswerAdapter.fromWebJson(_body('clarifying_bn'));
+      (String, Fact)? sent;
+      await tester.pumpWidget(ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          locale: const Locale('bn'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: AssistantMessage(
+                message: ChatMessage(id: 'a', role: 'assistant', text: '', response: res, timestamp: DateTime(2026)),
+                isBangla: true,
+                onClarify: (text, fact) => sent = (text, fact),
+              ),
+            ),
+          ),
+        ),
+      ));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.textContaining('নাকি সরকারি অফিসে'), findsWidgets);
+      final epz = find.widgetWithText(ActionChip, 'ইপিজেড (EPZ) এলাকার কারখানা');
+      await tester.ensureVisible(epz);
+      await tester.tap(epz);
+      expect(sent!.$1, 'ইপিজেড (EPZ) এলাকার কারখানা');
+      expect((sent!.$2.fieldId, sent!.$2.value, sent!.$2.status), ('employment', 'epz', FactStatus.userConfirmed));
+      expect(tester.takeException(), isNull);
+    });
+
     test('follow-up shows the follow-up answer for this turn', () {
       final body = _body('follow_up_bn');
       final res = WebAnswerAdapter.fromWebJson(body);
       expect(res.plainLanguageExplanation?.meaning, (body['followUpResponse'] as Map)['directAnswer'].toString().trim());
       expect(res.intent, Intent.followUpExplain);
+      expect([for (final s in res.checklist) s.text], (body['followUpResponse'] as Map)['keyPoints'] ?? const [],
+          reason: 'only the points of this reply, not the whole case again');
     });
   });
 

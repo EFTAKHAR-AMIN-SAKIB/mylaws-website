@@ -272,9 +272,16 @@ class OfflineLegalInferenceEngine {
       r'হাই|হ্যালো|সালাম|আসসালামু আলাইকুম.*|কেমন আছ.*|কী অবস্থা.*|কি অবস্থা.*|তুমি কে.*|আপনি কে.*|ধন্যবাদ.*|ঠিক আছে)$',
       caseSensitive: false);
 
+  /// Someone's own trouble told in the same breath: "my husband beats me, what can you do?" is not small talk
+  /// (OWN_TROUBLE in src/lib/followup.ts).
+  static final RegExp _ownTrouble = RegExp(
+      r'(?:^|\s)(?:আমার|আমাদের|আমাকে(?!\s+(?:কীভাবে|কিভাবে|কী|কি|কোন|সাহায্য))|my|our|amar|amader|'
+      r'amake(?!\s+(?:kivabe|kibhabe|ki|sahajjo)))(?=\s|$)',
+      caseSensitive: false);
+
   static bool isSmallTalk(String message) {
     final t = message.trim().replaceAll(RegExp(r'[?!.,।]+'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
-    if (t.isEmpty) return false;
+    if (t.isEmpty || _ownTrouble.hasMatch(t)) return false;
     if (t.length <= 40 && _smallTalk.hasMatch(t)) return true;
     // The server's greeting and "what can you do" rules (src/lib/followup.ts), so the phone does not
     // answer "hello there" or "what can you do" with an unrelated law.

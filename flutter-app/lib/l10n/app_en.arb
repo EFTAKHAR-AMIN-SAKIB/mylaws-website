@@ -446,5 +446,214 @@
   "draftDiscardTitle": "Discard changes to this draft?",
   "draftDiscardBody": "If you go back without saving, your changes will be lost.",
   "draftDiscardConfirm": "Discard changes",
-  "draftDiscardCancel": "Keep editing"
+  "draftDiscardCancel": "Keep editing",
+  "modeLabel": "How you want help",
+  "modeChat": "Chat",
+  "modeAgent": "Agent",
+  "agentTitle": "Tell me what happened",
+  "agentIntro": "Say it in your own words. I find the law and put your papers and application in order.",
+  "agentCaution": "The agent is not a lawyer and can be wrong. Never say an NID number, PIN or password.",
+  "agentHint": "Or write it here",
+  "agentHintNext": "Write, or press the mic and talk",
+  "agentNew": "Start again",
+  "agentSignInTitle": "Sign in to use the agent",
+  "agentSignInBody": "Without signing in you can still ask in Chat, even with no internet.",
+  "agentSignIn": "Sign in",
+  "agentUseChat": "Go to Chat",
+  "agentRetry": "Try again",
+  "agentClose": "Close",
+  "workSearching": "Looking for the law",
+  "workFound": "Sections found: {count}",
+  "@workFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "workNotFound": "No matching section found",
+  "workSearchFailed": "The law search did not work",
+  "workThinking": "Thinking",
+  "workReading": "Reading the sections and writing",
+  "workFields": "Checked what the application needs",
+  "workApplication": "Application prepared: {name}",
+  "@workApplication": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workRecheck": "Checking against the sources and writing again",
+  "workRechecked": "Checked against the sources and written again",
+  "workFolded": "Written from the law. Sections read: {count}",
+  "@workFolded": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "workFoldedPlain": "What I did",
+  "workMoreLaws": "{count} more",
+  "@workMoreLaws": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "agentBasis": "Based on",
+  "agentDoubt": "We could not match these in our law library. Check them before you use them:",
+  "agentUrgentDanger": "If you or anyone else is in danger right now, call 999. Move to a safe place if you can.",
+  "agentUrgentSelfHarm": "I am really sorry you are going through this. If you are thinking of harming yourself, call 999 now, or ask someone you trust to stay with you. You are not alone.",
+  "agentCall": "Call {number}",
+  "@agentCall": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "agentProblemStopped": "Stopped.",
+  "agentProblemOffline": "Could not reach the server. Check that you are online and try again. Chat also answers offline.",
+  "agentProblemLimit": "You have reached today’s limit for the agent. Come back tomorrow, or ask in Chat now.",
+  "agentProblemBusy": "Too many tries in a short time. Try again in a minute.",
+  "agentProblemSession": "Your sign-in has expired. Please sign in again.",
+  "agentProblemOff": "The agent is not switched on now. You can ask in Chat.",
+  "agentProblemNoAnswer": "The answer did not come through. Try again in a moment.",
+  "caseFile": "Case file",
+  "caseWriting": "Writing in the file",
+  "caseCount": "Items written: {count}",
+  "@caseCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "caseMissing": "Details still needed: {count}",
+  "@caseMissing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "caseReady": "The application is ready to read",
+  "stageStory": "Your story",
+  "stageLaw": "Law",
+  "stagePapers": "Papers",
+  "stageApplication": "Application",
+  "stageDone": "done",
+  "caseSteps": "What to do next",
+  "caseOfficial": "The official way: {title}",
+  "@caseOfficial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "caseFeeFree": "free",
+  "caseFeeTaka": "{amount} taka",
+  "@caseFeeTaka": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "caseChecked": "Checked on {date}. Ask the office before you apply.",
+  "@caseChecked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDates": "Dates",
+  "casePapers": "Papers",
+  "casePapersHint": "Tap the ones you have.",
+  "casePaperHave": "have it",
+  "casePaperNeed": "still needed",
+  "caseFacts": "What happened",
+  "caseFactsHint": "Tap a line to correct it.",
+  "caseLaws": "Laws that apply",
+  "caseSave": "Save",
+  "caseRemove": "Remove",
+  "caseCopy": "Copy",
+  "caseCopied": "Copied",
+  "caseDelete": "Delete everything",
+  "caseDeleteTitle": "Delete the talk and the case file?",
+  "caseDeleteBody": "This cannot be undone.",
+  "caseKept": "This talk and file stay only while the app is open. Copy them if you need them later.",
+  "caseCopyNote": "Prepared in a talk with the MyLaws agent. Check every detail before you use it.",
+  "applicationProgress": "{filled} of {total} details filled in",
+  "@applicationProgress": {
+    "placeholders": {
+      "filled": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationFull": "All details are in. Read and check it before you submit it.",
+  "applicationPut": "Add",
+  "applicationNext": "Show the next one",
+  "applicationPrivate": "What you write here stays on this phone.",
+  "applicationOpen": "Open and read it",
+  "homeQuotaTitle": "You have used today’s {limit} questions",
+  "@homeQuotaTitle": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "agentTalk": "Talk now",
+  "agentPrivacy": "Where do my words go?",
+  "agentPrivacyBody": "When you speak, your words go to Google to make the answer. When you write, they go to our AI service. MyLaws does not keep a recording of your voice, and none is saved on this phone. The talk and the case file are gone when you close the app.",
+  "voiceConnecting": "Connecting",
+  "voiceListening": "Listening, go ahead",
+  "voiceThinking": "Thinking",
+  "voiceSearching": "Looking for the law",
+  "voiceSpeaking": "Speaking. You can cut in",
+  "voiceQuiet": "The mic is off",
+  "voiceReconnecting": "The line dropped, connecting again",
+  "voiceSilent": "No sound is coming from the mic",
+  "voiceUnheard": "I did not catch that, please say it again",
+  "voiceWrite": "Write",
+  "voiceMicOff": "Turn mic off",
+  "voiceMicOn": "Turn mic on",
+  "voiceEnd": "End",
+  "voiceHush": "Stop the agent speaking",
+  "voiceApplication": "See the application",
+  "voiceBack": "Back to the talk",
+  "voiceProblemBlocked": "The microphone is not allowed. Allow it to speak, or go on in writing.",
+  "voiceProblemMic": "The microphone did not start. See if another app is using it, or write instead.",
+  "voiceProblemTaken": "The phone needed the sound for something else, so the talk stopped. You can start again.",
+  "voiceProblemLimit": "You have used today's spoken talks. The agent works the same way in writing.",
+  "voiceProblemBusy": "No voice line is free now. The agent works the same way in writing.",
+  "voiceProblemLost": "The line dropped. What was said is kept, and you can start again.",
+  "voiceProblemTime": "The time for this talk is up. Start again to go on from here.",
+  "voiceOpenSettings": "Open settings",
+  "voiceReading": "Sections found: {count}. Reading them",
+  "voiceMinutes": "{count} min left",
+  "@voiceReading": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@voiceMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -22,6 +22,7 @@ Written 2026-12-06 for app version 1.2.0 (versionCode 4).
 
 **Permissions in the merged manifest (`aapt dump permissions`):**
 - `INTERNET` and `ACCESS_NETWORK_STATE`: online answers and sign-in.
+- `RECORD_AUDIO` and `MODIFY_AUDIO_SETTINGS` (from the first version with the spoken agent, not in 1.2.4): speaking with the agent. Asked for only when the person presses "Talk".
 - `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED` and `FOREGROUND_SERVICE`, added by `background_downloader` and WorkManager, which come in through `flutter_edge_ai`. They exist for resumable on-device model downloads.
   - `background_downloader` declares a `dataSync` foreground-service type (`UIDTJobService`).
   - **No model is offered in 1.2.0** (`OnDeviceModels.offered` is null), so these never run for users today.
@@ -90,6 +91,7 @@ Written 2026-12-06 for app version 1.2.0 (versionCode 4).
    - **Data safety form.** Base it on what the code does, and re-check before submitting:
      - Email and display name through Firebase Authentication, when the user signs in.
      - Questions sent to the server for online answers.
+     - Voice, in versions with the spoken agent: the sound goes from the phone to Google (Gemini) to make the answer. MyLaws does not store it. Declare "Voice or sound recordings" as shared for app functionality, optional; check Google's current terms for how long it keeps the data.
      - Account history stored on the server only if the user keeps history on.
      - Account deletion in the app removes the server data.
      - Offline answers stay on the phone.

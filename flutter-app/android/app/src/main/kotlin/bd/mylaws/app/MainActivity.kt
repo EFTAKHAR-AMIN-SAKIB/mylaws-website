@@ -2,6 +2,7 @@ package bd.mylaws.app
 
 import android.app.ActivityManager
 import android.content.Context
+import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.os.Build
 import android.os.StatFs
@@ -10,8 +11,22 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var agentAudio: AgentAudio? = null
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        val granted = grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED
+        if (agentAudio?.onPermission(requestCode, granted) == true) return
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+
+    override fun onDestroy() {
+        agentAudio?.close()
+        super.onDestroy()
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        agentAudio = AgentAudio(this, flutterEngine.dartExecutor.binaryMessenger)
         // Read-only device facts for the on-device model gate (lib/core/services/device_capability.dart).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "bd.mylaws.app/device")
             .setMethodCallHandler { call, result ->

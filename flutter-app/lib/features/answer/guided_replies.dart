@@ -72,7 +72,7 @@ class _GuidedRepliesState extends State<GuidedReplies> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (p.question != null && p.options.isNotEmpty && chosen == null) ...[
+          if (p.question != null && (p.options.isNotEmpty || p.flow == 'clarify') && chosen == null) ...[
             Text(p.question!,
                 style: theme.textTheme.titleSmall
                     ?.copyWith(fontWeight: FontWeight.w600)),

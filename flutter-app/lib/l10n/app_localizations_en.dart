@@ -761,4 +761,379 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get draftDiscardCancel => 'Keep editing';
+
+  @override
+  String get modeLabel => 'How you want help';
+
+  @override
+  String get modeChat => 'Chat';
+
+  @override
+  String get modeAgent => 'Agent';
+
+  @override
+  String get agentTitle => 'Tell me what happened';
+
+  @override
+  String get agentIntro =>
+      'Say it in your own words. I find the law and put your papers and application in order.';
+
+  @override
+  String get agentCaution =>
+      'The agent is not a lawyer and can be wrong. Never say an NID number, PIN or password.';
+
+  @override
+  String get agentHint => 'Or write it here';
+
+  @override
+  String get agentHintNext => 'Write, or press the mic and talk';
+
+  @override
+  String get agentNew => 'Start again';
+
+  @override
+  String get agentSignInTitle => 'Sign in to use the agent';
+
+  @override
+  String get agentSignInBody =>
+      'Without signing in you can still ask in Chat, even with no internet.';
+
+  @override
+  String get agentSignIn => 'Sign in';
+
+  @override
+  String get agentUseChat => 'Go to Chat';
+
+  @override
+  String get agentRetry => 'Try again';
+
+  @override
+  String get agentClose => 'Close';
+
+  @override
+  String get workSearching => 'Looking for the law';
+
+  @override
+  String workFound(String count) {
+    return 'Sections found: $count';
+  }
+
+  @override
+  String get workNotFound => 'No matching section found';
+
+  @override
+  String get workSearchFailed => 'The law search did not work';
+
+  @override
+  String get workThinking => 'Thinking';
+
+  @override
+  String get workReading => 'Reading the sections and writing';
+
+  @override
+  String get workFields => 'Checked what the application needs';
+
+  @override
+  String workApplication(String name) {
+    return 'Application prepared: $name';
+  }
+
+  @override
+  String get workRecheck => 'Checking against the sources and writing again';
+
+  @override
+  String get workRechecked => 'Checked against the sources and written again';
+
+  @override
+  String workFolded(String count) {
+    return 'Written from the law. Sections read: $count';
+  }
+
+  @override
+  String get workFoldedPlain => 'What I did';
+
+  @override
+  String workMoreLaws(String count) {
+    return '$count more';
+  }
+
+  @override
+  String get agentBasis => 'Based on';
+
+  @override
+  String get agentDoubt =>
+      'We could not match these in our law library. Check them before you use them:';
+
+  @override
+  String get agentUrgentDanger =>
+      'If you or anyone else is in danger right now, call 999. Move to a safe place if you can.';
+
+  @override
+  String get agentUrgentSelfHarm =>
+      'I am really sorry you are going through this. If you are thinking of harming yourself, call 999 now, or ask someone you trust to stay with you. You are not alone.';
+
+  @override
+  String agentCall(String number) {
+    return 'Call $number';
+  }
+
+  @override
+  String get agentProblemStopped => 'Stopped.';
+
+  @override
+  String get agentProblemOffline =>
+      'Could not reach the server. Check that you are online and try again. Chat also answers offline.';
+
+  @override
+  String get agentProblemLimit =>
+      'You have reached today’s limit for the agent. Come back tomorrow, or ask in Chat now.';
+
+  @override
+  String get agentProblemBusy =>
+      'Too many tries in a short time. Try again in a minute.';
+
+  @override
+  String get agentProblemSession =>
+      'Your sign-in has expired. Please sign in again.';
+
+  @override
+  String get agentProblemOff =>
+      'The agent is not switched on now. You can ask in Chat.';
+
+  @override
+  String get agentProblemNoAnswer =>
+      'The answer did not come through. Try again in a moment.';
+
+  @override
+  String get caseFile => 'Case file';
+
+  @override
+  String get caseWriting => 'Writing in the file';
+
+  @override
+  String caseCount(String count) {
+    return 'Items written: $count';
+  }
+
+  @override
+  String caseMissing(String count) {
+    return 'Details still needed: $count';
+  }
+
+  @override
+  String get caseReady => 'The application is ready to read';
+
+  @override
+  String get stageStory => 'Your story';
+
+  @override
+  String get stageLaw => 'Law';
+
+  @override
+  String get stagePapers => 'Papers';
+
+  @override
+  String get stageApplication => 'Application';
+
+  @override
+  String get stageDone => 'done';
+
+  @override
+  String get caseSteps => 'What to do next';
+
+  @override
+  String caseOfficial(String title) {
+    return 'The official way: $title';
+  }
+
+  @override
+  String get caseFeeFree => 'free';
+
+  @override
+  String caseFeeTaka(String amount) {
+    return '$amount taka';
+  }
+
+  @override
+  String caseChecked(String date) {
+    return 'Checked on $date. Ask the office before you apply.';
+  }
+
+  @override
+  String get caseDates => 'Dates';
+
+  @override
+  String get casePapers => 'Papers';
+
+  @override
+  String get casePapersHint => 'Tap the ones you have.';
+
+  @override
+  String get casePaperHave => 'have it';
+
+  @override
+  String get casePaperNeed => 'still needed';
+
+  @override
+  String get caseFacts => 'What happened';
+
+  @override
+  String get caseFactsHint => 'Tap a line to correct it.';
+
+  @override
+  String get caseLaws => 'Laws that apply';
+
+  @override
+  String get caseSave => 'Save';
+
+  @override
+  String get caseRemove => 'Remove';
+
+  @override
+  String get caseCopy => 'Copy';
+
+  @override
+  String get caseCopied => 'Copied';
+
+  @override
+  String get caseDelete => 'Delete everything';
+
+  @override
+  String get caseDeleteTitle => 'Delete the talk and the case file?';
+
+  @override
+  String get caseDeleteBody => 'This cannot be undone.';
+
+  @override
+  String get caseKept =>
+      'This talk and file stay only while the app is open. Copy them if you need them later.';
+
+  @override
+  String get caseCopyNote =>
+      'Prepared in a talk with the MyLaws agent. Check every detail before you use it.';
+
+  @override
+  String applicationProgress(String filled, String total) {
+    return '$filled of $total details filled in';
+  }
+
+  @override
+  String get applicationFull =>
+      'All details are in. Read and check it before you submit it.';
+
+  @override
+  String get applicationPut => 'Add';
+
+  @override
+  String get applicationNext => 'Show the next one';
+
+  @override
+  String get applicationPrivate => 'What you write here stays on this phone.';
+
+  @override
+  String get applicationOpen => 'Open and read it';
+
+  @override
+  String homeQuotaTitle(String limit) {
+    return 'You have used today’s $limit questions';
+  }
+
+  @override
+  String get agentTalk => 'Talk now';
+
+  @override
+  String get agentPrivacy => 'Where do my words go?';
+
+  @override
+  String get agentPrivacyBody =>
+      'When you speak, your words go to Google to make the answer. When you write, they go to our AI service. MyLaws does not keep a recording of your voice, and none is saved on this phone. The talk and the case file are gone when you close the app.';
+
+  @override
+  String get voiceConnecting => 'Connecting';
+
+  @override
+  String get voiceListening => 'Listening, go ahead';
+
+  @override
+  String get voiceThinking => 'Thinking';
+
+  @override
+  String get voiceSearching => 'Looking for the law';
+
+  @override
+  String get voiceSpeaking => 'Speaking. You can cut in';
+
+  @override
+  String get voiceQuiet => 'The mic is off';
+
+  @override
+  String get voiceReconnecting => 'The line dropped, connecting again';
+
+  @override
+  String get voiceSilent => 'No sound is coming from the mic';
+
+  @override
+  String get voiceUnheard => 'I did not catch that, please say it again';
+
+  @override
+  String get voiceWrite => 'Write';
+
+  @override
+  String get voiceMicOff => 'Turn mic off';
+
+  @override
+  String get voiceMicOn => 'Turn mic on';
+
+  @override
+  String get voiceEnd => 'End';
+
+  @override
+  String get voiceHush => 'Stop the agent speaking';
+
+  @override
+  String get voiceApplication => 'See the application';
+
+  @override
+  String get voiceBack => 'Back to the talk';
+
+  @override
+  String get voiceProblemBlocked =>
+      'The microphone is not allowed. Allow it to speak, or go on in writing.';
+
+  @override
+  String get voiceProblemMic =>
+      'The microphone did not start. See if another app is using it, or write instead.';
+
+  @override
+  String get voiceProblemTaken =>
+      'The phone needed the sound for something else, so the talk stopped. You can start again.';
+
+  @override
+  String get voiceProblemLimit =>
+      'You have used today\'s spoken talks. The agent works the same way in writing.';
+
+  @override
+  String get voiceProblemBusy =>
+      'No voice line is free now. The agent works the same way in writing.';
+
+  @override
+  String get voiceProblemLost =>
+      'The line dropped. What was said is kept, and you can start again.';
+
+  @override
+  String get voiceProblemTime =>
+      'The time for this talk is up. Start again to go on from here.';
+
+  @override
+  String get voiceOpenSettings => 'Open settings';
+
+  @override
+  String voiceReading(String count) {
+    return 'Sections found: $count. Reading them';
+  }
+
+  @override
+  String voiceMinutes(String count) {
+    return '$count min left';
+  }
 }

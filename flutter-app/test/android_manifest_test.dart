@@ -14,9 +14,18 @@ void main() {
     expect(queries, contains('android:scheme="https"'));
   });
 
-  test('requests no permission beyond network access', () {
+  test('requests only network access, and the microphone for speaking with the agent', () {
     final perms = RegExp(r'uses-permission android:name="([^"]+)"').allMatches(manifest).map((m) => m[1]).toSet();
-    expect(perms.difference({'android.permission.INTERNET', 'android.permission.ACCESS_NETWORK_STATE'}), isEmpty);
+    expect(perms.difference({
+          'android.permission.INTERNET',
+          'android.permission.ACCESS_NETWORK_STATE',
+          'android.permission.RECORD_AUDIO',
+          'android.permission.MODIFY_AUDIO_SETTINGS',
+        }), isEmpty);
+  });
+
+  test('a phone without a microphone can still install the app', () {
+    expect(manifest, contains('android:name="android.hardware.microphone" android:required="false"'));
   });
 
   test('backups stay off (answers can hold sensitive questions)', () {

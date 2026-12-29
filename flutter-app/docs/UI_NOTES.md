@@ -23,3 +23,46 @@ Check every screen (Bangla/English, light/dark, text at 100/130/200 %, 360 dp wi
 Save the same renders as PNG (test renders, not phone screenshots):
 
     flutter test test/screens_layout_test.dart --dart-define=SHOTS=build/screens
+
+## Chat answer and Agent mode (December 2026)
+
+**Chat answer** (`features/answer/answer_card.dart`, `answer_lead.dart`): one text. The server's summary (what to do,
+the right, the consequence) opens it in stronger ink, and the law follows in the same column without a heading or a box.
+Follow-ups, small talk and one-sentence summaries saved by older versions do not lead. A follow-up shows only its own points,
+not the whole case's steps again. When the server needs one more detail (`clarificationQuestions`), its first question is
+shown with its choices; a tap sends the choice back as a confirmed fact.
+
+**Agent mode** (`features/agent/`, `domain/agent/`, `data/remote/agent_service.dart`) uses the website's
+`/api/agent/session`, `/api/agent/law` and `/api/agent/write`. The checks, the case file and the application tools run on the phone.
+
+- A line of live work is added only when that work starts and is ticked only when it ends (`WorkStep`). Never add a
+  step that is not a real event.
+- The domain code is a port of `src/lib/agent/*` and `src/lib/claimNumbers.ts`. `test/fixtures/agent_parity.json` holds both
+  to the same results: `tests/agent_parity.test.ts` (website) and `test/agent_parity_test.dart` (app).
+- The talk is in memory only and is forgotten when the app closes or another person signs in. Values typed into the
+  application are never sent; the agent hears only which detail was filled in.
+- **Speaking** (`voice_stage.dart`, `live_client.dart`, `core/services/agent_audio.dart`, `AgentAudio.kt`): the same live line as
+  the website, over a WebSocket from the phone to Google with a one-talk token from our server. No package was added. The
+  microphone is asked for only at the first "Talk" and comes before the token, so a refusal uses up no talk. Sound is never
+  stored. The phone's voice-call path removes the agent's own voice from the microphone, so the person can cut in.
+- The call screen shows one ring, the last words of both, and three buttons. The ring moves only with real sound or real work.
+  "Write" keeps the call open and shows the written talk. The call ends when the app goes to the background, another page
+  opens, a phone call comes in, or nobody speaks for three minutes.
+- The words of a call (`live_caption.dart`) fade in one by one, start at the left and never move once shown; the sentences
+  already said step back while the agent speaks, and all are in full ink when it is done. A new question lifts the old
+  exchange away. With system animations off the words are simply there.
+- When a request fails without an answer the app says the server could not be reached, not "no internet": it cannot tell
+  the two apart.
+- "Show me the application" opens the case file by itself (`showFile`, `asksToSeeApplication`), whether or not the model does
+  its part; the button stays on the call screen as long as there is an application.
+- Checked on a phone (Android, 29 December 2026): permission, a Bangla talk from the greeting to a filled-in GD application.
+- The rules of the call are a port of `src/components/agent/useAgentCall.ts`: change both.
+- It needs a sign-in and internet. Photographed letters, the PDF for a lawyer and calendar reminders are on the
+  website only.
+
+One real talk with a running server and its language models (uses the server's model quota):
+
+    flutter test test/agent_live_test.dart --dart-define=AGENT_SERVER=http://localhost:3200
+
+Add `--dart-define=AGENT_SPOKEN=<file.wav>` (an English question about unpaid wages, 16 kHz, 16-bit, mono) to hold a spoken
+talk too. It uses one of the day's talks.

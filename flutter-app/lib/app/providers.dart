@@ -275,7 +275,7 @@ class ConversationNotifier extends StateNotifier<ConversationState> {
   }
 
   Future<void> sendNarrative(String userText,
-      {required String language}) async {
+      {required String language, List<Fact> facts = const []}) async {
     if (userText.trim().isEmpty) return;
 
     // No local quota gate: the server owns the daily quota. If it is used up, the server answers 429
@@ -291,6 +291,12 @@ class ConversationNotifier extends StateNotifier<ConversationState> {
     final reqId = 'req_${DateTime.now().millisecondsSinceEpoch}';
     state = state.copyWith(
       messages: [...state.messages, userMsg],
+      // A detail the person just settled replaces what was thought before.
+      facts: [
+        for (final f in state.facts)
+          if (!facts.any((n) => n.fieldId == f.fieldId)) f,
+        ...facts,
+      ],
       isWorking: true,
       activeRequestId: reqId,
       errorMessage: null,
@@ -300,6 +306,8 @@ class ConversationNotifier extends StateNotifier<ConversationState> {
     try {
       final history = state.messages
           .where((m) => m.text.trim().isNotEmpty)
+          // With a prefix on originalMessage the adapter cannot tell that this turn is already in it.
+          .where((m) => facts.isEmpty || !identical(m, userMsg))
           .map((m) => {
                 'role': m.role,
                 'content': m.text.trim(),
@@ -310,7 +318,10 @@ class ConversationNotifier extends StateNotifier<ConversationState> {
       final req = AnswerRequest(
         requestId: reqId,
         caseId: state.caseId,
-        originalMessage: userText.trim(),
+        // The server knows an answer to its own question by these words (src/lib/answerRetrieval.ts).
+        originalMessage: facts.isEmpty
+            ? userText.trim()
+            : '${language == 'en' ? 'Additional confirmed details:' : 'অতিরিক্ত নিশ্চিত তথ্য:'} ${userText.trim()}',
         language: language,
         facts: state.facts,
         conversationHistory: history,

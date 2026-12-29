@@ -167,6 +167,10 @@ class DocumentType {
   /// The form fields in the template's order.
   List<DraftFieldSpec> get fields => _catalog.fieldsOf(name);
 
+  /// The active form fields for [values], in order (hides conditional fields that do not apply).
+  List<DraftFieldSpec> activeFields([Map<String, String> values = const {}]) =>
+      _catalog.activeFieldsOf(name, values);
+
   List<String> get requiredFieldKeys => [
         for (final f in fields)
           if (f.required) f.key,

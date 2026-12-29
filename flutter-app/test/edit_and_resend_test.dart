@@ -8,6 +8,7 @@ import 'package:mylaws/app/providers.dart';
 import 'package:mylaws/core/theme/app_theme.dart';
 import 'package:mylaws/domain/models/answer_request.dart';
 import 'package:mylaws/domain/models/answer_response.dart';
+import 'package:mylaws/domain/models/fact.dart';
 import 'package:mylaws/domain/repositories/answer_repository.dart';
 import 'package:mylaws/domain/repositories/quota_repository.dart';
 import 'package:mylaws/features/conversation/user_bubble.dart';
@@ -71,6 +72,24 @@ void main() {
     final last = answers.requests.last;
     expect(last.originalMessage, 'first question, corrected');
     expect(last.conversationHistory.map((t) => t['content']), ['first question, corrected']);
+  });
+
+  test('an answer to the server\'s question goes back as a fact, once, and the bubble shows only the choice', () async {
+    final answers = _Answers();
+    final n = ConversationNotifier(answers, _Quota());
+    await n.sendNarrative('beton dey na', language: 'bn');
+    const place = Fact(fieldId: 'workplace', value: 'private', status: FactStatus.userConfirmed, provenance: 'clarification_response');
+    await n.sendNarrative('বেসরকারি প্রতিষ্ঠান', language: 'bn', facts: [place]);
+    final last = answers.requests.last;
+    expect(last.originalMessage, 'অতিরিক্ত নিশ্চিত তথ্য: বেসরকারি প্রতিষ্ঠান');
+    expect(last.facts.map((f) => f.value), ['private']);
+    expect(last.conversationHistory.map((t) => t['content']), ['beton dey na', 'answer to beton dey na']);
+    expect(n.state.messages[2].text, 'বেসরকারি প্রতিষ্ঠান');
+    // Changing one's mind replaces the fact.
+    await n.sendNarrative('ইপিজেড', language: 'bn', facts: [
+      const Fact(fieldId: 'workplace', value: 'epz', status: FactStatus.userConfirmed, provenance: 'clarification_response')
+    ]);
+    expect(answers.requests.last.facts.map((f) => f.value), ['epz']);
   });
 
   test('a reply that arrives after Stop or an edit is not added to the thread', () async {

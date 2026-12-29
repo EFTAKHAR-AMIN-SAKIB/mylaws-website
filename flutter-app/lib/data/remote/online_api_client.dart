@@ -105,8 +105,8 @@ class OnlineApiClient {
 
   static AppFailure _offline() => const AppFailure.network(
         code: 'offline',
-        messageBn: 'ইন্টারনেট সংযোগ নেই। অফলাইন আইন ভাণ্ডার থেকে উত্তর দেখানো হচ্ছে।',
-        messageEn: 'No internet connection. Showing an answer from the offline law pack.',
+        messageBn: 'সার্ভারে পৌঁছানো যাচ্ছে না। অফলাইন আইন ভাণ্ডার থেকে উত্তর দেখানো হচ্ছে।',
+        messageEn: 'Could not reach the server. Showing an answer from the offline law pack.',
       );
 
   /// Exposed for tests: maps a raw response to data or a typed, bilingual failure.
@@ -143,6 +143,8 @@ class OnlineApiClient {
     }
     if (statusCode == 429) {
       throw RateLimitFailure(
+        // The agent's daily limits are not "wait a minute": keep their name, so the screen can say which it is.
+        code: error != null && error.startsWith('agent_') ? error : 'RATE_LIMITED',
         messageBn: bn ?? 'অল্প সময়ে অনেক প্রশ্ন পাঠানো হয়েছে। এক মিনিট পর আবার চেষ্টা করুন।',
         messageEn: en ?? (error ?? 'Too many requests. Please wait a minute and try again.'),
       );

@@ -87,7 +87,7 @@ class DraftFactExtractor {
     return '';
   }
 
-  static Map<String, String> _extractFrom(String t, bool correction) {
+  static Map<String, String> _extractFrom(String t, bool correction, bool isGd) {
     final f = <String, String>{};
 
     f['name'] = _first(t, [
@@ -95,11 +95,33 @@ class DraftFactExtractor {
       _re(r'\bmy name is\s+(\S+(?:\s+\S+){0,3})', ci: true),
     ], (m) => _cut(m.group(1)!, 4));
 
+    if (!correction) {
+      f['fatherOrHusbandName'] = _first(t, [
+        _re(r'(?:পিতার নাম|বাবার নাম|স্বামীর নাম|পিতা\s*[:：]|স্বামী\s*[:：])\s*(?:হলো|হল|:)?\s+(\S+(?:\s+\S+){0,3})'),
+        _re(r"\b(?:father'?s?|husband'?s?)\s+name\s*(?:is|:)?\s+(\S+(?:\s+\S+){0,3})", ci: true),
+      ], (m) => _cut(m.group(1)!, 4));
+      f['motherName'] = _first(t, [
+        _re(r'(?:মাতার নাম|মায়ের নাম|মাতা\s*[:：])\s*(?:হলো|হল|:)?\s+(\S+(?:\s+\S+){0,3})'),
+        _re(r"\bmother'?s?\s+name\s*(?:is|:)?\s+(\S+(?:\s+\S+){0,3})", ci: true),
+      ], (m) => _cut(m.group(1)!, 4));
+      f['permanentAddress'] = _first(t, [
+        _re(r'(?:স্থায়ী ঠিকানা|স্থায়ী ঠিকানা|permanent address)\s*[:：]\s*([^\n।]+)', ci: true),
+      ], (m) {
+        final v = m.group(1)!.replaceAll(RegExp(r'[,\s]+$'), '');
+        return v.length > 120 ? v.substring(0, 120) : v;
+      });
+      final nidRaw = _re(
+              r'(?:এনআইডি|জাতীয় পরিচয়\s*পত্র|জাতীয় পরিচয়\s*পত্র|NID)\s*(?:নং|নম্বর|no\.?|number)?\s*[:：]?\s*(\d{10}|\d{13}|\d{17})(?!\d)',
+              ci: true)
+          .firstMatch(t);
+      if (nidRaw != null) f['nidNumber'] = nidRaw.group(1)!;
+    }
+
     final phone = RegExp(r'(?<!\d)(?:\+?88[- ]?)?(01[3-9]\d{2}[- ]?\d{6})(?!\d)').firstMatch(t);
     if (phone != null) f['contact'] = phone.group(1)!.replaceAll(RegExp(r'[- ]'), '');
 
     f['address'] = _first(t, [
-      _re(r'(?:ঠিকানা|address)\s*[:：]\s*([^\n।]+)', ci: true),
+      _re(r'(?:বর্তমান ঠিকানা|ঠিকানা|address)\s*[:：]\s*([^\n।]+)', ci: true),
       _re(r'\bI live (?:in|at)\s+([^.\n]+)', ci: true),
       _re(r'আমার বাসা\s+([^।\n]+?)(?:\s*তে|\s*য়)?\s*(?:।|$|\n)'),
     ], (m) {
@@ -120,7 +142,12 @@ class DraftFactExtractor {
       final w = district.group(1)!;
       place.add(_latin(w) ? '$w District' : '$w জেলা');
     }
-    if (place.isNotEmpty) f['place'] = place.join(', ');
+    if (place.isNotEmpty) {
+      f['place'] = place.join(', ');
+      if (isGd && thana != null && !_isStop(thana.group(1)!)) {
+        f['recipient'] = 'ভারপ্রাপ্ত কর্মকর্তা (OC), ${place.join(', ')}';
+      }
+    }
 
     if (!correction) {
       f['date'] = _first(t, [
@@ -128,6 +155,80 @@ class DraftFactExtractor {
         _re('(?<!\\d)(\\d{1,2}\\s+(?:$_months),?\\s+(?:19|20)\\d{2})(?!\\d)', ci: true),
         _re('((?:$_months)\\s+\\d{1,2},?\\s+(?:19|20)\\d{2})(?!\\d)', ci: true),
       ], (m) => m.group(1)!);
+      f['incidentTime'] = _first(t, [
+        _re(r'((?:সকাল|দুপুর|বিকাল|বিকেল|সন্ধ্যা|রাত|ভোর)\s*\d{1,2}(?::\d{2})?\s*(?:টা|টার|ঘটিকা)?)'),
+        RegExp(r'\b(\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.))\b', caseSensitive: false),
+      ], (m) => m.group(1)!.trim());
+    }
+
+    if (isGd) {
+      final imeiRe = _re(r'(?:imei|আইএমইআই)\s*[12১২]?\s*(?:নং|নম্বর|no\.?|number|#)?\s*[:：-]?\s*(\d{14,16})(?!\d)', ci: true);
+      final imeis = <String>[];
+      for (final m in imeiRe.allMatches(t)) {
+        final val = m.group(1)!;
+        if (!imeis.contains(val)) imeis.add(val);
+      }
+      if (imeis.isNotEmpty) f['phoneImei1'] = imeis[0];
+      if (imeis.length > 1) f['phoneImei2'] = imeis[1];
+
+      final brandModel = RegExp(
+        r'\b((?:Samsung|iPhone|Apple|Xiaomi|Redmi|Poco|Oppo|Vivo|Realme|OnePlus|Huawei|Honor|Nokia|Motorola|Walton|Symphony|Tecno|Infinix|Itel|Google\s+Pixel|Sony|Asus|Lenovo)(?:\s+[A-Za-z0-9+_-]+){0,3})',
+        caseSensitive: false,
+      ).firstMatch(t);
+      if (brandModel != null) {
+        f['phoneBrandModel'] = brandModel
+            .group(1)!
+            .replaceAll(_re(r'\s+(?:phone|mobile|handset|set|ফোন|মোবাইল|সেট).*$', ci: true), '')
+            .trim();
+      }
+
+      final colorMatch = _re(r'(?:রঙ|রং|color|colour)\s*[:：]?\s*([^\s,।]+(?:\s+[^\s,।]+)?)', ci: true).firstMatch(t);
+      if (colorMatch != null && !_isStop(colorMatch.group(1)!.toLowerCase())) {
+        f['phoneColor'] = colorMatch.group(1)!.trim();
+      }
+
+      final lostCue = _re(r'হারিয়ে|হারানো|হারায়ে|খুঁজে পাচ্ছি না|\b(?:lost|missing\s+(?:my|the)|misplaced|hariye\w*|harano)\b', ci: true).hasMatch(t);
+      final missingPersonCue = _re(r'নিখোঁজ|খুঁজে পাওয়া যাচ্ছে না|বাসা থেকে বের হয়ে|\b(?:missing\s+(?:person|child|son|daughter|brother|sister|husband|wife|father|mother)|nikhoj)\b', ci: true).hasMatch(t);
+      final threatCue = _re(r'হুমকি|ভয় দেখ|হয়রানি|ব্ল্যাকমেইল|নিরাপত্তাহীন|\b(?:threat\w*|intimidat\w*|harass\w*|blackmail\w*|humki)\b', ci: true).hasMatch(t);
+      final foundCue = _re(r'কুড়িয়ে পেয়েছি|পেয়েছি|প্রাপ্তি|\b(?:found\s+(?:a|an|this|someone))\b', ci: true).hasMatch(t);
+      final mobileCue = _re(r'মোবাইল|স্মার্টফোন|হ্যান্ডসেট|ফোন|\b(?:mobile|phone|smartphone|handset|iphone)\b', ci: true).hasMatch(t) ||
+          (f['phoneImei1']?.isNotEmpty ?? false) ||
+          (f['phoneBrandModel']?.isNotEmpty ?? false);
+      final docCue = _re(r'এনআইডি|জাতীয় পরিচয়\s*পত্র|পাসপোর্ট|সার্টিফিকেট|সনদ|ড্রাইভিং লাইসেন্স|লাইসেন্স|চেক বই|ব্যাংক কার্ড|এটিএম|\b(?:nid|passport|certificate|driving\s+licen[cs]e|bank\s+card|cheque\s+book)\b', ci: true).hasMatch(t);
+
+      if (missingPersonCue) {
+        f['gdKind'] = 'missing_person';
+      } else if (threatCue && !lostCue) {
+        f['gdKind'] = 'threat';
+        final threatPhone = _re(r'(?:নম্বর|number|num)\s*[:：]?\s*(\+?88[- ]?)?(01[3-9]\d{2}[- ]?\d{6})\s*(?:থেকে|from)?', ci: true).firstMatch(t);
+        if (threatPhone != null) f['threatChannel'] = threatPhone.group(2)!.replaceAll(RegExp(r'[- ]'), '');
+      } else if (foundCue && !lostCue) {
+        f['gdKind'] = 'found';
+      } else if (lostCue || (f['phoneImei1']?.isNotEmpty ?? false)) {
+        if (mobileCue) {
+          f['gdKind'] = 'lost_mobile';
+        } else if (docCue) {
+          f['gdKind'] = 'lost_document';
+          if (_re(r'এনআইডি|জাতীয় পরিচয়\s*পত্র|\bnid\b', ci: true).hasMatch(t)) {
+            f['lostDocType'] = 'nid';
+            if ((f['nidNumber'] ?? '').isNotEmpty) f['lostDocNumber'] = f['nidNumber']!;
+          } else if (_re(r'পাসপোর্ট|\bpassport\b', ci: true).hasMatch(t)) {
+            f['lostDocType'] = 'passport';
+            final pp = _re(r'(?:পাসপোর্ট|passport)\s*(?:নং|নম্বর|no\.?|number)?\s*[:：]?\s*([A-Z]{1,2}\d{6,9})', ci: true).firstMatch(t);
+            if (pp != null) f['lostDocNumber'] = pp.group(1)!;
+          } else if (_re(r'সার্টিফিকেট|সনদ|\bcertificate\b', ci: true).hasMatch(t)) {
+            f['lostDocType'] = 'certificate';
+          } else if (_re(r'ড্রাইভিং লাইসেন্স|লাইসেন্স|\blicen[cs]e\b', ci: true).hasMatch(t)) {
+            f['lostDocType'] = 'driving_license';
+          } else if (_re(r'ব্যাংক কার্ড|চেক বই|এটিএম|\b(?:bank\s+card|cheque\s+book)\b', ci: true).hasMatch(t)) {
+            f['lostDocType'] = 'bank_card';
+          } else {
+            f['lostDocType'] = 'other_doc';
+          }
+        } else {
+          f['gdKind'] = 'lost';
+        }
+      }
     }
 
     f['respondent'] = _first(t, [
@@ -220,10 +321,11 @@ class DraftFactExtractor {
   /// (a citizen correcting a number); a field none of them carries is absent from the map.
   static Map<String, String> extract(List<String> userMessages, [DocumentType? type]) {
     final correction = type != null && _correctionTypes.contains(type);
+    final isGd = type == DocumentType.gd;
     final out = <String, String>{};
     for (final msg in userMessages.reversed) {
       if (msg.trim().isEmpty) continue;
-      _extractFrom(_norm(msg), correction).forEach((k, v) => out.putIfAbsent(k, () => v));
+      _extractFrom(_norm(msg), correction, isGd).forEach((k, v) => out.putIfAbsent(k, () => v));
     }
     return out;
   }

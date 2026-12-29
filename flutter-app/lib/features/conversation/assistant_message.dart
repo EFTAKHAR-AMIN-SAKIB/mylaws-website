@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../data/remote/answer_regenerator.dart';
+import '../../domain/models/fact.dart';
+import '../../domain/models/guided_prompt.dart';
 import '../../core/widgets/superseded_banner.dart';
 import '../../core/widgets/typewriter_text.dart';
 import '../answer/answer_card.dart';
@@ -13,6 +15,9 @@ class AssistantMessage extends ConsumerWidget {
   final ValueChanged<String>? onChecklistToggled;
   final VoidCallback? onPrepareDraft;
   final ValueChanged<String>? onQuickReply;
+
+  /// The answer to a question the server asked: the words, and the detail they settle.
+  final void Function(String text, Fact fact)? onClarify;
 
   /// The citizen's message this answers, and the turns before it: sent when the answer is shown in
   /// the other language, as the website does.
@@ -26,6 +31,7 @@ class AssistantMessage extends ConsumerWidget {
     this.onChecklistToggled,
     this.onPrepareDraft,
     this.onQuickReply,
+    this.onClarify,
     this.question,
     this.history = const [],
   });
@@ -56,8 +62,24 @@ class AssistantMessage extends ConsumerWidget {
                   history: history,
                 ),
       );
-      final guided = response.guided;
-      final send = onQuickReply;
+      final asked = response.guided == null ? response.clarificationQuestions.firstOrNull : null;
+      final guided = response.guided ?? GuidedPrompt.clarifying(asked, isBangla: isBangla);
+      final clarify = onClarify;
+      final send = asked == null
+          ? onQuickReply
+          : clarify == null
+              ? null
+              : (String text) {
+                  final option =
+                      asked.options.where((o) => o.labelBn == text || o.labelEn == text).firstOrNull;
+                  clarify(
+                      text,
+                      Fact(
+                          fieldId: asked.fieldId,
+                          value: option?.value ?? text,
+                          status: FactStatus.userConfirmed,
+                          provenance: 'clarification_response'));
+                };
       if (guided != null && send != null) {
         content = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

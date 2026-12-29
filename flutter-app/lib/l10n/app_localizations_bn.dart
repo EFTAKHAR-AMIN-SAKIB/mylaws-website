@@ -760,4 +760,378 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get draftDiscardCancel => 'সম্পাদনা চালিয়ে যান';
+
+  @override
+  String get modeLabel => 'কীভাবে সাহায্য চান';
+
+  @override
+  String get modeChat => 'চ্যাট';
+
+  @override
+  String get modeAgent => 'এজেন্ট';
+
+  @override
+  String get agentTitle => 'বলুন, কী হয়েছে?';
+
+  @override
+  String get agentIntro =>
+      'নিজের ভাষায় বলুন। আইন খুঁজে দেব, কাগজ আর দরখাস্ত গুছিয়ে দেব।';
+
+  @override
+  String get agentCaution =>
+      'এজেন্ট উকিল নয়, ভুল হতে পারে। NID নম্বর, PIN বা পাসওয়ার্ড বলবেন না।';
+
+  @override
+  String get agentHint => 'অথবা এখানে লিখুন';
+
+  @override
+  String get agentHintNext => 'লিখুন, বা মাইকে চাপ দিয়ে বলুন';
+
+  @override
+  String get agentNew => 'নতুন করে শুরু করুন';
+
+  @override
+  String get agentSignInTitle => 'এজেন্ট ব্যবহার করতে লগইন করুন';
+
+  @override
+  String get agentSignInBody =>
+      'লগইন ছাড়াও চ্যাটে প্রশ্ন করতে পারবেন, ইন্টারনেট না থাকলেও।';
+
+  @override
+  String get agentSignIn => 'লগইন করুন';
+
+  @override
+  String get agentUseChat => 'চ্যাটে যান';
+
+  @override
+  String get agentRetry => 'আবার চেষ্টা করুন';
+
+  @override
+  String get agentClose => 'বন্ধ করুন';
+
+  @override
+  String get workSearching => 'আইন খুঁজছি';
+
+  @override
+  String workFound(String count) {
+    return '$countটি ধারা পেয়েছি';
+  }
+
+  @override
+  String get workNotFound => 'মিলে যায় এমন ধারা পাইনি';
+
+  @override
+  String get workSearchFailed => 'আইন খোঁজা যায়নি';
+
+  @override
+  String get workThinking => 'একটু ভাবছি';
+
+  @override
+  String get workReading => 'ধারাগুলো পড়ে উত্তর লিখছি';
+
+  @override
+  String get workFields => 'দরখাস্তে কী কী লাগবে দেখেছি';
+
+  @override
+  String workApplication(String name) {
+    return 'দরখাস্ত সাজিয়েছি: $name';
+  }
+
+  @override
+  String get workRecheck => 'উৎসের সাথে মিলিয়ে আবার লিখছি';
+
+  @override
+  String get workRechecked => 'উৎসের সাথে মিলিয়ে আবার লিখেছি';
+
+  @override
+  String workFolded(String count) {
+    return '$countটি ধারা পড়ে লেখা';
+  }
+
+  @override
+  String get workFoldedPlain => 'কী কী করেছি';
+
+  @override
+  String workMoreLaws(String count) {
+    return 'আরও $countটি';
+  }
+
+  @override
+  String get agentBasis => 'যে আইনের ভিত্তিতে';
+
+  @override
+  String get agentDoubt =>
+      'এগুলো আমাদের আইনের তালিকায় মেলাতে পারিনি। ব্যবহার করার আগে যাচাই করুন:';
+
+  @override
+  String get agentUrgentDanger =>
+      'আপনি বা অন্য কেউ এই মুহূর্তে বিপদে থাকলে এখনই 999 নম্বরে ফোন করুন। সম্ভব হলে নিরাপদ জায়গায় সরে যান।';
+
+  @override
+  String get agentUrgentSelfHarm =>
+      'আপনি যা বলছেন তা শুনে খুব খারাপ লাগছে। নিজের ক্ষতি করার কথা ভাবলে এখনই 999 নম্বরে ফোন করুন, অথবা কাছের কোনো বিশ্বস্ত মানুষকে পাশে থাকতে বলুন। আপনি একা নন।';
+
+  @override
+  String agentCall(String number) {
+    return '$number নম্বরে ফোন করুন';
+  }
+
+  @override
+  String get agentProblemStopped => 'থামিয়ে দেওয়া হয়েছে।';
+
+  @override
+  String get agentProblemOffline =>
+      'সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট চালু আছে কি না দেখে আবার চেষ্টা করুন। চ্যাট অফলাইনেও উত্তর দেয়।';
+
+  @override
+  String get agentProblemLimit =>
+      'আজ এজেন্টের সীমা শেষ। কাল আবার পারবেন, আর এখন চ্যাটে প্রশ্ন করতে পারেন।';
+
+  @override
+  String get agentProblemBusy =>
+      'খুব তাড়াতাড়ি কয়েকবার চেষ্টা হয়েছে। এক মিনিট পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get agentProblemSession => 'আপনার লগইনের মেয়াদ শেষ। আবার লগইন করুন।';
+
+  @override
+  String get agentProblemOff =>
+      'এজেন্ট এখন চালু নেই। চ্যাটে প্রশ্ন করতে পারেন।';
+
+  @override
+  String get agentProblemNoAnswer =>
+      'উত্তরটা আনতে পারিনি। একটু পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get caseFile => 'কেস ফাইল';
+
+  @override
+  String get caseWriting => 'ফাইলে লিখছি';
+
+  @override
+  String caseCount(String count) {
+    return '$countটি বিষয় লেখা হয়েছে';
+  }
+
+  @override
+  String caseMissing(String count) {
+    return 'দরখাস্তে আর $countটি তথ্য বাকি';
+  }
+
+  @override
+  String get caseReady => 'দরখাস্ত পড়ে দেখার জন্য তৈরি';
+
+  @override
+  String get stageStory => 'কী হয়েছে';
+
+  @override
+  String get stageLaw => 'আইন';
+
+  @override
+  String get stagePapers => 'কাগজ';
+
+  @override
+  String get stageApplication => 'দরখাস্ত';
+
+  @override
+  String get stageDone => 'হয়েছে';
+
+  @override
+  String get caseSteps => 'এরপর যা করবেন';
+
+  @override
+  String caseOfficial(String title) {
+    return 'সরকারি নিয়ম: $title';
+  }
+
+  @override
+  String get caseFeeFree => 'ফি নেই';
+
+  @override
+  String caseFeeTaka(String amount) {
+    return '$amount টাকা';
+  }
+
+  @override
+  String caseChecked(String date) {
+    return '$date তারিখে মেলানো। জমা দেওয়ার আগে অফিসে জেনে নিন।';
+  }
+
+  @override
+  String get caseDates => 'তারিখ';
+
+  @override
+  String get casePapers => 'কাগজপত্র';
+
+  @override
+  String get casePapersHint => 'যেটা আপনার কাছে আছে, তাতে চাপ দিন।';
+
+  @override
+  String get casePaperHave => 'আছে';
+
+  @override
+  String get casePaperNeed => 'লাগবে';
+
+  @override
+  String get caseFacts => 'যা হয়েছে';
+
+  @override
+  String get caseFactsHint => 'কিছু ভুল থাকলে চাপ দিয়ে ঠিক করুন।';
+
+  @override
+  String get caseLaws => 'যে আইন কাজে লাগবে';
+
+  @override
+  String get caseSave => 'ঠিক আছে';
+
+  @override
+  String get caseRemove => 'মুছুন';
+
+  @override
+  String get caseCopy => 'কপি করুন';
+
+  @override
+  String get caseCopied => 'কপি হয়েছে';
+
+  @override
+  String get caseDelete => 'সব মুছে ফেলুন';
+
+  @override
+  String get caseDeleteTitle => 'কথা ও কেস ফাইল মুছে ফেলবেন?';
+
+  @override
+  String get caseDeleteBody => 'মুছে ফেললে আর ফেরত আনা যাবে না।';
+
+  @override
+  String get caseKept =>
+      'এই কথা ও ফাইল শুধু অ্যাপ খোলা থাকা পর্যন্ত থাকে। দরকার হলে কপি করে রাখুন।';
+
+  @override
+  String get caseCopyNote =>
+      'MyLaws এজেন্টের সাথে কথা বলে তৈরি। ব্যবহারের আগে সব তথ্য মিলিয়ে নিন।';
+
+  @override
+  String applicationProgress(String filled, String total) {
+    return '$totalটার মধ্যে $filledটা তথ্য বসেছে';
+  }
+
+  @override
+  String get applicationFull =>
+      'সব তথ্য বসেছে। জমা দেওয়ার আগে পড়ে মিলিয়ে নিন।';
+
+  @override
+  String get applicationPut => 'বসান';
+
+  @override
+  String get applicationNext => 'পরেরটা দেখুন';
+
+  @override
+  String get applicationPrivate => 'এখানে যা লিখবেন, তা এই ফোনেই থাকে।';
+
+  @override
+  String get applicationOpen => 'দরখাস্ত খুলে পড়ুন';
+
+  @override
+  String homeQuotaTitle(String limit) {
+    return 'আজকের $limitটি প্রশ্নের সীমা শেষ';
+  }
+
+  @override
+  String get agentTalk => 'কথা বলুন';
+
+  @override
+  String get agentPrivacy => 'আমার কথা কোথায় যায়?';
+
+  @override
+  String get agentPrivacyBody =>
+      'মুখে বললে আপনার কথা উত্তর তৈরির জন্য Google-এ যায়। লিখলে লেখা যায় আমাদের AI সেবায়। আপনার গলার রেকর্ড MyLaws রাখে না, ফোনেও জমা হয় না। কথা আর কেস ফাইল অ্যাপ বন্ধ করলে মুছে যায়।';
+
+  @override
+  String get voiceConnecting => 'লাইন জুড়ছি';
+
+  @override
+  String get voiceListening => 'শুনছি, বলুন';
+
+  @override
+  String get voiceThinking => 'একটু ভাবছি';
+
+  @override
+  String get voiceSearching => 'আইন খুঁজছি';
+
+  @override
+  String get voiceSpeaking => 'বলছি। মাঝখানেও বলতে পারেন';
+
+  @override
+  String get voiceQuiet => 'মাইক বন্ধ';
+
+  @override
+  String get voiceReconnecting => 'লাইন কেটে গেছে, আবার জুড়ছি';
+
+  @override
+  String get voiceSilent => 'মাইকে কোনো শব্দ আসছে না';
+
+  @override
+  String get voiceUnheard => 'কথাটা বুঝতে পারিনি, আরেকবার বলুন';
+
+  @override
+  String get voiceWrite => 'লিখুন';
+
+  @override
+  String get voiceMicOff => 'মাইক বন্ধ করুন';
+
+  @override
+  String get voiceMicOn => 'মাইক চালু করুন';
+
+  @override
+  String get voiceEnd => 'শেষ করুন';
+
+  @override
+  String get voiceHush => 'এজেন্টকে থামান';
+
+  @override
+  String get voiceApplication => 'দরখাস্ত দেখুন';
+
+  @override
+  String get voiceBack => 'কথায় ফিরুন';
+
+  @override
+  String get voiceProblemBlocked =>
+      'মাইকের অনুমতি পাওয়া যায়নি। অনুমতি দিলে মুখে বলতে পারবেন, না হলে লিখেও চলবে।';
+
+  @override
+  String get voiceProblemMic =>
+      'মাইক চালু করা গেল না। অন্য কোনো অ্যাপ মাইক ব্যবহার করছে কি না দেখুন, বা লিখে বলুন।';
+
+  @override
+  String get voiceProblemTaken =>
+      'ফোনের অন্য কাজে শব্দ লেগেছে, তাই কথা থেমে গেছে। আবার শুরু করতে পারেন।';
+
+  @override
+  String get voiceProblemLimit =>
+      'আজ মুখে কথা বলার সীমা শেষ। লিখে বললে এজেন্ট একইভাবে কাজ করবে।';
+
+  @override
+  String get voiceProblemBusy =>
+      'কথা বলার লাইন এখন পাওয়া যাচ্ছে না। লিখে বললে এজেন্ট একইভাবে কাজ করবে।';
+
+  @override
+  String get voiceProblemLost =>
+      'লাইন কেটে গেছে। আগের কথা রাখা আছে, আবার শুরু করতে পারেন।';
+
+  @override
+  String get voiceProblemTime =>
+      'এই কথার সময় শেষ। আবার শুরু করলে এখান থেকেই চলবে।';
+
+  @override
+  String get voiceOpenSettings => 'সেটিংস খুলুন';
+
+  @override
+  String voiceReading(String count) {
+    return '$countটি ধারা পেয়েছি, পড়ে দেখছি';
+  }
+
+  @override
+  String voiceMinutes(String count) {
+    return 'আর $count মিনিট';
+  }
 }

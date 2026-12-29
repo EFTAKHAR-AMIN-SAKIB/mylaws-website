@@ -129,7 +129,15 @@ class WebAnswerAdapter {
       clarificationQuestions:
           _list(j['clarificationQuestions'], (m) => ClarificationQuestion.fromJson(m)),
       userFacts: _list(j['userFacts'], (m) => Fact.fromJson(m)),
-      checklist: isConversational ? const [] : _list(j['checklist'], (m) => ChecklistStep.fromJson(m)),
+      // A follow-up is one short reply with its own points; the whole case's steps were shown before.
+      checklist: isConversational
+          ? const []
+          : followUp != null
+              ? [
+                  for (final (i, p) in _strings(followUp['keyPoints']).indexed)
+                    ChecklistStep(id: 'point-${i + 1}', text: p)
+                ]
+              : _list(j['checklist'], (m) => ChecklistStep.fromJson(m)),
       explanation: explanation,
       limitations: _strings(j['limitations']),
       sourcePackVersion: j['sourcePackVersion'] as String? ?? '',

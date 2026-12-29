@@ -513,9 +513,9 @@ void main() {
 
   group('draft templates from the pack', () {
     /// The bundled templates with one correction and one new template, as a later pack would carry them.
-    String corrected({String version = '3.1.0', bool dropGd = false}) {
+    String corrected({String? version, bool dropGd = false}) {
       final j = jsonDecode(draftTemplatesJson) as Map<String, dynamic>;
-      j['templatesVersion'] = version;
+      j['templatesVersion'] = version ?? DraftTemplateCatalog.bundled.templatesVersion;
       final templates = (j['templates'] as List).cast<Map<String, dynamic>>();
       final gd = templates.firstWhere((t) => t['id'] == 'gd');
       gd['titleBn'] = 'সংশোধিত জিডি শিরোনাম';
@@ -548,7 +548,7 @@ void main() {
       final withTemplates = Map.of(newer('T', day: 10))..['drafts/templates.json'] = corrected();
       server.publish(await buildPack(keys, version: '2026.12.10.0900', files: withTemplates));
       await updater.install((await updater.check(force: true)).manifest!);
-      expect(DraftDocument.templatesVersion, '3.1.0');
+      expect(DraftDocument.templatesVersion, DraftTemplateCatalog.bundled.templatesVersion);
       expect(DocumentType.gd.titleBn, 'সংশোধিত জিডি শিরোনাম');
       final added = DocumentType.fromString('tenant_notice');
       expect(added.name, 'tenant_notice');

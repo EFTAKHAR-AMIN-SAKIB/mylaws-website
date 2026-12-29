@@ -60,4 +60,34 @@ void main() {
     final f = DraftFactExtractor.extract(['আমার নম্বর 01711111111', 'ভুল হয়েছে, আমার মোবাইল 01822222222']);
     expect(f['contact'], '01822222222');
   });
+
+  test('extracts GD lost mobile details, IMEI 1/2, father name, time and Thana recipient', () {
+    final f = DraftFactExtractor.extract([
+      'আমার নাম রহিম উদ্দিন, পিতার নাম করিম উদ্দিন। আমার Samsung Galaxy A54 ফোন মিরপুর থানা, ঢাকা জেলা এলাকায় হারিয়ে গেছে। সকাল ১০:৩০ দিকে। IMEI 1: 356938035643809, IMEI 2: 356938035643817।',
+    ], DocumentType.gd);
+    expect(f['gdKind'], 'lost_mobile');
+    expect(f['name'], 'রহিম উদ্দিন');
+    expect(f['fatherOrHusbandName'], 'করিম উদ্দিন');
+    expect(f['phoneBrandModel'], 'Samsung Galaxy A54');
+    expect(f['phoneImei1'], '356938035643809');
+    expect(f['phoneImei2'], '356938035643817');
+    expect(f['incidentTime'], 'সকাল 10:30');
+    expect(f['place'], 'মিরপুর থানা, ঢাকা জেলা');
+    expect(f['recipient'], 'ভারপ্রাপ্ত কর্মকর্তা (OC), মিরপুর থানা, ঢাকা জেলা');
+  });
+
+  test('classifies GD lost NID, missing person and threat accurately', () {
+    final nid = DraftFactExtractor.extract(['আমার এনআইডি নম্বর ১২৩৪৫৬৭৮৯০ হারিয়ে গেছে।'], DocumentType.gd);
+    expect(nid['gdKind'], 'lost_document');
+    expect(nid['lostDocType'], 'nid');
+    expect(nid['lostDocNumber'], '1234567890');
+    expect(nid['nidNumber'], '1234567890');
+
+    final missing = DraftFactExtractor.extract(['আমার ছোট ভাই নিখোঁজ হয়ে গেছে।'], DocumentType.gd);
+    expect(missing['gdKind'], 'missing_person');
+
+    final threat = DraftFactExtractor.extract(['অপরিচিত নম্বর 01912345678 থেকে আমাকে হুমকি দিচ্ছে।'], DocumentType.gd);
+    expect(threat['gdKind'], 'threat');
+    expect(threat['threatChannel'], '01912345678');
+  });
 }
