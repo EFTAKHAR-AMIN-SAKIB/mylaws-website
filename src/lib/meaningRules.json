@@ -648,6 +648,35 @@
       ]
     },
     {
+      "id": "unsent_order",
+      "patterns": [
+        "অর্ডার",
+        "ডেলিভারি",
+        "পণ্য",
+        "পার্সেল",
+        "\\border(?:ed)?\\b",
+        "\\bdeliver",
+        "\\bparcel\\b"
+      ],
+      "allow": [
+        "consumer-",
+        "consumer-76-reward-",
+        "ecommerce-",
+        "food-safety-",
+        "bsti-",
+        "drugs-control-",
+        "drugs-2023-",
+        "essential-commodities-",
+        "food-hoard-",
+        "mobile-court-",
+        "penal-",
+        "contract-",
+        "tobacco-",
+        "clinic-",
+        "bmdc-"
+      ]
+    },
+    {
       "id": "consumer",
       "patterns": [
         "দোকান",
@@ -1581,6 +1610,15 @@
     "প্রতিপক্ষ",
     "প্রতারক",
     "দখলকারী",
+    "দখলদার",
+    "হুমকিদাতা",
+    "ব্ল্যাকমেইলকারী",
+    "ব্ল্যাকমেলকারী",
+    "চাঁদাবাজ",
+    "হামলাকারী",
+    "আক্রমণকারী",
+    "নির্যাতনকারী",
+    "প্রাক্তন",
     "বাড়িওয়ালা",
     "ছেলে",
     "সন্তান",
@@ -1589,7 +1627,7 @@
     "অপরাধীর",
     "দায়ী"
   ],
-  "thirdPartyEn": "\\bseller\\b|\\bshop(?:keeper)?\\b|\\bemployer\\b|\\bowner\\b|\\boffender\\b|\\baccused\\b|\\bhusband\\b|\\bwife\\b|\\bhe\\b|\\bshe\\b|\\bhim\\b|\\bher\\b|\\bthey\\b|\\bthem\\b|\\btheir\\b|\\bhis\\b|\\bperson\\b|\\bsomeone\\b|\\banyone\\b|\\bwhoever\\b|\\bcompany\\b|\\bbusiness\\b|\\bpolice\\b|\\blandlord\\b|\\bwho\\b|\\bguilty\\b|\\bculprit\\b|\\bwrongdoer\\b",
+  "thirdPartyEn": "\\bseller\\b|\\bshop(?:keeper)?\\b|\\bemployer\\b|\\bowner\\b|\\boffender\\b|\\baccused\\b|\\bhusband\\b|\\bwife\\b|\\bhe\\b|\\bshe\\b|\\bhim\\b|\\bher\\b|\\bthey\\b|\\bthem\\b|\\btheir\\b|\\bhis\\b|\\bperson\\b|\\bsomeone\\b|\\banyone\\b|\\bwhoever\\b|\\bcompany\\b|\\bbusiness\\b|\\bpolice\\b|\\blandlord\\b|\\bwho\\b|\\bguilty\\b|\\bculprit\\b|\\bwrongdoer\\b|\\boccupiers?\\b|\\bgrabbers?\\b|\\bblackmailers?\\b|\\bharassers?\\b|\\bextortionists?\\b|\\battackers?\\b|\\bassailants?\\b|\\babusers?\\b|\\bintruders?\\b|\\btrespassers?\\b",
   "penaltyBn": [
     "কারাদণ্ড",
     "কারাদন্ড",

@@ -12,7 +12,7 @@ const isoInWords = (raw: string, y: string, m: string, d: string, h?: string, mi
   return h && min ? `${date}, ${timeLabel(new Date(+y, +m - 1, +d, +h, +min), 'bn')}` : date;
 };
 
-const MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'].map((m) => m.normalize('NFC'));
+export const MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'].map((m) => m.normalize('NFC'));
 const MONTH = MONTHS.join('|');
 const latin = (s: string) => s.replace(/[০-৯]/g, (c) => String(c.charCodeAt(0) - 0x09e6));
 const bangla = (s: string) => s.replace(/\d/g, (c) => String.fromCharCode(0x09e6 + +c));

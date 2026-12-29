@@ -6,12 +6,13 @@ import type { CallActivity } from './useAgentCall';
 import s from './agent.module.css';
 
 const STITCHES = 40;
+const PETALS = 16;
 
 /**
  * The agent's voice, drawn as a ring of running stitches like the edge of a nakshi kantha. The stitches grow with the
- * sound: bronze while it listens, navy while it speaks.
+ * sound: bronze while it listens, navy while it speaks. With petals it becomes the lotus at the middle of a kantha.
  */
-export function VoiceRing({ activity, level, children }: { activity: CallActivity | 'idle' | 'starting'; level?: () => number; children?: React.ReactNode }) {
+export function VoiceRing({ activity, level, petals = false, children }: { activity: CallActivity | 'idle' | 'starting'; level?: () => number; petals?: boolean; children?: React.ReactNode }) {
   const ref = useRef<SVGSVGElement>(null);
   const moving = activity === 'listening' || activity === 'speaking';
 
@@ -43,6 +44,13 @@ export function VoiceRing({ activity, level, children }: { activity: CallActivit
   return (
     <span className={s.ring} data-activity={activity}>
       <svg ref={ref} viewBox="0 0 100 100" aria-hidden="true">
+        {petals &&
+          Array.from({ length: PETALS }, (_, i) => (
+            <g key={`petal${i}`} className={s.petal} style={{ animationDelay: `${i * 55}ms` }} transform={`rotate(${(360 / PETALS) * i} 50 50)`}>
+              <path d="M42.6 7.5 C41.5 0 46 -5 50 -9 C54 -5 58.5 0 57.4 7.5" />
+              <path d="M50 4 V-2" />
+            </g>
+          ))}
         {Array.from({ length: STITCHES }, (_, i) => (
           <line key={i} x1="50" x2="50" y1="13.5" y2="11" transform={`rotate(${(360 / STITCHES) * i} 50 50)`} />
         ))}

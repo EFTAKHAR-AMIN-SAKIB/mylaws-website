@@ -1,5 +1,5 @@
 /** The agent's application tools. They run in the browser with the same templates as /drafts; nothing is uploaded. */
-import { DRAFT_CATALOG, getDefaultRecipient, getDraftFields, prepareDraftDocument } from '@/lib/drafts';
+import { DRAFT_CATALOG, getDefaultRecipient, getDraftFields, getActiveDraftFields, prepareDraftDocument } from '@/lib/drafts';
 import { bnDate, withRealDates } from './realDates';
 import type { DocumentType } from '@/types/contracts';
 
@@ -18,17 +18,31 @@ export const automaticFields = (type: DocumentType): Record<string, string> => (
 /** What the model gets for get_application_fields. */
 export function describeApplication(type: DocumentType, lang: 'bn' | 'en') {
   const auto = automaticFields(type);
+  const all = getDraftFields(type);
+  const labels = new Map(all.map((f) => [f.key, f]));
+  const describeWhen = (when: NonNullable<(typeof all)[number]['when']>) => {
+    const target = labels.get(when.field);
+    const optLabel = (id: string) => target?.options.find((o) => o.id === id)?.[lang] ?? id;
+    if (when.is?.length) return `${when.field} is ${when.is.map(optLabel).join(' or ')}`;
+    if (when.isNot?.length) return `${when.field} is not ${when.isNot.map(optLabel).join(' or ')}`;
+    if (when.filled !== undefined) return `${when.field} is ${when.filled ? 'filled' : 'empty'}`;
+    return undefined;
+  };
   return {
     type,
-    fields: getDraftFields(type)
-      .filter((f) => !(f.key in auto))
-      .map((f) => ({
-        key: f.key,
-        ask_for: f[lang],
-        required: f.required,
-        ...(f.options.length ? { options: f.options.map((o) => ({ id: o.id, means: o[lang] })), many: f.kind === 'multichoice' } : {}),
-      })),
-    note: 'Ask only for required details that are still missing, one at a time. The office name and the date are filled in already.',
+    fields: all
+      .filter((f) => !(f.key in auto) && f.key !== 'nidNumber')
+      .map((f) => {
+        const onlyWhen = f.when ? describeWhen(f.when) : undefined;
+        return {
+          key: f.key,
+          ask_for: f[lang],
+          required: f.required,
+          ...(onlyWhen ? { only_when: onlyWhen } : {}),
+          ...(f.options.length ? { options: f.options.map((o) => ({ id: o.id, means: o[lang] })), many: f.kind === 'multichoice' } : {}),
+        };
+      }),
+    note: 'Ask only for required details that are still missing, one at a time. Never ask for an NID number. The office name and the date are filled in already. For a papers… or attachments field, give only what the person has said they have and will attach; leave it out otherwise.',
   };
 }
 
@@ -50,7 +64,7 @@ export function buildApplication(type: DocumentType, rawValues: unknown, previou
   }
   const facts = [...specs.keys()].map((key) => ({ fieldId: key, value: values[key] ?? '', status: 'user_reported' as const, provenance: 'agent' }));
   const doc = prepareDraftDocument(type, { fields: facts });
-  const missing = [...specs.values()].filter((f) => f.required && !values[f.key]?.trim()).map((f) => f.key);
+  const missing = getActiveDraftFields(type, values).filter((f) => f.required && !values[f.key]?.trim()).map((f) => f.key);
   return { values, missing, paragraphs: doc.paragraphs };
 }
 

@@ -65,7 +65,26 @@ function fieldSpec(catalog, f) {
     options: base.options ?? [],
     aliases: base.aliases ?? [],
     default: f.default,
+    ...(f.when ? { when: f.when } : {}),
   };
+}
+
+/** Whether field [fieldKey] is active for template [id] given [values]. */
+export function isFieldActive(catalog, id, fieldKey, values = {}) {
+  const t = findTemplate(catalog, id);
+  if (!t) return false;
+  const f = t.fields.find((x) => x.key === fieldKey);
+  if (!f) return false;
+  return !f.when || whenHolds(catalog, t, values, f.when);
+}
+
+/** The active form fields of template [id] for [values], in order. */
+export function activeTemplateFields(catalog, id, values = {}) {
+  const t = findTemplate(catalog, id);
+  if (!t) return [];
+  return t.fields
+    .filter((f) => !f.when || whenHolds(catalog, t, values, f.when))
+    .map((f) => fieldSpec(catalog, f));
 }
 
 function rawValue(values, spec) {
@@ -138,16 +157,35 @@ export function renderTemplate(catalog, id, values = {}) {
     const text = typeof p === 'string' ? p : p.text;
     if (typeof p !== 'string' && !whenHolds(catalog, t, values, p.when)) continue;
     const local = [];
-    const out = text.replace(TOKEN_RE, (_m, key, filter, q, fallback) => {
-      if (key === '#') return NUMBER_MARK;
-      const spec = specs.get(key) ?? fieldSpec(catalog, { key });
-      const v = valueOf(values, spec);
-      if (!isEmpty(v)) return format(spec, v, filter);
-      if (q !== undefined) return (fallback ?? '').trim();
-      local.push(key);
-      const verb = spec.kind === 'choice' || spec.kind === 'multichoice' ? 'বেছে নিন' : 'লিখুন';
-      return `[${spec.bn} ${verb}]`;
-    });
+    const keptLines = [];
+    for (const line of text.split('\n')) {
+      let hasNonEmptyToken = false;
+      let hasEmptyOptional = false;
+      const lineUnresolved = [];
+      const outLine = line.replace(TOKEN_RE, (_m, key, filter, q, fallback) => {
+        if (key === '#') return NUMBER_MARK;
+        const spec = specs.get(key) ?? fieldSpec(catalog, { key });
+        const v = valueOf(values, spec);
+        if (!isEmpty(v)) {
+          hasNonEmptyToken = true;
+          return format(spec, v, filter);
+        }
+        if (q !== undefined) {
+          const fb = (fallback ?? '').trim();
+          if (fb) hasNonEmptyToken = true;
+          else hasEmptyOptional = true;
+          return fb;
+        }
+        hasNonEmptyToken = true;
+        lineUnresolved.push(key);
+        const verb = spec.kind === 'choice' || spec.kind === 'multichoice' ? 'বেছে নিন' : 'লিখুন';
+        return `[${spec.bn} ${verb}]`;
+      });
+      if (hasEmptyOptional && !hasNonEmptyToken) continue;
+      for (const k of lineUnresolved) if (!local.includes(k)) local.push(k);
+      keptLines.push(outLine);
+    }
+    const out = keptLines.join('\n');
     if (!out.replaceAll(NUMBER_MARK, '').replace(/[\s.:।]/g, '')) continue;
     const numbered = out.includes(NUMBER_MARK) ? out.replaceAll(NUMBER_MARK, bnNumber(++number)) : out;
     for (const k of local) if (!unresolved.includes(k)) unresolved.push(k);
@@ -218,6 +256,18 @@ export function validateCatalog(catalog, { provisionIds } = {}) {
       }
     }
     const used = new Set();
+    for (const f of t.fields) {
+      if (f.when) {
+        const w = f.when;
+        if (!keys.has(w.field)) errors.push(`${where}: field ${f.key} when.field ${w.field} is not a field of this template`);
+        used.add(w.field);
+        const n = ['is', 'isNot', 'filled'].filter((k) => w[k] !== undefined).length;
+        if (n !== 1) errors.push(`${where}: field ${f.key} when needs exactly one of is / isNot / filled`);
+        for (const id of [...(w.is ?? []), ...(w.isNot ?? [])]) {
+          if (!fields?.[w.field]?.options?.some((o) => o.id === id)) errors.push(`${where}: field ${f.key} when option ${id} is not an option of ${w.field}`);
+        }
+      }
+    }
     for (const p of t.paragraphs) {
       const text = typeof p === 'string' ? p : p?.text;
       if (typeof text !== 'string' || !text.trim()) {

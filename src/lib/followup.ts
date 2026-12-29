@@ -60,10 +60,24 @@ export const DEFAULT_SUGGESTED_TOPICS = {
   ],
 };
 
+const sentencesOf = (text: string) => text.split(/[?!.,।\n]+/).map((s) => s.trim()).filter(Boolean);
+
 /**
- * Detects whether the query is a friendly greeting or salutation.
+ * Detects whether the query is a friendly greeting or salutation, alone or with "what can you do?" after it.
  */
 export function isGreetingQuery(text: string): boolean {
+  if (isGreetingOnly(text) || isThanks(text)) return true;
+  const parts = sentencesOf(text);
+  return parts.length > 1 && isGreetingOnly(parts[0]) && parts.every((p) => isGreetingOnly(p) || asksWhatWeDo(p));
+}
+
+/** "ধন্যবাদ", "ok thank you", "অনেক ধন্যবাদ ভাই": the talk is over for now, and no law is asked for. */
+export function isThanks(text: string): boolean {
+  const words = text.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ').trim();
+  return /^(?:(?:ok|okay|oh|accha|acha|thik ache|আচ্ছা|ঠিক আছে|জি|জ্বি|হ্যাঁ|বুঝেছি|বুঝলাম)\s+)*(?:(?:many|onek|অনেক|আপনাকে|apnake|অসংখ্য)\s+)*(?:thanks|thank you|thank u|thnx|thx|tnx|dhonnobad|dhonnobaad|ধন্যবাদ|শুকরিয়া|থ্যাংকস|থ্যাংক ইউ)(?:\s+(?:a lot|so much|very much|vai|bhai|apu|sir|আপনাকে|ভাই|আপু|স্যার))*$/u.test(words.replace(/\s+/g, ' '));
+}
+
+function isGreetingOnly(text: string): boolean {
   const normalized = text.trim().toLowerCase();
   const clean = normalized.replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
   if (!clean) return false;
@@ -99,9 +113,21 @@ export function isGreetingQuery(text: string): boolean {
 }
 
 /**
- * Detects whether the user is asking about MyLaws capabilities, identity, or services.
+ * Detects whether the user is asking about MyLaws capabilities, identity, or services, and nothing else.
+ * "My husband beats me, what can you do?" is a person in trouble, not a question about us.
  */
 export function isCapabilityQuery(text: string): boolean {
+  const parts = sentencesOf(text);
+  return parts.some(asksWhatWeDo) && parts.every((p) => isGreetingOnly(p) || asksWhatWeDo(p));
+}
+
+/** Someone's own trouble told in the same breath. */
+const OWN_TROUBLE =
+  /(?:^|\s)(?:আমার|আমাদের|আমাকে(?!\s+(?:কীভাবে|কিভাবে|কী|কি|কোন|সাহায্য))|my|our|amar|amader|amake(?!\s+(?:kivabe|kibhabe|ki|sahajjo)))(?=\s|$)/i;
+
+function asksWhatWeDo(text: string): boolean {
+  if (OWN_TROUBLE.test(text) || text.trim().split(/\s+/).length > 12) return false;
+  if (/^(?:(?:আপনি|তুমি|আপনারা)\s+)?(?:কী|কি)(?:\s+(?:কী|কি))?\s+(?:করতে\s+)?পার(?:েন|ো|বেন|বে)$/u.test(text.trim())) return true;
   const normalized = text.trim().toLowerCase();
   const clean = normalized.replace(/[!?.,।\-]+$/, '').trim();
 
@@ -221,68 +247,39 @@ export function generateGreetingResponse(
     /\b(how\s+are\s+(you|u)|how\s+do\s+you\s+do|how\s+is\s+it\s+going|hows\s+it\s+going|whats\s+up|kemon\s+(achen|acho|achos|asen|aso)|ki\s+(khobor|obostha)|valo\s+(achen|acho)|bhalo\s+(achen|acho))\b/i.test(clean) ||
     /কেমন\s*(আছেন|আছো|আছিস)|কি\s*(খবর|অবস্থা)|কী\s*(খবর|অবস্থা)|ভালো\s*(আছেন|আছো)/u.test(clean);
 
-  const directAnswer = isAskingHowAreYou
-    ? isBn
-      ? `আমি ভালো আছি, ধন্যবাদ! আমি **MyLaws**, বাংলাদেশের সংবিধিবদ্ধ আইন ও নাগরিক অধিকার বিষয়ক আপনার এআই আইনি সহকারী।
-
-সবকিছু ঠিকঠাক চলছে তো? আপনার যদি চাকরি ও বকেয়া বেতন, জমিজমা বিরোধ, সাইবার ব্ল্যাকমেইল, ভোক্তা প্রতারণা কিংবা পারিবারিক কোনো আইনি বিষয়ে প্রশ্ন থাকে—আমি আপনাকে সঠিক আইন, করণীয় ধাপ ও ড্রাফট তৈরিতে সাহায্য করতে প্রস্তুত।
-
-আজ আপনাকে কীভাবে সাহায্য করতে পারি?`
-      : `I'm doing well, thank you! I am **MyLaws**, your dedicated AI legal assistant for Bangladesh law and citizen rights.
-
-Everything going smoothly with you? Whether you have questions about unpaid salaries, property disputes, online harassment, consumer fraud, or family matters—I am right here to help you with verified laws, checklists, and legal drafts.
-
-How can I assist you today?`
+  const hello = isAskingHowAreYou
+    ? isBn ? 'আমি ভালো আছি, ধন্যবাদ!' : "I'm doing well, thank you!"
+    : /(?:^|\s)(?:সালাম|আসসালাম|salam|assalam|slm|as-salamu)/iu.test(clean)
+    ? isBn ? 'ওয়ালাইকুম আসসালাম।' : 'Wa alaikum assalam.'
+    : isBn ? 'হ্যালো!' : 'Hello!';
+  if (isThanks(query || '')) {
+    return {
+      directAnswer: isBn
+        ? 'আপনাকেও ধন্যবাদ। সাবধানে থাকবেন। আবার কিছু জানার দরকার হলে এখানেই লিখবেন।'
+        : 'You are welcome. Take care, and write here again whenever you need to.',
+      sourceIds: [],
+    };
+  }
+  const parts = sentencesOf(query || '');
+  const directAnswer = parts.some(asksWhatWeDo)
+    ? `${hello} ${WHAT_WE_DO[language]}`
     : isBn
-    ? `হ্যালো! আমি **MyLaws**, বাংলাদেশের আইন ও নাগরিক অধিকার বিষয়ক আপনার এআই আইনি সহকারী।
-
-যেকোনো আইনি সংকটে আপনাকে সঠিক আইনি দিকনির্দেশনা, পর্যায়ক্রমিক অ্যাকশন চেকলিস্ট এবং সরাসরি প্রিন্টযোগ্য আবেদনপত্র (থানা জিডি/মামলার খসড়া) তৈরিতে সাহায্য করতে আমি প্রস্তুত।
-
-আপনি আমাকে যেকোনো বিষয়ে প্রশ্ন করতে পারেন, যেমন:
-• **চাকরি ও বকেয়া বেতন:** বেতন বকেয়া, হঠাৎ ছাঁটাই বা শ্রম অধিকার।
-• **চুরি ও হারানো মালামাল:** মোটরসাইকেল, গাড়ি বা ফোন চুরি এবং থানায় জিডি করার নিয়ম।
-• **বাড়িভাড়া ও জমিজমা:** ভাড়াটিয়া উচ্ছেদ, চুক্তিপত্র বিরোধ বা জমির ভুয়া দলিলের প্রতিকার।
-• **সাইবার সমস্যা ও ব্ল্যাকমেইল:** ফেক প্রোফাইল, ছবি দিয়ে ব্ল্যাকমেইল বা অনলাইনে হয়রানি।
-• **ভোক্তা অধিকার:** পণ্যে প্রতারণা বা অতিরিক্ত দাম রাখা।
-• **পারিবারিক ও নারী-শিশু সুরক্ষা:** ভরণপোষণ, পারিবারিক সহিংসতা ও সরকারি ফ্রি লিগ্যাল এইড (১৬৬৯৯)।
-
-আজ আপনাকে কীভাবে সাহায্য করতে পারি?`
-    : `Hello! I am **MyLaws**, your dedicated AI legal assistant for Bangladesh.
-
-I can guide you through your legal rights, provide step-by-step action roadmaps, and instantly generate ready-to-print legal drafts (Police GD, Criminal Complaints, Legal Notices).
-
-You can describe any situation or ask any question, such as:
-• **Employment & Wages:** Unpaid salary, illegal termination, or labour rights.
-• **Theft & Lost Property:** Motorbike, vehicle, or phone theft and filing a police GD.
-• **Tenancy & Land:** Eviction threats, rental disputes, or fraudulent deeds.
-• **Cyber Harassment:** Fake accounts, online blackmail, or unauthorized photos.
-• **Consumer Protection:** Counterfeit products, overcharging, or delivery fraud.
-• **Family & Domestic:** Maintenance, domestic violence protection, and free legal aid (16699).
-
-How can I assist you today?`;
+    ? `${hello} আমি MyLaws, বাংলাদেশের আইন নিয়ে সহজ ভাষায় সাহায্য করি। কোনো সমস্যায় পড়েছেন, নাকি কিছু জানতে চান? যেভাবে মনে আসে, সেভাবেই লিখুন।`
+    : `${hello} I am MyLaws, and I help with Bangladesh law in plain words. Has something happened, or is there something you want to know? Write it just as it comes to you.`;
 
   return {
     directAnswer,
-    keyPoints: isBn
-      ? [
-          'সংবিধিবদ্ধ আইনি ব্যাখ্যা: সরকারি গেজেট ও আইনের সুনির্দিষ্ট ধারার ব্যাখ্যা।',
-          'অ্যাকশন চেকলিস্ট: কী কী কাগজ লাগবে এবং কোন থানা বা আদালতে যাবেন।',
-          'রেডি-টু-প্রিন্ট ড্রাফট: থানা জিডি, এজাহার ও নোটিশের প্রস্তুতকৃত দরখাস্ত।',
-          'সরকারি হটলাইন: জাতীয় আইনগত সহায়তা (১৬৬৯৯) ও জরুরি সেবা (৯৯৯)।',
-        ]
-      : [
-          'Statutory Guidance: Grounded strictly in Bangladesh Gazette and Acts.',
-          'Action Checklist: Required documents and where to go first.',
-          'Ready-to-Print Drafts: Instant formatted A4 PDFs for GD and complaints.',
-          'Official Helplines: National Legal Aid 16699 and Emergency 999.',
-        ],
-    suggestedNextStep: isBn
-      ? 'আপনার পরিস্থিতি বা যেকোনো প্রশ্ন নিচে লিখুন, অথবা নিচের প্রস্তাবিত আইনি বিষয়গুলো দেখতে পারেন।'
-      : 'Type your question below, or select any of the suggested topics to explore.',
     suggestedTopics: DEFAULT_SUGGESTED_TOPICS[language],
-    sourceIds: ['constitution-31', 'legalaid-16'],
+    // Nothing about the law is said here, so nothing is cited.
+    sourceIds: [],
   };
 }
+
+/** What we do, the way a person would say it. */
+const WHAT_WE_DO = {
+  bn: 'কী হয়েছে বললে আমি সহজ করে বুঝিয়ে দিই আইনে আপনার কী অধিকার আছে, এখন কী করবেন, কোন কাগজ লাগবে আর কোথায় যাবেন। দরকার হলে জিডি বা অভিযোগের দরখাস্তও লিখে দিই। তবে আমি উকিল নই, আপনার হয়ে কিছু জমা দিতে পারি না। আপনার কী হয়েছে, বলুন।',
+  en: 'Tell me what happened and I explain in plain words what rights you have, what to do now, which papers you need and where to go. If it helps, I also write the GD or complaint for you. I am not a lawyer, and I cannot file anything for you. So, what happened?',
+} as const;
 
 /**
  * Detects whether the query is a casual, general, or out-of-scope inquiry (e.g. cooking, coding, jokes, weather, science, general chat).
@@ -407,44 +404,10 @@ export function generateGeneralConversationalResponse(
  * Generates an authoritative overview of MyLaws capabilities and services.
  */
 export function generateCapabilityResponse(language: 'en' | 'bn'): FollowUpResponse {
-  const isBn = language === 'bn';
   return {
-    directAnswer: isBn
-      ? `**MyLaws** সাধারণ নাগরিকদের আইনি সমস্যা সমাধানে নিচের মূল সেবাগুলো প্রদান করে:
-
-১. **যাচাইকৃত সংবিধিবদ্ধ আইনি পরামর্শ:** বাংলাদেশের শ্রম আইন, দণ্ডবিধি, ভূমি অপরাধ প্রতিরোধ আইন, সাইবার নিরাপত্তা ও ভোক্তা অধিকার সংরক্ষণ আইনের আলোকে সহজ ভাষায় আপনার অধিকার ও প্রতিকারের সঠিক তথ্য প্রদান করে।
-
-২. **পর্যায়ক্রমিক অ্যাকশন চেকলিস্ট:** কোনো ঘটনা ঘটলে সবার আগে কী করতে হবে, কী কী প্রমাণপত্র ও নথিপত্র সাথে রাখতে হবে এবং কোন নির্দিষ্ট থানা বা দপ্তরে যেতে হবে—তার ধাপে ধাপে রূপরেখা।
-
-৩. **প্রিন্ট-উপযোগী আইনি দরখাস্ত খসড়া:** থানায় সাধারণ ডায়েরি (জিডি), এজাহার (এফআইআর), শ্রম দপ্তরের অভিযোগ বা লিগ্যাল নোটিশের জন্য স্বয়ংক্রিয়ভাবে একটি আনুষ্ঠানিক A4 প্রিন্টযোগ্য আবেদনপত্র তৈরি করে দেয়।
-
-৪. **সরকারি হটলাইন ও ফ্রি লিগ্যাল এইড:** জাতীয় আইনগত সহায়তা হেল্পলাইন (১৬৬৯৯), জরুরি সেবা (৯৯৯), নারী ও শিশু নির্যাতন প্রতিরোধ সেল (১০৯) এবং সরকারি অফিসসমূহের সঠিক তথ্য।`
-      : `Here is what **MyLaws** can provide you:
-
-1. **Verified Statutory Guidance:** Clear, reliable explanations of Bangladesh laws (Labour Act, Penal Code, Land Crime Prevention Act, Cyber Security, Consumer Rights, Family Law) directly grounded in official government gazettes.
-
-2. **Step-by-Step Action Checklist:** A prioritized roadmap of immediate actions, required evidence, documents to gather, and exactly which local Police Station (Thana), Magistrate Court, or government authority to approach.
-
-3. **Ready-to-Print Legal Drafts:** Automatically generates professionally formatted, ready-to-print A4 PDF drafts for Police GD (General Diary), Criminal Complaints (FIR), and Legal Notices.
-
-4. **Official Emergency Helplines & Free Legal Aid:** Direct routing to official services (National Legal Aid 16699, Police Emergency 999, Women & Child Helpline 109) and government assistance offices across Bangladesh.`,
-    keyPoints: isBn
-      ? [
-          '১. সংবিধিবদ্ধ আইনি ব্যাখ্যা (গেজেট ভিত্তিক)',
-          '২. করণীয় কাজের পর্যায়ক্রমিক অ্যাকশন চেকলিস্ট',
-          '৩. থানা জিডি ও এজাহারের প্রিন্টযোগ্য ড্রাফট',
-          '৪. জাতীয় আইনগত সহায়তা (১৬৬৯৯) ও হটলাইন সংযোগ',
-        ]
-      : [
-          '1. Verified Statutory Guidance (Gazette Grounded)',
-          '2. Step-by-Step Sequential Action Checklist',
-          '3. Ready-to-Print Legal Document Drafts (GD / FIR)',
-          '4. Official Hotlines & Free Legal Aid (16699)',
-        ],
-    suggestedNextStep: isBn
-      ? 'আপনার পরিস্থিতি বিস্তারিত লিখে জানান বা কোনো নির্দিষ্ট আইনি প্রশ্ন থাকলে জিজ্ঞাসা করুন।'
-      : 'Describe your situation or ask any specific legal question to begin.',
-    sourceIds: ['constitution-31', 'legalaid-16', 'police-44-gd'],
+    directAnswer: language === 'bn' ? `আমি MyLaws। ${WHAT_WE_DO.bn}` : `I am MyLaws. ${WHAT_WE_DO.en}`,
+    suggestedTopics: DEFAULT_SUGGESTED_TOPICS[language],
+    sourceIds: [],
   };
 }
 
@@ -481,21 +444,21 @@ const STRONG_LATIN = latinWords([
   'dhara', 'sections?', 'kothay lekha', 'which law', 'which court', 'kon adalot', 'kon adalote',
   'police jodi', 'na ney', 'refuse[ds]?',
   'shasti', 'jail', 'punishment', 'penalty', 'fine',
-  'koto din', 'how long', 'how much time', 'koto ghonta',
+  'koto ?din', 'koy ?din', 'cholbe', '(?:will|would) (?:it|that|this) (?:do|work|be enough)', 'is (?:it|that|this) enough', 'how long', 'how much time', 'koto ghonta',
   'khoshra', 'draft', 'petition',
   'eitar', 'eita', 'oita',
 ]);
 const WEAK_LATIN = latinWords([
   'where', 'how do i', 'how can i', 'what (?:do|should|can) i do', 'kothay', 'kothai', 'kivabe', 'kibhabe',
-  'ki korbo', 'ki korte pari', 'ki bolbo', 'somoy',
+  'ki korbo', 'ki korte pari', 'ki bolbo', 'somoy', 'koto taka', 'khoroch', 'lagbe', 'keno', 'how much', 'why',
 ]);
 const nfcList = (xs: string[]) => xs.map((s) => s.normalize('NFC'));
 const STRONG_BANGLA = nfcList([
   'সহজ করে', 'বুঝলাম না', 'বুঝিনি', 'কাগজ', 'প্রমাণ', 'কার কাছে', 'কোথায় যাব', 'আগে কোথায়',
   'কোন ধারা', 'কোথায় লেখা', 'আইন কোথায়', 'মামলা না নিলে', 'জিডি না নিলে', 'পুলিশ যদি', 'শাস্তি', 'জেল',
-  'জরিমানা', 'কত দিন', 'কত সময়', 'কত ঘণ্টা', 'দরখাস্ত', 'খসড়া', 'কোন আদালত', 'কোথায় অভিযোগ', 'কোথায় মামলা',
+  'জরিমানা', 'কত দিন', 'কতদিন', 'কতো দিন', 'কয় দিন', 'কয়দিন', 'কত সময়', 'চলবে', 'রসিদ নাই', 'রসিদ নেই', 'কত ঘণ্টা', 'দরখাস্ত', 'খসড়া', 'কোন আদালত', 'কোথায় অভিযোগ', 'কোথায় মামলা',
 ]);
-const WEAK_BANGLA = nfcList(['কোথায়', 'কীভাবে', 'কিভাবে', 'কী করব', 'কি করব', 'কী করতে পারি', 'কি করতে পারি', 'কী বলব', 'কি বলব']);
+const WEAK_BANGLA = nfcList(['কোথায়', 'কীভাবে', 'কিভাবে', 'কী করব', 'কি করব', 'কী করতে পারি', 'কি করতে পারি', 'কী বলব', 'কি বলব', 'কত টাকা', 'খরচ', 'লাগবে', 'কেন']);
 /** "না, ৩ মাস না, ৫ মাস" / "no, 12 not 20": correcting something said before. */
 const CORRECTION = /^\s*(?:na|no|না|নয়|nah)\s*[,।.\-]/iu;
 

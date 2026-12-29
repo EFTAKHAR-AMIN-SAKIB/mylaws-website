@@ -24,7 +24,7 @@ import type {
   ChatHistoryMessage,
 } from '@/types/contracts';
 import type { SavedUserQuery } from '@/lib/userDb';
-import { detectInputLanguage } from '@/lib/text';
+import { detectInputLanguage, withoutLawLabel } from '@/lib/text';
 import { detectDraftType, DRAFT_CATALOG } from '@/lib/drafts';
 import { registerProvisions } from '@/lib/provisionClientCache';
 import { FormattedMessageText } from '@/components/FormattedMessageText';
@@ -2212,9 +2212,11 @@ function AskContent() {
 
                               <TypewriterText
                                 text={num(
-                                  translatedTurns[turn.id]?.isTranslated && translatedTurns[turn.id]?.translatedMeaning
-                                    ? translatedTurns[turn.id]!.translatedMeaning!
-                                    : turn.result.plainLanguageExplanation.meaning
+                                  withoutLawLabel(
+                                    translatedTurns[turn.id]?.isTranslated && translatedTurns[turn.id]?.translatedMeaning
+                                      ? translatedTurns[turn.id]!.translatedMeaning!
+                                      : turn.result.plainLanguageExplanation.meaning
+                                  )
                                 )}
                                 isStreaming={streamingTurnId === turn.id && streamingStage === 'meaning'}
                                 onComplete={() => {

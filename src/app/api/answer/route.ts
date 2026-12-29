@@ -7,6 +7,7 @@ import { isSmallTalk } from '@/lib/everydayAnswers';
 import { CORPUS_VERSION } from '@/data/legal';
 import {
   isGreetingQuery,
+  hasFollowUpSignal,
   isCapabilityQuery,
   detectInputLanguage,
   generateGreetingResponse,
@@ -511,7 +512,10 @@ export async function POST(req: NextRequest) {
     const templateExplanation = [...workflowResult.explanation];
 
     // 3. If Meta API is configured and inquiry is concrete, attempt model-assisted verification
-    if (isMetaConfigured() && workflowResult.status !== 'clarifying' && workflowResult.status !== 'unsupported' && !workflowResult.isOutOfScope) {
+    // A question back from us must not hold up an answer: asked "how many days do I have?" instead of our
+    // question's answer, the person gets that answered.
+    const asksInstead = isFollowUp && !isClarificationReply && workflowResult.status === 'clarifying' && hasFollowUpSignal(request.originalMessage);
+    if (isMetaConfigured() && (workflowResult.status !== 'clarifying' || asksInstead) && workflowResult.status !== 'unsupported' && !workflowResult.isOutOfScope) {
       try {
         // Top retrieval hits first, then the procedure provisions the workflow cites (bounded to keep
         // the prompt small). Every id here is a real corpus record, so grounding stays as strict as before.
@@ -541,6 +545,7 @@ export async function POST(req: NextRequest) {
           plan.procedures.length > 0 ? { procedures: plan.procedures } : undefined
         );
 
+        if (asksInstead) workflowResult.status = 'completed';
         workflowResult.engineProvenance = 'online_meta';
         workflowResult.groundingLevel = metaRes.groundingLevel;
 

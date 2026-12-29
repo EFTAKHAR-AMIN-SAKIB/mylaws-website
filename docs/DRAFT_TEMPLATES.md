@@ -17,6 +17,9 @@ correction is made once and reaches every platform. No code change and no APK is
   whether a marriage still subsists, the kind of violence, the grounds for bail, whether an item was lost or
   someone made a threat. For these the template uses a *choice* field. The citizen picks the option, and only
   the picked option's text goes into the draft.
+- **It mentions evidence only when the citizen gave it.** Each template has a `papers…` multiple choice (the papers the
+  citizen ticks) and `attachments` (typed text, and on the website the photos). Both are shown under a `filled` condition,
+  so an empty one leaves no trace. Never give `attachments` a fallback list.
 - Every section a template cites is listed in its `legalBasis` (provision ids from the corpus). The validator
   refuses an id the corpus does not hold, so a template cannot cite a section we have no official text for.
 - A *required* field left empty stays as `[… লিখুন]` and blocks export. An *optional* one either disappears or
@@ -99,3 +102,8 @@ lawyer's final review before anyone can call them lawyer-reviewed. The correctio
   - The offence list matches ss.40–53, now including 44 and 51.
   - No claim that the complaint was filed within 30 days.
 - **GD:** lost-item, threat and other variants. Only a threat GD speaks of fear for safety.
+
+On 2026-12-29 (v3.4.0) the remaining assumed facts became questions: custody or surrender (bail), still employed or
+not (Labour Act s.123(1) / (2)), filed within six months or not (SRA s.9), how the notice is served (NI Act
+s.138(1A)), how the land was acquired (mutation), whose birth record it is, which board papers are wrong, and why the
+family court has jurisdiction (s.6(1)). Deadline notes on the form are in `src/lib/draftWarnings.ts`; they are never printed.

@@ -4,6 +4,7 @@ import type { jsPDF as JsPdf } from 'jspdf';
 export interface PdfExportOptions {
   fileName?: string;
   elementId?: string;
+  isFinal?: boolean;
 }
 
 /** A photo that gets its own page after the draft, under its caption. */
@@ -138,12 +139,14 @@ export function placePhoto(width: number, height: number, captionHeight: number)
   return { x: (PAGE_WIDTH - width * scale) / 2, y: top, width: width * scale, height: height * scale };
 }
 
-function drawFooter(pdf: JsPdf, pageNumber: number) {
+function drawFooter(pdf: JsPdf, pageNumber: number, totalPages: number, isFinal: boolean) {
+  if (isFinal && totalPages <= 1) return;
   // Official A4 running footer
   pdf.setFont('helvetica', 'normal');
   pdf.setFontSize(8);
   pdf.setTextColor(140, 140, 140);
-  pdf.text(`MyLaws Legal Draft • Page ${pageNumber}`, PAGE_WIDTH / 2, PAGE_HEIGHT - 18, { align: 'center' });
+  const label = isFinal ? `Page ${pageNumber}` : `MyLaws Legal Draft • Page ${pageNumber}`;
+  pdf.text(label, PAGE_WIDTH / 2, PAGE_HEIGHT - 18, { align: 'center' });
 }
 
 /**
@@ -156,8 +159,10 @@ function drawFooter(pdf: JsPdf, pageNumber: number) {
 export async function exportElementToA4Pdf(
   element: HTMLElement,
   fileName = 'MyLaws_Bangla_Draft.pdf',
-  photos: readonly PdfPhotoPage[] = []
+  photos: readonly PdfPhotoPage[] = [],
+  options?: { isFinal?: boolean }
 ): Promise<void> {
+  const isFinal = Boolean(options?.isFinal);
   // Loaded on demand: these libraries are about 530 kB and only this export needs them.
   const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
     import('jspdf'),
@@ -207,7 +212,9 @@ export async function exportElementToA4Pdf(
   let pageNumber = 1;
 
   // Slices the canvas into independent pages, always at a blank gap so no line of text is cut in half
-  for (const pageEnd of findPageEnds(readBlankRows(canvas), pageHeightInCanvas, MIN_LINE_GAP)) {
+  const pageEnds = findPageEnds(readBlankRows(canvas), pageHeightInCanvas, MIN_LINE_GAP);
+  const totalPages = pageEnds.length + photos.length;
+  for (const pageEnd of pageEnds) {
     if (pageNumber > 1) {
       pdf.addPage('a4', 'portrait');
     }
@@ -235,7 +242,7 @@ export async function exportElementToA4Pdf(
 
     // Place the page slice with uniform margins
     pdf.addImage(pageImgData, 'JPEG', MARGIN_X, MARGIN_Y, CONTENT_WIDTH, destHeight, undefined, 'FAST');
-    drawFooter(pdf, pageNumber);
+    drawFooter(pdf, pageNumber, totalPages, isFinal);
 
     currentY = pageEnd;
     pageNumber++;
@@ -249,7 +256,7 @@ export async function exportElementToA4Pdf(
     pdf.addImage(caption.jpeg, 'JPEG', MARGIN_X, MARGIN_Y, CONTENT_WIDTH, caption.height);
     const box = placePhoto(photo.width, photo.height, caption.height);
     pdf.addImage(new Uint8Array(await photo.blob.arrayBuffer()), 'JPEG', box.x, box.y, box.width, box.height);
-    drawFooter(pdf, pageNumber);
+    drawFooter(pdf, pageNumber, totalPages, isFinal);
     pageNumber++;
   }
 

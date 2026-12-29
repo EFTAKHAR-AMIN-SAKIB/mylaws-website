@@ -44,6 +44,47 @@ describe('Conversational & Humanized Intent Recognition', () => {
     });
   });
 
+  describe('a greeting with a question about us, and trouble told with one', () => {
+    it('answers "কেমন আছেন? আপনি কী কী পারেন?" as talk, in one short reply', () => {
+      for (const q of ['কেমন আছেন? আপনি কী কী পারেন?', 'হ্যালো, আপনি কী করতে পারেন', 'hello! what can you do?']) {
+        expect(isGreetingQuery(q), q).toBe(true);
+      }
+      const { directAnswer } = generateGreetingResponse('bn', 'কেমন আছেন? আপনি কী কী পারেন?');
+      expect(directAnswer).toContain('আমি ভালো আছি');
+      expect(directAnswer).toContain('দরখাস্ত');
+      expect(directAnswer.length).toBeLessThan(330);
+      expect(directAnswer).not.toMatch(/সংবিধিবদ্ধ|\*\*|ধারা/);
+    });
+
+    it('answers thanks with a short goodbye, not with law', () => {
+      for (const q of ['ধন্যবাদ', 'আচ্ছা, অনেক ধন্যবাদ ভাই', 'ok thank you', 'Thanks a lot!', 'dhonnobad']) {
+        expect(isGreetingQuery(q), q).toBe(true);
+        expect(generateGreetingResponse('bn', q).directAnswer, q).toContain('আপনাকেও ধন্যবাদ');
+      }
+      for (const q of ['ধন্যবাদ, কিন্তু টাকা না দিলে কী করব?', 'thanks, how many days do I have?', 'ঠিক আছে']) {
+        expect(isGreetingQuery(q), q).toBe(false);
+      }
+    });
+
+    it('never answers a person in trouble with what MyLaws can do', () => {
+      for (const q of [
+        'আমার স্বামী আমাকে মারে, আপনি কী করতে পারেন?',
+        'আমার স্বামী আমাকে মারে আপনি কী করতে পারেন',
+        'কেমন আছেন? আমার স্বামী আমাকে মারে',
+        'আমাকে মারে আপনি কী করতে পারেন',
+        'my husband beats me, what can you do',
+        'my husband beats me what can you do',
+        'amar shami amake mare apni ki korte paren',
+      ]) {
+        expect(isGreetingQuery(q), q).toBe(false);
+        expect(isCapabilityQuery(q), q).toBe(false);
+      }
+      for (const q of ['আপনি কীভাবে সাহায্য করবেন', 'আপনি আমাকে কীভাবে সাহায্য করতে পারেন?', 'how can you help me', 'আপনি কে?']) {
+        expect(isCapabilityQuery(q), q).toBe(true);
+      }
+    });
+  });
+
   describe('Out-of-Scope & General Conversational Queries', () => {
     it('identifies recipes, jokes, coding, and general trivia as out-of-scope without legal confusion', () => {
       expect(isGeneralOrIrrelevantQuery('how to bake a chocolate cake in oven with butter')).toBe(true);

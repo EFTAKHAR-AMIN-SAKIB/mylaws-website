@@ -28,6 +28,8 @@ interface Notice {
 interface Props {
   /** The chosen application: it decides which photos are suggested. */
   docType: DocumentType;
+  /** Its number among the form's steps. */
+  step: number;
   photos: EvidencePhoto[];
   /** Called with an updater, like a state setter: photos are added one by one while others may be edited. */
   onChange: (update: (photos: EvidencePhoto[]) => EvidencePhoto[]) => void;
@@ -39,7 +41,7 @@ interface Props {
  * The evidence photos of a draft: add, label, reorder and remove. Photos are kept in this page's memory only; nothing
  * is uploaded or stored.
  */
-export function EvidencePhotos({ docType, photos, onChange, busy, onBusyChange }: Props) {
+export function EvidencePhotos({ docType, step, photos, onChange, busy, onBusyChange }: Props) {
   const { t, num } = useApp();
   const hint = EVIDENCE_HINTS[docType];
   const [notices, setNotices] = useState<Notice[]>([]);
@@ -148,7 +150,7 @@ export function EvidencePhotos({ docType, photos, onChange, busy, onBusyChange }
           <ImagePlus className="h-3.5 w-3.5" />
         </div>
         <h3 id="evidence-title" className="font-anek font-bold text-xs sm:text-sm text-primary-light">
-          {t('৪. প্রমাণের ছবি (ঐচ্ছিক)', '4. Evidence Photos (optional)')}
+          {t(num(`${step}. প্রমাণের ছবি (ঐচ্ছিক)`), `${step}. Evidence Photos (optional)`)}
         </h3>
         <span className="ml-auto text-xs text-secondary-light font-hind shrink-0">
           {num(`${photos.length}/${MAX_EVIDENCE_PHOTOS}`)}

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { prepareDraftDocument, assembleDraftPlainText } from '@/lib/drafts';
+import { DRAFT_CATALOG, prepareDraftDocument, assembleDraftPlainText } from '@/lib/drafts';
 import type { DocumentType, DraftFacts } from '@/types/contracts';
+
+const ALLOWED_DRAFT_TYPES = new Set<string>(DRAFT_CATALOG.map((d) => d.id));
 
 export async function POST(req: NextRequest) {
   try {
@@ -12,9 +14,9 @@ export async function POST(req: NextRequest) {
       reviewed?: boolean;
     };
 
-    if (!type || !['gd', 'dife', 'dncrp'].includes(type)) {
+    if (!type || !ALLOWED_DRAFT_TYPES.has(type)) {
       return NextResponse.json(
-        { error: 'Invalid document type. Allowed: "gd", "dife", or "dncrp".' },
+        { error: `Invalid document type. Allowed: ${[...ALLOWED_DRAFT_TYPES].join(', ')}.` },
         { status: 400 }
       );
     }

@@ -227,6 +227,17 @@
       { "say": "what papers do I need?" },
       { "say": "how long does it take?" },
       { "say": "ok" }
+    ]},
+    { "id": "conv-consumer-short-01", "category": "consumer", "lang": "bn", "turns": [
+      { "say": "অনলাইনে একটা মোবাইল অর্ডার করছিলাম, টাকা নিয়ে আর পাঠায় না", "ids": ["consumer-45"] },
+      { "say": "রসিদ নাই, শুধু বিকাশের মেসেজ আছে, চলবে?", "ids": ["consumer-45"] },
+      { "say": "আচ্ছা, কতদিনের মধ্যে করতে হবে?", "ids": ["consumer-45"] },
+      { "say": "ধন্যবাদ", "notMention": ["ধারা", "আইনের মতে"] }
+    ]},
+    { "id": "conv-work-short-02", "category": "work", "lang": "banglish", "turns": [
+      { "say": "malik 3 mash dhore beton dey na", "ids": ["labour-123"] },
+      { "say": "kotodin er moddhe korte hobe?", "ids": ["labour-123", "labour-132"] },
+      { "say": "koto taka lagbe?" }
     ]}
   ]
 }

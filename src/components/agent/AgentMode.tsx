@@ -1,17 +1,20 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUp, FolderOpen, Mic, MicOff, PenLine, PhoneOff, Square, Trash2, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowUp, Camera, ChevronRight, FileText, FolderOpen, Mic, MicOff, PhoneOff, RotateCcw, Square, Volume2, VolumeX, X } from 'lucide-react';
 import { useApp } from '@/components/AppContext';
 import { useAuth } from '@/components/AuthContext';
 import { UrgentHelp } from '@/components/UrgentHelp';
 import { caseItemCount } from '@/lib/agent/caseFile';
 import type { TalkEntry } from '@/lib/agent/transcript';
+import { EVIDENCE_ACCEPT } from '@/lib/evidence';
 import { useEscapeKey } from '@/lib/useEscapeKey';
 import { ApplicationCard } from './ApplicationCard';
 import { CaseFilePanel } from './CaseFilePanel';
 import { LawChips } from './LawChips';
-import { Stages } from './Stages';
+import { PhotoReader } from './PhotoReader';
+import { stagesDone } from './Stages';
+import { StitchBar } from './Stitch';
 import { MAX_TYPED, useAgentCall, type CallProblem } from './useAgentCall';
 import { VoiceRing } from './VoiceRing';
 import s from './agent.module.css';
@@ -24,6 +27,8 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
   const [input, setInput] = useState('');
   const [fileOpen, setFileOpen] = useState(false);
   const [askClear, setAskClear] = useState(false);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const photoRef = useRef<HTMLInputElement>(null);
   const [minutesLeft, setMinutesLeft] = useState<number | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const talkRef = useRef<HTMLDivElement>(null);
@@ -51,7 +56,7 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
       const top = newest.getBoundingClientRect().top - el.getBoundingClientRect().top;
       if (top < 0) el.scrollTop += top - 12;
     }
-  }, [entries, call.urgent, call.problem, call.micHint, activity, file.application, phase]);
+  }, [entries, call.noting, call.urgent, call.problem, call.micHint, activity, file.application, phase]);
 
   const { endsAt } = call;
   useEffect(() => {
@@ -79,24 +84,46 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
     if (!(await say(text))) setInput((now) => now || text);
   };
 
-  const status = {
-    listening: t('শুনছি, বলুন', 'Listening'),
-    thinking: t('একটু ভাবছি…', 'Thinking…'),
-    searching: t('আইন খুঁজছি…', 'Looking for the law…'),
-    speaking: call.micOn ? t('বলছি। আপনি কথা বললে থেমে যাব', 'Speaking. Talk to stop me') : t('উত্তর দিচ্ছি', 'Answering'),
-    quiet: t('লিখুন, বা মাইক চালু করুন', 'Type, or turn the mic on'),
-    reconnecting: t('লাইন কেটে গেছে, আবার জুড়ছি…', 'Line dropped, connecting again…'),
-  }[activity];
+  const isLive = phase === 'live';
+  // The sections found for the question that is being answered now.
+  const lastYou = entries.map((e) => e.who).lastIndexOf('you');
+  const foundNow = new Set(entries.slice(lastYou + 1).flatMap((e) => (e.who === 'law' ? (e.lawIds ?? []) : []))).size;
+  const status = busy
+    ? t('লাইন জুড়ছি…', 'Connecting…')
+    : {
+        listening: t('শুনছি, বলুন', 'Listening'),
+        thinking: foundNow
+          ? t(`${num(String(foundNow))}টা ধারা পেয়েছি, পড়ে দেখছি…`, foundNow === 1 ? 'Found 1 section, reading it…' : `Found ${foundNow} sections, reading them…`)
+          : t('একটু ভাবছি…', 'Thinking…'),
+        searching: t('আইন খুঁজছি…', 'Looking for the law…'),
+        speaking: call.micOn ? t('বলছি। আপনি কথা বললে থেমে যাব', 'Speaking. Talk to stop me') : t('উত্তর দিচ্ছি', 'Answering'),
+        quiet: isLive ? t('মাইক বন্ধ। লিখুন, বা মাইকে চাপ দিন', 'The mic is off. Type, or press the mic') : '',
+        reconnecting: t('লাইন কেটে গেছে, আবার জুড়ছি…', 'Line dropped, connecting again…'),
+      }[activity];
 
   const composer = (
     <div className={s.composer}>
+      <button type="button" className={s.photoButton} disabled={wait} onClick={() => photoRef.current?.click()} aria-label={t('চিঠি বা নোটিশের ছবি দিন', 'Add a photo of a letter or notice')} title={t('চিঠি বা নোটিশের ছবি দিন', 'Add a photo of a letter or notice')}>
+        <Camera className="h-6 w-6" aria-hidden="true" />
+      </button>
+      <input
+        ref={photoRef}
+        type="file"
+        accept={EVIDENCE_ACCEPT}
+        hidden
+        data-testid="agent-photo"
+        onChange={(e) => {
+          setPhoto(e.target.files?.[0] ?? null);
+          e.target.value = ''; // so the same photo can be chosen again
+        }}
+      />
       <textarea
         ref={inputRef}
         rows={1}
         value={input}
         maxLength={MAX_TYPED}
         aria-label={t('এজেন্টকে লিখুন', 'Write to the agent')}
-        placeholder={phase === 'idle' ? t('অথবা এখানে লিখুন', 'Or write it here') : t('লিখে বলুন', 'Write a message')}
+        placeholder={phase === 'idle' ? t('অথবা এখানে লিখুন', 'Or write it here') : isLive ? t('লিখেও বলতে পারেন', 'You can also type') : t('লিখুন, বা মাইকে চাপ দিন', 'Write, or press the mic')}
         onChange={(e) => {
           setInput(e.target.value);
           e.target.style.height = 'auto';
@@ -113,6 +140,20 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
         <ArrowUp className="h-5 w-5" aria-hidden="true" />
       </button>
     </div>
+  );
+
+  const photoReader = photo && (
+    <PhotoReader
+      file={photo}
+      read={call.readPhoto}
+      onRetake={() => photoRef.current?.click()}
+      onClose={() => setPhoto(null)}
+      onUse={(letter) => {
+        setPhoto(null);
+        followRef.current = true;
+        void call.type(`${t('কাগজের ছবি', 'Photo of a paper')}: ${letter.title || t('চিঠি', 'letter')}`, letter);
+      }}
+    />
   );
 
   const problem = call.problem && (
@@ -155,9 +196,9 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
     return (
       <div className={s.start} data-testid="agent-start">
         <h1>{t('বলুন, কী হয়েছে?', 'Tell me what happened')}</h1>
-        <p className={s.lead}>{t('নিজের ভাষায় বলুন বা লিখুন। বাকিটা এজেন্ট আপনার সাথে মিলে গুছিয়ে দেবে।', 'Say it or write it in your own words. The agent works through the rest with you.')}</p>
+        <p className={s.lead}>{t('নিজের ভাষায় বলুন। আইন, কাগজ, ফি আর দরখাস্ত, সব এক ফাইলে গুছিয়ে দেব।', 'Say it in your own words. I will put the law, papers, fees and application together in one file.')}</p>
         <button type="button" className={s.startButton} disabled={busy || authLoading} onClick={() => void call.talk()} data-testid="agent-talk">
-          <VoiceRing activity={busy ? 'starting' : 'idle'}>
+          <VoiceRing petals activity={busy ? 'starting' : 'idle'}>
             <Mic className="h-9 w-9" aria-hidden="true" />
           </VoiceRing>
           <span aria-live="polite">{busy ? t('লাইন জুড়ছি…', 'Connecting…') : t('কথা বলুন', 'Talk now')}</span>
@@ -166,56 +207,76 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
           {call.urgent && <UrgentHelp kind={call.urgent} language={lang} />}
           {problem}
           {composer}
-          <div className={s.starters}>
-            <p id="agent-starters">{t('এমন কিছু হলে চাপ দিয়েই শুরু করুন', 'Is it one of these? Tap to start')}</p>
-            <div role="group" aria-labelledby="agent-starters">
-              {[
-                t('মালিক দুই মাস বেতন দিচ্ছে না', 'My employer has not paid me for two months'),
-                t('ফোন হারিয়ে গেছে, জিডি করতে চাই', 'I lost my phone and want to file a GD'),
-                t('বাড়িওয়ালা অগ্রিমের টাকা ফেরত দিচ্ছে না', 'My landlord will not return my advance'),
-                t('জন্ম নিবন্ধনে নামের বানান ভুল', 'My name is misspelt on my birth certificate'),
-              ].map((text) => (
-                <button key={text} type="button" className={s.starter} disabled={wait} onClick={() => void say(text)}>
-                  {text}
-                </button>
-              ))}
-            </div>
+          {photoReader}
+          <button type="button" className={s.photoStart} disabled={wait} onClick={() => photoRef.current?.click()}>
+            <Camera className="h-6 w-6" aria-hidden="true" />
+            <span>
+              <b>{t('চিঠি বা নোটিশ পেয়েছেন?', 'Got a letter or a notice?')}</b> {t('ছবি তুলে দিন, কী লেখা আছে বুঝিয়ে দেব।', 'Take a photo and I will explain what it says.')}
+            </span>
+          </button>
+          <div className={s.small}>
+            <p>{t('এজেন্ট মানুষ বা আইনজীবী নয়, ভুল হতে পারে। এনআইডি নম্বর, পিন বা পাসওয়ার্ড বলবেন না।', 'The agent is not a person or a lawyer and can make mistakes. Do not say an NID number, PIN or password.')}</p>
+            <details>
+              <summary>{t('আমার কথা কোথায় যায়?', 'Where do my words go?')}</summary>
+              <p>{t('উত্তর তৈরির জন্য আপনার কথা যায় Google-এ, আর লেখা যায় আমাদের AI সেবায়। কাগজের ছবি দিলে তা পড়ার জন্য যায় Meta-র AI সেবায়। MyLaws এর কিছুই জমা রাখে না। কেস ফাইল শুধু আপনার এই ব্রাউজার ট্যাবে থাকে।', 'To make the answer, your voice goes to Google and your writing to our AI services. A photo of a paper goes to Meta’s AI service to be read. MyLaws keeps none of it. The case file stays only in this browser tab.')}</p>
+            </details>
           </div>
-          <Stages />
-          <p className={s.small}>
-            {t(
-              'এজেন্ট মানুষ বা আইনজীবী নয়, ভুল হতে পারে। উত্তর তৈরির জন্য আপনার কথা যায় Google-এ, আর লেখা যায় আমাদের AI সেবায়; MyLaws জমা রাখে না। এনআইডি নম্বর, পিন বা পাসওয়ার্ড বলবেন না।',
-              'The agent is not a person or a lawyer and can make mistakes. To make the answer, your voice goes to Google and your writing to our AI services; MyLaws does not keep them. Do not say an NID number, PIN or password.'
-            )}
-          </p>
         </div>
       </div>
     );
   }
 
   const count = caseItemCount(file);
-  const isLive = phase === 'live';
+  const stages = Object.values(stagesDone(file));
+  const sewn = stages.filter(Boolean).length;
   const lastWord = [...entries].reverse().find((e) => e.who !== 'law');
-  const suggest = !wait && !input.trim() && lastWord?.who === 'agent' && !lastWord.open && (activity === 'quiet' || activity === 'listening');
+  const canSuggest = !wait && !call.noting && !input.trim() && lastWord?.who === 'agent' && !lastWord.open && (activity === 'quiet' || activity === 'listening');
+  const asked = new Set(entries.filter((e) => e.who === 'you').map((e) => e.text.trim()));
+  const usual = [t('এখন আমি কী করব?', 'What do I do now?'), t('কী কী কাগজ লাগবে?', 'Which papers do I need?'), ...(file.application ? [] : [t('দরখাস্ত তৈরি করে দিন', 'Prepare my application')])];
+  const asks = canSuggest ? (file.asks.length ? file.asks : usual).filter((x) => !asked.has(x.trim())) : [];
+  const micLabel = isLive ? (call.micOn ? t('মাইক বন্ধ করুন', 'Turn mic off') : t('মাইক চালু করুন', 'Turn mic on')) : t('মুখে বলুন', 'Talk');
+  const startOver = askClear ? (
+    <div className={s.clear} role="group" aria-label={t('নতুন করে শুরু', 'Start over')}>
+      <p>{t('কথা আর কেস ফাইল মুছে যাবে।', 'This deletes the talk and the case file.')}</p>
+      <button
+        type="button"
+        className={s.endCall}
+        onClick={() => {
+          setAskClear(false);
+          call.clear();
+        }}
+      >
+        {t('মুছে ফেলুন', 'Delete')}
+      </button>
+      <button type="button" className={s.control} autoFocus onClick={() => setAskClear(false)}>
+        {t('রেখে দিন', 'Keep')}
+      </button>
+    </div>
+  ) : null;
   return (
     <div className={s.desk} data-testid="agent-desk">
       <h1 className="sr-only">{t('MyLaws এজেন্ট', 'MyLaws agent')}</h1>
       <div className={s.talkSide}>
         <div className={s.bar}>
-          <VoiceRing activity={isLive || writing ? activity : busy ? 'starting' : 'idle'} level={call.level}>
-            {activity === 'speaking' ? <Volume2 className="h-5 w-5 lg:h-6 lg:w-6" /> : call.micOn || busy ? <Mic className="h-5 w-5 lg:h-6 lg:w-6" /> : isLive ? <MicOff className="h-5 w-5 lg:h-6 lg:w-6" /> : <PenLine className="h-5 w-5 lg:h-6 lg:w-6" />}
-          </VoiceRing>
-          <p className={s.status} role="status">
-            {isLive || writing ? status : busy ? t('লাইন জুড়ছি…', 'Connecting…') : t('লিখুন, বা মুখে বলুন', 'Write, or talk')}
-            {isLive && minutesLeft !== null && minutesLeft <= 2 && (
-              <span>{t(`আর ${num(String(Math.max(1, minutesLeft)))} মিনিট বাকি`, `${Math.max(1, minutesLeft)} min left`)}</span>
-            )}
-          </p>
-          <button ref={fileButtonRef} type="button" className={s.fileButton} onClick={() => setFileOpen(true)} aria-haspopup="dialog">
-            <FolderOpen className="h-5 w-5" aria-hidden="true" />
-            <span>{t('কেস ফাইল', 'Case file')}</span>
-            {count > 0 && <b>{num(String(count))}</b>}
-          </button>
+          {startOver ?? (
+            <>
+              <p className={s.talkTitle}>{file.title || t('নতুন কথা', 'New talk')}</p>
+              <button ref={fileButtonRef} type="button" className={s.fileButton} onClick={() => setFileOpen(true)} aria-haspopup="dialog">
+                <FolderOpen className="h-5 w-5" aria-hidden="true" />
+                <span>{t('কেস ফাইল', 'Case file')}</span>
+                {/* The number is drawn again when it grows, so the eye sees that something was added. */}
+                {count > 0 && <b key={count}>{num(String(count))}</b>}
+                <StitchBar done={sewn} of={stages.length} label={t(`${num(String(stages.length))}টার মধ্যে ${num(String(sewn))}টা ধাপ হয়েছে`, `${sewn} of ${stages.length} parts done`)} />
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              {!isLive && (
+                <button type="button" className={s.again} disabled={busy} onClick={() => setAskClear(true)} title={t('নতুন করে শুরু', 'Start over')}>
+                  <RotateCcw className="h-5 w-5" aria-hidden="true" />
+                  <span>{t('নতুন করে শুরু', 'Start over')}</span>
+                </button>
+              )}
+            </>
+          )}
         </div>
 
         <div
@@ -229,88 +290,79 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
             followRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
           }}
         >
-          {entries.map((e, i) => (
-            <Entry key={e.id} entry={e} newest={i === entries.length - 1 && e.who === 'agent'} onOpenLaw={onOpenLaw} />
-          ))}
+          {entries.map((e, i) => e.who !== 'law' && <Entry key={e.id} entry={e} others={otherLaws(entries, i)} newest={i === entries.length - 1 && e.who === 'agent'} onOpenLaw={onOpenLaw} />)}
           {isLive && !entries.length && <p className={s.opening}>{t('লাইন জুড়েছে। এজেন্ট এখনই কথা শুরু করবে।', 'Connected. The agent is about to speak.')}</p>}
-          {file.application && !writing && <ApplicationCard application={file.application} className={s.inTalk} />}
+          {(writing || (isLive && activity === 'searching')) && (
+            <p className={s.working} aria-hidden="true">
+              <span />
+              {status}
+            </p>
+          )}
+          {file.application && !writing && <ApplicationCard application={file.application} onFill={call.edit.fillApplication} className={s.inTalk} />}
           {call.urgent && <UrgentHelp kind={call.urgent} language={lang} />}
           {problem}
           {micHint}
         </div>
 
         <div className={s.dock}>
-          {suggest && (
-            <div className={s.asks} role="group" aria-label={t('পরের প্রশ্ন', 'What to ask next')}>
-              {[t('এখন আমি কী করব?', 'What do I do now?'), t('কী কী কাগজ লাগবে?', 'Which papers?'), ...(file.application ? [] : [t('দরখাস্ত তৈরি করে দিন', 'Prepare my application')])].map((text) => (
-                <button key={text} type="button" onClick={() => void say(text)}>
-                  {text}
+          {asks.length > 0 && (
+            <div className={s.asks} role="group" aria-label={t('পরের কথা', 'What to say next')} key={asks.join()}>
+              {asks.map((text) => (
+                <button key={text} type="button" className={s.tap} onClick={() => void say(text)}>
+                  {num(text)}
                 </button>
               ))}
             </div>
           )}
-          {composer}
-          <div className={s.controls}>
-            {isLive ? (
-              <>
-                <button type="button" className={call.micOn ? s.control : s.micOn} onClick={() => void call.toggleMic()}>
-                  {call.micOn ? <MicOff className="h-5 w-5" aria-hidden="true" /> : <Mic className="h-5 w-5" aria-hidden="true" />}
-                  <span>{call.micOn ? t('মাইক বন্ধ করুন', 'Turn mic off') : t('মাইক চালু করুন', 'Turn mic on')}</span>
-                </button>
-                <button type="button" className={`${s.control} ${s.iconOnPhone}`} onClick={call.toggleVoice}>
-                  {call.voiceOn ? <VolumeX className="h-5 w-5" aria-hidden="true" /> : <Volume2 className="h-5 w-5" aria-hidden="true" />}
-                  <span>{call.voiceOn ? t('শব্দ বন্ধ করুন', 'Turn sound off') : t('শব্দ চালু করুন', 'Turn sound on')}</span>
-                </button>
-                {activity === 'speaking' && (
-                  <button type="button" className={s.control} onClick={call.hush}>
-                    <Square className="h-4 w-4 fill-current" aria-hidden="true" />
-                    <span>{t('থামুন', 'Stop')}</span>
-                  </button>
-                )}
-                {call.micOn && call.mics && call.mics.all.length > 1 && (
-                  <select className={s.micPick} aria-label={t('কোন মাইক', 'Which microphone')} value={call.mics.current.id} onChange={(e) => void call.pickMic(e.target.value)}>
-                    {call.mics.all.map((m) => (
-                      <option key={m.id} value={m.id}>
-                        {m.name}
-                      </option>
-                    ))}
-                  </select>
-                )}
-                <button type="button" className={`${s.endCall} ${s.iconOnPhone}`} onClick={() => call.end()}>
-                  <PhoneOff className="h-5 w-5" aria-hidden="true" />
-                  <span>{t('শেষ করুন', 'End')}</span>
-                </button>
-              </>
-            ) : askClear ? (
-              <>
-                <p>{t('কথা আর কেস ফাইল মুছে যাবে।', 'This deletes the talk and the case file.')}</p>
-                <button
-                  type="button"
-                  className={s.endCall}
-                  onClick={() => {
-                    setAskClear(false);
-                    call.clear();
-                  }}
-                >
-                  {t('মুছে ফেলুন', 'Delete')}
-                </button>
-                <button type="button" className={s.control} onClick={() => setAskClear(false)}>
-                  {t('রেখে দিন', 'Keep')}
-                </button>
-              </>
-            ) : (
-              <>
-                <button type="button" className={s.micOn} disabled={busy || authLoading} onClick={() => void call.talk()}>
-                  <Mic className="h-5 w-5" aria-hidden="true" />
-                  <span>{t('কথা বলুন', 'Talk')}</span>
-                </button>
-                <button type="button" className={s.control} disabled={busy} onClick={() => setAskClear(true)}>
-                  <Trash2 className="h-5 w-5" aria-hidden="true" />
-                  <span>{t('নতুন করে শুরু', 'Start over')}</span>
-                </button>
-              </>
-            )}
+          <p className={isLive || busy ? s.status : 'sr-only'} role="status">
+            {status}
+            {isLive && minutesLeft !== null && minutesLeft <= 2 && <span>{t(`আর ${num(String(Math.max(1, minutesLeft)))} মিনিট বাকি`, `${Math.max(1, minutesLeft)} min left`)}</span>}
+          </p>
+          {photoReader}
+          <div className={s.say}>
+            {composer}
+            <button
+              type="button"
+              className={s.micButton}
+              data-live={isLive}
+              disabled={busy || authLoading}
+              aria-label={micLabel}
+              title={micLabel}
+              onClick={() => void (isLive ? call.toggleMic() : call.talk())}
+              data-testid="agent-mic"
+            >
+              <VoiceRing activity={isLive ? activity : busy ? 'starting' : 'idle'} level={call.level}>
+                {isLive && !call.micOn ? <MicOff className="h-6 w-6" aria-hidden="true" /> : <Mic className="h-6 w-6" aria-hidden="true" />}
+              </VoiceRing>
+            </button>
           </div>
+          {isLive && (
+            <div className={s.controls}>
+              <button type="button" className={s.control} onClick={call.toggleVoice}>
+                {call.voiceOn ? <VolumeX className="h-5 w-5" aria-hidden="true" /> : <Volume2 className="h-5 w-5" aria-hidden="true" />}
+                <span>{call.voiceOn ? t('শব্দ বন্ধ', 'Sound off') : t('শব্দ চালু', 'Sound on')}</span>
+              </button>
+              {activity === 'speaking' && (
+                <button type="button" className={s.control} onClick={call.hush}>
+                  <Square className="h-4 w-4 fill-current" aria-hidden="true" />
+                  <span>{t('থামুন', 'Stop')}</span>
+                </button>
+              )}
+              {call.micOn && call.mics && call.mics.all.length > 1 && (
+                <select className={s.micPick} aria-label={t('কোন মাইক', 'Which microphone')} value={call.mics.current.id} onChange={(e) => void call.pickMic(e.target.value)}>
+                  {call.mics.all.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name}
+                    </option>
+                  ))}
+                </select>
+              )}
+              <button type="button" className={s.endCall} onClick={() => call.end()}>
+                <PhoneOff className="h-5 w-5" aria-hidden="true" />
+                <span>{t('কথা শেষ', 'End call')}</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -323,48 +375,72 @@ export function AgentMode({ onOpenLaw, onUseChat }: { onOpenLaw: (id: string) =>
           </button>
         </div>
         <div className={s.filePaper} tabIndex={0} role="group" aria-label={t('কেস ফাইলের লেখা', 'What is in the case file')}>
-        <CaseFilePanel
-          file={file}
-          onOpenLaw={(id) => {
-            setFileOpen(false);
-            onOpenLaw(id);
-          }}
-        />
-        <p className={s.fileNote}>{t('এই ফাইল শুধু আপনার এই ব্রাউজার ট্যাবে থাকে।', 'This file stays only in this browser tab.')}</p>
+          <p className={s.noting} data-on={call.noting} aria-hidden={!call.noting}>
+            {t('ফাইলে লিখছি…', 'Writing it down…')}
+          </p>
+          <CaseFilePanel
+            file={file}
+            edit={call.edit}
+            onOpenLaw={(id) => {
+              setFileOpen(false);
+              onOpenLaw(id);
+            }}
+          />
+          <p className={s.fileNote}>{t('এই ফাইল শুধু আপনার এই ব্রাউজার ট্যাবে থাকে।', 'This file stays only in this browser tab.')}</p>
         </div>
       </aside>
     </div>
   );
 }
 
-function Entry({ entry, newest, onOpenLaw }: { entry: TalkEntry; newest: boolean; onOpenLaw: (id: string) => void }) {
+/** The sections that came up for the same question but that the answer did not name. Shown once, under its last words. */
+function otherLaws(entries: TalkEntry[], at: number): string[] {
+  if (entries[at].who !== 'agent' || entries[at].open) return [];
+  let from = at;
+  while (from > 0 && entries[from - 1].who !== 'you') from--;
+  let to = at + 1;
+  while (to < entries.length && entries[to].who !== 'you') to++;
+  const turn = entries.slice(from, to);
+  if (entries.slice(at + 1, to).some((e) => e.who === 'agent')) return [];
+  const used = new Set(turn.flatMap((e) => e.used ?? []));
+  return [...new Set(turn.flatMap((e) => e.lawIds ?? []))].filter((id) => !used.has(id));
+}
+
+function Entry({ entry, others, newest, onOpenLaw }: { entry: TalkEntry; others: string[]; newest: boolean; onOpenLaw: (id: string) => void }) {
   const { t, num } = useApp();
-  if (entry.who === 'law') {
-    const ids = entry.lawIds;
-    return (
-      <div className={s.law}>
-        <p>
-          {!ids
-            ? t('আইন খুঁজছি…', 'Looking for the law…')
-            : ids.length
-              ? t('এই আইনগুলো মিলতে পারে। চাপ দিলে পড়া যাবে:', 'These sections may fit. Tap one to read it:')
-              : t('মেলে এমন ধারা পাইনি।', 'No matching section found.')}
-        </p>
-        {!!ids?.length && <LawChips ids={ids} onOpen={onOpenLaw} />}
-      </div>
-    );
-  }
+  const doubts = [
+    ...(entry.unmatched?.length ? [t(`ধারা ${entry.unmatched.map(num).join(', ')}`, `section ${entry.unmatched.join(', ')}`)] : []),
+    ...(entry.unsure ?? []).map(num),
+  ];
   return (
     <div className={entry.who === 'you' ? s.you : s.agent} data-newest={newest || undefined}>
       <span className="sr-only">{entry.who === 'you' ? t('আপনি: ', 'You: ') : t('এজেন্ট: ', 'Agent: ')}</span>
       <p>{entry.text}</p>
-      {!!entry.unmatched?.length && (
-        <p className={s.unmatched}>
-          {t(
-            `ধারা ${entry.unmatched.map(num).join(', ')} আমাদের আইনের তালিকায় মেলাতে পারিনি। ব্যবহার করার আগে যাচাই করুন।`,
-            `We could not match section ${entry.unmatched.join(', ')} in our law library. Check it before you use it.`
-          )}
-        </p>
+      {entry.letter && (
+        <details className={s.more}>
+          <summary>
+            <FileText className="mr-2 h-4 w-4" aria-hidden="true" />
+            {t('কাগজে যা লেখা', 'What the paper says')}
+          </summary>
+          <p className={s.letterText}>{entry.letter.text}</p>
+        </details>
+      )}
+      {doubts.length > 0 && (
+        <div className={s.doubt} role="note">
+          <p>{t('এগুলো আমাদের আইনের তালিকায় মেলাতে পারিনি। ব্যবহার করার আগে যাচাই করুন:', 'We could not match these in our law library. Check them before you use them:')}</p>
+          <ul>
+            {doubts.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {!!entry.used?.length && <LawChips ids={entry.used} onOpen={onOpenLaw} />}
+      {others.length > 0 && (
+        <details className={s.more}>
+          <summary>{t(`কাছাকাছি আরও ${num(String(others.length))}টা ধারা`, others.length === 1 ? '1 more related section' : `${others.length} more related sections`)}</summary>
+          <LawChips ids={others} onOpen={onOpenLaw} />
+        </details>
       )}
     </div>
   );

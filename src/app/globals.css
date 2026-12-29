@@ -6,9 +6,9 @@
 
 :root {
   /* Warm Aged Parchment (Exact match to NyayaAI landing page) */
-  --bg-color: #FBF9F5;
+  --bg-color: #FFFFFF;
   --bg-texture-tint: rgba(220, 210, 195, 0.45);
-  --surface-color: #FAF8F5;
+  --surface-color: #FFFFFF;
   --surface-card: #FFFFFF;
   --primary-text: #161412;
   --secondary-text: #4A453E;
@@ -36,7 +36,7 @@ html {
 }
 
 html, body {
-  background-color: #FBF9F5 !important;
+  background-color: #FFFFFF !important;
   color: #161412 !important;
   font-family: var(--font-hind), system-ui, -apple-system, sans-serif;
   font-variant-numeric: tabular-nums lining-nums;
@@ -48,6 +48,11 @@ html, body {
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
+}
+
+.bg-bg-light,
+.bg-surface-light {
+  background-color: #FFFFFF !important;
 }
 
 /* Scroll indicator bounce animation */
@@ -69,7 +74,7 @@ html, body {
 
 /* 96px x 96px CSS linear-gradient drafting grid (1px lines with subtle warm tone) */
 .drafting-grid-96 {
-  background-color: #FBF9F5;
+  background-color: #FFFFFF;
   background-image: 
     linear-gradient(to right, rgba(143, 100, 40, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(143, 100, 40, 0.04) 1px, transparent 1px);
@@ -84,13 +89,17 @@ html, body {
   background-size: 96px 96px;
 }
 
-/* Display headings: bold, geometric, modern Bengali typeface matching reference */
+/* Display headings: original MyLaws typography; navigation bar keeps Lora + Noto Serif Bengali via .font-nav */
 .font-display {
   font-family: var(--font-anek), var(--font-cinzel), serif;
 }
 
 .font-cinzel {
   font-family: var(--font-cinzel), var(--font-anek), serif;
+}
+
+.font-nav {
+  font-family: var(--font-lora), var(--font-bn-serif), Georgia, serif;
 }
 
 .font-anek {
@@ -776,23 +785,10 @@ html, body {
    set from one rAF loop in the component. Everything is prefixed ps-.
    ===================================================================================== */
 .ps-section {
-  background:
-    radial-gradient(1200px 500px at 70% 10%, rgba(201, 169, 110, 0.14), transparent 60%),
-    linear-gradient(180deg, #fbf9f5 0%, #f4efe3 100%);
+  background: #FFFFFF;
 }
 .ps-aurora {
-  position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 60vw;
-  height: 60vw;
-  max-width: 760px;
-  max-height: 760px;
-  border-radius: 9999px;
-  background: conic-gradient(from 180deg, rgba(201, 169, 110, 0.22), rgba(130, 90, 35, 0.05), rgba(201, 169, 110, 0.18));
-  filter: blur(70px);
-  animation: ps-aurora-spin 26s linear infinite;
-  pointer-events: none;
+  display: none;
 }
 @keyframes ps-aurora-spin {
   to { transform: rotate(360deg); }
@@ -913,7 +909,7 @@ html, body {
   height: 100%;
   border-radius: 36px;
   overflow: hidden;
-  background: #fbf9f5;
+  background: #ffffff;
   display: flex;
   flex-direction: column;
   font-family: var(--font-hind), var(--font-inter), system-ui, sans-serif;
@@ -1161,9 +1157,9 @@ html, body {
 .ps-callout.is-active { opacity: 1; transform: translateZ(90px); transition-delay: 0.35s; }
 .ps-callout-dot { width: 8px; height: 8px; border-radius: 50%; background: #825a23; box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.25); }
 .ps-callout-ask { right: calc(100% + 18px); bottom: 150px; }
-.ps-callout-answer { right: -56px; bottom: 58px; }
-.ps-callout-checklist { right: calc(100% + 18px); top: 200px; }
-.ps-callout-draft { right: -56px; top: 96px; }
+.ps-callout-answer { left: calc(100% + 18px); bottom: 120px; }
+.ps-callout-casefile { right: calc(100% + 18px); top: 200px; }
+.ps-callout-draft { left: calc(100% + 18px); top: 150px; }
 .ps-callout-offline { right: calc(100% + 18px); top: 130px; }
 
 .ps-hint {
@@ -1182,7 +1178,7 @@ html, body {
   .ps-phone { scale: 0.8; }
   .ps-callout { font-size: 11px; padding: 6px 10px; }
   .ps-callout-ask,
-  .ps-callout-checklist,
+  .ps-callout-casefile,
   .ps-callout-offline { right: auto; left: -34px; }
   .ps-callout-answer,
   .ps-callout-draft { right: -38px; }
@@ -1241,7 +1237,550 @@ html, body {
 .ps-offer-btn { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 7px; border-radius: 10px; background: #7a5323; color: #fff; font-size: 10.5px; font-weight: 700; }
 .ps-scene.is-active .ps-offer-btn { animation: ps-glow 2.4s 3.2s ease-in-out infinite; }
 @keyframes ps-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(122, 83, 35, 0); } 50% { box-shadow: 0 0 0 4px rgba(122, 83, 35, 0.18); } }
-@media (prefers-reduced-motion: reduce) { .ps-scene.is-active .ps-offer-btn { animation: none; } }
+
+/* Pixel-faithful miniature of the real MyLaws Agent Mode app (explicit px sizes for 292px frame) */
+.ps-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9999px;
+  border: 1px solid #e2dcce;
+  background: #f4f1e9;
+  font-size: 9px;
+  font-weight: 600;
+  color: #4a453e;
+  line-height: 1;
+}
+.ps-mode-pill > span { padding: 4px 8px; }
+.ps-mode-pill > b {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 9px;
+  border-radius: 9999px;
+  background: #102332;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Screen 1: Agent Start Screen (Nakshi Kantha lotus ring + composer + photo notice prompt) */
+.ps-start-pane {
+  gap: 9px;
+  padding: 10px 12px 12px;
+  align-items: stretch;
+  background: #ffffff;
+}
+.ps-start-head {
+  text-align: center;
+  display: grid;
+  gap: 3px;
+  padding-inline: 4px;
+}
+.ps-start-head b {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #102332;
+}
+.ps-start-head small {
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: #4a453e;
+}
+.ps-kantha-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-block: 4px 2px;
+}
+.ps-kantha-wrap > b {
+  font-size: 11px;
+  font-weight: 700;
+  color: #102332;
+}
+.ps-kantha-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+}
+.ps-kantha-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: ps-kantha-breathe 4.4s ease-in-out infinite;
+}
+.ps-kantha-ring line {
+  stroke: #dcc9a8;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.ps-kantha-petal path {
+  fill: none;
+  stroke: #b58a4e;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 2.6 2.3;
+}
+@keyframes ps-kantha-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+.ps-kantha-center {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: #102332;
+  color: #fff;
+  box-shadow: 0 8px 20px -8px rgba(16, 35, 50, 0.5);
+}
+.ps-agent-composer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 9px;
+  border: 1px solid #807568;
+  border-radius: 9999px;
+  background: #fff;
+  min-width: 0;
+  flex: 1;
+}
+.ps-agent-composer .ps-input {
+  min-height: 22px;
+  font-size: 9.5px;
+  line-height: 1.3;
+  color: #161412;
+  overflow: hidden;
+}
+.ps-agent-composer .ps-input.is-empty { color: #5f584f; }
+.ps-send-circle {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 9999px;
+  background: #f4f1e9;
+  color: #807568;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+.ps-send-circle.is-sent { background: #102332; color: #fff; }
+.ps-photo-start {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 9px;
+  border: 1.5px dashed #b58a4e;
+  border-radius: 10px;
+  background: #fffdf8;
+  font-size: 9px;
+  line-height: 1.4;
+  color: #102332;
+}
+.ps-photo-start b { font-weight: 700; }
+.ps-start-small {
+  margin-top: auto;
+  text-align: center;
+  font-size: 8.5px;
+  line-height: 1.35;
+  color: #5f584f;
+}
+
+/* Screen 2: Mobile Agent Conversation Desk */
+.ps-pane-flush {
+  padding: 0;
+  gap: 0;
+  background: #ffffff;
+}
+.ps-desk-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border-bottom: 1px solid #e2dcce;
+  background: #fff;
+}
+.ps-file-btn {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: #f4ece0;
+  color: #102332;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.ps-file-btn > span:first-of-type { white-space: nowrap; }
+.ps-file-btn b {
+  display: grid;
+  place-items: center;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 9999px;
+  background: #825a23;
+  color: #fff;
+  font-size: 8px;
+  line-height: 1;
+}
+.ps-stitch-bar {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+}
+.ps-file-btn .ps-stitch-bar {
+  margin-left: auto;
+  width: 34px;
+  flex: none;
+}
+.ps-stitch-bar i {
+  flex: 1;
+  height: 3.5px;
+  border-radius: 9999px;
+  background: #dcc9a8;
+}
+.ps-stitch-bar i.is-on { background: #102332; }
+.ps-desk-reset {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 7px;
+  color: #102332;
+}
+.ps-talk-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 12px 10px;
+  flex: 1;
+  min-height: 0;
+}
+.ps-you {
+  align-self: flex-end;
+  max-width: 84%;
+  padding: 7px 10px;
+  border: 1px solid #dcc9a8;
+  border-radius: 13px 13px 3px 13px;
+  background: #f4ece0;
+  color: #161412;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.ps-agent-msg {
+  align-self: flex-start;
+  display: grid;
+  gap: 8px;
+  color: #102332;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.ps-laws {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.ps-law-act {
+  font-size: 9px;
+  font-weight: 700;
+  color: #1f4560;
+}
+.ps-law-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid #c9d7e0;
+  border-radius: 8px;
+  background: #eaf0f4;
+  color: #1f4560;
+  font-size: 9px;
+  font-weight: 700;
+}
+.ps-dock {
+  margin-top: auto;
+  display: grid;
+  gap: 6px;
+  padding: 7px 8px 10px;
+  border-top: 1px solid #e2dcce;
+  background: #fff;
+}
+.ps-asks {
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+}
+.ps-tap {
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid #dcc9a8;
+  border-radius: 9999px;
+  background: #fffdf8;
+  color: #102332;
+  font-size: 8.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ps-say {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ps-mini-mic {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9999px;
+  background: #102332;
+  color: #fff;
+  box-shadow: 0 0 0 2.5px #fff, 0 0 0 4px #dcc9a8;
+}
+
+/* Screens 3 & 4: Slide-up Paper-Folder CaseFilePanel & ApplicationCard */
+.ps-folder-pane { background: #fffdf8; }
+.ps-folder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 11px;
+  border-bottom: 1px solid #dcc9a8;
+  background: #f4ece0;
+}
+.ps-folder-head b {
+  font-size: 11px;
+  font-weight: 700;
+  color: #102332;
+}
+.ps-folder-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 11px;
+  flex: 1;
+  min-height: 0;
+}
+.ps-folder-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #102332;
+}
+.ps-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ps-stages li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font-size: 8px;
+  font-weight: 600;
+  color: #5f584f;
+  text-align: center;
+}
+.ps-stages li + li::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: calc(-50% + 12px);
+  right: calc(50% + 12px);
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #dcc9a8 0 4px, transparent 4px 7px);
+}
+.ps-stages li[data-done='true']::before {
+  background: repeating-linear-gradient(90deg, #102332 0 4px, transparent 4px 7px);
+}
+.ps-stages li[data-done='true'] { color: #102332; font-weight: 700; }
+.ps-stage-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 1.5px dashed #c9b48c;
+  background: #fffdf8;
+  color: #734f1d;
+}
+.ps-stages li[data-done='true'] .ps-stage-dot {
+  border: 0;
+  background: #102332;
+  color: #fff;
+}
+.ps-folder-part { display: grid; gap: 3px; }
+.ps-folder-part-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ps-folder-part h3 {
+  font-size: 10px;
+  font-weight: 700;
+  color: #734f1d;
+}
+.ps-folder-part-head span {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #734f1d;
+}
+.ps-stitch-checks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ps-stitch-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #dcc9a8;
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: #161412;
+  transition: color 200ms ease;
+}
+.ps-stitch-checks li:last-child { border-bottom: 0; }
+.ps-stitch-checks li[data-checked='true'] { color: #5f584f; }
+.ps-stitch-box {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 1px;
+  border-radius: 4px;
+  border: 1.5px solid #807568;
+  background: #fff;
+  color: transparent;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+.ps-stitch-checks li[data-checked='true'] .ps-stitch-box {
+  background: #f4ece0;
+  border-color: #825a23;
+  color: #825a23;
+}
+.ps-guide {
+  display: grid;
+  gap: 5px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: #eaf0f4;
+}
+.ps-guide h3 {
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1f4560;
+}
+.ps-guide-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed #b4c6d2;
+}
+.ps-guide-row span { font-size: 9px; color: #161412; }
+.ps-guide-row b { font-size: 10.5px; font-weight: 800; color: #102332; }
+.ps-folder-note {
+  margin-top: auto;
+  font-size: 8.5px;
+  line-height: 1.35;
+  color: #5f584f;
+}
+
+/* Screen 4: ApplicationCard + CaseFilePanel export buttons */
+.ps-app-card {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #102332;
+  border-radius: 10px;
+  background: #fff;
+}
+.ps-app-name {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #102332;
+}
+.ps-app-quiet {
+  font-size: 8.5px;
+  line-height: 1.35;
+  color: #4a453e;
+}
+.ps-mini-doc {
+  display: grid;
+  gap: 5px;
+  padding-top: 7px;
+  border-top: 1px dashed #dcc9a8;
+}
+.ps-mini-doc small {
+  font-size: 8.5px;
+  line-height: 1.3;
+  color: #4a453e;
+}
+.ps-mini-doc .ps-lines { gap: 5px; margin-block: 3px; }
+.ps-mini-doc .ps-lines i { height: 4px; }
+.ps-mini-doc .ps-sign { margin-top: 2px; }
+.ps-mini-doc .ps-sign span { width: 64px; height: 12px; }
+.ps-app-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #102332;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.ps-take-row {
+  margin-top: auto;
+  display: flex;
+  gap: 6px;
+}
+.ps-app-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid #102332;
+  border-radius: 8px;
+  background: #fffdf8;
+  color: #102332;
+  font-size: 8.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ps-app-outline-wide { flex: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .ps-scene.is-active .ps-offer-btn,
+  .ps-kantha-ring svg { animation: none; }
+}
 
 /* Scroll reveal on the landing page: section titles and cards rise gently as they come into view.
    CSS only (scroll-driven animations). Browsers without animation-timeline, and anyone who asked for
@@ -1264,31 +1803,6 @@ html, body {
   to { opacity: 1; transform: none; }
 }
 
-/* Floating MyLaws AI launcher: a slow gold halo, and a panel that rises from the launcher */
-.agent-halo {
-  box-shadow: 0 0 0 0 rgba(167, 122, 58, 0.45);
-  animation: agent-halo 3.2s ease-out infinite;
-}
-@keyframes agent-halo {
-  0% { box-shadow: 0 0 0 0 rgba(167, 122, 58, 0.45); }
-  60%, 100% { box-shadow: 0 0 0 10px rgba(167, 122, 58, 0); }
-}
-.agent-panel {
-  transform-origin: bottom right;
-  animation: agent-panel-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@keyframes agent-panel-in {
-  from { opacity: 0; transform: translateY(10px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .agent-halo,
-  .agent-panel {
-    animation: none;
-  }
-}
-
 /* Bangla is never letter-spaced: tracking splits vowel signs and conjuncts from their letters ("স র া স রি").
    The tracking-* utilities were chosen for English capitals, so in Bangla mode they fall back to normal. */
 html[lang='bn'] [class*='tracking-'] { letter-spacing: normal; }
@@ -1298,33 +1812,14 @@ html[lang='bn'] [class*='tracking-'] { letter-spacing: normal; }
 /* Light-deep brown band for the home "pillars" and "legal aid" sections. Body text #4A453E on it is
    about 5:1 (AA); white cards inside keep their own colours. */
 .section-brown {
-  background: linear-gradient(180deg, #EBDDC8 0%, #E2CFB3 100%);
+  background: #FFFFFF;
 }
 .section-brown .text-secondary-light { color: #3F362C; }
 .section-brown .text-accent-light:not([class*='bg-']) { color: #5C3F17; }
 
-/* Home page: soft drifting dots behind the content. Low opacity, below everything, off for reduced motion. */
+/* Home page: pure crisp white background with no visual noise. */
 .home-ambient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.55;
-  background-image:
-    radial-gradient(circle, rgba(130, 90, 35, 0.22) 1.2px, transparent 1.6px),
-    radial-gradient(circle, rgba(184, 134, 11, 0.16) 1px, transparent 1.4px);
-  background-size: 46px 46px, 73px 73px;
-  background-position: 0 0, 23px 31px;
-  animation: home-ambient-drift 60s linear infinite;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 85%);
-  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 85%);
-}
-@keyframes home-ambient-drift {
-  from { background-position: 0 0, 23px 31px; }
-  to { background-position: 460px 230px, -342px 469px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-ambient { animation: none; }
+  display: none;
 }
 
 /* Site footer: deep brown with white text on every page (contrast above 12:1). */
@@ -1391,6 +1886,11 @@ html[lang='bn'] .font-cinzel {
   text-transform: none;
   font-weight: 600;
 }
+html[lang='bn'] .font-nav {
+  font-family: var(--font-bn-serif), var(--font-lora), Georgia, serif;
+  text-transform: none;
+  font-weight: 700;
+}
 html[lang='bn'] .uppercase { text-transform: none; }
 /* Sizes: labels 14px, reading text (text-sm, and any paragraph) 16px. :where() keeps these as light as the
    Tailwind classes they adjust, so a larger size set for wider screens (sm:text-lg) still wins. */
@@ -1417,8 +1917,8 @@ html[lang='bn'] :is(.leading-none, .leading-tight, .leading-snug, [class*='leadi
   --tp-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --tp-bronze: #825A23;
   --tp-bronze-deep: #6B4819;
-  background: #F2EAE0;
-  border-bottom: 1px solid #DFD3BE;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E7E2D6;
   color: #161412;
   overflow: clip;
 }
@@ -1999,7 +2499,7 @@ html[lang='bn'] :is(.leading-none, .leading-tight, .leading-snug, [class*='leadi
   .ps-hint,
   .ps-callout { display: none; }
 
-  .ps-section { background: #F6F1E7; }
+  .ps-section { background: #FFFFFF; }
   .ps-section .text-center:first-child { animation: none; }
   /* The phone is drawn at 80%, so its box is taller than the stage: center it instead of pushing it down. */
   .ps-stage { height: 490px; grid-template-rows: minmax(0, 1fr); }
@@ -2043,7 +2543,7 @@ html[lang='bn'] :is(.leading-none, .leading-tight, .leading-snug, [class*='leadi
   --rm-ink: #161412;
   --rm-soft: #4A453E;
   --rm-line: #E7E2D6;
-  --rm-paper: #FBF9F5;
+  --rm-paper: #FFFFFF;
   --rm-sand: #DCC9A8;
   --rm-navy: #102332;
   background: var(--rm-paper);

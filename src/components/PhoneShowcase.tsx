@@ -14,25 +14,29 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
+  ArrowUp,
+  AudioLines,
   BookOpen,
+  Camera,
   Check,
-  ChevronDown,
-  Clock3,
+  ChevronRight,
   Copy,
+  Download,
   FileText,
-  MapPin,
-  ShieldCheck,
-  BadgeCheck,
+  FolderOpen,
+  Hand,
   Languages,
-  ListChecks,
+  MessageCircle,
   MessageSquare,
+  Mic,
+  RotateCcw,
   Scale,
   Smartphone,
-  Hand,
+  X,
 } from 'lucide-react';
 import { useApp } from '@/components/AppContext';
 
-type SceneId = 'ask' | 'answer' | 'checklist' | 'draft';
+type SceneId = 'ask' | 'answer' | 'casefile' | 'draft';
 
 interface Scene {
   id: SceneId;
@@ -48,47 +52,47 @@ interface Scene {
 const SCENES: Scene[] = [
   {
     id: 'ask',
-    icon: MessageSquare,
-    title: ['নিজের ভাষায় জিজ্ঞেস করুন', 'Ask in your own words'],
+    icon: Mic,
+    title: ['বলুন, লিখুন বা চিঠির ছবি দিন', 'Speak, write, or snap a notice'],
     body: [
-      'বাংলা, ইংরেজি বা বাংলিশে লিখুন। আইনের ভাষা জানতে হবে না।',
-      'Write in Bangla, English or Banglish. No legal words needed.',
+      'এজেন্ট মোডে মুখে কথা বলুন, নিজের ভাষায় লিখুন, কিংবা কোনো চিঠি বা নোটিশের ছবি তুলে দিন।',
+      'Talk live in Agent Mode, type in your own words, or snap a photo of a letter or legal notice.',
     ],
     pose: { rx: 6, ry: -18 },
-    callout: ['বাংলা · English · Banglish', 'বাংলা · English · Banglish'],
+    callout: ['কণ্ঠ · লেখা · ছবির পাঠক', 'Voice · Text · Photo reader'],
   },
   {
     id: 'answer',
     icon: BookOpen,
-    title: ['সহজ উত্তর, আইনের ধারাসহ', 'A plain answer, with the law cited'],
+    title: ['সহজ ব্যাখ্যা ও যাচাইকৃত আইন', 'Plain answer & verified law'],
     body: [
-      'কোন আইনের কোন ধারা, তা উত্তরের সাথেই থাকে।',
-      'Each answer names the law and the section.',
+      'বাংলাদেশ কোডের আসল ধারা ও আপনার অধিকার সহজ কথায় বুঝিয়ে দেয়, যাচাইকৃত উৎসসহ।',
+      'Explains your rights and exact Bangladesh Code sections in plain words, linked straight to the statute.',
     ],
     pose: { rx: 4, ry: -6 },
     callout: ['দণ্ডবিধি ১৮৬০ · ধারা ৩৭৯', 'Penal Code 1860 · s.379'],
   },
   {
-    id: 'checklist',
-    icon: ListChecks,
-    title: ['ধাপে ধাপে করণীয়', 'A step-by-step checklist'],
+    id: 'casefile',
+    icon: FolderOpen,
+    title: ['স্বয়ংক্রিয় লাইভ কেস ফাইল', 'Live case file built as you talk'],
     body: [
-      'কোথায় যাবেন, কী সাথে নেবেন। কাজ শেষ হলে টিক দিন।',
-      'Where to go and what to bring. Tick each step as you go.',
+      'কথা এগোলেই ঘটনা, প্রয়োজনীয় কাগজ, সরকারি ফি আর করণীয় তালিকা এক ফাইলে গুছিয়ে নেয়।',
+      'Facts, required papers, official fees, and your action checklist fill in automatically in one private file.',
     ],
     pose: { rx: 5, ry: 10 },
-    callout: ['আপনার অগ্রগতি সংরক্ষিত', 'Your progress is saved'],
+    callout: ['কাগজ · সরকারি ফি · করণীয়', 'Papers · Fees · Checklist'],
   },
   {
     id: 'draft',
     icon: FileText,
-    title: ['আবেদন তৈরি', 'Your application, ready'],
+    title: ['আবেদন ও কেস শিট প্রস্তুত', 'Ready application & case sheet'],
     body: [
-      'আপনার তথ্য দিয়ে জিডি বা অভিযোগ তৈরি হয়। জমা দেবেন আপনি নিজে।',
-      'A GD or complaint filled with your details. You file it yourself.',
+      'কেস ফাইলের তথ্য থেকেই জিডি বা অভিযোগপত্র তৈরি হয় — এক ক্লিকে প্রিন্ট বা পিডিএফ নিন।',
+      'Your GD or complaint auto-fills from the case file — copy, print, or download a clean A4 PDF in one tap.',
     ],
     pose: { rx: 7, ry: -12 },
-    callout: ['PDF · A4 · বাংলা', 'PDF · A4 · Bangla'],
+    callout: ['অটো-ফিলড · A4 PDF · বাংলা', 'Auto-filled · A4 PDF · Bangla'],
   },
 ];
 
@@ -258,15 +262,21 @@ export function PhoneShowcase() {
     >
       <div className="ps-aurora" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-sm:text-left space-y-2 mb-3 sm:mb-8 max-w-2xl mx-auto">
+        <div className="text-center max-sm:text-left space-y-2.5 mb-4 sm:mb-8 max-w-2xl mx-auto">
+          <div className="flex sm:justify-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DEC9] bg-[#FAF8F4] px-3 py-1 text-xs font-bold text-[#5C3F17] font-hind">
+              <AudioLines className="h-3.5 w-3.5 text-accent-light" aria-hidden="true" />
+              {t('চ্যাট ও এজেন্ট মোড · কণ্ঠ, লেখা ও ছবি', 'Chat & Agent Mode · Voice, text & photo')}
+            </span>
+          </div>
           <h2
             id="see-it-work-title"
             className={`${bn ? 'font-anek font-extrabold leading-[1.3]' : 'font-display font-bold leading-tight'} text-2xl sm:text-4xl text-primary-light tracking-tight [text-wrap:balance]`}
           >
-            {t('প্রশ্ন থেকে আবেদন, চার ধাপে', 'From question to application, in four steps')}
+            {t('কথা বলা থেকে আবেদন তৈরি, চার ধাপে', 'From your story to a ready application, in four steps')}
           </h2>
           <p className="hidden sm:block text-base text-secondary-light font-hind">
-            {t('যেকোনো ধাপে চাপ দিয়ে দেখুন।', 'Tap any step to see it.')}
+            {t('যেকোনো ধাপে চাপ দিয়ে দেখুন MyLaws কীভাবে পুরো কেস ফাইল গুছিয়ে দেয়।', 'Tap any step to see how MyLaws builds your case file.')}
           </p>
         </div>
 
@@ -355,12 +365,19 @@ export function PhoneShowcase() {
 
             <div className="mt-1 sm:mt-5 flex flex-wrap sm:justify-center lg:justify-start gap-2.5">
               <Link
-                href="/ask"
-                className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-[#141210] min-h-[44px] px-4 py-2.5 text-base font-bold text-white font-hind shadow-sm hover:bg-[#231F1C] transition-colors active-press"
+                href="/ask?mode=agent"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#102332] min-h-[48px] sm:min-h-[44px] max-sm:w-full px-4 py-2.5 text-base font-bold text-white font-hind shadow-sm hover:bg-[#1F4560] transition-colors active-press"
               >
-                <MessageSquare className="h-4 w-4 text-[#C9A96E]" />
-                {t('প্রশ্ন করুন', 'Ask a question')}
-                <ArrowRight className="h-3.5 w-3.5 text-white/70" />
+                <AudioLines className="h-4 w-4 text-[#E8CF9C]" />
+                {t('এজেন্ট মোড চালু করুন', 'Try Agent Mode')}
+                <ArrowRight className="h-3.5 w-3.5 text-white/75" />
+              </Link>
+              <Link
+                href="/ask"
+                className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-border-light bg-surface-cardLight min-h-[44px] px-4 py-2.5 text-base font-bold text-primary-light font-hind hover:border-accent-light hover:text-accent-light transition-colors active-press"
+              >
+                <MessageSquare className="h-4 w-4 text-accent-light" />
+                {t('চ্যাটে প্রশ্ন করুন', 'Ask in Chat')}
               </Link>
               <Link
                 href="/download"
@@ -462,43 +479,21 @@ function StatusBar() {
 function AppBar({ bn }: { bn: boolean }) {
   return (
     <div className="ps-appbar">
-      <span className="ps-menu">
-        <i />
-        <i />
-        <i />
-      </span>
-      <span className="flex items-center gap-1.5">
-        <span className="ps-lang">
-          <Languages className="h-2.5 w-2.5 text-[#825A23]" />
-          {bn ? 'বাংলা' : 'English'}
+      <span className="flex items-center gap-2">
+        <span className="ps-menu">
+          <i />
+          <i />
+          <i />
         </span>
-        <span className="ps-account">
-          <i>S</i>
-          {bn ? '১৬' : '16'}
+        <span className="ps-brand">
+          <Scale className="h-3 w-3 text-[#102332]" />
+          <span>MyLaws</span>
         </span>
       </span>
-    </div>
-  );
-}
-
-/** The answer card's header, as in the app: who answered, when, and that it was checked against the law. */
-function AnswerHead({ bn }: { bn: boolean }) {
-  return (
-    <div className="ps-ahead">
-      <span className="ps-avatar-light">
-        <Scale className="h-3 w-3" />
+      <span className="ps-lang">
+        <Languages className="h-2.5 w-2.5 text-[#825A23]" />
+        {bn ? 'বাংলা' : 'English'}
       </span>
-      <span className="ps-ahead-meta">
-        <b>MyLaws</b>
-        <small>
-          <Clock3 className="h-2 w-2" /> {bn ? 'সকাল ১০:৩০' : '10:30 AM'}
-          <BadgeCheck className="h-2.5 w-2.5 text-[#825A23] ml-1" /> {bn ? 'যাচাইকৃত' : 'Verified'}
-        </small>
-      </span>
-      <span className="ps-pill-dark ml-auto">
-        <Languages className="h-2.5 w-2.5" /> {bn ? 'English' : 'বাংলা'}
-      </span>
-      <Copy className="h-3 w-3 text-[#6b6359]" />
     </div>
   );
 }
@@ -554,176 +549,235 @@ const digits = (n: number, bn: boolean) => (bn ? String(n).replace(/\d/g,(d) => 
 function SceneScreen({ id, bn, active, reduced }: { id: SceneId; bn: boolean; active: boolean; reduced: boolean }) {
   const q = bn ? QUESTION[0] : QUESTION[1];
   const typed = useTyping(q, active && id === 'ask', reduced);
-  const ticked = useTicked(3, active && id === 'checklist', reduced);
+  const ticked = useTicked(3, active && id === 'casefile', reduced);
 
   if (id === 'ask') {
     const done = typed.length === q.length;
     return (
-      <div className="ps-pane">
-        <div className="ps-greet">
-          <span className="ps-avatar">
-            <Scale className="h-3.5 w-3.5" />
+      <div className="ps-pane ps-start-pane">
+        <div className="ps-mode-pill">
+          <span>{bn ? 'চ্যাট' : 'Chat'}</span>
+          <b className="is-on">
+            <AudioLines className="h-2.5 w-2.5" />
+            {bn ? 'এজেন্ট' : 'Agent'}
+          </b>
+        </div>
+        <div className="ps-start-head">
+          <b>{bn ? 'বলুন, কী হয়েছে?' : 'Tell me what happened'}</b>
+          <small>
+            {bn
+              ? 'নিজের ভাষায় বলুন। আইন, কাগজ, ফি আর দরখাস্ত এক ফাইলে গুছিয়ে দেব।'
+              : 'Say it in your own words. Law, papers, fees and draft in one file.'}
+          </small>
+        </div>
+        <div className="ps-kantha-wrap">
+          <span className="ps-kantha-ring">
+            <svg viewBox="-14 -14 128 128" aria-hidden="true">
+              {Array.from({ length: 16 }, (_, i) => (
+                <g key={`p${i}`} className="ps-kantha-petal" transform={`rotate(${(360 / 16) * i} 50 50)`}>
+                  <path d="M42.6 7.5 C41.5 0 46 -5 50 -9 C54 -5 58.5 0 57.4 7.5" />
+                  <path d="M50 4 V-2" />
+                </g>
+              ))}
+              {Array.from({ length: 40 }, (_, i) => (
+                <line key={`s${i}`} x1="50" x2="50" y1="13.5" y2="11" transform={`rotate(${(360 / 40) * i} 50 50)`} />
+              ))}
+            </svg>
+            <span className="ps-kantha-center">
+              <Mic className="h-4 w-4" />
+            </span>
           </span>
-          <div>
-            <b>{bn ? 'আসসালামু আলাইকুম' : 'Hello'}</b>
-            <small>{bn ? 'আপনার আইনি সমস্যাটি লিখুন' : 'Describe your legal problem'}</small>
-          </div>
+          <b>{bn ? 'কথা বলুন' : 'Talk now'}</b>
         </div>
-        <div className="ps-chips">
-          {(bn ? ['মজুরি বকেয়া', 'জমি', 'সাইবার হয়রানি'] : ['Unpaid wages', 'Land', 'Cyber harassment']).map((c) => (
-            <span key={c}>{c}</span>
-          ))}
-        </div>
-        {done && <div className="ps-bubble-user ps-pop">{q}</div>}
-        {done && (
-          <div className="ps-thinking ps-rise" style={{ animationDelay: '350ms' }}>
-            <span className="ps-avatar ps-avatar-sm">
-              <Scale className="h-3 w-3" />
-            </span>
-            <span className="ps-dots">
-              <i />
-              <i />
-              <i />
-            </span>
-            <small>{bn ? 'আইনের ধারা খোঁজা হচ্ছে…' : 'Reading the law…'}</small>
-          </div>
-        )}
-        <div className="ps-composer">
+        <div className="ps-agent-composer">
+          <Camera className="h-3 w-3 shrink-0 text-[#825a23]" />
           <span className={`ps-input ${done ? 'is-empty' : ''}`}>
-            {done ? (bn ? 'আরও লিখুন…' : 'Ask a follow-up…') : typed}
+            {done ? (bn ? 'অথবা এখানে লিখুন' : 'Or write it here') : typed}
             {!done && <span className="ps-caret" />}
           </span>
-          <span className={`ps-send ${done ? 'is-sent' : ''}`}>
-            <ArrowRight className="h-3 w-3" />
+          <span className={`ps-send-circle ${done ? 'is-sent' : ''}`}>
+            <ArrowUp className="h-3 w-3" />
           </span>
         </div>
+        <div className="ps-photo-start">
+          <Camera className="h-3.5 w-3.5 shrink-0 text-[#825a23]" />
+          <span>
+            <b>{bn ? 'চিঠি বা নোটিশ পেয়েছেন?' : 'Got a letter or a notice?'}</b>{' '}
+            {bn ? 'ছবি তুলে দিন, কী লেখা আছে বুঝিয়ে দেব।' : 'Take a photo and I will explain what it says.'}
+          </span>
+        </div>
+        <p className="ps-start-small">
+          {bn
+            ? 'এজেন্ট মানুষ বা আইনজীবী নয়। এনআইডি বা পিন বলবেন না।'
+            : 'Not a lawyer. Do not say an NID number, PIN or password.'}
+        </p>
       </div>
     );
   }
 
   if (id === 'answer') {
     return (
-      <div className="ps-pane">
-        <div className="ps-bubble-user">{q}</div>
-        <div className="ps-card ps-answer ps-rise" style={{ animationDelay: '80ms' }}>
-          <AnswerHead bn={bn} />
-          <div className="ps-topic ps-rise" style={{ animationDelay: '220ms' }}>
-            <i />
-            <b>{bn ? 'মানিব্যাগ চুরি: আপনার করণীয়' : 'Stolen wallet: what to do'}</b>
+      <div className="ps-pane ps-pane-flush">
+        <div className="ps-desk-bar">
+          <span className="ps-file-btn">
+            <FolderOpen className="h-3 w-3 shrink-0" />
+            <span>{bn ? 'কেস ফাইল' : 'Case file'}</span>
+            <b>{digits(3, bn)}</b>
+            <span className="ps-stitch-bar" aria-hidden="true">
+              <i className="is-on" />
+              <i className="is-on" />
+              <i />
+              <i />
+            </span>
+            <ChevronRight className="h-3 w-3 shrink-0" />
+          </span>
+          <span className="ps-desk-reset" aria-hidden="true">
+            <RotateCcw className="h-3 w-3" />
+          </span>
+        </div>
+        <div className="ps-talk-scroll">
+          <div className="ps-you ps-pop">{q}</div>
+          <div className="ps-agent-msg ps-rise" style={{ animationDelay: '160ms' }}>
+            <p>
+              {bn
+                ? 'অসৎ উদ্দেশ্যে মানিব্যাগ নেওয়া দণ্ডবিধির ধারা ৩৭৯ অনুযায়ী চুরি (সর্বোচ্চ ৩ বছর কারাদণ্ড বা জরিমানা)। আগে ব্যাংক কার্ড বন্ধ করুন, এরপর থানায় জিডি করুন।'
+                : 'Taking your wallet dishonestly is theft under Penal Code s.379 (up to 3 years or fine). Block your cards first, then file a GD at your nearest police station.'}
+            </p>
+            <div className="ps-laws ps-rise" style={{ animationDelay: '360ms' }}>
+              <span className="ps-law-act">{bn ? 'দণ্ডবিধি, ১৮৬০' : 'Penal Code, 1860'}</span>
+              <span className="ps-law-pill">{bn ? 'ধারা ৩৭৯' : 'Section 379'}</span>
+            </div>
           </div>
-          <p className="ps-understood ps-rise" style={{ animationDelay: '320ms' }}>
-            {bn ? 'আপনার মানিব্যাগ চুরি হয়েছে, এখন কী করবেন জানতে চান।' : 'Your wallet was stolen and you want to know what to do.'}
-          </p>
-          <p className="ps-body ps-rise" style={{ animationDelay: '440ms' }}>
-            {bn ? (
-              <>
-                অনুমতি ছাড়া অসৎ উদ্দেশ্যে কারও জিনিস নেওয়া <mark>চুরি</mark>। <mark>দণ্ডবিধি</mark>র ধারা ৩৭৯ অনুযায়ী শাস্তি
-                সর্বোচ্চ ৩ বছর কারাদণ্ড, জরিমানা বা উভয়ই।
-              </>
-            ) : (
-              <>
-                Taking someone’s property dishonestly is <mark>theft</mark>. Under <mark>Penal Code</mark> s.379 it is
-                punishable with up to 3 years’ imprisonment, a fine, or both.
-              </>
-            )}
-          </p>
-          <div className="ps-fact ps-rise" style={{ animationDelay: '600ms' }}>
-            <MapPin className="h-2.5 w-2.5" />
-            <b>{bn ? 'কোথায় যাবেন:' : 'Where to go:'}</b> {bn ? 'নিকটস্থ থানা' : 'the nearest police station'}
+        </div>
+        <div className="ps-dock">
+          <div className="ps-asks">
+            <span className="ps-tap">{bn ? 'এখন কী করব?' : 'What do I do now?'}</span>
+            <span className="ps-tap">{bn ? 'কী কাগজ লাগবে?' : 'Which papers?'}</span>
           </div>
-          <div className="ps-rights ps-rise" style={{ animationDelay: '740ms' }}>
-            <b>
-              <ShieldCheck className="h-3 w-3" /> {bn ? 'আপনার অধিকার ও উপায়' : 'Your rights and options'}
-            </b>
-            <span>{bn ? 'থানায় জিডি বা মামলা করতে পারেন।' : 'You can file a GD or a case at the police station.'}</span>
-          </div>
-          <div className="ps-tile ps-rise" style={{ animationDelay: '880ms' }}>
-            <BookOpen className="h-3 w-3" />
-            <span>{bn ? 'আইনি উৎস ও ধারা (১টি)' : 'Law sections used (1)'}</span>
-            <ChevronDown className="h-3 w-3 ml-auto" />
-          </div>
-          <div className="ps-tile ps-rise" style={{ animationDelay: '980ms' }}>
-            <ListChecks className="h-3 w-3" />
-            <span>{bn ? 'এখন কী করবেন, ধাপে ধাপে' : 'What to do next, step by step'}</span>
-            <em>{bn ? '০/৩' : '0/3'}</em>
-            <ChevronDown className="h-3 w-3" />
+          <div className="ps-say">
+            <div className="ps-agent-composer">
+              <Camera className="h-3 w-3 shrink-0 text-[#825a23]" />
+              <span className="ps-input is-empty">
+                {bn ? 'লিখুন, বা মাইকে চাপ দিন' : 'Write, or press the mic'}
+              </span>
+            </div>
+            <span className="ps-mini-mic" aria-hidden="true">
+              <Mic className="h-3 w-3" />
+            </span>
           </div>
         </div>
       </div>
     );
   }
 
-  if (id === 'checklist') {
+  if (id === 'casefile') {
+    const stages = [
+      { label: bn ? 'কী হয়েছে' : 'Your story', done: true, icon: MessageCircle },
+      { label: bn ? 'আইন' : 'Law', done: true, icon: BookOpen },
+      { label: bn ? 'কাগজ' : 'Papers', done: true, icon: FolderOpen },
+      { label: bn ? 'দরখাস্ত' : 'Application', done: false, icon: FileText },
+    ];
     const steps = bn
       ? ['ব্যাংক ও বিকাশ/নগদ কার্ড বন্ধ করুন', 'নিকটস্থ থানায় জিডি করুন', 'জিডির সিলযুক্ত কপি রাখুন']
       : ['Block bank & mobile-wallet cards', 'File a GD at the nearest police station', 'Keep the stamped GD copy'];
     return (
-      <div className="ps-pane">
-        <div className="ps-card ps-answer">
-          <div className="ps-topic">
-            <i />
-            <b>{bn ? 'মানিব্যাগ চুরি: আপনার করণীয়' : 'Stolen wallet: what to do'}</b>
-          </div>
-          <div className="ps-tile is-open">
-            <ListChecks className="h-3 w-3" />
-            <span>{bn ? 'এখন কী করবেন, ধাপে ধাপে' : 'What to do next, step by step'}</span>
-            <em className="ps-progress">
-              {digits(ticked, bn)}/{digits(3, bn)}
-              {bn ? ' সম্পন্ন' : ' done'}
-            </em>
-          </div>
-          <ul className="ps-checks">
-            {steps.map((s, i) => (
-              <li key={s} style={{ ['--d' as string]: `${400 + i * 700}ms` } as React.CSSProperties}>
-                <span className="ps-box">
-                  <Check className="h-2.5 w-2.5" />
+      <div className="ps-pane ps-pane-flush ps-folder-pane">
+        <div className="ps-folder-head">
+          <b>{bn ? 'কেস ফাইল' : 'Case file'}</b>
+          <X className="h-3 w-3 text-[#4a453e]" aria-hidden="true" />
+        </div>
+        <div className="ps-folder-body">
+          <p className="ps-folder-title">{bn ? 'মানিব্যাগ চুরি — জিডি' : 'Stolen wallet — GD'}</p>
+          <ol className="ps-stages">
+            {stages.map(({ label, done, icon: Icon }) => (
+              <li key={label} data-done={done}>
+                <span className="ps-stage-dot">
+                  {done ? <Check className="h-2.5 w-2.5" /> : <Icon className="h-2.5 w-2.5" />}
                 </span>
-                <span>{s}</span>
+                <span>{label}</span>
               </li>
             ))}
-          </ul>
-        </div>
-        <div className="ps-offer ps-rise" style={{ animationDelay: '2500ms' }}>
-          <b>{bn ? 'আবেদনের খসড়া লাগবে?' : 'Need the application drafted?'}</b>
-          <span className="ps-offer-row">
-            <span className="ps-avatar-light">
-              <FileText className="h-3 w-3" />
-            </span>
-            <span>{bn ? 'সাধারণ ডায়েরি (জিডি) আবেদন' : 'General Diary (GD) application'}</span>
-          </span>
-          <span className="ps-offer-btn">
-            <FileText className="h-3 w-3" /> {bn ? 'খসড়া তৈরি করুন' : 'Prepare the draft'}
-          </span>
-        </div>
-        <div className="ps-note ps-rise" style={{ animationDelay: '2800ms' }}>
-          {bn ? 'জরুরি বিপদে ৯৯৯ · আইনি সহায়তা ১৬৬৯৯' : 'Emergency 999 · Legal aid 16699'}
+          </ol>
+          <section className="ps-folder-part">
+            <div className="ps-folder-part-head">
+              <h3>{bn ? 'এরপর যা করবেন' : 'What to do next'}</h3>
+              <span>{digits(ticked, bn)}/{digits(3, bn)}</span>
+            </div>
+            <ul className="ps-stitch-checks">
+              {steps.map((s, i) => (
+                <li key={s} data-checked={i < ticked}>
+                  <span className="ps-stitch-box">
+                    <Check className="h-2.5 w-2.5" />
+                  </span>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="ps-guide">
+            <h3>{bn ? 'সরকারি নিয়ম: সাধারণ ডায়েরি (জিডি)' : 'The official way: General Diary'}</h3>
+            <div className="ps-guide-row">
+              <span>{bn ? 'সরকারি ফি' : 'Official fee'}</span>
+              <b>{bn ? 'বিনামূল্যে (০ ৳)' : 'Free (৳0)'}</b>
+            </div>
+          </section>
+          <p className="ps-folder-note">
+            {bn ? 'এই ফাইল শুধু এই ব্রাউজার ট্যাবে থাকে।' : 'This file stays only in this browser tab.'}
+          </p>
         </div>
       </div>
     );
   }
 
-  // draft
+  // draft — replica of ApplicationCard + CaseFilePanel export buttons
   return (
-    <div className="ps-pane">
-      <div className="ps-doc">
-        <div className="ps-doc-head">
-          <b>{bn ? 'সাধারণ ডায়েরি (জিডি) আবেদন' : 'General Diary (GD) application'}</b>
-          <small>{bn ? 'বরাবর, অফিসার ইনচার্জ' : 'To: Officer-in-Charge'}</small>
-          <small className="ps-doc-subj">{bn ? 'বিষয়: মানিব্যাগ চুরি প্রসঙ্গে' : 'Subject: theft of my wallet'}</small>
-        </div>
-        <div className="ps-lines">
-          {[92, 80, 96, 70, 88, 60, 94, 84, 72, 40].map((w, i) => (
-            <i key={i} style={{ ['--w' as string]: `${w}%`, ['--d' as string]: `${200 + i * 120}ms` } as React.CSSProperties} />
-          ))}
-        </div>
-        <div className="ps-sign">
-          <span />
-          <small>{bn ? 'আবেদনকারীর স্বাক্ষর' : 'Applicant’s signature'}</small>
-        </div>
+    <div className="ps-pane ps-pane-flush ps-folder-pane">
+      <div className="ps-folder-head">
+        <b>{bn ? 'কেস ফাইল' : 'Case file'}</b>
+        <X className="h-3 w-3 text-[#4a453e]" aria-hidden="true" />
       </div>
-      <div className="ps-download ps-rise" style={{ animationDelay: '1500ms' }}>
-        <FileText className="h-3.5 w-3.5" />
-        {bn ? 'পিডিএফ ডাউনলোড' : 'Download PDF'}
+      <div className="ps-folder-body">
+        <div className="ps-app-card">
+          <p className="ps-app-name">
+            <FileText className="h-3.5 w-3.5 shrink-0 text-[#102332]" />
+            <span>{bn ? 'সাধারণ ডায়েরি (জিডি) আবেদন' : 'General Diary (GD) application'}</span>
+          </p>
+          <span className="ps-stitch-bar" aria-hidden="true">
+            <i className="is-on" />
+            <i className="is-on" />
+            <i className="is-on" />
+            <i className="is-on" />
+          </span>
+          <p className="ps-app-quiet">
+            {bn
+              ? 'সব তথ্য বসেছে। জমা দেওয়ার আগে পড়ে মিলিয়ে নিন।'
+              : 'All details are in. Read and check before you submit.'}
+          </p>
+          <div className="ps-mini-doc">
+            <small>{bn ? 'বরাবর, অফিসার ইনচার্জ' : 'To: Officer-in-Charge'}</small>
+            <small className="ps-doc-subj">{bn ? 'বিষয়: মানিব্যাগ চুরি প্রসঙ্গে' : 'Subject: Theft of my wallet'}</small>
+            <div className="ps-lines">
+              {[92, 80, 95, 68, 86, 52].map((w, i) => (
+                <i key={i} style={{ ['--w' as string]: `${w}%`, ['--d' as string]: `${180 + i * 110}ms` } as React.CSSProperties} />
+              ))}
+            </div>
+            <div className="ps-sign">
+              <span />
+              <small>{bn ? 'আবেদনকারীর স্বাক্ষর' : 'Applicant’s signature'}</small>
+            </div>
+          </div>
+          <span className="ps-app-primary">{bn ? 'দরখাস্ত খুলে পড়ুন' : 'Open and read it'}</span>
+        </div>
+        <div className="ps-take-row ps-rise" style={{ animationDelay: '900ms' }}>
+          <span className="ps-app-outline ps-app-outline-wide">
+            <Download className="h-3 w-3 shrink-0" />
+            <span>{bn ? 'উকিলকে দেখানোর পিডিএফ' : 'PDF for a lawyer'}</span>
+          </span>
+          <span className="ps-app-outline">
+            <Copy className="h-3 w-3 shrink-0" />
+            <span>{bn ? 'কপি' : 'Copy'}</span>
+          </span>
+        </div>
       </div>
     </div>
   );

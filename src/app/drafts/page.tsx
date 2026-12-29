@@ -9,7 +9,7 @@ import {
   prepareDraftDocument,
   assembleDraftPlainText,
   getDraftFields,
-  getRequiredFields,
+  getActiveDraftFields,
   canonicalDraftFieldKey,
   resolveDraftValues,
   getDraftTitle,
@@ -17,6 +17,7 @@ import {
   DRAFT_CATALOG,
   type DraftTypeMetadata,
 } from '@/lib/drafts';
+import { draftWarnings } from '@/lib/draftWarnings';
 import { exportElementToA4Pdf } from '@/lib/pdf';
 import { attachmentsText, evidenceCaption, type EvidencePhoto } from '@/lib/evidence';
 import { dateLabel } from '@/lib/sectionLabel';
@@ -40,6 +41,9 @@ import {
   Sparkles,
   AlertCircle,
 } from 'lucide-react';
+
+/** Answers that mean the same in every application. */
+const CARRIED_FIELDS = ['contact', 'nidNumber', 'name', 'fatherOrHusbandName', 'motherName', 'dateOfBirth', 'address', 'permanentAddress', 'chronology', 'applicationDate'];
 
 export default function DraftsPage() {
   const { lang, t, num } = useApp();
@@ -86,6 +90,17 @@ export default function DraftsPage() {
   const [mobileTab, setMobileTab] = useState<'edit' | 'preview'>('edit');
 
   const printRef = useRef<HTMLDivElement>(null);
+  const answersByType = useRef<Partial<Record<DocumentType, Record<string, string>>>>({});
+
+  const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+  const toAsciiDigits = (s: string) => s.replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)));
+  const isShortPureQuestion = (q: string) => {
+    const trimmed = q.trim();
+    if (!trimmed) return false;
+    const words = trimmed.split(/\s+/).length;
+    if (words >= 12) return false;
+    return trimmed.endsWith('?') || /কী\s*করব|কি\s*করব|কীভাবে|কিভাবে|\b(?:how\s+do\s+i|what\s+should\s+i)\b/iu.test(trimmed);
+  };
 
   // Load any pending draft from session storage (e.g. if navigated from /ask), or open the template a topic
   // page linked to (/drafts?type=gd).
@@ -110,39 +125,46 @@ export default function DraftsPage() {
             recipient: getDefaultRecipient(parsed.type),
           }));
         }
-        if (parsed.facts && Array.isArray(parsed.facts)) {
-          setFormData((prev) => {
-            const updated: Record<string, string> = { ...prev };
+        setFormData((prev) => {
+          const updated: Record<string, string> = { ...prev };
+          const defaultRecipient = getDefaultRecipient(draftType);
+          if (parsed.facts && Array.isArray(parsed.facts)) {
             const saved = resolveDraftValues(draftType, parsed.facts.filter((f: FactValue) => f?.fieldId && f.value));
             for (const [key, value] of Object.entries(saved)) {
               if (value.trim()) updated[key] = value;
             }
-            // Facts the citizen wrote in the chat fill only fields that are still empty.
-            if (parsed.extracted && typeof parsed.extracted === 'object') {
-              for (const [k, v] of Object.entries(parsed.extracted as Record<string, unknown>)) {
-                const key = canonicalDraftFieldKey(k, draftType);
-                if (typeof v === 'string' && v.trim() && !updated[key]) updated[key] = v.trim();
+          }
+          // Facts the citizen wrote in the chat fill only fields that are still empty
+          // (or replace the generic default recipient when a specific Thana/district was extracted).
+          if (parsed.extracted && typeof parsed.extracted === 'object') {
+            for (const [k, v] of Object.entries(parsed.extracted as Record<string, unknown>)) {
+              const key = canonicalDraftFieldKey(k, draftType);
+              if (typeof v !== 'string' || !v.trim()) continue;
+              const isGenericRecipient = key === 'recipient' && (!updated[key]?.trim() || updated[key] === defaultRecipient);
+              if (!updated[key]?.trim() || isGenericRecipient) {
+                updated[key] = v.trim();
               }
             }
-            if (parsed.query && !updated.chronology) {
-              updated.chronology = parsed.query;
-            }
-            if (parsed.stepContext && !updated.assistance) {
-              updated.assistance = parsed.stepContext;
-            }
-            return updated;
-          });
-        }
+          }
+          if (typeof parsed.query === 'string' && parsed.query.trim() && !updated.chronology && !isShortPureQuestion(parsed.query)) {
+            updated.chronology = parsed.query.trim();
+          }
+          return updated;
+        });
       }
     } catch {}
   }, []);
 
   const handleTypeChange = (newType: DocumentType) => {
-    setDocType(newType);
-    setFormData((prev) => ({
-      ...prev,
-      recipient: getDefaultRecipient(newType),
-    }));
+    if (newType !== docType) {
+      // Only who the person is and their story go along. An amount, date or opponent typed for one application would
+      // mean something else in another; they are kept here and come back if the person returns to that application.
+      answersByType.current[docType] = formData;
+      const back = answersByType.current[newType];
+      const carried = Object.fromEntries(CARRIED_FIELDS.filter((k) => formData[k]?.trim()).map((k) => [k, formData[k]]));
+      setDocType(newType);
+      setFormData({ recipient: getDefaultRecipient(newType), ...back, ...carried });
+    }
     setTemplateListOpen(false); // smoothly collapse once chosen
     // On phones the list is long: bring the chosen application back into view once the list has closed.
     if (window.matchMedia('(max-width: 639px)').matches) {
@@ -161,11 +183,21 @@ export default function DraftsPage() {
     setReviewed(false);
   };
 
-  // Only the fields this template asks for: a date typed for another draft type must not turn up in this one.
+  // Build a plain values map for active conditional fields (e.g. GD subtypes).
+  const currentValues: Record<string, string> = {};
+  for (const { key } of getDraftFields(docType)) {
+    const typed = formData[key] ?? '';
+    currentValues[key] = key === 'attachments' ? attachmentsText(typed, photos) : typed;
+  }
+
+  const activeFields = getActiveDraftFields(docType, currentValues);
+  const activeRequiredKeys = activeFields.filter((f) => f.required).map((f) => f.key);
+  const fieldSpec = new Map(activeFields.map((f) => [f.key, f]));
+
+  // Only the active fields for this template & subtype enter the document.
   const currentFacts: DraftFacts = {
-    fields: getDraftFields(docType).map(({ key }) => {
-      const typed = formData[key] ?? '';
-      const value = key === 'attachments' ? attachmentsText(typed, photos) : typed;
+    fields: activeFields.map(({ key }) => {
+      const value = currentValues[key] ?? '';
       return {
         fieldId: key,
         value,
@@ -176,15 +208,15 @@ export default function DraftsPage() {
   };
 
   const doc: DraftDocument = prepareDraftDocument(docType, currentFacts);
-  const requiredFields = getRequiredFields(docType);
-  const draftFields = getDraftFields(docType);
-  const fieldSpec = new Map(draftFields.map((f) => [f.key, f]));
   const isComplete = doc.unresolvedPlaceholders.length === 0;
+  const hasBracketRecipient = (currentValues.recipient ?? '').includes('[');
 
-  const filledCount = requiredFields.filter(
+  const filledCount = activeRequiredKeys.filter(
     (f) => !doc.unresolvedPlaceholders.includes(f)
   ).length;
-  const progressPercent = Math.min(100, Math.round((filledCount / requiredFields.length) * 100));
+  const progressPercent = activeRequiredKeys.length
+    ? Math.min(100, Math.round((filledCount / activeRequiredKeys.length) * 100))
+    : 100;
 
   const activeMetadata = DRAFT_CATALOG.find((d) => d.id === docType) || DRAFT_CATALOG[0];
 
@@ -193,36 +225,181 @@ export default function DraftsPage() {
     return d.category === selectedCategory;
   });
 
-  // Group this template's fields into 3 clear, user-friendly steps (in the template's own order).
-  const PARTY_FIELDS = new Set(['name', 'contact', 'address', 'respondent', 'respondentAddress', 'filer']);
-  const PLACE_FIELDS = new Set([
-    'recipient', 'institution', 'place', 'date', 'arrestDate', 'caseNo', 'sections', 'role', 'period', 'khatianDag',
-    'valuation', 'chequeNo', 'presentDate', 'dishonourDate', 'applicationDate',
+  // Group this template's active fields into clear, auto-numbered steps (subtype selector first).
+  const TYPE_FIELDS = new Set([
+    'gdKind', 'lostDocType', 'mutationBasis', 'correctionFor', 'custodyStatus', 'employmentStatus', 'boardDocs', 'filedInTime',
+    'noticeMode', 'marriageStatus',
   ]);
-  const keys = draftFields.map((f) => f.key);
-  const fieldGroups = [
+  const PARTY_FIELDS = new Set([
+    'name', 'fatherOrHusbandName', 'motherName', 'dateOfBirth', 'nidNumber', 'contact', 'address', 'permanentAddress',
+    'respondent', 'respondentFather', 'respondentAddress', 'childrenDetails', 'filer',
+    'occupation', 'registeredPerson', 'previousOwner',
+  ]);
+  const SUBJECT_DETAIL_FIELDS = new Set([
+    'phoneBrandModel', 'phoneImei1', 'phoneImei2', 'phoneColor', 'phoneSim',
+    'lostDocNumber', 'lostDocIssuer', 'lostItem', 'foundItem',
+    'missingPersonName', 'missingPersonDesc', 'missingClothes', 'missingPhone', 'threatChannel',
+    'productDetails', 'deedDetails', 'divorceDetails',
+  ]);
+  const PLACE_FIELDS = new Set([
+    'recipient', 'institution', 'place', 'date', 'incidentTime', 'arrestDate', 'caseNo', 'sections',
+    'offenceBailability', 'role', 'period', 'khatianDag', 'valuation', 'chequeNo', 'presentDate', 'dishonourDate', 'applicationDate',
+    'jobEndDate', 'familyJurisdiction', 'propertyInArea',
+  ]);
+  const isPapersField = (k: string) => k === 'attachments' || k.startsWith('papers');
+  const keys = activeFields.map((f) => f.key);
+  const rawGroups = [
+    {
+      id: 'type',
+      icon: FileCheck2,
+      titleBn: docType === 'gd' ? 'জিডির ধরন নির্বাচন' : 'আপনার পরিস্থিতি',
+      titleEn: docType === 'gd' ? 'Select GD Type' : 'Your Situation',
+      fields: keys.filter((k) => TYPE_FIELDS.has(k)),
+    },
     {
       id: 'parties',
       icon: User,
-      titleBn: '১. পক্ষগণের পরিচয় ও বিবরণ',
-      titleEn: '1. Parties & Identity',
+      titleBn: 'পক্ষগণের পরিচয় ও বিবরণ',
+      titleEn: 'Parties & Identity',
       fields: keys.filter((k) => PARTY_FIELDS.has(k)),
+    },
+    {
+      id: 'subject_details',
+      icon: FileText,
+      titleBn: 'বিষয়বস্তুর নির্দিষ্ট বিবরণ',
+      titleEn: 'Specific Item / Incident Details',
+      fields: keys.filter((k) => SUBJECT_DETAIL_FIELDS.has(k)),
     },
     {
       id: 'jurisdiction',
       icon: MapPin,
-      titleBn: '২. স্থান, তারিখ ও অধিক্ষেত্র',
-      titleEn: '2. Location & Authority',
+      titleBn: 'স্থান, তারিখ, সময় ও অধিক্ষেত্র',
+      titleEn: 'Location, Date & Authority',
       fields: keys.filter((k) => PLACE_FIELDS.has(k)),
     },
     {
       id: 'facts',
       icon: Scale,
-      titleBn: '৩. ঘটনার বিবরণ ও প্রার্থিত প্রতিকার',
-      titleEn: '3. Grievance & Relief',
-      fields: keys.filter((k) => !PARTY_FIELDS.has(k) && !PLACE_FIELDS.has(k)),
+      titleBn: 'ঘটনার বিবরণ ও প্রার্থিত প্রতিকার',
+      titleEn: 'Incident Details & Relief',
+      fields: keys.filter(
+        (k) => !isPapersField(k) && !TYPE_FIELDS.has(k) && !PARTY_FIELDS.has(k) && !SUBJECT_DETAIL_FIELDS.has(k) && !PLACE_FIELDS.has(k)
+      ),
+    },
+    {
+      id: 'papers',
+      icon: FileCheck2,
+      titleBn: 'সংযুক্ত কাগজপত্র (ঐচ্ছিক)',
+      titleEn: 'Attached Papers (optional)',
+      fields: keys.filter(isPapersField),
     },
   ].filter((g) => g.fields.length > 0);
+  const fieldGroups = rawGroups.map((g, idx) => ({
+    ...g,
+    titleBn: `${num(String(idx + 1))}. ${g.titleBn}`,
+    titleEn: `${idx + 1}. ${g.titleEn}`,
+  }));
+
+  const warnings = draftWarnings(docType, currentValues);
+
+  const getFieldHint = (fieldKey: string): string | null => {
+    const warning = warnings.find((w) => w.field === fieldKey);
+    if (warning) return t(warning.bn, warning.en);
+    if (fieldKey.startsWith('papers') && !currentValues[fieldKey] && !currentValues.attachments?.trim()) {
+      return t(
+        'কিছু না দিলে খসড়ায় সংযুক্তি বা প্রমাণের কোনো কথা থাকবে না। যা টিক দেবেন, জমার সময় তা সঙ্গে রাখুন।',
+        'If you add nothing, the draft will not mention any attachment. Bring every paper you tick when you file.'
+      );
+    }
+    const raw = (formData[fieldKey] ?? '').trim();
+    if (!raw) return null;
+    if (fieldKey === 'phoneImei1' || fieldKey === 'phoneImei2') {
+      const digits = toAsciiDigits(raw).replace(/\D/g, '');
+      if (digits.length !== 15) {
+        return t(
+          'সাধারণত IMEI নম্বর ১৫ ডিজিটের হয় (*#06# বা ফোনের বক্স থেকে মিলিয়ে নিন)।',
+          'Standard IMEI numbers are 15 digits (check your box or dial *#06#).'
+        );
+      }
+    }
+    if (fieldKey === 'contact') {
+      const compact = toAsciiDigits(raw).replace(/[\s-]/g, '');
+      if (!/^(?:\+?88)?01[3-9]\d{8}$/.test(compact)) {
+        return t(
+          'বাংলাদেশের মোবাইল নম্বর সাধারণত ১১ ডিজিটের হয় (যেমন: 017XXXXXXXX)।',
+          'Bangladesh mobile numbers are usually 11 digits (e.g. 017XXXXXXXX).'
+        );
+      }
+    }
+    if (fieldKey === 'nidNumber') {
+      const digits = toAsciiDigits(raw).replace(/\D/g, '');
+      if (![10, 13, 17].includes(digits.length)) {
+        return t(
+          'বাংলাদেশের এনআইডি নম্বর ১০, ১৩ বা ১৭ ডিজিটের হয়। আপনার তথ্য শুধু এই ব্রাউজারেই থাকে।',
+          'Bangladesh NID numbers have 10, 13 or 17 digits. Your data stays in this browser only.'
+        );
+      }
+    }
+    if (fieldKey === 'recipient' && raw.includes('[')) {
+      return t(
+        'বন্ধনীর ভেতরের অংশটি (যেমন [থানার নাম]) আপনার আসল থানা, জেলা বা আদালতের নাম দিয়ে বদলে নিন।',
+        'Replace the bracketed placeholder with your actual Thana, district or court name.'
+      );
+    }
+    return null;
+  };
+
+  const getFieldPlaceholder = (fieldKey: string): string => {
+    switch (fieldKey) {
+      case 'date':
+      case 'arrestDate':
+      case 'presentDate':
+      case 'dishonourDate':
+        return t('যেমন: ১৫ অক্টোবর ২০২৬', 'e.g. 15 October 2026');
+      case 'dateOfBirth':
+        return t('যেমন: ১২ জানুয়ারি ১৯৯৮', 'e.g. 12 January 1998');
+      case 'incidentTime':
+        return t('যেমন: সকাল ১০:৩০ ঘটিকা', 'e.g. 10:30 AM');
+      case 'phoneImei1':
+      case 'phoneImei2':
+        return t('যেমন: 356938035643809', 'e.g. 356938035643809');
+      case 'contact':
+      case 'phoneSim':
+      case 'missingPhone':
+        return fieldKey === 'phoneSim'
+          ? t('যেমন: 017XXXXXXXX, গ্রামীণফোন', 'e.g. 017XXXXXXXX, Grameenphone')
+          : t('যেমন: 017XXXXXXXX', 'e.g. 017XXXXXXXX');
+      case 'nidNumber':
+        return t('১০, ১৩ বা ১৭ ডিজিটের এনআইডি নম্বর (ঐচ্ছিক)', '10, 13 or 17-digit NID number (optional)');
+      case 'fatherOrHusbandName':
+        return t('পিতা বা স্বামীর পূর্ণ নাম লিখুন', "Father's or husband's full name");
+      case 'respondentFather':
+        return t('জানা থাকলে প্রতিপক্ষ / বিবাদীর পিতার নাম লিখুন', "Respondent / defendant's father's name (if known)");
+      case 'productDetails':
+        return t('যেমন: পণ্যের নাম, ক্যাশ মেমো / অর্ডার নং', 'e.g. Product name, cash memo / order no.');
+      case 'permanentAddress':
+        return t('বর্তমান ঠিকানার চেয়ে ভিন্ন হলে লিখুন', 'Fill in if different from current address');
+      case 'amount':
+        return docType === 'family_maintenance'
+          ? t('যেমন: দেনমোহর ৩,০০,০০০ টাকা ও বকেয়া খোরপোশ ৬০,০০০ টাকা', 'e.g. Dower Tk 300,000 and past maintenance Tk 60,000')
+          : t('যেমন: ৫০,০০০ টাকা', 'e.g. 50,000 BDT');
+      default:
+        return t('এখানে লিখুন...', 'Type here...');
+    }
+  };
+
+  const focusMissingField = (fieldKey: string) => {
+    setMobileTab('edit');
+    window.requestAnimationFrame(() => {
+      const el = document.getElementById(`field-${fieldKey}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+          el.focus({ preventScroll: true });
+        }
+      }
+    });
+  };
 
   /** A choice field's selected option ids; a field left untouched shows its template default (as the draft does). */
   const choiceIds = (fieldKey: string): string[] => {
@@ -232,9 +409,15 @@ export default function DraftsPage() {
 
   const toggleChoice = (fieldKey: string, optionId: string, multi: boolean) => {
     const current = choiceIds(fieldKey);
+    const hasDefault = fieldSpec.get(fieldKey)?.default !== undefined;
     let next: string[];
-    if (multi) next = current.includes(optionId) ? current.filter((x) => x !== optionId) : [...current, optionId];
-    else next = current.includes(optionId) ? [] : [optionId];
+    if (multi) {
+      next = current.includes(optionId) ? current.filter((x) => x !== optionId) : [...current, optionId];
+    } else if (current.includes(optionId)) {
+      next = hasDefault ? [optionId] : [];
+    } else {
+      next = [optionId];
+    }
     handleInputChange(fieldKey, next.join(','));
   };
 
@@ -301,7 +484,8 @@ export default function DraftsPage() {
       await exportElementToA4Pdf(
         printRef.current,
         `MyLaws_${docType.toUpperCase()}_Draft.pdf`,
-        photos.map((photo, i) => ({ ...photo, caption: evidenceCaption(i, photo) }))
+        photos.map((photo, i) => ({ ...photo, caption: evidenceCaption(i, photo) })),
+        { isFinal: isComplete && reviewed && !hasBracketRecipient }
       );
     } catch (err: any) {
       console.error('PDF export failed:', err);
@@ -344,7 +528,7 @@ export default function DraftsPage() {
                   {t('তথ্য পূরণের অগ্রগতি:', 'Progress:')}
                 </span>
                 <span className={`font-bold font-anek ${isComplete ? 'text-emerald-700' : 'text-accent-light'}`}>
-                  {num(`${filledCount} / ${requiredFields.length} (${progressPercent}%)`)}
+                  {num(`${filledCount} / ${activeRequiredKeys.length} (${progressPercent}%)`)}
                 </span>
               </div>
               <div className="w-full h-1.5 sm:h-2 rounded-full bg-border-light/80 overflow-hidden sm:shadow-inner">
@@ -506,7 +690,7 @@ export default function DraftsPage() {
           >
             <Edit3 className="h-3.5 w-3.5 shrink-0" />
             <span>{t('তথ্য পূরণ', 'Edit Details')}</span>
-            <span className="text-xs opacity-80">({num(`${filledCount}/${requiredFields.length}`)})</span>
+            <span className="text-xs opacity-80">({num(`${filledCount}/${activeRequiredKeys.length}`)})</span>
           </button>
           <button
             type="button"
@@ -544,14 +728,16 @@ export default function DraftsPage() {
                     </div>
 
                     <div className="space-y-3">
-                      {group.fields.map((fieldKey) => (
+                      {group.fields.map((fieldKey) => {
+                        const hint = getFieldHint(fieldKey);
+                        return (
                         <div key={fieldKey} className="space-y-1">
                           <label
                             htmlFor={`field-${fieldKey}`}
                             className="block text-xs font-medium text-secondary-light font-hind"
                           >
                             {fieldSpec.get(fieldKey) ? t(fieldSpec.get(fieldKey)!.bn, fieldSpec.get(fieldKey)!.en) : fieldKey}
-                            {requiredFields.includes(fieldKey) && (
+                            {activeRequiredKeys.includes(fieldKey) && (
                               <span className="text-accent-light font-bold ml-1">*</span>
                             )}
                           </label>
@@ -584,13 +770,13 @@ export default function DraftsPage() {
                                 );
                               })}
                             </div>
-                          ) : fieldKey === 'chronology' || fieldKey === 'assistance' || fieldSpec.get(fieldKey)?.multiline ? (
+                          ) : fieldKey === 'chronology' || fieldKey === 'assistance' || fieldSpec.get(fieldKey)?.multiline || (fieldKey === 'amount' && docType === 'family_maintenance') ? (
                             <textarea
                               id={`field-${fieldKey}`}
-                              rows={fieldKey === 'chronology' ? 4 : 3}
+                              rows={fieldKey === 'chronology' ? 4 : fieldKey === 'amount' ? 2 : 3}
                               value={formData[fieldKey] ?? ''}
                               onChange={(e) => handleInputChange(fieldKey, e.target.value)}
-                              placeholder={t('এখানে বিস্তারিত লিখুন...', 'Type details here...')}
+                              placeholder={fieldKey === 'amount' ? getFieldPlaceholder(fieldKey) : t('এখানে বিস্তারিত লিখুন...', 'Type details here...')}
                               className="w-full text-xs rounded-xl border border-border-light bg-surface-light p-3 text-primary-light focus:bg-surface-cardLight focus:border-accent-light focus:ring-1 focus:ring-accent-light/30 transition-all leading-relaxed outline-none"
                             />
                           ) : (
@@ -599,24 +785,25 @@ export default function DraftsPage() {
                               type="text"
                               value={formData[fieldKey] ?? ''}
                               onChange={(e) => handleInputChange(fieldKey, e.target.value)}
-                              placeholder={
-                                fieldKey === 'date'
-                                  ? t('যেমন: গত ১৫ অক্টোবর ২০২৬', 'e.g. 15 October 2026')
-                                  : fieldKey === 'amount'
-                                  ? t('যেমন: ৫০,০০০ টাকা', 'e.g. 50,000 BDT')
-                                  : t('এখানে লিখুন...', 'Type here...')
-                              }
+                              placeholder={getFieldPlaceholder(fieldKey)}
                               className="w-full text-xs rounded-xl border border-border-light bg-surface-light p-2.5 text-primary-light focus:bg-surface-cardLight focus:border-accent-light focus:ring-1 focus:ring-accent-light/30 transition-all outline-none"
                             />
                           )}
+                          {hint && (
+                            <p className="text-[11px] leading-snug text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 font-hind flex items-start gap-1.5">
+                              <AlertCircle className="h-3.5 w-3.5 text-amber-600 shrink-0 mt-0.5" />
+                              <span>{hint}</span>
+                            </p>
+                          )}
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 );
               })}
 
-              <EvidencePhotos docType={docType} photos={photos} onChange={handlePhotosChange} busy={photosBusy} onBusyChange={setPhotosBusy} />
+              <EvidencePhotos docType={docType} step={fieldGroups.length + 1} photos={photos} onChange={handlePhotosChange} busy={photosBusy} onBusyChange={setPhotosBusy} />
 
               {/* Factual Review Confirmation Card */}
               <div className="p-4 rounded-2xl border border-border-light bg-surface-cardLight shadow-xs">
@@ -699,6 +886,52 @@ export default function DraftsPage() {
               </div>
             </div>
 
+            {/* Missing Required Fields Chips (no-print) */}
+            {doc.unresolvedPlaceholders.length > 0 && (
+              <div className="no-print p-3 rounded-2xl border border-amber-200 bg-amber-50/80 text-xs space-y-2 lg:shrink-0">
+                <p className="font-hind font-semibold text-amber-900">
+                  {t('এখনো যে আবশ্যক তথ্যগুলো বাকি আছে (ক্লিক করে পূরণ করুন):', 'Required details still missing (click to fill):')}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {doc.unresolvedPlaceholders.map((key) => {
+                    const spec = fieldSpec.get(key);
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => focusMissingField(key)}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 transition-colors cursor-pointer font-hind"
+                      >
+                        {spec ? t(spec.bn, spec.en) : key}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Bracketed Recipient Reminder (no-print) */}
+            {hasBracketRecipient && (
+              <div className="no-print p-3 rounded-2xl border border-amber-200 bg-amber-50/80 text-xs flex flex-wrap items-center justify-between gap-2 lg:shrink-0">
+                <span className="font-hind text-amber-900 flex items-start gap-1.5">
+                  <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                  <span>
+                    {t(
+                      'প্রাপকের ঘরে [ ] অংশটি আপনার প্রকৃত থানা / জেলা / আদালত / বোর্ডের নাম দিয়ে বদলে নিন।',
+                      'Replace the [ ] placeholder in the recipient field with your actual Thana, district, court or board name.'
+                    )}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => focusMissingField('recipient')}
+                  className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 font-semibold hover:bg-amber-100 transition-colors cursor-pointer font-hind shrink-0"
+                >
+                  {t('প্রাপক ঠিক করুন', 'Edit recipient')}
+                </button>
+              </div>
+            )}
+
             {/* Export Error Alert Banner */}
             {exportError && (
               <div className="no-print p-3.5 rounded-2xl border border-red-200 bg-red-50 text-red-800 text-xs flex items-center justify-between gap-3 shadow-xs animate-in fade-in duration-200">
@@ -761,6 +994,30 @@ export default function DraftsPage() {
                   'This draft template is prepared by MyLaws for formal filing. Verify party details, jurisdiction, and court fees with a lawyer prior to submission.'
                 )}
               </p>
+              {docType === 'gd' && (
+                <p className="text-xs leading-relaxed text-blue-900 bg-blue-50 border border-blue-200 rounded-xl px-3 py-2 font-hind">
+                  {t(
+                    'বাংলাদেশ পুলিশের অনলাইন জিডি (gd.police.gov.bd বা Online GD অ্যাপ) সম্পূর্ণ বিনামূল্যে করা যায়। এখানে তৈরি করা তথ্যগুলো থানায় লিখিত আবেদন ও অনলাইন জিডি — উভয় ক্ষেত্রেই ব্যবহার করতে পারবেন।',
+                    'Bangladesh Police Online GD (gd.police.gov.bd or the Online GD app) is completely free. You can use the details prepared here for both a written Thana submission and an Online GD.'
+                  )}
+                </p>
+              )}
+              {docType === 'land_mutation' && (
+                <p className="text-xs leading-relaxed text-blue-900 bg-blue-50 border border-blue-200 rounded-xl px-3 py-2 font-hind">
+                  {t(
+                    'বাংলাদেশে উত্তরাধিকার নামজারির আবেদন এখন অনলাইনে ই-নামজারি পোর্টালে (mutation.land.gov.bd) দাখিল করতে হয়। এই খসড়াটি প্রস্তুতি ও প্রয়োজনীয় তথ্য মিলিয়ে নেওয়ার জন্য ব্যবহার করতে পারবেন।',
+                    'In Bangladesh, inheritance mutation applications are now submitted online via the e-Mutation portal (mutation.land.gov.bd). Use this draft to prepare and verify your details.'
+                  )}
+                </p>
+              )}
+              {docType === 'affidavit_name_correction' && (
+                <p className="text-xs leading-relaxed text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 font-hind">
+                  {t(
+                    'হলফনামা সাধারণ কাগজে কার্যকর হয় না; এটি প্রযোজ্য নন-জুডিশিয়াল স্ট্যাম্প পেপারে টাইপ/প্রিন্ট করে নোটারি পাবলিক বা প্রথম শ্রেণির ম্যাজিস্ট্রেটের সামনে সম্পাদন করতে হয়।',
+                    'An affidavit must be typed/printed on applicable non-judicial stamp paper and notarised or affirmed before a Notary Public or First Class Magistrate.'
+                  )}
+                </p>
+              )}
             </div>
 
             {/* Sticky Mobile Action Bar in Preview Tab */}

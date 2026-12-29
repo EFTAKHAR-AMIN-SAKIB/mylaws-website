@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { DRAFT_CATALOG, DRAFT_TEMPLATES, prepareDraftDocument } from '@/lib/drafts';
+import { DRAFT_CATALOG, getActiveDraftFields, prepareDraftDocument } from '@/lib/drafts';
 import { attachmentsText, evidenceCaption, isCompleteImage, MAX_LABEL_LENGTH, outputSize, readImageHeader, isVeryTall } from '@/lib/evidence';
 import { EVIDENCE_HINTS } from '@/lib/evidenceHints';
 import { findPageEnds, placePhoto, wrapText } from '@/lib/pdf';
@@ -47,34 +47,43 @@ describe('attachment list', () => {
 });
 
 describe('every draft template with evidence', () => {
-  const defaultList = (id: string): string => {
-    const t = DRAFT_TEMPLATES.templates.find((x) => x.id === id)!;
-    const texts = t.paragraphs.map((p) => (typeof p === 'string' ? p : p.text));
-    return texts.map((x) => /\{\{attachments\?([^}]+)\}\}/.exec(x)?.[1]).find(Boolean) ?? '';
-  };
+  const papersOf = (id: DocumentType, values: Record<string, string> = {}) =>
+    getActiveDraftFields(id, values).find((f) => f.key.startsWith('papers'))!;
 
-  it.each(DRAFT_CATALOG.map((d) => d.id))('%s: the list is exactly the photos', (id) => {
-    const fallback = defaultList(id);
-    expect(fallback.length).toBeGreaterThan(5);
-
-    const before = prepareDraftDocument(id, facts(''), 'd1');
-    expect(before.paragraphs.join('\n')).toContain(fallback); // unchanged without photos
-
-    const after = prepareDraftDocument(id, facts(attachmentsText('', [receipt, chat])), 'd1');
-    expect(after.paragraphs.join('\n')).not.toContain(fallback);
-    const lists = after.paragraphs.filter((p) => p.includes('সংযুক্তি ১'));
-    expect(lists).toHaveLength(1);
-    expect(lists[0].split('\n').slice(1)).toEqual([evidenceCaption(0, receipt), evidenceCaption(1, chat)]);
-
-    // Only that one paragraph differs, and evidence never completes or blocks a draft.
-    expect(after.paragraphs.filter((p) => !before.paragraphs.includes(p))).toEqual(lists);
-    expect(after.unresolvedPlaceholders).toEqual(before.unresolvedPlaceholders);
+  it.each(DRAFT_CATALOG.map((d) => d.id))('%s: says nothing about evidence that was not given', (id) => {
+    const text = draftText(id, '');
+    expect(text).not.toMatch(/সংযুক্ত|সংযুক্তি|প্রমাণপত্র|যদি থাকে|প্রযোজ্য ক্ষেত্রে\)/);
   });
 
-  it.each(DRAFT_CATALOG.map((d) => d.id))('%s: typed papers stay on the list', (id) => {
-    const text = draftText(id, attachmentsText('পণ্যের মোড়ক', [receipt]));
-    expect(text).toContain(`${evidenceCaption(0, receipt)}\nপণ্যের মোড়ক`);
-    expect(text).not.toContain(defaultList(id));
+  it.each(DRAFT_CATALOG.map((d) => d.id))('%s: photos are named in the list and mentioned in the body', (id) => {
+    const before = prepareDraftDocument(id, facts(''), 'd1');
+    const after = prepareDraftDocument(id, facts(attachmentsText('পণ্যের মোড়ক', [receipt, chat])), 'd1');
+    const lists = after.paragraphs.filter((p) => p.includes('সংযুক্তি ১'));
+    expect(lists).toHaveLength(1);
+    expect(lists[0].split('\n').slice(1)).toEqual([evidenceCaption(0, receipt), evidenceCaption(1, chat), 'পণ্যের মোড়ক']);
+    expect(after.paragraphs.filter((p) => p.includes('“অন্যান্য সংযুক্তি”'))).toHaveLength(1);
+    expect(after.paragraphs).toHaveLength(before.paragraphs.length + 2);
+    expect(after.unresolvedPlaceholders).toEqual(before.unresolvedPlaceholders); // evidence never completes or blocks a draft
+  });
+
+  it.each(DRAFT_CATALOG.map((d) => d.id))('%s: exactly the ticked papers appear', (id) => {
+    const papers = papersOf(id);
+    const [ticked, ...rest] = papers.options;
+    const text = prepareDraftDocument(
+      id,
+      { fields: [{ fieldId: papers.key, value: ticked.id, status: 'user_confirmed', provenance: 'user_editor' }] },
+      'd1'
+    ).paragraphs.join('\n');
+    const mentions = (s: string) => s.split(ticked.bn).length - 1;
+    expect(mentions(text) - mentions(draftText(id, ''))).toBe(2); // once in the body, once in the list
+    for (const o of rest) expect(text, o.id).not.toContain(o.bn);
+  });
+
+  it('drops the answers of a GD kind the person switched away from', () => {
+    const fields = Object.entries({ gdKind: 'threat', phoneImei1: '356938035643809', papersGdMobile: 'box' }).map(([fieldId, value]) => ({
+      fieldId, value, status: 'user_confirmed' as const, provenance: 'user_editor',
+    }));
+    expect(prepareDraftDocument('gd', { fields }, 'd1').paragraphs.join('\n')).not.toMatch(/IMEI|সংযুক্ত/);
   });
 });
 
@@ -85,7 +94,7 @@ describe('suggested photos', () => {
     expect(new Set(lists).size).toBe(lists.length);
     for (const [id, { examples, label }] of Object.entries(EVIDENCE_HINTS)) {
       expect(examples.length, id).toBeGreaterThanOrEqual(2);
-      expect(examples.length, id).toBeLessThanOrEqual(4);
+      expect(examples.length, id).toBeLessThanOrEqual(6);
       for (const { bn, en } of examples) {
         expect(bn, id).toMatch(/[\u0980-\u09FF]/);
         expect(en, id).toMatch(/^[\x20-\x7E]+$/);

@@ -155,6 +155,9 @@ describe('Action Checklist & Legal Workflow Engine', () => {
     expect(res.checklist[1].text).not.toMatch(/\b121\b/);
     expect(res.checklist[2].id).toBe('step-theft-3');
     expect(res.checklist[2].sourceIds).toContain('police-44-gd');
+    // Theft is a case, not only a diary entry (CrPC s.154).
+    expect(res.checklist[2].text).toMatch(/FIR.*not just a GD/);
+    expect(res.checklist[2].sourceIds).toContain('crpc-154');
     expect(res.checklist[3].id).toBe('step-theft-4');
 
     // Step 4: GD Draft Offer
@@ -406,10 +409,10 @@ describe('Action Checklist & Legal Workflow Engine', () => {
     expect(res.isFollowUp).toBe(true);
     expect(res.checklist).toHaveLength(0);
     expect(res.followUpResponse?.directAnswer).toContain('MyLaws');
-    expect(res.followUpResponse?.directAnswer).toContain('How can I assist you today?');
+    expect(res.followUpResponse?.directAnswer).toMatch(/^Hello! .*what happened|^Hello! .*Has something happened/);
   });
 
-  it('accurately identifies "what you can provide me?" and provides 4-pillar capability overview', () => {
+  it('accurately identifies "what you can provide me?" and says in a few plain words what we do', () => {
     expect(isCapabilityQuery('what you can provide me?')).toBe(true);
     expect(isCapabilityQuery('what can you do')).toBe(true);
     expect(isCapabilityQuery('how can you help me?')).toBe(true);
@@ -427,13 +430,12 @@ describe('Action Checklist & Legal Workflow Engine', () => {
     expect(res.isCapability).toBe(true);
     expect(res.isFollowUp).toBe(true);
     expect(res.checklist).toHaveLength(0);
-    expect(res.followUpResponse?.directAnswer).toContain('can provide you');
-    expect(res.followUpResponse?.directAnswer).toContain('MyLaws');
-    expect(res.followUpResponse?.directAnswer).toContain('Verified Statutory Guidance');
-    expect(res.followUpResponse?.directAnswer).toContain('Step-by-Step Action Checklist');
-    expect(res.followUpResponse?.directAnswer).toContain('Ready-to-Print Legal Drafts');
-    expect(res.followUpResponse?.directAnswer).toContain('Official Emergency Helplines');
-    expect(res.followUpResponse?.keyPoints).toHaveLength(4);
+    const said = res.followUpResponse?.directAnswer ?? '';
+    expect(said).toContain('MyLaws');
+    expect(said).toContain('what to do now');
+    expect(said).toContain('which papers');
+    expect(said).toContain('not a lawyer');
+    expect(said.length).toBeLessThan(330);
   });
 
   it('detects input language accurately for English, Bengali, and Banglish', () => {

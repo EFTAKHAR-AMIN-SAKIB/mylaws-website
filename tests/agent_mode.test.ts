@@ -124,6 +124,14 @@ describe('the law search', () => {
     expect(data.law.application.type).toBe('dife');
     expect(data.law.next_steps.length).toBeGreaterThan(0);
   });
+  it('brings the section that a next step names', async () => {
+    for (const [problem, language] of [['বাসে একজন হাত থেকে মোবাইল টান দিয়ে নিয়ে গেছে', 'bn'], ['Someone pulled my phone from my hand on the bus yesterday', 'en']] as const) {
+      const data = await (await searchLaw(post('law', { problem, language }))).json();
+      expect(data.law.next_steps.join(' ')).toMatch(/154|১৫৪/);
+      expect(data.provisions.map((p: { id: string }) => p.id)).toEqual(expect.arrayContaining(['penal-390', 'crpc-154']));
+    }
+  });
+
   it('finds nothing for the weather and tells the agent not to state law', async () => {
     const data = await (await searchLaw(post('law', { problem: 'আজকের আবহাওয়া কেমন' }))).json();
     expect(data.law.sections).toEqual([]);
@@ -202,6 +210,16 @@ describe('the application', () => {
     expect(second.missing).not.toContain('contact');
     expect(second.missing).toContain('address');
   });
+  it('never asks the agent for NID numbers and checks conditional GD fields only when active', () => {
+    const info = describeApplication('gd', 'bn');
+    expect(info.fields.some((f) => f.key === 'nidNumber')).toBe(false);
+    expect(info.fields.some((f) => f.key === 'recipient' || f.key === 'applicationDate')).toBe(false);
+    const mobile = buildApplication('gd', [{ key: 'gdKind', value: 'lost_mobile' }]);
+    expect(mobile.missing).toEqual(expect.arrayContaining(['phoneBrandModel', 'phoneImei1']));
+    const threat = buildApplication('gd', [{ key: 'gdKind', value: 'threat' }]);
+    expect(threat.missing).not.toContain('phoneBrandModel');
+    expect(threat.missing).not.toContain('phoneImei1');
+  });
 });
 
 describe('choosing the microphone', () => {
@@ -243,6 +261,10 @@ describe('sections the agent named', () => {
 
 it('keeps two spoken sentences apart', () => {
   expect(addCaption(addCaption([], 'agent', 'দেখছি।'), 'agent', 'আইনে আছে').at(-1)?.text).toBe('দেখছি। আইনে আছে');
+  // The voice sometimes starts its sentence again after a look at its tools.
+  const again = ['আপনার দেওয়া তথ্যের ', ' আপনার দেওয়া', ' তথ্যের ভিত্তিতে তৈরি। ', 'ধীরে ধীরে পড়ুন।'];
+  expect(again.reduce((l, piece) => addCaption(l, 'agent', piece), [] as ReturnType<typeof addCaption>).at(-1)?.text).toBe('আপনার দেওয়া তথ্যের ভিত্তিতে তৈরি। ধীরে ধীরে পড়ুন।');
+  expect(addCaption([], 'you', 'না না না না না ').at(-1)?.text).toBe('না না না না না ');
 });
 
 describe('the year in a date', () => {

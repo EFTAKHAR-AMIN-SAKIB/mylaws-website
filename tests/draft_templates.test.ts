@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import templates from '@/data/drafts/templates.json';
-import { renderTemplate, validateCatalog, templateFields, type DraftTemplateCatalog } from '@/lib/draftTemplateEngine.mjs';
+import { renderTemplate, validateCatalog, templateFields, activeTemplateFields, type DraftTemplateCatalog } from '@/lib/draftTemplateEngine.mjs';
 import { DRAFT_CATALOG, getRequiredFields, prepareDraftDocument, detectDraftType } from '@/lib/drafts';
 import type { DocumentType } from '@/types/contracts';
 
@@ -60,18 +60,27 @@ describe('draft templates file', () => {
 
   it('a required field left empty blocks the draft; an optional one never does', () => {
     for (const t of catalog.templates) {
+      const active = activeTemplateFields(catalog, t.id, {});
       const { unresolved } = renderTemplate(catalog, t.id, {});
-      for (const key of getRequiredFields(t.id as DocumentType)) {
-        if (key === 'lostItem') continue;
-        expect(unresolved, `${t.id}.${key}`).toContain(key);
+      for (const f of active.filter((x) => x.required)) {
+        expect(unresolved, `${t.id}.${f.key}`).toContain(f.key);
       }
-      for (const f of templateFields(catalog, t.id).filter((x) => !x.required && x.kind === 'text')) {
-        if (t.id === 'gd' && f.key === 'lostItem') continue; // required only for a lost-item GD (below)
+      for (const f of active.filter((x) => !x.required && x.kind === 'text')) {
         expect(unresolved, `${t.id}.${f.key}`).not.toContain(f.key);
       }
     }
     expect(renderTemplate(catalog, 'gd', { gdKind: 'lost' }).unresolved).toContain('lostItem');
     expect(renderTemplate(catalog, 'gd', { gdKind: 'threat' }).unresolved).not.toContain('lostItem');
+    expect(renderTemplate(catalog, 'gd', { gdKind: 'lost_mobile' }).unresolved).toEqual(
+      expect.arrayContaining(['phoneBrandModel', 'phoneImei1', 'fatherOrHusbandName'])
+    );
+    expect(renderTemplate(catalog, 'gd', { gdKind: 'lost_document' }).unresolved).toEqual(
+      expect.arrayContaining(['lostDocType', 'lostDocNumber'])
+    );
+    expect(renderTemplate(catalog, 'gd', { gdKind: 'missing_person' }).unresolved).toEqual(
+      expect.arrayContaining(['missingPersonName', 'missingPersonDesc'])
+    );
+    expect(renderTemplate(catalog, 'gd', { gdKind: 'found' }).unresolved).toContain('foundItem');
   });
 
   it('a fully filled draft has no placeholder left', () => {
@@ -83,6 +92,38 @@ describe('draft templates file', () => {
       expect(out.paragraphs.join('\n'), t.id).not.toMatch(/\[[^\]]*(লিখুন|বেছে নিন)\]/);
       expect(out.paragraphs.join('\n'), t.id).not.toMatch(/\{\{|\}\}|\u0000/);
     }
+  });
+
+  it('GD covers all 7 official types cleanly with optional lines omitted when empty', () => {
+    const kinds = ['lost_mobile', 'lost_document', 'lost', 'missing_person', 'threat', 'found', 'other'];
+    for (const gdKind of kinds) {
+      const values: Record<string, string> = { gdKind };
+      for (const f of activeTemplateFields(catalog, 'gd', { gdKind })) {
+        if (f.key === 'gdKind') continue;
+        if (f.required) values[f.key] = f.options.length ? f.options[0].id : `${f.key}-মান`;
+      }
+      const rendered = renderTemplate(catalog, 'gd', values);
+      expect(rendered.unresolved, gdKind).toEqual([]);
+      const text = rendered.paragraphs.join('\n');
+      expect(text, gdKind).not.toMatch(/মাতার নাম:\s*$/m);
+      expect(text, gdKind).not.toMatch(/স্থায়ী ঠিকানা:\s*$/m);
+      expect(text, gdKind).not.toMatch(/আনুমানিক সময়:\s*$/m);
+      expect(text, gdKind).not.toMatch(/IMEI নম্বর ২:\s*$/m);
+      expect(text, gdKind).not.toMatch(/\{\{|\}\}|\u0000/);
+      if (gdKind === 'threat') expect(text, gdKind).toContain('নিরাপত্তা নিয়া শঙ্কিত');
+      else expect(text, gdKind).not.toContain('নিরাপত্তা নিয়া শঙ্কিত');
+    }
+
+    const mobile = renderTemplate(catalog, 'gd', {
+      gdKind: 'lost_mobile',
+      phoneBrandModel: 'Samsung Galaxy A54',
+      phoneImei1: '356938035643809',
+    });
+    const subject = mobile.paragraphs.find((p) => p.startsWith('বিষয়:'))!;
+    expect(subject).toBe('বিষয়: মোবাইল ফোন হারানো সংক্রান্ত সাধারণ ডায়েরি (জিডি) ভুক্তির আবেদন।');
+    expect(subject).not.toContain('356938035643809');
+    expect(mobile.paragraphs.join('\n')).toContain('356938035643809');
+    expect(mobile.paragraphs.join('\n')).toContain('জাতীয় পরিচয়পত্র (NID) / জন্ম নিবন্ধন নম্বর: ________________');
   });
 
   it('numbers paragraphs in order over the paragraphs actually shown', () => {
@@ -159,6 +200,74 @@ describe('legal corrections of the 2026-12-19 review (checked against the corpus
     const lost = renderTemplate(catalog, 'gd', { gdKind: 'lost' }).paragraphs.join('\n');
     expect(lost).not.toMatch(/প্রাণনাশ|নিরাপত্তা নিয়া শঙ্কিত/);
     expect(renderTemplate(catalog, 'gd', { gdKind: 'threat' }).paragraphs.join('\n')).toContain('নিরাপত্তা নিয়া শঙ্কিত');
+  });
+
+  it('v3.3.0: remaining 14 templates have clean identity blocks, labels, filters and choices', () => {
+    const lc = renderTemplate(catalog, 'land_crime_complaint', {
+      name: 'রহিম',
+      fatherOrHusbandName: 'করিম',
+      permanentAddress: 'কুমিল্লা',
+    }).paragraphs.join('\n');
+    expect(lc.indexOf('পিতা / স্বামীর নাম: করিম')).toBeGreaterThan(-1);
+    expect(lc.indexOf('স্থায়ী ঠিকানা: কুমিল্লা')).toBeGreaterThan(-1);
+    expect(lc.indexOf('আবেদনকারীর পরিচয়:')).toBeGreaterThan(lc.indexOf('জানাইতেছি যে—'));
+    expect(lc.indexOf('পিতা / স্বামীর নাম: করিম')).toBeGreaterThan(lc.indexOf('আবেদনকারীর পরিচয়:'));
+    expect(lc.indexOf('পিতা / স্বামীর নাম: করিম')).toBeLessThan(lc.indexOf('ঘটনাস্থল:'));
+
+    const aff = renderTemplate(catalog, 'affidavit_name_correction', {
+      name: 'রহিম',
+      fatherOrHusbandName: 'করিম',
+      permanentAddress: 'কুমিল্লা',
+    }).paragraphs.join('\n');
+    expect(aff.indexOf('পিতা / স্বামীর নাম: করিম')).toBeLessThan(aff.indexOf('শপথপূর্বক ঘোষণা করিতেছি যে—'));
+    expect(aff.indexOf('স্থায়ী ঠিকানা: কুমিল্লা')).toBeLessThan(aff.indexOf('শপথপূর্বক ঘোষণা করিতেছি যে—'));
+    expect(aff).not.toContain('ধারা');
+
+    const birthDocField = templateFields(catalog, 'birth_registration_correction').find((f) => f.key === 'documentDetails')!;
+    const nidDocField = templateFields(catalog, 'nid_correction_statement').find((f) => f.key === 'documentDetails')!;
+    for (const f of [birthDocField, nidDocField]) {
+      expect(f.bn).not.toMatch(/পরীক্ষা|বোর্ড|রোল/);
+    }
+
+    const fmPlain = renderTemplate(catalog, 'family_maintenance', { amount: '৫০,০০০' }).paragraphs.join('\n');
+    expect(fmPlain).toContain('৫০,০০০ টাকা');
+    expect(fmPlain).not.toContain('সন্তানদের বিবরণ:');
+    expect(fmPlain).not.toContain('পিতার নাম:');
+    const fmFull = renderTemplate(catalog, 'family_maintenance', {
+      amount: 'দেনমোহর ৩,০০,০০০ টাকা',
+      childrenDetails: 'আলিফ (৫ বছর)',
+      respondentFather: 'জব্বার',
+    }).paragraphs.join('\n');
+    expect(fmFull).toContain('দেনমোহর ৩,০০,০০০ টাকা');
+    expect(fmFull).not.toContain('টাকা টাকা');
+    expect(fmFull).toContain('সন্তানদের বিবরণ:\nআলিফ (৫ বছর)');
+    expect(fmFull).toContain('পিতার নাম: জব্বার');
+
+    const dv = renderTemplate(catalog, 'domestic_violence', { dvReliefs: 'residence,custody' }).paragraphs.find((p) => p.startsWith('বিষয়:'))!;
+    expect(dv).toContain('বসবাস আদেশ (ধারা ১৫)');
+    expect(dv).toContain('সন্তানের হেফাজত আদেশ (ধারা ১৭)');
+    expect(dv).not.toContain('ধারা ১৩');
+
+    const bailDefault = renderTemplate(catalog, 'bail_petition', {}).paragraphs.find((p) => p.startsWith('বিষয়:'))!;
+    expect(bailDefault).toContain('ধারা ৪৯৬ (জামিনযোগ্য অপরাধের ক্ষেত্রে) অথবা ধারা ৪৯৭ (জামিন-অযোগ্য অপরাধের ক্ষেত্রে)');
+    const bailBailable = renderTemplate(catalog, 'bail_petition', { offenceBailability: 'bailable' }).paragraphs.find((p) => p.startsWith('বিষয়:'))!;
+    expect(bailBailable).toContain('ধারা ৪৯৬ (জামিনযোগ্য অপরাধ)');
+    expect(bailBailable).not.toContain('ধারা ৪৯৭');
+    const bailNonBailable = renderTemplate(catalog, 'bail_petition', { offenceBailability: 'non_bailable' }).paragraphs.find((p) => p.startsWith('বিষয়:'))!;
+    expect(bailNonBailable).toContain('ধারা ৪৯৭ (জামিন-অযোগ্য অপরাধ)');
+    expect(bailNonBailable).not.toContain('ধারা ৪৯৬');
+
+    const dncrpEmpty = renderTemplate(catalog, 'dncrp', {}).paragraphs.join('\n');
+    expect(dncrpEmpty).not.toContain('পণ্য / সেবা ও রসিদ নম্বর:');
+    const dncrpFilled = renderTemplate(catalog, 'dncrp', { productDetails: 'দুধ ১ লিটার, মেমো #৪২' }).paragraphs.join('\n');
+    expect(dncrpFilled).toContain('পণ্য / সেবা ও রসিদ নম্বর: দুধ ১ লিটার, মেমো #৪২');
+
+    const dife = renderTemplate(catalog, 'dife', {
+      address: 'মিরপুর, ঢাকা',
+      permanentAddress: 'কুমিল্লা',
+      contact: '01712345678',
+    }).paragraphs.join('\n');
+    expect(dife).toContain('বর্তমান ঠিকানা: মিরপুর, ঢাকা\nস্থায়ী ঠিকানা: কুমিল্লা\nমোবাইল নম্বর: 01712345678');
   });
 });
 

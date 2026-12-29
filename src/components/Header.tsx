@@ -150,7 +150,7 @@ export function Header() {
   };
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-border-light/80 bg-bg-light/95 backdrop-blur-md transition-colors">
+    <header className="no-print sticky top-0 z-40 border-b border-border-light/80 bg-white/95 backdrop-blur-md transition-colors">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-3 py-2.5 sm:px-6 lg:px-8">
         
         {/* Left Section: Mobile Menu Trigger + Brand Logo */}
@@ -177,17 +177,17 @@ export function Header() {
                 href={link.href}
                 className={`whitespace-nowrap transition-colors relative py-1 ${
                   lang === 'bn'
-                    ? 'font-hind font-semibold text-[13px] tracking-wide'
-                    : 'font-cinzel text-xs tracking-[0.05em] xl:tracking-[0.18em] uppercase'
+                    ? 'font-nav text-[15px] tracking-normal'
+                    : 'font-nav text-[13px] tracking-[0.06em] xl:tracking-[0.14em] uppercase'
                 } ${
                   isActive
-                    ? 'text-[#825A23] font-bold'
-                    : 'text-[#6E665A] dark:text-[#A89F91] hover:text-[#231F1C] dark:hover:text-[#F1EDE1]'
+                    ? 'text-black font-extrabold'
+                    : 'text-black font-bold hover:text-[#825A23]'
                 }`}
               >
                 {link.label}
                 {isActive && (
-                  <span className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#825A23]" />
+                  <span className="absolute -bottom-1.5 left-0 right-0 h-[2.5px] bg-[#825A23] rounded-full" />
                 )}
               </Link>
             );
@@ -199,13 +199,13 @@ export function Header() {
           {/* 1. Language Switch */}
           <button
             onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-zinc-200/80 bg-white/70 hover:bg-white text-zinc-700 hover:border-zinc-400 hover:text-black transition-all shadow-2xs cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-zinc-300 bg-white/85 hover:bg-white text-black hover:border-zinc-500 transition-all shadow-2xs cursor-pointer"
             title={lang === 'bn' ? 'Switch to English' : 'বাংলা সংস্করণে যান'}
             // The accessible name starts with the visible word (WCAG 2.5.3, label in name).
             aria-label={lang === 'bn' ? 'English: switch language' : 'বাংলা: ভাষা পরিবর্তন'}
           >
-            <Globe className="h-3.5 w-3.5 text-zinc-700" />
-            <span className={lang === 'bn' ? 'font-cinzel text-xs font-semibold tracking-wider' : 'font-hind font-semibold text-xs'}>
+            <Globe className="h-3.5 w-3.5 text-black" />
+            <span className={lang === 'bn' ? 'font-cinzel text-xs font-bold tracking-wider text-black' : 'font-hind font-bold text-xs text-black'}>
               {lang === 'bn' ? 'ENGLISH' : 'বাংলা'}
             </span>
           </button>
@@ -349,8 +349,8 @@ export function Header() {
           {/* Mobile Language Switcher */}
           <button
             onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-            className={`tap-target flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg text-secondary-light hover:text-primary-light active-press transition-all sm:border sm:border-border-light sm:bg-surface-light sm:hover:border-accent-light sm:shadow-2xs ${
-              lang === 'bn' ? 'font-cinzel font-semibold' : 'font-hind font-bold'
+            className={`tap-target flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg text-black active-press transition-all sm:border sm:border-border-light sm:bg-surface-light sm:hover:border-accent-light sm:shadow-2xs ${
+              lang === 'bn' ? 'font-cinzel font-bold' : 'font-hind font-bold'
             }`}
             title={lang === 'bn' ? 'Switch to English' : 'বাংলা সংস্করণে পরিবর্তন করুন'}
             // The accessible name starts with the visible word (WCAG 2.5.3, label in name).

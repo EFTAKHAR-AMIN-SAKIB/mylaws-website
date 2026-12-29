@@ -1,18 +1,20 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import type { Provision } from '@/data/legal';
 import { Mic, MicError, Voice, type MicProblem } from '@/lib/agent/audio';
 import { applicationType, buildApplication, describeApplication } from '@/lib/agent/application';
-import { applyCaseUpdate, EMPTY_CASE, type CaseFile } from '@/lib/agent/caseFile';
-import { namedSections, unmatchedSections } from '@/lib/agent/citations';
+import { addLaws, applyCaseUpdate, correctFact, EMPTY_CASE, fileForModel, removeFact, togglePaper, toggleStep, withGuide, type CaseFile } from '@/lib/agent/caseFile';
+import { unmatchedSections, usedSections } from '@/lib/agent/citations';
+import { unsureClaims } from '@/lib/agent/claims';
 import { saveMicrophone, savedMicrophone, type Microphone } from '@/lib/agent/microphones';
 import { LiveClient, type LiveEvent, type LivePass, type ToolCall } from '@/lib/agent/liveClient';
+import { letterForModel, letterSearches, type Letter } from '@/lib/agent/letter';
 import { AGENT_TOOLS, SILENT_TOOLS } from '@/lib/agent/toolNames';
-import { addCaption, addLawSearch, addTyped, closeAll, finishLawSearch, type TalkEntry } from '@/lib/agent/transcript';
+import { addCaption, addLawSearch, addTyped, closeAll, dropEntry, finishLawSearch, wordsOfPerson, type TalkEntry } from '@/lib/agent/transcript';
 import { clearTalk, loadTalk, saveTalk } from '@/lib/agent/talkStorage';
-import { turnsFromTalk, writtenAnswer, type WrittenReply, type WrittenTurn } from '@/lib/agent/writtenTalk';
+import { notesRequest, recentTurns, searchFirst, turnsFromTalk, writtenAnswer, type WrittenReply, type WrittenTurn } from '@/lib/agent/writtenTalk';
 import { getDraftFields } from '@/lib/drafts';
 import { urgentKind, type UrgentKind } from '@/lib/emergency';
 import { getOrCreateGuestDeviceId } from '@/lib/guestDevice';
@@ -38,6 +40,8 @@ export type CallProblem =
   | 'time_up'
   | 'agent_unavailable';
 
+export type PhotoProblem = 'unreadable' | 'private_card' | 'photo_limit' | 'photo_too_big' | 'rate_limited' | 'session_expired' | 'agent_not_configured' | 'failed';
+const PHOTO_PROBLEMS = new Set(['photo_limit', 'photo_too_big', 'rate_limited', 'session_expired', 'agent_not_configured']);
 const KNOWN_PROBLEMS = new Set(['agent_not_configured', 'agent_daily_limit', 'agent_guest_limit', 'agent_busy', 'rate_limited', 'session_expired']);
 /** Google keeps a closed conversation for about two hours. */
 const HANDLE_LIFE_MS = 100 * 60_000;
@@ -66,6 +70,8 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
   const [entries, setEntries] = useState<TalkEntry[]>([]);
   const [file, setFile] = useState<CaseFile>(EMPTY_CASE);
   const [mics, setMics] = useState<{ current: Microphone; all: Microphone[] } | null>(null);
+  /** The case file is being written after an answer. */
+  const [noting, setNoting] = useState(false);
   const [micHint, setMicHint] = useState<MicHint | null>(null);
   const activityRef = useRef(activity);
   activityRef.current = activity;
@@ -80,6 +86,13 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     entries: [] as TalkEntry[],
     file: EMPTY_CASE,
     found: new Map<string, Provision>(),
+    /** The sections of the last search, best first, and the text of every search result: what the agent may rest on. */
+    latest: [] as string[],
+    sources: [] as string[],
+    /** What the person changed in the case file by hand and the agent has not been told yet. */
+    edits: [] as string[],
+    /** Goes up when the talk is deleted, so notes still on their way are not written into a new one. */
+    talk: 0,
     handle: null as string | null,
     handleAt: 0,
     handleModel: null as string | null,
@@ -126,13 +139,30 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     },
     [live]
   );
-  /** The sections the agent named belong in the case file, whether or not it remembered to write them down. */
-  const fileNamedLaws = useCallback(
-    (said: string) => {
-      const named = namedSections(said, [...live.found.values()]).filter((id) => !live.file.lawIds.includes(id));
-      if (named.length) writeFile({ ...live.file, lawIds: [...live.file.lawIds, ...named].slice(0, 8) });
+  const doubtsAbout = useCallback(
+    (said: string): string[] =>
+      unsureClaims(
+        said,
+        [...live.found.values()],
+        [...live.sources, live.file.guide ? JSON.stringify(live.file.guide) : ''],
+        [...wordsOfPerson(live.entries), ...live.file.facts.map((f) => f.value)]
+      ),
+    [live]
+  );
+  /**
+   * What an answer rests on, and what in it could not be matched. The sections it used go into the case file, whether
+   * or not the agent remembered to write them down.
+   */
+  const checkAnswer = useCallback(
+    (said: string): Pick<TalkEntry, 'used' | 'unmatched' | 'unsure'> => {
+      const found = [...live.found.values()];
+      const used = usedSections(said, found, live.latest);
+      const unmatched = unmatchedSections(said, found);
+      const unsure = doubtsAbout(said);
+      if (used.length) writeFile(addLaws(live.file, used));
+      return { ...(used.length ? { used } : {}), ...(unmatched.length ? { unmatched } : {}), ...(unsure.length ? { unsure } : {}) };
     },
-    [live, writeFile]
+    [doubtsAbout, live, writeFile]
   );
   const remember = useCallback(() => {
     const handle = live.client?.resumeHandle;
@@ -148,8 +178,8 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
 
   /** What a line that does not know this talk is told first. */
   const talkSoFar = useCallback(() => {
-    const said = live.entries.filter((e) => e.text).slice(-12).map((e) => `${e.who === 'you' ? 'Person' : 'You'}: ${e.text}`).join('\n').slice(-3000);
-    return `[You are carrying on an earlier talk with this person. Case file: ${JSON.stringify({ ...live.file, application: undefined })}\nLast words:\n${said}\nIf their last words are still unanswered, answer them now. Otherwise say in one short sentence that you can go on, and ask the next question.]`;
+    const said = live.entries.filter((e) => e.text).slice(-12).map((e) => `${e.who === 'you' ? 'Person' : 'You'}: ${e.text}${e.letter ? ` (a paper they photographed: "${e.letter.text.slice(0, 1200)}")` : ''}`).join('\n').slice(-3000);
+    return `[You are carrying on an earlier talk with this person. Case file: ${JSON.stringify(fileForModel(live.file))}\nLast words:\n${said}\nIf their last words are still unanswered, answer them now. Otherwise say in one short sentence that you can go on, and ask the next question.]`;
   }, [live]);
 
   const showActivity = useCallback(() => {
@@ -224,9 +254,9 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
   }, [live]);
 
   const runTool = useCallback(
-    async (call: ToolCall): Promise<Record<string, unknown>> => {
+    async (call: ToolCall, quiet = false): Promise<Record<string, unknown>> => {
       const { args } = call;
-      const said = live.entries.filter((e) => e.who === 'you').map((e) => e.text).join(' ');
+      const said = wordsOfPerson(live.entries).join(' ');
       switch (call.name) {
         case AGENT_TOOLS.findLaw: {
           const asked = typeof args.problem === 'string' ? args.problem : '';
@@ -238,7 +268,7 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
             const res = await fetch('/api/agent/law', {
               method: 'POST',
               headers: await headers(),
-              body: JSON.stringify({ problem: asked, language: live.lang }),
+              body: JSON.stringify({ problem: asked, legalWords: args.legal_words, language: live.lang }),
               signal: AbortSignal.timeout(12_000),
             });
             if (!res.ok) throw new Error(String(res.status));
@@ -247,7 +277,11 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
             registerProvisions(provisions);
             for (const p of provisions) live.found.set(p.id, p);
             if (data.urgent) setUrgent(data.urgent);
-            write(finishLawSearch(live.entries, started.id, provisions.map((p) => p.id)));
+            const ids = provisions.map((p) => p.id);
+            if (ids.length) live.latest = ids;
+            live.sources = [...live.sources, JSON.stringify(data.law)].slice(-12);
+            write(quiet && !ids.length ? dropEntry(live.entries, started.id) : finishLawSearch(live.entries, started.id, ids));
+            if (data.guide) writeFile(withGuide(live.file, data.guide));
             return data.law;
           } catch {
             write(finishLawSearch(live.entries, started.id, []));
@@ -273,7 +307,7 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
           return {
             shown_on_screen: true,
             still_missing: labels,
-            tell_them: 'It is in the case file. They must open it, read every line, correct it and submit it themselves.',
+            tell_them: 'It is in the case file; on a phone the button "কেস ফাইল" (Case file) opens that. They must open it, read every line, correct it and submit it themselves.',
           };
         }
         case AGENT_TOOLS.urgentHelp:
@@ -327,17 +361,7 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
         case 'turnComplete': {
           live.waiting = false;
           live.skipVoice = false;
-          const found = [...live.found.values()];
-          fileNamedLaws(live.entries.filter((e) => e.who === 'agent' && e.open).map((e) => e.text).join(' '));
-          write(
-            closeAll(
-              live.entries.map((e) => {
-                if (e.who !== 'agent' || !e.open) return e;
-                const unmatched = unmatchedSections(e.text, found);
-                return unmatched.length ? { ...e, unmatched } : e;
-              })
-            )
-          );
+          write(closeAll(live.entries.map((e) => (e.who === 'agent' && e.open ? { ...e, ...checkAnswer(e.text) } : e))));
           remember();
           // Now and then the model looks something up, writes its notes and ends its turn without a word.
           if (!live.answered) {
@@ -391,7 +415,7 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
       }
       showActivity();
     },
-    [fileNamedLaws, live, remember, rest, runTool, showActivity, talkSoFar, write]
+    [checkAnswer, live, remember, rest, runTool, showActivity, talkSoFar, write]
   );
 
   const startMic = useCallback(async (): Promise<boolean> => {
@@ -515,6 +539,42 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     [headers, live, onEvent, rest, showActivity, startMic, talkSoFar]
   );
 
+  /** One round with the chat's models, through our server. */
+  const askWriter = useCallback(
+    async (body: { turns: WrittenTurn[]; finish?: boolean; notes?: boolean }, stop: AbortSignal): Promise<WrittenReply> => {
+      const res = await fetch('/api/agent/write', {
+        method: 'POST',
+        headers: await headers(),
+        body: JSON.stringify({ ...body, language: live.lang }),
+        signal: AbortSignal.any ? AbortSignal.any([stop, AbortSignal.timeout(50_000)]) : stop,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error);
+      return data as WrittenReply;
+    },
+    [headers, live]
+  );
+
+  /** Brings the case file up to date after a written answer. The person reads meanwhile; if it fails, nothing is lost. */
+  const takeNotes = useCallback(
+    async (turns: WrittenTurn[]) => {
+      const talk = live.talk;
+      setNoting(true);
+      try {
+        const reply = await askWriter({ turns: [...recentTurns(turns), { role: 'user', text: notesRequest(live.file) }], notes: true }, AbortSignal.timeout(30_000));
+        if (talk !== live.talk) return;
+        const said = wordsOfPerson(live.entries).join(' ');
+        for (const c of reply.calls) if (c.name === AGENT_TOOLS.updateCase) writeFile(applyCaseUpdate(live.file, c.args, new Set(live.found.keys()), said));
+        remember();
+      } catch {
+        // The answer is on screen already; the next one brings the file up to date.
+      } finally {
+        if (talk === live.talk) setNoting(false);
+      }
+    },
+    [askWriter, live, remember, writeFile]
+  );
+
   /** Answers what was typed last, without a voice line: no call is used up, and it works when no line is free. */
   const answerInWriting = useCallback(async (): Promise<void> => {
     const run = ++live.run;
@@ -527,37 +587,34 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     showActivity();
     const turns = live.turns ?? turnsFromTalk(live.entries, live.file);
     const mine = () => run === live.run;
+    const use = async (call: ToolCall, quiet = false) => {
+      if (!mine()) throw new Error('stopped');
+      const result = await runTool(call, quiet);
+      live.waiting = true;
+      showActivity();
+      return result;
+    };
     try {
+      const { letter } = [...live.entries].reverse().find((e) => e.who === 'you') ?? {};
+      await searchFirst(turns, (call) => use(call, true), letter && letterSearches(letter));
       const text = await writtenAnswer(
         turns,
         async (sent, finish) => {
-          const res = await fetch('/api/agent/write', {
-            method: 'POST',
-            headers: await headers(),
-            body: JSON.stringify({ turns: sent, language: live.lang, finish }),
-            signal: AbortSignal.any ? AbortSignal.any([stop.signal, AbortSignal.timeout(50_000)]) : stop.signal,
-          });
-          const data = await res.json();
+          const reply = await askWriter({ turns: sent, finish }, stop.signal);
           if (!mine()) throw new Error('stopped');
-          if (!res.ok) throw new Error(data?.error);
-          return data as WrittenReply;
+          return reply;
         },
-        async (call) => {
-          if (!mine()) throw new Error('stopped');
-          const result = await runTool(call);
-          live.waiting = true;
-          showActivity();
-          return result;
-        }
+        (call) => use(call),
+        { doubts: doubtsAbout, known: () => JSON.stringify(fileForModel(live.file)) }
       );
       if (!mine()) return;
       live.turns = turns;
       // The voice line does not know these words: the next spoken call starts from what is on screen.
       live.handle = null;
       live.pass = null;
-      fileNamedLaws(text);
-      const unmatched = unmatchedSections(text, [...live.found.values()]);
-      write(closeAll(addCaption(live.entries, 'agent', text)).map((e, i, all) => (i === all.length - 1 && unmatched.length ? { ...e, unmatched } : e)));
+      const checked = checkAnswer(text);
+      write(closeAll(addCaption(live.entries, 'agent', text)).map((e, i, all) => (i === all.length - 1 ? { ...e, ...checked } : e)));
+      void takeNotes([...turns]);
     } catch (err) {
       if (!mine()) return;
       write(closeAll(live.entries));
@@ -569,32 +626,84 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     live.searching = 0;
     remember();
     showActivity();
-  }, [fileNamedLaws, headers, live, remember, runTool, showActivity, write]);
+  }, [askWriter, checkAnswer, doubtsAbout, live, remember, runTool, showActivity, takeNotes, write]);
 
   const type = useCallback(
-    async (raw: string): Promise<boolean> => {
+    async (raw: string, letter?: Letter): Promise<boolean> => {
       const text = raw.trim().slice(0, MAX_TYPED);
       if (!text) return false;
-      const kind = urgentKind(text);
+      const kind = letter ? null : urgentKind(text);
       if (kind) setUrgent(kind);
+      if (!live.client && live.writing) return false;
+      if (live.file.asks.length) writeFile({ ...live.file, asks: [] });
+      const words = letter ? letterForModel(letter) : text;
+      const told = live.edits.length ? `[On the screen the person changed: ${live.edits.splice(0).join('; ')}]\n${words}` : words;
       if (live.client) {
         live.voice?.hush();
         live.skipVoice = false;
         live.lastSign = Date.now();
         live.waiting = true;
         live.answered = live.reminded = false;
-        write(addTyped(live.entries, text));
-        live.client.sendText(text);
+        write(addTyped(live.entries, text, letter));
+        live.client.sendText(told);
         showActivity();
         return true;
       }
-      if (live.writing) return false;
-      live.turns?.push({ role: 'user', text });
-      write(addTyped(live.entries, text));
+      live.turns?.push({ role: 'user', text: told });
+      write(addTyped(live.entries, text, letter));
       void answerInWriting();
       return true;
     },
-    [answerInWriting, live, showActivity, write]
+    [answerInWriting, live, showActivity, write, writeFile]
+  );
+
+  /** Has the words on a photographed paper copied out. The photo is sent for this alone and kept nowhere. */
+  const readPhoto = useCallback(
+    async (jpeg: Blob, stop: AbortSignal): Promise<Letter | { problem: PhotoProblem }> => {
+      try {
+        const res = await fetch('/api/agent/photo', { method: 'POST', headers: { ...(await headers()), 'Content-Type': 'image/jpeg' }, body: jpeg, signal: AbortSignal.any ? AbortSignal.any([stop, AbortSignal.timeout(58_000)]) : stop });
+        const data = await res.json();
+        if (res.ok) return data;
+        return { problem: PHOTO_PROBLEMS.has(data?.error) ? data.error : 'failed' };
+      } catch {
+        return { problem: 'failed' };
+      }
+    },
+    [headers]
+  );
+
+  /** What the person changes in the case file by hand. It is kept, and the agent hears of it with the next message. */
+  const change = useCallback(
+    (next: CaseFile, tell: string) => {
+      writeFile(next);
+      live.edits = [...live.edits, tell].slice(-12);
+      remember();
+    },
+    [live, remember, writeFile]
+  );
+  const edit = useMemo(
+    () => ({
+      correctFact: (label: string, value: string) => change(correctFact(live.file, label, value), `${label} = ${value.trim().slice(0, 300)}`),
+      removeFact: (label: string) => change(removeFact(live.file, label), `"${label}" was wrong and is removed`),
+      togglePaper: (name: string) => {
+        const next = togglePaper(live.file, name);
+        change(next, `${next.papers.find((p) => p.name === name)?.have ? 'they have' : 'they do not have'} the paper "${name.slice(0, 80)}"`);
+      },
+      toggleStep: (step: string) => {
+        const next = toggleStep(live.file, step);
+        change(next, `the step "${step.slice(0, 80)}" is ${next.done.includes(step) ? 'done' : 'not done'}`);
+      },
+      /** Names and numbers typed here stay in the browser: the agent is told only which detail is filled in. */
+      fillApplication: (key: string, value: string) => {
+        const application = live.file.application;
+        const field = application && getDraftFields(application.type).find((f) => f.key === key);
+        if (!application || !field) return;
+        const said = wordsOfPerson(live.entries).join(' ');
+        const { values, missing } = buildApplication(application.type, [{ key, value }], application.values, said);
+        if (!missing.includes(key)) change({ ...live.file, application: { ...application, values, missing } }, `"${field.en}" is now filled in on the application`);
+      },
+    }),
+    [change, live]
   );
 
   const toggleMic = useCallback(async () => {
@@ -636,6 +745,11 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     live.pass = null;
     live.turns = null;
     live.found.clear();
+    live.latest = [];
+    live.sources = [];
+    live.edits = [];
+    live.talk++;
+    setNoting(false);
     setUrgent(null);
     clearTalk();
   }, [live, rest, writeFile]);
@@ -704,5 +818,5 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
     return Math.min(1, raw * 6);
   }, [live]);
 
-  return { phase, activity, problem, micOn, mics, micHint, pickMic, voiceOn, urgent, entries, file, endsAt, level, talk, type, retry: answerInWriting, toggleMic, toggleVoice, hush, end: rest, clear, setProblem, setUrgent };
+  return { phase, activity, problem, micOn, mics, micHint, pickMic, voiceOn, urgent, entries, file, noting, edit, endsAt, level, talk, type, readPhoto, retry: answerInWriting, toggleMic, toggleVoice, hush, end: rest, clear, setProblem, setUrgent };
 }

@@ -51,12 +51,12 @@ export const EVERYDAY: Record<string, EverydayAnswer> = {
     lead: ['telecom-70'],
     bn: {
       title: 'ফোনে বা মেসেজে বারবার বিরক্ত করা',
-      understanding: 'কেউ বারবার ফোন বা মেসেজ দিয়ে বিরক্ত করলে মনের শান্তি নষ্ট হয়ে যায়। এটা আপনাকে মেনে নিতে হবে না।',
+      understanding: 'কেউ বারবার ফোন বা মেসেজ দিয়ে বিরক্ত করলে মনের শান্তি নষ্ট হয়ে যায়, তবে এটা আপনাকে মেনে নিতে হবে না। প্রমাণ রেখে অপারেটর বা থানায় জিডি করে আইনি ব্যবস্থা নিলে দায়ী ব্যক্তির এক লাখ টাকা পর্যন্ত জরিমানা হতে পারে।',
       meaning: 'যুক্তিসঙ্গত কারণ ছাড়া কাউকে বারবার ফোন করে বিরক্ত করা টেলিযোগাযোগ আইনের ধারা ৭০ অনুযায়ী অপরাধ, এক লাখ টাকা পর্যন্ত জরিমানা হতে পারে। নম্বরটা কার, তা আপনাকে খুঁজে বের করতে হবে না; অভিযোগ পেলে সেটা বের করার পথ আছে।',
     },
     en: {
       title: 'Repeated unwanted calls or messages',
-      understanding: 'Being called or messaged again and again wears a person down, and you do not have to put up with it.',
+      understanding: 'Being called or messaged again and again wears a person down, and you do not have to put up with it. With call logs and screenshots, reporting the number and filing a GD can lead to a fine of up to 1 lakh taka for the offender.',
       meaning: 'Calling someone repeatedly without a reasonable cause so as to annoy them is an offence under section 70 of the Telecommunication Act, with a fine of up to 1 lakh taka. You do not have to find out whose number it is; once you complain, there is a way to trace it.',
     },
     steps: [
@@ -72,12 +72,12 @@ export const EVERYDAY: Record<string, EverydayAnswer> = {
     lead: ['penal-507', 'penal-506'],
     bn: {
       title: 'ফোনে বা অচেনা নম্বর থেকে হুমকি',
-      understanding: 'ফোনে হুমকি পেলে ভয় লাগাটাই স্বাভাবিক। তবে নম্বর অচেনা হলেও আপনি অসহায় নন।',
+      understanding: 'ফোনে হুমকি পেলে ভয় লাগাটাই স্বাভাবিক, তবে নম্বর অচেনা হলেও আপনি অসহায় নন। কল ও মেসেজ রেখে থানায় জিডি করলে হুমকিদাতার দুই বছর পর্যন্ত জেল, মেরে ফেলার হুমকি হলে সাত বছর পর্যন্ত, আর পরিচয় লুকালে আরও দুই বছর জেল হতে পারে।',
       meaning: 'ভয় দেখানো বা হুমকি দেওয়া দণ্ডবিধির ধারা ৫০৬ অনুযায়ী অপরাধ, দুই বছর পর্যন্ত জেল হতে পারে; মেরে ফেলার হুমকি হলে সাত বছর পর্যন্ত। আর হুমকিদাতা নিজের পরিচয় লুকিয়ে করলে ধারা ৫০৭ অনুযায়ী এর সঙ্গে আরও দুই বছর পর্যন্ত জেল যোগ হতে পারে।',
     },
     en: {
       title: 'Threats by phone or from an unknown number',
-      understanding: 'It is natural to feel frightened by a threat on the phone. But you are not helpless, even if you do not know the number.',
+      understanding: 'It is natural to feel frightened by a threat on the phone, even from an unknown number. Keep the call logs and messages and file a GD; the offender faces up to two years in prison, up to seven for a threat to kill, and up to two more if they hide their identity.',
       meaning: 'Threatening someone is an offence under section 506 of the Penal Code, with up to two years in prison, or up to seven if the threat is to kill. If the person hides who they are, section 507 can add up to two more years.',
     },
     steps: [
@@ -93,12 +93,12 @@ export const EVERYDAY: Record<string, EverydayAnswer> = {
     lead: ['penal-506', 'penal-503'],
     bn: {
       title: 'হুমকি বা প্রাণনাশের ভয় দেখানো',
-      understanding: 'হুমকি পেয়ে চুপ করে থাকবেন না। আগে নিজের নিরাপত্তা, তারপর লিখিত অভিযোগ।',
+      understanding: 'হুমকি পেয়ে চুপ করে থাকবেন না; আগে নিজের নিরাপত্তা, তারপর প্রমাণ রেখে থানায় লিখিত অভিযোগ করুন। আইনি ব্যবস্থা নিলে হুমকিদাতার দুই বছর পর্যন্ত, আর মেরে ফেলা বা গুরুতর জখমের হুমকি হলে সাত বছর পর্যন্ত জেল হতে পারে।',
       meaning: 'কারও শরীর, সম্পত্তি বা সুনামের ক্ষতি করার ভয় দেখানো আইনে অপরাধ (দণ্ডবিধির ধারা ৫০৩)। এর শাস্তি দুই বছর পর্যন্ত জেল, আর মেরে ফেলা বা গুরুতর জখমের হুমকি হলে সাত বছর পর্যন্ত (ধারা ৫০৬)।',
     },
     en: {
       title: 'Threats, including threats to kill',
-      understanding: 'Please do not stay silent about a threat. Your safety comes first, then a written complaint.',
+      understanding: 'Please do not stay silent about a threat; put your safety first, keep proof, and file a written complaint. Legal action can bring up to two years in prison for the offender, or up to seven if the threat is to kill or cause grievous hurt.',
       meaning: 'Threatening to harm someone’s body, property or reputation in order to frighten them is an offence (Penal Code section 503). It carries up to two years in prison, and up to seven if the threat is to kill or cause grievous hurt (section 506).',
     },
     steps: [
@@ -114,12 +114,12 @@ export const EVERYDAY: Record<string, EverydayAnswer> = {
     lead: ['penal-419'],
     bn: {
       title: 'আপনার নাম বা ছবি দিয়ে ভুয়া আইডি',
-      understanding: 'আপনার নাম বা ছবি দিয়ে অন্য কেউ আইডি চালালে দুটো কাজ জরুরি: আইডিটা বন্ধ করানো, আর প্রমাণ রেখে দেওয়া।',
+      understanding: 'আপনার নাম বা ছবি দিয়ে অন্য কেউ ভুয়া আইডি চালালে আগে প্রমাণ ও লিংক রেখে আইডিটা রিপোর্ট করুন এবং থানায় জিডি করুন। পরিচয় সেজে প্রতারণার জন্য আসামির তিন বছর পর্যন্ত জেল বা জরিমানা বা দুটোই হতে পারে।',
       meaning: 'অন্যের পরিচয় সেজে কাউকে ঠকানো দণ্ডবিধির ধারা ৪১৯ অনুযায়ী অপরাধ, তিন বছর পর্যন্ত জেল বা জরিমানা বা দুটোই হতে পারে। আইডিটা দিয়ে টাকা চাওয়া, বদনাম করা বা অশ্লীল কিছু ছড়ানো হলে সেগুলোর জন্য আলাদা ধারাও খাটে।',
     },
     en: {
       title: 'A fake account with your name or photo',
-      understanding: 'If someone is running an account in your name or with your photo, two things matter: getting it taken down, and keeping the proof first.',
+      understanding: 'If someone is running a fake account in your name or with your photo, save the link and screenshots first, report it, and file a GD. Cheating by pretending to be someone else can bring up to three years in prison, a fine, or both for the offender.',
       meaning: 'Cheating people by pretending to be someone else is an offence under section 419 of the Penal Code, with up to three years in prison, a fine, or both. If the account is used to ask for money, defame you or spread obscene material, other sections apply as well.',
     },
     steps: [
@@ -692,12 +692,12 @@ export const EVERYDAY: Record<string, EverydayAnswer> = {
     lead: ['land-crime-7', 'land-crime-8'],
     bn: {
       title: 'জমি জোর করে দখল',
-      understanding: 'নিজের জমিতে অন্য কেউ জোর করে বসলে মাথা ঠিক রাখা কঠিন। তবু মারামারিতে যাবেন না, দ্রুত আইনি পথ আছে।',
+      understanding: 'নিজের বা পরিবারের জমি কেউ জোর করে দখল করে রাখা সম্পূর্ণ বেআইনি, এটা আপনাকে মেনে নিতে হবে না। মারামারিতে না গিয়ে নির্বাহী ম্যাজিস্ট্রেটের কাছে দখল ফেরতের আবেদন ও আইনি পদক্ষেপ নিলে দখলদারের দুই বছর পর্যন্ত জেল ও জরিমানা হতে পারে।',
       meaning: 'আইনসঙ্গত মালিক বা দখলদারকে জোর করে সরিয়ে জমি দখল করা ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩-এর ধারা ৭ অনুযায়ী অপরাধ, দুই বছর পর্যন্ত জেল ও জরিমানা হতে পারে। আর বেদখল হলে ধারা ৮ অনুযায়ী নির্বাহী ম্যাজিস্ট্রেটের কাছে আবেদন করে দখল ফেরত চাওয়া যায়।',
     },
     en: {
       title: 'Land taken by force',
-      understanding: 'It is hard to stay calm when someone takes over your land. Still, do not get into a fight; there is a quick legal route.',
+      understanding: 'Taking over your rightful or family land by force is unlawful, and you do not have to accept it. Without fighting, you can apply to the Executive Magistrate to get possession back, and unlawful occupiers face up to two years in prison and a fine.',
       meaning: 'Forcing the lawful owner or occupier off land is an offence under section 7 of the Land Crime Prevention and Remedy Act 2023, with up to two years in prison and a fine. If you have been put out, section 8 lets you apply to the Executive Magistrate to get possession back.',
     },
     steps: [
@@ -735,12 +735,12 @@ export const EVERYDAY: Record<string, EverydayAnswer> = {
     lead: ['land-crime-5', 'land-crime-4'],
     bn: {
       title: 'জাল দলিল',
-      understanding: 'জাল দলিল হলেই জমি হাতছাড়া হয়ে যায় না। তবে চুপ করে থাকলে জটিলতা বাড়ে, তাই দ্রুত নড়ুন।',
+      understanding: 'জাল দলিল হলেই আপনার জমি হাতছাড়া হয়ে যায় না, কারণ প্রতারণার দলিল আইনে বাতিলযোগ্য। দেওয়ানি আদালতে দলিল বাতিলের মামলা ও থানায় ফৌজদারি অভিযোগ করলে আসামির সাত বছর পর্যন্ত জেল ও জরিমানা হতে পারে।',
       meaning: 'জমির দলিল জাল করা ভূমি অপরাধ আইনের ধারা ৫ অনুযায়ী, আর অন্যের জমি নিজের বলে হস্তান্তর করা ধারা ৪ অনুযায়ী অপরাধ। দুটোতেই সাত বছর পর্যন্ত জেল ও জরিমানা হতে পারে।',
     },
     en: {
       title: 'A forged deed',
-      understanding: 'A forged deed does not by itself take your land away. But staying silent makes it messier, so act quickly.',
+      understanding: 'A forged deed does not by itself take your land away, because a fraudulent deed can be cancelled. Filing a civil suit to cancel it and a criminal complaint can bring up to seven years in prison and a fine for the offender.',
       meaning: 'Forging a land deed is an offence under section 5 of the Land Crime Act, and transferring someone else’s land as your own is one under section 4. Each can bring up to seven years in prison and a fine.',
     },
     steps: [
@@ -757,12 +757,12 @@ export const EVERYDAY: Record<string, EverydayAnswer> = {
     lead: ['shariat-2', 'sat-143b'],
     bn: {
       title: 'বাবা-মায়ের সম্পত্তিতে বোনের ভাগ',
-      understanding: 'বোনের ভাগ ভাইদের দয়া নয়, তার অধিকার। ভাইয়েরা রাজি না হলেও সেই ভাগ আদায়ের পথ আছে।',
+      understanding: 'বাবা-মায়ের সম্পত্তিতে বোনের ভাগ ভাইদের দয়া নয়, এটি তাঁর আইনগত অধিকার। ভাইয়েরা রাজি না হলেও সরকারি লিগ্যাল এইডে বিনামূল্যে মধ্যস্থতা বা দেওয়ানি আদালতে বণ্টন মামলার মাধ্যমে নিজের অংশ আলাদা করে নেওয়া যায়।',
       meaning: 'মুসলিম পরিবারে উত্তরাধিকার মুসলিম ব্যক্তিগত আইনে ভাগ হয় (শরিয়ত আইনের ধারা ২); সেই নিয়মে মেয়ে পায় ছেলের অর্ধেক। বিয়ে হয়ে গেলে বা অনেক দিন দাবি না করলেও শুধু সে কারণে ভাগ চলে যায় না। জমি আপসে ভাগ করলে রেজিস্ট্রি করা বণ্টননামা করতে হয় (রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইনের ধারা ১৪৩খ)।',
     },
     en: {
       title: 'A sister’s share of the parents’ property',
-      understanding: 'A sister’s share is not a favour from her brothers; it is her right. There is a way to get it even if they refuse.',
+      understanding: 'A sister’s share of her parents’ property is not a favour from her brothers, it is her legal right. Even if they refuse, she can seek free mediation through Legal Aid or file a partition suit in civil court to claim her share.',
       meaning: 'In a Muslim family, inheritance is divided by Muslim personal law (section 2 of the Shariat Act), under which a daughter receives half of a son’s share. She does not lose it just because she married or did not claim for a long time. If the heirs divide the land by agreement, it needs a registered partition deed (section 143B of the State Acquisition and Tenancy Act).',
     },
     steps: [
@@ -1366,12 +1366,12 @@ export const EVERYDAY: Record<string, EverydayAnswer> = {
     lead: ['consumer-51'],
     bn: {
       title: 'মেয়াদ শেষ হওয়া পণ্য বা ওষুধ',
-      understanding: 'জিনিসটা আর খাবেন না বা ব্যবহার করবেন না, তবে ফেলেও দেবেন না। এটাই আপনার প্রমাণ।',
+      understanding: 'মেয়াদোত্তীর্ণ জিনিসটা আর খাবেন বা ব্যবহার করবেন না, তবে প্রমাণ হিসেবে রেখে দিন। ৩০ দিনের মধ্যে ভোক্তা অধিকার দপ্তরে অভিযোগ করলে বিক্রেতার এক বছর পর্যন্ত জেল বা ৫০ হাজার টাকা পর্যন্ত জরিমানা হতে পারে, আর আদায় করা জরিমানার ২৫ শতাংশ আপনি পাবেন।',
       meaning: 'মেয়াদ শেষ হওয়া পণ্য বা ওষুধ বিক্রি করা ভোক্তা অধিকার সংরক্ষণ আইনের ধারা ৫১ অনুযায়ী অপরাধ: এক বছর পর্যন্ত জেল, বা ৫০ হাজার টাকা পর্যন্ত জরিমানা, বা দুটোই।',
     },
     en: {
       title: 'Expired goods or medicine',
-      understanding: 'Do not eat or use it any more, but do not throw it away either. It is your proof.',
+      understanding: 'Do not eat or use the expired item, but keep it as proof. Filing a complaint with the consumer Directorate within 30 days can bring up to one year in prison or a fine of up to 50,000 taka for the seller, and you get 25 percent of the fine collected.',
       meaning: 'Selling expired goods or medicine is an offence under section 51 of the Consumers’ Right Protection Act: up to one year in prison, a fine of up to 50,000 taka, or both.',
     },
     steps: [

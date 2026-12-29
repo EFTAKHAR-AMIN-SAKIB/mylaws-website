@@ -23,12 +23,13 @@ export async function POST(req: NextRequest) {
   ]);
   if (!actorOk || !addressOk) return reply({ error: 'rate_limited' }, 429);
 
-  const body = (await req.json().catch(() => null)) as { problem?: unknown; language?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { problem?: unknown; legalWords?: unknown; language?: unknown } | null;
   const problem = typeof body?.problem === 'string' ? body.problem.trim().slice(0, MAX_CHARS) : '';
+  const words = typeof body?.legalWords === 'string' ? body.legalWords.trim().slice(0, 200) : '';
   if (!problem) return reply({ error: 'invalid_problem' }, 400);
 
   try {
-    return reply(await findLaw(problem, body?.language === 'en' ? 'en' : 'bn'));
+    return reply(await findLaw(problem, body?.language === 'en' ? 'en' : 'bn', words));
   } catch (err) {
     logEvent('error', 'agent_law_failed', errorFields(err));
     return reply({ error: 'law_search_failed' }, 500);

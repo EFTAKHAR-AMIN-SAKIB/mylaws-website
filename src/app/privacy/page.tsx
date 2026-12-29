@@ -49,7 +49,7 @@ export default function PrivacyPage() {
           </p>
 
           <p className="text-xs text-secondary-light/80 font-hind">
-            {t('সর্বশেষ হালনাগাদ: ২৫ ডিসেম্বর ২০২৬', 'Last updated: 25 December 2026')}
+            {t('সর্বশেষ হালনাগাদ: ২৮ ডিসেম্বর ২০২৬', 'Last updated: 28 December 2026')}
           </p>
         </div>
 
@@ -205,8 +205,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 {t(
-                  'ন্যূনতম অনুমতি: অ্যাপটি কেবল INTERNET এবং ACCESS_NETWORK_STATE অনুমতি নেয়—লোকেশন, ক্যামেরা, মাইক্রোফোন, কন্টাক্ট বা বাহ্যিক স্টোরেজ অ্যাক্সেস করে না।',
-                  'Minimal permissions: the app requests only INTERNET and ACCESS_NETWORK_STATE. It does not request location, camera, microphone, contacts, or external storage permissions.'
+                  'ন্যূনতম অনুমতি: অ্যাপটি ইন্টারনেট ব্যবহার করে। যে সংস্করণে এজেন্টের সাথে মুখে কথা বলা যায়, সেখানে “কথা বলুন” চাপলে তবেই মাইকের অনুমতি চায়; না দিলেও লিখে সব করা যায়। লোকেশন, ক্যামেরা, কন্টাক্ট বা বাহ্যিক স্টোরেজের অনুমতি অ্যাপটি চায় না।',
+                  'Minimal permissions: the app uses the internet. In versions where you can speak with the agent, it asks for the microphone only when you press “Talk now”; without it you can do everything in writing. It does not ask for location, camera, contacts, or external storage.'
                 )}
               </li>
               <li>
@@ -243,8 +243,14 @@ export default function PrivacyPage() {
             </p>
             <p>
               {t(
-                'এজেন্টের নিয়মটা একটু আলাদা। শুধু লিখলে আপনার লেখা চ্যাটের মতোই আমাদের সার্ভার হয়ে উপরের এআই প্রদানকারীদের কাছে যায়; আমরা তা জমা রাখি না। মুখে কথা বললে, আর সেই কল চলার সময় লিখলেও, আপনার কণ্ঠ ও লেখা আপনার ব্রাউজার থেকে সরাসরি Google-এ (Gemini) যায়, তাই Google আপনার আইপি ঠিকানাও দেখতে পায় এবং অপব্যবহার ঠেকাতে নিজের নিয়মে কিছুদিন তথ্য রাখতে পারে। আইন খোঁজার জন্য সমস্যার ছোট একটা বর্ণনা আমাদের সার্ভারে আসে; আমরা তা জমা রাখি না, আপনার কণ্ঠ বা কথাও না। কেস ফাইল থাকে শুধু আপনার ওই ব্রাউজার ট্যাবে। আপনি চাপ দিলে তবেই মাইক চালু হয়।',
-                'Agent Mode works a little differently. If you only write, your words go through our server to the AI providers named above, as in Chat, and we do not store them. If you talk, or write during a call, your voice and words go straight from your browser to Google (Gemini), so Google also sees your IP address and may keep data for a time under its own rules to stop misuse. A short description of the problem comes to our server to search the law; we do not store it, or your voice or your talk. The case file stays only in that browser tab. The microphone turns on only when you press the button.'
+                'এজেন্টের নিয়মটা একটু আলাদা। শুধু লিখলে আপনার লেখা চ্যাটের মতোই আমাদের সার্ভার হয়ে উপরের এআই প্রদানকারীদের কাছে যায়; আমরা তা জমা রাখি না। মুখে কথা বললে, আর সেই কল চলার সময় লিখলেও, আপনার কণ্ঠ ও লেখা আপনার ব্রাউজার বা অ্যাপ থেকে সরাসরি Google-এ (Gemini) যায়, তাই Google আপনার আইপি ঠিকানাও দেখতে পায় এবং অপব্যবহার ঠেকাতে নিজের নিয়মে কিছুদিন তথ্য রাখতে পারে। আইন খোঁজার জন্য সমস্যার ছোট একটা বর্ণনা আমাদের সার্ভারে আসে; আমরা তা জমা রাখি না, আপনার কণ্ঠ বা কথাও না। কেস ফাইল থাকে শুধু আপনার ওই ব্রাউজার ট্যাবে; অ্যাপে তা অ্যাপ বন্ধ করলেই মুছে যায়। আপনি চাপ দিলে তবেই মাইক চালু হয়।',
+                'Agent Mode works a little differently. If you only write, your words go through our server to the AI providers named above, as in Chat, and we do not store them. If you talk, or write during a call, your voice and words go straight from your browser or the app to Google (Gemini), so Google also sees your IP address and may keep data for a time under its own rules to stop misuse. A short description of the problem comes to our server to search the law; we do not store it, or your voice or your talk. The case file stays only in that browser tab; in the app it is gone when you close the app. The microphone turns on only when you press the button.'
+              )}
+            </p>
+            <p>
+              {t(
+                'এজেন্টকে চিঠি বা নোটিশের ছবি দিলে আপনার ডিভাইস আগে সেটার ছোট একটা নতুন JPEG ছবি বানায়, তাতে লোকেশন ও ক্যামেরার তথ্য থাকে না। আপনি পাঠানোর বোতামে চাপ দিলে তবেই ছবিটা আমাদের সার্ভার হয়ে Meta-র এআই সেবায় যায়, শুধু লেখাটা পড়ার জন্য। কাগজে যা দেখা যায় (নাম, ঠিকানা, ফোন নম্বর), তা ছবির সাথে যায়। আমরা ছবি বা লেখা জমা রাখি না, লগেও লিখি না; Meta নিজের নিয়মে কিছুদিন তথ্য রাখতে পারে। পড়া লেখা থেকে পরিচয়পত্র ও ব্যাংক হিসাবের মতো লম্বা নম্বর বাদ দেওয়ার চেষ্টা করি। তারপর আপনি লেখাটা দেখে ঠিক করেন, আর রাজি হলে তা আপনার অন্য কথার মতোই এজেন্টের এআই সেবায় যায়। ছবিটা ব্রাউজারেও জমা থাকে না; পড়া লেখাটা থাকে শুধু ওই ট্যাবে। পরিচয়পত্র, পাসপোর্ট বা ব্যাংক কার্ডের ছবি দেবেন না।',
+                'When you give the agent a photo of a letter or notice, your device first makes a smaller new JPEG of it, without the location and camera details. Only when you press the send button does the photo go through our server to Meta’s AI service, just to read the words. Whatever can be seen on the paper (names, addresses, phone numbers) goes with it. We do not store or log the photo or its words; Meta may keep data for a time under its own rules. We try to remove long numbers, such as ID and bank account numbers, from the words that were read. You then check and correct the words, and if you agree they go to the agent’s AI services like the rest of what you say. The photo is not kept in your browser either; the words stay only in that tab. Please do not send photos of an ID card, passport or bank card.'
               )}
             </p>
             <p>
@@ -336,8 +342,8 @@ export default function PrivacyPage() {
             </h2>
             <p>
               {t(
-                'MyLaws ওয়েবসাইট ও অ্যান্ড্রয়েড অ্যাপে কোনো বিজ্ঞাপন নেটওয়ার্ক, অ্যানালিটিক্স বা ব্যবহারকারীর আচরণ ট্র্যাকিং নেই। ওয়েবসাইটের ফন্টগুলো সার্ভার থেকেই পরিবেশন করা হয় এবং ব্রাউজারে ক্যামেরা, মাইক্রোফোন ও লোকেশন নীতিগতভাবে বন্ধ রাখা হয়। আবেদনে ছবি যোগ করতে আপনার ফোনের নিজের ক্যামেরা অ্যাপ বা গ্যালারি খোলে; ওয়েবসাইট শুধু আপনার বেছে দেওয়া ছবিটিই পায়। আরও জানতে ',
-                'Neither the MyLaws website nor the Android app uses ad networks, analytics SDKs, or behavioral tracking. Website fonts are self hosted at build time, and browser camera, microphone, and geolocation permissions are disabled by security policy. Adding a photo to a draft opens your phone\'s own camera app or gallery, and the website receives only the photos you choose. You can also review our '
+                'MyLaws ওয়েবসাইট ও অ্যান্ড্রয়েড অ্যাপে কোনো বিজ্ঞাপন নেটওয়ার্ক, অ্যানালিটিক্স বা ব্যবহারকারীর আচরণ ট্র্যাকিং নেই। ওয়েবসাইটের ফন্টগুলো সার্ভার থেকেই পরিবেশন করা হয় এবং ব্রাউজারে ক্যামেরা, মাইক্রোফোন ও লোকেশন নীতিগতভাবে বন্ধ রাখা হয়। আবেদনে বা এজেন্টকে ছবি দিতে আপনার ফোনের নিজের ক্যামেরা অ্যাপ বা গ্যালারি খোলে; ওয়েবসাইট শুধু আপনার বেছে দেওয়া ছবিটিই পায়। আরও জানতে ',
+                'Neither the MyLaws website nor the Android app uses ad networks, analytics SDKs, or behavioral tracking. Website fonts are self hosted at build time, and browser camera, microphone, and geolocation permissions are disabled by security policy. Adding a photo to a draft, or giving one to the agent, opens your phone\'s own camera app or gallery, and the website receives only the photos you choose. You can also review our '
               )}
               <Link href="/sources" className="text-accent-light font-semibold underline underline-offset-2">
                 {t('আইন ও বিষয়', 'Laws & Topics')}

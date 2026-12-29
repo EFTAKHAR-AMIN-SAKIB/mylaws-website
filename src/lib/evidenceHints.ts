@@ -14,9 +14,11 @@ export interface EvidenceHint {
 export const EVIDENCE_HINTS: Record<DocumentType, EvidenceHint> = {
   gd: {
     examples: [
-      { bn: 'কিছু হারালে: জিনিসটির আগের ছবি, কেনার রসিদ বা মোবাইলের বক্সে লেখা IMEI নম্বর', en: 'Something lost: an earlier photo of it, its receipt, or the IMEI number on the phone box' },
+      { bn: 'মোবাইল বা কিছু হারালে: কেনার রসিদ, মোবাইলের বক্সে লেখা IMEI নম্বর বা জিনিসটির আগের ছবি', en: 'Lost phone or item: receipt, the IMEI number on the phone box, or an earlier photo of it' },
+      { bn: 'কাগজপত্র হারালে: এনআইডি, পাসপোর্ট বা সনদের আগের ফটোকপি / ছবি (যদি থাকে)', en: 'Lost document: an earlier photocopy or photo of the NID, passport or certificate (if any)' },
+      { bn: 'নিখোঁজ ব্যক্তি হলে: সাম্প্রতিক স্পষ্ট ছবি এবং জন্ম সনদ / এনআইডির কপি', en: 'Missing person: a recent clear photo and copy of birth certificate or NID' },
       { bn: 'হুমকি পেলে: মেসেজ, চ্যাট বা কল লিস্টের স্ক্রিনশট (নম্বর ও তারিখসহ)', en: 'A threat: screenshots of the messages, chat or call list, showing the number and date' },
-      { bn: 'অন্য ঘটনায়: ঘটনাস্থল বা ক্ষতির ছবি', en: 'Another matter: photos of the place or the damage' },
+      { bn: 'কিছু পেলে বা অন্য ঘটনায়: প্রাপ্ত জিনিস, ঘটনাস্থল বা ক্ষতির ছবি', en: 'Found item or another matter: photos of the item, place or damage' },
       { bn: 'জাতীয় পরিচয়পত্র', en: 'National ID card' },
     ],
     label: 'হুমকির মেসেজ',
