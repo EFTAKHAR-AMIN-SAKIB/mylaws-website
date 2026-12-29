@@ -6,22 +6,35 @@ import { useApp } from '@/components/AppContext';
 import type { CaseFile } from '@/lib/agent/caseFile';
 import s from './agent.module.css';
 
-/** The four things the agent does, joined by a running stitch. With a case file, the finished part is sewn dark. */
-export function Stages({ file }: { file?: CaseFile }) {
+export type StageId = 'facts' | 'law' | 'papers' | 'application';
+
+export const stagesDone = (file: CaseFile): Record<StageId, boolean> => ({
+  facts: file.facts.length > 0,
+  law: file.lawIds.length > 0,
+  papers: file.papers.length > 0,
+  application: Boolean(file.application && !file.application.missing.length),
+});
+
+/** The four parts of a case, sewn together one after another. Pressing a part shows it in the file. */
+export function Stages({ file, onGo }: { file: CaseFile; onGo: (id: StageId) => void }) {
   const { t } = useApp();
-  const stages = [
-    { icon: MessageCircle, does: t('কথা শোনে', 'Listens'), has: t('কী হয়েছে', 'Your story'), done: !!file?.facts.length },
-    { icon: BookOpen, does: t('আইন খোঁজে', 'Finds the law'), has: t('আইন', 'Law'), done: !!file?.lawIds.length },
-    { icon: FolderOpen, does: t('কাগজ গোছায়', 'Sorts papers'), has: t('কাগজ', 'Papers'), done: !!file?.papers.length },
-    { icon: FileText, does: t('দরখাস্ত লেখে', 'Writes it up'), has: t('দরখাস্ত', 'Application'), done: !!file?.application && !file.application.missing.length },
+  const done = stagesDone(file);
+  const there: Record<StageId, boolean> = { ...done, application: Boolean(file.application) };
+  const stages: Array<{ id: StageId; icon: typeof Check; name: string }> = [
+    { id: 'facts', icon: MessageCircle, name: t('কী হয়েছে', 'Your story') },
+    { id: 'law', icon: BookOpen, name: t('আইন', 'Law') },
+    { id: 'papers', icon: FolderOpen, name: t('কাগজ', 'Papers') },
+    { id: 'application', icon: FileText, name: t('দরখাস্ত', 'Application') },
   ];
   return (
-    <ol className={s.stages} aria-label={file ? t('কাজ কতদূর', 'How far we are') : t('এজেন্ট যা করে', 'What the agent does')}>
-      {stages.map(({ icon: Icon, does, has, done }) => (
-        <li key={does} data-done={done}>
-          <span className={s.stageDot}>{done ? <Check className="h-4 w-4" aria-hidden="true" /> : <Icon className="h-4 w-4" aria-hidden="true" />}</span>
-          <span>{file ? has : does}</span>
-          {done && <span className="sr-only">{t(', হয়েছে', ', done')}</span>}
+    <ol className={s.stages} aria-label={t('কাজ কতদূর', 'How far we are')}>
+      {stages.map(({ id, icon: Icon, name }) => (
+        <li key={id} data-done={done[id]}>
+          <button type="button" disabled={!there[id]} onClick={() => onGo(id)}>
+            <span className={s.stageDot}>{done[id] ? <Check className="h-4 w-4" aria-hidden="true" /> : <Icon className="h-4 w-4" aria-hidden="true" />}</span>
+            {name}
+            {done[id] && <span className="sr-only">{t(', হয়েছে', ', done')}</span>}
+          </button>
         </li>
       ))}
     </ol>

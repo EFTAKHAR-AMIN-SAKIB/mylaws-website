@@ -20,17 +20,25 @@ export interface DraftFieldDef {
   aliases?: string[];
 }
 
+export interface DraftCondition {
+  field: string;
+  is?: string[];
+  isNot?: string[];
+  filled?: boolean;
+}
+
 export interface DraftTemplateFieldRef {
   key: string;
   required?: boolean;
   bn?: string;
   en?: string;
   default?: string | string[];
+  when?: DraftCondition;
 }
 
 export type DraftParagraph =
   | string
-  | { text: string; when: { field: string; is?: string[]; isNot?: string[]; filled?: boolean } };
+  | { text: string; when: DraftCondition };
 
 export interface DraftTemplate {
   id: string;
@@ -70,6 +78,7 @@ export interface DraftFieldSpec {
   options: DraftOption[];
   aliases: string[];
   default?: string | string[];
+  when?: DraftCondition;
 }
 
 export const DRAFT_TEMPLATES_SCHEMA: string;
@@ -78,6 +87,17 @@ export const DRAFT_ICONS: string[];
 export function bnNumber(n: number): string;
 export function findTemplate(catalog: DraftTemplateCatalog, id: string): DraftTemplate | undefined;
 export function templateFields(catalog: DraftTemplateCatalog, id: string): DraftFieldSpec[];
+export function isFieldActive(
+  catalog: DraftTemplateCatalog,
+  id: string,
+  fieldKey: string,
+  values?: Record<string, string>
+): boolean;
+export function activeTemplateFields(
+  catalog: DraftTemplateCatalog,
+  id: string,
+  values?: Record<string, string>
+): DraftFieldSpec[];
 export function renderTemplate(
   catalog: DraftTemplateCatalog,
   id: string,

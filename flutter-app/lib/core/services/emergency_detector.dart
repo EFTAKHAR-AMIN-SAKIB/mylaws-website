@@ -34,6 +34,17 @@ class EmergencyDetector {
     r'\b(beat\w*|hit\s+me|hits\s+me|abus\w*|assault\w*|attack\w*|tortur\w*|rape\w*|mardhor|pitay)\b|মারধর|মারে|মারছে|মেরে|মারপিট|পেটায়|পেটাচ্ছে|নির্যাতন|ধর্ষণ|আঘাত|অ্যাসিড|এসিড|যৌতুক',
   );
 
+  /// Thoughts of suicide or self-harm, in English, Bangla or Banglish. A false positive only adds a caring line.
+  static final RegExp _selfHarm = _re(
+    r"\b(suicid\w*|kill(?:ing)?\s+my\s*self|end(?:ing)?\s+(?:my|this)\s+life|take\s+my\s+(?:own\s+)?life|want\s+to\s+die|wanna\s+die|don'?t\s+want\s+to\s+(?:live|be\s+alive)|no\s+reason\s+to\s+live|hurt(?:ing)?\s+my\s*self|harm(?:ing)?\s+my\s*self|self[-\s]?harm|atto?ho(?:t|tt)a|atmo?ho(?:t|tt)a|attohoton|more\s+jete\s+chai|mor(?:e|te)\s+jabo|morte\s+chai|bachte\s+chai\s*na|nijeke\s+(?:shesh|mere)\s+(?:kore|felbo|dibo))\b|আত্মহত্যা|আত্মহনন|মরে\s*যেতে\s*চাই|মরতে\s*চাই|মরে\s*যাব|বাঁচতে\s*চাই\s*না|বাঁচার\s*ইচ্ছা\s*নেই|নিজেকে\s*(?:শেষ|মেরে)\s*(?:করে|ফেল)|গলায়\s*দড়ি|বিষ\s*খে(?:য়ে|তে|ব)",
+  );
+
+  /// 'self_harm', 'danger' or null, as the website names them. Self-harm first: its wording is the more careful one.
+  static String? urgentKind(String text) {
+    if (_selfHarm.hasMatch(fold(text))) return 'self_harm';
+    return isImmediateDanger(text) ? 'danger' : null;
+  }
+
   static bool isImmediateDanger(String text) {
     final t = fold(text);
     return _always.hasMatch(t) || (_now.hasMatch(t) && _danger.hasMatch(t));

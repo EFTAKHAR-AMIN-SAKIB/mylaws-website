@@ -9,7 +9,11 @@ import '../../core/widgets/app_bar_shell.dart';
 import '../../core/widgets/language_capsule.dart';
 import '../../core/widgets/profile_quota_pill.dart';
 import '../../core/widgets/state_banner.dart';
+import '../../domain/models/user_quota.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/utils/l10n.dart';
+import '../agent/agent_view.dart';
+import '../agent/mode_switch.dart';
 import '../conversation/composer.dart';
 import '../conversation/thread_view.dart';
 import '../drawer/drawer_shell.dart';
@@ -29,6 +33,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   int _sheetRequestsSeen = 0;
+
+  /// The agent's side is built when it is first opened, and then kept as it was left.
+  bool _agentOpened = false;
 
   @override
   void initState() {
@@ -67,7 +74,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     final ext = context.appTheme;
     final convState = ref.watch(conversationProvider);
     final quotaAsync = ref.watch(quotaStateProvider);
@@ -76,6 +82,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     final lang = settings.appLanguage;
     final isBn = lang == 'bn';
+    final mode = ref.watch(homeModeProvider);
+    if (mode == HomeMode.agent) _agentOpened = true;
+    void setMode(HomeMode m) {
+      FocusScope.of(context).unfocus();
+      ref.read(homeModeProvider.notifier).state = m;
+    }
+
+    // A saved or a new conversation is chat: opening one from the menu shows it.
+    ref.listen(conversationProvider.select((c) => c.caseId),
+        (_, __) => ref.read(homeModeProvider.notifier).state = HomeMode.chat);
 
     return Scaffold(
       key: _scaffoldKey,
@@ -123,126 +139,170 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Error banner if any
-            if (convState.errorMessage != null)
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: StateBanner(
-                  type: BannerType.error,
-                  message: convState.errorMessage!,
-                ),
-              ),
-
-            // New law data available (over-the-air law pack): only on the landing view, never mid-conversation.
-            if (convState.messages.isEmpty) const LawPackHomeBanner(),
-
-            // Main body
+            ModeSwitch(mode: mode, isBangla: isBn, onChanged: setMode),
             Expanded(
-              child: convState.messages.isEmpty
-                  ? _buildEmptyState(
-                      context,
-                      isBn,
-                      ext,
-                      theme,
-                    )
-                  : ThreadView(
-                      messages: convState.messages,
-                      isWorking: convState.isWorking,
-                      isBangla: isBn,
-                      onStop: _stopGeneration,
-                      onQuickReply: (text) => ref
-                          .read(conversationProvider.notifier)
-                          .sendNarrative(text, language: lang),
-                      onEditMessage: (id, text) => ref
-                          .read(conversationProvider.notifier)
-                          .editAndResend(id, text, language: lang),
-                      onChecklistToggled: (stepId) {
-                        ref
-                            .read(conversationProvider.notifier)
-                            .toggleChecklistStep(stepId);
-                      },
-                    ),
-            ),
-
-            // Quota Exhausted Banner
-            if (quotaAsync.value != null && quotaAsync.value!.remaining <= 0)
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? const Color(0xFF2E1C12)
-                      : const Color(0xFFFFF7ED),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: isDark
-                        ? const Color(0xFF9A3412)
-                        : const Color(0xFFFDBA74),
-                    width: 1.2,
+              child: Stack(
+                children: [
+                  _side(
+                    mode == HomeMode.chat,
+                    _buildChat(
+                        context, convState, quotaAsync.value, lang, ext, theme),
                   ),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.schedule_rounded,
-                      color: isDark
-                          ? const Color(0xFFFB923C)
-                          : const Color(0xFFC2410C),
-                      size: 20,
+                  if (_agentOpened)
+                    _side(
+                      mode == HomeMode.agent,
+                      AgentView(onUseChat: () => setMode(HomeMode.chat)),
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            isBn
-                                ? 'আজকের দৈনিক 30টি আইনি পরামর্শের কোটা পূর্ণ হয়েছে'
-                                : 'Daily 30 Query Limit Reached',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 12.5,
-                              color: isDark
-                                  ? const Color(0xFFFED7AA)
-                                  : const Color(0xFF9A3412),
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            isBn
-                                ? 'বাংলাদেশ সময় প্রতিদিন রাত 12:00টায় আপনার কোটা নবায়ন হবে। জরুরি সহায়তায় 999 বা 16699 নম্বরে যোগাযোগ করুন।'
-                                : 'Your quota renews daily at 12:00 AM (BST). For emergency legal aid, call 999 or 16699.',
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: isDark
-                                  ? const Color(0xFFE5D5C5)
-                                  : const Color(0xFF7C2D12),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                ],
               ),
-
-            // Floating Capsule Composer (Claude-style)
-            Composer(
-              controller: _composerController,
-              isWorking: convState.isWorking,
-              isBangla: isBn,
-              quota: quotaAsync.value,
-              onNewChat: () {
-                _composerController.clear();
-                ref.read(conversationProvider.notifier).startNewConversation();
-              },
-              onSend: () => _sendMessage(_composerController.text, lang),
-              onStop: _stopGeneration,
             ),
           ],
         ),
       ),
+    );
+  }
+
+  /// Both sides stay alive, so a talk, its place on the page and half-written words are not lost by switching.
+  Widget _side(bool shown, Widget child) => Positioned.fill(
+        child: Offstage(
+          offstage: !shown,
+          child: TickerMode(
+            enabled: shown,
+            child: ExcludeFocus(
+              excluding: !shown,
+              child: AnimatedOpacity(
+                opacity: shown ? 1 : 0,
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 220),
+                child: child,
+              ),
+            ),
+          ),
+        ),
+      );
+
+  Widget _buildChat(BuildContext context, ConversationState convState,
+      UserQuota? quota, String lang, AppThemeExtension ext, ThemeData theme) {
+    final isBn = lang == 'bn';
+    final isDark = theme.brightness == Brightness.dark;
+    return Column(
+      children: [
+        // Error banner if any
+        if (convState.errorMessage != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: StateBanner(
+              type: BannerType.error,
+              message: convState.errorMessage!,
+            ),
+          ),
+
+        // New law data available (over-the-air law pack): only on the landing view, never mid-conversation.
+        if (convState.messages.isEmpty) const LawPackHomeBanner(),
+
+        // Main body
+        Expanded(
+          child: convState.messages.isEmpty
+              ? _buildEmptyState(
+                  context,
+                  isBn,
+                  ext,
+                  theme,
+                )
+              : ThreadView(
+                  messages: convState.messages,
+                  isWorking: convState.isWorking,
+                  isBangla: isBn,
+                  onStop: _stopGeneration,
+                  onQuickReply: (text) => ref
+                      .read(conversationProvider.notifier)
+                      .sendNarrative(text, language: lang),
+                  onClarify: (text, fact) => ref
+                      .read(conversationProvider.notifier)
+                      .sendNarrative(text, language: lang, facts: [fact]),
+                  onEditMessage: (id, text) => ref
+                      .read(conversationProvider.notifier)
+                      .editAndResend(id, text, language: lang),
+                  onChecklistToggled: (stepId) {
+                    ref
+                        .read(conversationProvider.notifier)
+                        .toggleChecklistStep(stepId);
+                  },
+                ),
+        ),
+
+        // Quota Exhausted Banner
+        if (quota != null && quota.remaining <= 0)
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF2E1C12) : const Color(0xFFFFF7ED),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color:
+                    isDark ? const Color(0xFF9A3412) : const Color(0xFFFDBA74),
+                width: 1.2,
+              ),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.schedule_rounded,
+                  color: isDark
+                      ? const Color(0xFFFB923C)
+                      : const Color(0xFFC2410C),
+                  size: 20,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10nFor(isBn).homeQuotaTitle('${quota.dailyLimit}'),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12.5,
+                          color: isDark
+                              ? const Color(0xFFFED7AA)
+                              : const Color(0xFF9A3412),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        isBn
+                            ? 'বাংলাদেশ সময় প্রতিদিন রাত 12:00টায় আপনার কোটা নবায়ন হবে। জরুরি সহায়তায় 999 বা 16699 নম্বরে যোগাযোগ করুন।'
+                            : 'Your quota renews daily at 12:00 AM (BST). For emergency legal aid, call 999 or 16699.',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: isDark
+                              ? const Color(0xFFE5D5C5)
+                              : const Color(0xFF7C2D12),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+        // Floating Capsule Composer (Claude-style)
+        Composer(
+          controller: _composerController,
+          isWorking: convState.isWorking,
+          isBangla: isBn,
+          quota: quota,
+          onNewChat: () {
+            _composerController.clear();
+            ref.read(conversationProvider.notifier).startNewConversation();
+          },
+          onSend: () => _sendMessage(_composerController.text, lang),
+          onStop: _stopGeneration,
+        ),
+      ],
     );
   }
 

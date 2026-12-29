@@ -30,5 +30,9 @@ export function agentSettings() {
     dailyRoundsPerUser: int(process.env.AGENT_DAILY_WRITTEN_ROUNDS, 400, 1, 100_000),
     dailyRoundsPerGuest: int(process.env.AGENT_GUEST_DAILY_WRITTEN_ROUNDS, 120, 1, 100_000),
     dailyRoundsPerAddress: 3_000,
+    /** Photos of a notice or letter to read. */
+    dailyPhotosPerUser: int(process.env.AGENT_DAILY_PHOTOS, 20, 1, 10_000),
+    dailyPhotosPerGuest: int(process.env.AGENT_GUEST_DAILY_PHOTOS, 5, 1, 10_000),
+    dailyPhotosPerAddress: 150,
   };
 }

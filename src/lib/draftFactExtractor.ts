@@ -11,10 +11,16 @@
 export type DraftFacts = Partial<
   Record<
     | 'name'
+    | 'fatherOrHusbandName'
+    | 'motherName'
+    | 'nidNumber'
     | 'contact'
     | 'address'
+    | 'permanentAddress'
     | 'place'
     | 'date'
+    | 'incidentTime'
+    | 'recipient'
     | 'respondent'
     | 'amount'
     | 'chequeNo'
@@ -22,7 +28,18 @@ export type DraftFacts = Partial<
     | 'institution'
     | 'documentDetails'
     | 'wrongEntry'
-    | 'correctEntry',
+    | 'correctEntry'
+    | 'gdKind'
+    | 'phoneBrandModel'
+    | 'phoneImei1'
+    | 'phoneImei2'
+    | 'phoneColor'
+    | 'phoneSim'
+    | 'lostDocType'
+    | 'lostDocNumber'
+    | 'lostItem'
+    | 'missingPersonName'
+    | 'threatChannel',
     string
   >
 >;
@@ -77,7 +94,7 @@ function first(text: string, patterns: RegExp[], pick: (m: RegExpMatchArray) => 
 const MONTHS =
   'January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|জানুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর';
 
-function extractFrom(t: string, correction: boolean): DraftFacts {
+function extractFrom(t: string, correction: boolean, isGd: boolean): DraftFacts {
   const f: DraftFacts = {};
 
   f.name = first(
@@ -86,12 +103,42 @@ function extractFrom(t: string, correction: boolean): DraftFacts {
     (m) => cut(m[1], 4)
   );
 
+  if (!correction) {
+    f.fatherOrHusbandName = first(
+      t,
+      [
+        /(?:পিতার নাম|বাবার নাম|স্বামীর নাম|পিতা\s*[:：]|স্বামী\s*[:：])\s*(?:হলো|হল|:)?\s+(\S+(?:\s+\S+){0,3})/u,
+        /\b(?:father'?s?|husband'?s?)\s+name\s*(?:is|:)?\s+(\S+(?:\s+\S+){0,3})/i,
+      ],
+      (m) => cut(m[1], 4)
+    );
+    f.motherName = first(
+      t,
+      [
+        /(?:মাতার নাম|মায়ের নাম|মাতা\s*[:：])\s*(?:হলো|হল|:)?\s+(\S+(?:\s+\S+){0,3})/u,
+        /\bmother'?s?\s+name\s*(?:is|:)?\s+(\S+(?:\s+\S+){0,3})/i,
+      ],
+      (m) => cut(m[1], 4)
+    );
+    f.permanentAddress = first(
+      t,
+      [
+        /(?:স্থায়ী ঠিকানা|স্থায়ী ঠিকানা|permanent address)\s*[:：]\s*([^\n।]+)/iu,
+      ],
+      (m) => m[1].replace(/[,\s]+$/, '').slice(0, 120)
+    );
+    const nidRaw = t.match(
+      /(?:এনআইডি|জাতীয় পরিচয়\s*পত্র|জাতীয় পরিচয়\s*পত্র|NID)\s*(?:নং|নম্বর|no\.?|number)?\s*[:：]?\s*(\d{10}|\d{13}|\d{17})(?!\d)/iu
+    );
+    if (nidRaw) f.nidNumber = nidRaw[1];
+  }
+
   const phone = t.match(/(?<!\d)(?:\+?88[- ]?)?(01[3-9]\d{2}[- ]?\d{6})(?!\d)/);
   if (phone) f.contact = phone[1].replace(/[- ]/g, '');
 
   f.address = first(
     t,
-    [/(?:ঠিকানা|address)\s*[:：]\s*([^\n।]+)/iu, /\bI live (?:in|at)\s+([^.\n]+)/i, /আমার বাসা\s+([^।\n]+?)(?:\s*তে|\s*য়)?\s*(?:।|$|\n)/u],
+    [/(?:বর্তমান ঠিকানা|ঠিকানা|address)\s*[:：]\s*([^\n।]+)/iu, /\bI live (?:in|at)\s+([^.\n]+)/i, /আমার বাসা\s+([^।\n]+?)(?:\s*তে|\s*য়)?\s*(?:।|$|\n)/u],
     (m) => m[1].replace(/[,\s]+$/, '').slice(0, 120)
   );
 
@@ -100,7 +147,12 @@ function extractFrom(t: string, correction: boolean): DraftFacts {
   const place: string[] = [];
   if (thana && !STOP.has(thana[1])) place.push(/[a-z]/i.test(thana[1]) ? `${thana[1]} Police Station` : `${thana[1]} থানা`);
   if (district && !STOP.has(district[1])) place.push(/[a-z]/i.test(district[1]) ? `${district[1]} District` : `${district[1]} জেলা`);
-  if (place.length) f.place = place.join(', ');
+  if (place.length) {
+    f.place = place.join(', ');
+    if (isGd && thana && !STOP.has(thana[1])) {
+      f.recipient = `ভারপ্রাপ্ত কর্মকর্তা (OC), ${place.join(', ')}`;
+    }
+  }
 
   if (!correction) {
     f.date = first(
@@ -112,6 +164,77 @@ function extractFrom(t: string, correction: boolean): DraftFacts {
       ],
       (m) => m[1]
     );
+    f.incidentTime = first(
+      t,
+      [
+        /((?:সকাল|দুপুর|বিকাল|বিকেল|সন্ধ্যা|রাত|ভোর)\s*\d{1,2}(?::\d{2})?\s*(?:টা|টার|ঘটিকা)?)/u,
+        /\b(\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.))\b/i,
+      ],
+      (m) => m[1].trim()
+    );
+  }
+
+  if (isGd) {
+    const imeiRe = /(?:imei|আইএমইআই)\s*[12১২]?\s*(?:নং|নম্বর|no\.?|number|#)?\s*[:：-]?\s*(\d{14,16})(?!\d)/giu;
+    const imeis: string[] = [];
+    for (const m of t.matchAll(imeiRe)) {
+      if (!imeis.includes(m[1])) imeis.push(m[1]);
+    }
+    if (imeis[0]) f.phoneImei1 = imeis[0];
+    if (imeis[1]) f.phoneImei2 = imeis[1];
+
+    const brandModel = t.match(
+      /\b((?:Samsung|iPhone|Apple|Xiaomi|Redmi|Poco|Oppo|Vivo|Realme|OnePlus|Huawei|Honor|Nokia|Motorola|Walton|Symphony|Tecno|Infinix|Itel|Google\s+Pixel|Sony|Asus|Lenovo)(?:\s+[A-Za-z0-9+_-]+){0,3})/i
+    );
+    if (brandModel) {
+      f.phoneBrandModel = brandModel[1]
+        .replace(/\s+(?:phone|mobile|handset|set|ফোন|মোবাইল|সেট).*$/iu, '')
+        .trim();
+    }
+
+    const colorMatch = t.match(/(?:রঙ|রং|color|colour)\s*[:：]?\s*([^\s,।]+(?:\s+[^\s,।]+)?)/iu);
+    if (colorMatch && !STOP.has(colorMatch[1].toLowerCase())) f.phoneColor = colorMatch[1].trim();
+
+    const lostCue = /হারিয়ে|হারানো|হারায়ে|খুঁজে পাচ্ছি না|\b(?:lost|missing\s+(?:my|the)|misplaced|hariye\w*|harano)\b/iu.test(t);
+    const missingPersonCue = /নিখোঁজ|খুঁজে পাওয়া যাচ্ছে না|বাসা থেকে বের হয়ে|\b(?:missing\s+(?:person|child|son|daughter|brother|sister|husband|wife|father|mother)|nikhoj)\b/iu.test(t);
+    const threatCue = /হুমকি|ভয় দেখ|হয়রানি|ব্ল্যাকমেইল|নিরাপত্তাহীন|\b(?:threat\w*|intimidat\w*|harass\w*|blackmail\w*|humki)\b/iu.test(t);
+    const foundCue = /কুড়িয়ে পেয়েছি|পেয়েছি|প্রাপ্তি|\b(?:found\s+(?:a|an|this|someone))\b/iu.test(t);
+    const mobileCue = /মোবাইল|স্মার্টফোন|হ্যান্ডসেট|ফোন|\b(?:mobile|phone|smartphone|handset|iphone)\b/iu.test(t) || Boolean(f.phoneImei1 || f.phoneBrandModel);
+    const docCue = /এনআইডি|জাতীয় পরিচয়\s*পত্র|পাসপোর্ট|সার্টিফিকেট|সনদ|ড্রাইভিং লাইসেন্স|লাইসেন্স|চেক বই|ব্যাংক কার্ড|এটিএম|\b(?:nid|passport|certificate|driving\s+licen[cs]e|bank\s+card|cheque\s+book)\b/iu.test(t);
+
+    if (missingPersonCue) {
+      f.gdKind = 'missing_person';
+    } else if (threatCue && !lostCue) {
+      f.gdKind = 'threat';
+      const threatPhone = t.match(/(?:নম্বর|number|num)\s*[:：]?\s*(\+?88[- ]?)?(01[3-9]\d{2}[- ]?\d{6})\s*(?:থেকে|from)?/iu);
+      if (threatPhone) f.threatChannel = threatPhone[2].replace(/[- ]/g, '');
+    } else if (foundCue && !lostCue) {
+      f.gdKind = 'found';
+    } else if (lostCue || f.phoneImei1) {
+      if (mobileCue) {
+        f.gdKind = 'lost_mobile';
+      } else if (docCue) {
+        f.gdKind = 'lost_document';
+        if (/এনআইডি|জাতীয় পরিচয়\s*পত্র|\bnid\b/iu.test(t)) {
+          f.lostDocType = 'nid';
+          if (f.nidNumber) f.lostDocNumber = f.nidNumber;
+        } else if (/পাসপোর্ট|\bpassport\b/iu.test(t)) {
+          f.lostDocType = 'passport';
+          const pp = t.match(/(?:পাসপোর্ট|passport)\s*(?:নং|নম্বর|no\.?|number)?\s*[:：]?\s*([A-Z]{1,2}\d{6,9})/iu);
+          if (pp) f.lostDocNumber = pp[1];
+        } else if (/সার্টিফিকেট|সনদ|\bcertificate\b/iu.test(t)) {
+          f.lostDocType = 'certificate';
+        } else if (/ড্রাইভিং লাইসেন্স|লাইসেন্স|\blicen[cs]e\b/iu.test(t)) {
+          f.lostDocType = 'driving_license';
+        } else if (/ব্যাংক কার্ড|চেক বই|এটিএম|\b(?:bank\s+card|cheque\s+book)\b/iu.test(t)) {
+          f.lostDocType = 'bank_card';
+        } else {
+          f.lostDocType = 'other_doc';
+        }
+      } else {
+        f.gdKind = 'lost';
+      }
+    }
   }
 
   f.respondent = first(
@@ -203,10 +326,11 @@ function stripLead(s: string): string {
  */
 export function extractDraftFacts(userMessages: string[], docType = ''): DraftFacts {
   const correction = CORRECTION_TYPES.has(docType);
+  const isGd = docType === 'gd';
   const out: DraftFacts = {};
   for (const msg of [...userMessages].reverse()) {
     if (!msg || !msg.trim()) continue;
-    const found = extractFrom(norm(msg), correction);
+    const found = extractFrom(norm(msg), correction, isGd);
     for (const [k, v] of Object.entries(found) as [keyof DraftFacts, string][]) {
       if (!out[k]) out[k] = v;
     }

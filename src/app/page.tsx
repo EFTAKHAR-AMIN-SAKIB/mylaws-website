@@ -53,7 +53,7 @@ export default function HomePage() {
   const homeTopics = TOPICS.filter((topic) => HOME_TOPIC_IDS.includes(topic.id));
 
   return (
-    <div className="min-h-screen flex flex-col bg-bg-light text-primary-light transition-colors drafting-grid-96 relative isolate">
+    <div className="min-h-screen flex flex-col bg-white text-primary-light transition-colors relative isolate">
       <div className="home-ambient" aria-hidden="true" />
       <Header />
 
@@ -61,7 +61,7 @@ export default function HomePage() {
         {/* Hero: what MyLaws does, with the 3D scales beside it on desktop */}
         <section
           ref={turntableContainerRef}
-          className="relative w-full border-b border-border-light/80 pt-8 pb-9 sm:py-12 lg:py-16 flex items-center min-h-[auto] lg:min-h-[min(800px,calc(100vh-5rem))]"
+          className="relative w-full bg-white border-b border-border-light/80 pt-8 pb-9 sm:py-12 lg:py-16 flex items-center min-h-[auto] lg:min-h-[min(800px,calc(100vh-5rem))]"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -191,7 +191,7 @@ export default function HomePage() {
         <RoadmapStrip />
 
         {/* Topics: short links into "আইন ও বিষয়" */}
-        <section aria-labelledby="home-topics-title" className="border-b border-border-light/80 bg-surface-light/40 py-10 sm:py-16">
+        <section aria-labelledby="home-topics-title" className="border-b border-border-light/80 bg-white py-10 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 id="home-topics-title" className="font-display sm:text-center text-2xl sm:text-4xl font-bold text-primary-light [text-wrap:balance]">
               {t('কোন বিষয়ে জানতে চান?', 'What do you need help with?')}
@@ -224,7 +224,7 @@ export default function HomePage() {
         </section>
 
         {/* Government legal aid strip */}
-        <aside aria-label={t('সরকারি আইনি সহায়তা', 'Government legal aid')} className="bg-[#FFF9E6]">
+        <aside aria-label={t('সরকারি আইনি সহায়তা', 'Government legal aid')} className="bg-white">
           <div className="mx-auto flex max-w-7xl flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-6 px-4 py-5 sm:px-6 lg:px-8">
             <p className="font-hind text-base text-secondary-light">
               <strong className="font-bold text-primary-light">{t('আইনজীবী দরকার, কিন্তু টাকা নেই?', 'Need a lawyer but can’t afford one?')}</strong>{' '}

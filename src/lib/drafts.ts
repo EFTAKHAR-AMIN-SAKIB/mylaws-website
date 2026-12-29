@@ -7,9 +7,13 @@ import templatesJson from '@/data/drafts/templates.json';
 import {
   renderTemplate,
   templateFields,
+  activeTemplateFields,
+  isFieldActive,
   type DraftTemplateCatalog,
   type DraftFieldSpec,
 } from './draftTemplateEngine.mjs';
+
+export { activeTemplateFields, isFieldActive };
 import { isSuccessionCertificateQuery } from './queryLexicon';
 
 /**
@@ -94,8 +98,19 @@ export function getDraftFields(type: DocumentType): DraftFieldSpec[] {
   return templateFields(DRAFT_TEMPLATES, type);
 }
 
+/** The active form fields of a draft type for [values] (hides conditional fields that do not apply). */
+export function getActiveDraftFields(type: DocumentType, values: Record<string, string> = {}): DraftFieldSpec[] {
+  return activeTemplateFields(DRAFT_TEMPLATES, type, values);
+}
+
 export function getRequiredFields(type: DocumentType): string[] {
   return getDraftFields(type)
+    .filter((f) => f.required)
+    .map((f) => f.key);
+}
+
+export function getActiveRequiredFields(type: DocumentType, values: Record<string, string> = {}): string[] {
+  return getActiveDraftFields(type, values)
     .filter((f) => f.required)
     .map((f) => f.key);
 }
@@ -261,7 +276,11 @@ export function prepareDraftDocument(
   facts: DraftFacts,
   id: string = crypto.randomUUID()
 ): DraftDocument {
-  const values = resolveDraftValues(type, facts.fields);
+  const supplied = resolveDraftValues(type, facts.fields);
+  // A question that does not apply (the IMEI after switching to a threat GD, say) must leave no trace in the draft.
+  const active = new Set(getActiveDraftFields(type, supplied).map((f) => f.key));
+  const own = new Set(getDraftFields(type).map((f) => f.key));
+  const values = Object.fromEntries(Object.entries(supplied).filter(([k]) => active.has(k) || !own.has(k)));
 
   const { paragraphs, unresolved } = renderTemplate(DRAFT_TEMPLATES, type, values);
   const recipientField = getDraftFields(type).some((f) => f.key === 'recipient');

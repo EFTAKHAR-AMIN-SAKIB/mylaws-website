@@ -51,7 +51,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label={t('মোবাইল মেনু', 'Mobile Navigation')}
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FBF9F5]/95 dark:bg-[#1a1715]/95 backdrop-blur-xl border-t border-[#E7E2D6] dark:border-[#38312B]/80 pb-[calc(env(safe-area-inset-bottom,0px)+6px)] pt-1.5 transition-transform duration-200"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#1a1715]/95 backdrop-blur-xl border-t border-[#E7E2D6] dark:border-[#38312B]/80 pb-[calc(env(safe-area-inset-bottom,0px)+6px)] pt-1.5 transition-transform duration-200"
       id="mobile-bottom-nav"
     >
       <div className="flex items-center justify-between px-1 max-w-md mx-auto w-full">
@@ -68,21 +68,21 @@ export function MobileBottomNav() {
               aria-current={isActive ? 'page' : undefined}
               className={`relative flex flex-col items-center justify-center py-1 px-0.5 flex-auto min-w-0 rounded-xl transition-all duration-150 active:scale-95 ${
                 isActive
-                  ? 'text-[#825A23] font-semibold'
-                  : 'text-[#5A534A] dark:text-[#A89F91] hover:text-[#231F1C] dark:hover:text-[#F1EDE1]'
+                  ? 'text-black font-extrabold'
+                  : 'text-black font-bold hover:text-[#825A23]'
               }`}
             >
               <div
                 className={`flex h-7 w-14 items-center justify-center rounded-full transition-colors ${
-                  isActive ? 'bg-[#825A23]/[0.12] text-[#825A23]' : ''
+                  isActive ? 'bg-[#825A23]/[0.14] text-black' : ''
                 }`}
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
 
               <span
-                className={`text-xs mt-0.5 leading-tight tracking-tight truncate max-w-full text-center ${
-                  lang === 'bn' ? 'font-hind font-semibold' : 'font-cinzel'
+                className={`text-[13px] mt-0.5 leading-tight tracking-tight truncate max-w-full text-center ${
+                  lang === 'bn' ? 'font-hind font-bold' : 'font-cinzel font-bold'
                 }`}
               >
                 {item.label}

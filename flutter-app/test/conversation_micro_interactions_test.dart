@@ -211,6 +211,37 @@ void main() {
       expect(find.byType(ThreadMessageEntrance), findsNWidgets(2));
     });
 
+    testWidgets('a long answer opens with its question at the top, not scrolled past it', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 640);
+      addTearDown(tester.view.reset);
+      ChatMessage message(String id, String role, String text) =>
+          ChatMessage(id: id, role: role, text: text, timestamp: DateTime(2026));
+      const question = 'আমার বকেয়া বেতন কীভাবে আদায় করব?';
+      final long = List.filled(12, 'আপনার অধিকার সুরক্ষিত।').join('\n\n');
+      Widget thread(List<ChatMessage> messages, {bool isWorking = false}) => ProviderScope(
+            child: MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: Scaffold(
+                body: ThreadView(messages: messages, isWorking: isWorking, isBangla: true, onStop: () {}),
+              ),
+            ),
+          );
+      final asked = [
+        message('u1', 'user', 'প্রথম প্রশ্ন'),
+        message('a1', 'assistant', long),
+        message('u2', 'user', question),
+      ];
+      await tester.pumpWidget(thread(asked, isWorking: true));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpWidget(thread([...asked, message('a2', 'assistant', long)]));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(seconds: 1));
+      final top = tester.getTopLeft(find.text(question)).dy;
+      expect(top, inInclusiveRange(0, 120));
+    });
+
     testWidgets(
         'TypewriterText streams characters and reveals cursor until completion',
         (tester) async {

@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
   ]);
   if (!actorOk || !addressOk) return reply({ error: 'rate_limited' }, 429);
 
-  const body = (await req.json().catch(() => null)) as { turns?: unknown; language?: unknown; finish?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { turns?: unknown; language?: unknown; finish?: unknown; notes?: unknown } | null;
   const turns = readTurns(body?.turns);
   if (!turns) return reply({ error: 'invalid_talk' }, 400);
 
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
   );
   if (held.status === 'exceeded') return reply({ error: caller.signedIn ? 'agent_daily_limit' : 'agent_guest_limit' }, 429);
 
-  const answer = await writtenRound(turns, body?.language === 'en' ? 'en' : 'bn', body?.finish === true);
+  const answer = await writtenRound(turns, body?.language === 'en' ? 'en' : 'bn', body?.finish === true, body?.notes === true);
   if (answer) return reply(answer);
   await refundGuestQuota(held);
   return reply({ error: 'agent_unavailable' }, 502);

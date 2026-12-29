@@ -114,8 +114,8 @@ class OnlineAnswerRepository implements AnswerRepository {
       case NetworkFailure():
         return const ServiceNotice(
           kind: 'offline',
-          messageBn: 'ইন্টারনেট সংযোগ নেই।$offlineSuffixBn',
-          messageEn: 'No internet connection.$offlineSuffixEn',
+          messageBn: 'সার্ভারে পৌঁছানো যাচ্ছে না।$offlineSuffixBn',
+          messageEn: 'Could not reach the server.$offlineSuffixEn',
         );
       default:
         return const ServiceNotice(

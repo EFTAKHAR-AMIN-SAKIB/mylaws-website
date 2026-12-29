@@ -332,6 +332,11 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
       c.text.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
 
   Widget _buildFactsEditor(bool isDark, bool isBangla) {
+    final currentValues = <String, String>{
+      for (final e in _controllers.entries)
+        if (e.value.text.trim().isNotEmpty) e.key: e.value.text.trim(),
+    };
+    final activeFields = widget.type.activeFields(currentValues);
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -346,7 +351,7 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
           ),
         ),
         const SizedBox(height: 16),
-        ..._fields.map((spec) {
+        ...activeFields.map((spec) {
           final key = spec.key;
           final isRequired = spec.required;
           final label = spec.label(isBangla);
@@ -399,12 +404,17 @@ class _DraftEditorScreenState extends ConsumerState<DraftEditorScreen>
                             if (spec.kind == DraftFieldKind.multichoice) {
                               on ? ids.add(o.id) : ids.remove(o.id);
                             } else {
+                              if (!on && spec.defaultValue != null) {
+                                // Keep the selected choice when a single-choice field has a default.
+                                return;
+                              }
                               ids
                                 ..clear()
                                 ..addAll(on ? [o.id] : const []);
                             }
-                            // With nothing picked the draft uses the template default, so show that too.
-                            ctrl.text = ids.isEmpty && spec.defaultValue != null ? spec.defaultValue!.join(',') : ids.join(',');
+                            ctrl.text = ids.isEmpty && spec.defaultValue != null
+                                ? spec.defaultValue!.join(',')
+                                : ids.join(',');
                             edited();
                           },
                         ),

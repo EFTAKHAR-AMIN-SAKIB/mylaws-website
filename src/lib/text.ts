@@ -100,3 +100,8 @@ export function formatDigits(text: string | null | undefined, lang: 'bn' | 'en',
   const latin = toEnglishNum(text);
   return lang === 'bn' && numerals === 'bangla' ? toBanglaNum(latin) : latin;
 }
+
+const LAW_LABEL = /^\s*(?:\*\*)?\s*(?:আইনের মতে|আইন অনুসারে|what the law says)\s*(?:\*\*)?\s*[:ঃ]\s*(?:\*\*)?\s*/i;
+
+/** The answer stands under the heading "আইনের মতে:". A model sometimes opens its text with the same words: they go. */
+export const withoutLawLabel = (text: string): string => text.replace(LAW_LABEL, '');

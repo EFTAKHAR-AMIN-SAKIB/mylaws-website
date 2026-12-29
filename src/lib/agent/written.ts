@@ -106,13 +106,22 @@ export const writtenProviders = (): ProviderEndpoint[] => {
   return ORDER.map((id) => all.find((p) => p.id === id)).filter((p): p is ProviderEndpoint => Boolean(p));
 };
 
-/** One round: either tool calls for the browser to run, or the words to show. */
-export async function writtenRound(turns: WrittenTurn[], language: 'bn' | 'en', finish: boolean): Promise<WrittenReply | null> {
+/**
+ * One round: either tool calls for the browser to run, or the words to show. The case file is not the answer's work:
+ * it is written in a round of its own (notes) after the answer is on screen, so the person waits less and the file is
+ * filled in every time.
+ */
+export async function writtenRound(turns: WrittenTurn[], language: 'bn' | 'en', finish: boolean, notes = false): Promise<WrittenReply | null> {
   const system = agentInstruction(language, new Date(), true);
-  const tools = agentToolDeclarations(language).map(({ name, description, parameters }) => ({
+  const tools = agentToolDeclarations(language).filter((d) => (d.name === AGENT_TOOLS.updateCase) === notes).map(({ name, description, parameters }) => ({
     type: 'function',
     function: { name, description, parameters: schema(parameters) },
   }));
+  // Meta takes no tool_choice but "auto": there the last round has no tools at all, and says so.
+  const choose = (provider: string) =>
+    provider === 'meta'
+      ? finish ? {} : { tools, tool_choice: 'auto' }
+      : { tools, tool_choice: notes ? { type: 'function', function: { name: AGENT_TOOLS.updateCase } } : finish ? 'none' : 'auto' };
   const until = Date.now() + 40_000;
   for (const p of writtenProviders()) {
     const left = until - Date.now();
@@ -124,15 +133,15 @@ export async function writtenRound(turns: WrittenTurn[], language: 'bn' | 'en', 
         headers: { Authorization: `Bearer ${p.apiKey}`, 'Content-Type': 'application/json', ...(p.extraHeaders || {}) },
         body: JSON.stringify({
           model: p.models[0],
-          messages: [{ role: 'system', content: system }, ...messages(turns, p.id)],
-          tools,
-          tool_choice: finish ? 'none' : 'auto',
+          messages: [{ role: 'system', content: finish ? `${system}\n\nAnswer the person now, in words. You have no tools in this turn.` : system }, ...messages(turns, p.id)],
+          ...choose(p.id),
           max_tokens: 1800,
           ...(p.id === 'groq' ? { reasoning_effort: 'low' } : p.id === 'meta' ? { reasoning_effort: 'minimal' } : {}),
         }),
         signal: AbortSignal.timeout(Math.min(left, TIMEOUT_MS[p.id] ?? 12_000)),
       });
       const reply = res.ok ? readReply(await res.json()) : null;
+      if (reply && notes && !reply.calls.some((c) => c.name === AGENT_TOOLS.updateCase)) continue;
       if (reply && (!finish || reply.text)) return finish ? { text: reply.text, calls: [] } : reply;
       logEvent('warn', 'agent_written_refused', { provider: p.id, status: res.status, ms: Date.now() - started });
     } catch (err) {

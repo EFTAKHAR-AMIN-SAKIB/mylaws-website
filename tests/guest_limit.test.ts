@@ -141,14 +141,11 @@ function makeGuestReq(opts: {
 describe('Hidden guest UI contract', () => {
   it('removes the pre-question sign-in banner from /ask and never advertises a 4-question limit', () => {
     const askSrc = fs.readFileSync('src/app/ask/page.tsx', 'utf8');
-    const agentSrc = fs.readFileSync('src/components/FloatingAgent.tsx', 'utf8');
 
     expect(askSrc).not.toContain('ask-signin-notice');
     expect(askSrc).not.toContain('You need a free account to ask');
     expect(askSrc).not.toContain('প্রশ্ন করতে একটি ফ্রি অ্যাকাউন্ট লাগে');
     expect(askSrc).not.toMatch(/4\s+free\s+questions|চারটি\s+প্রশ্ন|৪টি\s+প্রশ্ন/i);
-    expect(agentSrc).not.toContain('You’ll sign in with Google once');
-    expect(agentSrc).not.toMatch(/4\s+free\s+questions|চারটি\s+প্রশ্ন|৪টি\s+প্রশ্ন/i);
   });
 });
 

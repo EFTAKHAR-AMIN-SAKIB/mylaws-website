@@ -693,9 +693,18 @@ const INTIMATE_RE = nfcRe(
   '\\b(?:intimate|nude|naked|private\\s+(?:photo|picture|video|chobi)|blackmail\\w*|sextort\\w*|chobi)\\b|অন্তরঙ্গ|নগ্ন|গোপন\\s*ছবি|ব্যক্তিগত\\s*ছবি|ব্ল্যাকমেইল|ছবি\\s*ছড়'
 );
 
+/** Goods paid for through bKash and never sent: the wallet was not broken into, so it is a consumer matter. */
+const UNSENT_ORDER_RE = nfcRe('\\b(?:order(?:ed)?|deliver\\w*|product|parcel)\\b|অর্ডার|ডেলিভারি|পণ্য|পার্সেল');
+const WALLET_ENTERED_RE = nfcRe('\\b(?:hack\\w*|otp|pin)\\b|হ্যাক|ওটিপি|পিন');
+
+function isUnsentOrder(text: string): boolean {
+  const t = text.normalize('NFC');
+  return UNSENT_ORDER_RE.test(t) && !WALLET_ENTERED_RE.test(t);
+}
+
 export function isMfsFraudQuestion(text: string): boolean {
   const t = text.normalize('NFC');
-  return MFS_RE.test(t) && MONEY_TAKEN_RE.test(t) && !INTIMATE_RE.test(t);
+  return !isUnsentOrder(t) && MFS_RE.test(t) && MONEY_TAKEN_RE.test(t) && !INTIMATE_RE.test(t);
 }
 
 /**
@@ -1125,15 +1134,15 @@ function trafficLicenceWorkflow(
     problemSummary: {
       identifiedIssue: isBn ? 'লাইসেন্স ছাড়া চালানো: ট্রাফিক জরিমানা' : 'Driving without a licence: traffic fine',
       understanding: isBn
-        ? 'ট্রাফিক পুলিশ আপনাকে লাইসেন্স ছাড়া চালানোর জন্য ধরেছে। আইনে এর সর্বোচ্চ জরিমানা ২৫,০০০ টাকা, আর জরিমানা নিতে হয় লিখিত স্লিপ দিয়ে।'
-        : 'Traffic police stopped you for driving without a licence. The legal maximum fine is Tk 25,000, and a fine must come with a written slip.',
+        ? 'ট্রাফিক পুলিশ আপনাকে লাইসেন্স ছাড়া চালানোর জন্য ধরেছে। এর জন্য আইনে সর্বোচ্চ ২৫,০০০ টাকা জরিমানা বা ৬ মাস কারাদণ্ডের বিধান আছে, তবে যেকোনো জরিমানা অবশ্যই সরকারি লিখিত স্লিপের বিপরীতে দেবেন; রসিদ ছাড়া নগদ টাকা দেবেন না।'
+        : 'Traffic police stopped you for driving without a licence. This carries a maximum fine of Tk 25,000, up to 6 months in prison, or both, and you only ever pay against an official written slip, never as cash without a receipt.',
       additionalInfoNeeded: [],
     },
     plainLanguageExplanation: {
       heading: isBn ? 'সড়ক পরিবহন আইন, ২০১৮ (ধারা ৬৬)' : 'Road Transport Act 2018 (Section 66)',
       meaning: isBn
-        ? 'লাইসেন্স ছাড়া চালালে আইনে সর্বোচ্চ ২৫,০০০ টাকা জরিমানা বা ৬ মাস কারাদণ্ড বা উভয় হতে পারে (ধারা ৬৬)। জরিমানা দিন শুধু লিখিত স্পট ফাইন বা প্রসিকিউশন স্লিপের বিপরীতে।'
-        : 'Driving without a licence can bring at most a Tk 25,000 fine, 6 months in prison, or both (Section 66). Pay a fine only against the written spot-fine or prosecution slip.',
+        ? 'সড়ক পরিবহন আইন, ২০১৮-এর ধারা ৬৬ অনুযায়ী বৈধ ড্রাইভিং লাইসেন্স ছাড়া গাড়ি চালালে সর্বোচ্চ ২৫,০০০ টাকা জরিমানা বা ৬ মাস কারাদণ্ড বা উভয় দণ্ড হতে পারে। ট্রাফিক পুলিশ লিখিত স্পট ফাইন বা প্রসিকিউশন স্লিপ ছাড়া কোনো টাকা দাবি করতে পারে না; তাই সব সময় অফিসিয়াল স্লিপ দেখে জরিমানা পরিশোধ করুন।'
+        : 'Under Section 66 of the Road Transport Act 2018, driving without a valid licence can bring a maximum fine of Tk 25,000, up to 6 months in prison, or both. Pay a fine only against an official written spot-fine or prosecution slip, never without a receipt.',
       userRightsAndOptions: isBn
         ? ['লিখিত জরিমানার স্লিপ চাওয়ার অধিকার।', 'আইনের সর্বোচ্চ সীমার বেশি জরিমানা নেই।', 'বিনামূল্যে সরকারি আইনি সহায়তা (১৬৬৯৯)।']
         : ['The right to a written fine slip.', 'No fine above the legal maximum.', 'Free government legal aid (16699).'],
@@ -1354,8 +1363,8 @@ function divorceDowerCustodyWorkflow(
         ? custody ? 'বিবাহবিচ্ছেদ: দেনমোহর ও সন্তানের হেফাজত' : 'বিবাহবিচ্ছেদ ও দেনমোহর'
         : custody ? 'Divorce: dower and custody of the children' : 'Divorce and dower',
       understanding: isBn
-        ? `আপনি বিবাহবিচ্ছেদের সময় দেনমোহর${custody ? ' আর সন্তান কার কাছে থাকবে' : ''} তা জানতে চেয়েছেন।`
-        : `You asked about the dower on divorce${custody ? ' and who the children will live with' : ''}.`,
+        ? `বিবাহবিচ্ছেদের সময় বকেয়া দেনমোহর${custody ? ' আর সন্তান কার কাছে থাকবে' : ''} তা নিয়ে আপনি জানতে চেয়েছেন। বিচ্ছেদ হলেও স্ত্রীর অপরিশোধিত দেনমোহর তাঁর আইনগত পাওনা থাকে, যা পারিবারিক আদালতের মাধ্যমে আদায় করা যায়${custody ? '; আর সন্তানের হেফাজত আদালত ঠিক করে সন্তানের কল্যাণ বিবেচনায়।' : '।'}`
+        : `You asked about unpaid dower on divorce${custody ? ' and who the children will live with' : ''}. Even after divorce, any unpaid dower remains the wife’s legal entitlement recoverable through the Family Court${custody ? ', and custody is decided by the court based on the child’s welfare.' : '.'}`,
       additionalInfoNeeded: [],
     },
     plainLanguageExplanation: {
@@ -1464,15 +1473,15 @@ function rentAdvanceWorkflow(
     problemSummary: {
       identifiedIssue: isBn ? 'বাড়িওয়ালা অগ্রিম/জামানত ফেরত দিচ্ছেন না' : 'Landlord not returning the advance',
       understanding: isBn
-        ? 'বাসা ছাড়ার পরও বাড়িওয়ালা আপনার অগ্রিমের টাকা ফেরত দিচ্ছেন না।'
-        : 'You have moved out and the landlord is not returning your advance.',
+        ? 'বাসা ছাড়ার পরও বাড়িওয়ালা আপনার অগ্রিম বা জামানতের টাকা ফেরত দিচ্ছেন না। এক মাসের ভাড়ার বেশি অগ্রিম নেওয়া বেআইনি এবং বাড়তি টাকা ৬ মাসের মধ্যে ফেরত চাওয়া যায়; প্রথমে লিখিতভাবে টাকা চান, না দিলে জেলা লিগ্যাল এইড অফিসে বিনামূল্যে মধ্যস্থতার আবেদন করুন।'
+        : 'You have moved out and the landlord is not returning your advance or deposit. Taking more than 1 month’s rent as advance is unlawful and excess advance can be claimed back within 6 months; ask in writing first, then apply for free mediation at District Legal Aid.',
       additionalInfoNeeded: [],
     },
     plainLanguageExplanation: {
       heading: isBn ? 'বাড়ি ভাড়া নিয়ন্ত্রণ আইন, ১৯৯১ (ধারা ১০, ১৪) ও আইনগত সহায়তা প্রদান আইন (ধারা ২১খ)' : 'Premises Rent Control Act 1991 (Sections 10, 14) and Legal Aid Services Act (Section 21B)',
       meaning: isBn
-        ? 'আইন অনুযায়ী বাড়িওয়ালা এক মাসের ভাড়ার বেশি অগ্রিম নিতে পারেন না (ধারা ১০), আর বেশি নেওয়া টাকা ৬ মাসের মধ্যে ফেরত চাওয়া যায় (ধারা ১৪)। আগে লিখিতভাবে ফেরত চান; না দিলে জেলা লিগ্যাল এইড অফিসে বিনামূল্যে মধ্যস্থতার আবেদন করুন, বাড়ি ভাড়ার বিরোধে মামলার আগে এটাই প্রথম ধাপ।'
-        : 'By law a landlord may not take more than one month’s rent as advance (Section 10), and excess money can be claimed back within 6 months (Section 14). First ask in writing; if the landlord still does not pay, apply for free mediation at the District Legal Aid Office, which is the first step for house-rent disputes before any case.',
+        ? 'বাড়ি ভাড়া নিয়ন্ত্রণ আইন, ১৯৯১-এর ধারা ১০ অনুযায়ী বাড়িওয়ালা এক মাসের ভাড়ার বেশি অগ্রিম বা সালামি নিতে পারেন না। ধারা ১৪ অনুযায়ী এভাবে বেশি নেওয়া টাকা ভাড়াটিয়া ৬ মাসের মধ্যে ফেরত চাইতে বা ভাড়ার সাথে সমন্বয় করতে পারেন। এছাড়া আইনগত সহায়তা প্রদান আইন, ২০০০-এর ধারা ২১খ অনুযায়ী বাড়ি ভাড়ার বিরোধে মামলার আগে জেলা লিগ্যাল এইড অফিসে বিনামূল্যে মধ্যস্থতার আবেদন করতে হয়; মীমাংসা না হলে আদালতে মামলা করা যায়।'
+        : 'Under Section 10 of the Premises Rent Control Act 1991, a landlord cannot demand or take more than one month’s rent as advance. Under Section 14, a tenant can claim back that excess advance, or adjust it against rent, within 6 months of paying it. Under Section 21B of the Legal Aid Services Act 2000, house-rent disputes must first go to free mediation at the District Legal Aid Office before a suit can be filed.',
       userRightsAndOptions: isBn
         ? ['এক মাসের বেশি অগ্রিম বেআইনি (ধারা ১০)।', 'বাড়তি টাকা ফেরত বা ভাড়ার সাথে সমন্বয় (ধারা ১৪)।', 'লিগ্যাল এইড অফিসে বিনামূল্যে মধ্যস্থতা, ব্যর্থ হলে মামলা।']
         : ['More than one month’s advance is illegal (Section 10).', 'Excess money back, or adjusted against rent (Section 14).', 'Free mediation at the legal aid office; a case if it fails.'],
@@ -1600,8 +1609,8 @@ function terminationWorkflow(
     problemSummary: {
       identifiedIssue: isBn ? 'চাকরি থেকে অব্যাহতি: নোটিশ, ক্ষতিপূরণ ও অভিযোগ' : 'Job ended: notice, compensation and complaint',
       understanding: isBn
-        ? 'আপনি চাকরি হারানো নিয়ে জানতে চেয়েছেন। বাংলাদেশ শ্রম আইন, ২০০৬ অনুযায়ী অসদাচরণের অভিযোগ ছাড়া চাকরির অবসানে নোটিশ বা নোটিশ মেয়াদের মজুরি লাগে, এবং আপনি নির্দিষ্ট সময়ের মধ্যে অভিযোগ করতে পারেন।'
-        : 'You asked about losing your job. Under the Bangladesh Labour Act 2006, ending a job without a misconduct charge needs notice or wages instead of notice, and you can complain within set time limits.',
+        ? 'হঠাৎ চাকরি হারানো বা বাদ দেওয়া খুবই কষ্টের। অসদাচরণের প্রমাণ ছাড়া মালিক আপনাকে হঠাৎ বিদায় দিতে পারেন না; আপনি নোটিশ বা নোটিশ মেয়াদের মজুরি, স্থায়ী হলে প্রতি সম্পূর্ণ বছরের জন্য ৩০ দিনের মজুরি এবং ৩০ কর্মদিবসের মধ্যে সব পাওনা দাবি করে ৩০ দিনের মধ্যে মালিককে লিখিত অভিযোগ ও পরে বিনা কোর্ট-ফিতে শ্রম আদালতে যেতে পারেন।'
+        : 'Losing a job suddenly is hard to face. Without proved misconduct, your employer owes notice or notice-period pay, 30 days’ wages per completed year if permanent, and all dues within 30 working days; you can send a written complaint within 30 days and then move the Labour Court with no court fee.',
       additionalInfoNeeded: isBn
         ? ['আপনি স্থায়ী না অস্থায়ী শ্রমিক ছিলেন, এবং মজুরি মাসিক ছিল কি না', 'মালিক কোনো অসদাচরণের অভিযোগ এনেছিলেন কি না']
         : ['Whether you were a permanent or temporary worker, and paid monthly or not', 'Whether the employer accused you of misconduct'],
@@ -1609,8 +1618,8 @@ function terminationWorkflow(
     plainLanguageExplanation: {
       heading: isBn ? 'বাংলাদেশ শ্রম আইন ২০০৬ (ধারা ২৬, ৩০ ও ৩৩)' : 'Bangladesh Labour Act 2006 (Sections 26, 30 and 33)',
       meaning: isBn
-        ? 'সহজ ভাষায়: অসদাচরণ প্রমাণ ছাড়া মালিক হঠাৎ চাকরি শেষ করে দিলে নোটিশের বদলে নোটিশ মেয়াদের মজুরি দিতে হয়, আর স্থায়ী শ্রমিক হলে চাকরির প্রতি সম্পূর্ণ বছরের জন্য ক্ষতিপূরণও প্রাপ্য।'
-        : 'In plain words: if an employer ends your job suddenly without proving misconduct, they must pay wages for the notice period instead of notice, and a permanent worker is also owed compensation for every completed year of service.',
+        ? 'বাংলাদেশ শ্রম আইন, ২০০৬-এর ধারা ২৬ অনুযায়ী অসদাচরণের অভিযোগ ছাড়া মালিক চাকরি শেষ করতে চাইলে লিখিত নোটিশ বা নোটিশ মেয়াদের মজুরি দিতে হয়, এবং স্থায়ী শ্রমিক প্রতি সম্পূর্ণ বছরের চাকরির জন্য ৩০ দিনের মজুরি বা গ্রাচ্যুইটি (যেটি বেশি) ক্ষতিপূরণ পান। অসদাচরণের অভিযোগ তুললে ধারা ২৩ ও ২৪ অনুযায়ী লিখিত অভিযোগ, জবাবের সুযোগ ও তদন্ত ছাড়া বরখাস্ত করা যায় না। ধারা ৩০ অনুযায়ী সব পাওনা ৩০ কর্মদিবসের মধ্যে দিতে হয়, আর প্রতিকার চাইলে ধারা ৩৩ অনুযায়ী কারণ জানার ৩০ দিনের মধ্যে মালিককে লিখিত অভিযোগ ও পরে শ্রম আদালতে বিনা কোর্ট-ফিতে মামলা করা যায়।'
+        : 'Under Section 26 of the Bangladesh Labour Act 2006, an employer ending a job without a misconduct charge must give written notice or notice-period wages, and a permanent worker is owed 30 days’ wages per completed year of service or gratuity, whichever is more. If misconduct is alleged, Sections 23 and 24 require a written charge, at least 7 days to reply, a hearing, and an inquiry finding guilt before dismissal. Under Section 30 all dues must be paid within 30 working days, and under Section 33 you can send a written complaint to the employer within 30 days and then move the Labour Court with no court fee.',
       userRightsAndOptions: isBn
         ? ['নোটিশ বা নোটিশ মেয়াদের মজুরি পাওয়ার অধিকার।', 'স্থায়ী শ্রমিক হলে চাকরির বছর অনুযায়ী ক্ষতিপূরণ।', 'মালিকের কাছে, তারপর শ্রম আদালতে অভিযোগ করার সুযোগ।']
         : ['Notice, or wages for the notice period.', 'Compensation for each completed year if you were a permanent worker.', 'A complaint to the employer, then to the Labour Court.'],
@@ -2209,8 +2218,8 @@ function createLegalWorkflowCore(
             ? 'বাংলাদেশ শ্রম আইন ২০০৬ ও বিধিবদ্ধ অধিকার'
             : 'Bangladesh Labour Act 2006 & Statutory Rights',
           meaning: isBn
-            ? 'সহজ ভাষায় বলতে গেলে, মালিক চাইলেই আপনার বেতন অনির্দিষ্টকাল আটকে রাখতে পারেন না। আইন অনুযায়ী মজুরির মেয়াদ শেষ হওয়ার পরবর্তী ৭ কার্যদিবসের মধ্যে পুরো পাওনা পরিশোধ করা নিয়োগদাতার আইনি বাধ্যবাধকতা।'
-            : 'In plain language, an employer cannot withhold your salary indefinitely. Under Section 123, full wages must be paid within 7 working days.',
+            ? 'বাংলাদেশ শ্রম আইন, ২০০৬-এর ধারা ১২৩ অনুযায়ী মজুরির মেয়াদ শেষ হওয়ার পরবর্তী ৭ কার্যদিবসের মধ্যে নিয়োগকর্তাকে পুরো পাওনা পরিশোধ করতে হয়; মালিক চাইলেই আপনার বেতন অনির্দিষ্টকাল আটকে রাখতে পারেন না। তবে প্রতিষ্ঠানটি প্রাইভেট, ইপিজেড না সরকারি, তার ওপর অভিযোগের দপ্তর নির্ভর করে।'
+            : 'Under Section 123 of the Bangladesh Labour Act 2006, an employer cannot withhold your salary indefinitely and must pay full wages within 7 working days after the wage period ends. Which office you complain to depends on whether the workplace is private, inside an EPZ, or government service.',
           userRightsAndOptions: isBn
             ? [
                 'কাজের বিনিময়ে অর্জিত মজুরি যথাসময়ে বুঝে পাওয়ার মৌলিক অধিকার।',
@@ -2301,8 +2310,8 @@ function createLegalWorkflowCore(
         problemSummary: {
           identifiedIssue: isBn ? 'ইপিজেড (EPZ) শ্রম অধিকার ও পাওনা' : 'EPZ Employment Rights & Wage Arrears',
           understanding: isBn
-            ? 'আপনি ইপিজেড (EPZ)-এর কাজের কথা উল্লেখ করেছেন। ইপিজেড প্রতিষ্ঠানগুলোর ক্ষেত্রে বাংলাদেশ ইপিজেড শ্রম আইন, ২০১৯ প্রযোজ্য।'
-            : 'You mentioned work in an EPZ. EPZ establishments are governed by the Bangladesh EPZ Labour Act 2019.',
+            ? 'আপনি ইপিজেড (EPZ)-এর প্রতিষ্ঠানে কাজ ও বকেয়া পাওনার কথা বলেছেন। এখানেও আপনার পুরো মজুরি পাওয়ার অধিকার সুরক্ষিত, তবে সাধারণ শ্রম অফিসের বদলে সংশ্লিষ্ট ইপিজেডের বেপজা শিল্প সম্পর্ক অফিস বা কাউন্সেলরের মাধ্যমে আবেদন করতে হয়।'
+            : 'You mentioned work and unpaid dues at an EPZ establishment. Your right to full wages is protected here too, though complaints go through the zone’s BEPZA Industrial Relations office or Counsellor rather than general labour offices.',
           additionalInfoNeeded: [],
         },
         plainLanguageExplanation: {
@@ -2310,8 +2319,8 @@ function createLegalWorkflowCore(
             ? 'বাংলাদেশ ইপিজেড শ্রম আইন ২০১৯'
             : 'Bangladesh EPZ Labour Act 2019',
           meaning: isBn
-            ? 'ইপিজেড প্রতিষ্ঠানের বিরুদ্ধে বকেয়া মজুরির জন্য সাধারণ শ্রম আদালতের পরিবর্তে সংশ্লিষ্ট ইপিজেডের জেনারেল ম্যানেজার (শিল্প সম্পর্ক) বা বেপজা কাউন্সেলরের নিকট আবেদন করতে হয়।'
-            : 'For wage claims against EPZ enterprises, complaints must be submitted to the BEPZA Industrial Relations Department or Counsellor.',
+            ? 'ইপিজেড এলাকার কারখানা ও প্রতিষ্ঠানের শ্রমিকদের ক্ষেত্রে বাংলাদেশ ইপিজেড শ্রম আইন, ২০১৯ প্রযোজ্য। তাই বকেয়া মজুরি বা চাকরির বিরোধে সাধারণ কলকারখানা পরিদর্শন অধিদপ্তর (DIFE) বা সাধারণ শ্রম আদালতের পরিবর্তে সংশ্লিষ্ট ইপিজেডের জেনারেল ম্যানেজার (শিল্প সম্পর্ক) বা বেপজা কাউন্সেলরের কাছে আবেদন করে পাওনা আদায় ও মধ্যস্থতা চাইতে হয়।'
+            : 'Workers in EPZ establishments are governed by the Bangladesh EPZ Labour Act 2019, not the general Labour Act. For unpaid wage claims or workplace disputes, you must apply to the zone’s BEPZA Industrial Relations Department or Counsellor for conciliation and recovery instead of DIFE or ordinary Labour Courts.',
           userRightsAndOptions: isBn
             ? [
                 'ইপিজেড শ্রম আইন ২০১৯ অনুযায়ী বকেয়া মজুরি শতভাগ আদায়ের অধিকার।',
@@ -2503,8 +2512,8 @@ function createLegalWorkflowCore(
       problemSummary: {
         identifiedIssue: isBn ? 'বকেয়া মজুরি ও শ্রম অধিকারের লঙ্ঘন' : 'Unpaid Wages & Statutory Labour Rights Violation',
         understanding: isBn
-          ? 'আপনি বকেয়া মজুরি নিয়ে জানতে চেয়েছেন। বাংলাদেশ শ্রম আইন, ২০০৬ অনুযায়ী মজুরি নির্ধারিত সময়ের মধ্যে পরিশোধ করতে হয়; সময়মতো না পেলে পাওনা আদায়ে আপনি আইনি পদক্ষেপ নিতে পারেন।'
-          : 'You asked about unpaid wages. Under the Bangladesh Labour Act 2006, wages must be paid within a set time; if they are not, you can take legal steps to recover what you are owed.',
+          ? 'কাজ করার পরও বেতন আটকে রাখা খুবই অন্যায়। মজুরিকাল শেষের ৭ কর্মদিবসের মধ্যে (চাকরি শেষ হলে ৩০ কর্মদিবসের মধ্যে) পুরো বেতন দেওয়া বাধ্যতামূলক; শ্রম পরিদর্শকের কাছে অভিযোগ বা ১২ মাসের মধ্যে শ্রম আদালতে আবেদন করে আপনি পুরো বকেয়া আদায় করতে পারেন।'
+          : 'Working hard and not getting paid is unfair. Full wages must be paid within 7 working days after the wage period ends (or 30 working days when a job ends); you can seek conciliation through DIFE or apply to the Labour Court within 12 months to recover your arrears.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -2512,8 +2521,8 @@ function createLegalWorkflowCore(
           ? 'বাংলাদেশ শ্রম আইন ২০০৬ (ধারা ১২৩, ১২৪ক ও ১৩২)'
           : 'Bangladesh Labour Act 2006 (Sections 123, 124A & 132)',
         meaning: isBn
-          ? 'সহজ ভাষায় বলতে গেলে, মালিক চাইলেই আপনার বেতন অনির্দিষ্টকাল আটকে রাখতে পারেন না। আইন অনুযায়ী মজুরির মেয়াদ শেষ হওয়ার পরবর্তী ৭ কার্যদিবসের মধ্যে পুরো পাওনা পরিশোধ করা নিয়োগদাতার আইনি বাধ্যবাধকতা। বকেয়া রাখা আইনত সম্পূর্ণ বেআইনি।'
-          : 'In plain language, an employer cannot withhold your salary indefinitely. Under Section 123 of the Bangladesh Labour Act, full wages must be paid within 7 working days following the end of the wage period.',
+          ? 'বাংলাদেশ শ্রম আইন, ২০০৬-এর ধারা ১২৩ অনুযায়ী মজুরির মেয়াদ শেষ হওয়ার পরবর্তী ৭ কর্মদিবসের মধ্যে নিয়োগকর্তাকে পুরো মজুরি পরিশোধ করতে হয়, আর চাকরি শেষ হলে সকল পাওনা ৩০ কর্মদিবসের মধ্যে দিতে হয়। বকেয়া বা কর্তিত মজুরি আদায়ের জন্য ধারা ১২৪ক অনুযায়ী শ্রম পরিদর্শকের (DIFE) কাছে আপসের আবেদন করা যায়, অথবা ধারা ১৩২ অনুযায়ী নির্ধারিত সময় পার হওয়ার ১২ মাসের মধ্যে শ্রম আদালতে আবেদন করা যায়।'
+          : 'Under Section 123 of the Bangladesh Labour Act 2006, the employer must pay full wages within 7 working days after the wage period ends, and all dues within 30 working days after a job ends. For unpaid or deducted wages, Section 124A lets you apply to the Chief Inspector (DIFE) for conciliation, or Section 132 lets you apply to the Labour Court within 12 months of the default.',
         userRightsAndOptions: isBn
           ? [
               'আপনার বকেয়া বেতন ও সকল পাওনা শতভাগ বুঝে পাওয়ার পূর্ণ আইনগত অধিকার রয়েছে।',
@@ -2560,7 +2569,7 @@ function createLegalWorkflowCore(
   }
 
   // Money taken from a wallet or bank account is its own matter, not a consumer dispute or sextortion.
-  if (!isLegalAid && !isRights && (hint === 'mfs' || isMfsFraudQuestion(effectiveQuery))) {
+  if (!isLegalAid && !isRights && ((hint === 'mfs' && !isUnsentOrder(effectiveQuery)) || isMfsFraudQuestion(effectiveQuery))) {
     return mfsFraudWorkflow(request, mode, isBn, accumulatedFacts);
   }
 
@@ -2768,31 +2777,59 @@ function createLegalWorkflowCore(
 
     const understandingText = isBn
       ? isExpired
-        ? 'আপনি মেয়াদোত্তীর্ণ ওষুধ বা পণ্য বিক্রি নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯ অনুযায়ী মেয়াদোত্তীর্ণ পণ্য বা ওষুধ বিক্রি শাস্তিযোগ্য অপরাধ, এবং ক্রেতা হিসেবে আপনি অভিযোগ করতে পারেন।'
+        ? 'মেয়াদোত্তীর্ণ ওষুধ বা পণ্য বিক্রি করে আপনার সঙ্গে অন্যায় করা হয়েছে। ৩০ দিনের মধ্যে ভোক্তা অধিকার দপ্তরে অভিযোগ করলে বিক্রেতার সর্বোচ্চ ১ বছর কারাদণ্ড বা ৫০,০০০ টাকা পর্যন্ত জরিমানা হতে পারে, আর আদায় করা জরিমানার ২৫% আপনি পাবেন।'
         : isMixingFoodHarmful
-        ? 'আপনি খাদ্যপণ্যে ক্ষতিকর বা নিষিদ্ধ উপাদান মেশানো নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৪২ অনুযায়ী এটি শাস্তিযোগ্য অপরাধ।'
+        ? 'খাবারে স্বাস্থ্যের জন্য ক্ষতিকর বা নিষিদ্ধ কিছু মেশানো গুরুতর অপরাধ। ৩০ দিনের মধ্যে ভোক্তা অধিকার দপ্তরে অভিযোগ করলে দায়ী ব্যক্তির সর্বোচ্চ ৩ বছর কারাদণ্ড বা ২ লাখ টাকা পর্যন্ত জরিমানা হতে পারে, আর আদায় করা জরিমানার ২৫% আপনি পাবেন।'
         : isAdulteration
-        ? 'আপনি ভেজাল পণ্য বা ওষুধ বিক্রি নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৪১ অনুযায়ী জেনেশুনে ভেজাল পণ্য বা ওষুধ বিক্রি শাস্তিযোগ্য অপরাধ।'
+        ? 'ভেজাল পণ্য বা ওষুধ বিক্রি করে ক্রেতাকে ঠকানো গুরুতর অপরাধ। ৩০ দিনের মধ্যে ভোক্তা অধিকার দপ্তরে অভিযোগ করলে বিক্রেতার সর্বোচ্চ ৩ বছর কারাদণ্ড বা ২ লাখ টাকা পর্যন্ত জরিমানা হতে পারে, আর আদায় করা জরিমানার ২৫% আপনি পাবেন।'
         : isCounterfeit
-        ? 'আপনি নকল পণ্য তৈরি বা বিক্রি নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৫০ এবং দণ্ডবিধির ধারা ৪৮৬ অনুযায়ী এর বিরুদ্ধে আইনগত ব্যবস্থা নেওয়া যায়।'
+        ? 'নকল পণ্য তৈরি বা বিক্রি করে আপনাকে ঠকানো হয়েছে। প্রমাণসহ ৩০ দিনের মধ্যে অভিযোগ করলে দায়ীদের সর্বোচ্চ ৩ বছর কারাদণ্ড বা ২ লাখ টাকা পর্যন্ত জরিমানা হতে পারে, আর আদায় করা জরিমানার ২৫% আপনি পাবেন।'
         : isShortMeasure
-        ? 'আপনি পরিমাপে কম দেওয়া নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইনের ধারা ৪৮ অনুযায়ী পরিমাপে কারচুপি শাস্তিযোগ্য অপরাধ।'
+        ? 'প্রতিশ্রুত পরিমাপের চেয়ে কম দেওয়া ক্রেতার অধিকারের লঙ্ঘন ও অপরাধ। ৩০ দিনের মধ্যে ভোক্তা অধিকার দপ্তরে অভিযোগ করলে বিক্রেতার সর্বোচ্চ ১ বছর কারাদণ্ড বা ৫০,০০০ টাকা পর্যন্ত জরিমানা হতে পারে, আর আদায় করা জরিমানার ২৫% আপনি পাবেন।'
         : isShortWeight
-        ? 'আপনি ওজনে কম দেওয়া নিয়ে জানতে চেয়েছেন। ভোক্তা অধিকার সংরক্ষণ আইনের ধারা ৪৬ অনুযায়ী ওজনে কারচুপি শাস্তিযোগ্য অপরাধ।'
-        : 'টাকা দেওয়ার পরও প্রতিশ্রুত পণ্য বা সেবা না পেলে ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯ অনুযায়ী ক্রেতা হিসেবে আপনি অভিযোগ করে প্রতিকার চাইতে পারেন।'
+        ? 'ওজনে কম দেওয়া বা পাল্লায় কারচুপি করা আইনে অপরাধ। ৩০ দিনের মধ্যে ভোক্তা অধিকার দপ্তরে অভিযোগ করলে বিক্রেতার সর্বোচ্চ ১ বছর কারাদণ্ড বা ৫০,০০০ টাকা পর্যন্ত জরিমানা হতে পারে, আর আদায় করা জরিমানার ২৫% আপনি পাবেন।'
+        : 'টাকা নেওয়ার পরও কথা অনুযায়ী পণ্য বা সেবা না দেওয়া আইনে অপরাধ। ৩০ দিনের মধ্যে ভোক্তা অধিকার দপ্তরে অভিযোগ করলে বিক্রেতার সর্বোচ্চ ১ বছর কারাদণ্ড বা ৫০,০০০ টাকা পর্যন্ত জরিমানা হতে পারে, আর আদায় করা জরিমানার ২৫% আপনি পাবেন।'
       : isExpired
-      ? 'You asked about expired medicine or goods being sold. Under the Consumers’ Right Protection Act 2009, selling expired goods or medicine is an offence, and as a buyer you can file a complaint.'
+      ? 'Selling expired medicine or goods is unlawful and puts health at risk. Filing a complaint with the consumer protection office within 30 days can bring up to 1 year in prison or a 50,000 BDT fine for the seller, and you receive 25% of any realized fine.'
       : isMixingFoodHarmful
-      ? 'You asked about harmful or banned substances mixed into food. Under Section 42 of the Consumers’ Right Protection Act 2009, this is an offence.'
+      ? 'Mixing harmful or banned substances into food is a serious offence. Complaining within 30 days can bring up to 3 years in prison or a 200,000 BDT fine for the offender, and you receive 25% of any realized fine.'
       : isAdulteration
-      ? 'You asked about adulterated goods or medicine being sold. Under Section 41 of the Consumers’ Right Protection Act 2009, knowingly selling adulterated goods or medicine is an offence.'
+      ? 'Selling adulterated goods or medicine cheats buyers and is a serious offence. Filing a complaint within 30 days can bring up to 3 years in prison or a 200,000 BDT fine for the seller, and you receive 25% of any realized fine.'
       : isCounterfeit
-      ? 'You asked about counterfeit goods being made or sold. Section 50 of the Consumers’ Right Protection Act 2009 and Penal Code Section 486 allow legal action against this.'
+      ? 'Making or selling counterfeit goods is unlawful. Filing a complaint within 30 days can bring up to 3 years in prison or a 200,000 BDT fine for the offender, and you receive 25% of any realized fine.'
       : isShortMeasure
-      ? 'You asked about being given short measure. Under Section 48 of the Consumers’ Right Protection Act 2009, cheating on measures is an offence.'
+      ? 'Giving less than the promised measure violates your rights as a buyer. Filing a complaint within 30 days can bring up to 1 year in prison or a 50,000 BDT fine for the seller, and you receive 25% of any realized fine.'
       : isShortWeight
-      ? 'You asked about being given short weight. Under Section 46 of the Consumers’ Right Protection Act 2009, cheating on weights is an offence.'
-      : 'If you paid but did not receive the goods or service as promised, the Consumers’ Right Protection Act 2009 lets you file a complaint and seek a remedy.';
+      ? 'Giving short weight or tampering with scales is an offence. Filing a complaint within 30 days can bring up to 1 year in prison or a 50,000 BDT fine for the seller, and you receive 25% of any realized fine.'
+      : 'Taking your money without delivering the promised goods or service is against the law. Filing a complaint within 30 days can bring up to 1 year in prison or a 50,000 BDT fine for the seller, and you receive 25% of any realized fine.';
+
+    const meaningText = isBn
+      ? isExpired
+        ? 'ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৫১ অনুযায়ী মেয়াদোত্তীর্ণ ওষুধ বা পণ্য বিক্রি করলে বিক্রেতার সর্বোচ্চ ১ বছর কারাদণ্ড বা ৫০,০০০ টাকা পর্যন্ত জরিমানা বা উভয় দণ্ড হতে পারে। ধারা ৬০ অনুযায়ী ঘটনার ৩০ দিনের মধ্যে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে লিখিত অভিযোগ করতে হয়, আর ধারা ৭৬(৪) অনুযায়ী বিক্রেতার কাছ থেকে আদায় করা জরিমানার ২৫% অভিযোগকারীকে পুরস্কার হিসেবে দেওয়া হয়।'
+        : isMixingFoodHarmful
+        ? 'ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৪২ অনুযায়ী খাবারে স্বাস্থ্যের জন্য ক্ষতিকর বা নিষিদ্ধ উপাদান মেশালে দায়ী ব্যক্তির সর্বোচ্চ ৩ বছর কারাদণ্ড বা ২ লাখ টাকা পর্যন্ত জরিমানা বা উভয় দণ্ড হতে পারে। ধারা ৬০ অনুযায়ী ৩০ দিনের মধ্যে অভিযোগ দিলে অধিদপ্তর ব্যবস্থা নেয় এবং ধারা ৭৬(৪) অনুযায়ী আদায় করা জরিমানার ২৫% অভিযোগকারী পান।'
+        : isAdulteration
+        ? 'ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৪১ অনুযায়ী জেনেশুনে ভেজাল পণ্য বা ওষুধ বিক্রি করলে বিক্রেতার সর্বোচ্চ ৩ বছর কারাদণ্ড বা ২ লাখ টাকা পর্যন্ত জরিমানা বা উভয় দণ্ড হতে পারে। ধারা ৬০ অনুযায়ী ৩০ দিনের মধ্যে লিখিত অভিযোগ করলে তদন্ত ও জরিমানা হয়, আর ধারা ৭৬(৪) অনুযায়ী আদায় করা জরিমানার ২৫% অভিযোগকারী পান।'
+        : isCounterfeit
+        ? 'ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৫০ অনুযায়ী নকল পণ্য প্রস্তুত বা উৎপাদন করলে সর্বোচ্চ ৩ বছর কারাদণ্ড বা ২ লাখ টাকা পর্যন্ত জরিমানা বা উভয় দণ্ড হতে পারে। জাল ট্রেডমার্কযুক্ত পণ্য বিক্রির ক্ষেত্রে দণ্ডবিধির ধারা ৪৮৬ এবং প্রতারণায় ভোক্তা আইনের ধারা ৪৫ খাটে। ধারা ৬০ অনুযায়ী ৩০ দিনের মধ্যে অভিযোগ দিলে ব্যবস্থা নেওয়া হয় এবং ধারা ৭৬(৪) অনুযায়ী আদায় করা জরিমানার ২৫% অভিযোগকারী পান।'
+        : isShortMeasure
+        ? 'ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৪৮ ও ৪৯ অনুযায়ী পরিমাপে কম দেওয়া বা মাপার যন্ত্রে কারচুপি করলে বিক্রেতার সর্বোচ্চ ১ বছর কারাদণ্ড বা ৫০,০০০ টাকা পর্যন্ত জরিমানা হতে পারে। ধারা ৬০ অনুযায়ী ৩০ দিনের মধ্যে লিখিত অভিযোগ করা যায় এবং ধারা ৭৬(৪) অনুযায়ী আদায় করা জরিমানার ২৫% অভিযোগকারী পান।'
+        : isShortWeight
+        ? 'ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৪৬ ও ৪৭ অনুযায়ী ওজনে কম দেওয়া বা বাটখারায় কারচুপি করলে বিক্রেতার সর্বোচ্চ ১ বছর কারাদণ্ড বা ৫০,০০০ টাকা পর্যন্ত জরিমানা হতে পারে। ধারা ৬০ অনুযায়ী ৩০ দিনের মধ্যে অভিযোগ দিলে ব্যবস্থা নেওয়া হয় এবং ধারা ৭৬(৪) অনুযায়ী আদায় করা জরিমানার ২৫% অভিযোগকারী পান।'
+        : 'ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯-এর ধারা ৪৫ অনুযায়ী টাকা নিয়ে প্রতিশ্রুত পণ্য বা সেবা না দিলে বিক্রেতার সর্বোচ্চ ১ বছর কারাদণ্ড বা ৫০,০০০ টাকা পর্যন্ত জরিমানা হতে পারে। ধারা ৬০ অনুযায়ী ঘটনার ৩০ দিনের মধ্যে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরে লিখিত অভিযোগ দাখিল করতে হয়, এবং ধারা ৭৬(৪) অনুযায়ী বিক্রেতার কাছ থেকে আদায় করা জরিমানার ২৫% অভিযোগকারীকে দেওয়া হয়।'
+      : isExpired
+      ? 'Under Section 51 of the Consumers’ Right Protection Act 2009, a seller who sells expired medicine or goods faces up to 1 year in prison, a fine of up to 50,000 BDT, or both. Under Section 60, a written complaint must be filed with DNCRP within 30 days, and under Section 76(4), the complainant receives 25% of any administrative fine actually realized from the seller.'
+      : isMixingFoodHarmful
+      ? 'Under Section 42 of the Consumers’ Right Protection Act 2009, anyone mixing prohibited substances harmful to health into food faces up to 3 years in prison, a fine of up to 200,000 BDT, or both. Filing a complaint with DNCRP within 30 days under Section 60 triggers investigation, and Section 76(4) awards the complainant 25% of any fine realized.'
+      : isAdulteration
+      ? 'Under Section 41 of the Consumers’ Right Protection Act 2009, knowingly selling adulterated goods or medicine carries up to 3 years in prison, a fine of up to 200,000 BDT, or both. File a written complaint with DNCRP within 30 days under Section 60; under Section 76(4), the complainant receives 25% of any realized fine.'
+      : isCounterfeit
+      ? 'Under Section 50 of the Consumers’ Right Protection Act 2009, producing counterfeit goods carries up to 3 years in prison or a fine of up to 200,000 BDT. Selling counterfeit trademark goods is covered by Penal Code Section 486, alongside Section 45 for service or product deception. File within 30 days under Section 60; Section 76(4) awards 25% of any fine realized.'
+      : isShortMeasure
+      ? 'Under Sections 48 and 49 of the Consumers’ Right Protection Act 2009, delivering short measure or tampering with measuring tools carries up to 1 year in prison or a fine of up to 50,000 BDT. File a complaint with DNCRP within 30 days under Section 60; Section 76(4) awards 25% of any realized fine.'
+      : isShortWeight
+      ? 'Under Sections 46 and 47 of the Consumers’ Right Protection Act 2009, delivering short weight or tampering with scales carries up to 1 year in prison or a fine of up to 50,000 BDT. File within 30 days under Section 60; Section 76(4) awards 25% of any realized fine.'
+      : 'Under Section 45 of the Consumers’ Right Protection Act 2009, a seller who takes payment and fails to deliver the agreed goods or service faces up to 1 year in prison or a fine of up to 50,000 BDT. Under Section 60, a written complaint must be filed with DNCRP within 30 days, and under Section 76(4), the complainant receives 25% of any realized fine.';
 
     return {
       schemaVersion: 1,
@@ -2832,13 +2869,7 @@ function createLegalWorkflowCore(
       },
       plainLanguageExplanation: {
         heading: headingText,
-        meaning: isBn
-          ? isExpired
-            ? 'সহজ কথায়, মেয়াদোত্তীর্ণ ওষুধ বিক্রয় ভোক্তা অধিকার সংরক্ষণ আইনের ৫১ ধারা অনুযায়ী দণ্ডনীয় অপরাধ (১ বছর পর্যন্ত কারাদণ্ড বা ৫০ হাজার টাকা অর্থদণ্ড)। ঘটনার ৩০ দিনের মধ্যে ভোক্তা অধিকার অধিদপ্তরে অভিযোগ দিলে অধিদপ্তর বিক্রেতাকে জরিমানা করতে পারে এবং ধারা ৭৬(৪) অনুযায়ী আদায়কৃত জরিমানার ২৫% অর্থ অভিযোগকারীকে প্রদান করা হয়।'
-            : 'সহজ কথায়, অগ্রিম টাকা নিয়ে পণ্য না দেওয়া বা ক্রেতাকে মিথ্যা তথ্য দিয়ে প্রলুব্ধ করা বাংলাদেশে আইনত দণ্ডনীয় অপরাধ (ভোক্তা অধিকার সংরক্ষণ আইন ধারা ৪৫)। ঘটনার ৩০ দিনের মধ্যে ভোক্তা অধিকার অধিদপ্তরে অভিযোগ দাখিল করলে অধিদপ্তর তদন্ত করে বিক্রেতাকে জরিমানা করতে পারে এবং ধারা ৭৬(৪) অনুযায়ী সেই আদায়কৃত জরিমানার ২৫% অর্থ সরাসরি অভিযোগকারীকে প্রদান করা হয়।'
-          : isExpired
-          ? 'In plain language, selling expired medicine is a statutory offense under Section 51 punishable by up to 1 year imprisonment or 50,000 BDT fine. Lodging a complaint with DNCRP within 30 days under Section 60 can result in administrative fines, 25% of which is disbursed to you under Section 76(4).'
-          : 'In plain language, taking payment without delivering goods is unlawful under Section 45. When filed within 30 days under Section 60, the Directorate investigates and penalizes the seller, awarding 25% of the realized fine directly to you as statutory reward under Section 76(4).',
+        meaning: meaningText,
         userRightsAndOptions: isBn
           ? [
               isExpired
@@ -3115,16 +3146,16 @@ function createLegalWorkflowCore(
           {
             id: 'step-theft-3',
             text: isBn
-              ? 'যে এলাকায় ফোনটি চুরি হয়েছে, সেই এলাকার সংশ্লিষ্ট থানার ভারপ্রাপ্ত কর্মকর্তা (OC) বরাবর সাধারণ ডায়েরি (GD) আবেদন জমা দিন।'
-              : 'Lodge a formal General Diary (GD) application addressed to the Officer-in-Charge (OC) of the local police station.',
-            sourceIds: ['police-44-gd'],
+              ? 'যে এলাকায় ঘটনাটি ঘটেছে, সেই থানায় গিয়ে এজাহার (মামলা) দিন, শুধু জিডি নয়। চুরি আমলযোগ্য অপরাধ, ধারা ১৫৪ অনুযায়ী থানাকে তা লিখে নিতে হয়।'
+              : 'File an FIR (a case) at the police station of the area, not just a GD. Theft is a cognizable offence, and under section 154 the station must record it.',
+            sourceIds: ['crpc-154', 'police-44-gd'],
             officeId: policeGdOffice.id,
           },
           {
             id: 'step-theft-4',
             text: isBn
-              ? 'জিডি নম্বর ও আইএমইআই বিবরণ থানা ডিউটি অফিসার ও সিআইডি সাইবার পুলিশ ইউনিটে প্রদান করে হ্যান্ডসেট ট্র্যাকিং নিশ্চিত করুন।'
-              : 'Provide your recorded GD entry number and IMEI to the Thana investigation officer for electronic tracking and handset recovery.',
+              ? 'মামলা বা জিডির নম্বর ও আইএমইআই বিবরণ থানা ডিউটি অফিসার ও সিআইডি সাইবার পুলিশ ইউনিটে প্রদান করে হ্যান্ডসেট ট্র্যাকিং নিশ্চিত করুন।'
+              : 'Give the case or GD number and the IMEI to the Thana investigation officer for electronic tracking and handset recovery.',
             sourceIds: ['police-44-gd'],
             officeId: policeGdOffice.id,
           },
@@ -3150,16 +3181,16 @@ function createLegalWorkflowCore(
           {
             id: 'step-prop-3',
             text: isBn
-              ? 'যে এলাকায় ঘটনাটি ঘটেছে, সেই এলাকার সংশ্লিষ্ট থানার ভারপ্রাপ্ত কর্মকর্তা (OC) বরাবর সাধারণ ডায়েরি (GD) বা এজাহার দায়ের করুন।'
-              : 'Lodge a formal General Diary (GD) or FIR application addressed to the Officer-in-Charge (OC) of the local police station.',
-            sourceIds: ['police-44-gd'],
+              ? 'যে এলাকায় ঘটনাটি ঘটেছে, সেই থানায় গিয়ে এজাহার (মামলা) দিন, শুধু জিডি নয়। চুরি আমলযোগ্য অপরাধ, ধারা ১৫৪ অনুযায়ী থানাকে তা লিখে নিতে হয়।'
+              : 'File an FIR (a case) at the police station of the area, not just a GD. Theft is a cognizable offence, and under section 154 the station must record it.',
+            sourceIds: ['crpc-154', 'police-44-gd'],
             officeId: policeGdOffice.id,
           },
           {
             id: 'step-prop-4',
             text: isBn
-              ? 'জিডি নম্বর সংগ্রহ করে থানার দায়িত্বপ্রাপ্ত তদন্তকারী কর্মকর্তার সাথে নিয়মিত যোগাযোগ বজায় রাখুন।'
-              : 'Secure the recorded GD number and coordinate with the assigned investigation officer for recovery.',
+              ? 'মামলা বা জিডির নম্বর সংগ্রহ করে থানার দায়িত্বপ্রাপ্ত তদন্তকারী কর্মকর্তার সাথে নিয়মিত যোগাযোগ বজায় রাখুন।'
+              : 'Get the case or GD number and coordinate with the assigned investigation officer for recovery.',
             sourceIds: ['police-44-gd'],
             officeId: policeGdOffice.id,
           },
@@ -3366,30 +3397,30 @@ function createLegalWorkflowCore(
         understanding: isAssault
           ? isBn
             ? saidWeapon
-              ? 'খুবই দুঃখজনক ও ভয়ের ঘটনা; এই মুহূর্তে আপনার নিরাপত্তা আর চিকিৎসাই আগে।'
-              : 'খুবই দুঃখজনক ও ভয়ের ঘটনা; এই মুহূর্তে আপনার নিরাপত্তা আর চিকিৎসাই আগে।'
+              ? 'খুবই দুঃখজনক ও ভয়ের ঘটনা; এই মুহূর্তে আপনার নিরাপত্তা আর চিকিৎসাই আগে। ইচ্ছাকৃতভাবে আঘাত করা অপরাধ, তাই সরকারি হাসপাতালে চিকিৎসা ও জখমের সনদ নিয়ে থানায় এজাহার করলে পুলিশ তদন্ত ও ব্যবস্থা নেবে।'
+              : 'খুবই দুঃখজনক ও ভয়ের ঘটনা; এই মুহূর্তে আপনার নিরাপত্তা আর চিকিৎসাই আগে। ইচ্ছাকৃতভাবে আঘাত করা অপরাধ, তাই সরকারি হাসপাতালে চিকিৎসা ও জখমের সনদ নিয়ে থানায় এজাহার করলে পুলিশ তদন্ত ও ব্যবস্থা নেবে।'
             : saidWeapon
-              ? 'I am very sorry this happened; right now your safety and medical care come first.'
-              : 'I am very sorry this happened; right now your safety and medical care come first.'
+              ? 'I am very sorry this happened; right now your safety and medical care come first. Hurting someone on purpose is a crime, and once you get treated and take an injury report, you can file an FIR so police investigate and take action.'
+              : 'I am very sorry this happened; right now your safety and medical care come first. Hurting someone on purpose is a crime, and once you get treated and take an injury report, you can file an FIR so police investigate and take action.'
           : isVehicleTheft
           ? isBn
-            ? `আপনার ${vehicleWordBn} চুরি হওয়া খুবই দুশ্চিন্তার; দ্রুত থানায় জানালে খুঁজে পাওয়ার সম্ভাবনা বাড়ে।`
-            : `Having your ${vehicleWordEn} stolen is upsetting; reporting it quickly improves the chance of finding it.`
+            ? `আপনার ${vehicleWordBn} চুরি হওয়া খুবই দুশ্চিন্তার। কাগজপত্র নিয়ে দ্রুত থানায় জিডি বা এজাহার করলে পুলিশ সব চেকপোস্টে সতর্কবার্তা পাঠিয়ে উদ্ধারের ব্যবস্থা নেবে; এই চুরির জন্য আসামির সর্বোচ্চ ৩ বছর (বা তালা ভেঙে বাড়ি/গ্যারেজ থেকে নিলে ৭ বছর) পর্যন্ত জেল হতে পারে।`
+            : `Having your ${vehicleWordEn} stolen is upsetting. Filing a GD or FIR promptly lets police alert checkpoints and trace it, and offenders face up to 3 years in prison (or up to 7 years if stolen from a building or locked garage).`
           : isShopTheft
           ? isBn
-            ? 'দোকান থেকে মাল চুরি হওয়া বড় আর্থিক ক্ষতি; দ্রুত থানায় জানালে উদ্ধারের সম্ভাবনা বাড়ে।'
-            : 'Goods stolen from a shop are a real financial blow; reporting it quickly gives the best chance of getting them back.'
+            ? 'দোকান থেকে মাল চুরি হওয়া বড় আর্থিক ক্ষতি ও গুরুতর অপরাধ। মালামালের তালিকা ও প্রমাণ নিয়ে দ্রুত থানায় এজাহার বা জিডি করুন; দোকান চুরির জন্য আসামির সর্বোচ্চ ৭ বছর পর্যন্ত জেল হতে পারে।'
+            : 'Goods stolen from a shop are a serious financial loss and a crime. File an FIR or GD promptly with a list of items and proof; offenders face up to 7 years in prison.'
           : isMobileTheft
           ? isBn
-            ? 'ফোন চুরি হওয়া খুবই ঝামেলার; দ্রুত কয়েকটা কাজ করলে এর অপব্যবহার ঠেকানো যায়।'
-            : 'Having your phone stolen is stressful; a few quick steps can stop it being misused.'
+            ? 'ফোন চুরি হওয়া খুবই ঝামেলার। দ্রুত থানায় জিডি করলে ফোন ট্র্যাক করে উদ্ধারের প্রক্রিয়া শুরু ও অপব্যবহার ঠেকানো যায়, এবং চোরের সর্বোচ্চ ৩ বছর পর্যন্ত জেল হতে পারে।'
+            : 'Having your phone stolen is stressful. Filing a GD quickly helps stop misuse and starts tracking and recovery, and the offender faces up to 3 years in prison.'
           : isTheft
           ? isBn
-            ? 'জিনিসপত্র চুরি হওয়া খুবই কষ্টের; থানায় জিডি করাই প্রথম কাজ।'
-            : 'Having your things stolen is upsetting; a GD at the police station is the first step.'
+            ? 'জিনিসপত্র চুরি হওয়া খুবই কষ্টের। থানায় জিডি করলে পুলিশ তদন্ত ও উদ্ধারের প্রক্রিয়া শুরু করবে, এবং চোরের সর্বোচ্চ ৩ বছর পর্যন্ত জেল বা জরিমানা হতে পারে।'
+            : 'Having your things stolen is upsetting. Filing a GD starts official recovery and investigation, and the offender faces up to 3 years in prison or a fine.'
           : isBn
-          ? 'হুমকি পাওয়া খুবই চাপের; প্রমাণ রেখে থানায় জানালে আইন আপনাকে সুরক্ষা দেয়।'
-          : 'Being threatened is frightening; keep the evidence and tell the police, and the law protects you.',
+          ? 'হুমকি পাওয়া খুবই চাপের; তবে আপনি একা নন। কাউকে ভয় দেখানো অপরাধ, তাই প্রমাণ রেখে থানায় জিডি করলে পুলিশ আপনাকে সুরক্ষা ও আইনগত ব্যবস্থা নেবে।'
+          : 'Being threatened is frightening, but you are not alone. Threatening someone is a crime; keep the evidence and file a GD so police can protect you and take action.',
         additionalInfoNeeded: questions,
       },
       plainLanguageExplanation: {
@@ -3713,8 +3744,8 @@ function createLegalWorkflowCore(
         problemSummary: {
           identifiedIssue: isBn ? 'বাবার জমি ওয়ারিশ সূত্রে নামজারি' : 'Inheritance Land Mutation & Title Transfer',
           understanding: isBn
-            ? 'আপনি উত্তরাধিকার সূত্রে পাওয়া জমি ওয়ারিশদের নামে রেকর্ড ও নামজারি করার প্রক্রিয়া জানতে চেয়েছেন।'
-            : 'You asked how to record and mutate inherited land in the names of the legal heirs.',
+            ? 'আপনি উত্তরাধিকার সূত্রে পাওয়া জমি ওয়ারিশদের নামে রেকর্ড ও নামজারি করতে চান। আইনগত ওয়ারিশ হিসেবে বাবার জমিতে আপনার বৈধ অধিকার আছে, আর মৃত্যু সনদ ও ওয়ারিশান সনদ তুলে অনলাইনে বা এসিল্যান্ড অফিসে সহজেই নামজারি করা যায় (বণ্টনে মতভেদ থাকলে দেওয়ানি আদালতের মাধ্যমে ভাগ করা যায়)।'
+            : 'You want to record and mutate inherited land into the legal heirs’ names. As a lawful heir, you have a right to your share and can update the record through e-mutation or the AC (Land) office using death and succession certificates (or seek partition in civil court if heirs disagree).',
           additionalInfoNeeded: [],
         },
         plainLanguageExplanation: {
@@ -3816,8 +3847,8 @@ function createLegalWorkflowCore(
         problemSummary: {
           identifiedIssue: isBn ? 'কৃষিজমির টপসয়েল কাটা ও ভূমি অপরাধ প্রতিরোধ আইন' : 'Agricultural Topsoil Cutting & Land Crime Redress',
           understanding: isBn
-            ? 'আপনি কৃষিজমি বা মাঠের মাটি কেটে নেওয়া নিয়ে জানতে চেয়েছেন। ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩ অনুযায়ী কৃষিজমির উপরিভাগের মাটি কাটা দণ্ডনীয় অপরাধ হতে পারে।'
-            : 'You asked about soil being cut from farmland. Under the Land Crime Prevention and Redress Act 2023, cutting the topsoil of agricultural land can be a punishable offence.',
+            ? 'কৃষিজমির উপরিভাগের মাটি অনুমতি ছাড়া কেটে নেওয়া গুরুতর অপরাধ। উপজেলা প্রশাসন (ইউএনও বা এসিল্যান্ড) বা নির্বাহী ম্যাজিস্ট্রেটের কাছে আবেদন করে অবৈধ মাটি কাটা দ্রুত বন্ধ করতে পারবেন, আর দায়ী ব্যক্তির সর্বোচ্চ ২ বছর কারাদণ্ড ও জরিমানা হতে পারে।'
+            : 'Cutting topsoil from farmland without permission is unlawful. Petitioning the UNO, AC (Land), or Executive Magistrate can stop unauthorized dredging immediately, and offenders face up to 2 years in prison and a fine.',
           additionalInfoNeeded: [],
         },
         plainLanguageExplanation: {
@@ -3919,8 +3950,8 @@ function createLegalWorkflowCore(
       problemSummary: {
         identifiedIssue: isBn ? 'অবৈধ দখলচ্যুতি ও দখল পুনরুদ্ধারের আইনি প্রতিকার' : 'Unlawful Dispossession & Recovery of Possession',
         understanding: isBn
-          ? 'আপনি জমি বা বাড়ির দখল নিয়ে একটি বিরোধের কথা জানিয়েছেন। সম্মতি ছাড়া এবং আইনানুগ প্রক্রিয়া ছাড়া কাউকে তার সম্পত্তির দখল থেকে সরিয়ে দেওয়া হলে আইনে দখল পুনরুদ্ধারের উপায় আছে।'
-          : 'You described a dispute over possession of land or a house. If someone is put out of their property without their consent and not through due legal process, the law gives ways to recover possession.',
+          ? 'আদালতের আদেশ ছাড়া কাউকে বাড়ি বা জমি থেকে জোর করে সরিয়ে দেওয়া বেআইনি। আপনি নির্বাহী ম্যাজিস্ট্রেটের কাছে জরুরি আবেদন করতে পারেন অথবা দখল হারানোর ৬ মাসের মধ্যে দেওয়ানি আদালতে মামলা করে মালিকানার দলিল প্রমাণ ছাড়াই দখল ফিরে পাওয়ার চেষ্টা করতে পারেন।'
+          : 'Forcing someone off their home or land without a court order is unlawful. You can petition the Executive Magistrate for urgent intervention or file a quick civil suit within 6 months of dispossession to recover possession without proving title deeds first.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -4029,8 +4060,8 @@ function createLegalWorkflowCore(
       problemSummary: {
         identifiedIssue: isBn ? 'দেনমোহর, ভরণপোষণ ও পারিবারিক আদালতের এখতিয়ার' : 'Dower, Maintenance & Family Court Jurisdiction',
         understanding: isBn
-          ? 'আপনি দেনমোহর, ভরণপোষণ বা অন্য কোনো পারিবারিক বিষয় নিয়ে জানতে চেয়েছেন। পারিবারিক আদালত আইন, ২০২৩ অনুযায়ী দেনমোহর ও ভরণপোষণের মতো দাবি পারিবারিক আদালতে নিষ্পত্তি হয়।'
-          : 'You asked about dower (denmohar), maintenance or another family matter. Under the Family Courts Act 2023, claims such as dower and maintenance are decided by the Family Court.',
+          ? 'স্বামী দেনমোহর বা ভরণপোষণ না দিলে আপনি অসহায় নন। আইন অনুযায়ী বিচ্ছেদ ছাড়াই স্ত্রী তার বকেয়া দেনমোহর ও নিয়মিত ভরণপোষণ দাবি করতে পারেন, এবং নিজের বসবাসের এলাকার পারিবারিক আদালতে বা স্থানীয় সালিশি কাউন্সিলে আবেদন করতে পারেন।'
+          : 'When a husband withholds dower or maintenance, you are not helpless. Even without divorce, a wife has the legal right to claim unpaid dower and regular maintenance before the Family Court where she lives or through the local Arbitration Council.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -4129,8 +4160,8 @@ function createLegalWorkflowCore(
       problemSummary: {
         identifiedIssue: isBn ? 'সাইবার ব্ল্যাকমেইল ও অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি' : 'Cyber Extortion & Non-Consensual Intimate Media Threats',
         understanding: isBn
-          ? 'আপনি ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি নিয়ে জানতে চেয়েছেন। সম্মতি ছাড়া এমন ছবি ছড়ানো বা ছড়ানোর ভয় দেখানো বাংলাদেশের আইনে দণ্ডনীয় অপরাধ।'
-          : 'You asked about a threat to share private or intimate photos. Sharing such images without consent, or threatening to, is a punishable offence under Bangladesh law.',
+          ? 'ব্যক্তিগত বা অন্তরঙ্গ ছবি ছড়িয়ে দেওয়ার হুমকি দিয়ে টাকা চাওয়া গুরুতর অপরাধ; ভয়ে কোনো টাকা দেবেন না। সব স্ক্রিনশট ও লিংক রেখে থানায় বা সাইবার ট্রাইব্যুনালে মামলা করলে আসামির সর্বোচ্চ ৫ বছর সশ্রম কারাদণ্ড এবং ২ লক্ষ টাকা পর্যন্ত জরিমানা হতে পারে।'
+          : 'Threatening to spread private or intimate photos to demand money is a serious crime; do not pay out of fear. Keep all screenshots and links and file a police complaint or case; the accused faces up to 5 years of rigorous imprisonment and a fine of up to 2 lakh Taka.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {
@@ -4257,8 +4288,8 @@ function createLegalWorkflowCore(
       problemSummary: {
         identifiedIssue: isBn ? 'পরোয়ানা ছাড়া গ্রেফতার ও ২৪ ঘণ্টার বেশি অবৈধ আটক' : 'Arrest Without Warrant & Unlawful Detention Beyond 24 Hours',
         understanding: isBn
-          ? 'পরোয়ানা ছাড়া গ্রেফতার আর থানায় আটকে রাখা নিয়ে আপনি চিন্তিত, বুঝতে পারছি। আইন এখানে স্পষ্ট: গ্রেফতার হওয়া মানুষকে ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে হাজির করতে হয়।'
-          : 'You are worried about someone being arrested without a warrant and held at the police station. The law is clear here: an arrested person must be brought before a Magistrate within 24 hours.',
+          ? 'পরোয়ানা ছাড়া গ্রেফতার করে থানায় আটকে রাখার ঘটনা খুবই দুশ্চিন্তার। পুলিশ ম্যাজিস্ট্রেটের আদেশ ছাড়া কাউকে ২৪ ঘণ্টার বেশি আটকে রাখতে পারে না; ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে হাজির করার বাধ্যবাধকতা রয়েছে এবং তখন আইনজীবীর মাধ্যমে জামিন চাইতে বা বেআইনি আটকে হাইকোর্টে যেতে পারবেন।'
+          : 'Having someone arrested without a warrant and held at a police station is deeply worrying. Police must produce the person before a Magistrate within 24 hours and cannot hold them longer without a Magistrate’s order; you can then seek bail or go to the High Court if detained unlawfully.',
         additionalInfoNeeded: [],
       },
       plainLanguageExplanation: {

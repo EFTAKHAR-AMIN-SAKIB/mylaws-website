@@ -1,0 +1,980 @@
+{
+ "now": "2026-12-29T06:30:00.000Z",
+ "said": "আমার নাম রহিম। গতকাল মালিক ৫০,০০০ টাকা বেতন দেয়নি, ৩ মাস ধরে বাকি।",
+ "dates": [
+  {
+   "text": "গতকাল মালিক টাকা দেয়নি",
+   "said": "",
+   "out": "২৮ ডিসেম্বর, ২০২৬ মালিক টাকা দেয়নি"
+  },
+  {
+   "text": "আজ থানায় যাব",
+   "said": "",
+   "out": "২৯ ডিসেম্বর, ২০২৬ থানায় যাব"
+  },
+  {
+   "text": "গতকাল (২৮ ডিসেম্বর) হয়েছে",
+   "said": "",
+   "out": "গতকাল (২৮ ডিসেম্বর) হয়েছে"
+  },
+  {
+   "text": "ঘটনা 2026-12-05T14:20:00Z তারিখে",
+   "said": "",
+   "out": "ঘটনা ৫ ডিসেম্বর, ২০২৬, দুপুর ২:২০ তারিখে"
+  },
+  {
+   "text": "২০২৬-১২-০৫",
+   "said": "",
+   "out": "৫ ডিসেম্বর, ২০২৬"
+  },
+  {
+   "text": "5 ডিসেম্বর, 2025",
+   "said": "গত ৫ তারিখে",
+   "out": "5 ডিসেম্বর, ২০২৬"
+  },
+  {
+   "text": "5 ডিসেম্বর, 2025",
+   "said": "গত বছর হয়েছে",
+   "out": "5 ডিসেম্বর, 2025"
+  },
+  {
+   "text": "৩০ ডিসেম্বর, ২০২৫",
+   "said": "",
+   "out": "৩০ ডিসেম্বর, ২০২৫"
+  },
+  {
+   "text": "আজকের মজুরি",
+   "said": "",
+   "out": "আজকের মজুরি"
+  },
+  {
+   "text": "2026-13-40",
+   "said": "",
+   "out": "2026-13-40"
+  }
+ ],
+ "cleaned": [
+  {
+   "text": "**বলুন**\n\n\n\n## শিরোনাম\n* এক\n• দুই",
+   "out": "বলুন\nশিরোনাম\n- এক\n- দুই"
+  },
+  {
+   "text": "`কোড` __জোর__",
+   "out": "কোড জোর"
+  }
+ ],
+ "numbers": [
+  {
+   "text": "পঞ্চাশ হাজার টাকা",
+   "out": [
+    50,
+    50000
+   ]
+  },
+  {
+   "text": "৫০,০০০ টাকা ও (৩) উপধারা",
+   "out": [
+    50000
+   ]
+  },
+  {
+   "text": "two lakh taka",
+   "out": [
+    2,
+    200000
+   ]
+  },
+  {
+   "text": "১.৫ লক্ষ",
+   "out": [
+    1.5,
+    150000
+   ]
+  },
+  {
+   "text": "ছয় মাস, নব্বইটি দিন",
+   "out": [
+    6,
+    90
+   ]
+  },
+  {
+   "text": "ষোলো বছর",
+   "out": [
+    16
+   ]
+  }
+ ],
+ "urgent": [
+  {
+   "text": "আমি মরে যেতে চাই",
+   "out": "self_harm"
+  },
+  {
+   "text": "এখন আমাকে মারছে",
+   "out": "danger"
+  },
+  {
+   "text": "গত বছর মারধর করেছিল",
+   "out": null
+  },
+  {
+   "text": "more jete chai",
+   "out": "self_harm"
+  },
+  {
+   "text": "বেতন দেয় না",
+   "out": null
+  },
+  {
+   "text": "someone is breaking in right now",
+   "out": "danger"
+  },
+  {
+   "text": "বিষ খেয়ে ফেলব",
+   "out": "self_harm"
+  }
+ ],
+ "provisions": [
+  {
+   "id": "labour-123",
+   "category": "work",
+   "primaryCategory": "work",
+   "categories": [
+    "work"
+   ],
+   "applicableScope": "private_dispute",
+   "disambiguationGroup": "labour_private_vs_epz",
+   "actId": "act_labour_2006",
+   "act": {
+    "en": "Bangladesh Labour Act, 2006",
+    "bn": "বাংলাদেশ শ্রম আইন, ২০০৬"
+   },
+   "section": "Section 123",
+   "title": {
+    "bn": "মজুরি পরিশোধের সময় (মজুরিকাল শেষে ৭ কর্মদিবস; চাকরি শেষে ৩০ কর্মদিবস)",
+    "en": "When wages must be paid (7 working days after the wage period; 30 working days after the job ends)"
+   },
+   "quote": "১২৩। (১) কোন শ্রমিকের যে মজুরীকাল সমপর্কে তাহার মজুরী প্রদেয় হয় সেই কাল শেষ হওয়ার পরবর্তী সাত কর্মদিবসের মধ্যে তাহার মজুরী পরিশোধ করিতে হইবে। (২) যে ক্ষেত্রে কোন শ্রমিকের চাকুরী তাহার অবসর গ্রহণের কারণে অবসান হয়, অথবা মালিক কর্তৃক তাহার ছাটাই, ডিসচার্জ, অপসারণ, [শ্রমিক কর্তৃক চাকুরীর অবসান অথবা] অন্য কোন কারণে উহার অবসান করা হয় সে ক্ষেত্রে উক্ত শ্রমিককে প্রদেয় সকল মজুরী তাহার চাকুরী অবসানের তারিখ হইতে পরবর্তী [ত্রিশ] কর্মদিবসের মধ্যে পরিশোধ করিতে হইবে। (৩) সকল মজুরী কর্মদিবসে পরিশোধ করিতে হইবে।",
+   "sourceLanguage": "bn",
+   "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-952/section-29450.html",
+   "checkedOn": "2026-12-05",
+   "effectiveDate": "2006-01-01",
+   "legalStatus": "active",
+   "reviewStatus": "auto_checked",
+   "contentHash": "222802c9f0e5d751c2fe6d9c350939b4eb0166e90474bbd8daaecfa55e3fb64b",
+   "explanation": {
+    "bn": "মজুরিকাল শেষ হওয়ার পরবর্তী সাত কর্মদিবসের মধ্যে শ্রমিকের মজুরি পরিশোধ করতে হবে। অবসর, ছাঁটাই, ডিসচার্জ, অপসারণ, শ্রমিকের নিজের চাকরি ছাড়া বা অন্য যে কোনো কারণে চাকরি শেষ হলে, চাকরি অবসানের তারিখ থেকে পরবর্তী ত্রিশ কর্মদিবসের মধ্যে সকল প্রাপ্য মজুরি দিতে হবে। সকল মজুরি কর্মদিবসে পরিশোধ করতে হবে।",
+    "en": "Wages for a wage period must be paid within seven working days after that period ends. When the job ends, whether by retirement, retrenchment, discharge, removal, the worker resigning or any other reason, all wages due must be paid within thirty working days from the date the job ended. All wages must be paid on a working day."
+   },
+   "caution": {
+    "bn": "নির্দিষ্ট সময়ের মধ্যে মজুরি না দিলে কলকারখানা অধিদপ্তর বা শ্রম আদালতে অভিযোগ দায়ের করা যায়।",
+    "en": "Delay beyond statutory period allows workers to file a formal complaint to the DIFE Inspector or Labour Court."
+   },
+   "modelDigest": {
+    "coreRuleBn": "মজুরিকাল শেষ হওয়ার পরবর্তী ৭ কর্মদিবসের মধ্যে মজুরি দিতে হবে; চাকরি যে কারণেই শেষ হোক, অবসানের তারিখ থেকে ৩০ কর্মদিবসের মধ্যে সকল প্রাপ্য মজুরি দিতে হবে; মজুরি কর্মদিবসে দিতে হবে।",
+    "coreRuleEn": "Wages must be paid within 7 working days after the wage period ends; when the job ends for any reason, all wages due must be paid within 30 working days of the end date; wages are paid on a working day.",
+    "appliesWhen": "বেসরকারি প্রতিষ্ঠানে মজুরিকাল শেষে ৭ কর্মদিবস, বা চাকরি শেষ হওয়ার পর ৩০ কর্মদিবস পার হয়ে গেলে।",
+    "doesNotApplyWhen": "ইপিজেড কারখানা (সেখানে ইপিজেড শ্রম আইন ২০১৯) বা সরকারি কর্মচারীর বেতন (প্রশাসনিক ট্রাইব্যুনাল)।",
+    "forum": "DIFE হেল্পলাইন 16357 / শ্রম আদালত (Labour Court)"
+   },
+   "keywords": [
+    "unpaid wages",
+    "delayed salary",
+    "wage deadline",
+    "beton baki",
+    "বকেয়া বেতন",
+    "মজুরি পরিশোধের সময়",
+    "বেতন না দেওয়া",
+    "এ মাসের টাকা দেয়নি",
+    "মাসের টাকা দেয়নি",
+    "ম্যানেজার বকাঝকা টাকা দেয়নি"
+   ],
+   "versionNote": {
+    "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-952/section-29450.html; status: active.",
+    "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-952/section-29450.html; স্থিতি: active."
+   }
+  },
+  {
+   "id": "penal-379",
+   "category": "threats",
+   "primaryCategory": "threats",
+   "categories": [
+    "threats"
+   ],
+   "applicableScope": "criminal_offense",
+   "actId": "act_penal_code_1860",
+   "act": {
+    "en": "The Penal Code, 1860",
+    "bn": "দণ্ডবিধি, ১৮৬০"
+   },
+   "section": "Section 379",
+   "title": {
+    "bn": "চুরির অপরাধ ও শাস্তি (মোটরসাইকেল, বাইক, গাড়ি, মোবাইল বা মালামাল চুরি)",
+    "en": "Punishment for theft (Motorbike, vehicle, mobile phone, property)"
+   },
+   "quote": "379. Whoever commits theft shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both.",
+   "sourceLanguage": "en",
+   "sourceUrl": "https://bdlaws.minlaw.gov.bd/act-11/section-3235.html",
+   "checkedOn": "2026-11-01",
+   "effectiveDate": "1860-01-01",
+   "legalStatus": "active",
+   "reviewStatus": "auto_checked",
+   "contentHash": "091a7b80495621913fb471d1a8483fdfc0c25d588c1c1647c10a3920013f634f",
+   "explanation": {
+    "bn": "কারো সম্মতি ছাড়া কোনো অস্থাবর সম্পত্তি—যেমন মোটরসাইকেল/বাইক, গাড়ি, মোবাইল ফোন, টাকা বা প্রয়োজনীয় কাগজপত্র নিয়ে যাওয়া দণ্ডবিধির ৩৭৯ ধারায় চুরির অপরাধ, যাতে ৩ বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে।",
+    "en": "Section 379 penalizes theft of movable personal property, motorbikes, vehicles, mobile phones, national documents, or money with up to 3 years imprisonment or fine."
+   },
+   "caution": {
+    "bn": "বাইক বা গাড়ি চুরিতে বিআরটিএ রেজিস্ট্রেশন, ইঞ্জিন ও চেসিস নম্বর এবং মোবাইলের ক্ষেত্রে আইএমইআই নম্বর উল্লেখ করে দ্রুত থানায় জিডি বা এজাহার দায়ের করুন।",
+    "en": "For stolen motorbikes/vehicles, record BRTA registration, chassis, and engine numbers for immediate police checkpost alert. For phones, note IMEI to block the handset."
+   },
+   "modelDigest": {
+    "coreRuleBn": "কারো সম্মতি ছাড়া কোনো অস্থাবর সম্পত্তি—যেমন মোটরসাইকেল/বাইক, গাড়ি, মোবাইল ফোন, টাকা বা প্রয়োজনীয় কাগজপত্র নিয়ে যাওয়া দণ্ডবিধির ৩৭৯ ধারায় চুরির অপরাধ, যাতে ৩ বছর পর্যন্ত কারাদণ্ড বা অর্থদণ্ড হতে পারে।",
+    "coreRuleEn": "Section 379 penalizes theft of movable personal property, motorbikes, vehicles, mobile phones, national documents, or money with up to 3 years imprisonment or fine.",
+    "appliesWhen": "ব্যক্তিগত সম্পত্তি বা জিনিস (মোটরসাইকেল, মোবাইল, নগদ টাকা, মালামাল) মালিকের সম্মতি ছাড়া অসৎভাবে চুরি হলে।",
+    "forum": "থানা (এফআইআর — ৯৯৯) / জুডিসিয়াল ম্যাজিস্ট্রেট",
+    "doesNotApplyWhen": "ভয় দেখিয়ে বা অস্ত্রের মুখে ছিনতাই/দস্যুতা (ধারা ৩৮২/৩৯২) বা স্বেচ্ছায় দিয়ে প্রতারিত হওয়া (ধারা ৪০৬/৪২০)।"
+   },
+   "keywords": [
+    "theft",
+    "stolen",
+    "stolen bike",
+    "bike stolen",
+    "motorcycle stolen",
+    "motorbike stolen",
+    "car stolen",
+    "vehicle stolen",
+    "stolen phone",
+    "mobile stolen",
+    "phone stolen",
+    "stolen mobile",
+    "mobile theft",
+    "churi",
+    "cori",
+    "chori",
+    "curi",
+    "bike churi",
+    "bike cori",
+    "motorcycle churi",
+    "gari churi",
+    "gari cori",
+    "চুরি",
+    "বাইক চুরি",
+    "মোটরসাইকেল চুরি",
+    "গাড়ি চুরি",
+    "সাইকেল চুরি",
+    "মোবাইল চুরি",
+    "ফোন চুরি",
+    "দণ্ডবিধি ৩৭৯"
+   ],
+   "versionNote": {
+    "en": "Official text sourced from https://bdlaws.minlaw.gov.bd/act-11/section-3235.html; status: active.",
+    "bn": "সরকারি সূত্র: https://bdlaws.minlaw.gov.bd/act-11/section-3235.html; স্থিতি: active."
+   }
+  }
+ ],
+ "answers": [
+  {
+   "text": "ধারা ১২৩ অনুযায়ী ৭ কর্মদিবসের মধ্যে মজুরি দিতে হবে।",
+   "used": [
+    "labour-123"
+   ],
+   "unmatched": [],
+   "unsure": []
+  },
+  {
+   "text": "ধারা ৯৯৯ অনুযায়ী ৯৫ দিনের মধ্যে ৭৭,০০০ টাকা জরিমানা।",
+   "used": [],
+   "unmatched": [
+    "999"
+   ],
+   "unsure": [
+    "95 দিন",
+    "77000 টাকা"
+   ]
+  },
+  {
+   "text": "আপনার ৫০,০০০ টাকা বাকি আছে।",
+   "used": [],
+   "unmatched": [],
+   "unsure": []
+  },
+  {
+   "text": "সর্বোচ্চ ৫০,০০০ টাকা জরিমানা হতে পারে।",
+   "used": [],
+   "unmatched": [],
+   "unsure": []
+  },
+  {
+   "text": "আমি ধারা ৯৯৯ পাইনি।",
+   "used": [],
+   "unmatched": [],
+   "unsure": []
+  },
+  {
+   "text": "১৬৬৯৯ নম্বরে ফোন করুন, বা ০১৭১২৩৪৫৬৭৮ নম্বরে।",
+   "used": [],
+   "unmatched": [],
+   "unsure": [
+    "01712345678"
+   ]
+  },
+  {
+   "text": "৯০ দিনের মধ্যে করলে ফি কম লাগে।",
+   "used": [],
+   "unmatched": [],
+   "unsure": [
+    "90 দিন",
+    "৯০ দিনের মধ্যে করলে ফি কম লাগে।"
+   ]
+  },
+  {
+   "text": "বাংলাদেশ শ্রম আইন অনুযায়ী আপনি বেতন পাবেন।",
+   "used": [
+    "labour-123"
+   ],
+   "unmatched": [],
+   "unsure": []
+  },
+  {
+   "text": "Section 379 of the Penal Code covers theft, up to three years.",
+   "used": [
+    "penal-379"
+   ],
+   "unmatched": [],
+   "unsure": []
+  },
+  {
+   "text": "বিকাশের ১৬২৪৭ নম্বরে জানান।",
+   "used": [],
+   "unmatched": [],
+   "unsure": []
+  }
+ ],
+ "story": [
+  {
+   "do": "update",
+   "args": {
+    "title": "  বকেয়া   বেতন ",
+    "facts": [
+     {
+      "label": "নাম",
+      "value": "রহিম"
+     },
+     {
+      "label": "কবে",
+      "value": "গতকাল"
+     },
+     {
+      "label": "",
+      "value": "x"
+     },
+     "bad"
+    ],
+    "papers": [
+     {
+      "name": "নিয়োগপত্র",
+      "have": true
+     },
+     {
+      "name": "পে-স্লিপ",
+      "have": false
+     }
+    ],
+    "dates": [
+     {
+      "what": "বেতনের তারিখ",
+      "when": "2026-12-10"
+     }
+    ],
+    "law_ids": [
+     "labour-123",
+     "made-up"
+    ],
+    "next_steps": [
+     "DIFE-তে অভিযোগ",
+     "কাগজ গোছান"
+    ],
+    "quick_replies": [
+     "কী কী কাগজ লাগবে?",
+     "আমার ঠিকানা ঢাকা",
+     "৩ মাস বাকি",
+     "৭ মাস বাকি"
+    ]
+   },
+   "out": {
+    "title": "বকেয়া বেতন",
+    "facts": [
+     {
+      "label": "নাম",
+      "value": "রহিম"
+     },
+     {
+      "label": "কবে",
+      "value": "২৮ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "papers": [
+     {
+      "name": "নিয়োগপত্র",
+      "have": true
+     },
+     {
+      "name": "পে-স্লিপ",
+      "have": false
+     }
+    ],
+    "dates": [
+     {
+      "what": "বেতনের তারিখ",
+      "when": "১০ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "law_ids": [
+     "labour-123"
+    ],
+    "next_steps": [
+     {
+      "step": "DIFE-তে অভিযোগ",
+      "done": false
+     },
+     {
+      "step": "কাগজ গোছান",
+      "done": false
+     }
+    ],
+    "asks": [
+     "কী কী কাগজ লাগবে?",
+     "৩ মাস বাকি"
+    ]
+   }
+  },
+  {
+   "do": "correct",
+   "a": "নাম",
+   "b": "করিম",
+   "out": {
+    "title": "বকেয়া বেতন",
+    "facts": [
+     {
+      "label": "নাম",
+      "value": "করিম"
+     },
+     {
+      "label": "কবে",
+      "value": "২৮ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "papers": [
+     {
+      "name": "নিয়োগপত্র",
+      "have": true
+     },
+     {
+      "name": "পে-স্লিপ",
+      "have": false
+     }
+    ],
+    "dates": [
+     {
+      "what": "বেতনের তারিখ",
+      "when": "১০ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "law_ids": [
+     "labour-123"
+    ],
+    "next_steps": [
+     {
+      "step": "DIFE-তে অভিযোগ",
+      "done": false
+     },
+     {
+      "step": "কাগজ গোছান",
+      "done": false
+     }
+    ],
+    "asks": [
+     "কী কী কাগজ লাগবে?",
+     "৩ মাস বাকি"
+    ]
+   }
+  },
+  {
+   "do": "update",
+   "args": {
+    "facts": [
+     {
+      "label": " নাম।",
+      "value": "রহিম"
+     }
+    ],
+    "papers": [
+     {
+      "name": "পে-স্লিপ",
+      "have": true
+     }
+    ]
+   },
+   "out": {
+    "title": "বকেয়া বেতন",
+    "facts": [
+     {
+      "label": "নাম",
+      "value": "করিম"
+     },
+     {
+      "label": "কবে",
+      "value": "২৮ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "papers": [
+     {
+      "name": "নিয়োগপত্র",
+      "have": true
+     },
+     {
+      "name": "পে-স্লিপ",
+      "have": true
+     }
+    ],
+    "dates": [
+     {
+      "what": "বেতনের তারিখ",
+      "when": "১০ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "law_ids": [
+     "labour-123"
+    ],
+    "next_steps": [
+     {
+      "step": "DIFE-তে অভিযোগ",
+      "done": false
+     },
+     {
+      "step": "কাগজ গোছান",
+      "done": false
+     }
+    ],
+    "asks": []
+   }
+  },
+  {
+   "do": "paper",
+   "a": "নিয়োগপত্র",
+   "out": {
+    "title": "বকেয়া বেতন",
+    "facts": [
+     {
+      "label": "নাম",
+      "value": "করিম"
+     },
+     {
+      "label": "কবে",
+      "value": "২৮ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "papers": [
+     {
+      "name": "নিয়োগপত্র",
+      "have": false
+     },
+     {
+      "name": "পে-স্লিপ",
+      "have": true
+     }
+    ],
+    "dates": [
+     {
+      "what": "বেতনের তারিখ",
+      "when": "১০ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "law_ids": [
+     "labour-123"
+    ],
+    "next_steps": [
+     {
+      "step": "DIFE-তে অভিযোগ",
+      "done": false
+     },
+     {
+      "step": "কাগজ গোছান",
+      "done": false
+     }
+    ],
+    "asks": []
+   }
+  },
+  {
+   "do": "update",
+   "args": {
+    "papers": [
+     {
+      "name": "নিয়োগপত্র",
+      "have": true
+     }
+    ],
+    "quick_replies": [
+     "আমার নাম কী লিখব?"
+    ]
+   },
+   "out": {
+    "title": "বকেয়া বেতন",
+    "facts": [
+     {
+      "label": "নাম",
+      "value": "করিম"
+     },
+     {
+      "label": "কবে",
+      "value": "২৮ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "papers": [
+     {
+      "name": "নিয়োগপত্র",
+      "have": false
+     },
+     {
+      "name": "পে-স্লিপ",
+      "have": true
+     }
+    ],
+    "dates": [
+     {
+      "what": "বেতনের তারিখ",
+      "when": "১০ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "law_ids": [
+     "labour-123"
+    ],
+    "next_steps": [
+     {
+      "step": "DIFE-তে অভিযোগ",
+      "done": false
+     },
+     {
+      "step": "কাগজ গোছান",
+      "done": false
+     }
+    ],
+    "asks": [
+     "আমার নাম কী লিখব?"
+    ]
+   }
+  },
+  {
+   "do": "remove",
+   "a": "কবে",
+   "out": {
+    "title": "বকেয়া বেতন",
+    "facts": [
+     {
+      "label": "নাম",
+      "value": "করিম"
+     }
+    ],
+    "papers": [
+     {
+      "name": "নিয়োগপত্র",
+      "have": false
+     },
+     {
+      "name": "পে-স্লিপ",
+      "have": true
+     }
+    ],
+    "dates": [
+     {
+      "what": "বেতনের তারিখ",
+      "when": "১০ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "law_ids": [
+     "labour-123"
+    ],
+    "next_steps": [
+     {
+      "step": "DIFE-তে অভিযোগ",
+      "done": false
+     },
+     {
+      "step": "কাগজ গোছান",
+      "done": false
+     }
+    ],
+    "asks": [
+     "আমার নাম কী লিখব?"
+    ]
+   }
+  },
+  {
+   "do": "update",
+   "args": {
+    "facts": [
+     {
+      "label": "কবে",
+      "value": "আজ"
+     },
+     {
+      "label": "বাকি",
+      "value": "৩ মাস"
+     }
+    ]
+   },
+   "out": {
+    "title": "বকেয়া বেতন",
+    "facts": [
+     {
+      "label": "নাম",
+      "value": "করিম"
+     },
+     {
+      "label": "বাকি",
+      "value": "৩ মাস"
+     }
+    ],
+    "papers": [
+     {
+      "name": "নিয়োগপত্র",
+      "have": false
+     },
+     {
+      "name": "পে-স্লিপ",
+      "have": true
+     }
+    ],
+    "dates": [
+     {
+      "what": "বেতনের তারিখ",
+      "when": "১০ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "law_ids": [
+     "labour-123"
+    ],
+    "next_steps": [
+     {
+      "step": "DIFE-তে অভিযোগ",
+      "done": false
+     },
+     {
+      "step": "কাগজ গোছান",
+      "done": false
+     }
+    ],
+    "asks": []
+   }
+  },
+  {
+   "do": "guide",
+   "guide": {
+    "id": "g1",
+    "title": "নামজারি",
+    "papers": [
+     "দলিলের কপি",
+     "খতিয়ান"
+    ],
+    "fees": [
+     {
+      "for": "মোট",
+      "taka": 1170
+     }
+    ],
+    "limit": "২৮ কর্মদিবস",
+    "online": null,
+    "checked": "2026-12-01"
+   },
+   "out": {
+    "title": "বকেয়া বেতন",
+    "facts": [
+     {
+      "label": "নাম",
+      "value": "করিম"
+     },
+     {
+      "label": "বাকি",
+      "value": "৩ মাস"
+     }
+    ],
+    "papers": [
+     {
+      "name": "নিয়োগপত্র",
+      "have": false
+     },
+     {
+      "name": "পে-স্লিপ",
+      "have": true
+     },
+     {
+      "name": "দলিলের কপি",
+      "have": false
+     },
+     {
+      "name": "খতিয়ান",
+      "have": false
+     }
+    ],
+    "dates": [
+     {
+      "what": "বেতনের তারিখ",
+      "when": "১০ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "law_ids": [
+     "labour-123"
+    ],
+    "next_steps": [
+     {
+      "step": "DIFE-তে অভিযোগ",
+      "done": false
+     },
+     {
+      "step": "কাগজ গোছান",
+      "done": false
+     }
+    ],
+    "guide": {
+     "title": "নামজারি",
+     "fees": [
+      {
+       "for": "মোট",
+       "taka": 1170
+      }
+     ],
+     "time_limit": "২৮ কর্মদিবস"
+    },
+    "asks": []
+   }
+  },
+  {
+   "do": "step",
+   "a": "কাগজ গোছান",
+   "out": {
+    "title": "বকেয়া বেতন",
+    "facts": [
+     {
+      "label": "নাম",
+      "value": "করিম"
+     },
+     {
+      "label": "বাকি",
+      "value": "৩ মাস"
+     }
+    ],
+    "papers": [
+     {
+      "name": "নিয়োগপত্র",
+      "have": false
+     },
+     {
+      "name": "পে-স্লিপ",
+      "have": true
+     },
+     {
+      "name": "দলিলের কপি",
+      "have": false
+     },
+     {
+      "name": "খতিয়ান",
+      "have": false
+     }
+    ],
+    "dates": [
+     {
+      "what": "বেতনের তারিখ",
+      "when": "১০ ডিসেম্বর, ২০২৬"
+     }
+    ],
+    "law_ids": [
+     "labour-123"
+    ],
+    "next_steps": [
+     {
+      "step": "DIFE-তে অভিযোগ",
+      "done": false
+     },
+     {
+      "step": "কাগজ গোছান",
+      "done": true
+     }
+    ],
+    "guide": {
+     "title": "নামজারি",
+     "fees": [
+      {
+       "for": "মোট",
+       "taka": 1170
+      }
+     ],
+     "time_limit": "২৮ কর্মদিবস"
+    },
+    "asks": []
+   }
+  }
+ ],
+ "applications": [
+  {
+   "type": "dife",
+   "values": [
+    {
+     "key": "name",
+     "value": "রহিম"
+    },
+    {
+     "key": "nope",
+     "value": "x"
+    }
+   ],
+   "out": {
+    "values": {
+     "recipient": "উপমহাপরিদর্শক, কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর (DIFE), [জেলা / আঞ্চলিক কার্যালয়]",
+     "applicationDate": "২৯ ডিসেম্বর, ২০২৬",
+     "name": "রহিম"
+    },
+    "missing": [
+     "contact",
+     "address",
+     "role",
+     "employmentStatus",
+     "place",
+     "period",
+     "amount",
+     "chronology"
+    ]
+   }
+  },
+  {
+   "type": "gd",
+   "values": [
+    {
+     "key": "name",
+     "value": " করিম "
+    },
+    {
+     "key": "date",
+     "value": "গতকাল"
+    }
+   ],
+   "out": {
+    "values": {
+     "recipient": "ভারপ্রাপ্ত কর্মকর্তা (OC), [থানার নাম] থানা, [জেলা / মেট্রোপলিটন পুলিশ]",
+     "applicationDate": "২৯ ডিসেম্বর, ২০২৬",
+     "name": "করিম",
+     "date": "২৮ ডিসেম্বর, ২০২৬"
+    },
+    "missing": [
+     "fatherOrHusbandName",
+     "contact",
+     "address",
+     "place",
+     "chronology"
+    ]
+   }
+  }
+ ]
+}

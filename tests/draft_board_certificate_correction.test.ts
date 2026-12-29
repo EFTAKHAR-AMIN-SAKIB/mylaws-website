@@ -101,7 +101,8 @@ describe('board_certificate_correction draft (web)', () => {
       x.startsWith('বিষ')
     )!;
     expect(nfc(subject)).toContain('ধারা ১৮ ও ৩৯');
-    expect(dart).toContain(nfc(subject));
+    // The papers named in brackets are the person's choice, so only the fixed part is compared.
+    expect(dart).toContain(nfc(subject.split('(')[0]));
     expect(dart).toContain(nfc(getDefaultRecipient(TYPE)));
   });
 

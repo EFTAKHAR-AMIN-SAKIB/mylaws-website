@@ -40,9 +40,9 @@ const nfcRe = (parts: string[], flags = 'iu') => new RegExp(parts.map((p) => p.n
  * Such a message is a follow-up however few words it has, so the topic-shift guard leaves it alone.
  */
 const LEADING_CONTINUATION = nfcRe([
-  '^(?:and|but|so|then|what\\s+if|if|ok|okay|ar|aar|tahole|tahle|jodi|kintu)\\b',
+  '^(?:and|but|so|then|what\\s+if|if|ok|okay|accha|acha|ar|aar|tahole|tahle|jodi|kintu)\\b',
   '^(?:it|he|she|they|him|her|this|that|uni|se|o)\\b',
-  '^(?:আর|যদি|তাহলে|কিন্তু|তো|এখন|ওটা|এটা|সেটা|উনি|সে|ও)',
+  '^(?:আচ্ছা|আর|যদি|তাহলে|কিন্তু|তো|এখন|ওটা|এটা|সেটা|উনি|সে|ও)',
 ]);
 /** A pronoun pointing back ("what about that?"). Only decisive in a short message: a long one names its own subject. */
 const POINTING_BACK = nfcRe([

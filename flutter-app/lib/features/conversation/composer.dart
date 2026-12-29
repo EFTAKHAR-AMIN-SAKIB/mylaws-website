@@ -14,6 +14,15 @@ class Composer extends StatefulWidget {
   final VoidCallback? onNewChat;
   final ValueChanged<String>? onChanged;
 
+  /// The agent has its own words here, and a shorter limit.
+  final String? hintText;
+  final String? newChatLabel;
+  final int maxLength;
+
+  /// With nothing written, the button on the right starts a spoken talk instead of sending.
+  final VoidCallback? onVoice;
+  final String? voiceLabel;
+
   const Composer({
     super.key,
     required this.controller,
@@ -24,6 +33,11 @@ class Composer extends StatefulWidget {
     required this.onStop,
     this.onNewChat,
     this.onChanged,
+    this.hintText,
+    this.newChatLabel,
+    this.maxLength = 3000,
+    this.onVoice,
+    this.voiceLabel,
   });
 
   @override
@@ -31,7 +45,7 @@ class Composer extends StatefulWidget {
 }
 
 class _ComposerState extends State<Composer> {
-  static const int maxChars = 3000;
+  int get maxChars => widget.maxLength;
   final FocusNode _focusNode = FocusNode();
   bool _isFocused = false;
 
@@ -81,7 +95,7 @@ class _ComposerState extends State<Composer> {
     final hasQuota = widget.quota == null || !widget.quota!.isExhausted;
     final canSend =
         text.trim().isNotEmpty && !widget.isWorking && text.length <= maxChars;
-    final showCounter = text.length > 2500;
+    final showCounter = text.length > maxChars - 500;
 
     final warmSurface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
     // The app's gold accent (as on the drafts and law-pack cards), used for the focus ring and glow.
@@ -153,9 +167,10 @@ class _ComposerState extends State<Composer> {
                 // Left Option: Start New Chat Button (Iconic speech bubble for conversation)
                 if (widget.onNewChat != null) ...[
                   Tooltip(
-                    message: widget.isBangla
-                        ? 'নতুন আলোচনা / New Chat'
-                        : 'Start New Chat',
+                    message: widget.newChatLabel ??
+                        (widget.isBangla
+                            ? 'নতুন আলোচনা / New Chat'
+                            : 'Start New Chat'),
                     child: InkWell(
                       onTap: widget.isWorking
                           ? null
@@ -228,9 +243,10 @@ class _ComposerState extends State<Composer> {
                             ? (widget.isBangla
                                 ? 'আজকের অনলাইন প্রশ্ন শেষ। এখন অফলাইন আইন ভাণ্ডার থেকে উত্তর পাবেন।'
                                 : "Today's online questions are used. Answers now come from the offline law pack.")
-                            : (widget.isBangla
-                                ? 'কী সাহায্য চান? এখানে লিখুন...'
-                                : 'Type or describe your situation...'),
+                            : widget.hintText ??
+                                (widget.isBangla
+                                    ? 'কী সাহায্য চান? এখানে লিখুন...'
+                                    : 'Type or describe your situation...'),
                         hintStyle: TextStyle(
                           fontFamily: 'Hind',
                           fontFamilyFallback: AppTheme.fontFallbacks,
@@ -261,10 +277,12 @@ class _ComposerState extends State<Composer> {
                 if (widget.isWorking)
                   IconButton.filled(
                     style: IconButton.styleFrom(
+                      // The same ink as Send: stopping is ordinary, and red is kept for real danger.
                       backgroundColor: isDark
-                          ? const Color(0xFF991B1B)
-                          : const Color(0xFFDC2626),
-                      foregroundColor: Colors.white,
+                          ? const Color(0xFFF1EDE1)
+                          : const Color(0xFF1E1A17),
+                      foregroundColor:
+                          isDark ? const Color(0xFF141210) : Colors.white,
                       minimumSize: const Size(42, 42),
                       padding: EdgeInsets.zero,
                     ),
@@ -274,6 +292,22 @@ class _ComposerState extends State<Composer> {
                       widget.onStop();
                     },
                     icon: const Icon(Icons.stop_rounded, size: 22),
+                  )
+                else if (widget.onVoice != null && text.trim().isEmpty)
+                  IconButton(
+                    key: const Key('composer_voice'),
+                    style: IconButton.styleFrom(
+                      backgroundColor: gold.withValues(alpha: isDark ? 0.18 : 0.12),
+                      foregroundColor: gold,
+                      minimumSize: const Size(48, 48),
+                      padding: EdgeInsets.zero,
+                    ),
+                    tooltip: widget.voiceLabel,
+                    onPressed: () {
+                      HapticFeedback.lightImpact();
+                      widget.onVoice?.call();
+                    },
+                    icon: const Icon(Icons.mic_rounded, size: 23),
                   )
                 else
                   // Grows a little into place when there is something to send.

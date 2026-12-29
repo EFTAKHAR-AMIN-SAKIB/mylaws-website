@@ -53,6 +53,15 @@ export function goldenCases(catalog) {
   // Edge cases of the language itself.
   cases.push({ template: 'cheque_dishonour', values: { amount: '৫০০০ টাকা', name: '  রহিম  ', chequeDetails: 'পুরনো আইডি', bankMemoDate: '১ মার্চ' } });
   cases.push({ template: 'gd', values: { date: 'গত ৫ মে', name: '[আবেদনকারীর নাম লিখুন]', contact: '' } });
+  cases.push({ template: 'possession_recovery', values: { date: 'গত ৫ মে' } });
+  // GD v3.2.0: every category with optional fields empty vs filled.
+  cases.push({ template: 'gd', values: { gdKind: 'lost_mobile', name: 'রহিম উদ্দিন', fatherOrHusbandName: 'করিম উদ্দিন', contact: '01712345678', address: 'মিরপুর-১০, ঢাকা', phoneBrandModel: 'Samsung Galaxy A54', phoneImei1: '356938035643809', place: 'মিরপুর-১০ গোলচত্বর', date: '১৫ অক্টোবর ২০২৬', chronology: 'ফোনটি অসাবধানতাবশত হারিয়ে যায়।', recipient: 'ভারপ্রাপ্ত কর্মকর্তা (OC), মিরপুর থানা, ঢাকা', applicationDate: '১৬ অক্টোবর ২০২৬' } });
+  cases.push({ template: 'gd', values: { gdKind: 'lost_mobile', name: 'রহিম উদ্দিন', fatherOrHusbandName: 'করিম উদ্দিন', motherName: 'আমেনা বেগম', nidNumber: '1234567890', contact: '01712345678', address: 'মিরপুর-১০, ঢাকা', permanentAddress: 'সাভার, ঢাকা', phoneBrandModel: 'Samsung Galaxy A54', phoneImei1: '356938035643809', phoneImei2: '356938035643817', phoneColor: 'কালো', phoneSim: '01712345678 (গ্রামীণফোন)', place: 'মিরপুর-১০ গোলচত্বর', date: '১৫ অক্টোবর ২০২৬', incidentTime: 'বিকাল ৪:৩০ ঘটিকা', chronology: 'ফোনটি অসাবধানতাবশত হারিয়ে যায়।', recipient: 'ভারপ্রাপ্ত কর্মকর্তা (OC), মিরপুর থানা, ঢাকা', applicationDate: '১৬ অক্টোবর ২০২৬' } });
+  cases.push({ template: 'gd', values: { gdKind: 'lost_document', lostDocType: 'nid', lostDocNumber: '1234567890', lostDocIssuer: 'বাংলাদেশ নির্বাচন কমিশন' } });
+  cases.push({ template: 'gd', values: { gdKind: 'missing_person', missingPersonName: 'রফিক (ভাই)', missingPersonDesc: 'বয়স ২৫ বছর, উচ্চতা ৫ ফুট ৬ ইঞ্চি', missingClothes: 'নীল শার্ট ও কালো প্যান্ট', missingPhone: '01812345678' } });
+  cases.push({ template: 'gd', values: { gdKind: 'found', foundItem: 'একটি কালো মানিব্যাগ ও এনআইডি কার্ড' } });
+  cases.push({ template: 'gd', values: { gdKind: 'threat', respondent: 'অজ্ঞাতনামা', threatChannel: '01900000000' } });
+  cases.push({ template: 'gd', values: { gdKind: 'other' } });
   cases.push({ template: 'dife', values: { amount: '1,000 Tk', applicationDate: '2026-12-19' } });
   cases.push({ template: 'bail_petition', values: { date: '১ জুন', arrestDate: '' } });
   return cases;

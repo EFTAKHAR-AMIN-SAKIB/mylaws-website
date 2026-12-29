@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Anek_Bangla, Cinzel, Hind_Siliguri, Inter, Noto_Sans_Bengali, Noto_Serif_Bengali } from 'next/font/google';
+import { Anek_Bangla, Cinzel, Hind_Siliguri, Inter, Lora, Noto_Sans_Bengali, Noto_Serif_Bengali } from 'next/font/google';
 import React, { Suspense } from 'react';
 import './globals.css';
 import { SITE_URL } from '@/lib/siteUrl';
 import { AppProvider } from '@/components/AppContext';
 import { AuthProvider } from '@/components/AuthContext';
 import { AuthModal } from '@/components/AuthModal';
-import { FloatingAgent } from '@/components/FloatingAgent';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NavigationProgressBar } from '@/components/NavigationProgressBar';
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
@@ -22,13 +21,14 @@ const cinzel = Cinzel({ subsets: ['latin'], variable: '--font-cinzel', display: 
 const notoSansBn = Noto_Sans_Bengali({ subsets: ['bengali', 'latin'], variable: '--font-bn-sans', display: 'swap' });
 const notoSerifBn = Noto_Serif_Bengali({ subsets: ['bengali', 'latin'], variable: '--font-bn-serif', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', preload: false });
+const lora = Lora({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--font-lora', display: 'swap', preload: false });
 
 // No maximum-scale or user-scalable=no: people must be able to zoom (WCAG 1.4.4).
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#F1EDE1',
+  themeColor: '#FFFFFF',
 };
 
 export const metadata: Metadata = {
@@ -65,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="bn" suppressHydrationWarning className={`${anek.variable} ${hind.variable} ${cinzel.variable} ${inter.variable} ${notoSansBn.variable} ${notoSerifBn.variable}`}>
+    <html lang="bn" suppressHydrationWarning className={`${anek.variable} ${hind.variable} ${cinzel.variable} ${inter.variable} ${notoSansBn.variable} ${notoSerifBn.variable} ${lora.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
       </head>
@@ -84,7 +84,6 @@ export default function RootLayout({
             </div>
 
             <AuthModal />
-            <FloatingAgent />
             <MobileBottomNav />
             <ServiceWorkerRegister />
           </AuthProvider>

@@ -123,6 +123,9 @@ void main() {
       'what are your rights if the police arrest you',
       'আমার জমি দখল করেছে, আপনি কী করতে পারেন?',
       'হাই, আমার বেতন দিচ্ছে না',
+      'কেমন আছেন আমার স্বামী আমাকে মারে',
+      'আমার স্বামী আমাকে মারে, আপনি কী করতে পারেন?',
+      'amar shami amake mare apni ki korte paren',
     ]) {
       expect(OfflineLegalInferenceEngine.isSmallTalk(q), false, reason: q);
     }

@@ -1465,6 +1465,654 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep editing'**
   String get draftDiscardCancel;
+
+  /// No description provided for @modeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How you want help'**
+  String get modeLabel;
+
+  /// No description provided for @modeChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get modeChat;
+
+  /// No description provided for @modeAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent'**
+  String get modeAgent;
+
+  /// No description provided for @agentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me what happened'**
+  String get agentTitle;
+
+  /// No description provided for @agentIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Say it in your own words. I find the law and put your papers and application in order.'**
+  String get agentIntro;
+
+  /// No description provided for @agentCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'The agent is not a lawyer and can be wrong. Never say an NID number, PIN or password.'**
+  String get agentCaution;
+
+  /// No description provided for @agentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or write it here'**
+  String get agentHint;
+
+  /// No description provided for @agentHintNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Write, or press the mic and talk'**
+  String get agentHintNext;
+
+  /// No description provided for @agentNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get agentNew;
+
+  /// No description provided for @agentSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to use the agent'**
+  String get agentSignInTitle;
+
+  /// No description provided for @agentSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Without signing in you can still ask in Chat, even with no internet.'**
+  String get agentSignInBody;
+
+  /// No description provided for @agentSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get agentSignIn;
+
+  /// No description provided for @agentUseChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Chat'**
+  String get agentUseChat;
+
+  /// No description provided for @agentRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get agentRetry;
+
+  /// No description provided for @agentClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get agentClose;
+
+  /// No description provided for @workSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the law'**
+  String get workSearching;
+
+  /// No description provided for @workFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections found: {count}'**
+  String workFound(String count);
+
+  /// No description provided for @workNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching section found'**
+  String get workNotFound;
+
+  /// No description provided for @workSearchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The law search did not work'**
+  String get workSearchFailed;
+
+  /// No description provided for @workThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking'**
+  String get workThinking;
+
+  /// No description provided for @workReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the sections and writing'**
+  String get workReading;
+
+  /// No description provided for @workFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked what the application needs'**
+  String get workFields;
+
+  /// No description provided for @workApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Application prepared: {name}'**
+  String workApplication(String name);
+
+  /// No description provided for @workRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking against the sources and writing again'**
+  String get workRecheck;
+
+  /// No description provided for @workRechecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked against the sources and written again'**
+  String get workRechecked;
+
+  /// No description provided for @workFolded.
+  ///
+  /// In en, this message translates to:
+  /// **'Written from the law. Sections read: {count}'**
+  String workFolded(String count);
+
+  /// No description provided for @workFoldedPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'What I did'**
+  String get workFoldedPlain;
+
+  /// No description provided for @workMoreLaws.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String workMoreLaws(String count);
+
+  /// No description provided for @agentBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on'**
+  String get agentBasis;
+
+  /// No description provided for @agentDoubt.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not match these in our law library. Check them before you use them:'**
+  String get agentDoubt;
+
+  /// No description provided for @agentUrgentDanger.
+  ///
+  /// In en, this message translates to:
+  /// **'If you or anyone else is in danger right now, call 999. Move to a safe place if you can.'**
+  String get agentUrgentDanger;
+
+  /// No description provided for @agentUrgentSelfHarm.
+  ///
+  /// In en, this message translates to:
+  /// **'I am really sorry you are going through this. If you are thinking of harming yourself, call 999 now, or ask someone you trust to stay with you. You are not alone.'**
+  String get agentUrgentSelfHarm;
+
+  /// No description provided for @agentCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {number}'**
+  String agentCall(String number);
+
+  /// No description provided for @agentProblemStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped.'**
+  String get agentProblemStopped;
+
+  /// No description provided for @agentProblemOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the server. Check that you are online and try again. Chat also answers offline.'**
+  String get agentProblemOffline;
+
+  /// No description provided for @agentProblemLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached today’s limit for the agent. Come back tomorrow, or ask in Chat now.'**
+  String get agentProblemLimit;
+
+  /// No description provided for @agentProblemBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries in a short time. Try again in a minute.'**
+  String get agentProblemBusy;
+
+  /// No description provided for @agentProblemSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in has expired. Please sign in again.'**
+  String get agentProblemSession;
+
+  /// No description provided for @agentProblemOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The agent is not switched on now. You can ask in Chat.'**
+  String get agentProblemOff;
+
+  /// No description provided for @agentProblemNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not come through. Try again in a moment.'**
+  String get agentProblemNoAnswer;
+
+  /// No description provided for @caseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Case file'**
+  String get caseFile;
+
+  /// No description provided for @caseWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing in the file'**
+  String get caseWriting;
+
+  /// No description provided for @caseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Items written: {count}'**
+  String caseCount(String count);
+
+  /// No description provided for @caseMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Details still needed: {count}'**
+  String caseMissing(String count);
+
+  /// No description provided for @caseReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The application is ready to read'**
+  String get caseReady;
+
+  /// No description provided for @stageStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story'**
+  String get stageStory;
+
+  /// No description provided for @stageLaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Law'**
+  String get stageLaw;
+
+  /// No description provided for @stagePapers.
+  ///
+  /// In en, this message translates to:
+  /// **'Papers'**
+  String get stagePapers;
+
+  /// No description provided for @stageApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Application'**
+  String get stageApplication;
+
+  /// No description provided for @stageDone.
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get stageDone;
+
+  /// No description provided for @caseSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do next'**
+  String get caseSteps;
+
+  /// No description provided for @caseOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'The official way: {title}'**
+  String caseOfficial(String title);
+
+  /// No description provided for @caseFeeFree.
+  ///
+  /// In en, this message translates to:
+  /// **'free'**
+  String get caseFeeFree;
+
+  /// No description provided for @caseFeeTaka.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} taka'**
+  String caseFeeTaka(String amount);
+
+  /// No description provided for @caseChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked on {date}. Ask the office before you apply.'**
+  String caseChecked(String date);
+
+  /// No description provided for @caseDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get caseDates;
+
+  /// No description provided for @casePapers.
+  ///
+  /// In en, this message translates to:
+  /// **'Papers'**
+  String get casePapers;
+
+  /// No description provided for @casePapersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the ones you have.'**
+  String get casePapersHint;
+
+  /// No description provided for @casePaperHave.
+  ///
+  /// In en, this message translates to:
+  /// **'have it'**
+  String get casePaperHave;
+
+  /// No description provided for @casePaperNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'still needed'**
+  String get casePaperNeed;
+
+  /// No description provided for @caseFacts.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get caseFacts;
+
+  /// No description provided for @caseFactsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a line to correct it.'**
+  String get caseFactsHint;
+
+  /// No description provided for @caseLaws.
+  ///
+  /// In en, this message translates to:
+  /// **'Laws that apply'**
+  String get caseLaws;
+
+  /// No description provided for @caseSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get caseSave;
+
+  /// No description provided for @caseRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get caseRemove;
+
+  /// No description provided for @caseCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get caseCopy;
+
+  /// No description provided for @caseCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get caseCopied;
+
+  /// No description provided for @caseDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get caseDelete;
+
+  /// No description provided for @caseDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the talk and the case file?'**
+  String get caseDeleteTitle;
+
+  /// No description provided for @caseDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get caseDeleteBody;
+
+  /// No description provided for @caseKept.
+  ///
+  /// In en, this message translates to:
+  /// **'This talk and file stay only while the app is open. Copy them if you need them later.'**
+  String get caseKept;
+
+  /// No description provided for @caseCopyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared in a talk with the MyLaws agent. Check every detail before you use it.'**
+  String get caseCopyNote;
+
+  /// No description provided for @applicationProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{filled} of {total} details filled in'**
+  String applicationProgress(String filled, String total);
+
+  /// No description provided for @applicationFull.
+  ///
+  /// In en, this message translates to:
+  /// **'All details are in. Read and check it before you submit it.'**
+  String get applicationFull;
+
+  /// No description provided for @applicationPut.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get applicationPut;
+
+  /// No description provided for @applicationNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the next one'**
+  String get applicationNext;
+
+  /// No description provided for @applicationPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'What you write here stays on this phone.'**
+  String get applicationPrivate;
+
+  /// No description provided for @applicationOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open and read it'**
+  String get applicationOpen;
+
+  /// No description provided for @homeQuotaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today’s {limit} questions'**
+  String homeQuotaTitle(String limit);
+
+  /// No description provided for @agentTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk now'**
+  String get agentTalk;
+
+  /// No description provided for @agentPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do my words go?'**
+  String get agentPrivacy;
+
+  /// No description provided for @agentPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you speak, your words go to Google to make the answer. When you write, they go to our AI service. MyLaws does not keep a recording of your voice, and none is saved on this phone. The talk and the case file are gone when you close the app.'**
+  String get agentPrivacyBody;
+
+  /// No description provided for @voiceConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get voiceConnecting;
+
+  /// No description provided for @voiceListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening, go ahead'**
+  String get voiceListening;
+
+  /// No description provided for @voiceThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking'**
+  String get voiceThinking;
+
+  /// No description provided for @voiceSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the law'**
+  String get voiceSearching;
+
+  /// No description provided for @voiceSpeaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking. You can cut in'**
+  String get voiceSpeaking;
+
+  /// No description provided for @voiceQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'The mic is off'**
+  String get voiceQuiet;
+
+  /// No description provided for @voiceReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'The line dropped, connecting again'**
+  String get voiceReconnecting;
+
+  /// No description provided for @voiceSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'No sound is coming from the mic'**
+  String get voiceSilent;
+
+  /// No description provided for @voiceUnheard.
+  ///
+  /// In en, this message translates to:
+  /// **'I did not catch that, please say it again'**
+  String get voiceUnheard;
+
+  /// No description provided for @voiceWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get voiceWrite;
+
+  /// No description provided for @voiceMicOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn mic off'**
+  String get voiceMicOff;
+
+  /// No description provided for @voiceMicOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn mic on'**
+  String get voiceMicOn;
+
+  /// No description provided for @voiceEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get voiceEnd;
+
+  /// No description provided for @voiceHush.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the agent speaking'**
+  String get voiceHush;
+
+  /// No description provided for @voiceApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'See the application'**
+  String get voiceApplication;
+
+  /// No description provided for @voiceBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the talk'**
+  String get voiceBack;
+
+  /// No description provided for @voiceProblemBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is not allowed. Allow it to speak, or go on in writing.'**
+  String get voiceProblemBlocked;
+
+  /// No description provided for @voiceProblemMic.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone did not start. See if another app is using it, or write instead.'**
+  String get voiceProblemMic;
+
+  /// No description provided for @voiceProblemTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone needed the sound for something else, so the talk stopped. You can start again.'**
+  String get voiceProblemTaken;
+
+  /// No description provided for @voiceProblemLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today\'s spoken talks. The agent works the same way in writing.'**
+  String get voiceProblemLimit;
+
+  /// No description provided for @voiceProblemBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'No voice line is free now. The agent works the same way in writing.'**
+  String get voiceProblemBusy;
+
+  /// No description provided for @voiceProblemLost.
+  ///
+  /// In en, this message translates to:
+  /// **'The line dropped. What was said is kept, and you can start again.'**
+  String get voiceProblemLost;
+
+  /// No description provided for @voiceProblemTime.
+  ///
+  /// In en, this message translates to:
+  /// **'The time for this talk is up. Start again to go on from here.'**
+  String get voiceProblemTime;
+
+  /// No description provided for @voiceOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get voiceOpenSettings;
+
+  /// No description provided for @voiceReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections found: {count}. Reading them'**
+  String voiceReading(String count);
+
+  /// No description provided for @voiceMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min left'**
+  String voiceMinutes(String count);
 }
 
 class _AppLocalizationsDelegate

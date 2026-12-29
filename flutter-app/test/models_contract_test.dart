@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:mylaws/domain/drafts/draft_template_catalog.dart';
 import 'package:mylaws/domain/models/answer_response.dart';
 import 'package:mylaws/domain/models/checklist_step.dart';
 import 'package:mylaws/domain/models/draft_document.dart';
@@ -128,8 +129,11 @@ void main() {
       expect(lmText.contains('বরাবর'), true);
       expect(lmText.contains('রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, ১৯৫০-এর ধারা ১৪৩'), true);
 
-      final lcText =
-          DraftDocument.getTemplateText(DocumentType.land_crime_complaint);
+      // Which law it names depends on what was done to the land, so that is chosen first.
+      final lcText = DraftTemplateCatalog.instance
+          .render('land_crime_complaint', {'landActivity': 'topsoil'})
+          .paragraphs
+          .join('\n');
       expect(lcText.contains('ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩'), true);
       expect(lcText.contains('ধারা ১৩'), true);
       expect(lcText.contains('জামিন-অযোগ্য'), false); // s.19: these offences are bailable

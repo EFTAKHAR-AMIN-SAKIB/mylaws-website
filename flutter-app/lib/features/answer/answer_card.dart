@@ -16,6 +16,7 @@ import '../checklist/checklist_step_tile.dart';
 import '../drafts/draft_editor_screen.dart';
 import '../drafts/draft_fact_extractor.dart';
 import '../../l10n/app_localizations.dart';
+import 'answer_lead.dart';
 import 'answer_notices.dart';
 import 'draft_context.dart';
 
@@ -147,10 +148,20 @@ class _AnswerCardState extends State<AnswerCard> {
     }
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // A person who asked the phone for less motion gets the whole text at once.
+    if (!_isTypingComplete && MediaQuery.of(context).disableAnimations) {
+      _typingTimer?.cancel();
+      _displayedChars = _typedLength;
+      _isTypingComplete = true;
+    }
+  }
+
   void _startTypewriter() {
     _typingTimer?.cancel();
-    final fullMeaning = _getActiveMeaning();
-    if (fullMeaning.isEmpty) {
+    if (_typedLength == 0) {
       _isTypingComplete = true;
       return;
     }
@@ -159,11 +170,12 @@ class _AnswerCardState extends State<AnswerCard> {
         timer.cancel();
         return;
       }
-      final currentFull = _getActiveMeaning();
+      final total = _typedLength;
       setState(() {
-        _displayedChars += 2;
-        if (_displayedChars >= currentFull.length) {
-          _displayedChars = currentFull.length;
+        // The opening and the law are one text now, so the letters come a little faster than before.
+        _displayedChars += 4;
+        if (_displayedChars >= total) {
+          _displayedChars = total;
           _isTypingComplete = true;
           timer.cancel();
         }
@@ -176,7 +188,7 @@ class _AnswerCardState extends State<AnswerCard> {
     _typingTimer?.cancel();
     setState(() {
       _isTypingComplete = true;
-      _displayedChars = _getActiveMeaning().length;
+      _displayedChars = _typedLength;
     });
   }
 
@@ -337,8 +349,18 @@ class _AnswerCardState extends State<AnswerCard> {
     final active = (_isBangla != _isOriginalBangla && _altMeaning != null)
         ? _altMeaning!
         : (_isBangla == _isOriginalBangla ? rawMeaning : rawMeaning);
-    return _cleanBrandName(active);
+    return AnswerLead.withoutLabel(_cleanBrandName(active));
   }
+
+  /// The opening of the answer, or '' when there is none worth showing.
+  String _getActiveLead() {
+    final lead = _getActiveUnderstanding() ?? '';
+    return AnswerLead.leads(widget.response, lead, _getActiveMeaning())
+        ? lead.trim()
+        : '';
+  }
+
+  int get _typedLength => _getActiveLead().length + _getActiveMeaning().length;
 
   String? _getActiveUnderstanding() {
     final rawUnderstanding = widget.response.problemSummary?.understanding;
@@ -720,6 +742,7 @@ class _AnswerCardState extends State<AnswerCard> {
     }
 
     // 3. Unified Single Response Card (Everything in ONE cohesive flow)
+    final displayLead = _getActiveLead();
     final displayMeaning = _getActiveMeaning();
     final displayWhatToDoNext = _getActiveWhatToDoNext();
     final displayChecklist = _getActiveChecklist();
@@ -980,18 +1003,36 @@ class _AnswerCardState extends State<AnswerCard> {
               color: cardBorder.withValues(alpha: 0.65),
             ),
 
+            // One text: the opening in stronger ink, then the law in the same column. No heading, no box between.
+            if (displayLead.isNotEmpty) ...[
+              _buildLegalRichText(
+                text: _isTypingComplete
+                    ? displayLead
+                    : displayLead.substring(
+                        0, _displayedChars.clamp(0, displayLead.length)),
+                showCursor: !_isTypingComplete &&
+                    _displayedChars < displayLead.length,
+                cursorColor: bronzePrimary,
+                baseStyle: _leadStyle(isDark),
+                boldStyle: _leadStyle(isDark),
+              ),
+              const SizedBox(height: 12),
+            ],
             _buildLegalRichText(
               text: _isTypingComplete
                   ? displayMeaning
                   : displayMeaning.substring(
-                      0, _displayedChars.clamp(0, displayMeaning.length)),
-              showCursor: !_isTypingComplete,
+                      0,
+                      (_displayedChars - displayLead.length)
+                          .clamp(0, displayMeaning.length)),
+              showCursor: !_isTypingComplete &&
+                  _displayedChars >= displayLead.length,
               cursorColor: bronzePrimary,
               baseStyle: TextStyle(
                 fontFamily: 'Hind',
                 fontFamilyFallback: AppTheme.fontFallbacks,
                 fontSize: _isBangla ? 16.0 : 15.5,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w400,
                 height: 1.68,
                 letterSpacing: 0,
                 color:
@@ -1016,63 +1057,21 @@ class _AnswerCardState extends State<AnswerCard> {
                 children: [
                   // Collapsible Dropdown for Statutory Sources & Gazette Sections
                   if (allSourceIds.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    InkWell(
-                      borderRadius: BorderRadius.circular(12),
+                    const SizedBox(height: 18),
+                    _sectionRow(
+                      isDark: isDark,
+                      accent: bronzePrimary,
+                      icon: Icons.menu_book_rounded,
+                      label: _isBangla
+                          ? 'আইনি উৎস ও ধারা (${allSourceIds.length}টি)'
+                          : 'Law sections used (${allSourceIds.length})',
+                      open: _sourcesExpanded,
                       onTap: () =>
                           setState(() => _sourcesExpanded = !_sourcesExpanded),
-                      child: Container(
-                        constraints: const BoxConstraints(minHeight: 48),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 12),
-                        decoration: _tileDecoration(
-                            isDark, bronzePrimary, _sourcesExpanded),
-                        child: Row(
-                          children: [
-                            Icon(Icons.menu_book_rounded,
-                                size: 16, color: bronzePrimary),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                _isBangla
-                                    ? 'আইনি উৎস ও ধারা (${allSourceIds.length}টি)'
-                                    : 'Law sections used (${allSourceIds.length})',
-                                style: TextStyle(
-                                  fontSize: 13.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: isDark
-                                      ? const Color(0xFFE2B872)
-                                      : const Color(0xFF6B4E1B),
-                                ),
-                              ),
-                            ),
-                            AnimatedRotation(
-                              turns: _sourcesExpanded ? 0.5 : 0.0,
-                              duration: const Duration(milliseconds: 200),
-                              child: Icon(
-                                Icons.keyboard_arrow_down_rounded,
-                                size: 20,
-                                color: bronzePrimary,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
                     ),
-                    if (_sourcesExpanded) ...[
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? const Color(0xFF1E1A16)
-                              : const Color(0xFFFAF7F0),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: bronzePrimary.withValues(alpha: 0.25),
-                            width: 1.0,
-                          ),
-                        ),
+                    if (_sourcesExpanded)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -1081,9 +1080,8 @@ class _AnswerCardState extends State<AnswerCard> {
                                   ? 'এই উত্তরটি নিচের আইনের ধারাগুলোর উপর ভিত্তি করে লেখা। ধারায় চাপ দিলে মূল লেখা দেখতে পাবেন।'
                                   : 'This answer is based on these law sections. Tap one to read the original text.',
                               style: TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w500,
-                                height: 1.4,
+                                fontSize: 13,
+                                height: 1.5,
                                 color: secondaryTextColor,
                               ),
                             ),
@@ -1096,7 +1094,6 @@ class _AnswerCardState extends State<AnswerCard> {
                           ],
                         ),
                       ),
-                    ],
                   ],
 
                   // Immediate Action Callout Banner
@@ -1137,86 +1134,23 @@ class _AnswerCardState extends State<AnswerCard> {
 
                   // Collapsible Action Checklist Drop-down
                   if (widget.response.checklist.isNotEmpty) ...[
-                    const SizedBox(height: 10),
-                    InkWell(
+                    if (allSourceIds.isEmpty) const SizedBox(height: 18),
+                    _sectionRow(
                       key: const ValueKey('checklist_dropdown_trigger'),
-                      borderRadius: BorderRadius.circular(12),
+                      isDark: isDark,
+                      accent: bronzePrimary,
+                      icon: Icons.checklist_rounded,
+                      label: _isBangla
+                          ? 'এখন কী করবেন, ধাপে ধাপে'
+                          : 'What to do next, step by step',
+                      trailing: _isBangla
+                          ? '${_completedStepIds.length}/${displayChecklist.length} সম্পন্ন'
+                          : '${_completedStepIds.length}/${displayChecklist.length} done',
+                      trailingDone:
+                          _completedStepIds.length == displayChecklist.length,
+                      open: _checklistExpanded,
                       onTap: () => setState(
                           () => _checklistExpanded = !_checklistExpanded),
-                      child: Container(
-                        constraints: const BoxConstraints(minHeight: 48),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 12),
-                        decoration: _tileDecoration(
-                            isDark, bronzePrimary, _checklistExpanded),
-                        child: Row(
-                          children: [
-                            Icon(Icons.checklist_rounded,
-                                size: 18, color: bronzePrimary),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                _isBangla
-                                    ? 'এখন কী করবেন, ধাপে ধাপে'
-                                    : 'What to do next, step by step',
-                                style: TextStyle(
-                                  fontSize: 13.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: isDark
-                                      ? const Color(0xFFE2B872)
-                                      : const Color(0xFF6B4E1B),
-                                ),
-                              ),
-                            ),
-                            if (displayChecklist.isNotEmpty) ...[
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
-                                  color: (_completedStepIds.length ==
-                                          displayChecklist.length)
-                                      ? const Color(0xFF2E7D32)
-                                          .withValues(alpha: 0.15)
-                                      : const Color(0xFF9A6F32)
-                                          .withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: (_completedStepIds.length ==
-                                            displayChecklist.length)
-                                        ? const Color(0xFF2E7D32)
-                                            .withValues(alpha: 0.4)
-                                        : const Color(0xFF9A6F32)
-                                            .withValues(alpha: 0.3),
-                                  ),
-                                ),
-                                child: Text(
-                                  _isBangla
-                                      ? '${_completedStepIds.length}/${displayChecklist.length} সম্পন্ন'
-                                      : '${_completedStepIds.length}/${displayChecklist.length} done',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                    color: (_completedStepIds.length ==
-                                            displayChecklist.length)
-                                        ? (isDark
-                                            ? const Color(0xFF81C784)
-                                            : const Color(0xFF2E7D32))
-                                        : bronzePrimary,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 6),
-                            ],
-                            Icon(
-                              _checklistExpanded
-                                  ? Icons.keyboard_arrow_up_rounded
-                                  : Icons.keyboard_arrow_down_rounded,
-                              size: 18,
-                              color: bronzePrimary,
-                            ),
-                          ],
-                        ),
-                      ),
                     ),
                     if (_checklistExpanded) ...[
                       if (displayChecklist.isNotEmpty) ...[
@@ -1312,29 +1246,11 @@ class _AnswerCardState extends State<AnswerCard> {
                                 : _getContextualDraftDescription(
                                     primaryDraftType, _isBangla);
 
-                        return Padding(
-                          padding: const EdgeInsets.only(top: 14),
-                          child: Container(
-                            padding: const EdgeInsets.all(14),
+                        return Container(
+                            padding: const EdgeInsets.only(top: 16),
                             decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: isDark
-                                    ? [
-                                        const Color(0xFF2E261E),
-                                        const Color(0xFF221D17)
-                                      ]
-                                    : [
-                                        const Color(0xFFF7F2E7),
-                                        const Color(0xFFEEE6D5)
-                                      ],
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                              ),
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                color: bronzePrimary.withValues(alpha: 0.22),
-                                width: 1,
-                              ),
+                              border: Border(
+                                  top: BorderSide(color: _hairline(isDark))),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1344,50 +1260,28 @@ class _AnswerCardState extends State<AnswerCard> {
                                       ? 'আবেদনের খসড়া লাগবে?'
                                       : 'Need a written application?',
                                   style: TextStyle(
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w700,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
                                     color: bronzePrimary,
-                                    letterSpacing: 0.2,
                                   ),
                                 ),
-                                const SizedBox(height: 8),
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(6),
-                                      margin: const EdgeInsets.only(top: 2),
-                                      decoration: BoxDecoration(
-                                        color: bronzePrimary.withValues(
-                                            alpha: 0.15),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Icon(
-                                        Icons.description_outlined,
-                                        size: 18,
-                                        color: bronzePrimary,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Expanded(
-                                      child: Text(
-                                        effectiveDraftTitle,
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w800,
-                                          color: textColor,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
+                                const SizedBox(height: 4),
+                                Text(
+                                  effectiveDraftTitle,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    height: 1.4,
+                                    fontWeight: FontWeight.w600,
+                                    color: textColor,
+                                  ),
                                 ),
                                 if (effectiveDraftDesc.isNotEmpty) ...[
                                   const SizedBox(height: 6),
                                   Text(
                                     effectiveDraftDesc,
                                     style: TextStyle(
-                                      fontSize: 12.5,
-                                      height: 1.45,
+                                      fontSize: 13.5,
+                                      height: 1.5,
                                       color: secondaryTextColor,
                                     ),
                                   ),
@@ -1423,7 +1317,6 @@ class _AnswerCardState extends State<AnswerCard> {
                                 ),
                               ],
                             ),
-                          ),
                         );
                       },
                     ),
@@ -1468,13 +1361,83 @@ class _AnswerCardState extends State<AnswerCard> {
     );
   }
 
-  static BoxDecoration _tileDecoration(bool isDark, Color accent, bool open) =>
-      BoxDecoration(
-        color: isDark ? const Color(0xFF25201B) : const Color(0xFFF6F0E4),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-            color: accent.withValues(alpha: open ? 0.45 : 0.14), width: 1),
+  static Color _hairline(bool isDark) =>
+      isDark ? const Color(0xFF38312B) : const Color(0xFFE2DDD1);
+
+  /// The opening of the answer: the same column as the law below it, in stronger ink.
+  TextStyle _leadStyle(bool isDark) => TextStyle(
+        fontFamily: 'Hind',
+        fontFamilyFallback: AppTheme.fontFallbacks,
+        fontSize: _isBangla ? 18.0 : 17.5,
+        fontWeight: FontWeight.w500,
+        height: 1.6,
+        letterSpacing: 0,
+        color: isDark ? AppColors.darkText : AppColors.lightText,
       );
+
+  /// A line that opens what is under it. Hairlines, no boxes: the answer stays the one thing that stands out.
+  Widget _sectionRow({
+    Key? key,
+    required bool isDark,
+    required Color accent,
+    required IconData icon,
+    required String label,
+    String? trailing,
+    bool trailingDone = false,
+    required bool open,
+    required VoidCallback onTap,
+  }) {
+    final done = isDark ? AppColors.darkVerified : AppColors.lightVerified;
+    return Semantics(
+      expanded: open,
+      child: InkWell(
+        key: key,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 54),
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: _hairline(isDark))),
+          ),
+          child: Row(
+            children: [
+              Icon(icon, size: 19, color: accent),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 15,
+                    height: 1.35,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? AppColors.darkText : AppColors.lightText,
+                  ),
+                ),
+              ),
+              if (trailing != null) ...[
+                const SizedBox(width: 8),
+                Text(
+                  trailing,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: trailingDone ? done : accent,
+                  ),
+                ),
+              ],
+              const SizedBox(width: 6),
+              AnimatedRotation(
+                turns: open ? 0.5 : 0,
+                duration: const Duration(milliseconds: 200),
+                child: Icon(Icons.keyboard_arrow_down_rounded,
+                    size: 22, color: accent),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   // =========================================================================
   // Top Action Bar inside the unified card
@@ -1556,12 +1519,6 @@ class _AnswerCardState extends State<AnswerCard> {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        Icons.access_time_rounded,
-                        size: 12,
-                        color: secondaryTextColor,
-                      ),
-                      const SizedBox(width: 3.5),
                       Flexible(
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
@@ -1891,7 +1848,7 @@ class _AnswerCardState extends State<AnswerCard> {
       for (final match in regex.allMatches(lineContent)) {
         if (match.start > lastMatchEnd) {
           final sub = lineContent.substring(lastMatchEnd, match.start);
-          spans.addAll(_highlightKeywords(sub, baseStyle, boldStyle));
+          spans.addAll(_highlightSections(sub, baseStyle, boldStyle));
         }
         final boldContent = match.group(2) ?? match.group(3) ?? '';
         final isNumberedStep =
@@ -1905,7 +1862,7 @@ class _AnswerCardState extends State<AnswerCard> {
 
       if (lastMatchEnd < lineContent.length) {
         final remaining = lineContent.substring(lastMatchEnd);
-        spans.addAll(_highlightKeywords(remaining, baseStyle, boldStyle));
+        spans.addAll(_highlightSections(remaining, baseStyle, boldStyle));
       }
 
       // Add line break if not the last line and didn't just end with a newline
@@ -1933,53 +1890,11 @@ class _AnswerCardState extends State<AnswerCard> {
     );
   }
 
-  static List<TextSpan> _highlightKeywords(
+  static List<TextSpan> _highlightSections(
       String raw, TextStyle base, TextStyle bold) {
-    const keywords = [
-      'বাংলাদেশ শ্রম আইন, ২০০৬',
-      'বাংলাদেশ শ্রম আইন',
-      'শ্রম আদালত',
-      'ধারা ১৩২',
-      'ধারা ১২৩',
-      'ধারা ১২৪ক',
-      'ধারা ৫',
-      'বকেয়া মজুরি',
-      '২৫% অতিরিক্ত ক্ষতিপূরণ',
-      '২৫% জরিমানা',
-      'ডিআইএফই (DIFE)',
-      'ডিআইএফই',
-      'ভোক্তা অধিকার সংরক্ষণ অধিদপ্তর',
-      'ভোক্তা অধিকার',
-      'সাধারণ ডায়েরি (GD)',
-      'সাধারণ ডায়েরি',
-      'ফৌজদারি কার্যবিধি',
-      'আইনি নোটিশ',
-      '৭ কর্মদিবস',
-      '১২ মাস',
-      'Bangladesh Labour Act, 2006',
-      'Bangladesh Labour Act',
-      'Labour Court',
-      'Section 132',
-      'Section 123',
-      'Section 124A',
-      'Section 5',
-      'unpaid wages',
-      '25% statutory compensation',
-      '25% penalty',
-      'DIFE',
-      'DNCRP',
-      'General Diary (GD)',
-      'General Diary',
-      'CrPC',
-      '7 working days',
-      '12 months',
-    ];
-
-    final escaped = keywords.map(RegExp.escape).join('|');
-    // A keyword ends at a word end: 'Section 5' must not light up half of 'Section 54', and a Bangla word
-    // with a vowel sign after it ('আদালতে') is not split (that breaks the glyph).
-    final pattern =
-        RegExp('($escaped)(?![0-9A-Za-zঀ-৿])', caseSensitive: false);
+    // Only what the reader can look up stands out: the section numbers.
+    final pattern = RegExp(
+        r'(?<![\u0980-\u09FFA-Za-z])(?:ধারা|অনুচ্ছেদ|Sections?|Articles?)\s*[0-9০-৯]+(?:[ক-ঙ](?![\u0980-\u09FF])|[A-Z](?![A-Za-z]))?(?:\s?\([0-9০-৯]+\))?');
 
     final result = <TextSpan>[];
     int lastIndex = 0;

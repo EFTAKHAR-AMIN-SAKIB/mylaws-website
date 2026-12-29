@@ -11,13 +11,13 @@ const config: Config = {
     extend: {
       colors: {
         bg: {
-          light: "#FBF9F5",
-          dark: "#FBF9F5",
+          light: "#FFFFFF",
+          dark: "#FFFFFF",
         },
         surface: {
-          light: "#FAF8F5",
+          light: "#FFFFFF",
           cardLight: "#FFFFFF",
-          dark: "#FAF8F5",
+          dark: "#FFFFFF",
           cardDark: "#FFFFFF",
         },
         primary: {
@@ -61,6 +61,7 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-anek)", "var(--font-cinzel)", "serif"],
         cinzel: ["var(--font-cinzel)", "var(--font-anek)", "serif"],
+        nav: ["var(--font-lora)", "var(--font-bn-serif)", "Georgia", "serif"],
         serif: ["Georgia", "serif"],
         sans: ["var(--font-inter)", "var(--font-hind)", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
         bangla: ["var(--font-anek)", "var(--font-hind)", "'SolaimanLipi'", "'Kalpurush'", "sans-serif"],
