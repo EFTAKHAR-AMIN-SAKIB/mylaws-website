@@ -1475,6 +1475,7 @@ export function retrieve(query: string, limit = 3): Match[] {
   // Wave 1.4: official DIP e-Passport notices (fee schedule, Citizen's Charter, helpline/GRS) stay behind
   // Passport Order 1973 articles unless the query asks a practical detail they answer.
   const passportDets = passportDetails(query);
+  const repairAsked = lexiconConcepts(query).includes('landlord does not repair');
 
   const results = docs
     .filter((d) => {
@@ -1543,6 +1544,8 @@ export function retrieve(query: string, limit = 3): Match[] {
       if (p.actId === 'act_dip_official_notices' && !passportNoticeAnswersDetails(p.id, passportDets)) {
         score *= 0.55;
       }
+      // Section 21 is the one about a landlord who does not repair; the rest of the Act only shares its words.
+      if (repairAsked && p.id === 'premises-rent-21') score *= 2;
       if (passportSectionAnswersDetails(p.id, passportDets)) {
         score *= 1.35;
       }

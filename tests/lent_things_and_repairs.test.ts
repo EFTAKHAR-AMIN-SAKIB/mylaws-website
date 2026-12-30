@@ -21,9 +21,16 @@ describe('a lent thing that is not given back', () => {
   }, 20000);
 });
 
-it('a landlord who does not repair finds section 21', async () => {
-  expect((await firstIds('ভাড়া বাসায় ছাদ দিয়ে পানি পড়ে, বাড়িওয়ালা মেরামত করে না')).slice(0, 5)).toContain('premises-rent-21');
-}, 20000);
+for (const q of [
+  'ভাড়া বাসায় ছাদ দিয়ে পানি পড়ে, বাড়িওয়ালা মেরামত করে না',
+  'bariwala basa merammot kore na',
+  'bari wala basa meramot kore na pani pore',
+  'landlord does not repair the roof',
+]) {
+  it(`a landlord who does not repair finds section 21: ${q}`, async () => {
+    expect((await firstIds(q)).slice(0, 5)).toContain('premises-rent-21');
+  }, 20000);
+}
 
 it('Banglish is Bangla even when the app is set to English', () => {
   for (const q of ['protibeshir kukur kamor diyeche', 'pasher basay sound box bajay', 'passport office e ghush chay']) {

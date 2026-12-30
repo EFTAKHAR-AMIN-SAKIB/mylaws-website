@@ -343,7 +343,7 @@ const RULES: LexiconRule[] = [
   {
     concept: 'landlord does not repair',
     pattern:
-      /(?:বাড়িওয়ালা|বাড়িওয়ালা|বাসার\s*মালিক|ভাড়া\s*বাসা|ভাড়া\s*বাসা).*(?:মেরামত|ঠিক\s*কর|পানি\s*(?:নেই|নাই|পড়|পড়|দেয়\s*না|দেয়\s*না)|লাইন\s*কেটে)|\b(?:landlord|bariwala|bariola)\b.*\b(?:repair\w*|fix\w*|leak\w*|no\s+water|merama?t|thik\s*kor\w*)\b/i,
+      /(?:বাড়িওয়ালা|বাড়িওয়ালা|বাসার\s*মালিক|ভাড়া\s*বাসা|ভাড়া\s*বাসা).*(?:মেরামত|ঠিক\s*কর|পানি\s*(?:নেই|নাই|পড়|পড়|দেয়\s*না|দেয়\s*না)|লাইন\s*কেটে)|\b(?:landlord|bari\s?(?:w|o)?ala|bariola)\b.*\b(?:repair\w*|fix\w*|leak\w*|no\s+water|mer+am+[ao]?t|thik\s*kor\w*)\b/i,
     terms: 'premises rent control act 1991 section 21 repair maintenance landlord fails controller notice water supply tenant repair deduct',
   },
   {

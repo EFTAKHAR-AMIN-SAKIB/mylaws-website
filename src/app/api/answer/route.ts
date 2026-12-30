@@ -596,6 +596,11 @@ export async function POST(req: NextRequest) {
                 };
               });
               workflowResult.checklist = mapped;
+              // The template's next step belongs to the template's own steps (a lent laptop got "photograph the
+              // broken lock"); the app puts this text in copied answers and drafts.
+              if (!keepTemplateSteps && !metaRes.whatToDoNext && workflowResult.plainLanguageExplanation) {
+                workflowResult.plainLanguageExplanation.whatToDoNext = mapped[0].text;
+              }
             }
           }
 
