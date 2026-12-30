@@ -40,30 +40,31 @@ export const legalPackManifest: PackState = {
 
 /**
  * The APK offered on /download. Built with the release upload keystore and distributed as a direct
- * download from GitHub Releases (tag release-1.2.5) ahead of the Play Store release.
+ * download from GitHub Releases (tag release-1.2.6) ahead of the Play Store release.
  * The file is a GitHub Release asset, not part of the Vercel build, so a Git-triggered deployment
  * serves the same download as a CLI one. fileSizeBytes and sha256Checksum are checked against the
  * local build in release/<file> by tests/audit_regression.test.ts when it is present, and against
  * the downloaded asset by scripts/smoke_deployment.mjs.
  */
 export const androidReleaseManifest: AndroidReleaseManifest = {
-  version: '1.2.5',
-  versionCode: 9,
-  releaseDate: '2026-12-30',
+  version: '1.2.6',
+  versionCode: 17,
+  releaseDate: '2026-12-31',
   status: 'available',
   signing: 'release',
   distribution: 'direct_download_preview',
-  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.5/MyLaws-1.2.5-release.apk',
-  fileSizeBytes: 76248647,
-  sha256Checksum: 'eba70e68b2c772a8acc4d77c8d9ea164282037ac80af6c48c354fd94c5f5310d',
+  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.6/MyLaws-1.2.6-release.apk',
+  fileSizeBytes: 52437108,
+  sha256Checksum: '1996616da45de6cd4b17b4d196d82d37ede22bcaf0baffe3a605d493efa5f7df',
   minimumAndroidVersion: 'Android 8.0 (API level 26)',
   recommendedRam: 'Not yet measured on low-RAM phones',
   // Only devices this exact build was actually run on.
-  testedDevices: [],
+  testedDevices: ['Xiaomi 24116RACCG, Android 16 (arm64), Wi-Fi: installed as an update (sign-in kept); an online answer checked'],
   changeLog: [
-    'Agent Mode: live Bangla and English voice assistant with captions, case file, and guided steps.',
-    'Paper & notice photos in Agent Mode: photograph a legal notice, letter, or document to read and extract key details into your case file.',
-    'Offline voice typing in Chat: speak in Bangla or English on-device without sending your voice anywhere (downloads the language pack once from Hugging Face).',
-    'Installs as an update over 1.2.4 and keeps your conversations, sign-in, and downloaded AI model.',
+    'More offline answers: everyday guides (an intruder at home, a gas leak, repairs, dowry and more) and more stored answers, all from text written in advance.',
+    'Offline, the app understands Bangla typed with a phone keyboard and common misspellings.',
+    'New offline questions and guides now arrive with the law data update, without a new app.',
+    'The optional on-phone AI model is removed. If you downloaded it earlier, free its space under Offline & updates.',
+    'Installs as an update over 1.2.5 and keeps your conversations and sign-in.',
   ],
 };

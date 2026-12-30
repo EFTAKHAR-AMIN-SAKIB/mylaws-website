@@ -211,8 +211,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 {t(
-                  'ঐচ্ছিক অনলাইন মোড ও অন-ডিভাইস এআই মডেল: আপনি সাইন ইন করে অনলাইন মোড চালু করলে অ্যাপটি mylaws-bd.vercel.app এপিআই (উত্তর, অনুবাদ, অফিস তালিকা ও অ্যাকাউন্ট সিঙ্ক) এবং Firebase Auth-এর সাথে যোগাযোগ করে। এছাড়া প্রিভিউ বিল্ডে আপনি নিজে ডাউনলোড বাটনে চাপ দিলে Gemma 4 E2B (~২.৫৯ জিবি) অন-ডিভাইস এআই মডেল সরাসরি Hugging Face (huggingface.co) থেকে HTTPS ও SHA-256 যাচাইসহ আপনার ফোনে ডাউনলোড হয় এবং এরপর সম্পূর্ণ অফলাইনে চলে।',
-                  'Optional online mode & on device AI model: if you sign in and enable online mode, the app contacts the MyLaws API (answers, translation, office directory, and account sync) and Firebase Auth. In preview builds offering local AI, tapping Download fetches the optional Gemma 4 E2B model (~2.59 GB) directly from Hugging Face (huggingface.co) over HTTPS with SHA-256 verification, after which inference runs fully offline on your phone.'
+                  'ঐচ্ছিক অনলাইন মোড ও আগের সংস্করণের অন-ডিভাইস এআই মডেল: আপনি সাইন ইন করে অনলাইন মোড চালু করলে অ্যাপটি mylaws-bd.vercel.app এপিআই (উত্তর, অনুবাদ, অফিস তালিকা ও অ্যাকাউন্ট সিঙ্ক) এবং Firebase Auth-এর সাথে যোগাযোগ করে। সংস্করণ ১.২.৬ থেকে অ্যাপে কোনো অন-ডিভাইস এআই মডেল নেই। ১.২.৫ বা তার আগের যেসব সংস্করণে এই সুবিধা ছিল, সেখানে আপনি নিজে ডাউনলোড বাটনে চাপ দিলে Gemma 4 E2B (~২.৫৯ জিবি) অন-ডিভাইস এআই মডেল সরাসরি Hugging Face (huggingface.co) থেকে HTTPS ও SHA-256 যাচাইসহ আপনার ফোনে ডাউনলোড হয় এবং এরপর সম্পূর্ণ অফলাইনে চলে।',
+                  'Optional online mode & on device AI model in earlier versions: if you sign in and enable online mode, the app contacts the MyLaws API (answers, translation, office directory, and account sync) and Firebase Auth. From version 1.2.6 the app has no on-device AI model. In versions up to 1.2.5 that offered local AI, tapping Download fetches the optional Gemma 4 E2B model (~2.59 GB) directly from Hugging Face (huggingface.co) over HTTPS with SHA-256 verification, after which inference runs fully offline on your phone.'
                 )}
               </li>
             </ul>

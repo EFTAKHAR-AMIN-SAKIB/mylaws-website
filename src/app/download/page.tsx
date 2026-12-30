@@ -797,8 +797,8 @@ export default function ApplicationPage() {
                     </span>
                     <p className="text-secondary-light leading-relaxed text-xs">
                       {t(
-                        'ইন্টারনেট ছাড়া: ফোনের তথ্যভাণ্ডার থেকে আইন খোঁজা, নির্দেশিকা ও চেকলিস্ট। অনলাইনে সাইন-ইন করলে: ওয়েবসাইটের একই সেবা থেকে উত্তর। চাইলে অ্যাপ থেকে একটি এআই মডেল (প্রায় ২.৬ জিবি, পরীক্ষামূলক) নামিয়ে নিতে পারেন; তখন সেটি ইন্টারনেট ছাড়াই ফোনে চলে।',
-                        'Without internet: search, guidance and checklists from the law pack on the phone. Online and signed in: answers from the same service as the website. You can also download an optional AI model in the app (about 2.6 GB, a preview); it then runs on the phone without internet.'
+                        'ইন্টারনেট ছাড়া: ফোনের তথ্যভাণ্ডার থেকে আইন খোঁজা, নির্দেশিকা ও চেকলিস্ট। অনলাইনে সাইন-ইন করলে: ওয়েবসাইটের একই সেবা থেকে উত্তর। অফলাইন উত্তরগুলো আগে থেকে লেখা; ফোনে কোনো এআই মডেল নামাতে হয় না।',
+                        'Without internet: search, guidance and checklists from the law pack on the phone. Online and signed in: answers from the same service as the website. Offline answers are written in advance; there is no AI model to download.'
                       )}
                     </p>
                   </div>
