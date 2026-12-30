@@ -130,18 +130,22 @@ bool _searched(List<AgentTurn> turns) =>
     turns.any((t) => t is CallsTurn && t.calls.any((c) => c.name == AgentTools.findLaw));
 
 /// The first thing a person writes is looked up before a model reads it, so the answer starts from the law, one
-/// round sooner. Nothing is added when nothing was found ("hello").
-Future<void> searchFirst(List<AgentTurn> turns, Future<Map<String, dynamic>> Function(AgentCall) run) async {
+/// round sooner. Nothing is added when nothing was found ("hello"). For a photographed paper, [about] holds its own
+/// searches, and these are always made.
+Future<void> searchFirst(List<AgentTurn> turns, Future<Map<String, dynamic>> Function(AgentCall) run,
+    {List<String> about = const []}) async {
   final last = turns.lastOrNull;
-  if (last is! UserTurn || _searched(turns) || last.text.trim().split(RegExp(r'\s+')).length < 3) return;
-  final call = AgentCall(
-      id: 'first_${turns.length}', name: AgentTools.findLaw, args: {'problem': cutTo(last.text, 900)});
-  final result = await run(call);
-  final sections = result['sections'];
-  if (sections is List && sections.isNotEmpty) {
-    turns
-      ..add(CallsTurn([call]))
-      ..add(ResultTurn(call.id, result));
+  if (last is! UserTurn) return;
+  if (about.isEmpty && (_searched(turns) || last.text.trim().split(RegExp(r'\s+')).length < 3)) return;
+  for (final problem in about.isEmpty ? [cutTo(last.text, 900)] : about) {
+    final call = AgentCall(id: 'first_${turns.length}', name: AgentTools.findLaw, args: {'problem': problem});
+    final result = await run(call);
+    final sections = result['sections'];
+    if (sections is List && sections.isNotEmpty) {
+      turns
+        ..add(CallsTurn([call]))
+        ..add(ResultTurn(call.id, result));
+    }
   }
 }
 

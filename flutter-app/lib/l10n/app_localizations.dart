@@ -1955,7 +1955,7 @@ abstract class AppLocalizations {
   /// No description provided for @agentPrivacyBody.
   ///
   /// In en, this message translates to:
-  /// **'When you speak, your words go to Google to make the answer. When you write, they go to our AI service. MyLaws does not keep a recording of your voice, and none is saved on this phone. The talk and the case file are gone when you close the app.'**
+  /// **'When you speak, your words go to Google to make the answer. When you write, they go to our AI service. A photo of a paper goes to Meta’s AI service to be read; MyLaws does not keep it. MyLaws does not keep a recording of your voice, and none is saved on this phone. The talk and the case file are gone when you close the app.'**
   String get agentPrivacyBody;
 
   /// No description provided for @voiceConnecting.
@@ -2113,6 +2113,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} min left'**
   String voiceMinutes(String count);
+
+  /// No description provided for @paperAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo of a letter or notice'**
+  String get paperAdd;
+
+  /// No description provided for @paperStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Got a letter or a notice?'**
+  String get paperStart;
+
+  /// No description provided for @paperStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo and I will explain what it says.'**
+  String get paperStartHint;
+
+  /// No description provided for @paperTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of a paper'**
+  String get paperTitle;
+
+  /// No description provided for @paperIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a photo of a letter, a notice or another paper. I will explain what it says and what to do.'**
+  String get paperIntro;
+
+  /// No description provided for @paperTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get paperTake;
+
+  /// No description provided for @paperChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from the gallery'**
+  String get paperChoose;
+
+  /// No description provided for @paperTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it in good light, straight from above, with the whole paper in view.'**
+  String get paperTip;
+
+  /// No description provided for @paperOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the photo…'**
+  String get paperOpening;
+
+  /// No description provided for @paperPhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo of the paper. Tap to make it bigger'**
+  String get paperPhotoLabel;
+
+  /// No description provided for @paperLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the whole paper in view, and are the words clear? Then have it read.'**
+  String get paperLook;
+
+  /// No description provided for @paperPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'To be read, the photo goes to Meta’s AI service, with any names and addresses on it. The words then go to the agent’s AI services. MyLaws keeps neither. Do not send a photo of an ID card, passport or bank card.'**
+  String get paperPrivacy;
+
+  /// No description provided for @paperSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it to be read'**
+  String get paperSend;
+
+  /// No description provided for @paperAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another photo'**
+  String get paperAnother;
+
+  /// No description provided for @paperReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the words. This takes a few seconds…'**
+  String get paperReading;
+
+  /// No description provided for @paperCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare it with the photo'**
+  String get paperCompare;
+
+  /// No description provided for @paperNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Are the dates and amounts right?'**
+  String get paperNumbers;
+
+  /// No description provided for @paperNumbersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They can be misread. Tap one that is wrong and correct it.'**
+  String get paperNumbersHint;
+
+  /// No description provided for @paperWords.
+  ///
+  /// In en, this message translates to:
+  /// **'What I read'**
+  String get paperWords;
+
+  /// No description provided for @paperCut.
+  ///
+  /// In en, this message translates to:
+  /// **'The paper is long, so the end was left out.'**
+  String get paperCut;
+
+  /// No description provided for @paperUse.
+  ///
+  /// In en, this message translates to:
+  /// **'It is right, explain it'**
+  String get paperUse;
+
+  /// No description provided for @paperFold.
+  ///
+  /// In en, this message translates to:
+  /// **'What the paper says'**
+  String get paperFold;
+
+  /// No description provided for @paperEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of a paper: {title}'**
+  String paperEntry(String title);
+
+  /// No description provided for @paperUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'letter'**
+  String get paperUntitled;
+
+  /// No description provided for @paperNoApp.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera or gallery could not be opened on this phone. Try the other way.'**
+  String get paperNoApp;
+
+  /// No description provided for @paperNotPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a picture we can open. Choose a JPG or PNG.'**
+  String get paperNotPicture;
+
+  /// No description provided for @paperTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture is too big. Take it again, closer to the paper.'**
+  String get paperTooBig;
+
+  /// No description provided for @paperCannotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture cannot be opened. Take it again or choose another.'**
+  String get paperCannotOpen;
+
+  /// No description provided for @paperUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The words could not be read. Take it again in good light, straight from above, with the whole paper in view.'**
+  String get paperUnreadable;
+
+  /// No description provided for @paperPrivateCard.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks like an ID or a bank card. The agent does not need it. Choose a photo of a letter or notice.'**
+  String get paperPrivateCard;
+
+  /// No description provided for @paperLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today’s photo readings. Type or say what the paper says.'**
+  String get paperLimit;
+
+  /// No description provided for @paperTooFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many photos in a short time. Try again in a minute.'**
+  String get paperTooFast;
+
+  /// No description provided for @paperOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo reading is not switched on now. Type what the paper says.'**
+  String get paperOff;
+
+  /// No description provided for @paperFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be read. Check your internet and try again, or type what the paper says.'**
+  String get paperFailed;
+
+  /// No description provided for @voiceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak to type'**
+  String get voiceType;
+
+  /// No description provided for @voiceTypeStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Done speaking'**
+  String get voiceTypeStop;
+
+  /// No description provided for @voiceTypeStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting ready…'**
+  String get voiceTypeStarting;
+
+  /// No description provided for @voiceTypeListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak, I am writing it down'**
+  String get voiceTypeListening;
+
+  /// No description provided for @voiceTypeFinishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing the last words…'**
+  String get voiceTypeFinishing;
+
+  /// No description provided for @voicePackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak instead of typing'**
+  String get voicePackTitle;
+
+  /// No description provided for @voicePackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Say your problem in Bangla or English and it is written in the chat box. After this one download it works without internet too.'**
+  String get voicePackBody;
+
+  /// No description provided for @voicePackPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your voice stays on this phone.'**
+  String get voicePackPrivate;
+
+  /// No description provided for @voicePackBn.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangla'**
+  String get voicePackBn;
+
+  /// No description provided for @voicePackEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get voicePackEn;
+
+  /// No description provided for @voicePackGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get voicePackGet;
+
+  /// No description provided for @voicePackData.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on mobile data. Wi-Fi is better for this.'**
+  String get voicePackData;
+
+  /// No description provided for @voicePackLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get voicePackLoading;
+
+  /// No description provided for @voicePackSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up…'**
+  String get voicePackSetup;
+
+  /// No description provided for @voicePackKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'You can close this. The download goes on while the app is open.'**
+  String get voicePackKeep;
+
+  /// No description provided for @voicePackDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get voicePackDone;
+
+  /// No description provided for @voicePackDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the microphone and speak. Check names, amounts and dates before you send.'**
+  String get voicePackDoneBody;
+
+  /// No description provided for @voicePackStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start speaking'**
+  String get voicePackStart;
+
+  /// No description provided for @voicePackRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get voicePackRetry;
+
+  /// No description provided for @voiceOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The download stopped. Check your internet and try again; it goes on from where it was.'**
+  String get voiceOffline;
+
+  /// No description provided for @voiceStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough free space on this phone. Free some space and try again.'**
+  String get voiceStorage;
+
+  /// No description provided for @voiceDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'The download was damaged. Please try again.'**
+  String get voiceDamaged;
+
+  /// No description provided for @voiceMicBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is not allowed. Allow it to speak, or type instead.'**
+  String get voiceMicBlocked;
+
+  /// No description provided for @voiceMicFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone did not start. See if another app is using it, or type instead.'**
+  String get voiceMicFailed;
+
+  /// No description provided for @voiceEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice typing does not work on this phone. Please type instead.'**
+  String get voiceEngine;
+
+  /// No description provided for @voiceNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No words were heard. Speak a little closer to the phone.'**
+  String get voiceNothing;
+
+  /// No description provided for @voiceSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get voiceSettings;
 }
 
 class _AppLocalizationsDelegate

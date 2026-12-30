@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/models/user_quota.dart';
+import '../voice_typing/dictation_bar.dart';
 
 class Composer extends StatefulWidget {
   final TextEditingController controller;
@@ -23,6 +24,13 @@ class Composer extends StatefulWidget {
   final VoidCallback? onVoice;
   final String? voiceLabel;
 
+  /// Adds a photo of a paper.
+  final VoidCallback? onPhoto;
+  final String? photoLabel;
+
+  /// Voice typing: a button that writes out what is said into this box.
+  final ComposerDictation? dictation;
+
   const Composer({
     super.key,
     required this.controller,
@@ -38,6 +46,9 @@ class Composer extends StatefulWidget {
     this.maxLength = 3000,
     this.onVoice,
     this.voiceLabel,
+    this.onPhoto,
+    this.photoLabel,
+    this.dictation,
   });
 
   @override
@@ -93,7 +104,10 @@ class _ComposerState extends State<Composer> {
     // An exhausted online quota never blocks the citizen: the answer then comes from the offline
     // law pack, and the hint says so. The limit shown is the server's, never a hard-coded number.
     final hasQuota = widget.quota == null || !widget.quota!.isExhausted;
-    final canSend =
+    final dictation = widget.dictation;
+    // While words are still coming in, the person has not read them yet.
+    final dictating = dictation?.active ?? false;
+    final canSend = !dictating &&
         text.trim().isNotEmpty && !widget.isWorking && text.length <= maxChars;
     final showCounter = text.length > maxChars - 500;
 
@@ -161,6 +175,14 @@ class _ComposerState extends State<Composer> {
                 ),
               ),
             ],
+            AnimatedSize(
+              duration: ease,
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.bottomCenter,
+              child: dictating
+                  ? DictationBar(dictation: dictation!, accent: gold)
+                  : const SizedBox(width: double.infinity),
+            ),
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -172,7 +194,7 @@ class _ComposerState extends State<Composer> {
                             ? 'নতুন আলোচনা / New Chat'
                             : 'Start New Chat'),
                     child: InkWell(
-                      onTap: widget.isWorking
+                      onTap: widget.isWorking || dictating
                           ? null
                           : () {
                               HapticFeedback.lightImpact();
@@ -207,6 +229,24 @@ class _ComposerState extends State<Composer> {
                   const SizedBox(width: 8),
                 ],
 
+                if (widget.onPhoto != null)
+                  IconButton(
+                    key: const Key('composer_photo'),
+                    style: IconButton.styleFrom(
+                      foregroundColor: isDark ? AppColors.darkSecondaryText : AppColors.lightSecondaryText,
+                      minimumSize: const Size(48, 48),
+                      padding: EdgeInsets.zero,
+                    ),
+                    tooltip: widget.photoLabel,
+                    onPressed: widget.isWorking
+                        ? null
+                        : () {
+                            HapticFeedback.lightImpact();
+                            widget.onPhoto?.call();
+                          },
+                    icon: const Icon(Icons.photo_camera_outlined, size: 23),
+                  ),
+
                 // Center: Fully seamless transparent text input (Roomy and legible)
                 Expanded(
                   child: Padding(
@@ -218,6 +258,7 @@ class _ComposerState extends State<Composer> {
                           ? const Color(0xFFD8AE6A)
                           : const Color(0xFF231F1C),
                       enabled: !widget.isWorking,
+                      readOnly: dictating,
                       minLines: 1,
                       maxLines: 5,
                       textInputAction: TextInputAction.newline,
@@ -271,7 +312,9 @@ class _ComposerState extends State<Composer> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+                if (dictation != null && !widget.isWorking)
+                  DictationButton(dictation: dictation, accent: gold),
+                SizedBox(width: dictation == null ? 8 : 4),
 
                 // Right Option: High-Contrast Tactile Circular Send / Stop Button
                 if (widget.isWorking)

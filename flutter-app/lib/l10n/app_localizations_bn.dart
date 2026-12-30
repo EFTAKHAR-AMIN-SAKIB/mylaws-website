@@ -1044,7 +1044,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get agentPrivacyBody =>
-      'মুখে বললে আপনার কথা উত্তর তৈরির জন্য Google-এ যায়। লিখলে লেখা যায় আমাদের AI সেবায়। আপনার গলার রেকর্ড MyLaws রাখে না, ফোনেও জমা হয় না। কথা আর কেস ফাইল অ্যাপ বন্ধ করলে মুছে যায়।';
+      'মুখে বললে আপনার কথা উত্তর তৈরির জন্য Google-এ যায়। লিখলে লেখা যায় আমাদের AI সেবায়। কাগজের ছবি দিলে তা পড়ার জন্য যায় Meta-র AI সেবায়; MyLaws তা জমা রাখে না। আপনার গলার রেকর্ড MyLaws রাখে না, ফোনেও জমা হয় না। কথা আর কেস ফাইল অ্যাপ বন্ধ করলে মুছে যায়।';
 
   @override
   String get voiceConnecting => 'লাইন জুড়ছি';
@@ -1134,4 +1134,209 @@ class AppLocalizationsBn extends AppLocalizations {
   String voiceMinutes(String count) {
     return 'আর $count মিনিট';
   }
+
+  @override
+  String get paperAdd => 'চিঠি বা নোটিশের ছবি দিন';
+
+  @override
+  String get paperStart => 'চিঠি বা নোটিশ পেয়েছেন?';
+
+  @override
+  String get paperStartHint => 'ছবি তুলে দিন, কী লেখা আছে বুঝিয়ে দেব।';
+
+  @override
+  String get paperTitle => 'কাগজের ছবি';
+
+  @override
+  String get paperIntro =>
+      'চিঠি, নোটিশ বা অন্য কাগজের ছবি দিন। কী লেখা আছে আর কী করতে হবে, বুঝিয়ে দেব।';
+
+  @override
+  String get paperTake => 'ছবি তুলুন';
+
+  @override
+  String get paperChoose => 'গ্যালারি থেকে বেছে নিন';
+
+  @override
+  String get paperTip => 'আলোতে, কাগজের ঠিক উপর থেকে, পুরো কাগজটা রেখে তুলুন।';
+
+  @override
+  String get paperOpening => 'ছবি খুলছি…';
+
+  @override
+  String get paperPhotoLabel => 'আপনার দেওয়া কাগজের ছবি। বড় করতে চাপ দিন';
+
+  @override
+  String get paperLook =>
+      'পুরো কাগজটা দেখা যাচ্ছে, আর লেখা পরিষ্কার? তাহলে পড়তে দিন।';
+
+  @override
+  String get paperPrivacy =>
+      'পড়ার জন্য ছবিটা Meta-র AI সেবায় যাবে, কাগজে থাকা নাম-ঠিকানাসহ। তারপর লেখাটা এজেন্টের AI সেবাগুলোতে যায়। MyLaws ছবি বা লেখা জমা রাখে না। পরিচয়পত্র, পাসপোর্ট বা ব্যাংক কার্ডের ছবি দেবেন না।';
+
+  @override
+  String get paperSend => 'পাঠিয়ে পড়তে দিন';
+
+  @override
+  String get paperAnother => 'অন্য ছবি দিন';
+
+  @override
+  String get paperReading => 'লেখাগুলো পড়ছি। কয়েক সেকেন্ড লাগবে…';
+
+  @override
+  String get paperCompare => 'ছবির সাথে মিলিয়ে দেখুন';
+
+  @override
+  String get paperNumbers => 'তারিখ আর টাকার অঙ্ক ঠিক আছে তো?';
+
+  @override
+  String get paperNumbersHint =>
+      'পড়তে ভুল হতে পারে। ভুল থাকলে চাপ দিয়ে ঠিক করুন।';
+
+  @override
+  String get paperWords => 'কাগজে যা পড়েছি';
+
+  @override
+  String get paperCut => 'কাগজটা লম্বা, তাই শেষের অংশ বাদ গেছে।';
+
+  @override
+  String get paperUse => 'ঠিক আছে, বুঝিয়ে দিন';
+
+  @override
+  String get paperFold => 'কাগজে যা লেখা';
+
+  @override
+  String paperEntry(String title) {
+    return 'কাগজের ছবি: $title';
+  }
+
+  @override
+  String get paperUntitled => 'চিঠি';
+
+  @override
+  String get paperNoApp =>
+      'এই ফোনে ক্যামেরা বা গ্যালারি খোলা যায়নি। অন্যভাবে ছবি দিন।';
+
+  @override
+  String get paperNotPicture =>
+      'এটা ছবি নয়, বা এমন ছবি যা খোলা যায় না। JPG বা PNG ছবি দিন।';
+
+  @override
+  String get paperTooBig => 'ছবিটা অনেক বড়। কাগজটা কাছে থেকে আবার তুলুন।';
+
+  @override
+  String get paperCannotOpen =>
+      'ছবিটা খোলা যাচ্ছে না। আবার ছবি তুলুন বা অন্য ছবি দিন।';
+
+  @override
+  String get paperUnreadable =>
+      'লেখা পড়া যায়নি। আলোতে, কাগজের ঠিক উপর থেকে, পুরো কাগজটা রেখে আবার ছবি তুলুন।';
+
+  @override
+  String get paperPrivateCard =>
+      'এটা পরিচয়পত্র বা ব্যাংক কার্ড মনে হচ্ছে। এজেন্টের এটা লাগে না। চিঠি বা নোটিশের ছবি দিন।';
+
+  @override
+  String get paperLimit =>
+      'আজ ছবি পড়ার সীমা শেষ। কাগজে কী লেখা আছে, তা লিখে বা মুখে বলুন।';
+
+  @override
+  String get paperTooFast =>
+      'খুব তাড়াতাড়ি কয়েকটা ছবি দেওয়া হয়েছে। এক মিনিট পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get paperOff =>
+      'ছবি পড়ার সেবা এখন চালু নেই। কাগজে কী লেখা আছে, তা লিখে বলুন।';
+
+  @override
+  String get paperFailed =>
+      'ছবিটা পড়া যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন, বা কাগজের কথা লিখে বলুন।';
+
+  @override
+  String get voiceType => 'মুখে বলে লিখুন';
+
+  @override
+  String get voiceTypeStop => 'বলা শেষ';
+
+  @override
+  String get voiceTypeStarting => 'তৈরি হচ্ছে…';
+
+  @override
+  String get voiceTypeListening => 'বলুন, লেখা হচ্ছে';
+
+  @override
+  String get voiceTypeFinishing => 'শেষ কথাগুলো লেখা হচ্ছে…';
+
+  @override
+  String get voicePackTitle => 'না লিখে মুখে বলুন';
+
+  @override
+  String get voicePackBody =>
+      'বাংলা বা ইংরেজিতে সমস্যাটা বলুন, চ্যাট বক্সে লেখা হয়ে যাবে। একবার ডাউনলোড করলে ইন্টারনেট ছাড়াও চলবে।';
+
+  @override
+  String get voicePackPrivate => 'আপনার কণ্ঠ এই ফোনেই থাকে।';
+
+  @override
+  String get voicePackBn => 'বাংলা';
+
+  @override
+  String get voicePackEn => 'English';
+
+  @override
+  String get voicePackGet => 'ডাউনলোড করুন';
+
+  @override
+  String get voicePackData => 'এখন মোবাইল ডেটা চালু আছে। Wi-Fi-তে নামালে ভালো।';
+
+  @override
+  String get voicePackLoading => 'ডাউনলোড হচ্ছে…';
+
+  @override
+  String get voicePackSetup => 'সেটআপ হচ্ছে…';
+
+  @override
+  String get voicePackKeep =>
+      'এটা বন্ধ করতে পারেন। অ্যাপ খোলা থাকলে ডাউনলোড চলতে থাকবে।';
+
+  @override
+  String get voicePackDone => 'তৈরি';
+
+  @override
+  String get voicePackDoneBody =>
+      'মাইক চেপে কথা বলুন। পাঠানোর আগে নাম, টাকার অঙ্ক ও তারিখ মিলিয়ে নিন।';
+
+  @override
+  String get voicePackStart => 'কথা বলা শুরু করুন';
+
+  @override
+  String get voicePackRetry => 'আবার চেষ্টা করুন';
+
+  @override
+  String get voiceOffline =>
+      'ডাউনলোড থেমে গেছে। ইন্টারনেট দেখে আবার চেষ্টা করুন, যেখানে থেমেছিল সেখান থেকেই চলবে।';
+
+  @override
+  String get voiceStorage =>
+      'ফোনে যথেষ্ট জায়গা খালি নেই। কিছু জায়গা খালি করে আবার চেষ্টা করুন।';
+
+  @override
+  String get voiceDamaged => 'ডাউনলোডটা নষ্ট হয়ে গেছে। আবার চেষ্টা করুন।';
+
+  @override
+  String get voiceMicBlocked =>
+      'মাইকের অনুমতি নেই। কথা বলতে অনুমতি দিন, না হলে লিখুন।';
+
+  @override
+  String get voiceMicFailed =>
+      'মাইক চালু হয়নি। অন্য কোনো অ্যাপ মাইক ব্যবহার করছে কি না দেখুন, না হলে লিখুন।';
+
+  @override
+  String get voiceEngine => 'এই ফোনে মুখে বলে লেখা চলছে না। দয়া করে লিখুন।';
+
+  @override
+  String get voiceNothing => 'কোনো কথা শোনা যায়নি। ফোনের একটু কাছে এসে বলুন।';
+
+  @override
+  String get voiceSettings => 'সেটিংস';
 }

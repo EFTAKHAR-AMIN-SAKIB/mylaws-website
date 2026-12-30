@@ -1046,7 +1046,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agentPrivacyBody =>
-      'When you speak, your words go to Google to make the answer. When you write, they go to our AI service. MyLaws does not keep a recording of your voice, and none is saved on this phone. The talk and the case file are gone when you close the app.';
+      'When you speak, your words go to Google to make the answer. When you write, they go to our AI service. A photo of a paper goes to Meta’s AI service to be read; MyLaws does not keep it. MyLaws does not keep a recording of your voice, and none is saved on this phone. The talk and the case file are gone when you close the app.';
 
   @override
   String get voiceConnecting => 'Connecting';
@@ -1136,4 +1136,215 @@ class AppLocalizationsEn extends AppLocalizations {
   String voiceMinutes(String count) {
     return '$count min left';
   }
+
+  @override
+  String get paperAdd => 'Add a photo of a letter or notice';
+
+  @override
+  String get paperStart => 'Got a letter or a notice?';
+
+  @override
+  String get paperStartHint => 'Take a photo and I will explain what it says.';
+
+  @override
+  String get paperTitle => 'Photo of a paper';
+
+  @override
+  String get paperIntro =>
+      'Give a photo of a letter, a notice or another paper. I will explain what it says and what to do.';
+
+  @override
+  String get paperTake => 'Take a photo';
+
+  @override
+  String get paperChoose => 'Choose from the gallery';
+
+  @override
+  String get paperTip =>
+      'Take it in good light, straight from above, with the whole paper in view.';
+
+  @override
+  String get paperOpening => 'Opening the photo…';
+
+  @override
+  String get paperPhotoLabel =>
+      'Your photo of the paper. Tap to make it bigger';
+
+  @override
+  String get paperLook =>
+      'Is the whole paper in view, and are the words clear? Then have it read.';
+
+  @override
+  String get paperPrivacy =>
+      'To be read, the photo goes to Meta’s AI service, with any names and addresses on it. The words then go to the agent’s AI services. MyLaws keeps neither. Do not send a photo of an ID card, passport or bank card.';
+
+  @override
+  String get paperSend => 'Send it to be read';
+
+  @override
+  String get paperAnother => 'Choose another photo';
+
+  @override
+  String get paperReading => 'Reading the words. This takes a few seconds…';
+
+  @override
+  String get paperCompare => 'Compare it with the photo';
+
+  @override
+  String get paperNumbers => 'Are the dates and amounts right?';
+
+  @override
+  String get paperNumbersHint =>
+      'They can be misread. Tap one that is wrong and correct it.';
+
+  @override
+  String get paperWords => 'What I read';
+
+  @override
+  String get paperCut => 'The paper is long, so the end was left out.';
+
+  @override
+  String get paperUse => 'It is right, explain it';
+
+  @override
+  String get paperFold => 'What the paper says';
+
+  @override
+  String paperEntry(String title) {
+    return 'Photo of a paper: $title';
+  }
+
+  @override
+  String get paperUntitled => 'letter';
+
+  @override
+  String get paperNoApp =>
+      'The camera or gallery could not be opened on this phone. Try the other way.';
+
+  @override
+  String get paperNotPicture =>
+      'This is not a picture we can open. Choose a JPG or PNG.';
+
+  @override
+  String get paperTooBig =>
+      'The picture is too big. Take it again, closer to the paper.';
+
+  @override
+  String get paperCannotOpen =>
+      'The picture cannot be opened. Take it again or choose another.';
+
+  @override
+  String get paperUnreadable =>
+      'The words could not be read. Take it again in good light, straight from above, with the whole paper in view.';
+
+  @override
+  String get paperPrivateCard =>
+      'This looks like an ID or a bank card. The agent does not need it. Choose a photo of a letter or notice.';
+
+  @override
+  String get paperLimit =>
+      'You have used today’s photo readings. Type or say what the paper says.';
+
+  @override
+  String get paperTooFast =>
+      'Too many photos in a short time. Try again in a minute.';
+
+  @override
+  String get paperOff =>
+      'Photo reading is not switched on now. Type what the paper says.';
+
+  @override
+  String get paperFailed =>
+      'The photo could not be read. Check your internet and try again, or type what the paper says.';
+
+  @override
+  String get voiceType => 'Speak to type';
+
+  @override
+  String get voiceTypeStop => 'Done speaking';
+
+  @override
+  String get voiceTypeStarting => 'Getting ready…';
+
+  @override
+  String get voiceTypeListening => 'Speak, I am writing it down';
+
+  @override
+  String get voiceTypeFinishing => 'Writing the last words…';
+
+  @override
+  String get voicePackTitle => 'Speak instead of typing';
+
+  @override
+  String get voicePackBody =>
+      'Say your problem in Bangla or English and it is written in the chat box. After this one download it works without internet too.';
+
+  @override
+  String get voicePackPrivate => 'Your voice stays on this phone.';
+
+  @override
+  String get voicePackBn => 'Bangla';
+
+  @override
+  String get voicePackEn => 'English';
+
+  @override
+  String get voicePackGet => 'Download';
+
+  @override
+  String get voicePackData =>
+      'You are on mobile data. Wi-Fi is better for this.';
+
+  @override
+  String get voicePackLoading => 'Downloading…';
+
+  @override
+  String get voicePackSetup => 'Setting up…';
+
+  @override
+  String get voicePackKeep =>
+      'You can close this. The download goes on while the app is open.';
+
+  @override
+  String get voicePackDone => 'Ready';
+
+  @override
+  String get voicePackDoneBody =>
+      'Press the microphone and speak. Check names, amounts and dates before you send.';
+
+  @override
+  String get voicePackStart => 'Start speaking';
+
+  @override
+  String get voicePackRetry => 'Try again';
+
+  @override
+  String get voiceOffline =>
+      'The download stopped. Check your internet and try again; it goes on from where it was.';
+
+  @override
+  String get voiceStorage =>
+      'There is not enough free space on this phone. Free some space and try again.';
+
+  @override
+  String get voiceDamaged => 'The download was damaged. Please try again.';
+
+  @override
+  String get voiceMicBlocked =>
+      'The microphone is not allowed. Allow it to speak, or type instead.';
+
+  @override
+  String get voiceMicFailed =>
+      'The microphone did not start. See if another app is using it, or type instead.';
+
+  @override
+  String get voiceEngine =>
+      'Voice typing does not work on this phone. Please type instead.';
+
+  @override
+  String get voiceNothing =>
+      'No words were heard. Speak a little closer to the phone.';
+
+  @override
+  String get voiceSettings => 'Settings';
 }

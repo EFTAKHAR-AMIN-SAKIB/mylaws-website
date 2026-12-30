@@ -9,6 +9,7 @@ import 'package:mylaws/core/services/agent_audio.dart';
 import 'package:mylaws/data/remote/agent_service.dart';
 import 'package:mylaws/data/remote/live_client.dart';
 import 'package:mylaws/domain/agent/agent_talk.dart';
+import 'package:mylaws/domain/agent/letter.dart';
 
 /// Answers only when the test says so, so every step of the work can be looked at while it runs.
 class FakeAgentService implements AgentService {
@@ -35,6 +36,14 @@ class FakeAgentService implements AgentService {
     calls++;
     if (noCall != null) throw noCall!;
     return LivePass(token: 't$calls', model: 'models/a', expiresAt: DateTime.now().add(const Duration(minutes: 15)));
+  }
+
+  final photos = <(Uint8List, Completer<Letter>)>[];
+
+  @override
+  Future<Letter> readPhoto(Uint8List jpeg) {
+    photos.add((jpeg, Completer()));
+    return photos.last.$2.future;
   }
 
   void reply(String text, [List<AgentCall> calls = const []]) => rounds.last.$3.complete(AgentReply(text, calls));

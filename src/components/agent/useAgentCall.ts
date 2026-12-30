@@ -145,7 +145,8 @@ export function useAgentCall({ lang, user }: { lang: 'bn' | 'en'; user: User | n
         said,
         [...live.found.values()],
         [...live.sources, live.file.guide ? JSON.stringify(live.file.guide) : ''],
-        [...wordsOfPerson(live.entries), ...live.file.facts.map((f) => f.value)]
+        [...wordsOfPerson(live.entries), ...live.file.facts.map((f) => f.value)],
+        live.entries.flatMap((e) => (e.letter ? [e.letter.text] : []))
       ),
     [live]
   );

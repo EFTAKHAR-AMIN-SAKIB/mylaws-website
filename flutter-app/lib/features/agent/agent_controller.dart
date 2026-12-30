@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,6 +16,7 @@ import '../../domain/agent/agent_talk.dart';
 import '../../domain/agent/agent_text.dart';
 import '../../domain/agent/case_file.dart';
 import '../../domain/agent/claim_numbers.dart';
+import '../../domain/agent/letter.dart';
 import '../../domain/drafts/draft_template_catalog.dart';
 import '../../domain/models/draft_document.dart';
 import '../../domain/models/source_record.dart';
@@ -52,7 +54,9 @@ sealed class AgentEntry {
 }
 
 class PersonEntry extends AgentEntry {
-  const PersonEntry(super.id, super.text, {super.open});
+  /// A paper they photographed, in words. [text] is then what it is.
+  final Letter? letter;
+  const PersonEntry(super.id, super.text, {super.open, this.letter});
 }
 
 class AnswerEntry extends AgentEntry {
@@ -195,23 +199,29 @@ class AgentController extends StateNotifier<AgentState> {
   /// The words of the person for which the application was opened last.
   int _shownFor = -1;
 
+  /// Everything the person said, wrote or showed: the numbers and names in it are theirs to hear again.
   List<String> get _said => [
         for (final e in state.entries)
-          if (e is PersonEntry) e.text
+          if (e is PersonEntry) e.letter == null ? e.text : '${e.text} ${e.letter!.text}'
       ];
 
-  bool send(String raw, {required String language}) {
+  /// Has the words on a photographed paper copied out. They reach the agent only through [send].
+  Future<Letter> readPhoto(Uint8List jpeg) => _service.readPhoto(jpeg);
+
+  /// [letter]: a paper the person photographed and compared; [raw] is then the short line shown for it.
+  bool send(String raw, {required String language, Letter? letter}) {
     final text = cutTo(raw.trim(), maxTyped);
     if (text.isEmpty || state.working || state.call == CallPhase.starting) return false;
     _language = language;
-    final urgent = EmergencyDetector.urgentKind(text);
-    final told = _edits.isEmpty ? text : '[On the screen the person changed: ${_edits.join('; ')}]\n$text';
+    final urgent = letter == null ? EmergencyDetector.urgentKind(text) : null;
+    final words = letter?.forModel() ?? text;
+    final told = _edits.isEmpty ? words : '[On the screen the person changed: ${_edits.join('; ')}]\n$words';
     _edits = [];
     final line = _line;
     if (line == null) _turns = [...(_turns ?? _turnsSpoken()), UserTurn(told)];
     if (line != null) _closeEntries();
     state = state.copyWith(
-      entries: [...state.entries, PersonEntry(++_ids, text)],
+      entries: [...state.entries, PersonEntry(++_ids, text, letter: letter)],
       file: state.file.copyWith(asks: const []),
       urgent: urgent == null ? null : () => urgent,
     );
@@ -219,6 +229,7 @@ class AgentController extends StateNotifier<AgentState> {
       _answer();
     } else {
       _audio?.hush();
+      _skipVoice = false;
       _lastSign = DateTime.now();
       _waiting = true;
       _answered = _reminded = false;
@@ -291,7 +302,8 @@ class AgentController extends StateNotifier<AgentState> {
     }
 
     try {
-      await searchFirst(turns, (call) => use(call, quiet: true));
+      final letter = state.entries.whereType<PersonEntry>().lastOrNull?.letter;
+      await searchFirst(turns, (call) => use(call, quiet: true), about: letter?.searches ?? const []);
       final raw = await writtenAnswer(
         turns,
         ask: (sent, finish) async {
@@ -358,6 +370,10 @@ class AgentController extends StateNotifier<AgentState> {
         state.found.values,
         [..._sources, if (state.file.guide != null) jsonEncode(state.file.guide!.toJson())],
         [..._said, for (final f in state.file.facts) f.value],
+        [
+          for (final e in state.entries)
+            if (e case PersonEntry(:final Letter letter)) letter.text
+        ],
       );
 
   /// Brings the case file up to date after an answer. The person reads meanwhile; if it fails, nothing is lost.
@@ -387,7 +403,10 @@ class AgentController extends StateNotifier<AgentState> {
   }
 
   void _showFileIfAsked() {
-    if (state.file.application != null && asksToSeeApplication(_said.lastOrNull ?? '')) _showFile();
+    if (state.file.application != null &&
+        asksToSeeApplication(state.entries.whereType<PersonEntry>().lastOrNull?.text ?? '')) {
+      _showFile();
+    }
   }
 
   void _updateCase(Map<String, dynamic> args) => state = state.copyWith(
@@ -437,7 +456,8 @@ class AgentController extends StateNotifier<AgentState> {
         final type = AgentApplication.typeOf(args['type']);
         if (type == null) return const {'error': 'Unknown application type.'};
         final before = state.file.application;
-        final show = before?.type == type.name && (args['values'] is! List || (args['values'] as List).isEmpty);
+        final show =
+            before?.type == type.name && (args['values'] is! List || (args['values'] as List).isEmpty);
         final application = AgentApplication.build(type, args['values'],
             previous: before?.type == type.name ? before!.values : const {},
             said: _said.join(' '),
@@ -519,16 +539,27 @@ class AgentController extends StateNotifier<AgentState> {
     return math.min(1, (audio != null && audio.speaking ? audio.level : _micLevel) * 6);
   }
 
-  Iterable<({bool person, String text})> get _spoken =>
-      state.entries.map((e) => (person: e is PersonEntry, text: e.text));
-
-  List<AgentTurn> _turnsSpoken() => turnsFromTalk(_spoken, state.file);
+  /// A photographed paper is quoted in full, and is to be explained only while it is the last thing said.
+  List<AgentTurn> _turnsSpoken() {
+    final last = state.entries.where((e) => e.text.trim().isNotEmpty).lastOrNull;
+    return turnsFromTalk([
+      for (final e in state.entries)
+        (
+          person: e is PersonEntry,
+          text: e is PersonEntry && e.letter != null ? e.letter!.forModel(answer: identical(e, last)) : e.text
+        )
+    ], state.file);
+  }
 
   /// What a line that does not know this talk is told first.
   String _talkSoFar() {
-    final all = _spoken.where((e) => e.text.isNotEmpty).toList();
+    final all = state.entries.where((e) => e.text.isNotEmpty).toList();
     var said = [
-      for (final e in all.skip(math.max(0, all.length - 12))) '${e.person ? 'Person' : 'You'}: ${e.text}'
+      for (final e in all.skip(math.max(0, all.length - 12)))
+        '${e is PersonEntry ? 'Person' : 'You'}: ${e.text}${switch (e) {
+          PersonEntry(:final Letter letter) => ' (a paper they photographed: "${cutTo(letter.text, 1200)}")',
+          _ => ''
+        }}'
     ].join('\n');
     if (said.length > 3000) said = said.substring(said.length - 3000);
     return '[You are carrying on an earlier talk with this person. Case file: ${jsonEncode(state.file.forModel())}\nLast words:\n$said\nIf their last words are still unanswered, answer them now. Otherwise say in one short sentence that you can go on, and ask the next question.]';
@@ -736,7 +767,7 @@ class AgentController extends StateNotifier<AgentState> {
         if (!e.open)
           e
         else if (e is PersonEntry)
-          PersonEntry(e.id, e.text)
+          PersonEntry(e.id, e.text, letter: e.letter)
         else if (i == last)
           _checked(e.id, e.text, spoken: true)
         else
@@ -744,7 +775,9 @@ class AgentController extends StateNotifier<AgentState> {
     ];
     if (last >= 0) used.addAll((list[last] as AnswerEntry).used);
     state = state.copyWith(
-        entries: list, file: used.isEmpty ? null : state.file.withLaws(used), work: last >= 0 ? const [] : null);
+        entries: list,
+        file: used.isEmpty ? null : state.file.withLaws(used),
+        work: last >= 0 ? const [] : null);
   }
 
   void _onLine(LiveEvent event, int run) {
@@ -855,7 +888,8 @@ class AgentController extends StateNotifier<AgentState> {
       response = await _runTool(call, () => mounted && run == _run);
     } catch (_) {
       response = const {
-        'error': 'This did not work. Do not state any law from it. Say so in a few words and offer to try again.'
+        'error':
+            'This did not work. Do not state any law from it. Say so in a few words and offer to try again.'
       };
     }
     if (!mounted || run != _run) return;

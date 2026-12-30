@@ -67,7 +67,7 @@ Fill in your details once and export a clean, multi-page A4 PDF rendered locally
 - **Local by default:** Saved conversations, drafts, and settings stay on your phone (`SharedPreferences`).
 - **No cloud auto-backup:** `android:allowBackup="false"` is set in `AndroidManifest.xml`, so Android never silently uploads your local chats or drafts to Google Drive.
 - **Encrypted sign-in sessions:** If you choose to sign in, Firebase tokens are stored in Android Keystore-backed encrypted storage (`flutter_secure_storage`).
-- **Minimal permissions & zero tracking:** The app requests only `INTERNET` and `ACCESS_NETWORK_STATE`—no location, camera, microphone, or contacts. There are no analytics SDKs, Crashlytics, or ad trackers.
+- **Minimal permissions & zero tracking:** The app requests `INTERNET`, `ACCESS_NETWORK_STATE` and, only when you choose to speak, the microphone—no location, camera, or contacts. There are no analytics SDKs, Crashlytics, or ad trackers.
 - **Full control:** You can toggle cloud history off in Settings, redact/clear local items, or permanently delete your account and cloud data right from the app.
 
 ---

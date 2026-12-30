@@ -8,6 +8,7 @@ import 'package:mylaws/domain/agent/agent_application.dart';
 import 'package:mylaws/domain/agent/agent_text.dart';
 import 'package:mylaws/domain/agent/case_file.dart';
 import 'package:mylaws/domain/agent/claim_numbers.dart';
+import 'package:mylaws/domain/agent/letter.dart';
 
 /// The website's tests/agent_parity.test.ts writes and reads the same file: the same words must give the same
 /// dates, checks and case file on both.
@@ -58,6 +59,23 @@ void main() {
         _ => file.withGuide(CaseGuide.fromJson(s['guide'])),
       };
       expect({...file.forModel(), 'asks': file.asks}, s['out'], reason: 'step $i');
+    }
+  });
+
+  test('a photographed paper: what the agent is told, what is looked up, what is compared', () {
+    for (final r in rows('letters')) {
+      final letter = Letter.fromJson(r['letter'])!;
+      expect(letter.forModel(), r['told']);
+      expect(letter.forModel(answer: false), r['quoted']);
+      expect(letter.searches, r['searches']);
+      expect(Letter.keyNumbers(letter.text), r['numbers']);
+    }
+    final paper = j['paper'] as String;
+    for (final r in rows('deadlines')) {
+      expect(unsureClaims(r['text'], const [], const [], [paper], [paper]), r['out'], reason: r['text']);
+    }
+    for (final r in rows('keyed')) {
+      expect(Letter.keyNumbers(r['text']), r['out'], reason: r['text']);
     }
   });
 

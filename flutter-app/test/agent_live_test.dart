@@ -9,6 +9,7 @@ import 'package:http/io_client.dart';
 import 'package:mylaws/data/remote/agent_service.dart';
 import 'package:mylaws/data/remote/online_api_client.dart';
 import 'package:mylaws/domain/agent/agent_talk.dart';
+import 'package:mylaws/domain/agent/letter.dart';
 import 'package:mylaws/features/agent/agent_controller.dart';
 
 import 'support/fake_agent.dart';
@@ -17,6 +18,9 @@ const _server = String.fromEnvironment('AGENT_SERVER');
 
 /// A question spoken in English: a 16 kHz, 16-bit mono WAV file.
 const _spoken = String.fromEnvironment('AGENT_SPOKEN');
+
+/// A photographed notice, as a JPEG file.
+const _paper = String.fromEnvironment('AGENT_PAPER');
 
 class _AsOneDevice extends http.BaseClient {
   final _inner = IOClient(HttpClient());
@@ -68,6 +72,26 @@ void main() {
     expect((answer as AnswerEntry).used, isNotEmpty);
     expect(agent.state.file.facts, isNotEmpty);
   }, skip: _server.isEmpty ? 'needs a running server' : false, timeout: const Timeout(Duration(minutes: 3)));
+
+  test('one real photographed notice, from the picture to the answer', () async {
+    final agent = AgentController(_Loud(OnlineApiClient(baseUrl: _server, client: _AsOneDevice())));
+    final clock = Stopwatch()..start();
+    final letter = await agent.readPhoto(File(_paper).readAsBytesSync());
+    debugPrint('${clock.elapsed.inMilliseconds} ms  read: ${letter.title} | ${letter.about} | ${letter.names}\n${letter.text}');
+    debugPrint('to compare: ${Letter.keyNumbers(letter.text)}');
+    agent.send('কাগজের ছবি: ${letter.title}', language: 'bn', letter: letter);
+    while (agent.state.working || agent.state.noting) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+    final answer = agent.state.entries.last;
+    debugPrint('${clock.elapsed.inMilliseconds} ms\n${answer.text}');
+    debugPrint('${agent.state.file.forModel()}');
+    expect(agent.state.problem, isNull);
+    expect(answer, isA<AnswerEntry>());
+    debugPrint('used ${(answer as AnswerEntry).used}  doubts ${answer.doubts}');
+  },
+      skip: _server.isEmpty || _paper.isEmpty ? 'needs a running server and a picture' : false,
+      timeout: const Timeout(Duration(minutes: 3)));
 
   test('one real spoken talk: heard, looked up, answered in sound and words', () async {
     final audio = FakeAudio();

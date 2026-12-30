@@ -17,6 +17,7 @@ import '../conversation/user_bubble.dart';
 import 'agent_controller.dart';
 import 'agent_work.dart';
 import 'case_file_sheet.dart';
+import 'paper_reader.dart';
 import 'stitch.dart';
 import 'voice_stage.dart';
 
@@ -49,6 +50,9 @@ class _AgentViewState extends ConsumerState<AgentView> with WidgetsBindingObserv
   /// During a call: the written page instead of the ring.
   bool _writing = false;
 
+  /// The phone's camera or gallery is open for a paper: the app in the background is then not put away.
+  bool _photo = false;
+
   @override
   void initState() {
     super.initState();
@@ -59,7 +63,7 @@ class _AgentViewState extends ConsumerState<AgentView> with WidgetsBindingObserv
   /// A phone that is put away, or another page on top, must not leave an open microphone behind.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused) ref.read(agentProvider.notifier).endCall();
+    if (state == AppLifecycleState.paused && !_photo) ref.read(agentProvider.notifier).endCall();
   }
 
   @override
@@ -201,6 +205,26 @@ class _AgentViewState extends ConsumerState<AgentView> with WidgetsBindingObserv
       agent.talk(language: settings.appLanguage);
     }
 
+    /// During a call the line stays, but the microphone and the voice rest while the person looks at the paper.
+    Future<void> addPaper() async {
+      if (_photo) return;
+      _photo = true;
+      FocusScope.of(context).unfocus();
+      final micWasOn = s.call == CallPhase.live && s.micOn;
+      if (s.call == CallPhase.live) agent.hush();
+      if (micWasOn) await agent.toggleMic();
+      if (!context.mounted) return;
+      final letter = await showPaperReader(context, isBangla: bn);
+      _photo = false;
+      if (!mounted) return;
+      if (letter != null) {
+        final title = letter.title.trim().isEmpty ? t.paperUntitled : letter.title.trim();
+        agent.send(t.paperEntry(title), language: settings.appLanguage, letter: letter);
+      }
+      final now = ref.read(agentProvider);
+      if (micWasOn && now.call == CallPhase.live && !now.micOn) await agent.toggleMic();
+    }
+
     final onCall = s.call != CallPhase.none;
     final typing = View.of(context).viewInsets.bottom > 0;
     final newTalk = s.entries.isEmpty || onCall
@@ -262,6 +286,8 @@ class _AgentViewState extends ConsumerState<AgentView> with WidgetsBindingObserv
                   talkLabel: t.agentTalk,
                   children: [
                       if (s.problem != null) problem(s.problem!),
+                      const SizedBox(height: 24),
+                      _PaperStart(t: t, onTap: addPaper),
                       const SizedBox(height: 20),
                       Text(t.agentCaution,
                           textAlign: TextAlign.center,
@@ -289,7 +315,15 @@ class _AgentViewState extends ConsumerState<AgentView> with WidgetsBindingObserv
                               switch (e) {
                                 PersonEntry() => KeyedSubtree(
                                     key: i == lastPerson ? _question : ValueKey(e.id),
-                                    child: UserBubble(text: e.text, isBangla: bn)),
+                                    child: e.letter == null
+                                        ? UserBubble(text: e.text, isBangla: bn)
+                                        : Column(
+                                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                                            children: [
+                                              UserBubble(text: e.text, isBangla: bn),
+                                              PaperFold(letter: e.letter!, isBangla: bn),
+                                            ],
+                                          )),
                                 AnswerEntry() =>
                                   _Answer(key: ValueKey(e.id), entry: e, state: s, isBangla: bn, num: num),
                               },
@@ -355,6 +389,8 @@ class _AgentViewState extends ConsumerState<AgentView> with WidgetsBindingObserv
           maxLength: AgentController.maxTyped,
           onVoice: onCall ? null : talk,
           voiceLabel: t.agentTalk,
+          onPhoto: s.call == CallPhase.starting ? null : addPaper,
+          photoLabel: t.paperAdd,
           onSend: () {
             if (say(_input.text)) _input.clear();
           },
@@ -461,6 +497,48 @@ class _Welcome extends StatelessWidget {
               ],
               ...children,
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The way in for someone who holds a letter and does not know what to ask.
+class _PaperStart extends StatelessWidget {
+  final AppLocalizations t;
+  final VoidCallback onTap;
+  const _PaperStart({required this.t, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final ext = context.appTheme;
+    return Semantics(
+      button: true,
+      child: Material(
+        color: ext.surface,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18), side: BorderSide(color: ext.borderSubtle)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: const Key('agent_paper'),
+          onTap: () {
+            HapticFeedback.lightImpact();
+            onTap();
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(children: [
+              Icon(Icons.photo_camera_outlined, size: 24, color: ext.calloutAccent),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(t.paperStart, style: agentText(context, 15.5, weight: FontWeight.w600)),
+                  Text(t.paperStartHint,
+                      style: agentText(context, 14, height: 1.45, color: ext.onSurfaceVariant)),
+                ]),
+              ),
+            ]),
           ),
         ),
       ),

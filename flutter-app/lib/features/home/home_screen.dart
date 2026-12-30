@@ -18,6 +18,9 @@ import '../conversation/composer.dart';
 import '../conversation/thread_view.dart';
 import '../drawer/drawer_shell.dart';
 import '../law_pack/law_pack_banner.dart';
+import '../voice_typing/dictation_bar.dart';
+import '../voice_typing/voice_packs_sheet.dart';
+import '../voice_typing/voice_typing_controller.dart';
 import '../law_pack/law_pack_sheet.dart';
 import '../../core/services/law_pack/law_pack_background.dart';
 
@@ -28,11 +31,14 @@ class HomeScreen extends ConsumerStatefulWidget {
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends ConsumerState<HomeScreen> {
+class _HomeScreenState extends ConsumerState<HomeScreen>
+    with WidgetsBindingObserver {
   final TextEditingController _composerController = TextEditingController();
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   int _sheetRequestsSeen = 0;
+
+  String? _spoken;
 
   /// The agent's side is built when it is first opened, and then kept as it was left.
   bool _agentOpened = false;
@@ -40,6 +46,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // A tap on the "new law data" notification opens the update sheet here.
     LawPackNotifications.openRequests.addListener(_openLawPackSheet);
     if (LawPackNotifications.openRequests.value > 0) {
@@ -54,8 +61,48 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     showLawPackSheet(context);
   }
 
+  /// A phone that is put away must not leave an open microphone behind.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      ref.read(voiceTypingProvider.notifier).cancel();
+    }
+  }
+
+  /// Nor must another page on top of this one.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!TickerMode.valuesOf(context).enabled) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ref.read(voiceTypingProvider.notifier).cancel();
+      });
+    }
+  }
+
+  /// Words that are spoken go after what is in the box already.
+  void Function(String) _writeInto() {
+    final before = _composerController.text.trimRight();
+    return (words) {
+      final text = before.isEmpty || words.isEmpty ? '$before$words' : '$before $words';
+      _composerController.value = TextEditingValue(
+          text: text, selection: TextSelection.collapsed(offset: text.length));
+    };
+  }
+
+  Future<void> _dictate(String lang) async {
+    final voice = ref.read(voiceTypingProvider.notifier);
+    if (ref.read(voiceTypingProvider).active) return voice.stop();
+    FocusScope.of(context).unfocus();
+    if (!await voice.check()) {
+      if (!mounted || !await showVoicePacksSheet(context)) return;
+    }
+    if (mounted) await voice.start(lang: lang, onText: _writeInto());
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     LawPackNotifications.openRequests.removeListener(_openLawPackSheet);
     _composerController.dispose();
     super.dispose();
@@ -84,7 +131,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final isBn = lang == 'bn';
     final mode = ref.watch(homeModeProvider);
     if (mode == HomeMode.agent) _agentOpened = true;
+    ref.listen(voiceTypingProvider.select((v) => v.problem), (_, problem) {
+      // The download has its own page for what goes wrong there.
+      if (problem == null || ref.read(voiceTypingProvider).packs != PackPhase.ready) return;
+      showVoiceProblem(context, problem, isBangla: isBn,
+          openSettings: ref.read(voiceTypingProvider.notifier).openMicSettings);
+    });
     void setMode(HomeMode m) {
+      ref.read(voiceTypingProvider.notifier).cancel();
       FocusScope.of(context).unfocus();
       ref.read(homeModeProvider.notifier).state = m;
     }
@@ -186,6 +240,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       UserQuota? quota, String lang, AppThemeExtension ext, ThemeData theme) {
     final isBn = lang == 'bn';
     final isDark = theme.brightness == Brightness.dark;
+    final voice = ref.watch(voiceTypingProvider);
+    // The language last spoken in; the app's own language at first.
+    final spoken = _spoken ?? lang;
     return Column(
       children: [
         // Error banner if any
@@ -301,6 +358,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           },
           onSend: () => _sendMessage(_composerController.text, lang),
           onStop: _stopGeneration,
+          dictation: ComposerDictation(
+            phase: voice.dictation,
+            level: voice.level,
+            lang: voice.active ? voice.lang : spoken,
+            isBangla: isBn,
+            onToggle: () => _dictate(spoken),
+            onLanguage: (l) {
+              setState(() => _spoken = l);
+              ref
+                  .read(voiceTypingProvider.notifier)
+                  .switchLanguage(l, onText: _writeInto);
+            },
+          ),
         ),
       ],
     );

@@ -25,13 +25,13 @@ function vagueFees(said: string, sources: string): string[] {
     .map((x) => (x.length > 90 ? `${x.slice(0, 90).trim()}…` : x));
 }
 
-/** What could not be matched, as it was said. sources: every tool result of this talk. told: what the person said. */
-export function unsureClaims(said: string, found: readonly Provision[], sources: readonly string[], told: readonly string[]): string[] {
+/** What could not be matched, as it was said. sources: every tool result of this talk. told: what the person said. papers: what the papers they showed say. */
+export function unsureClaims(said: string, found: readonly Provision[], sources: readonly string[], told: readonly string[], papers: readonly string[] = []): string[] {
   const texts = [...found.map(provisionGroundingText), ...sources];
   const own = told.flatMap((x) => [x, wordsAsDigits(x)]);
   // A phone number, an amount or a year the person gave is theirs to hear again.
   const ownNumbers = new Set(own.flatMap((x) => normalizeDigits(x).replace(/(\d)[\s-](?=\d)/g, '$1').match(/\d{4,}/g) ?? []));
-  const claims = ungroundedClaims(said, texts, own, new Set())
+  const claims = ungroundedClaims(said, texts, own, new Set(), papers.flatMap((x) => [x, wordsAsDigits(x)]))
     .filter((c) => c.kind !== 'section')
     .filter((c) => !ownNumbers.has(c.value.replace(/\D/g, '')))
     .filter((c) => !(c.kind === 'number' && +c.value >= 1800 && +c.value <= 2100))

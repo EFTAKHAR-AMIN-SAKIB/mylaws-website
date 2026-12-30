@@ -126,6 +126,15 @@ final _periodRule = RegExp(
     caseSensitive: false,
     unicode: true);
 
+// A time limit written in a paper the person showed may be repeated as the paper's, but not as what the law says.
+final _namesLaw = RegExp(nfc(r'ধারা|অনুচ্ছেদ|বিধি|আইন(?!ি|জীবী)|\b(?:law|sections?|articles?|acts?)\b'),
+    caseSensitive: false, unicode: true);
+
+/// Like [_factKey], for a time limit as papers write it: "৭ (সাত) কর্মদিবস" too.
+String? _paperKey(String q) =>
+    _factKey(q) ??
+    (_workingDay.hasMatch(q) ? 'workday:${collectNumbers(q).reduce((a, b) => a > b ? a : b)}' : null);
+
 String _sentenceAround(String text, int at) {
   var start = 0;
   for (final m in RegExp(r'[।?!\n]|\.(?=\s|$)').allMatches(text)) {
@@ -142,8 +151,10 @@ class UngroundedClaim {
 }
 
 /// The numbers in [answer] that are in none of [sources]. The person's own amounts and periods ([told]) may be
-/// repeated, but never in a sentence that states a penalty, a fee, a limit or a deadline.
-List<UngroundedClaim> ungroundedClaims(String answer, List<String> sources, List<String> told) {
+/// repeated, but never in a sentence that states a penalty, a fee, a limit or a deadline. A time limit in the
+/// [papers] they showed may be repeated as a deadline, but not as the law's.
+List<UngroundedClaim> ungroundedClaims(String answer, List<String> sources, List<String> told,
+    [List<String> papers = const []]) {
   final text = normalizeDigits(answer);
   if (text.trim().isEmpty) return const [];
   final supported = {for (final s in sources) ...collectNumbers(s)};
@@ -152,7 +163,16 @@ List<UngroundedClaim> ungroundedClaims(String answer, List<String> sources, List
       for (final m in _quantity.allMatches(normalizeDigits(t)))
         if (_factKey(m[0]!) case final String key) key,
   };
+  final inPapers = {
+    for (final p in papers)
+      for (final m in _quantity.allMatches(normalizeDigits(p.replaceAll(RegExp(r'\s*\([^)\n]{1,60}\)'), ''))))
+        if (_paperKey(m[0]!) case final String key) key,
+  };
   bool isOwn(String q, int at) {
+    if (inPapers.contains(_paperKey(q))) {
+      final around = nfc(_sentenceAround(text, at));
+      if (!_amountRule.hasMatch(around) && !_namesLaw.hasMatch(around)) return true;
+    }
     final key = _factKey(q);
     if (key == null || !own.contains(key)) return false;
     final sentence = nfc(_sentenceAround(text, at));
@@ -227,9 +247,10 @@ List<String> _vagueFees(String said, String sources) {
 }
 
 /// Fees, fines, time limits and phone numbers that are in nothing the agent was given. [sources]: every tool result
-/// of this talk. [told]: what the person wrote.
+/// of this talk. [told]: what the person wrote. [papers]: what the papers they showed say.
 List<String> unsureClaims(
-    String said, Iterable<SourceRecord> found, List<String> sources, List<String> told) {
+    String said, Iterable<SourceRecord> found, List<String> sources, List<String> told,
+    [List<String> papers = const []]) {
   final texts = [...found.map(provisionText), ...sources];
   final own = [
     for (final t in told) ...[t, _wordsAsDigits(t)]
@@ -240,7 +261,9 @@ List<String> unsureClaims(
           .allMatches(normalizeDigits(t).replaceAllMapped(RegExp(r'(\d)[\s-](?=\d)'), (m) => m[1]!)))
         m[0]!,
   };
-  final claims = ungroundedClaims(said, texts, own)
+  final claims = ungroundedClaims(said, texts, own, [
+    for (final p in papers) ...[p, _wordsAsDigits(p)]
+  ])
       .where((c) => c.kind != 'section')
       .where((c) => !ownNumbers.contains(c.value.replaceAll(RegExp(r'\D'), '')))
       .where((c) => !(c.kind == 'number' &&

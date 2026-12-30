@@ -35,6 +35,7 @@ dependencies:
   url_launcher: ^6.3.0
   crypto: ^3.0.3 # SHA-256 of downloaded model files (Phase D)
   http: ^1.2.1
+  ffi: ^2.1.0 # dart.dev, BSD-3; already in the app through other packages. Strings for the speech library (voice typing)
   # Authentication & Google Sign-In
   google_sign_in: ^6.2.1
   flutter_secure_storage: ^10.3.4

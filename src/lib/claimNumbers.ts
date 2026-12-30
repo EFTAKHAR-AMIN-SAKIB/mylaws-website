@@ -245,6 +245,15 @@ const PERIOD_RULE =
 const AMOUNT_RULE_NFC = new RegExp(AMOUNT_RULE.source.normalize('NFC'), 'iu');
 const PERIOD_RULE_NFC = new RegExp(PERIOD_RULE.source.normalize('NFC'), 'iu');
 
+// A time limit written in a paper the person showed may be repeated as the paper's, but not as what the law says.
+const NAMES_LAW = /ধারা|অনুচ্ছেদ|বিধি|আইন(?!ি|জীবী)|\b(?:law|sections?|articles?|acts?)\b/iu;
+const NAMES_LAW_NFC = new RegExp(NAMES_LAW.source.normalize('NFC'), 'iu');
+
+/** Like factKey, for a time limit as papers write it: "৭ (সাত) কর্মদিবস" too. */
+const paperKey = (quantity: string): string | null => factKey(quantity) ?? (/working|কার্য|কর্ম/i.test(quantity) ? `workday:${Math.max(...collectNumbers(quantity))}` : null);
+const paperKeys = (papers: string[]): Set<string | null> =>
+  new Set(papers.flatMap((p) => [...normalizeDigits(p.replace(/\s*\([^)\n]{1,60}\)/g, '')).matchAll(QUANTITY)].map((m) => paperKey(m[0]))));
+
 /** The sentence of `text` around `at` (a full stop inside a number does not end it). */
 function sentenceAround(text: string, at: number): string {
   let start = 0;
@@ -262,12 +271,14 @@ function sentenceAround(text: string, at: number): string {
  * `userTexts` are the citizen's own messages. The answer may repeat an amount or a period they gave ("the
  * 20,000 taka you lost", "3 months of unpaid salary"), but only as their fact: never in a sentence that states
  * a penalty, fee or limit, and a period never in a sentence about the law or a deadline.
+ * `papers` are the words of papers they showed: a time limit in one may be repeated as a deadline, but not as the law's.
  */
 export function ungroundedClaims(
   answer: string,
   groundingTexts: string[],
   userTexts: string[],
-  years: ReadonlySet<number>
+  years: ReadonlySet<number>,
+  papers: string[] = []
 ): UngroundedClaim[] {
   const text = normalizeDigits(answer || '');
   if (!text.trim()) return [];
@@ -275,7 +286,13 @@ export function ungroundedClaims(
   const supported = new Set<number>();
   for (const g of groundingTexts) for (const n of collectNumbers(g)) supported.add(n);
   const ownFacts = userFactKeys(userTexts);
+  const inPapers = paperKeys(papers);
   const isOwnFact = (quantity: string, index: number): boolean => {
+    if (inPapers.size) {
+      const around = sentenceAround(text, index).normalize('NFC');
+      const key = paperKey(quantity);
+      if (key && inPapers.has(key) && !AMOUNT_RULE_NFC.test(around) && !NAMES_LAW_NFC.test(around)) return true;
+    }
     const key = factKey(quantity);
     if (!key || !ownFacts.has(key)) return false;
     const sentence = sentenceAround(text, index).normalize('NFC');
