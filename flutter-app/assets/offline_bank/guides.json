@@ -1,0 +1,2052 @@
+{
+ "schema": "mylaws-offline-guides/1",
+ "everyday": [
+  {
+   "id": "gas_leak",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "গ্যাস.*(গন্ধ|লিক|বের হ)|(gas|gash).*(smell|leak|gondho)|smell.*gas\\b"
+     ],
+     "none": [
+      "গ্যাস্ট্রিক"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "গ্যাস লিক",
+    "en": "Gas leak"
+   },
+   "opener": {
+    "bn": "এখনই সাবধান হোন। আগুন জ্বালাবেন না, বৈদ্যুতিক সুইচ অন বা অফ করবেন না। চুলা আর সিলিন্ডারের চাবি বন্ধ করুন, দরজা-জানালা খুলে দিন, তারপর সবাইকে নিয়ে বাইরে চলে যান।",
+    "en": "Act now. Do not light anything and do not turn any electric switch on or off. Close the stove and cylinder valves, open the doors and windows, then take everyone outside."
+   },
+   "steps": [
+    {
+     "bn": "বাইরে নিরাপদ জায়গায় গিয়ে ৯৯৯-এ ফোন করুন",
+     "en": "Once outside and safe, call 999"
+    },
+    {
+     "bn": "মিস্ত্রি বা গ্যাস কোম্পানির লোক দেখে ঠিক না করা পর্যন্ত চুলা জ্বালাবেন না",
+     "en": "Do not light the stove until a technician or the gas company has fixed it"
+    }
+   ]
+  },
+  {
+   "id": "house_intruder",
+   "category": "threats",
+   "when": [
+    {
+     "all": [
+      "চোর|ডাকাত|চর (ঢু|ধু)ক|\\b(chor|cor|dakat|thief|thieves|burglars?|robbers?|intruders?)\\b",
+      "ঢুক|[ধ]ুক|ঢোকার|\\b(dhuk\\w*|duk(ch|s|e)\\w*|enter(ed|ing|s)?|break(ing|s)? in\\w*|broke in\\w*|broken in\\w*|inside)\\b|ডাকাত (পড়|এসে|আস)|চোর (এসে|আস)|\\b(dakat|chor|cor) (por|esh|es|as)\\w*"
+     ],
+     "none": [
+      "নিয়ে (গে|গি|পালি|নিয়ে)|নিয়েছে|চুরি (হ|ক)|খোয়া|নেই|নাই|\\b(took|taken|stole|stolen|missing|gone|nai|nei|nise|curi|churi|chori)\\b|\\bniye (ge|gi|pal)",
+      "যাতে|না পারে|ঠেকা|ব্যাংক|একাউন্ট|অ্যাকাউন্ট|ফেসবুক|\\b(jate|prevent|account|facebook|bank|phone)\\b",
+      "পুলিশ|বাড়িওয়ালা|\\b(police|bariwala|landlord)\\b"
+     ]
+    },
+    {
+     "all": [
+      "(কেউ|অচেনা|অপরিচিত|কে যেন|কারা যেন).*(ঢুকেছে|ঢুকছে|ঢুকে পড়|ঢোকার চেষ্টা|ঢুকতে চেষ্টা)|\\b(someone|somebody|a stranger|strangers)\\b.*\\b(broke in\\w*|breaking in\\w*|is in(side)?|entered|trying to (break|get) in\\w*)\\b|\\b(keu|ochena|oporichito)\\b.*\\bdhuk(e|c|s)\\w*",
+      "বাসা|বাড়ি|ঘর|ফ্ল্যাট|\\b(basa\\w*|bari(te)?|ghor\\w*|house|home|flat|apartment|room)\\b"
+     ],
+     "none": [
+      "নিয়ে (গে|গি|পালি|নিয়ে)|নিয়েছে|চুরি (হ|ক)|খোয়া|নেই|নাই|\\b(took|taken|stole|stolen|missing|gone|nai|nei|nise|curi|churi|chori)\\b|\\bniye (ge|gi|pal)",
+      "যাতে|না পারে|ঠেকা|ব্যাংক|একাউন্ট|অ্যাকাউন্ট|ফেসবুক|\\b(jate|prevent|account|facebook|bank|phone)\\b",
+      "পুলিশ|বাড়িওয়ালা|\\b(police|bariwala|landlord)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "penal-448",
+    "penal-457"
+   ],
+   "drafts": [
+    "gd"
+   ],
+   "title": {
+    "bn": "বাসায় চোর বা অচেনা লোক ঢুকেছে",
+    "en": "An intruder in your home"
+   },
+   "opener": {
+    "bn": "সে এখনো ভেতরে থাকলে আগে নিজেকে আর পরিবারকে নিরাপদ করুন, তারপর ৯৯৯-এ ফোন করুন। জিনিস বাঁচাতে একা মুখোমুখি হবেন না।",
+    "en": "If the intruder is still inside, get yourself and your family safe first, then call 999. Do not face them alone to save your things."
+   },
+   "next": {
+    "bn": "নিরাপদ জায়গা থেকে এখনই ৯৯৯-এ ফোন করে ঠিকানা বলুন।",
+    "en": "From a safe place, call 999 now and give your address."
+   },
+   "steps": [
+    {
+     "bn": "বের হতে পারলে সবাইকে নিয়ে বের হয়ে যান; না পারলে একটা ঘরে ঢুকে ভেতর থেকে দরজা আটকে দিন",
+     "en": "If you can get out, take everyone out; if not, go into one room and lock the door from inside"
+    },
+    {
+     "bn": "৯৯৯-এ ফোন করে নিচু গলায় ঠিকানা আর কতজন ঢুকেছে বলুন, তারপর প্রতিবেশীকে জানান",
+     "en": "Call 999, quietly give your address and how many people came in, then alert a neighbour"
+    },
+    {
+     "bn": "আপনি বাইরে থাকলে একা ভেতরে যাবেন না, পুলিশ আসা পর্যন্ত অপেক্ষা করুন",
+     "en": "If you are outside, do not go in alone; wait for the police"
+    },
+    {
+     "bn": "কেউ ধরা পড়লে মারধর করবেন না, পুলিশের হাতে তুলে দিন",
+     "en": "If someone is caught, do not beat them; hand them over to the police"
+    },
+    {
+     "bn": "সে চলে গেলে ভাঙা তালা বা জিনিস না ছুঁয়ে ছবি তুলুন, কী কী নেই দেখে থানায় লিখিত অভিযোগ করুন",
+     "en": "Once they have gone, photograph the broken lock and other damage without touching it, check what is missing and complain in writing to the police"
+    }
+   ]
+  },
+  {
+   "id": "injury_by_neglect",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "ম্যানহোল|ফুলের টব|লিফট|গর্তে পড়|সিঁড়ি ভেঙ|ছাদ থেকে.*পড়ে.*(মাথা|আহত|ফেটে)|\\b(manhole|lift|elevator|gorto|gorte)\\b",
+      "পড়ে|ভেঙে|ফেটে|আহত|ব্যথা|আটকে|কেটে|\\b(fell|hurt|injured|broke|stuck|pore|porse|betha|vange)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "অন্যের অবহেলায় দুর্ঘটনা",
+    "en": "Hurt because of someone's neglect"
+   },
+   "opener": {
+    "bn": "আগে চিকিৎসা নিন, বাকি সব পরে। অন্যের অবহেলায় চোট লাগলে চিকিৎসার খরচ চাওয়া যায়, তবে তার জন্য প্রমাণ লাগবে। তাই শুরু থেকেই কাগজপত্র আর ছবি গুছিয়ে রাখুন।",
+    "en": "Get treatment first; everything else can wait. If someone's neglect hurt you, you can ask them for the medical costs, but you will need proof. So keep the papers and photos from the start."
+   },
+   "steps": [
+    {
+     "bn": "ব্যথা বা রক্তপাত বেশি হলে এখনই হাসপাতালে যান, দরকারে ৯৯৯",
+     "en": "For heavy pain or bleeding go to hospital now, or call 999"
+    },
+    {
+     "bn": "জায়গাটার ছবি তুলুন, আর যারা দেখেছেন তাদের নাম ও ফোন নম্বর রাখুন",
+     "en": "Photograph the place and keep the names and phone numbers of people who saw it"
+    },
+    {
+     "bn": "চিকিৎসার কাগজ আর রসিদ রেখে ভবনের মালিক, কমিটি বা সিটি কর্পোরেশনকে লিখিতভাবে জানান",
+     "en": "Keep medical papers and receipts, and tell the building owner, committee or city corporation in writing"
+    },
+    {
+     "bn": "কথায় কাজ না হলে বিনামূল্যের আইনি সহায়তার নম্বর ১৬৬৯৯-এ ফোন করে পরামর্শ নিন",
+     "en": "If talking does not work, call the free legal aid line 16699 for advice"
+    }
+   ]
+  },
+  {
+   "id": "thing_not_returned",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "(বন্ধু|বান্ধবী|পরিচিত|আত্মীয়|রুমমেট|প্রতিবেশী).*(বাইক|ল্যাপটপ|ফোন|মোবাইল|ক্যামেরা|সাইকেল|বই|গাড়ি|জিনিস|গয়না).*(ফেরত|ভেঙে|নষ্ট)|\\b(friend|roommate|cousin|colleague|neighbou?r)\\b.*\\bborrowed\\b.*\\b(laptop|phone|bike|camera|book|car|bicycle|things?)\\b|\\bbondhu\\w*\\b.*\\b(laptop|phone|bike|camera|boi|cycle)\\b.*\\b(ferot|venge|bhenge|nosto|noshto)\\b"
+     ],
+     "none": [
+      "চুরি|ধার.*টাকা|টাকা ধার|হ্যাক|\\b(stole|stolen|churi|hack\\w*)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "জিনিস নিয়ে ফেরত না দেওয়া বা নষ্ট করা",
+    "en": "Someone kept or broke your things"
+   },
+   "opener": {
+    "bn": "বিশ্বাস করে জিনিস দিয়ে এমন হলে খারাপ লাগারই কথা। আগে শান্তভাবে সরাসরি বলুন কবের মধ্যে ফেরত চান, বা সারানোর খরচ কে দেবে। মেসেজে বললে ভালো, তার উত্তরটাই পরে প্রমাণ হয়ে থাকবে।",
+    "en": "It is upsetting when you trusted someone with your things. First tell them calmly by when you want it back, or who will pay for the repair. Do it by message, so their reply stays as proof."
+   },
+   "steps": [
+    {
+     "bn": "জিনিসটা যে আপনার, তার রসিদ, ছবি বা কাগজ বের করে রাখুন",
+     "en": "Find the receipt, photos or papers that show it is yours"
+    },
+    {
+     "bn": "মেসেজে একটা নির্দিষ্ট তারিখ দিন",
+     "en": "Give a clear date by message"
+    },
+    {
+     "bn": "না মানলে দুজনের চেনা কাউকে নিয়ে বসুন",
+     "en": "If they refuse, sit down together with someone you both know"
+    },
+    {
+     "bn": "ফেরত দিতে অস্বীকার করলে থানায় লিখিতভাবে জানাতে পারেন, আর পরামর্শের জন্য ১৬৬৯৯-এ ফোন করুন",
+     "en": "If they refuse to return it you can tell the police in writing; call 16699 for advice"
+    }
+   ]
+  },
+  {
+   "id": "money_sent_by_mistake",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "ভুল (করে |)(অন্য |)(নম্বর|নাম্বার|একাউন্ট|অ্যাকাউন্ট)|ভুল করে.*টাকা (পাঠ|চলে)|\\b(vul|bhul)\\b.*\\b(number|nambar|account)\\b|wrong (\\w+ )?(number|account)|sent.*by mistake",
+      "টাকা|বিকাশ|নগদ|রকেট|\\b(taka|money|bkash|nagad|tk)\\b"
+     ],
+     "none": [
+      "(অচেনা|কেউ|একজন).*পাঠিয়েছে|আমার (একাউন্ট|অ্যাকাউন্ট|নম্বর|বিকাশ).*(এসেছে|পাঠিয়েছে|ঢুকেছে)|\\b(received|my account by mistake|esheche|eseche)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "contract-72"
+   ],
+   "title": {
+    "bn": "ভুল নম্বরে টাকা চলে গেছে",
+    "en": "Money sent to the wrong number"
+   },
+   "opener": {
+    "bn": "এমন ভুল অনেকেরই হয়, তবে দ্রুত জানালে টাকা ফেরত পাওয়ার সুযোগ বেশি থাকে। তাই দেরি না করে এখনই যে সেবা দিয়ে পাঠিয়েছেন, তাদের জানান।",
+    "en": "This happens to many people, and the sooner you report it the better the chance of getting it back. Tell the service you used right away."
+   },
+   "steps": [
+    {
+     "bn": "বিকাশ, নগদ বা ব্যাংকের অফিসিয়াল হেল্পলাইনে ফোন করে লেনদেন নম্বর (TrxID), সময় আর টাকার পরিমাণ বলুন",
+     "en": "Call the official helpline of bKash, Nagad or the bank and give the transaction ID, time and amount"
+    },
+    {
+     "bn": "যার কাছে গেছে, তাকে ভদ্রভাবে ফোন বা মেসেজ করে ফেরত চান",
+     "en": "Politely call or message the person who received it and ask for it back"
+    },
+    {
+     "bn": "না দিলে লেনদেনের প্রমাণ নিয়ে থানায় জিডি করুন",
+     "en": "If they refuse, file a GD at the police station with proof of the transaction"
+    },
+    {
+     "bn": "পিন বা ওটিপি কাউকে দেবেন না, সে যে-ই পরিচয় দিক",
+     "en": "Never give anyone your PIN or OTP, whoever they say they are"
+    }
+   ]
+  },
+  {
+   "id": "money_received_by_mistake",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "ভুল (করে|কইরা).*(আমার|আমাকে).*(টাকা|বিকাশ)|(আমার|আমাকে).*ভুল (করে|কইরা).*টাকা.*(পাঠিয়েছে|এসেছে|দিয়েছে|ঢুকেছে)|ভুলে.*আমার.*টাকা.*(এসেছে|পাঠিয়েছে|ঢুকেছে)|\\b(vul|bhul)\\b.*\\bamar\\b.*\\btaka\\b.*\\b(asche|esheche|eseche|pathai\\w*)|money.*(came|sent|credited).*my account.*mistake|received.*by mistake"
+     ]
+    }
+   ],
+   "sources": [
+    "contract-72"
+   ],
+   "title": {
+    "bn": "ভুল করে আসা টাকা",
+    "en": "Money that came to you by mistake"
+   },
+   "opener": {
+    "bn": "না, এই টাকা রেখে দেওয়া যাবে না, এটা ফেরত দিতে হবে। তবে ফেরত দেওয়ার আগে নিশ্চিত হয়ে নিন, কারণ এই অজুহাতে প্রতারণাও হয়।",
+    "en": "No, you cannot keep this money; it has to be returned. Check first before you send it back, because fraudsters use this story too."
+   },
+   "steps": [
+    {
+     "bn": "টাকাটা খরচ করবেন না",
+     "en": "Do not spend the money"
+    },
+    {
+     "bn": "নিজের ব্যালেন্স দেখে নিন সত্যিই টাকা এসেছে কি না; শুধু মেসেজ দেখে বিশ্বাস করবেন না",
+     "en": "Check your balance to see that the money really came; do not trust a message alone"
+    },
+    {
+     "bn": "ব্যাংক বা মোবাইল ব্যাংকিংয়ের অফিসিয়াল হেল্পলাইনে জানিয়ে তাদের মাধ্যমে ফেরত দিন",
+     "en": "Tell the official helpline of the bank or mobile service and return it through them"
+    },
+    {
+     "bn": "পিন বা ওটিপি চাইলে দেবেন না",
+     "en": "Do not give a PIN or OTP if asked"
+    }
+   ]
+  },
+  {
+   "id": "found_money",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "(রাস্তায়|কুড়িয়ে|পড়ে থাকা).*(পাওয়া|পেয়েছি|পেলাম).*(টাকা|মানিব্যাগ|ফোন|মোবাইল|গয়না|ব্যাগ)?|(টাকা|মানিব্যাগ|ফোন|মোবাইল).*কুড়িয়ে পে|\\bfound\\b.*\\b(money|wallet|purse|phone)\\b|kuriye pe",
+      "টাকা|মানিব্যাগ|ফোন|মোবাইল|গয়না|ব্যাগ|\\b(taka|money|wallet|purse|phone|bag)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "penal-403"
+   ],
+   "title": {
+    "bn": "কুড়িয়ে পাওয়া টাকা বা জিনিস",
+    "en": "Money or things you found"
+   },
+   "opener": {
+    "bn": "কুড়িয়ে নেওয়াটা দোষের নয়, কিন্তু মালিককে না খুঁজে নিজের করে নিলে ঝামেলা হতে পারে। তাই আগে মালিককে খোঁজার চেষ্টা করুন।",
+    "en": "Picking it up is not wrong, but keeping it without looking for the owner can get you into trouble. So first try to find the owner."
+   },
+   "steps": [
+    {
+     "bn": "ভেতরে নাম, ফোন নম্বর বা পরিচয়পত্র আছে কি না দেখুন",
+     "en": "Look inside for a name, phone number or ID"
+    },
+    {
+     "bn": "আশপাশের দোকান বা লোকজনকে জানিয়ে রাখুন",
+     "en": "Let nearby shops or people know"
+    },
+    {
+     "bn": "মালিক না পেলে কাছের থানায় জমা দিয়ে লিখিত কাগজ রাখুন",
+     "en": "If you cannot find the owner, hand it in at the nearest police station and keep a written note"
+    }
+   ]
+  },
+  {
+   "id": "light_and_air",
+   "category": "land",
+   "when": [
+    {
+     "all": [
+      "জানালা|আলো.?বাতাস|আলো বন্ধ|বাতাস বন্ধ|\\b(janala|window|sunlight|alo batash)\\b",
+      "দেয়াল|দেওয়াল|বিল্ডিং|বন্ধ|ঢেকে|\\b(deyal|wall|block\\w*|bondho|building)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "easement-15",
+    "easement-35"
+   ],
+   "title": {
+    "bn": "জানালার আলো-বাতাস বন্ধ করে দেওয়া",
+    "en": "A neighbour blocking light and air"
+   },
+   "opener": {
+    "bn": "ঘরের আলো-বাতাস হঠাৎ বন্ধ হয়ে গেলে সত্যিই কষ্ট। আপনি কত বছর ধরে এই আলো-বাতাস পাচ্ছেন, সেটাই এখানে আসল কথা। দেয়াল শেষ হওয়ার আগেই কথা বলা সবচেয়ে ভালো।",
+    "en": "It is hard when your light and air are suddenly cut off. What matters most is how many years you have had them. It is best to speak up before the wall is finished."
+   },
+   "steps": [
+    {
+     "bn": "জানালা আর নতুন দেয়ালের ছবি তুলুন, বাড়িটা কত পুরোনো তার কাগজ খুঁজে রাখুন",
+     "en": "Photograph the window and the new wall, and find papers showing how old your house is"
+    },
+    {
+     "bn": "প্রতিবেশীকে কাজ থামাতে লিখিতভাবে বলুন, অনুমোদিত নকশা আছে কি না জানতে চান",
+     "en": "Ask the neighbour in writing to stop, and ask whether the plan was approved"
+    },
+    {
+     "bn": "নকশা না মানলে রাজউক, সিটি কর্পোরেশন বা পৌরসভায় অভিযোগ করুন",
+     "en": "If it breaks the approved plan, complain to RAJUK, the city corporation or the municipality"
+    },
+    {
+     "bn": "কথায় কাজ না হলে বিনামূল্যের আইনি সহায়তার নম্বর ১৬৬৯৯-এ ফোন করে পরামর্শ নিন",
+     "en": "If talking does not work, call the free legal aid line 16699 for advice"
+    }
+   ]
+  },
+  {
+   "id": "landlord_repair",
+   "category": "tenant",
+   "when": [
+    {
+     "all": [
+      "বাড়িওয়ালা|বাসার মালিক|ভাড়া বাসা|\\b(bariwala|barioala|landlord|bhara basa|vara basa)\\b",
+      "ঠিক কর|মেরামত|পানি (পড়|নেই|নাই|দেয় না|আসে না)|লাইন কেটে|বিদ্যুৎ (বন্ধ|কেটে|নেই)|\\b(repair|fix|leak\\w*|no water|thik kor\\w*|pani pore|water supply)\\b"
+     ],
+     "none": [
+      "ভাড়া বাড়|উঠিয়ে|ছাড়তে|ছেড়ে দিতে|\\b(evict\\w*|vacate|move out)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "premises-rent-21"
+   ],
+   "title": {
+    "bn": "বাড়িওয়ালা মেরামত করে দেয় না",
+    "en": "The landlord does not repair the house"
+   },
+   "opener": {
+    "bn": "ভাড়া দিয়েও ভাঙা বা অচল জিনিস নিয়ে থাকাটা বিরক্তিকর। মুখে বলে কাজ না হলে এবার লিখিতভাবে জানান; তাতেও না হলে ভাড়া নিয়ন্ত্রকের কাছে যাওয়ার সুযোগ আছে।",
+    "en": "It is frustrating to pay rent and live with things broken. If asking has not worked, write to the landlord; if that fails too, you can go to the Rent Controller."
+   },
+   "steps": [
+    {
+     "bn": "কোথায় কী সমস্যা, তারিখসহ ছবি আর ভিডিও রাখুন",
+     "en": "Keep dated photos and videos of the problem"
+    },
+    {
+     "bn": "মেসেজ বা চিঠিতে একটা তারিখের মধ্যে ঠিক করে দিতে বলুন",
+     "en": "Ask by message or letter for it to be fixed by a certain date"
+    },
+    {
+     "bn": "নিজে থেকে ভাড়া কেটে রাখবেন না, আগে অনুমতি লাগে",
+     "en": "Do not hold back rent on your own; you need permission first"
+    },
+    {
+     "bn": "কথায় কাজ না হলে বিনামূল্যের আইনি সহায়তার নম্বর ১৬৬৯৯-এ ফোন করে পরামর্শ নিন",
+     "en": "If talking does not work, call the free legal aid line 16699 for advice"
+    }
+   ]
+  },
+  {
+   "id": "before_renting",
+   "category": "tenant",
+   "when": [
+    {
+     "all": [
+      "(বাসা|বাড়ি|ফ্ল্যাট|ভাড়া).*(উঠার আগে|ওঠার আগে|নেওয়ার আগে|নেয়ার আগে)|\\b(basa|bari|flat|bhara|vara)\\b.*\\b(othar|uthar|neyar|newar) age\\b|before (renting|i rent|signing.*(rent|lease)|moving into)"
+     ]
+    }
+   ],
+   "sources": [
+    "premises-rent-10"
+   ],
+   "title": {
+    "bn": "বাসা ভাড়া নেওয়ার আগে",
+    "en": "Before renting a home"
+   },
+   "opener": {
+    "bn": "আগে থেকে দেখে নিলে পরে অনেক ঝামেলা বাঁচে। বাসাটা দিনের বেলায় একবার ঘুরে দেখুন, আর টাকা দেওয়ার আগে সব কথা কাগজে লিখিয়ে নিন।",
+    "en": "Checking first saves a lot of trouble later. See the place in daylight, and get everything in writing before you pay."
+   },
+   "steps": [
+    {
+     "bn": "পানি, গ্যাস, বিদ্যুৎ, ছাদ থেকে পানি পড়া, দরজার তালা আর আশপাশের পরিবেশ দেখুন",
+     "en": "Check water, gas, electricity, leaks, door locks and the surroundings"
+    },
+    {
+     "bn": "ভাড়া কত, বিল কে দেবে, কত দিনের নোটিশে ছাড়তে হবে, জেনে নিন",
+     "en": "Ask the rent, who pays the bills and how much notice is needed to leave"
+    },
+    {
+     "bn": "লিখিত চুক্তি করুন এবং প্রতিটি টাকার রসিদ নিন",
+     "en": "Make a written agreement and take a receipt for every payment"
+    },
+    {
+     "bn": "ওঠার দিন ঘরের ছবি তুলে রাখুন",
+     "en": "Take photos of the rooms on the day you move in"
+    }
+   ]
+  },
+  {
+   "id": "tenant_left_damage",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "ভাড়াটিয়া|ভাড়াটে|\\b(varatia|bharatia|tenant)\\b",
+      "নোংরা|ভেঙে|নষ্ট|ক্ষতি কর|\\b(dirty|damaged?|broke|broken|nongra|nosto)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "ভাড়াটিয়া বাসা নষ্ট করে গেছে",
+    "en": "The tenant damaged the house"
+   },
+   "opener": {
+    "bn": "বাসা এই অবস্থায় ফেরত পেলে মেজাজ খারাপ হওয়াই স্বাভাবিক। পরিষ্কার বা মেরামতের আগেই সবকিছুর ছবি তুলে রাখুন, খরচ চাইতে এগুলোই আপনার প্রমাণ।",
+    "en": "It is natural to be upset at getting your house back like this. Take photos of everything before you clean or repair; they are your proof when you ask for the cost."
+   },
+   "steps": [
+    {
+     "bn": "ভাড়ার চুক্তিতে ক্ষতির খরচ নিয়ে কী লেখা আছে দেখুন",
+     "en": "See what the rent agreement says about damage"
+    },
+    {
+     "bn": "পরিষ্কার আর মেরামতের রসিদ রাখুন",
+     "en": "Keep the receipts for cleaning and repair"
+    },
+    {
+     "bn": "হিসাবসহ ভাড়াটিয়াকে মেসেজ দিয়ে টাকা চান",
+     "en": "Message the tenant with the amounts and ask for payment"
+    },
+    {
+     "bn": "কথায় কাজ না হলে বিনামূল্যের আইনি সহায়তার নম্বর ১৬৬৯৯-এ ফোন করে পরামর্শ নিন",
+     "en": "If talking does not work, call the free legal aid line 16699 for advice"
+    }
+   ]
+  },
+  {
+   "id": "taking_bank_loan",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "(ব্যাংক|এনজিও).*(লোন|ঋণ).*(নিতে চাই|নেব|নিব|নেওয়ার আগে|নিতে কী|কীভাবে নে)|\\b(bank|ngo)\\b.*\\bloan\\b.*\\b(nite chai|nibo|neyar age|newar age)\\b|(want|how) to (take|get|apply for) a.*loan|before taking a loan"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "ঋণ নেওয়ার আগে",
+    "en": "Before taking a loan"
+   },
+   "opener": {
+    "bn": "ঋণ নেওয়ার আগে একটাই কথা ভাবুন: মাসে যত কিস্তি আসবে, সংসার চালিয়ে সেটা দিতে পারবেন তো? দুই-তিনটা ব্যাংকের শর্ত মিলিয়ে দেখে তারপর ঠিক করুন।",
+    "en": "Before taking a loan, ask yourself one thing: can you pay the monthly instalment and still run your home? Compare the terms of two or three banks before you decide."
+   },
+   "steps": [
+    {
+     "bn": "সুদের হার, মোট কত টাকা ফেরত দিতে হবে, আর বাড়তি ফি কত, লিখিতভাবে জেনে নিন",
+     "en": "Get the interest rate, the total to repay and any extra fees in writing"
+    },
+    {
+     "bn": "কিস্তি দিতে দেরি হলে কী হবে জিজ্ঞেস করুন",
+     "en": "Ask what happens if an instalment is late"
+    },
+    {
+     "bn": "না পড়ে সই করবেন না, আর খালি কাগজ বা খালি চেকে সই দেবেন না",
+     "en": "Do not sign without reading, and never sign a blank paper or cheque"
+    },
+    {
+     "bn": "দালালকে টাকা দেবেন না, সরাসরি ব্যাংকের শাখায় কথা বলুন",
+     "en": "Do not pay a broker; talk to the bank branch directly"
+    }
+   ]
+  },
+  {
+   "id": "lost_pet",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "(বিড়াল|কুকুর|পাখি|পোষা|গরু|ছাগল).*(হারি|খুঁজে পাচ্ছি না|নিখোঁজ)|\\b(biral|kukur|pakhi|goru|chagol)\\b.*\\b(hari\\w*|khuje pa\\w*)\\b|lost my (cat|dog|pet|bird|cow|goat)|my (cat|dog|pet) is (lost|missing)"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "পোষা প্রাণী হারানো",
+    "en": "Lost pet"
+   },
+   "opener": {
+    "bn": "মন খারাপ হওয়ারই কথা। বেশির ভাগ সময় ওরা কাছাকাছিই থাকে, তাই আগে আশপাশটা ভালো করে খুঁজুন, বিশেষ করে ভোরে আর সন্ধ্যায় যখন চারদিক শান্ত।",
+    "en": "That is upsetting. They usually stay close by, so search nearby first, especially at dawn and dusk when it is quiet."
+   },
+   "steps": [
+    {
+     "bn": "সিঁড়ির নিচে, গ্যারেজে, ছাদে আর ঝোপে খুঁজুন, নাম ধরে ডাকুন",
+     "en": "Look under stairs, in garages, on roofs and in bushes, and call its name"
+    },
+    {
+     "bn": "ছবি আর ফোন নম্বর দিয়ে পাড়ায় পোস্টার লাগান, ফেসবুকের এলাকার গ্রুপে দিন",
+     "en": "Put up posters with a photo and phone number, and post in local Facebook groups"
+    },
+    {
+     "bn": "কেউ নিয়ে গেছে বলে মনে হলে থানায় জানান",
+     "en": "If you think someone took it, tell the police"
+    }
+   ]
+  },
+  {
+   "id": "office_gossip",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "(সহকর্মী|কলিগ|অফিসে).*(বাজে কথা|গুজব|বদনাম|কুৎসা|মিথ্যা কথা)|\\b(colleague|coworker|office)\\b.*\\b(rumou?rs?|gossip\\w*|bodnam|baje kotha)\\b"
+     ],
+     "none": [
+      "যৌন|শরীর|গায়ে|\\b(sexual\\w*|touch\\w*)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "penal-499",
+    "penal-500"
+   ],
+   "title": {
+    "bn": "অফিসে বদনাম ছড়ানো",
+    "en": "Rumours at work"
+   },
+   "opener": {
+    "bn": "কাজের জায়গায় এমন কথা শুনলে মন ভেঙে যায়। রাগের মাথায় উত্তর না দিয়ে আগে যিনি বলছেন তাঁর সাথে আলাদা করে শান্তভাবে কথা বলুন। না থামলে অফিসকে লিখিতভাবে জানান।",
+    "en": "Hearing such things at work hurts. Rather than answering in anger, first talk calmly and privately to the person. If it does not stop, tell the office in writing."
+   },
+   "steps": [
+    {
+     "bn": "কে, কবে, কী বলেছে লিখে রাখুন; মেসেজ থাকলে স্ক্রিনশট নিন",
+     "en": "Write down who said what and when; take screenshots of any messages"
+    },
+    {
+     "bn": "সুপারভাইজার বা এইচআরকে লিখিতভাবে জানান, কপি রাখুন",
+     "en": "Tell your supervisor or HR in writing and keep a copy"
+    },
+    {
+     "bn": "কথাগুলো যৌন ইঙ্গিতের বা হুমকির হলে দেরি না করে অভিযোগ করুন, দরকারে ১০৯-এ ফোন করুন",
+     "en": "If the words are sexual or threatening, complain at once; call 109 if you need help"
+    }
+   ]
+  },
+  {
+   "id": "cooperative_society",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "সমবায়|সমিতি.*(টাকা|হিসাব|সঞ্চয়)|\\b(somobay|cooperative|shomiti|somiti)\\b"
+     ],
+     "none": [
+      "কিস্তি|হুমকি|এনজিও|নিবন্ধন কর|\\b(kisti|humki|ngo|register)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "coop-49",
+    "coop-52"
+   ],
+   "title": {
+    "bn": "সমবায় সমিতির টাকা বা হিসাব",
+    "en": "Money or accounts of a cooperative"
+   },
+   "opener": {
+    "bn": "জমানো টাকা আটকে গেলে চিন্তা হওয়াই স্বাভাবিক। একা না লড়ে অন্য সদস্যদের সাথে নিয়ে এগোলে কাজ তাড়াতাড়ি হয়। নিবন্ধিত সমিতি হলে উপজেলা সমবায় অফিসে অভিযোগ করা যায়।",
+    "en": "It is worrying when your savings are stuck. It works better to act together with other members than alone. For a registered society you can complain to the upazila cooperative office."
+   },
+   "steps": [
+    {
+     "bn": "পাসবই, জমার রসিদ আর সদস্য কার্ড গুছিয়ে রাখুন",
+     "en": "Gather your passbook, deposit slips and member card"
+    },
+    {
+     "bn": "কমিটির কাছে লিখিতভাবে টাকা বা হিসাব চান, কপিতে সই নিন",
+     "en": "Ask the committee in writing for your money or the accounts, and get a signed copy"
+    },
+    {
+     "bn": "না দিলে উপজেলা সমবায় অফিসে সবাই মিলে লিখিত অভিযোগ দিন",
+     "en": "If they refuse, file a joint written complaint at the upazila cooperative office"
+    },
+    {
+     "bn": "সমিতি নিবন্ধিত না হলে বা টাকা নিয়ে পালালে থানায় জানান, পরামর্শে ১৬৬৯৯",
+     "en": "If it is not registered or they ran off with the money, tell the police; call 16699 for advice"
+    }
+   ]
+  },
+  {
+   "id": "committee_accounts",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "(মসজিদ|মন্দির|মাদ্রাসা|কমিটি|ক্লাব|বাড়ির মালিক সমিতি).*(হিসাব|টাকা)|\\b(masjid|mosjid|mosque|temple|committee|club)\\b.*\\b(hisab|hishab|accounts?|money|taka)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "কমিটি টাকার হিসাব দেয় না",
+    "en": "The committee will not show its accounts"
+   },
+   "opener": {
+    "bn": "সবার টাকার হিসাব চাওয়াটা খুবই স্বাভাবিক, এতে কাউকে চোর বলা হয় না। তাই ঝগড়ায় না গিয়ে কয়েকজন মিলে ভদ্রভাবে লিখিত হিসাব চান।",
+    "en": "Asking how everyone's money was spent is perfectly normal and accuses no one. Avoid a quarrel: ask politely, in writing, as a group."
+   },
+   "steps": [
+    {
+     "bn": "কয়েকজন সই করে কমিটিকে একটা চিঠি দিন, কোন সময়ের হিসাব চান লিখুন",
+     "en": "Give the committee a letter signed by several people, saying which period you mean"
+    },
+    {
+     "bn": "সবাইকে ডেকে সভায় হিসাব পড়ে শোনানোর প্রস্তাব দিন",
+     "en": "Suggest a meeting where the accounts are read out"
+    },
+    {
+     "bn": "কাজ না হলে স্থানীয় চেয়ারম্যান, কাউন্সিলর বা উপজেলা প্রশাসনকে জানান",
+     "en": "If that fails, tell the local chairman, councillor or upazila administration"
+    },
+    {
+     "bn": "টাকা আত্মসাতের প্রমাণ থাকলে ১৬৬৯৯-এ ফোন করে পরামর্শ নিন",
+     "en": "If you have proof that money was taken, call 16699 for advice"
+    }
+   ]
+  },
+  {
+   "id": "public_path_blocked",
+   "category": "land",
+   "when": [
+    {
+     "all": [
+      "ফুটপাত|(গ্রামের|সরকারি|সবার|এলাকার|চলাচলের) (রাস্তা|পথ).*(বন্ধ|দখল|বেড়া|দেয়াল)|\\b(footpath|futpath|gramer rasta|public road|sidewalk)\\b"
+     ],
+     "none": [
+      "দুর্ঘটনা|ধাক্কা|ছিনতাই|\\b(accident|snatch\\w*)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "crpc-133"
+   ],
+   "title": {
+    "bn": "সবার রাস্তা বা ফুটপাত দখল",
+    "en": "A public path or footpath is blocked"
+   },
+   "opener": {
+    "bn": "রাস্তা সবার, একজন দখল করলে সবারই কষ্ট হয়। একা না বলে আশপাশের কয়েকজন মিলে কথা বললে কাজ বেশি হয়।",
+    "en": "The path belongs to everyone, and blocking it troubles everyone. Speaking up together with neighbours works better than going alone."
+   },
+   "steps": [
+    {
+     "bn": "ছবি তুলে রাখুন, আর তারিখসহ কী হয়েছে লিখে রাখুন",
+     "en": "Take photos and write down what happened, with dates"
+    },
+    {
+     "bn": "ইউনিয়ন পরিষদ, পৌরসভা বা সিটি কর্পোরেশনে কয়েকজনের সই নিয়ে লিখিত অভিযোগ দিন",
+     "en": "File a written complaint, signed by several people, at the union parishad, municipality or city corporation"
+    },
+    {
+     "bn": "কাজ না হলে নির্বাহী ম্যাজিস্ট্রেটের কাছে আবেদন করা যায়; সাহায্য লাগলে ১৬৬৯৯",
+     "en": "If nothing happens you can apply to the executive magistrate; call 16699 for help"
+    }
+   ]
+  },
+  {
+   "id": "pollution",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "ইটভাটা|ইটের ভাটা|(কারখানা|ফ্যাক্টরি|মিল).*(ময়লা|বর্জ্য|ধোঁয়া|দূষ)|\\b(brick (kiln|field)|itbhata|itvata|factory (waste|smoke)|pollut\\w*)\\b"
+     ],
+     "none": [
+      "শব্দ|\\b(noise|sound|shobdo)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "env-8"
+   ],
+   "title": {
+    "bn": "কারখানা বা ইটভাটার দূষণ",
+    "en": "Pollution from a factory or brick kiln"
+   },
+   "opener": {
+    "bn": "চোখের সামনে ফসল, মাছ বা পরিবেশ নষ্ট হতে দেখা খুব কষ্টের। এর জন্য আলাদা সরকারি দপ্তর আছে, পরিবেশ অধিদপ্তর; সেখানে লিখিত অভিযোগ করা যায়।",
+    "en": "It is painful to watch crops, fish or the area being ruined. There is a government office for this, the Department of Environment, and you can complain to it in writing."
+   },
+   "steps": [
+    {
+     "bn": "ক্ষতির ছবি ও ভিডিও তুলুন, কবে থেকে হচ্ছে আর কত ক্ষতি হয়েছে লিখুন",
+     "en": "Take photos and videos, and write down since when and how much was lost"
+    },
+    {
+     "bn": "ফসল হলে কৃষি অফিস, মাছ হলে মৎস্য অফিস থেকে ক্ষতির একটা কাগজ নিন",
+     "en": "For crops get a note of the damage from the agriculture office, for fish from the fisheries office"
+    },
+    {
+     "bn": "এলাকার ক্ষতিগ্রস্ত সবাই মিলে জেলা পরিবেশ অধিদপ্তরে লিখিত অভিযোগ দিন",
+     "en": "Together with others affected, complain in writing to the district office of the Department of Environment"
+    },
+    {
+     "bn": "ক্ষতিপূরণের জন্য ১৬৬৯৯-এ ফোন করে পরামর্শ নিন",
+     "en": "Call 16699 for advice about compensation"
+    }
+   ]
+  },
+  {
+   "id": "utility_bill",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "(বিদ্যুৎ|কারেন্ট|গ্যাস|পানি|পানির|ওয়াসা).*বিল|বিল.*(বিদ্যুৎ|কারেন্ট)|\\b(current|electricity|electric|biddut|gas|water)\\b.*\\bbill\\b"
+     ],
+     "none": [
+      "ঘুষ|চুরি|\\b(ghush|bribe|landlord|bariwala)\\b|বাড়িওয়ালা"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "ভুল বা বেশি বিল",
+    "en": "Wrong or high utility bill"
+   },
+   "opener": {
+    "bn": "বিল হঠাৎ বেশি এলে আগে মিটার মিলিয়ে দেখুন। অনেক সময় মিটার না দেখেই আন্দাজে রিডিং লেখা হয়, অফিসে গেলে সেটা ঠিক করে দেয়।",
+    "en": "If a bill is suddenly high, check it against the meter first. Readings are often guessed, and the office can correct them."
+   },
+   "steps": [
+    {
+     "bn": "মিটারের এখনকার রিডিংয়ের ছবি তুলে বিলের রিডিংয়ের সাথে মেলান",
+     "en": "Photograph the current meter reading and compare it with the bill"
+    },
+    {
+     "bn": "আগের দুই-তিন মাসের বিল সাথে রাখুন",
+     "en": "Keep the bills of the last two or three months"
+    },
+    {
+     "bn": "স্থানীয় বিল অফিসে লিখিতভাবে সংশোধন চান, আবেদনের কপিতে সিল-সই নিন",
+     "en": "Ask the local billing office in writing to correct it, and get your copy stamped"
+    },
+    {
+     "bn": "লাইন যেন না কাটে, সেজন্য বিল পরিশোধের শেষ তারিখের আগেই যান",
+     "en": "Go before the due date so that the line is not cut"
+    }
+   ]
+  },
+  {
+   "id": "telecom_service",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "(মোবাইল|সিম) (কোম্পানি|অপারেটর)|(ব্যালেন্স|এমবি|ডাটা) (কেটে|কাটা|কাটছে)|ইন্টারনেট.*(কাজ করে না|স্লো|লাইন|বন্ধ)|ওয়াইফাই.*(কাজ করে না|নেই)|\\b(balance kete|internet (is )?(not working|slow|line)|wifi|broadband)\\b"
+     ],
+     "none": [
+      "হ্যাক|নিবন্ধন|রেজিস্ট্রেশন|\\b(hack\\w*|password)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "btrc-harassment-helpline-100"
+   ],
+   "title": {
+    "bn": "মোবাইল বা ইন্টারনেট সেবার সমস্যা",
+    "en": "Mobile or internet service problem"
+   },
+   "opener": {
+    "bn": "টাকা দিয়েও ঠিকমতো সেবা না পেলে বিরক্ত লাগারই কথা। আগে কোম্পানির কাস্টমার কেয়ারে অভিযোগ করুন আর অভিযোগ নম্বরটা রেখে দিন। তাতে কাজ না হলে বিটিআরসিকে জানানো যায়।",
+    "en": "It is annoying to pay and not get proper service. First complain to the company's customer care and keep the complaint number. If that does not help, you can go to BTRC."
+   },
+   "steps": [
+    {
+     "bn": "কবে কত টাকা কেটেছে বা কত দিন সেবা নেই, স্ক্রিনশটসহ লিখে রাখুন",
+     "en": "Note when and how much was deducted, or how long service has been down, with screenshots"
+    },
+    {
+     "bn": "কাস্টমার কেয়ারে অভিযোগ করে অভিযোগ নম্বর নিন",
+     "en": "Complain to customer care and get a complaint number"
+    },
+    {
+     "bn": "সমাধান না হলে বিটিআরসির ১০০ নম্বরে ফোন করুন",
+     "en": "If it is not solved, call BTRC on 100"
+    }
+   ]
+  },
+  {
+   "id": "careless_service",
+   "category": "consumer",
+   "when": [
+    {
+     "all": [
+      "দর্জি|সেলুন|পার্লার|কুরিয়ার|লন্ড্রি|মেকানিক|\\b(tailor|dorji|salon|parlou?r|[ck]o?urier|laundry|mechanic)\\b",
+      "নষ্ট|ভেঙে|কেটে|পুড়ে|হারিয়ে|\\b(ruin\\w*|broke|broken|damaged?|cut|burn\\w*|lost|noshto|nosto|vanga|v[ae]nge|bhenge|hari\\w*)\\b"
+     ],
+     "none": [
+      "চাকরি|বেতন|\\b(salary|beton)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "consumer-53",
+    "consumer-60"
+   ],
+   "title": {
+    "bn": "সেবা নিতে গিয়ে ক্ষতি",
+    "en": "Harm from a careless service"
+   },
+   "opener": {
+    "bn": "টাকা দিয়ে সেবা নিয়ে উল্টো ক্ষতি হলে সেটা মেনে নিতে হবে না। চোট লাগলে আগে চিকিৎসা নিন। তারপর দোকানদারকে ক্ষতিপূরণের কথা বলুন; না মানলে ভোক্তা অধিকারে অভিযোগ করা যায়।",
+    "en": "You do not have to accept being harmed by a service you paid for. If you are hurt, get treatment first. Then ask the shop to make it good; if they refuse, you can complain to the consumer rights office."
+   },
+   "steps": [
+    {
+     "bn": "রসিদ, ক্ষতির ছবি আর মেসেজ রেখে দিন",
+     "en": "Keep the receipt, photos of the damage and any messages"
+    },
+    {
+     "bn": "দোকানে গিয়ে ক্ষতিপূরণ বা নতুন জিনিস চান",
+     "en": "Go to the shop and ask for payment or a replacement"
+    },
+    {
+     "bn": "না দিলে জাতীয় ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরের ১৬১২১ নম্বরে ফোন করুন",
+     "en": "If they refuse, call the national consumer rights office on 16121"
+    }
+   ]
+  },
+  {
+   "id": "witness_called",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "সাক্ষী (হতে|দিতে|হব|হলে)|সাক্ষ্য দিতে|\\b(sakkhi (hote|dite|hobo)|be a witness|asked to testify)\\b"
+     ],
+     "none": [
+      "হুমকি|মিথ্যা|\\b(humki|threat\\w*|false)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "সাক্ষী হতে বলা হলে",
+    "en": "Asked to be a witness"
+   },
+   "opener": {
+    "bn": "ভয় পাবেন না, সাক্ষী হওয়া মানে আপনি আসামি নন। আপনি যা নিজে দেখেছেন বা শুনেছেন, শুধু সেটাই বলবেন। আদালত বা পুলিশের লিখিত নোটিশ পেলে সেটা ফেলে রাখবেন না।",
+    "en": "Do not be afraid: a witness is not an accused. You only say what you saw or heard yourself. If you get a written notice from the police or the court, do not ignore it."
+   },
+   "steps": [
+    {
+     "bn": "কোন ঘটনার জন্য, কোথায়, কবে যেতে হবে, লিখিত কাগজ চেয়ে নিন",
+     "en": "Ask for a written paper saying which case, where and when"
+    },
+    {
+     "bn": "মনে যা আছে লিখে রাখুন; যা জানেন না, সোজা বলুন জানি না",
+     "en": "Write down what you remember; if you do not know something, just say so"
+    },
+    {
+     "bn": "কেউ মিথ্যা বলতে চাপ দিলে বা হুমকি দিলে ৯৯৯-এ জানান",
+     "en": "If anyone pressures you to lie or threatens you, call 999"
+    },
+    {
+     "bn": "যাওয়ার আগে কথা বলতে চাইলে ১৬৬৯৯-এ ফোন করুন",
+     "en": "To talk it over before you go, call 16699"
+    }
+   ]
+  },
+  {
+   "id": "false_testimony",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "মিথ্যা (সাক্ষ্য|সাক্ষী)|\\b(mithya sakkhi|mittha sakkhi|false (testimony|evidence|witness)|perjury)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "মিথ্যা সাক্ষ্য",
+    "en": "False testimony"
+   },
+   "opener": {
+    "bn": "আদালতে মিথ্যা বলা খুব গুরুতর ব্যাপার। এর নির্দিষ্ট ধারাটা ফোনে রাখা তথ্যে নেই, তাই শাস্তির কথা আন্দাজে বলছি না। ইন্টারনেট চালু করে জিজ্ঞেস করলে খুঁজে বলতে পারব।",
+    "en": "Lying in court is a very serious matter. The exact section is not in the data on your phone, so I will not guess the punishment. Turn on the internet and ask again, and I can look it up."
+   },
+   "steps": [
+    {
+     "bn": "কেউ আপনার বিরুদ্ধে মিথ্যা বললে, তা ভুল প্রমাণ করার কাগজ, ছবি বা সাক্ষী জোগাড় করুন",
+     "en": "If someone lied against you, gather papers, photos or witnesses that show it is false"
+    },
+    {
+     "bn": "নিজের আইনজীবীকে লিখে দিন কোন কথাটা মিথ্যা আর কেন",
+     "en": "Write down for your lawyer which statement is false and why"
+    },
+    {
+     "bn": "কেউ আপনাকে মিথ্যা বলতে চাপ দিলে রাজি হবেন না, ৯৯৯ বা ১৬৬৯৯-এ জানান",
+     "en": "If someone pressures you to lie, refuse and call 999 or 16699"
+    }
+   ]
+  },
+  {
+   "id": "start_business",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "ট্রেড লাইসেন্স|ব্যবসা (শুরু|খুল|করতে চাই)|\\b(trade licen[sc]e|start a.*business|open a.*(shop|business|restaurant)|bebsha (shuru|korte))\\b"
+     ],
+     "none": [
+      "হারি|জাল|ঘুষ|\\b(lost|fake|bribe|ghush)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "ব্যবসা শুরু ও ট্রেড লাইসেন্স",
+    "en": "Starting a business and trade licence"
+   },
+   "opener": {
+    "bn": "ছোট হলেও ব্যবসার শুরুতে ট্রেড লাইসেন্স করে নেওয়া ভালো, ব্যাংক হিসাব খোলা থেকে শুরু করে অনেক কাজে লাগে। এটা দেয় আপনার এলাকার সিটি কর্পোরেশন, পৌরসভা বা ইউনিয়ন পরিষদ।",
+    "en": "Even for a small business it is good to get a trade licence at the start; you will need it for a bank account and more. It comes from your city corporation, municipality or union parishad."
+   },
+   "steps": [
+    {
+     "bn": "জাতীয় পরিচয়পত্র, ছবি আর দোকানের ভাড়ার চুক্তি বা মালিকানার কাগজ তৈরি রাখুন",
+     "en": "Have your NID, photos and the shop's rent agreement or ownership papers ready"
+    },
+    {
+     "bn": "ব্যবসার ধরন অনুযায়ী ফি কত আর আর কী কাগজ লাগবে, অফিসে গিয়ে জেনে নিন",
+     "en": "Ask the office about the fee for your kind of business and any other papers"
+    },
+    {
+     "bn": "খাবারের ব্যবসা হলে আলাদা কোনো অনুমতি লাগবে কি না, সেটাও জিজ্ঞেস করুন",
+     "en": "For a food business, also ask whether you need a separate permit"
+    },
+    {
+     "bn": "ফির রসিদ নিন, দালালকে টাকা দেবেন না",
+     "en": "Take a receipt for the fee and do not pay a broker"
+    }
+   ]
+  },
+  {
+   "id": "leaning_tree",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "গাছ.*(হেলে|ঝুঁকে|ডাল.*(ছাদ|দেয়াল|ঘর))|\\bgach\\b.*\\b(hele|dal)\\b|tree.*(lean\\w*|hang\\w*|fall\\w*|branch\\w*)|branch\\w*.*(roof|wall)"
+     ],
+     "none": [
+      "কেটে নিয়ে|চুরি"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "পাশের বাড়ির গাছ হেলে পড়া",
+    "en": "A neighbour's tree leaning over"
+   },
+   "opener": {
+    "bn": "ঝড়-বৃষ্টির আগেই এটার ব্যবস্থা করা দরকার। গাছের মালিকের সাথে কথা বলে ডাল ছাঁটা বা গাছ কাটার দিন ঠিক করুন। নিজে থেকে কেটে ফেলবেন না, এতে উল্টো ঝামেলা হতে পারে।",
+    "en": "Deal with this before the next storm. Talk to the owner and agree on a day to trim or cut it. Do not cut it yourself; that can turn the trouble on you."
+   },
+   "steps": [
+    {
+     "bn": "ছবি তুলে রাখুন, আর তারিখসহ কী হয়েছে লিখে রাখুন",
+     "en": "Take photos and write down what happened, with dates"
+    },
+    {
+     "bn": "মালিককে মেসেজ বা চিঠিতে বিপদের কথা জানান",
+     "en": "Tell the owner about the danger by message or letter"
+    },
+    {
+     "bn": "না শুনলে ওয়ার্ড কাউন্সিলর বা ইউনিয়ন পরিষদে জানান",
+     "en": "If they ignore it, tell the ward councillor or union parishad"
+    },
+    {
+     "bn": "গাছ এখনই পড়ে যাওয়ার মতো হলে সরে যান, ৯৯৯-এ ফোন করুন",
+     "en": "If it is about to fall, move away and call 999"
+    }
+   ]
+  },
+  {
+   "id": "animal_ate_crops",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "(গরু|ছাগল|মহিষ|মুরগি|হাঁস).*(ক্ষেত|ধান|ফসল|সবজি).*(খে|নষ্ট)|(গরু|ছাগল).*খোঁয়াড়|\\b(goru|chagol|cow|goat)\\b.*\\b(dhan|fosol|khet|crops?|field)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "গরু-ছাগল ফসল খেয়েছে",
+    "en": "Cattle damaged crops"
+   },
+   "opener": {
+    "bn": "গ্রামে এমনটা প্রায়ই হয়, আর বসে কথা বললেই বেশির ভাগ মিটে যায়। দুজনে মিলে ক্ষতিটা দেখে একটা ন্যায্য টাকা ঠিক করে নিন। পশুকে মারধর করা বা আটকে টাকা চাওয়া ঠিক হবে না।",
+    "en": "This is common in villages and is mostly settled by sitting down together. Look at the damage together and agree on a fair amount. Do not beat the animal or hold it for money."
+   },
+   "steps": [
+    {
+     "bn": "ক্ষতির জায়গার ছবি তুলুন",
+     "en": "Take photos of the damaged place"
+    },
+    {
+     "bn": "ইউনিয়ন পরিষদের সদস্য বা মুরব্বিদের নিয়ে মীমাংসা করুন",
+     "en": "Settle it with the union parishad member or elders"
+    },
+    {
+     "bn": "যা ঠিক হলো কাগজে লিখে দুজনে সই করুন",
+     "en": "Write down what was agreed and both sign it"
+    }
+   ]
+  },
+  {
+   "id": "property_damaged",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "(হাঁস|মুরগি|গরু|ছাগল|কুকুর|বিড়াল).*(মেরে ফেল|বিষ দি)|(গাড়ি|বাইক|দোকান|ঘর|জানালা).*(ভাঙচুর|আঁচড়|ভেঙে দি|ঢিল)|killed my (dog|cat|cow|goat|duck\\w*|chicken\\w*)|(scratched|vandali[sz]ed|smashed).*(my|our).*(car|bike|shop|window|house)"
+     ]
+    }
+   ],
+   "sources": [
+    "penal-425",
+    "penal-427"
+   ],
+   "title": {
+    "bn": "ইচ্ছা করে সম্পত্তির ক্ষতি",
+    "en": "Someone damaged what is yours"
+   },
+   "opener": {
+    "bn": "নিজের জিনিসের এমন ক্ষতি দেখলে রাগ হওয়াই স্বাভাবিক। কেউ ইচ্ছা করে করে থাকলে তার বিরুদ্ধে অভিযোগ করা যায়; তবে আগে প্রমাণ ধরে রাখুন।",
+    "en": "It is natural to be angry when something of yours is harmed. If someone did it on purpose you can complain against them, but secure the proof first."
+   },
+   "steps": [
+    {
+     "bn": "ছবি তুলে রাখুন, আর তারিখসহ কী হয়েছে লিখে রাখুন",
+     "en": "Take photos and write down what happened, with dates"
+    },
+    {
+     "bn": "সাক্ষী আর আশপাশের সিসিটিভি ফুটেজ খুঁজুন",
+     "en": "Look for witnesses and CCTV footage nearby"
+    },
+    {
+     "bn": "ক্ষতির টাকা চেয়ে কথা বলুন; না মানলে থানায় লিখিত অভিযোগ বা জিডি করুন",
+     "en": "Ask for the cost; if they refuse, file a written complaint or GD with the police"
+    },
+    {
+     "bn": "কথায় কাজ না হলে বিনামূল্যের আইনি সহায়তার নম্বর ১৬৬৯৯-এ ফোন করে পরামর্শ নিন",
+     "en": "If talking does not work, call the free legal aid line 16699 for advice"
+    }
+   ]
+  },
+  {
+   "id": "neighbour_nuisance",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "প্রতিবেশী|পাশের|পাড়ার|ভাড়াটে|ভাড়াটিয়া|বাড়িওয়ালা|উপরতলা|\\b(protibeshi\\w*|pasher|neighbou?r\\w*|next door|landlord\\w*|tenants?|upstairs|roommate)\\b",
+      "মদ|নেশা|আড্ডা|পার্কিং|ময়লা|নোংরা পানি|ঘেউ|সিগারেট|ঝগড়া করে|\\b(drink\\w*|alcohol|parking|garbage|dirty water|barks?|barking|smok\\w*|eats? my food|moyla|mod khay)\\b"
+     ],
+     "none": [
+      "মারধর|মেরেছে|হুমকি|স্বামী|দখল|কামড়|\\b(beat\\w*|threat\\w*|husband|bit|bitten)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "প্রতিবেশীকে নিয়ে ঝামেলা",
+    "en": "Trouble with a neighbour"
+   },
+   "opener": {
+    "bn": "রোজ রোজ এমন হলে ধৈর্য রাখা কঠিন। আগে মাথা ঠান্ডা রেখে সরাসরি একবার বলুন, অনেকেই বোঝেন না যে অন্যের কষ্ট হচ্ছে। একা যেতে অস্বস্তি হলে কাউকে সাথে নিন।",
+    "en": "It is hard to stay patient when this happens every day. First tell them once, calmly; many people do not realise they are bothering others. Take someone along if you feel uneasy."
+   },
+   "steps": [
+    {
+     "bn": "কবে, কখন, কী হয় লিখে রাখুন, সম্ভব হলে ছবি বা ভিডিও",
+     "en": "Write down what happens and when, with photos or videos if you can"
+    },
+    {
+     "bn": "না শুনলে বাড়ির মালিক, ফ্ল্যাট কমিটি বা ওয়ার্ড কাউন্সিলরকে জানান",
+     "en": "If they do not listen, tell the house owner, flat committee or ward councillor"
+    },
+    {
+     "bn": "ভয় দেখালে বা মারামারির আশঙ্কা থাকলে থানায় জিডি করুন; বিপদ হলে ৯৯৯",
+     "en": "If they scare you or a fight is likely, file a GD; in danger call 999"
+    }
+   ]
+  },
+  {
+   "id": "dirty_water",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "(ময়লা|নোংরা) পানি|ড্রেনের পানি|\\b(drain water|dirty water|sewage|moyla pani)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "ময়লা পানি এসে পড়ছে",
+    "en": "Dirty water coming in"
+   },
+   "opener": {
+    "bn": "ময়লা পানি শুধু বিরক্তিকর না, অসুখও ছড়ায়, তাই ফেলে রাখবেন না। যেখান থেকে আসছে তাদের দেখিয়ে লাইনটা ঠিক করতে বলুন।",
+    "en": "Dirty water is not just a nuisance; it spreads illness, so do not leave it. Show the people it comes from and ask them to fix the line."
+   },
+   "steps": [
+    {
+     "bn": "ছবি তুলে রাখুন, আর তারিখসহ কী হয়েছে লিখে রাখুন",
+     "en": "Take photos and write down what happened, with dates"
+    },
+    {
+     "bn": "ভবনের মালিক বা কমিটিকে লিখিতভাবে জানান, ঠিক করার একটা তারিখ চান",
+     "en": "Tell the building owner or committee in writing and ask for a date"
+    },
+    {
+     "bn": "না করলে সিটি কর্পোরেশন, পৌরসভা বা ইউনিয়ন পরিষদে অভিযোগ দিন",
+     "en": "If they do nothing, complain to the city corporation, municipality or union parishad"
+    }
+   ]
+  },
+  {
+   "id": "school_bullying",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "র‍্যাগিং|র্যাগিং|র‌্যাগিং|(স্কুল|কলেজ|ক্লাস).*(খেপায়|ক্ষেপায়|হাসাহাসি|বুলিং)|\\b(ragging|bully\\w*|bullied|khepay)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "স্কুল-কলেজে র‍্যাগিং বা খেপানো",
+    "en": "Bullying or ragging"
+   },
+   "opener": {
+    "bn": "এটা চুপ করে সহ্য করার কিছু নেই, আর যার সাথে হচ্ছে দোষটা তার না। নিজের সাথে হলে আপনজনকে বলুন; সন্তানের সাথে হলে আগে তার কথা মন দিয়ে শুনুন। তারপর প্রতিষ্ঠানকে জানান, এটা থামানো শিক্ষকদেরই কাজ।",
+    "en": "No one has to put up with this in silence, and it is not the fault of the person it happens to. If it is you, tell someone close; if it is your child, listen to them first. Then tell the school or college; stopping it is the teachers' job."
+   },
+   "steps": [
+    {
+     "bn": "কারা, কবে, কী করেছে লিখে রাখুন; মেসেজ থাকলে স্ক্রিনশট নিন",
+     "en": "Write down who did what and when; take screenshots of messages"
+    },
+    {
+     "bn": "শ্রেণিশিক্ষক বা প্রধানের কাছে লিখিত অভিযোগ দিন, কপি রাখুন",
+     "en": "Give the class teacher or head a written complaint and keep a copy"
+    },
+    {
+     "bn": "মারধর, হুমকি বা টাকা চাওয়া হলে থানায় জানান; বাচ্চার জন্য সাহায্যের নম্বর ১০৯৮",
+     "en": "If there is hitting, threats or demands for money, tell the police; the child helpline is 1098"
+    },
+    {
+     "bn": "খুব চুপচাপ হয়ে গেলে বা স্কুলে যেতে না চাইলে ডাক্তার বা কাউন্সেলরের সাথে কথা বলুন",
+     "en": "If they go very quiet or refuse to go, talk to a doctor or counsellor"
+    }
+   ]
+  },
+  {
+   "id": "found_child",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "(হারিয়ে যাওয়া|হারানো|একা) (একটা |একটি |)(বাচ্চা|শিশু).*(পে|দেখ)|(বাচ্চা|শিশু).*(কুড়িয়ে|রাস্তায়) পে|\\bfind a lost child|found a (lost )?(child|kid|baby)"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "হারানো শিশু পেলে",
+    "en": "If you find a lost child"
+   },
+   "opener": {
+    "bn": "শিশুটাকে নিরাপদ জায়গায় আপনার চোখের সামনে রাখুন আর শান্ত করুন। ওকে নিয়ে দূরে কোথাও যাবেন না, মা-বাবা হয়তো আশপাশেই খুঁজছেন।",
+    "en": "Keep the child safe, calm and in your sight. Do not take them far away; the parents may be looking nearby."
+   },
+   "steps": [
+    {
+     "bn": "৯৯৯ বা শিশু সহায়তার ১০৯৮ নম্বরে ফোন করে জানান",
+     "en": "Call 999 or the child helpline 1098"
+    },
+    {
+     "bn": "বাজার বা মসজিদের মাইকে জানানোর ব্যবস্থা করুন",
+     "en": "Have it announced on the market or mosque loudspeaker"
+    },
+    {
+     "bn": "কেউ নিতে এলে শিশু তাকে চেনে কি না দেখুন; সবচেয়ে ভালো পুলিশের সামনে দেওয়া",
+     "en": "If someone comes, see whether the child knows them; it is best to hand over in front of the police"
+    }
+   ]
+  },
+  {
+   "id": "missing_person",
+   "category": "threats",
+   "when": [
+    {
+     "all": [
+      "(ছেলে|মেয়ে|বাচ্চা|ভাই|বোন|বাবা|মা|স্বামী|স্ত্রী).*(নিখোঁজ|খুঁজে পাচ্ছি না|বাড়ি ফেরেনি|বাসায় ফেরেনি)|\\bmy (son|daughter|child|brother|sister|father|mother|husband|wife) (is |has gone )?missing\\b|\\b(khuje pacchi na|nikhoj)\\b.*\\b(chele|meye|bhai|bon|baba|ma)\\b|\\b(chele|meye|bhai|bon|baba|ma)\\b.*\\b(khuje pacchi na|nikhoj)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "police-44-gd"
+   ],
+   "title": {
+    "bn": "কাউকে খুঁজে পাচ্ছেন না",
+    "en": "Someone is missing"
+   },
+   "opener": {
+    "bn": "দেরি করবেন না, এখনই ৯৯৯-এ ফোন করুন বা কাছের থানায় যান। যত তাড়াতাড়ি জানাবেন, খুঁজে পাওয়ার সুযোগ তত বেশি।",
+    "en": "Do not wait: call 999 or go to the nearest police station now. The sooner you report it, the better the chance of finding them."
+   },
+   "steps": [
+    {
+     "bn": "সাম্প্রতিক ছবি, কী পোশাক ছিল, শেষ কোথায় কখন দেখা গেছে, লিখে নিন",
+     "en": "Take a recent photo, what they wore, and where and when they were last seen"
+    },
+    {
+     "bn": "থানায় জিডি করে নম্বরটা রাখুন",
+     "en": "File a GD at the police station and keep its number"
+    },
+    {
+     "bn": "বন্ধু, আত্মীয় আর কাছের হাসপাতালে খোঁজ নিন; শিশু হলে ১০৯৮-এও ফোন করুন",
+     "en": "Check with friends, relatives and nearby hospitals; for a child also call 1098"
+    }
+   ]
+  },
+  {
+   "id": "hidden_marriage",
+   "category": "family",
+   "when": [
+    {
+     "all": [
+      "(আগের|প্রথম) (বিয়ে|বউ|স্ত্রী|স্বামী).*(গোপন|লুকি|বলেনি|জানায়নি)|বিয়ের কথা (গোপন|লুকি)|\\bager (biye|bou|swami)\\b.*\\b(gopon|lukiye|boleni)\\b|(hid|hidden|did not tell).*(first|previous|earlier) (marriage|wife|husband)"
+     ],
+     "none": [
+      "আমাকে না জানিয়ে"
+     ]
+    }
+   ],
+   "sources": [
+    "penal-495"
+   ],
+   "title": {
+    "bn": "আগের বিয়ে গোপন করে বিয়ে",
+    "en": "An earlier marriage was hidden from you"
+   },
+   "opener": {
+    "bn": "এত বড় কথা লুকিয়ে বিয়ে করা বিশ্বাস ভাঙার শামিল, আপনার খারাপ লাগা একদম স্বাভাবিক। আগে নিজেকে সামলান, তারপর প্রমাণ জোগাড় করে একজন আইনজীবীর সাথে কথা বলুন। তাড়াহুড়ো করে কোনো কাগজে সই করবেন না।",
+    "en": "Hiding something this big is a breach of trust, and it is natural to feel hurt. Take a moment, then gather proof and talk to a lawyer. Do not sign any paper in a hurry."
+   },
+   "steps": [
+    {
+     "bn": "নিজের কাবিননামা, আর পারলে আগের বিয়ের কাবিননামা বা প্রমাণ জোগাড় করুন",
+     "en": "Get your own kabinnama and, if you can, proof of the earlier marriage"
+    },
+    {
+     "bn": "আগের বিয়ে এখনো আছে নাকি তালাক হয়েছে, খোঁজ নিন",
+     "en": "Find out whether the earlier marriage still stands or ended in divorce"
+    },
+    {
+     "bn": "১৬৬৯৯-এ ফোন করে বিনামূল্যে আইনজীবীর পরামর্শ নিন",
+     "en": "Call 16699 for free advice from a lawyer"
+    },
+    {
+     "bn": "মারধর বা ভয় দেখালে ১০৯ বা ৯৯৯-এ ফোন করুন",
+     "en": "If there is violence or threats, call 109 or 999"
+    }
+   ]
+  },
+  {
+   "id": "government_retirement",
+   "category": "work",
+   "when": [
+    {
+     "all": [
+      "(সরকারি|সরকারী).*(স্বেচ্ছায়|নিজে থেকে|আগেভাগে).*অবসর|\\b(sorkari|sarkari)\\b.*\\b(obosor|retire\\w*)\\b|voluntar\\w* retire\\w*|retire early.*government|government.*retire early"
+     ]
+    }
+   ],
+   "sources": [
+    "psa-44"
+   ],
+   "title": {
+    "bn": "সরকারি চাকরি থেকে স্বেচ্ছায় অবসর",
+    "en": "Voluntary retirement from government service"
+   },
+   "opener": {
+    "bn": "সিদ্ধান্তটা ভেবেচিন্তে নিন, কারণ একবার লিখিতভাবে জানালে আর ফেরানো যায় না। আবেদন করার আগে পেনশন আর পাওনার হিসাবটা জেনে নিন।",
+    "en": "Think it over carefully, because once you give notice in writing it cannot be taken back. Find out your pension and dues before you apply."
+   },
+   "steps": [
+    {
+     "bn": "চাকরিতে যোগদানের তারিখ থেকে মোট কত বছর হলো হিসাব করুন",
+     "en": "Count your years of service from the date you joined"
+    },
+    {
+     "bn": "হিসাবরক্ষণ অফিস থেকে পেনশন ও আনুতোষিকের সম্ভাব্য হিসাব নিন",
+     "en": "Get an estimate of your pension and gratuity from the accounts office"
+    },
+    {
+     "bn": "নিয়োগকারী কর্তৃপক্ষকে লিখিত আবেদন দিয়ে কপিতে গ্রহণের সই নিন",
+     "en": "Give the appointing authority a written application and get your copy signed"
+    }
+   ]
+  },
+  {
+   "id": "book_copied",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "(আমার|নিজের).*(বই|লেখা|গান|ছবি আঁকা|কবিতা|ডিজাইন).*(নকল|চুরি|কপি)|(copied|pirat\\w*|stole).*my (book|writing|song|design|article|software)"
+     ],
+     "none": [
+      "ফেসবুক|আইডি|\\b(facebook|profile)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "copyright-2023-69",
+    "copyright-2023-77"
+   ],
+   "title": {
+    "bn": "নিজের লেখা বা কাজ নকল হওয়া",
+    "en": "Someone copied your work"
+   },
+   "opener": {
+    "bn": "নিজের পরিশ্রমের কাজ অন্যের নামে বিক্রি হতে দেখা খুব কষ্টের। আপনিই যে এটা বানিয়েছেন, সেই প্রমাণটাই এখানে সবচেয়ে জরুরি।",
+    "en": "It hurts to see your own work sold by someone else. What matters most is the proof that you made it."
+   },
+   "steps": [
+    {
+     "bn": "মূল পাণ্ডুলিপি, ফাইল, ইমেইল বা প্রকাশের তারিখের প্রমাণ রাখুন",
+     "en": "Keep the manuscript, files, emails or proof of the publication date"
+    },
+    {
+     "bn": "নকল কপি একটা কিনে রসিদসহ রেখে দিন, কোথায় বিক্রি হচ্ছে ছবি তুলুন",
+     "en": "Buy one copied item, keep the receipt, and photograph where it is sold"
+    },
+    {
+     "bn": "বিক্রি বন্ধ করতে লিখিতভাবে জানান, কপিরাইট অফিস ও আইনজীবীর পরামর্শ নিন",
+     "en": "Ask them in writing to stop, and talk to the Copyright Office and a lawyer"
+    }
+   ]
+  },
+  {
+   "id": "developer_flat",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "ডেভেলপার|ডেভলপার|\\b(developer|real estate company)\\b",
+      "ফ্ল্যাট|প্লট|\\b(flat|plot|apartment)\\b"
+     ],
+     "none": [
+      "জমির মালিক|অন্যের কাছে বিক্রি|বিক্রি করে দি|\\b(software|sold (it )?to)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "real-estate-15",
+    "real-estate-36"
+   ],
+   "title": {
+    "bn": "ডেভেলপার ফ্ল্যাট বুঝিয়ে দিচ্ছে না",
+    "en": "The developer has not handed over the flat"
+   },
+   "opener": {
+    "bn": "জীবনের জমানো টাকা দিয়ে অপেক্ষা করে থাকা খুব কষ্টের। আগে চুক্তিপত্রে হস্তান্তরের তারিখ আর দেরি হলে কী হবে, সেটা দেখে নিন; আপনার দাবি দাঁড়াবে ওই কাগজের ওপর।",
+    "en": "Waiting after paying your savings is very hard. First read what your agreement says about the handover date and delay; your claim rests on that paper."
+   },
+   "steps": [
+    {
+     "bn": "চুক্তিপত্র, বরাদ্দপত্র আর সব কিস্তির রসিদ এক জায়গায় রাখুন",
+     "en": "Keep the agreement, allotment letter and all payment receipts together"
+    },
+    {
+     "bn": "ডেভেলপারকে লিখিত নোটিশ দিয়ে ফ্ল্যাট অথবা টাকা ফেরত চান",
+     "en": "Send the developer a written notice asking for the flat or your money back"
+    },
+    {
+     "bn": "সমাধান না হলে আইনজীবীর সাথে কথা বলুন; বিনামূল্যের পরামর্শ ১৬৬৯৯",
+     "en": "If it is not settled, talk to a lawyer; free advice is on 16699"
+    }
+   ]
+  },
+  {
+   "id": "worker_left_job_unfinished",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "(মিস্ত্রি|নির্মাণ শ্রমিক|রাজমিস্ত্রি|ঠিকাদার|কন্ট্রাক্টর).*(শেষ না করে|শেষ করেনি|চলে গেছে|পালি|ফেলে)|\\b(mistri|contractor|thikadar|builder)\\b.*\\b(left|unfinished|ran away|shesh kore\\w*|chole ge\\w*)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "contract-73"
+   ],
+   "title": {
+    "bn": "কাজ শেষ না করে মিস্ত্রি চলে গেছে",
+    "en": "The builder left the work unfinished"
+   },
+   "opener": {
+    "bn": "মাঝপথে কাজ ফেলে গেলে টাকা আর সময় দুটোই নষ্ট হয়। আগে জেনে নিন কেন গেছে, অনেক সময় পাওনা নিয়ে ভুল বোঝাবুঝি থাকে।",
+    "en": "When work is left halfway you lose both money and time. First find out why they left; often it is a misunderstanding about payment."
+   },
+   "steps": [
+    {
+     "bn": "কতটুকু কাজ হয়েছে ছবি তুলুন, কত টাকা দিয়েছেন তার হিসাব করুন",
+     "en": "Photograph how much was done and add up what you paid"
+    },
+    {
+     "bn": "মেসেজে একটা তারিখ দিয়ে কাজ শেষ করতে বা বাড়তি টাকা ফেরত দিতে বলুন",
+     "en": "By message, give a date to finish or to return the extra money"
+    },
+    {
+     "bn": "অন্য কাউকে দিয়ে কাজ শেষ করালে রসিদ রাখুন",
+     "en": "If someone else finishes the work, keep the receipts"
+    },
+    {
+     "bn": "কথায় কাজ না হলে বিনামূল্যের আইনি সহায়তার নম্বর ১৬৬৯৯-এ ফোন করে পরামর্শ নিন",
+     "en": "If talking does not work, call the free legal aid line 16699 for advice"
+    }
+   ]
+  },
+  {
+   "id": "flood",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "বন্যা|পানিতে (ঘর|বাড়ি) ডুবে|(ঘর|বাড়ি) ডুবে|\\b(flood\\w*|bonna|bonnay)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "বন্যায় ঘর ডুবে গেলে",
+    "en": "If your home is flooded"
+   },
+   "opener": {
+    "bn": "আগে মানুষ বাঁচান, জিনিসপত্র পরে। শিশু, বয়স্ক আর অসুস্থদের নিয়ে উঁচু জায়গায় বা কাছের আশ্রয়কেন্দ্রে চলে যান; সাধারণত স্কুল ভবনেই আশ্রয়কেন্দ্র খোলা হয়।",
+    "en": "People first, belongings later. Take children, the elderly and the sick to high ground or the nearest shelter; shelters are usually opened in school buildings."
+   },
+   "steps": [
+    {
+     "bn": "আটকে পড়লে ৯৯৯-এ ফোন করুন",
+     "en": "If you are trapped, call 999"
+    },
+    {
+     "bn": "ঘর ছাড়ার আগে বিদ্যুতের মেইন সুইচ বন্ধ করুন, তবে পানিতে দাঁড়িয়ে নয়",
+     "en": "Turn off the main switch before leaving, but never while standing in water"
+    },
+    {
+     "bn": "পরিচয়পত্র, দলিল, ওষুধ আর বিশুদ্ধ পানি পলিথিনে মুড়ে সাথে নিন",
+     "en": "Take ID, deeds, medicine and clean water wrapped in plastic"
+    },
+    {
+     "bn": "ত্রাণের জন্য ইউনিয়ন পরিষদ বা উপজেলা অফিসে নাম লেখান",
+     "en": "Register for relief at the union parishad or upazila office"
+    }
+   ]
+  },
+  {
+   "id": "low_mood",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "মন খারাপ|ভালো লাগে না কিছু|কথা বলতে ইচ্ছা করে না|(পরীক্ষায়|পরীক্ষা) ফেল|ফেল করেছি|\\b(feeling (very )?(sad|low|lonely|depressed)|i am (so |very )?(sad|lonely|depressed)|failed (my|the|in) exam|mon kharap)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "মন খারাপ",
+    "en": "Feeling low"
+   },
+   "opener": {
+    "bn": "এই সময়টা কঠিন, আর এমন লাগাটা দোষের কিছু না। সব একসাথে ঠিক করতে হবে না। আজ শুধু আপনজন কাউকে বলুন যে আপনার ভালো লাগছে না; বলতে পারলে বোঝা অনেকটা হালকা হয়।",
+    "en": "This is a hard time, and there is nothing wrong with feeling this way. You do not have to fix everything at once. Today, just tell one person you trust that you are not feeling well; saying it makes the load lighter."
+   },
+   "steps": [
+    {
+     "bn": "মা-বাবা, ভাইবোন, বন্ধু বা শিক্ষক, যাকে সহজ লাগে তাকে ফোন দিন",
+     "en": "Call whoever feels easiest: a parent, sibling, friend or teacher"
+    },
+    {
+     "bn": "অনেক দিন ধরে এমন থাকলে ডাক্তার বা কাউন্সেলরের সাথে কথা বলুন",
+     "en": "If it has lasted long, talk to a doctor or counsellor"
+    },
+    {
+     "bn": "নিজের ক্ষতি করার কথা মনে এলে একা থাকবেন না, এখনই ৯৯৯-এ ফোন করুন",
+     "en": "If you think of hurting yourself, do not stay alone; call 999 now"
+    }
+   ]
+  },
+  {
+   "id": "family_talk",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "পড়াশোনা করতে চায় না|পড়তে চায় না|(ছেলে|মেয়ে).*(প্রেম কর|সিগারেট|বন্ধুরা খারাপ|মোবাইলে আসক্ত|সারাদিন মোবাইল|রান্না করতে চায় না|কথা শোনে না)|(স্বামী|স্ত্রী|বউ).*(ঝগড়া|মনোমালিন্য)|সংসার টিকি|(ভাই|বোন|বন্ধু).*কথা বলে না|\\b(porte chay na|prem kore|jhogra hoy)\\b"
+     ],
+     "none": [
+      "মার(ে|ছে|ধর)|মেরে|নির্যাতন|যৌতুক|তালাক|খরচ দেয় না|জোর করে|বয়স|নেশা|\\b(beat\\w*|mare|joutuk|talak|divorce)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "পরিবারের ভেতরের কথা",
+    "en": "A family matter"
+   },
+   "opener": {
+    "bn": "কাছের মানুষকে নিয়ে এমন চিন্তা অনেক কষ্ট দেয়। এখানে আইন খুব একটা কাজে আসে না, কাজে আসে শান্তভাবে কথা বলা। রাগের সময় নয়, দুজনেরই মন ভালো এমন সময়ে বসুন, আর আগে তার কথাটা পুরো শুনুন।",
+    "en": "Worrying about someone close is painful. The law does not help much here; calm talk does. Do not talk in anger: choose a time when you are both relaxed, and first hear them out fully."
+   },
+   "steps": [
+    {
+     "bn": "দোষ না দিয়ে নিজের কষ্টের কথাটা বলুন",
+     "en": "Say how you feel without blaming"
+    },
+    {
+     "bn": "একবারে একটা বিষয় নিয়ে কথা বলুন",
+     "en": "Talk about one thing at a time"
+    },
+    {
+     "bn": "নিজেরা না পারলে দুজনেই মানেন এমন একজন বড় মানুষ বা কাউন্সেলরের সাহায্য নিন",
+     "en": "If you cannot manage alone, ask an elder you both respect, or a counsellor"
+    },
+    {
+     "bn": "মারধর, ভয় দেখানো বা আটকে রাখা হলে সেটা আর পারিবারিক কথা নয়; ১০৯ বা ৯৯৯-এ ফোন করুন",
+     "en": "If there is hitting, threats or locking up, it is no longer just a family matter; call 109 or 999"
+    }
+   ]
+  },
+  {
+   "id": "elder_memory",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "(বাবা|মা|দাদা|দাদি|নানা|নানি|বৃদ্ধ).*(স্মৃতি|ভুলে যা|মনে রাখতে পার)|\\b(father|mother|grandmother|grandfather|baba|dada|dadi)\\b.*\\b(memory|forget\\w*|dementia|bhule jay|vule jay)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "বয়স্ক মানুষের স্মৃতি কমে যাওয়া",
+    "en": "An older person losing memory"
+   },
+   "opener": {
+    "bn": "আপনজনকে এভাবে বদলে যেতে দেখা কষ্টের। প্রথম কাজ একজন ডাক্তার দেখানো, কারণ কিছু কারণে হওয়া ভুলে যাওয়া চিকিৎসায় কমে। আর টাকাপয়সার ব্যাপারে এখন থেকেই পাশে থাকুন, যাতে কেউ ঠকাতে না পারে।",
+    "en": "It is painful to see someone you love change like this. The first step is a doctor, because some causes of forgetting can be treated. And stay close on money matters from now on, so nobody can cheat them."
+   },
+   "steps": [
+    {
+     "bn": "ডাক্তার দেখান, কবে থেকে কী ভুলে যাচ্ছেন লিখে নিয়ে যান",
+     "en": "See a doctor and take notes on what is being forgotten and since when"
+    },
+    {
+     "bn": "টাকা তোলা বা কাগজে সই করার সময় বিশ্বস্ত কেউ সাথে থাকুন",
+     "en": "Have someone trusted present when they withdraw money or sign papers"
+    },
+    {
+     "bn": "জমি বা ব্যাংকের কাগজ নিরাপদে রাখুন, পিন কাউকে দিতে মানা করুন",
+     "en": "Keep land and bank papers safe, and ask them not to share the PIN"
+    },
+    {
+     "bn": "আইনিভাবে তাঁর হয়ে কাজ করতে হলে ১৬৬৯৯-এ ফোন করে পরামর্শ নিন",
+     "en": "If you need to act for them legally, call 16699 for advice"
+    }
+   ]
+  },
+  {
+   "id": "medicine_question",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "কী ওষুধ খা|কি ওষুধ খা|কোন ওষুধ|\\b(ki oshudh|what medicine|which medicine)\\b|জ্বর (হলে|হয়েছে|কমা)|(দাঁত|পেট|মাথা|কোমর|পা|হাঁটু|কান|গলা)(ে|য়|তে|র)? ?(খুব |অনেক |প্রচণ্ড )?ব্যথা|চুল পড়|\\b(toothache|headache|stomach ache|dat betha|matha betha|pet betha)\\b"
+     ],
+     "none": [
+      "ছুটি|অফিস|বেতন|ভুল চিকিৎসা|মার|ঘুষি|আঘাত|দুর্ঘটনা|\\b(leave|chuti|office)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "ওষুধের পরামর্শ",
+    "en": "Medicine advice"
+   },
+   "opener": {
+    "bn": "ওষুধের পরামর্শ আমি দিতে পারব না, ভুল হলে ক্ষতি হতে পারে। একজন ডাক্তার দেখান। শ্বাসকষ্ট, খিঁচুনি, অজ্ঞান হওয়া বা রক্তপাত হলে দেরি না করে হাসপাতালে যান, দরকারে ৯৯৯-এ ফোন করুন।",
+    "en": "I cannot advise on medicine, because a mistake could harm you. Please see a doctor. If there is trouble breathing, a seizure, fainting or bleeding, go to hospital at once, or call 999."
+   },
+   "steps": []
+  },
+  {
+   "id": "not_a_law_question",
+   "category": "general",
+   "when": [
+    {
+     "all": [
+      "আবহাওয়া|(মাংস|চাল|ডাল|পেঁয়াজ|সোনা).{0,12}(কেজি|ভরি|দাম) কত|খেলায় কে|ম্যাচে? কে জি|কী রান্না কর|কীভাবে রান্না|রেসিপি|রাজধানী (কোথায়|কী|কি)|চাঁদ কত|কোন (ফোন|মোবাইল|ল্যাপটপ) কিন|কোনটা ভালো|বাংলা থেকে ইংরেজি|ঘুরতে যাব|বিয়ের কার্ডে|ইন্টারভিউতে|\\b(weather|recipe|who won|capital of|which phone should|job interview|abohawa|how do i cook|calm a crying)\\b"
+     ]
+    }
+   ],
+   "title": {
+    "bn": "আইনের বাইরের প্রশ্ন",
+    "en": "Not a legal question"
+   },
+   "opener": {
+    "bn": "দুঃখিত, এটা আমার জানার বাইরে, আর ইন্টারনেট ছাড়া খুঁজেও দেখতে পারছি না। আমি আইন আর অধিকারের ব্যাপারে সাহায্য করি; যেমন বেতন আটকে থাকা, বাসা ভাড়া, জমি, প্রতারণা, পারিবারিক সমস্যা বা থানায় জিডি। এমন কিছু থাকলে নির্দ্বিধায় বলুন।",
+    "en": "Sorry, that is outside what I know, and I cannot look it up without internet. I help with law and rights: unpaid salary, renting, land, fraud, family problems or filing a GD. If you have something like that, just tell me."
+   },
+   "steps": []
+  }
+ ],
+ "topics": [
+  {
+   "id": "road_accident",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "সড়ক দুর্ঘটনা|রোড এক্সিডেন্ট|\\b(road accident|hit and run|sorok durghotona)\\b"
+     ]
+    },
+    {
+     "all": [
+      "গাড়ি|বাস(?!া)|ট্রাক|বাইক|মোটরসাইকেল|সিএনজি|অটো|রিকশা|\\b(gari|car|bus|truck|bike|cng|vehicle)\\b",
+      "ধাক্কা|চাপা|দুর্ঘটনা|এক্সিডেন্ট|অ্যাক্সিডেন্ট|\\b(dhakka|dhaka diy|accident|hit me|hit by|ran over|run over|chapa)"
+     ]
+    }
+   ],
+   "sources": [
+    "road-52",
+    "road-105",
+    "road-62"
+   ],
+   "drafts": [
+    "gd"
+   ],
+   "title": {
+    "bn": "সড়ক দুর্ঘটনা ও ক্ষতিপূরণ",
+    "en": "Road accident and compensation"
+   },
+   "opener": {
+    "bn": "আগে চিকিৎসা নিন, আইনি কাজ তার পরেও করা যাবে। সড়ক দুর্ঘটনায় আহত হলে চিকিৎসার খরচ বা ক্ষতিপূরণ চাওয়ার সুযোগ আছে।",
+    "en": "Get treatment first; the legal steps can follow. If you were hurt in a road accident, you can ask for medical costs or compensation."
+   },
+   "next": {
+    "bn": "হাসপাতালের কাগজ রাখুন আর গাড়ির নম্বরসহ থানায় জানান।",
+    "en": "Keep the hospital papers and report it to the police with the vehicle number."
+   },
+   "steps": [
+    {
+     "bn": "আহত হলে আগে হাসপাতালে যান; জরুরি সাহায্যের জন্য ৯৯৯-এ কল করুন",
+     "en": "If anyone is hurt, go to hospital first; call 999 for emergency help"
+    },
+    {
+     "bn": "গাড়ির নম্বর, জায়গা, সময়, ছবি আর সাক্ষীর ফোন নম্বর লিখে রাখুন",
+     "en": "Write down the vehicle number, place and time, and keep photos and witness phone numbers"
+    },
+    {
+     "bn": "কাছের থানায় ঘটনাটি জানান এবং অভিযোগের কপি নিন",
+     "en": "Report it at the nearest police station and take a copy of the complaint"
+    },
+    {
+     "bn": "চিকিৎসার কাগজ আর খরচের রসিদ গুছিয়ে ক্ষতিপূরণের আবেদন করুন; সাহায্য লাগলে ১৬৬৯৯-এ কল করুন",
+     "en": "Keep medical papers and receipts and apply for compensation; call 16699 if you need help"
+    }
+   ]
+  },
+  {
+   "id": "child_marriage",
+   "category": "family",
+   "when": [
+    {
+     "all": [
+      "বিয়ে|বিয়ে|বিবাহ|\\b(biye|marry|marri|married off)",
+      "বয়স|বছরের (মেয়ে|ছেলে|কিশোরী|বোন|ভাই|বাচ্চা)|\\b(boyosh|boyos|aged?\\b|years? old|year-old|bochorer (meye|chele))",
+      "(^|[^0-9০-৯])(1[0-7]|১[০-৭])([^0-9০-৯]|$)"
+     ]
+    }
+   ],
+   "sources": [
+    "child-marriage-2",
+    "child-marriage-4",
+    "child-marriage-8"
+   ],
+   "title": {
+    "bn": "বাল্যবিবাহ ঠেকানো",
+    "en": "Stopping a child marriage"
+   },
+   "opener": {
+    "bn": "এই বয়সে বিয়ে দেওয়া বাল্যবিবাহ। বিয়ে হয়ে যাওয়ার আগেই এটা থামানো যায়, আর এজন্য একটা ফোনই যথেষ্ট হতে পারে।",
+    "en": "A marriage at this age is a child marriage. It can be stopped before it happens, and one phone call may be enough."
+   },
+   "next": {
+    "bn": "বিয়ের দিন কাছে হলে দেরি না করে ৯৯৯ বা ১০৯৮-এ ফোন করুন।",
+    "en": "If the date is near, call 999 or 1098 without delay."
+   },
+   "steps": [
+    {
+     "bn": "৯৯৯ বা শিশু সহায়তার নম্বর ১০৯৮-এ ফোন করে বিয়ের জায়গা ও তারিখ জানান",
+     "en": "Call 999 or the child helpline 1098 and give the place and date of the marriage"
+    },
+    {
+     "bn": "উপজেলা নির্বাহী কর্মকর্তা (ইউএনও), থানা বা ইউনিয়ন পরিষদের চেয়ারম্যানকে জানান",
+     "en": "Tell the Upazila Nirbahi Officer (UNO), the police or the union parishad chairman"
+    },
+    {
+     "bn": "বয়সের প্রমাণ হিসেবে জন্ম নিবন্ধন বা স্কুলের কাগজের কপি রাখুন",
+     "en": "Keep a copy of the birth certificate or school papers as proof of age"
+    }
+   ]
+  },
+  {
+   "id": "dowry_demand",
+   "category": "family",
+   "when": [
+    {
+     "all": [
+      "যৌতুক|\\b(joutuk|joutok|dowry)"
+     ],
+     "none": [
+      "মারে|মারধ|মারছে|মেরে|নির্যাতন|পিটি|\\b(mare|marse|marche|beat|hit|nirjaton|tortur|abus)"
+     ]
+    }
+   ],
+   "sources": [
+    "dowry-2018-3",
+    "dowry-2018-2",
+    "dowry-2018-7"
+   ],
+   "drafts": [
+    "gd"
+   ],
+   "title": {
+    "bn": "যৌতুক দাবি",
+    "en": "Dowry demand"
+   },
+   "opener": {
+    "bn": "যৌতুক চাওয়াটাই অপরাধ, মারধর না হলেও। তাই এখনই আপনি আইনের সাহায্য নিতে পারেন।",
+    "en": "Asking for dowry is itself an offence, even without violence. You can seek legal help now."
+   },
+   "next": {
+    "bn": "দাবির প্রমাণ রাখুন। ভয় বা মারধরের আশঙ্কা থাকলে ১০৯ বা ৯৯৯-এ ফোন করুন।",
+    "en": "Keep proof of the demand. If you feel unsafe, call 109 or 999."
+   },
+   "steps": [
+    {
+     "bn": "কে, কবে, কী চেয়েছে লিখে রাখুন; মেসেজ, কল রেকর্ড আর সাক্ষীর নাম রাখুন",
+     "en": "Write down who asked for what and when; keep messages, call records and witness names"
+    },
+    {
+     "bn": "বিশ্বাস করেন এমন কাউকে জানান; নিরাপদ না লাগলে ১০৯ বা ৯৯৯-এ ফোন করুন",
+     "en": "Tell someone you trust; if you feel unsafe, call 109 or 999"
+    },
+    {
+     "bn": "থানায় বা আদালতে অভিযোগ করা যায়; বিনা খরচে আইনজীবী পেতে ১৬৬৯৯-এ কল করুন",
+     "en": "You can complain to the police or the court; call 16699 for a free lawyer"
+    }
+   ]
+  },
+  {
+   "id": "assault",
+   "category": "threats",
+   "when": [
+    {
+     "all": [
+      "মারধর|মেরেছে|মারছে|পিটিয়েছে|পেটায়|চড় মে|গায়ে হাত তো|গায়ে হাত তু|\\b(mardhor|merece|mereche|marse|pitai|gaye hat (tol|tul)|beat me|beats me|beaten|hit me|hits me|slapped)"
+     ],
+     "none": [
+      "স্বামী|শ্বশুর|শাশুড়ি|\\b(swami|shami|husband|in-laws)"
+     ]
+    }
+   ],
+   "sources": [
+    "penal-323",
+    "penal-325",
+    "crpc-154"
+   ],
+   "drafts": [
+    "gd"
+   ],
+   "title": {
+    "bn": "মারধর বা আঘাত",
+    "en": "Being hit or hurt"
+   },
+   "opener": {
+    "bn": "গায়ে হাত তোলার অধিকার কারও নেই, সে যে-ই হোক। আগে নিরাপদ থাকা আর চিকিৎসা নেওয়া জরুরি, তারপর অভিযোগ করা যায়।",
+    "en": "No one has the right to hit another person, whoever they are. Safety and treatment come first; then you can complain."
+   },
+   "next": {
+    "bn": "আঘাত থাকলে আজই ডাক্তার দেখিয়ে কাগজ নিন, এটাই পরে সবচেয়ে বড় প্রমাণ।",
+    "en": "If there is an injury, see a doctor today and keep the paper; it is the strongest proof later."
+   },
+   "steps": [
+    {
+     "bn": "এখনো বিপদ থাকলে ৯৯৯-এ কল করুন; ভুক্তভোগী শিশু হলে ১০৯৮-এও জানাতে পারেন",
+     "en": "If there is still danger call 999; for a child you can also call 1098"
+    },
+    {
+     "bn": "হাসপাতালে চিকিৎসা নিন এবং চিকিৎসার কাগজ আর আঘাতের ছবি রাখুন",
+     "en": "Get treatment, and keep the medical papers and photos of the injury"
+    },
+    {
+     "bn": "কে, কবে, কোথায় মেরেছে আর কে দেখেছে লিখে রাখুন",
+     "en": "Write down who did it, when, where and who saw it"
+    },
+    {
+     "bn": "কাছের থানায় লিখিত অভিযোগ করুন; বিনা খরচে সাহায্যের জন্য ১৬৬৯৯-এ কল করুন",
+     "en": "Complain in writing at the nearest police station; for free help call 16699"
+    }
+   ]
+  },
+  {
+   "id": "lost_document",
+   "category": "threats",
+   "when": [
+    {
+     "all": [
+      "পাসপোর্ট|দলিল|সনদ|সার্টিফিকেট|লাইসেন্স|\\b(passport|dolil|deed|certificate|license|licence)",
+      "হারিয়ে|হারানো|হারাই|\\b(hariye|harie|harano|lost)"
+     ]
+    }
+   ],
+   "sources": [
+    "police-44-gd",
+    "crpc-155"
+   ],
+   "drafts": [
+    "gd"
+   ],
+   "title": {
+    "bn": "জরুরি কাগজ হারানো",
+    "en": "Lost document"
+   },
+   "opener": {
+    "bn": "জরুরি কাগজ হারালে আগে থানায় একটা জিডি করে রাখুন। নতুন কপি তুলতে এটা লাগতে পারে, আর কেউ কাগজটা অপব্যবহার করলে আপনার সুরক্ষাও হয়।",
+    "en": "If an important document is lost, first file a GD with the police. You may need it for a new copy, and it protects you if someone misuses the document."
+   },
+   "next": {
+    "bn": "জিডির কপি নিয়ে যে অফিস কাগজটি দিয়েছিল, সেখানে নতুন কপির আবেদন করুন।",
+    "en": "Take the GD copy to the office that issued the document and apply for a new copy."
+   },
+   "steps": [
+    {
+     "bn": "কাগজের নম্বর, কোথায় ও কবে হারিয়েছে লিখে নিন; ফটোকপি বা ছবি থাকলে সাথে রাখুন",
+     "en": "Note the document number and where and when it was lost; bring a photocopy or photo if you have one"
+    },
+    {
+     "bn": "থানায় বা অনলাইনে জিডি করুন এবং জিডি নম্বরসহ কপি নিন",
+     "en": "File a GD at the police station or online and take a copy with the GD number"
+    },
+    {
+     "bn": "যে অফিস কাগজটি দিয়েছিল, সেখানে জিডির কপিসহ নতুন কপির আবেদন করুন",
+     "en": "Apply for a new copy at the office that issued it, with the GD copy"
+    }
+   ]
+  },
+  {
+   "id": "rent_deposit",
+   "category": "tenant",
+   "when": [
+    {
+     "all": [
+      "জামানত|সিকিউরিটি মানি|অ্যাডভান্স|এডভান্স|অগ্রিম|\\b(jamanot|security deposit|deposit|advance)",
+      "ভাড়া|বাড়িওয়ালা|বাড়িওয়ালা|বাসা|\\b(bariwala|barioala|landlord|rent|bhara|vara|basa)",
+      "ফেরত|ফিরিয়ে|\\b(ferot|return|refund|give back)"
+     ]
+    }
+   ],
+   "sources": [
+    "premises-rent-14",
+    "premises-rent-10"
+   ],
+   "drafts": [
+    "civil_court"
+   ],
+   "title": {
+    "bn": "বাসার জামানত বা অ্যাডভান্স ফেরত",
+    "en": "Getting a rent deposit back"
+   },
+   "opener": {
+    "bn": "বাসার জামানতের টাকা আটকে রাখলে আপনি তা ফেরত চাইতে পারেন, আর এজন্য আলাদা একজন ভাড়া নিয়ন্ত্রক আছেন।",
+    "en": "If a landlord holds on to your deposit you can ask for it back, and there is a Rent Controller for this."
+   },
+   "next": {
+    "bn": "টাকা দেওয়ার তারিখটা আগে মিলিয়ে নিন, কারণ আবেদনের সময়সীমা সেখান থেকে শুরু।",
+    "en": "Check the date you paid first, because the time limit runs from there."
+   },
+   "steps": [
+    {
+     "bn": "ভাড়ার চুক্তি, টাকা দেওয়ার রসিদ বা বিকাশ/ব্যাংকের রেকর্ড গুছিয়ে রাখুন",
+     "en": "Keep the rent agreement and the receipt, bKash or bank record of the payment"
+    },
+    {
+     "bn": "বাড়িওয়ালাকে লিখিতভাবে বা মেসেজে টাকা ফেরত চান, একটা তারিখ দিয়ে দিন",
+     "en": "Ask the landlord for the money in writing or by message, and give a date"
+    },
+    {
+     "bn": "না দিলে সময়সীমার মধ্যে ভাড়া নিয়ন্ত্রকের কাছে লিখিত আবেদন করুন",
+     "en": "If they do not pay, apply in writing to the Rent Controller within the time limit"
+    },
+    {
+     "bn": "আবেদন করতে সাহায্য লাগলে বিনা খরচে ১৬৬৯৯-এ কল করুন",
+     "en": "For free help with the application, call 16699"
+    }
+   ]
+  },
+  {
+   "id": "inheritance_share",
+   "category": "land",
+   "when": [
+    {
+     "all": [
+      "সম্পত্তি|সম্পদ|জমি|\\b(sompotti|shompotti|property|jomi|land|estate|inherit)",
+      "বাবা|বাবার|মা |মায়ের|মায়ের|বোন|মেয়ে|মেয়ে|ছেলে|ভাই|স্ত্রী|ওয়ারিশ|\\b(baba|father|mother|sister|daughter|son|widow|bon|meye|heir)",
+      "কত|অংশ|ভাগ|হিস্যা|পাবে|পাব |পাবো|পায়|পায়|\\b(koto|ongsho|bhag|vag|share|pabe|pay|get|entitled)",
+      "মারা|মৃত|ওয়ারিশ|উত্তরাধিকার|মেয়েরা|বোনেরা|\\\\b(mara|died|dead|death|deceased|inherit|heir|warish)"
+     ],
+     "none": [
+      "হিন্দু|বৌদ্ধ|খ্রিস্টান|খ্রিষ্টান|\\b(hindu|buddhist|christian)",
+      "নামজারি|খারিজ|দখল|বিক্রি|দলিল|\\b(namjari|mutation|dokhol|grab|sell|sold|deed)"
+     ]
+    }
+   ],
+   "sources": [
+    "shariat-2",
+    "mflo-4",
+    "sat-143b"
+   ],
+   "title": {
+    "bn": "বাবা-মায়ের সম্পত্তির ভাগ",
+    "en": "Shares in a parent's property"
+   },
+   "opener": {
+    "bn": "কে কতটুকু পাবেন তা নির্ভর করে পরিবারের ধর্মীয় আইন আর কোন কোন ওয়ারিশ বেঁচে আছেন তার ওপর। তাই পুরো তালিকা না জেনে নির্দিষ্ট অংশ বলা ঠিক হবে না। মুসলিম পরিবারের জন্য নিয়মগুলো এমন।",
+    "en": "Who gets how much depends on the family's religious law and on which heirs are alive, so an exact share needs the full list of heirs. For a Muslim family the rules are these."
+   },
+   "next": {
+    "bn": "আগে সব ওয়ারিশের তালিকা করে ওয়ারিশ সনদ তুলুন, তারপর ভাগের হিসাব করান।",
+    "en": "List every heir and get a warish certificate first, then have the shares worked out."
+   },
+   "steps": [
+    {
+     "bn": "জীবিত সব ওয়ারিশের নাম লিখে ইউনিয়ন পরিষদ বা সিটি কর্পোরেশন থেকে ওয়ারিশ সনদ নিন",
+     "en": "List all living heirs and get a warish certificate from the union parishad or city corporation"
+    },
+    {
+     "bn": "জমির দলিল, খতিয়ান আর খাজনার রসিদের কপি গুছিয়ে রাখুন",
+     "en": "Keep copies of the deed, khatian and land tax receipts"
+    },
+    {
+     "bn": "সবাই রাজি থাকলে লিখিত বণ্টননামা করে রেজিস্ট্রি করুন, তারপর নামজারির আবেদন করুন",
+     "en": "If everyone agrees, register a written partition deed, then apply for mutation"
+    },
+    {
+     "bn": "অংশের হিসাব বা বিরোধ নিয়ে বিনা খরচে পরামর্শের জন্য ১৬৬৯৯-এ কল করুন",
+     "en": "For free advice on the shares or a dispute, call 16699"
+    }
+   ]
+  },
+  {
+   "id": "loan_not_returned",
+   "category": "rights",
+   "when": [
+    {
+     "all": [
+      "ধার দ|ধার নি|ধারের|পাওনা টাকা|হাওলাত|\\b(dhar (diy|dey|dis|nic|niy|nis)|dharer|haolat|paona taka|lent|loaned|borrowed)",
+      "টাকা|\\b(taka|tk|money)\\b"
+     ],
+     "none": [
+      "ব্যাংক|এনজিও|কিস্তি|চেক|\\b(bank|ngo|kisti|cheque|check)\\b"
+     ]
+    }
+   ],
+   "sources": [
+    "contract-10"
+   ],
+   "title": {
+    "bn": "ধার দেওয়া টাকা ফেরত না পাওয়া",
+    "en": "Money lent and not returned"
+   },
+   "opener": {
+    "bn": "বিশ্বাস করে টাকা দিয়ে ফেরত না পাওয়াটা কষ্টের। কাগজ না থাকলেও সব শেষ নয়, কারণ মুখের কথার চুক্তিরও মূল্য আছে; তবে টাকা দেওয়ার প্রমাণ জোগাড় করাটাই আসল কাজ।",
+    "en": "It hurts to lend in trust and not get it back. No paper does not mean no case, because a spoken agreement can count too; the main work is gathering proof that you gave the money."
+   },
+   "next": {
+    "bn": "আগে মেসেজে টাকার কথা তুলুন, যাতে তার উত্তরটাই প্রমাণ হয়ে থাকে।",
+    "en": "Raise the debt by message first, so that the reply itself becomes proof."
+   },
+   "steps": [
+    {
+     "bn": "মেসেজ, কল রেকর্ড, বিকাশ বা ব্যাংকের রেকর্ড আর সাক্ষীর নাম গুছিয়ে রাখুন",
+     "en": "Collect messages, call records, bKash or bank records and witness names"
+    },
+    {
+     "bn": "কত টাকা, কবে দিয়েছেন লিখে একটা তারিখের মধ্যে ফেরত চান",
+     "en": "Write how much you gave and when, and ask for it back by a date"
+    },
+    {
+     "bn": "না দিলে ১৬৬৯৯-এ কল করে জেলা লিগ্যাল এইড অফিসে মীমাংসার জন্য কথা বলুন",
+     "en": "If they do not pay, call 16699 and ask the district legal aid office about a settlement"
+    },
+    {
+     "bn": "তাতেও না হলে টাকা আদায়ের মামলার ব্যাপারে আইনজীবীর সাথে কথা বলুন; বেশি দেরি করবেন না",
+     "en": "If that fails, talk to a lawyer about a suit to recover the money; do not leave it too long"
+    }
+   ]
+  }
+ ]
+}

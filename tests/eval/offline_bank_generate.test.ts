@@ -24,7 +24,8 @@ import { corpusCarryOverProblem } from './offline_bank_migrations';
 import { findUngroundedClaims, provisionGroundingText } from '@/lib/grounding';
 
 const RUN = process.env.RUN_LIVE_LLM_TESTS === 'true' && process.env.RUN_BANK_GENERATION === 'true';
-const OUT = path.join(__dirname, 'reports', 'offline_bank_generated.json');
+// BANK_OUT lets shards of BANK_ONLY run side by side, each on its own copy (every save rewrites the whole file).
+const OUT = process.env.BANK_OUT || path.join(__dirname, 'reports', 'offline_bank_generated.json');
 const DELAY_MS = Number(process.env.BANK_DELAY_MS || 2500);
 const ONLY = (process.env.BANK_ONLY || '').split(',').filter(Boolean);
 const REDO_FALLBACK = process.env.BANK_REDO_FALLBACK === 'true';
@@ -44,6 +45,7 @@ const FACT_VARIANTS: Record<string, Array<{ suffix: string; facts: Array<{ field
   overtime_unpaid: [{ suffix: '', facts: [{ fieldId: 'employment', value: 'private' }] }],
   maternity_leave: [{ suffix: '', facts: [{ fieldId: 'employment', value: 'private' }] }],
   minimum_wage: [{ suffix: '', facts: [{ fieldId: 'employment', value: 'private' }] }],
+  sick_leave: [{ suffix: '', facts: [{ fieldId: 'employment', value: 'private' }] }],
 };
 const byId = new Map(provisions.map((p) => [p.id, p]));
 

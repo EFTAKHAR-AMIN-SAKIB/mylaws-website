@@ -6,7 +6,8 @@
     "Only meaning is encoded here: no law, section, deadline or office.",
     "weak: true marks a concept that names a thing or a person rather than a problem (a car, a husband, the police). A match needs at least one shared concept that is not weak.",
     "papers, duration and cost are the follow-up questions asked inside a guided flow; follow-up matching does not require a non-weak concept.",
-    "Wave 1.6: mismatch (অমিল, মিল নেই, mismatch, mil nai) is strong because it names the problem; differ (আলাদা, ভিন্ন, different, alada) is weak because those words are ordinary elsewhere, so \"different\" alone never decides a match."
+    "Wave 1.6: mismatch (অমিল, মিল নেই, mismatch, mil nai) is strong because it names the problem; differ (আলাদা, ভিন্ন, different, alada) is weak because those words are ordinary elsewhere, so \"different\" alone never decides a match.",
+    "2026-12-30: concepts for the 12 problems added after a real-phone check. teacher, coaching, medical, bus, sim_registered and driving_licence are weak: a school, a course, a doctor or a licence is not a problem by itself."
   ],
   "stopwords": {
     "bn": [
@@ -597,7 +598,10 @@
         "পানি মেশানো",
         "রং মেশানো",
         "পেট খারাপ",
-        "অসুস্থ"
+        "অসুস্থ",
+        "বাসি খাবার",
+        "বাসি পচা",
+        "পচা"
       ],
       "latin": [
         "adulterated",
@@ -607,7 +611,10 @@
         "vejal",
         "bhejal",
         "sick",
-        "colour"
+        "colour",
+        "stale",
+        "bashi khabar",
+        "pocha"
       ]
     },
     {
@@ -733,7 +740,9 @@
         "marse",
         "mardhor",
         "nirjaton",
-        "torture"
+        "torture",
+        "mereche",
+        "merechhe"
       ]
     },
     {
@@ -1216,7 +1225,9 @@
         "attack",
         "assault",
         "beaten",
-        "maramari"
+        "maramari",
+        "mereche",
+        "merechhe"
       ]
     },
     {
@@ -1962,6 +1973,387 @@
         "ek na"
       ],
       "weak": true
+    },
+    {
+      "id": "sick_leave",
+      "bn": [
+        "অসুস্থতার ছুটি",
+        "অসুস্থ",
+        "ছুটি",
+        "জ্বর",
+        "মেডিকেল লিভ"
+      ],
+      "latin": [
+        "sick leave",
+        "medical leave",
+        "casual leave",
+        "leave application",
+        "not giving me leave",
+        "leave from work",
+        "chuti",
+        "chhuti",
+        "sick",
+        "osustho",
+        "oshustho"
+      ]
+    },
+    {
+      "id": "coaching",
+      "bn": [
+        "কোচিং",
+        "কোর্স",
+        "টিউশন",
+        "ট্রেনিং",
+        "ক্লাস করায়",
+        "ক্লাস নেয়"
+      ],
+      "latin": [
+        "coaching",
+        "course",
+        "training centre",
+        "training center",
+        "classes",
+        "tuition"
+      ],
+      "weak": true
+    },
+    {
+      "id": "medical",
+      "bn": [
+        "ডাক্তার",
+        "হাসপাতাল",
+        "ক্লিনিক",
+        "চিকিৎসা",
+        "অপারেশন",
+        "রোগী"
+      ],
+      "latin": [
+        "doctor",
+        "hospital",
+        "clinic",
+        "treatment",
+        "surgery",
+        "operation",
+        "patient",
+        "daktar",
+        "haspatal",
+        "hospitale",
+        "chikitsa",
+        "chikitsha"
+      ],
+      "weak": true
+    },
+    {
+      "id": "negligence",
+      "bn": [
+        "ভুল চিকিৎসা",
+        "ভুল অপারেশন",
+        "অবহেলা",
+        "চিকিৎসায় ভুল",
+        "ভুল ওষুধ",
+        "ভুল ইনজেকশন"
+      ],
+      "latin": [
+        "negligence",
+        "negligent",
+        "malpractice",
+        "wrong treatment",
+        "wrong operation",
+        "wrong surgery",
+        "wrong medicine",
+        "vul chikitsa",
+        "bhul chikitsa",
+        "vul chikitsha",
+        "obohela",
+        "vul operation",
+        "bhul operation",
+        "vul oshudh",
+        "vul injection"
+      ]
+    },
+    {
+      "id": "teacher",
+      "bn": [
+        "শিক্ষক",
+        "স্যার",
+        "ম্যাডাম",
+        "মাদ্রাসা",
+        "হুজুর",
+        "স্কুল"
+      ],
+      "latin": [
+        "teacher",
+        "school",
+        "madrasa",
+        "shikkhok",
+        "shikkhak",
+        "sikkhok",
+        "sir"
+      ],
+      "weak": true
+    },
+    {
+      "id": "false_case",
+      "bn": [
+        "মিথ্যা মামলা",
+        "মিথ্যা অভিযোগ",
+        "মিথ্যা কেস",
+        "মামলায় ফাঁস",
+        "মামলা দিয়ে ফাঁসা",
+        "ফাঁসিয়ে",
+        "ফাঁসানো",
+        "হয়রানিমূলক মামলা"
+      ],
+      "latin": [
+        "false case",
+        "false complaint",
+        "false charge",
+        "fake case",
+        "falsely accused",
+        "mittha mamla",
+        "mitha mamla",
+        "mithya mamla",
+        "mittha case",
+        "mittha mamlay",
+        "mithya mamlay",
+        "fasano",
+        "fasiye",
+        "fashano",
+        "fashiye"
+      ]
+    },
+    {
+      "id": "traffic",
+      "bn": [
+        "ট্রাফিক",
+        "হেলমেট",
+        "লাইসেন্স ছাড়া",
+        "লাইসেন্স নেই",
+        "লাইসেন্স ছিল না",
+        "সার্জেন্ট"
+      ],
+      "latin": [
+        "traffic",
+        "helmet",
+        "without licence",
+        "without license",
+        "without a licence",
+        "without a license",
+        "no licence",
+        "no license",
+        "licence chara",
+        "license chara",
+        "licence chilo na",
+        "license chilo na",
+        "sergeant"
+      ]
+    },
+    {
+      "id": "bus",
+      "bn": [
+        "বাস",
+        "লেগুনা",
+        "সিএনজি",
+        "হেলপার",
+        "কন্ডাক্টর",
+        "যাত্রী"
+      ],
+      "latin": [
+        "bus",
+        "cng",
+        "leguna",
+        "helper",
+        "conductor",
+        "passenger"
+      ],
+      "weak": true
+    },
+    {
+      "id": "extra_fare",
+      "bn": [
+        "বেশি ভাড়া",
+        "বাড়তি ভাড়া",
+        "অতিরিক্ত ভাড়া",
+        "ভাড়া বেশি",
+        "ভাড়ার চার্ট",
+        "বাস ভাড়া",
+        "বাসে ভাড়া"
+      ],
+      "latin": [
+        "extra fare",
+        "bus fare",
+        "more fare",
+        "fare",
+        "beshi vara",
+        "beshi bhara",
+        "vara beshi",
+        "bhara beshi",
+        "bas vara"
+      ]
+    },
+    {
+      "id": "noise",
+      "bn": [
+        "গান বাজা",
+        "জোরে গান",
+        "শব্দ দূষণ",
+        "বিকট শব্দ",
+        "শব্দে ঘুম",
+        "শব্দ করে",
+        "মাইক",
+        "সাউন্ড বক্স",
+        "আওয়াজ"
+      ],
+      "latin": [
+        "noise",
+        "noisy",
+        "loud",
+        "loudspeaker",
+        "gan bajay",
+        "gan baje",
+        "mic baja",
+        "mike baja",
+        "awaj",
+        "mike baje",
+        "mic baje",
+        "mike bajay",
+        "mic bajay"
+      ]
+    },
+    {
+      "id": "gambling",
+      "bn": [
+        "জুয়া",
+        "বেটিং",
+        "বাজি",
+        "ক্যাসিনো"
+      ],
+      "latin": [
+        "gambling",
+        "gamble",
+        "betting",
+        "casino",
+        "juya",
+        "jua",
+        "baji"
+      ]
+    },
+    {
+      "id": "instalment",
+      "bn": [
+        "কিস্তি",
+        "এনজিও",
+        "সমিতি",
+        "ক্ষুদ্রঋণ"
+      ],
+      "latin": [
+        "instalment",
+        "installment",
+        "kisti",
+        "ngo",
+        "microcredit",
+        "somiti",
+        "samity"
+      ]
+    },
+    {
+      "id": "sim_registered",
+      "bn": [
+        "সিম",
+        "সিম তুল",
+        "সিম নিবন্ধ"
+      ],
+      "latin": [
+        "sim",
+        "sims",
+        "sim card"
+      ],
+      "weak": true
+    },
+    {
+      "id": "hindu",
+      "bn": [
+        "হিন্দু",
+        "সনাতন",
+        "বিধবা"
+      ],
+      "latin": [
+        "hindu",
+        "sanatan",
+        "widow",
+        "bidhoba"
+      ]
+    },
+    {
+      "id": "driving_licence",
+      "bn": [
+        "ড্রাইভিং লাইসেন্স",
+        "লাইসেন্স"
+      ],
+      "latin": [
+        "licence",
+        "license",
+        "driving"
+      ],
+      "weak": true
+    },
+    {
+      "id": "service_not_given",
+      "bn": [
+        "ক্লাস নিচ্ছে না",
+        "ক্লাস করায় না",
+        "ক্লাস করায়নি",
+        "ক্লাস হয়নি",
+        "ক্লাস হচ্ছে না",
+        "ক্লাস নেয় না",
+        "সেবা দেয়নি",
+        "সেবা দিচ্ছে না",
+        "কাজ করে দেয়নি"
+      ],
+      "latin": [
+        "no classes",
+        "not holding classes",
+        "classes never",
+        "class nicche na",
+        "class hoy na",
+        "class hoyni",
+        "class koray na",
+        "did not give the service",
+        "never gave the service",
+        "did not provide"
+      ]
+    },
+    {
+      "id": "sim_other_name",
+      "bn": [
+        "নামে সিম",
+        "নামে কয়টা সিম",
+        "সিম কার্ড অন্যের",
+        "সিম অন্যের",
+        "সিম নিবন্ধ",
+        "সিম রেজি",
+        "সিম তুল",
+        "অজানা সিম",
+        "এনআইডিতে সিম"
+      ],
+      "latin": [
+        "sim registered",
+        "sim registration",
+        "sim is registered",
+        "sim card registered",
+        "koyta sim",
+        "name sim",
+        "unknown sim",
+        "sim tulse",
+        "sim card onner",
+        "sim onner",
+        "sim onno",
+        "onner name sim",
+        "diye sim",
+        "nid te koyta",
+        "sim niyeche",
+        "sim tuleche"
+      ]
     }
   ]
 }

@@ -1,0 +1,210 @@
+{
+  "schema": "mylaws-offline-bank-holdout/1",
+  "notes": [
+    "Eighth held-out set (2026-12-30): rewordings for the 12 problems added after a real-phone check, written before the matcher ran on them. Never indexed.",
+    "The null cases are look-alikes with no bank answer: the matcher must stay below its threshold on them.",
+    "Same rules as holdouts 1-7."
+  ],
+  "cases": [
+    {
+      "lang": "bn",
+      "query": "জ্বর হয়েছে কিন্তু কোম্পানি অসুস্থতার ছুটি মঞ্জুর করছে না",
+      "intent": "sick_leave"
+    },
+    {
+      "lang": "banglish",
+      "query": "jor hoise company sick leave dicche na",
+      "intent": "sick_leave"
+    },
+    {
+      "lang": "en",
+      "query": "my boss refused my sick leave request",
+      "intent": "sick_leave"
+    },
+    {
+      "lang": "bn",
+      "query": "কোচিংয়ে ভর্তি হয়েছিলাম, ক্লাস হয় না, ফি ফেরত চাই",
+      "intent": "service_refund"
+    },
+    {
+      "lang": "en",
+      "query": "coaching centre refuses to give back my fee",
+      "intent": "service_refund"
+    },
+    {
+      "lang": "bn",
+      "query": "হাসপাতালে ভুল ইনজেকশন দেওয়ায় মা মারা গেছেন",
+      "intent": "medical_negligence"
+    },
+    {
+      "lang": "banglish",
+      "query": "clinic e vul chikitsa korse rogi osustho",
+      "intent": "medical_negligence"
+    },
+    {
+      "lang": "en",
+      "query": "my wife died from medical negligence at a clinic",
+      "intent": "medical_negligence"
+    },
+    {
+      "lang": "bn",
+      "query": "ক্লাসে শিক্ষক আমার মেয়েকে বেত দিয়ে পিটিয়েছে",
+      "intent": "teacher_beats_child"
+    },
+    {
+      "lang": "en",
+      "query": "the school teacher slapped and beat my son",
+      "intent": "teacher_beats_child"
+    },
+    {
+      "lang": "bn",
+      "query": "প্রতিবেশী শত্রুতা করে আমার নামে মিথ্যা মামলা করেছে",
+      "intent": "false_case"
+    },
+    {
+      "lang": "banglish",
+      "query": "amar bhai er birudhe mittha mamla korse",
+      "intent": "false_case"
+    },
+    {
+      "lang": "en",
+      "query": "they filed a false case against my brother",
+      "intent": "false_case"
+    },
+    {
+      "lang": "bn",
+      "query": "হেলমেট না থাকায় ট্রাফিক সার্জেন্ট মামলা দিয়েছে",
+      "intent": "traffic_case"
+    },
+    {
+      "lang": "banglish",
+      "query": "license chara gari chalaisi traffic police dhorse",
+      "intent": "traffic_case"
+    },
+    {
+      "lang": "en",
+      "query": "caught by traffic police without a licence",
+      "intent": "traffic_case"
+    },
+    {
+      "lang": "bn",
+      "query": "লোকাল বাসে হেলপার বেশি ভাড়া নিয়েছে",
+      "intent": "extra_bus_fare"
+    },
+    {
+      "lang": "en",
+      "query": "the bus took more fare than the chart",
+      "intent": "extra_bus_fare"
+    },
+    {
+      "lang": "bn",
+      "query": "বিয়ে বাড়িতে সারারাত উচ্চ শব্দে মাইক বাজে",
+      "intent": "loud_noise"
+    },
+    {
+      "lang": "banglish",
+      "query": "rat 2 ta porjonto pasher basay jore gan",
+      "intent": "loud_noise"
+    },
+    {
+      "lang": "en",
+      "query": "noise from loud music at midnight",
+      "intent": "loud_noise"
+    },
+    {
+      "lang": "bn",
+      "query": "ক্রিকেট বেটিং সাইটে অনেক টাকা হেরে গেছি",
+      "intent": "online_gambling"
+    },
+    {
+      "lang": "banglish",
+      "query": "jua khele taka sesh",
+      "intent": "online_gambling"
+    },
+    {
+      "lang": "en",
+      "query": "lost everything on a gambling site",
+      "intent": "online_gambling"
+    },
+    {
+      "lang": "bn",
+      "query": "এনজিওর কিস্তি বাকি পড়েছে, মাঠকর্মী ভয় দেখায়",
+      "intent": "ngo_loan_pressure"
+    },
+    {
+      "lang": "banglish",
+      "query": "kisti dite pari nai ngo officer gali dey",
+      "intent": "ngo_loan_pressure"
+    },
+    {
+      "lang": "en",
+      "query": "the NGO field officer threatens me over a missed instalment",
+      "intent": "ngo_loan_pressure"
+    },
+    {
+      "lang": "bn",
+      "query": "আমার আইডি কার্ড দিয়ে কে যেন সিম রেজিস্ট্রেশন করেছে",
+      "intent": "sim_in_my_name"
+    },
+    {
+      "lang": "en",
+      "query": "a SIM I never bought is registered with my national ID",
+      "intent": "sim_in_my_name"
+    },
+    {
+      "lang": "bn",
+      "query": "আমরা হিন্দু, বাবা মারা গেছেন, আমি মেয়ে হিসেবে জমি পাব কি",
+      "intent": "hindu_inheritance"
+    },
+    {
+      "lang": "en",
+      "query": "are Hindu women allowed to inherit land",
+      "intent": "hindu_inheritance"
+    },
+    {
+      "lang": "bn",
+      "query": "প্রতিবেশীর কুকুর কামড় দিয়েছে",
+      "intent": null
+    },
+    {
+      "lang": "bn",
+      "query": "আজকে আবহাওয়া কেমন",
+      "intent": null
+    },
+    {
+      "lang": "en",
+      "query": "how do I get a new driving licence",
+      "intent": null
+    },
+    {
+      "lang": "bn",
+      "query": "ট্রেড লাইসেন্স করতে কী লাগে",
+      "intent": null
+    },
+    {
+      "lang": "bn",
+      "query": "ভালো ডাক্তারের ঠিকানা দিন",
+      "intent": null
+    },
+    {
+      "lang": "banglish",
+      "query": "bus er ticket kothay pabo",
+      "intent": null
+    },
+    {
+      "lang": "bn",
+      "query": "স্কুলে ভর্তির নিয়ম কী",
+      "intent": null
+    },
+    {
+      "lang": "en",
+      "query": "which SIM has the best internet",
+      "intent": null
+    },
+    {
+      "lang": "bn",
+      "query": "গান শেখার কোচিং কোথায়",
+      "intent": null
+    }
+  ]
+}

@@ -3,7 +3,7 @@
  * them, build one deterministic .tar.gz, sign the manifest with Ed25519, and read/write the pack store
  * (a local folder for --dry-run, or the R2 bucket through the Cloudflare API).
  *
- * A pack carries DATA ONLY (corpus, procedures, offline bank, concepts, flows, meaning rules, draft templates,
+ * A pack carries DATA ONLY (corpus, procedures, offline bank, concepts, flows, guides, spelling words, meaning rules, draft templates,
  * life events),
  * never code. The app checks every byte against the signed manifest before it uses anything.
  */
@@ -30,6 +30,10 @@ export const PACK_FILES = [
   { path: 'offline_bank/bank.json', from: 'flutter-app/assets/offline_bank/bank.json', required: true },
   { path: 'offline_bank/concepts.json', from: 'flutter-app/assets/offline_bank/concepts.json', required: true },
   { path: 'offline_bank/flows.json', from: 'flutter-app/assets/offline_bank/flows.json', required: true },
+  // Everyday guides and the words of the Bangla spelling reader. Optional: apps before 1.2.6 accept a listed file
+  // they do not read, and an app that finds none keeps its bundled copy.
+  { path: 'offline_bank/guides.json', from: 'flutter-app/assets/offline_bank/guides.json', required: false },
+  { path: 'offline_bank/spelling.json', from: 'flutter-app/assets/offline_bank/spelling.json', required: false },
   // Same bytes as the Dart constant in meaning_rules.g.dart: LF line ends, trimmed, one final newline
   // (scripts/gen_meaning_rules.mjs writes the trimmed JSON and a newline before the closing quotes).
   { path: 'meaning/meaning_rules.json', from: 'src/lib/meaningRules.json', required: true, asDartConstant: true },
@@ -56,6 +60,71 @@ export function collectFiles(root, fromDir) {
     files.push({ path: spec.path, bytes });
   }
   return files;
+}
+
+/** The numbers a guide may tell people to call. Any other number would be a rule, which only the corpus may state. */
+const HELPLINES = new Set(['999', '109', '1098', '16699', '100', '16121']); // 100 telecom (BTRC), 16121 consumer rights
+
+const compiles = (p, flags) => {
+  try {
+    new RegExp(p, flags);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** Problems in the everyday guides (offline_topic_guides.dart reads them); empty when they are fine. */
+export function validateGuides(guides, provisionIds) {
+  const out = [];
+  if (guides?.schema !== 'mylaws-offline-guides/1') return [`schema ${guides?.schema}`];
+  for (const list of ['everyday', 'topics']) {
+    if (!Array.isArray(guides[list]) || guides[list].length === 0) {
+      out.push(`${list}: no guides`);
+      continue;
+    }
+    const ids = new Set();
+    for (const g of guides[list]) {
+      const bad = (m) => out.push(`${g?.id}: ${m}`);
+      if (typeof g?.id !== 'string' || !g.id || ids.has(g.id)) bad('id missing or used twice');
+      ids.add(g?.id);
+      if (typeof g?.category !== 'string' || !g.category) bad('no category');
+      const texts = [g?.title, g?.opener, ...(g?.next ? [g.next] : []), ...(Array.isArray(g?.steps) ? g.steps : [undefined])];
+      for (const t of texts) {
+        for (const lang of ['bn', 'en']) if (typeof t?.[lang] !== 'string' || !t[lang].trim()) bad(`a text has no ${lang}`);
+      }
+      for (const id of g?.sources ?? []) if (provisionIds && !provisionIds.has(id)) bad(`rests on unknown provision ${id}`);
+      if (!Array.isArray(g?.when) || g.when.length === 0 || g.when.some((w) => !w?.all?.length)) bad('no pattern');
+      else
+        for (const p of g.when.flatMap((w) => [...w.all, ...(w.none ?? [])]))
+          if (typeof p !== 'string' || !p || !compiles(p, 'u') || new RegExp(p, 'u').test('')) bad(`bad pattern ${p}`);
+    }
+  }
+  return out;
+}
+
+/** Long numbers in a guide's text that are not a helpline (a wrong phone number is dangerous advice). */
+export function unknownGuideNumbers(guides) {
+  const latin = (s) => s.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+  return [...guides.everyday, ...guides.topics].flatMap((g) =>
+    [g.title, g.opener, g.next, ...g.steps]
+      .flatMap((t) => (t ? [t.bn, t.en] : []))
+      .flatMap((t) => latin(t).match(/\d{3,}/g) ?? [])
+      .filter((n) => !HELPLINES.has(n))
+      .map((n) => `${g.id}: ${n}`)
+  );
+}
+
+/** Problems in the spelling words (bangla_spelling.dart reads them); empty when they are fine. */
+export function validateSpelling(s) {
+  if (s?.schema !== 'mylaws-bangla-spelling/1') return [`schema ${s?.schema}`];
+  const out = [];
+  if (typeof s.known !== 'string' || s.known.split(' ').length < 2 || / {2}|^ | $/.test(s.known)) out.push('known: not a word list');
+  if (typeof s.real !== 'string') out.push('real: not a word list');
+  if (!Array.isArray(s.endings) || s.endings.some((e) => typeof e !== 'string' || !e)) out.push('endings');
+  if (!Array.isArray(s.seen)) out.push('seen');
+  else for (const [p, to] of s.seen) if (typeof to !== 'string' || !p || !compiles(p, '')) out.push(`seen: bad pattern ${p}`);
+  return out;
 }
 
 /**
@@ -182,6 +251,15 @@ export function validateFiles(files, { root } = {}) {
       }
     }
   }
+  const guides = parsed['offline_bank/guides.json'];
+  let guideErrors = [];
+  if (guides !== undefined) {
+    const ids = Array.isArray(provisions) ? new Set(provisions.map((p) => p?.id)) : undefined;
+    guideErrors = validateGuides(guides, ids);
+    errors.push(...guideErrors.map((e) => `offline_bank/guides.json: ${e}`));
+  }
+  const spelling = parsed['offline_bank/spelling.json'];
+  if (spelling !== undefined) errors.push(...validateSpelling(spelling).map((e) => `offline_bank/spelling.json: ${e}`));
   const drafts = parsed['drafts/templates.json'];
   if (drafts !== undefined) {
     // Every template must render, and every section it cites must be a provision of THIS pack's corpus.
@@ -201,6 +279,9 @@ export function validateFiles(files, { root } = {}) {
       }
     }
   }
+  if (guides !== undefined && guideErrors.length === 0) {
+    for (const n of unknownGuideNumbers(guides)) warnings.push(`offline_bank/guides.json: number that is not a known helpline, ${n}`);
+  }
   if (lifeEvents !== undefined && !Array.isArray(lifeEvents) && typeof lifeEvents !== 'object') {
     errors.push('life_events/life_events.json: not JSON data');
   }
@@ -209,6 +290,7 @@ export function validateFiles(files, { root } = {}) {
     acts: Array.isArray(acts) ? acts.length : 0,
     procedures: Array.isArray(procedures) ? procedures.length : 0,
     bankIntents: Array.isArray(bank?.intents) ? bank.intents.length : 0,
+    guides: (guides?.everyday?.length ?? 0) + (guides?.topics?.length ?? 0),
     draftTemplates: Array.isArray(drafts?.templates) ? drafts.templates.length : 0,
   };
   return { errors, warnings, counts, version };

@@ -33,7 +33,7 @@ describe('keyboard spellings', () => {
   }, 20000);
 
   it('leaves correct Bangla and other languages alone', () => {
-    for (const s of ['চোর ধরা পড়েছে', 'ক্ষতিপূরণ পেতে কী লাগবে', 'ছুরি দেখিয়ে টাকা নিয়েছে', 'কাঁচের জিনিস ভেঙেছে', 'ঢাকা', 'my landlord wants me out', 'bariwala basa charte bolche', '']) {
+    for (const s of ['চোর ধরা পড়েছে', 'সব জেনে সই করেছি', 'ক্ষতিপূরণ পেতে কী লাগবে', 'ছুরি দেখিয়ে টাকা নিয়েছে', 'কাঁচের জিনিস ভেঙেছে', 'ঢাকা', 'my landlord wants me out', 'bariwala basa charte bolche', '']) {
       expect(readBanglaSpelling(s)).toBe(s);
     }
   });

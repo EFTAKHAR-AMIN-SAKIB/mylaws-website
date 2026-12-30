@@ -4,7 +4,8 @@
     "Questions the offline answer bank must recognise. Each intent is one problem with one verified answer per language (bn, en); its questions are the ways citizens ask it: Bangla, Banglish (Bangla in Latin letters) and English, short and informal.",
     "canonical is the question sent to the online pipeline to write the intent's answer. questions are the matcher's phrasings. tests/eval/offline_bank_holdout.json holds different rewordings that are never indexed; the matcher is measured on those.",
     "flow marks the 10 problems with a guided offline flow (Phase D2 step 6). followUps are asked after one of those problems; their answers are written per flow, with the flow's canonical question as the earlier turn.",
-    "category is one of work, consumer, family, land, threats, digital, rights (the app's 7 categories)."
+    "category is one of work, consumer, family, land, threats, digital, rights (the app's 7 categories).",
+    "2026-12-30: 12 problems people asked on a real phone that had no offline answer (sick leave, coaching fee refund, medical negligence, a teacher beating a child, a false case, a traffic case, extra bus fare, loud noise, online gambling, NGO instalment pressure, a SIM in someone's name, Hindu inheritance)."
   ],
   "intents": [
     {
@@ -353,7 +354,8 @@
         "bn": [
           "খাবারে ভেজাল মেশানো",
           "রেস্টুরেন্টের খাবার নষ্ট ছিল, অসুস্থ হয়েছি",
-          "দুধে পানি মেশানো, ব্যবস্থা কী"
+          "দুধে পানি মেশানো, ব্যবস্থা কী",
+          "হোটেলে বাসি পচা খাবার দিয়েছে"
         ],
         "banglish": [
           "khabare vejal",
@@ -715,12 +717,14 @@
         "bn": [
           "যৌথ সম্পত্তি বণ্টনের মামলা",
           "শরিকরা জমি ভাগ করতে রাজি না",
-          "বাটোয়ারা মামলা কিভাবে করব"
+          "বাটোয়ারা মামলা কিভাবে করব",
+          "চাচা আমাদের জমি ভাগ করে দিচ্ছে না"
         ],
         "banglish": [
           "joutho jomi vag korte chai",
           "shorik ra jomi vag korte raji na",
-          "batoara mamla kivabe"
+          "batoara mamla kivabe",
+          "chacha amader jomi vag kore dicche na"
         ],
         "en": [
           "How do I file a partition suit?",
@@ -1560,6 +1564,306 @@
           "name mismatch between my NID and SSC certificate, which one do I fix first",
           "my date of birth is different on my birth certificate and NID, what should I do",
           "my father's name doesn't match across my passport, NID and board certificates"
+        ]
+      }
+    },
+    {
+      "id": "sick_leave",
+      "category": "work",
+      "canonical": {
+        "bn": "আমি অসুস্থ, অফিস ছুটি দিচ্ছে না, কী করব?",
+        "en": "I am sick and my employer will not give me leave. What can I do?"
+      },
+      "questions": {
+        "bn": [
+          "অসুস্থতার ছুটি বছরে কত দিন পাওয়া যায়",
+          "অসুখের জন্য ছুটি নিলে কি বেতন কাটতে পারে",
+          "কারখানায় অসুস্থ হলে ছুটি দেয় না"
+        ],
+        "banglish": [
+          "ami osustho office chuti dey na",
+          "sick leave koto din pawa jay",
+          "osukh hole chuti nile beton kate"
+        ],
+        "en": [
+          "How many days of sick leave can I get?",
+          "My factory refuses medical leave",
+          "Can my employer cut my pay for sick leave?"
+        ]
+      }
+    },
+    {
+      "id": "service_refund",
+      "category": "consumer",
+      "canonical": {
+        "bn": "কোচিং সেন্টার টাকা নিয়ে ক্লাস করায় না, টাকাও ফেরত দেয় না",
+        "en": "The coaching centre took my fee but does not hold classes or return the money"
+      },
+      "questions": {
+        "bn": [
+          "কোচিং সেন্টার ভর্তির টাকা ফেরত দেয় না",
+          "ট্রেনিং সেন্টার টাকা নিয়ে কোর্স করায়নি",
+          "টাকা নিয়ে কথামতো সেবা দেয়নি"
+        ],
+        "banglish": [
+          "coaching center taka ferot dey na",
+          "training center taka niye course koray nai",
+          "taka niye service dey nai"
+        ],
+        "en": [
+          "The coaching centre will not refund my admission fee",
+          "I paid for a course but the training never happened",
+          "They took money for a service and did not provide it"
+        ]
+      }
+    },
+    {
+      "id": "medical_negligence",
+      "category": "rights",
+      "canonical": {
+        "bn": "ডাক্তারের ভুল চিকিৎসায় রোগীর ক্ষতি হয়েছে, কোথায় অভিযোগ করব?",
+        "en": "A patient was harmed by a doctor's wrong treatment. Where can I complain?"
+      },
+      "questions": {
+        "bn": [
+          "ভুল চিকিৎসায় রোগী মারা গেছে, কী করব",
+          "হাসপাতালের অবহেলায় রোগীর অবস্থা খারাপ হয়েছে",
+          "ডাক্তার ভুল অপারেশন করেছে"
+        ],
+        "banglish": [
+          "doctor er vul chikitsay rogi mara gese",
+          "hospital er obohelay rogir khoti hoise",
+          "vul operation korse doctor"
+        ],
+        "en": [
+          "The patient died because of wrong treatment",
+          "The hospital was negligent with my father",
+          "The doctor did the wrong operation"
+        ]
+      }
+    },
+    {
+      "id": "teacher_beats_child",
+      "category": "rights",
+      "canonical": {
+        "bn": "স্কুলে শিক্ষক আমার বাচ্চাকে মেরেছে, কী করব?",
+        "en": "A teacher beat my child at school. What can I do?"
+      },
+      "questions": {
+        "bn": [
+          "মাদ্রাসায় হুজুর ছেলেকে বেত দিয়ে মেরেছে",
+          "স্কুলের স্যার মেয়েকে মেরে আহত করেছে",
+          "শিক্ষক ছাত্রকে মারধর করেছে"
+        ],
+        "banglish": [
+          "school e teacher bacchake marse",
+          "madrasay hujur cheleke bet diye marse",
+          "sir student ke mardhor korse"
+        ],
+        "en": [
+          "The teacher hit my son with a cane",
+          "A madrasa teacher beat a student",
+          "My daughter was beaten by her school teacher"
+        ]
+      }
+    },
+    {
+      "id": "false_case",
+      "category": "rights",
+      "canonical": {
+        "bn": "আমার বিরুদ্ধে মিথ্যা মামলা দিয়েছে, কী করব?",
+        "en": "Someone has filed a false case against me. What can I do?"
+      },
+      "questions": {
+        "bn": [
+          "মিথ্যা মামলায় ফাঁসিয়ে দিয়েছে",
+          "মিথ্যা মামলা থেকে কীভাবে মুক্তি পাব",
+          "মিথ্যা মামলা করলে কী শাস্তি হয়"
+        ],
+        "banglish": [
+          "amar name mittha mamla dise",
+          "mittha mamlay fasaiya dise ki korbo",
+          "mitha mamla korle ki shasti"
+        ],
+        "en": [
+          "I have been falsely accused in a criminal case",
+          "How do I get out of a false case?",
+          "What is the punishment for filing a false case?"
+        ]
+      }
+    },
+    {
+      "id": "traffic_case",
+      "category": "rights",
+      "canonical": {
+        "bn": "ট্রাফিক পুলিশ লাইসেন্স না থাকায় মামলা দিয়েছে, কী করব?",
+        "en": "Traffic police filed a case because I had no driving licence. What should I do?"
+      },
+      "questions": {
+        "bn": [
+          "ট্রাফিক পুলিশ গাড়ির মামলা দিয়েছে",
+          "লাইসেন্স ছাড়া বাইক চালালে জরিমানা কত",
+          "ড্রাইভিং লাইসেন্স ছাড়া গাড়ি চালানোর শাস্তি"
+        ],
+        "banglish": [
+          "traffic police mamla dise",
+          "license chara bike chalale jorimana koto",
+          "driving license nai police case dise"
+        ],
+        "en": [
+          "Traffic police gave me a case for my motorbike",
+          "What is the fine for driving without a licence?",
+          "I was caught riding without a driving licence"
+        ]
+      }
+    },
+    {
+      "id": "extra_bus_fare",
+      "category": "consumer",
+      "canonical": {
+        "bn": "বাসে নির্ধারিত ভাড়ার চেয়ে বেশি ভাড়া নিচ্ছে, কোথায় অভিযোগ করব?",
+        "en": "The bus is charging more than the fixed fare. Where can I complain?"
+      },
+      "questions": {
+        "bn": [
+          "বাসে বেশি ভাড়া রাখে",
+          "বাসের কন্ডাক্টর অতিরিক্ত ভাড়া চায়",
+          "বাসে ভাড়ার তালিকা নেই"
+        ],
+        "banglish": [
+          "bus e beshi bhara ney",
+          "conductor extra bhara chay",
+          "bus er bharar talika nai"
+        ],
+        "en": [
+          "The bus conductor took extra fare",
+          "There is no fare chart in the bus",
+          "Bus fare is higher than the government rate"
+        ]
+      }
+    },
+    {
+      "id": "loud_noise",
+      "category": "rights",
+      "canonical": {
+        "bn": "প্রতিবেশী রাতে খুব জোরে গান বাজায়, কী করব?",
+        "en": "My neighbour plays loud music at night. What can I do?"
+      },
+      "questions": {
+        "bn": [
+          "রাতে মাইক বাজানোর কারণে ঘুমাতে পারি না",
+          "পাশের বাসায় জোরে সাউন্ড বক্স বাজায়",
+          "শব্দ দূষণের অভিযোগ কোথায় করব"
+        ],
+        "banglish": [
+          "protibeshi rate jore gan bajay",
+          "pasher basay sound box bajay",
+          "mike er shobde ghumate pari na"
+        ],
+        "en": [
+          "Loud music from next door every night",
+          "Where do I complain about noise pollution?",
+          "Loudspeakers at night keep us awake"
+        ]
+      }
+    },
+    {
+      "id": "online_gambling",
+      "category": "consumer",
+      "canonical": {
+        "bn": "অনলাইন জুয়ায় টাকা হেরেছি, এখন কী করব?",
+        "en": "I lost money in online gambling. What should I do now?"
+      },
+      "questions": {
+        "bn": [
+          "বেটিং অ্যাপে টাকা হেরেছি",
+          "অনলাইন জুয়া খেলার শাস্তি কী",
+          "ভাই অনলাইন বেটিংয়ে আসক্ত"
+        ],
+        "banglish": [
+          "online juay taka herechi",
+          "betting app e taka gese",
+          "online jua khelle ki shasti"
+        ],
+        "en": [
+          "I lost money on a betting app",
+          "Is online betting illegal in Bangladesh?",
+          "What is the punishment for online gambling?"
+        ]
+      }
+    },
+    {
+      "id": "ngo_loan_pressure",
+      "category": "threats",
+      "canonical": {
+        "bn": "কিস্তির টাকা দিতে পারছি না, এনজিও হুমকি দিচ্ছে",
+        "en": "I cannot pay my loan instalments and the NGO is threatening me"
+      },
+      "questions": {
+        "bn": [
+          "এনজিওর লোক কিস্তির জন্য বাড়িতে এসে চাপ দেয়",
+          "কিস্তি দিতে না পারায় ঘরের জিনিস নিয়ে যেতে চায়",
+          "সমিতির কিস্তি দিতে পারছি না"
+        ],
+        "banglish": [
+          "kistir taka dite parchi na ngo humki dicche",
+          "ngo er lok kistir jonno bari ese chap dey",
+          "somitir kisti dite pari na"
+        ],
+        "en": [
+          "NGO staff come to my house to pressure me for the instalment",
+          "I missed a microcredit instalment and they threaten to take my things",
+          "I cannot repay my microcredit loan"
+        ]
+      }
+    },
+    {
+      "id": "sim_in_my_name",
+      "category": "digital",
+      "canonical": {
+        "bn": "আমার এনআইডি দিয়ে অন্য কেউ সিম তুলেছে, কী করব?",
+        "en": "Someone registered a SIM with my NID. What should I do?"
+      },
+      "questions": {
+        "bn": [
+          "আমার নামে কয়টা সিম আছে কীভাবে জানব",
+          "অন্যের নামে সিম রেজিস্ট্রেশন করা",
+          "অজানা সিম আমার এনআইডিতে নিবন্ধন করা"
+        ],
+        "banglish": [
+          "amar nid diye onno keu sim tulse",
+          "amar name koyta sim ache",
+          "onner name sim registration"
+        ],
+        "en": [
+          "How many SIM cards are registered under my NID?",
+          "An unknown SIM is registered in my name",
+          "My SIM is registered under another person"
+        ]
+      }
+    },
+    {
+      "id": "hindu_inheritance",
+      "category": "land",
+      "canonical": {
+        "bn": "হিন্দু পরিবারে বাবা মারা গেলে মেয়ে ও বিধবা স্ত্রী কি সম্পত্তি পায়?",
+        "en": "In a Hindu family, do daughters and the widow inherit when the father dies?"
+      },
+      "questions": {
+        "bn": [
+          "হিন্দু মেয়েরা কি বাবার সম্পত্তি পায়",
+          "হিন্দু বিধবা স্বামীর সম্পত্তির কতটুকু পায়",
+          "হিন্দু আইনে মেয়ের উত্তরাধিকার"
+        ],
+        "banglish": [
+          "hindu meyera ki babar sompotti pay",
+          "hindu bidhoba swamir sompotti pabe",
+          "hindu uttoradhikar aine meyer ongsho"
+        ],
+        "en": [
+          "Do Hindu daughters inherit their father's property?",
+          "What share does a Hindu widow get?",
+          "Hindu inheritance law for women in Bangladesh"
         ]
       }
     }

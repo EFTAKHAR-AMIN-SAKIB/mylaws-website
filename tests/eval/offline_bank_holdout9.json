@@ -1,0 +1,175 @@
+{
+  "schema": "mylaws-offline-bank-holdout/1",
+  "notes": [
+    "Ninth held-out set (2026-12-30): written after concepts.json was tuned on holdout 8, before the matcher ran on it. Never indexed.",
+    "Includes traps that share a word with a new problem but are another problem (leave the house, sick from food, school admission).",
+    "Same rules as holdouts 1-8."
+  ],
+  "cases": [
+    {
+      "lang": "bn",
+      "query": "ডাক্তার বিশ্রাম নিতে বলেছে, অফিস ছুটি দিচ্ছে না",
+      "intent": "sick_leave"
+    },
+    {
+      "lang": "en",
+      "query": "can my company cut my pay for sick leave",
+      "intent": "sick_leave"
+    },
+    {
+      "lang": "bn",
+      "query": "কোর্সের টাকা নিয়ে ক্লাস করাচ্ছে না, টাকা ফেরত চাই",
+      "intent": "service_refund"
+    },
+    {
+      "lang": "banglish",
+      "query": "coaching e vorti hoisi class hoy na taka ferot chai",
+      "intent": "service_refund"
+    },
+    {
+      "lang": "bn",
+      "query": "ভুল অপারেশনে আমার মা মারা গেছেন",
+      "intent": "medical_negligence"
+    },
+    {
+      "lang": "en",
+      "query": "the hospital gave my father the wrong treatment",
+      "intent": "medical_negligence"
+    },
+    {
+      "lang": "bn",
+      "query": "মাদ্রাসার হুজুর আমার ছেলেকে বেত দিয়ে মেরেছে",
+      "intent": "teacher_beats_child"
+    },
+    {
+      "lang": "banglish",
+      "query": "school er sir amar meyeke marse",
+      "intent": "teacher_beats_child"
+    },
+    {
+      "lang": "bn",
+      "query": "প্রতিবেশী আমার বিরুদ্ধে মিথ্যা মামলা দিয়েছে",
+      "intent": "false_case"
+    },
+    {
+      "lang": "en",
+      "query": "someone filed a fake case against my brother",
+      "intent": "false_case"
+    },
+    {
+      "lang": "bn",
+      "query": "ট্রাফিক সার্জেন্ট বাইকের মামলা দিয়েছে",
+      "intent": "traffic_case"
+    },
+    {
+      "lang": "banglish",
+      "query": "license chara bike chalaisi police mamla dise",
+      "intent": "traffic_case"
+    },
+    {
+      "lang": "bn",
+      "query": "বাসের হেলপার বেশি ভাড়া চায়",
+      "intent": "extra_bus_fare"
+    },
+    {
+      "lang": "en",
+      "query": "the bus conductor took more than the fixed fare",
+      "intent": "extra_bus_fare"
+    },
+    {
+      "lang": "bn",
+      "query": "বেটিং অ্যাপে সব টাকা শেষ",
+      "intent": "online_gambling"
+    },
+    {
+      "lang": "banglish",
+      "query": "online juya khele taka harai felsi",
+      "intent": "online_gambling"
+    },
+    {
+      "lang": "bn",
+      "query": "পাশের বিল্ডিংয়ে সারারাত মাইক বাজে",
+      "intent": "loud_noise"
+    },
+    {
+      "lang": "en",
+      "query": "neighbours play loud music all night",
+      "intent": "loud_noise"
+    },
+    {
+      "lang": "bn",
+      "query": "সমিতির লোক কিস্তির জন্য বাড়িতে এসে হুমকি দেয়",
+      "intent": "ngo_loan_pressure"
+    },
+    {
+      "lang": "en",
+      "query": "NGO officers threaten me over a late instalment",
+      "intent": "ngo_loan_pressure"
+    },
+    {
+      "lang": "bn",
+      "query": "আমার এনআইডি দিয়ে অন্যজন সিম তুলেছে",
+      "intent": "sim_in_my_name"
+    },
+    {
+      "lang": "banglish",
+      "query": "amar nid diye koyta sim ache kivabe dekhbo",
+      "intent": "sim_in_my_name"
+    },
+    {
+      "lang": "bn",
+      "query": "হিন্দু পরিবারে মেয়ে কি বাবার সম্পত্তি পায়",
+      "intent": "hindu_inheritance"
+    },
+    {
+      "lang": "en",
+      "query": "what does a hindu widow inherit",
+      "intent": "hindu_inheritance"
+    },
+    {
+      "lang": "en",
+      "query": "landlord told me to leave the flat this week",
+      "intent": "rent_eviction"
+    },
+    {
+      "lang": "en",
+      "query": "I got sick after eating at a restaurant",
+      "intent": "adulterated_food"
+    },
+    {
+      "lang": "bn",
+      "query": "রেস্টুরেন্টের খাবার খেয়ে অসুস্থ হয়ে গেছি",
+      "intent": "adulterated_food"
+    },
+    {
+      "lang": "bn",
+      "query": "মেয়ের জন্য ভালো স্কুল কোনটা",
+      "intent": null
+    },
+    {
+      "lang": "bn",
+      "query": "কোন হাসপাতালে ভালো ডাক্তার আছে",
+      "intent": null
+    },
+    {
+      "lang": "en",
+      "query": "how do I renew my driving licence",
+      "intent": null
+    },
+    {
+      "lang": "bn",
+      "query": "সিম কার্ডের দাম কত",
+      "intent": null
+    },
+    {
+      "lang": "en",
+      "query": "which music app is best",
+      "intent": null
+    },
+    {
+      "lang": "bn",
+      "query": "বাস কয়টায় ছাড়ে",
+      "intent": null
+    }
+  ]
+}

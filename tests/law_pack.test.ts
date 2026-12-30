@@ -51,6 +51,26 @@ describe('pack validation', () => {
     expect(lib.validateFiles(files).errors.join()).toMatch(/bad pattern/);
   });
 
+  it('carries the everyday guides and the spelling words, and refuses broken ones', () => {
+    expect(lib.validateFiles(repoFiles()).counts.guides).toBeGreaterThanOrEqual(50);
+    const errorsOf = (p: string, fn: (j: any) => any) => lib.validateFiles(replace(repoFiles(), p, fn)).errors.join();
+    const guide = (fn: (g: any) => any) =>
+      errorsOf('offline_bank/guides.json', (j) => ({ ...j, everyday: [fn(j.everyday[0]), ...j.everyday.slice(1)] }));
+    expect(guide((g) => g)).toBe('');
+    expect(guide((g) => ({ ...g, sources: ['no-such-section'] }))).toMatch(/unknown provision no-such-section/);
+    expect(guide((g) => ({ ...g, when: [{ all: ['(['] }] }))).toMatch(/bad pattern/);
+    expect(guide((g) => ({ ...g, when: [{ all: ['x|'] }] }))).toMatch(/bad pattern/); // would answer every question
+    expect(guide((g) => ({ ...g, title: { bn: 'শুধু বাংলা' } }))).toMatch(/no en/);
+    expect(errorsOf('offline_bank/spelling.json', (j) => ({ ...j, known: '' }))).toMatch(/spelling.json: known/);
+    const wrong = replace(repoFiles(), 'offline_bank/guides.json', (j) => ({ ...j, topics: [{ ...j.topics[0], next: { bn: '৯৯৮-এ ফোন করুন', en: 'Call 998' } }] }));
+    expect(lib.validateFiles(wrong).warnings.join()).toMatch(/not a known helpline.*998/);
+  });
+
+  it('packs made before the guides existed are still valid', () => {
+    const old = repoFiles().filter((f) => !/guides|spelling/.test(f.path));
+    expect(lib.validateFiles(old).errors).toEqual([]);
+  });
+
   it('meaning rules in the pack are byte-identical to the Dart constant', () => {
     const rules = repoFiles().find((f) => f.path === 'meaning/meaning_rules.json')!.bytes.toString('utf8');
     const dart = fs.readFileSync(path.join(root, 'flutter-app/lib/core/services/offline_llm/meaning_rules.g.dart'), 'utf8').replace(/\r\n/g, '\n');

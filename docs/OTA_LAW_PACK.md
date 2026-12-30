@@ -1,6 +1,6 @@
 # Over-the-air law packs
 
-MyLaws can update its offline legal data on an installed phone with one tap, without a new APK. A **law pack** is data only: the corpus (acts, provisions, procedures), the offline answer bank, concepts, guided flows, meaning rules, draft templates and life events. It never contains code.
+MyLaws can update its offline legal data on an installed phone with one tap, without a new APK. A **law pack** is data only: the corpus (acts, provisions, procedures), the offline answer bank, concepts, guided flows, meaning rules, draft templates and life events. It also carries the everyday guides and the Bangla spelling words (since app 1.2.6). It never contains code.
 
 **The bundled pack is always the default and the guaranteed fallback.** The app uses the bundled assets exactly as before whenever a downloaded pack is missing, wrong, incompatible, revoked, older than the bundled data, or fails to load.
 
@@ -49,6 +49,7 @@ scripts/publish_law_pack.mjs  --API-->  R2 bucket mylaws-law-packs  <--  Worker 
    - Every provision and procedure must parse with the app's own models.
    - The offline bank must load and match the corpus version.
    - The meaning rules must compile.
+   - The everyday guides (`offline_bank/guides.json`) and the spelling words (`offline_bank/spelling.json`), both optional, must parse, every pattern must compile and every section a guide names must be in the pack. A file of a schema the app does not read is left alone, and the app uses its bundled copy.
    - The draft templates (`drafts/templates.json`, optional) must parse and every template must render. A templates file of a schema the app does not read is left alone; see [DRAFT_TEMPLATES.md](DRAFT_TEMPLATES.md).
 7. An atomic switch: the staging folder is renamed into `packs/<v>/`, and `state.json` is written through a temp file plus rename. The old pack stays as the one-step rollback.
 8. An in-place reload of the catalog, corpus version, offline bank, meaning rules and draft templates, with no restart. If the reload does not end up on the new pack, the app restores the old pack, marks the new one bad, and reports a friendly error.
@@ -115,6 +116,12 @@ Checked from outside: allowed keys return 404 while the bucket is empty, other k
    ```
    node scripts/publish_law_pack.mjs --notes-bn "জন্ম নিবন্ধন সংশোধনের নতুন প্রক্রিয়া যোগ হয়েছে" --notes-en "Added the new birth registration correction steps"
    ```
+
+**To add an everyday question and answer without a new app:** add a guide to `flutter-app/assets/offline_bank/guides.json`, run `node scripts/gen_bangla_spelling.mjs`, then steps 2 to 4.
+- `when` is a list of conditions, and one of them must fit: every pattern in `all` is in the question and no pattern in `none` is.
+- `everyday` guides are looked up before the offline bank, `topics` after it. The first guide that fits wins, so put a narrow one above a wide one.
+- The text states no law. Name the sections in `sources`, and the app shows their rules from the corpus. A guide without `sources` tells the reader that it is plain advice.
+- New words in the emergency check (`emergency_detector.dart`) and changes to how answers are put together still need a new app.
 
 Options:
 - `--min-app 1.2.1` defaults to the version in `pubspec.yaml`. Raise it only when older apps cannot read the data.

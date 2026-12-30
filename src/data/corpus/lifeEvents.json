@@ -239,7 +239,9 @@
             "act_children_2013"
           ],
           "procedureIds": [],
-          "offlineTopicIds": [],
+          "offlineTopicIds": [
+            "teacher_beats_child"
+          ],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": false,
@@ -510,7 +512,8 @@
             "maternity_leave",
             "workplace_injury",
             "workplace_harassment",
-            "minimum_wage"
+            "minimum_wage",
+            "sick_leave"
           ],
           "draftIds": [
             "dife"
@@ -937,7 +940,8 @@
             "online_not_delivered",
             "wrong_product_online",
             "adulterated_food",
-            "consumer_reward"
+            "consumer_reward",
+            "service_refund"
           ],
           "draftIds": [
             "dncrp"
@@ -991,7 +995,8 @@
           "procedureIds": [],
           "offlineTopicIds": [
             "cheque_bounce",
-            "loan_not_returned"
+            "loan_not_returned",
+            "ngo_loan_pressure"
           ],
           "draftIds": [
             "cheque_dishonour"
@@ -1115,7 +1120,9 @@
             "act_bmdc_2010"
           ],
           "procedureIds": [],
-          "offlineTopicIds": [],
+          "offlineTopicIds": [
+            "medical_negligence"
+          ],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": true,
@@ -1198,7 +1205,8 @@
             "bail",
             "police_refuse_case",
             "custodial_torture",
-            "lost_phone_nid_gd"
+            "lost_phone_nid_gd",
+            "false_case"
           ],
           "draftIds": [
             "gd",
@@ -1317,7 +1325,10 @@
             "act_road_transport_2018"
           ],
           "procedureIds": [],
-          "offlineTopicIds": [],
+          "offlineTopicIds": [
+            "traffic_case",
+            "extra_bus_fare"
+          ],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": true,
@@ -1391,7 +1402,9 @@
             "cyber_blackmail",
             "facebook_hacked",
             "fake_profile",
-            "harassing_calls"
+            "harassing_calls",
+            "online_gambling",
+            "sim_in_my_name"
           ],
           "draftIds": [
             "gd"
@@ -1540,7 +1553,9 @@
             "act_penal_code_1860"
           ],
           "procedureIds": [],
-          "offlineTopicIds": [],
+          "offlineTopicIds": [
+            "loud_noise"
+          ],
           "draftIds": [],
           "evalCaseIds": [],
           "needsProcedure": false,
@@ -1808,7 +1823,9 @@
             "act_hindu_women_property_1937"
           ],
           "procedureIds": [],
-          "offlineTopicIds": [],
+          "offlineTopicIds": [
+            "hindu_inheritance"
+          ],
           "draftIds": [],
           "evalCaseIds": [
             "land-18"

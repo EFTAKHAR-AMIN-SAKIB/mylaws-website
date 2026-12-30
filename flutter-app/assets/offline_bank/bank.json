@@ -828,6 +828,7 @@
     "খাবারে ভেজাল মেশানো",
     "রেস্টুরেন্টের খাবার নষ্ট ছিল, অসুস্থ হয়েছি",
     "দুধে পানি মেশানো, ব্যবস্থা কী",
+    "হোটেলে বাসি পচা খাবার দিয়েছে",
     "khabare vejal",
     "restaurant er khabar kharap chilo osustho hoisi",
     "dudhe pani mishay",
@@ -1442,6 +1443,25 @@
     "Parents maintenance law in Bangladesh"
    ],
    "answers": {
+    "bn": {
+     "understanding": "সন্তান খোঁজ না নিলে বাবা-মায়ের কষ্টের শেষ থাকে না।",
+     "answer": "বাবা-মায়ের দেখাশোনা করা সন্তানের আইনি দায়িত্ব। পিতা-মাতার ভরণ-পোষণ আইন, 2013-এর ধারা 3 অনুযায়ী প্রত্যেক সন্তানকে বাবা-মায়ের খাওয়া, থাকা আর চিকিৎসার ব্যবস্থা করতে হয়, ইচ্ছার বিরুদ্ধে বৃদ্ধাশ্রমে পাঠানো যায় না। দায়িত্ব না মানলে ধারা 5 অনুযায়ী দায়ী সন্তানের 1 লাখ টাকা পর্যন্ত জরিমানা হয়, আর জরিমানা না দিলে 3 মাস পর্যন্ত জেল হতে পারে। বাবা বা মাকে নিজে লিখিত অভিযোগ করতে হয়। আদালত চাইলে আগে চেয়ারম্যান, মেয়র বা কাউন্সিলরের কাছে আপসের জন্যও পাঠাতে পারেন।",
+     "checklist": [
+      "বাবা বা মায়ের নামে লিখিত অভিযোগ তৈরি করুন, কে টাকা দেয় না ও কী কী দেয় না তা লিখুন",
+      "নিকটস্থ ম্যাজিস্ট্রেট আদালতে গিয়ে অভিযোগ দায়ের করুন, প্রয়োজনে 16699 নম্বরে ফ্রি আইনি সহায়তা নিন",
+      "আদালত আপসের জন্য পাঠালে ইউনিয়ন চেয়ারম্যান বা কাউন্সিলরের শুনানিতে উপস্থিত থাকুন",
+      "খরচের রসিদ, চিকিৎসার কাগজ ও আপসের শর্তের লিখিত কপি যত্নে রাখুন"
+     ],
+     "sourceIds": [
+      "parents-care-2013-3",
+      "parents-care-2013-5",
+      "parents-care-2013-8",
+      "parents-care-2013-2"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
     "en": {
      "understanding": "It is very painful when your own son does not look after you in old age.",
      "answer": "You can ask for help first, and you can file a complaint if talking fails. Section 3 of the Parents Care Act, 2013 says every adult child must ensure maintenance of parents, which means food, clothing, shelter, medical care and regular care and visits, and cannot force you to live in an old-age home. If he still refuses, Section 5 makes it an offence for him, with a fine up to 1,00,000 BDT, and up to 3 months imprisonment if the fine is not paid. The court can first send the matter for local settlement. If you cannot afford a lawyer, call free legal aid 16699.",
@@ -1609,7 +1629,48 @@
     "How is property divided after the father dies?",
     "What share does a wife get from her husband's property?"
    ],
-   "answers": {}
+   "answers": {
+    "bn": {
+     "understanding": "ভাগের হিসাব নিয়ে চিন্তা হওয়া স্বাভাবিক।",
+     "answer": "মেয়েরা বাবার সম্পত্তির ওয়ারিশ, তাদের বাদ দেওয়া যায় না। পরিবার মুসলিম হলে মুসলিম ব্যক্তিগত আইন (শরীয়ত) প্রয়োগ আইন, 1937-এর ধারা 2 অনুযায়ী শরীয়তের নিয়মে ভাগ হয়। কে ঠিক কতটুকু পাবেন তা নির্ভর করে স্ত্রী, ছেলে, মেয়ে, মা-বাবা কে কে বেঁচে আছেন তার ওপর। সবাই রাজি থাকলে রেজিস্ট্রি বণ্টননামা করে খতিয়ানে নিজের নাম তোলা যায়; রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন, 1950-এর ধারা 143B-তে এই নিয়ম আছে। রাজি না হলে দেওয়ানি আদালতে বাটোয়ারা মামলা করা যায়।",
+     "checklist": [
+      "ইউনিয়ন পরিষদ, পৌরসভা বা কাউন্সিলর অফিস থেকে ওয়ারিশ সনদ নিন",
+      "বাবার নামের দলিল আর খতিয়ানের কপি তুলুন",
+      "না বুঝে কোনো কাগজে সই করবেন না, সেটা না-দাবি বা হেবার কাগজ হতে পারে",
+      "ঠিক অংশটা হিসাব করতে আর বিনামূল্যে মধ্যস্থতার জন্য 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "shariat-2",
+      "sat-143b",
+      "legalaid-16",
+      "partition-2",
+      "land-crime-7"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "It is natural to worry about your share.",
+     "answer": "Daughters are heirs to their father's property and cannot be left out. If the family is Muslim, Section 2 of the Muslim Personal Law (Shariat) Application Act, 1937 says the property is divided by Muslim personal law. How much each person gets depends on who is alive: wife, sons, daughters, parents. If everyone agrees, a registered partition deed lets each heir's name go into the khatian; Section 143B of the State Acquisition and Tenancy Act, 1950 provides for this. If they do not agree, a partition suit can be filed in the civil court.",
+     "checklist": [
+      "Get an heirship certificate from the Union Parishad, municipality or councillor",
+      "Get copies of the deeds and khatian in the father's name",
+      "Do not sign any paper you do not understand; it could give up your share",
+      "To work out the exact share and for free mediation, call 16699"
+     ],
+     "sourceIds": [
+      "shariat-2",
+      "sat-143b",
+      "legalaid-16",
+      "partition-2",
+      "land-crime-7"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
   },
   {
    "id": "partition_suit",
@@ -1627,14 +1688,36 @@
     "যৌথ সম্পত্তি বণ্টনের মামলা",
     "শরিকরা জমি ভাগ করতে রাজি না",
     "বাটোয়ারা মামলা কিভাবে করব",
+    "চাচা আমাদের জমি ভাগ করে দিচ্ছে না",
     "joutho jomi vag korte chai",
     "shorik ra jomi vag korte raji na",
     "batoara mamla kivabe",
+    "chacha amader jomi vag kore dicche na",
     "How do I file a partition suit?",
     "Co-owners will not agree to divide the land",
     "Dividing joint family land through court"
    ],
    "answers": {
+    "bn": {
+     "understanding": "আপনজনের সাথে জমি নিয়ে টানাপোড়েন খুব কষ্টের।",
+     "answer": "অন্য শরিকেরা রাজি না হলেও আপনি নিজের অংশ আলাদা করে চাইতে পারেন। এজন্য দেওয়ানি আদালতে বাটোয়ারা মামলা করতে হয়। বাটোয়ারা আইন, 1893-এর ধারা 2 অনুযায়ী জমি ভাগ করা সুবিধাজনক না হলে অন্তত অর্ধেক অংশের শরিকদের আবেদনে আদালত বিক্রির আদেশ দিতে পারেন। তখন ধারা 3 অনুযায়ী অন্য শরিক আদালতের ঠিক করা দামে সেই অংশ কিনে নেওয়ার সুযোগ পান। আর সবাই রাজি হলে মামলা লাগে না, রেজিস্ট্রি বণ্টননামা করলেই হয়।",
+     "checklist": [
+      "খতিয়ান, দলিল আর ওয়ারিশ সনদের কপি গুছিয়ে রাখুন",
+      "শরিকদের লিখিতভাবে ভাগের প্রস্তাব দিন, কপি রাখুন",
+      "রাজি হলে রেজিস্ট্রি বণ্টননামা করে খতিয়ানে নিজের নাম তুলুন",
+      "রাজি না হলে কাগজ নিয়ে দেওয়ানি আইনজীবীর কাছে যান",
+      "টাকার অভাবে আইনজীবী নিতে না পারলে সরকারি বিনামূল্যের আইনি সহায়তার 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "partition-1",
+      "partition-2",
+      "partition-3",
+      "sat-143b"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
     "en": {
      "understanding": "You want to partition jointly owned land but the other co-owners refuse.",
      "answer": "When co-owners refuse to divide joint property voluntarily, you can file a partition suit in the civil court to legally separate your rightful share. Under Section 1 of The Partition Act, 1893, civil courts handle the physical division of co-owned immovable property when disputes arise. If a physical split is not possible and the court orders a sale instead, Section 3 of the same Act allows any co-owner to purchase the share at a court-determined valuation before it goes to a stranger. For free legal guidance regarding court procedures, you can call the national legal aid helpline at 16699.",
@@ -1677,7 +1760,47 @@
     "The house owner is threatening to throw my things out if I don't vacate",
     "My landlord increased the rent twice this year"
    ],
-   "answers": {}
+   "answers": {
+    "bn": {
+     "understanding": "হঠাৎ বাসা ছাড়ার কথা শুনলে মাথায় আকাশ ভেঙে পড়ে।",
+     "answer": "শুধু মুখে বললেই আপনাকে বাসা ছাড়তে হবে না। বাড়িভাড়া নিয়ন্ত্রণ আইন, 1991-এর ধারা 18 অনুযায়ী ভাড়া ঠিকমতো দিলে আর শর্ত মানলে সাধারণত উচ্ছেদ করা যায় না। বাড়িওয়ালার নিজের দরকার থাকলে বা শর্ত ভাঙা হলে তাঁকে আদালতে যেতে হয়। পানি, বিদ্যুৎ বা গ্যাস বন্ধ করে চাপ দিলে ধারা 24 অনুযায়ী দায়ী ব্যক্তির প্রথমবার 500 টাকা পর্যন্ত, পরে প্রতিবার 1,000 টাকা পর্যন্ত জরিমানা হতে পারে।",
+     "checklist": [
+      "ভাড়া সময়মতো দিন আর প্রতিবার সই করা রসিদ নিন",
+      "বাসা ছাড়ার কথা লিখিতভাবে জানাতে বলুন, ভাড়ার চুক্তি হাতের কাছে রাখুন",
+      "ভাড়া নিতে না চাইলে ডাক মানি অর্ডারে পাঠান; ফেরত এলে 15 দিনের মধ্যে ভাড়া নিয়ন্ত্রকের কাছে জমা দিন",
+      "তালা বদলালে, মাল বের করে দিলে বা লাইন কাটলে ছবি তুলে থানায় ও ভাড়া নিয়ন্ত্রকের কাছে অভিযোগ করুন",
+      "টাকার অভাবে আইনজীবী নিতে না পারলে সরকারি বিনামূল্যের আইনি সহায়তার 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "rent-control-18",
+      "rent-control-13",
+      "premises-rent-24",
+      "premises-rent-19"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "Being told to leave suddenly is frightening.",
+     "answer": "You do not have to leave just because the landlord says so. Under Section 18 of the Premises Rent Control Act, 1991, a tenant who pays the rent properly and keeps the terms generally cannot be evicted. If the landlord needs the home or says you broke the terms, they must go to court. If water, power or gas is cut to push you out, Section 24 lets the person responsible be fined up to 500 taka the first time and up to 1,000 taka each time after.",
+     "checklist": [
+      "Pay the rent on time and take a signed receipt every time",
+      "Ask for the demand to leave in writing, and keep your rent agreement at hand",
+      "If the landlord refuses the rent, send it by postal money order; if it comes back, deposit it with the Rent Controller within 15 days",
+      "If they change the lock, throw out your things or cut a line, take photos and complain to the police and the Rent Controller",
+      "If you cannot afford a lawyer, call the free government legal aid line 16699"
+     ],
+     "sourceIds": [
+      "rent-control-18",
+      "premises-rent-19",
+      "premises-rent-24"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
   },
   {
    "id": "rent_advance_receipt",
@@ -2246,7 +2369,52 @@
     "How do I recover a personal loan through court?",
     "I lent money without any paper, can I get it back?"
    ],
-   "answers": {}
+   "answers": {
+    "bn": {
+     "understanding": "বিশ্বাস করে টাকা দিয়ে ফেরত না পেলে খারাপ লাগারই কথা।",
+     "answer": "ধারের টাকা আপনি আইনের পথে ফেরত চাইতে পারেন, লিখিত কাগজ না থাকলেও। মেসেজ, বিকাশ বা ব্যাংকের লেনদেন আর সাক্ষীও প্রমাণ হিসেবে কাজে লাগে। চুক্তি আইন, 1872-এর ধারা 73 অনুযায়ী যে কথা ভাঙে, তাকে সরাসরি আর্থিক ক্ষতি পূরণ করতে হয়। না দিলে দেওয়ানি আদালতে টাকা আদায়ের মামলা করা যায়। এমন মামলার সময়সীমা আছে, দেরি হলে মামলা খারিজ হয়ে যেতে পারে, তাই বেশি দিন অপেক্ষা করবেন না।",
+     "checklist": [
+      "লেনদেনের রেকর্ড আর টাকা নিয়ে কথার মেসেজ গুছিয়ে রাখুন",
+      "প্রমাণ না থাকলে মেসেজে ভদ্রভাবে টাকার কথা তুলুন, উত্তরটা রেখে দিন",
+      "একটা তারিখ দিয়ে লিখিতভাবে টাকা ফেরত চান; আইনজীবীর নোটিশে অনেকেই দিয়ে দেয়",
+      "গ্রামে থাকলে অল্প টাকার জন্য ইউনিয়ন পরিষদের গ্রাম আদালতের কথাও জেনে নিন",
+      "টাকার অভাবে আইনজীবী নিতে না পারলে সরকারি বিনামূল্যের আইনি সহায়তার 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "contract-73",
+      "gram-7",
+      "gram-4",
+      "limitation-3",
+      "cpc-20",
+      "legalaid-16"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "It hurts when money given in trust does not come back.",
+     "answer": "You can use the law to get a loan back, even without a written paper. Messages, bKash or bank records and witnesses can all serve as proof. Under Section 73 of the Contract Act, 1872, the person who breaks a promise in a contract must make good the direct loss. If they still do not pay, you can file a money suit in the civil court. There is a time limit for such suits and a late one can be dismissed, so do not wait long.",
+     "checklist": [
+      "Keep the payment records and the messages about the loan",
+      "If you have no proof, politely mention the loan in a message and keep the reply",
+      "Ask for the money in writing with a date; many people pay after a lawyer's notice",
+      "In a village, ask the Union Parishad whether the village court can take a small claim",
+      "If you cannot afford a lawyer, call the free government legal aid line 16699"
+     ],
+     "sourceIds": [
+      "contract-73",
+      "gram-7",
+      "gram-4",
+      "limitation-3",
+      "cpc-20",
+      "legalaid-16"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
   },
   {
    "id": "job_fraud",
@@ -3549,6 +3717,748 @@
       "birth-death-15",
       "edu-board-1961-3-3a",
       "passport-dip-citizens-charter"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "sick_leave",
+   "category": "work",
+   "titles": {
+    "bn": "আমি অসুস্থ, অফিস ছুটি দিচ্ছে না, কী করব?",
+    "en": "I am sick and my employer will not give me leave. What can I do?"
+   },
+   "drafts": [],
+   "phrases": [
+    "আমি অসুস্থ, অফিস ছুটি দিচ্ছে না, কী করব?",
+    "I am sick and my employer will not give me leave. What can I do?",
+    "অসুস্থতার ছুটি বছরে কত দিন পাওয়া যায়",
+    "অসুখের জন্য ছুটি নিলে কি বেতন কাটতে পারে",
+    "কারখানায় অসুস্থ হলে ছুটি দেয় না",
+    "ami osustho office chuti dey na",
+    "sick leave koto din pawa jay",
+    "osukh hole chuti nile beton kate",
+    "How many days of sick leave can I get?",
+    "My factory refuses medical leave",
+    "Can my employer cut my pay for sick leave?"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "অসুস্থ শরীরে ছুটি না পাওয়া খুব কষ্টের।",
+     "answer": "অসুস্থ হলে ছুটি পাওয়া আপনার অধিকার, আর সেই ছুটিতে পুরো বেতনও পাবেন। শ্রম আইন, 2006-এর ধারা 116 অনুযায়ী একজন শ্রমিক বছরে 14 দিন পুরো মজুরিতে অসুস্থতার ছুটি পান। তবে রেজিস্টার্ড ডাক্তারের কাগজ লাগবে, যেখানে অসুস্থতা আর কত দিন ছুটি দরকার তা লেখা থাকবে। মালিকের ঠিক করা ডাক্তার থাকলে কাগজটা তাঁর কাছ থেকেই নিতে হয়। এর বাইরে ধারা 115 অনুযায়ী বছরে 10 দিন নৈমিত্তিক ছুটিও আছে। এই নিয়ম বেসরকারি চাকরির শ্রমিকদের জন্য; কর্মস্থল EPZ-এর ভেতরে হলে নিয়ম ও অভিযোগের জায়গা আলাদা।",
+     "checklist": [
+      "ডাক্তার দেখিয়ে লিখিত সনদ নিন, তাতে কত দিন বিশ্রাম দরকার তা লেখা থাকতে হবে",
+      "সনদসহ লিখিত ছুটির আবেদন দিন এবং একটা কপি নিজের কাছে রাখুন",
+      "ছুটি না দিলে সেই মেসেজ বা চিঠি রেখে দিন",
+      "তবু না মানলে DIFE-এর হেল্পলাইন 16357 নম্বরে ফোন করে অভিযোগ করুন",
+      "টাকার অভাবে আইনজীবী নিতে না পারলে সরকারি বিনামূল্যের আইনি সহায়তার 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "legalaid-16",
+      "labour-116",
+      "labour-115"
+     ],
+     "origin": "online_guided_fallback",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "Being sick and refused leave is hard.",
+     "answer": "You have a right to sick leave, with full pay. Section 116 of the Bangladesh Labour Act, 2006 gives a worker 14 days of sick leave on full wages in a year. You need a certificate from a registered doctor saying you are sick and how much leave you need. If the employer has appointed a doctor, it must come from that doctor. Section 115 also gives 10 days of casual leave a year. These rules are for workers in private jobs; if your workplace is inside an EPZ, different rules and a different complaint office apply.",
+     "checklist": [
+      "See a doctor and get a written certificate that says how many days you need",
+      "Apply for leave in writing with the certificate and keep a copy",
+      "Keep any message or letter refusing the leave",
+      "If they still refuse, call the labour inspection office (DIFE) at 16357",
+      "If you cannot afford a lawyer, call the free government legal aid line 16699"
+     ],
+     "sourceIds": [
+      "labour-116",
+      "labour-115"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "service_refund",
+   "category": "consumer",
+   "titles": {
+    "bn": "কোচিং সেন্টার টাকা নিয়ে ক্লাস করায় না, টাকাও ফেরত দেয় না",
+    "en": "The coaching centre took my fee but does not hold classes or return the money"
+   },
+   "drafts": [],
+   "phrases": [
+    "কোচিং সেন্টার টাকা নিয়ে ক্লাস করায় না, টাকাও ফেরত দেয় না",
+    "The coaching centre took my fee but does not hold classes or return the money",
+    "কোচিং সেন্টার ভর্তির টাকা ফেরত দেয় না",
+    "ট্রেনিং সেন্টার টাকা নিয়ে কোর্স করায়নি",
+    "টাকা নিয়ে কথামতো সেবা দেয়নি",
+    "coaching center taka ferot dey na",
+    "training center taka niye course koray nai",
+    "taka niye service dey nai",
+    "The coaching centre will not refund my admission fee",
+    "I paid for a course but the training never happened",
+    "They took money for a service and did not provide it"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "টাকা দিয়েও ক্লাস না পাওয়া খুব হতাশার।",
+     "answer": "টাকা নিয়ে কথামতো ক্লাস বা সেবা না দিলে আপনি টাকা ফেরত চাইতে পারেন। চুক্তি আইন, 1872-এর ধারা 73 অনুযায়ী যে কথা ভাঙে, তাকে সেই কারণে হওয়া সরাসরি আর্থিক ক্ষতি পূরণ করতে হয়। আর ধারা 65 অনুযায়ী চুক্তি বাতিল হয়ে গেলে আগে নেওয়া টাকা ফেরত দিতে হয়। আগে লিখিতভাবে টাকা চান; না দিলে দেওয়ানি আদালতে টাকা আদায়ের মামলা করা যায়।",
+     "checklist": [
+      "ভর্তির রসিদ, বিকাশ বা ব্যাংকের লেনদেন আর মেসেজ এক জায়গায় গুছিয়ে রাখুন",
+      "একটা তারিখ দিয়ে লিখিতভাবে টাকা ফেরত চান এবং কপি রাখুন",
+      "একই সমস্যায় পড়া অন্যদের সাথে মিলে দাবি জানালে চাপ বাড়ে",
+      "না দিলে কাগজগুলো নিয়ে আইনজীবীর সাথে কথা বলুন",
+      "টাকার অভাবে আইনজীবী নিতে না পারলে সরকারি বিনামূল্যের আইনি সহায়তার 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "contract-65",
+      "contract-73"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "Paying and getting nothing for it is frustrating.",
+     "answer": "If someone took your fee and did not give the classes or service they promised, you can ask for the money back. Under Section 73 of the Contract Act, 1872, the one who breaks a contract must make good the direct loss it causes. Under Section 65, money taken under a contract that becomes void must be returned. Ask in writing first; if they refuse, you can file a money suit in the civil court. If they never meant to give the service and took the money by deceit, that can be cheating under Section 420 of the Penal Code.",
+     "checklist": [
+      "Keep the admission receipt, bKash or bank records and messages together",
+      "Ask for the refund in writing with a date, and keep a copy",
+      "Others with the same problem can make the demand together with you",
+      "If they do not pay, take the papers to a lawyer",
+      "If you cannot afford a lawyer, call the free government legal aid line 16699"
+     ],
+     "sourceIds": [
+      "penal-420",
+      "contract-73",
+      "contract-65"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "medical_negligence",
+   "category": "rights",
+   "titles": {
+    "bn": "ডাক্তারের ভুল চিকিৎসায় রোগীর ক্ষতি হয়েছে, কোথায় অভিযোগ করব?",
+    "en": "A patient was harmed by a doctor's wrong treatment. Where can I complain?"
+   },
+   "drafts": [],
+   "phrases": [
+    "ডাক্তারের ভুল চিকিৎসায় রোগীর ক্ষতি হয়েছে, কোথায় অভিযোগ করব?",
+    "A patient was harmed by a doctor's wrong treatment. Where can I complain?",
+    "ভুল চিকিৎসায় রোগী মারা গেছে, কী করব",
+    "হাসপাতালের অবহেলায় রোগীর অবস্থা খারাপ হয়েছে",
+    "ডাক্তার ভুল অপারেশন করেছে",
+    "doctor er vul chikitsay rogi mara gese",
+    "hospital er obohelay rogir khoti hoise",
+    "vul operation korse doctor",
+    "The patient died because of wrong treatment",
+    "The hospital was negligent with my father",
+    "The doctor did the wrong operation"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "এমন ঘটনা মেনে নেওয়া খুব কঠিন।",
+     "answer": "চিকিৎসায় অবহেলা হলে দুই জায়গায় অভিযোগ করা যায়: ভোক্তা অধিকার অধিদপ্তর আর চিকিৎসকদের কাউন্সিল BMDC। ভোক্তা অধিকার সংরক্ষণ আইন, 2009-এর ধারা 53 অনুযায়ী সেবা দিতে গিয়ে অবহেলায় রোগীর টাকা, স্বাস্থ্য বা জীবনের ক্ষতি করলে দায়ী ব্যক্তির 3 বছর পর্যন্ত জেল, বা 2 লাখ টাকা পর্যন্ত জরিমানা, বা দুটোই হতে পারে। এই অভিযোগ ঘটনার 30 দিনের মধ্যে করতে হয় (ধারা 60)। আর BMDC আইন, 2010-এর ধারা 23 অনুযায়ী আচরণবিধি ভাঙা প্রমাণ হলে ডাক্তারের নিবন্ধন বাতিল হতে পারে।",
+     "checklist": [
+      "প্রেসক্রিপশন, রিপোর্ট, ভর্তির ফাইল, ছাড়পত্র আর বিলের কপি নিন; রোগী মারা গেলে মৃত্যুসনদও",
+      "অন্য একজন বিশেষজ্ঞ ডাক্তারকে কাগজগুলো দেখিয়ে লিখিত মতামত নিন",
+      "হাসপাতালের সেবা নিয়ে 30 দিনের মধ্যে ভোক্তা অধিদপ্তরে অভিযোগ করুন, হটলাইন 16121",
+      "ডাক্তারের বিরুদ্ধে BMDC-তে লিখিত অভিযোগ দিন",
+      "অবহেলায় মৃত্যু হয়েছে মনে হলে দণ্ডবিধির ধারা 304A-তে মামলার ব্যাপারে আইনজীবীর সাথে কথা বলুন",
+      "টাকার অভাবে আইনজীবী নিতে না পারলে সরকারি বিনামূল্যের আইনি সহায়তার 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "consumer-53",
+      "bmdc-23",
+      "consumer-60",
+      "consumer-71",
+      "penal-304a",
+      "legalaid-16"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "Harm from wrong treatment is very hard to accept.",
+     "answer": "You can complain in two places: the consumer rights Directorate and the doctors' council, BMDC. Under Section 53 of the Consumers' Right Protection Act, 2009, a service provider whose negligence harms a patient's money, health or life can face up to 3 years in prison, a fine of up to 2 lakh taka, or both. That complaint must be made within 30 days of the incident (Section 60). Under Section 23 of the BMDC Act, 2010, a doctor found guilty of breaking the conduct rules can lose their registration.",
+     "checklist": [
+      "Get copies of the prescriptions, reports, admission file, discharge paper and bills; if the patient died, the death certificate too",
+      "Show the papers to another specialist and ask for a written opinion",
+      "Complain about the hospital's service to the consumer Directorate within 30 days, hotline 16121",
+      "File a written complaint against the doctor with BMDC",
+      "If you believe negligence caused a death, ask a lawyer about a case under section 304A of the Penal Code",
+      "If you cannot afford a lawyer, call the free government legal aid line 16699"
+     ],
+     "sourceIds": [
+      "consumer-53",
+      "consumer-71",
+      "consumer-60",
+      "bmdc-23",
+      "penal-304a",
+      "legalaid-16"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "teacher_beats_child",
+   "category": "rights",
+   "titles": {
+    "bn": "স্কুলে শিক্ষক আমার বাচ্চাকে মেরেছে, কী করব?",
+    "en": "A teacher beat my child at school. What can I do?"
+   },
+   "drafts": [],
+   "phrases": [
+    "স্কুলে শিক্ষক আমার বাচ্চাকে মেরেছে, কী করব?",
+    "A teacher beat my child at school. What can I do?",
+    "মাদ্রাসায় হুজুর ছেলেকে বেত দিয়ে মেরেছে",
+    "স্কুলের স্যার মেয়েকে মেরে আহত করেছে",
+    "শিক্ষক ছাত্রকে মারধর করেছে",
+    "school e teacher bacchake marse",
+    "madrasay hujur cheleke bet diye marse",
+    "sir student ke mardhor korse",
+    "The teacher hit my son with a cane",
+    "A madrasa teacher beat a student",
+    "My daughter was beaten by her school teacher"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "সন্তানকে মার খেতে দেখা যেকোনো অভিভাবকের জন্য কষ্টের।",
+     "answer": "শিক্ষক হলেও কারও গায়ে হাত তোলার অধিকার নেই। দণ্ডবিধি, 1860-এর ধারা 323 অনুযায়ী ইচ্ছা করে আঘাত করলে দায়ী শিক্ষকের 1 বছর পর্যন্ত জেল বা 1,000 টাকা পর্যন্ত জরিমানা হতে পারে। হাড় ভাঙা বা গুরুতর জখম হলে ধারা 325 অনুযায়ী দায়ী ব্যক্তির শাস্তি 7 বছর পর্যন্ত জেল। আগে বাচ্চার চিকিৎসা করান, কারণ হাসপাতালের কাগজই সবচেয়ে বড় প্রমাণ।",
+     "checklist": [
+      "বাচ্চাকে হাসপাতালে নিন এবং আঘাতের লিখিত সনদ রাখুন",
+      "আঘাতের ছবি তুলুন, কবে কী হয়েছে আর কে দেখেছে লিখে রাখুন",
+      "প্রধান শিক্ষক বা প্রতিষ্ঠানের কমিটির কাছে লিখিত অভিযোগ দিয়ে কপি রাখুন",
+      "থানায় লিখিত অভিযোগ করুন; এখনো বিপদ থাকলে 999-এ ফোন করুন",
+      "টাকার অভাবে আইনজীবী নিতে না পারলে সরকারি বিনামূল্যের আইনি সহায়তার 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "penal-323",
+      "penal-352",
+      "penal-325"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "No parent should have to see their child hurt at school.",
+     "answer": "A teacher has no right to hit a child. Under Section 323 of the Penal Code, 1860, a person who hurts someone on purpose can face up to 1 year in prison or a fine of up to 1,000 taka. Get your child treated first: the hospital paper is the strongest proof. Then you can complain to the school and to the police.",
+     "checklist": [
+      "Take the child to a hospital and keep the written injury certificate",
+      "Photograph the injuries and write down what happened, when, and who saw it",
+      "Give the head teacher or the school committee a written complaint and keep a copy",
+      "File a written complaint at the police station; if there is still danger call 999",
+      "If you cannot afford a lawyer, call the free government legal aid line 16699"
+     ],
+     "sourceIds": [
+      "penal-323",
+      "crpc-154",
+      "crpc-200",
+      "legalaid-16"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "false_case",
+   "category": "rights",
+   "titles": {
+    "bn": "আমার বিরুদ্ধে মিথ্যা মামলা দিয়েছে, কী করব?",
+    "en": "Someone has filed a false case against me. What can I do?"
+   },
+   "drafts": [],
+   "phrases": [
+    "আমার বিরুদ্ধে মিথ্যা মামলা দিয়েছে, কী করব?",
+    "Someone has filed a false case against me. What can I do?",
+    "মিথ্যা মামলায় ফাঁসিয়ে দিয়েছে",
+    "মিথ্যা মামলা থেকে কীভাবে মুক্তি পাব",
+    "মিথ্যা মামলা করলে কী শাস্তি হয়",
+    "amar name mittha mamla dise",
+    "mittha mamlay fasaiya dise ki korbo",
+    "mitha mamla korle ki shasti",
+    "I have been falsely accused in a criminal case",
+    "How do I get out of a false case?",
+    "What is the punishment for filing a false case?"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "মিথ্যা মামলায় জড়ালে ভয় পাওয়া স্বাভাবিক।",
+     "answer": "ভয় পেয়ে পালাবেন না; আদালতে হাজির হয়ে জামিন নিন আর মামলা লড়ুন। ফৌজদারি কার্যবিধির ধারা 241A অনুযায়ী অভিযোগ ভিত্তিহীন মনে হলে ম্যাজিস্ট্রেট বিচারের আগেই অব্যাহতি দিতে পারেন। খালাস বা অব্যাহতির সময় অভিযোগ মিথ্যা ও হয়রানিমূলক প্রমাণ হলে ধারা 250 অনুযায়ী অভিযোগকারীকে 50,000 টাকা পর্যন্ত ক্ষতিপূরণ দিতে হতে পারে। আর জেনেশুনে মিথ্যা মামলা করলে দণ্ডবিধির ধারা 211 অনুযায়ী সেই ব্যক্তির 2 বছর পর্যন্ত জেল হতে পারে, গুরুতর অপরাধের মিথ্যা অভিযোগে 7 বছর পর্যন্ত।",
+     "checklist": [
+      "এজাহার বা নালিশের কপি আর মামলার নম্বর সংগ্রহ করুন",
+      "দ্রুত একজন আইনজীবীর মাধ্যমে জামিনের আবেদন করুন এবং প্রতিটি তারিখে হাজির থাকুন",
+      "ঘটনার সময় আপনি কোথায় ছিলেন তার প্রমাণ, মেসেজ আর সাক্ষীর নাম গুছিয়ে রাখুন",
+      "খালাস বা অব্যাহতির শুনানিতেই ক্ষতিপূরণের আবেদন করুন",
+      "টাকার অভাবে আইনজীবী নিতে না পারলে সরকারি বিনামূল্যের আইনি সহায়তার 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "penal-211",
+      "crpc-250",
+      "crpc-498",
+      "crpc-241a"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "Being named in a false case is frightening.",
+     "answer": "Do not run away: appear in court, get bail and defend the case. Under Section 241A of the Code of Criminal Procedure, a Magistrate can discharge an accused before trial if the charge is groundless. If the Magistrate finds the accusation false and vexatious when discharging or acquitting, Section 250 lets the court order the complainant to pay up to 50,000 taka in compensation. Under Section 211 of the Penal Code, a person who knowingly files a false case can face up to 2 years in prison, or up to 7 years if the false charge was for a grave offence.",
+     "checklist": [
+      "Get a copy of the FIR or complaint and the case number",
+      "Apply for bail quickly through a lawyer and attend every date",
+      "Keep proof of where you were, messages and the names of witnesses",
+      "Ask for compensation at the discharge or acquittal hearing itself",
+      "If you cannot afford a lawyer, call the free government legal aid line 16699"
+     ],
+     "sourceIds": [
+      "penal-211",
+      "crpc-250",
+      "crpc-498",
+      "crpc-241a"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "traffic_case",
+   "category": "rights",
+   "titles": {
+    "bn": "ট্রাফিক পুলিশ লাইসেন্স না থাকায় মামলা দিয়েছে, কী করব?",
+    "en": "Traffic police filed a case because I had no driving licence. What should I do?"
+   },
+   "drafts": [],
+   "phrases": [
+    "ট্রাফিক পুলিশ লাইসেন্স না থাকায় মামলা দিয়েছে, কী করব?",
+    "Traffic police filed a case because I had no driving licence. What should I do?",
+    "ট্রাফিক পুলিশ গাড়ির মামলা দিয়েছে",
+    "লাইসেন্স ছাড়া বাইক চালালে জরিমানা কত",
+    "ড্রাইভিং লাইসেন্স ছাড়া গাড়ি চালানোর শাস্তি",
+    "traffic police mamla dise",
+    "license chara bike chalale jorimana koto",
+    "driving license nai police case dise",
+    "Traffic police gave me a case for my motorbike",
+    "What is the fine for driving without a licence?",
+    "I was caught riding without a driving licence"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "মামলার কাগজ হাতে পেলে চিন্তা হওয়া স্বাভাবিক।",
+     "answer": "আগে মামলার কাগজটা পড়ুন: কোন ধারায় মামলা, কত তারিখের মধ্যে কোথায় যেতে হবে, সব সেখানে লেখা থাকে। ড্রাইভিং লাইসেন্স না থাকার কারণে হলে সড়ক পরিবহণ আইন, 2018-এর ধারা 66 প্রযোজ্য। সেখানে চালকের 6 মাস পর্যন্ত জেল, বা 25 হাজার টাকা পর্যন্ত জরিমানা, বা দুটোই হতে পারে। জরিমানা দিলে অবশ্যই রসিদ নেবেন, আর লাইসেন্স না পাওয়া পর্যন্ত গাড়ি না চালানোই নিরাপদ।",
+     "checklist": [
+      "মামলার কাগজে লেখা ধারা, তারিখ আর জায়গা মিলিয়ে নিন",
+      "গাড়ির কাগজ, লাইসেন্স থাকলে লাইসেন্স আর এনআইডি নিয়ে নির্ধারিত সময়ে যান",
+      "জরিমানা দিলে রসিদ নিন ও রেখে দিন; রসিদ ছাড়া কাউকে টাকা দেবেন না",
+      "লাইসেন্স না থাকলে BRTA-তে লার্নার লাইসেন্সের আবেদন করুন",
+      "কাগজ বুঝতে না পারলে সরকারি আইনি সহায়তার 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "road-66"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "A traffic case is worrying, but it can be sorted out.",
+     "answer": "Read the case slip first: it says which section the case is under, and where and by when you must appear. If it is for having no driving licence, Section 66 of the Road Transport Act, 2018 applies. The driver can face up to 6 months in jail, a fine of up to 25,000 taka, or both. Always take the receipt for whatever you pay, and it is safest not to drive until you have a licence.",
+     "checklist": [
+      "Check the section, date and place written on the case slip",
+      "Go on time with the vehicle papers, your NID, and your licence if you have one",
+      "Take and keep the receipt for any fine; do not pay anyone without a receipt",
+      "If you have no licence, apply to BRTA for a learner licence",
+      "If you do not understand the papers, call the free legal aid line 16699"
+     ],
+     "sourceIds": [
+      "road-66",
+      "legalaid-16"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "extra_bus_fare",
+   "category": "consumer",
+   "titles": {
+    "bn": "বাসে নির্ধারিত ভাড়ার চেয়ে বেশি ভাড়া নিচ্ছে, কোথায় অভিযোগ করব?",
+    "en": "The bus is charging more than the fixed fare. Where can I complain?"
+   },
+   "drafts": [],
+   "phrases": [
+    "বাসে নির্ধারিত ভাড়ার চেয়ে বেশি ভাড়া নিচ্ছে, কোথায় অভিযোগ করব?",
+    "The bus is charging more than the fixed fare. Where can I complain?",
+    "বাসে বেশি ভাড়া রাখে",
+    "বাসের কন্ডাক্টর অতিরিক্ত ভাড়া চায়",
+    "বাসে ভাড়ার তালিকা নেই",
+    "bus e beshi bhara ney",
+    "conductor extra bhara chay",
+    "bus er bharar talika nai",
+    "The bus conductor took extra fare",
+    "There is no fare chart in the bus",
+    "Bus fare is higher than the government rate"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "বাড়তি ভাড়া দিতে কারও ভালো লাগে না।",
+     "answer": "সরকার ঠিক করা ভাড়ার চেয়ে বেশি নেওয়া বেআইনি। সড়ক পরিবহণ আইন, 2018-এর ধারা 80 অনুযায়ী বাসে ভাড়ার চার্ট না টানালে বা বেশি ভাড়া চাইলে দায়ী ব্যক্তির 1 মাস পর্যন্ত জেল বা 10 হাজার টাকা পর্যন্ত জরিমানা হতে পারে, আর চালকের 1 পয়েন্ট কাটা যায়। বাসের নম্বরটা রাখলেই অভিযোগ করা সহজ হয়।",
+     "checklist": [
+      "বাসের নম্বর, রুট, সময় আর কত টাকা নিয়েছে লিখে রাখুন; টিকিট থাকলে ছবি তুলুন",
+      "ভাড়ার চার্ট দেখতে চান, না থাকলে সেটাও লিখে রাখুন",
+      "কাছের ট্রাফিক পুলিশকে জানান অথবা BRTA হটলাইন 16107 নম্বরে অভিযোগ করুন"
+     ],
+     "sourceIds": [
+      "road-80"
+     ],
+     "origin": "online_guided_fallback",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "No one likes being overcharged on a bus.",
+     "answer": "Taking more than the government-fixed fare is against the law. Under Section 80 of the Road Transport Act, 2018, for not showing the fare chart or charging extra, the person responsible can face up to 1 month in jail or a fine of up to 10,000 taka, and the driver loses 1 point. If you note the bus number, complaining is easy.",
+     "checklist": [
+      "Write down the bus number, route, time and what you were charged; photograph the ticket if there is one",
+      "Ask to see the fare chart; if there is none, note that too",
+      "Tell the nearest traffic police or complain to the BRTA hotline 16107"
+     ],
+     "sourceIds": [
+      "road-80"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "loud_noise",
+   "category": "rights",
+   "titles": {
+    "bn": "প্রতিবেশী রাতে খুব জোরে গান বাজায়, কী করব?",
+    "en": "My neighbour plays loud music at night. What can I do?"
+   },
+   "drafts": [],
+   "phrases": [
+    "প্রতিবেশী রাতে খুব জোরে গান বাজায়, কী করব?",
+    "My neighbour plays loud music at night. What can I do?",
+    "রাতে মাইক বাজানোর কারণে ঘুমাতে পারি না",
+    "পাশের বাসায় জোরে সাউন্ড বক্স বাজায়",
+    "শব্দ দূষণের অভিযোগ কোথায় করব",
+    "protibeshi rate jore gan bajay",
+    "pasher basay sound box bajay",
+    "mike er shobde ghumate pari na",
+    "Loud music from next door every night",
+    "Where do I complain about noise pollution?",
+    "Loudspeakers at night keep us awake"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "রাতে ঘুমাতে না পারা সত্যিই কষ্টের।",
+     "answer": "আগে শান্তভাবে কথা বলে দেখুন, অনেক সময় এতেই কাজ হয়। না থামলে আইনের পথ আছে। দণ্ডবিধি, 1860-এর ধারা 268 অনুযায়ী আশপাশের মানুষের বিরক্তি ঘটায় এমন কাজ গণ-উপদ্রব, আর ধারা 290 অনুযায়ী দায়ী ব্যক্তির 200 টাকা পর্যন্ত জরিমানা হতে পারে। জরিমানা কম, তাই শব্দ বন্ধ করাতে পরিবেশ অধিদপ্তরে আবেদন করাও কাজে লাগে; পরিবেশ সংরক্ষণ আইন, 1995-এর ধারা 8 সেই সুযোগ দেয়। শুধু আপনার একার নয়, আশপাশের আরও মানুষের অসুবিধা হচ্ছে, এটা দেখাতে পারলে অভিযোগ জোরালো হয়।",
+     "checklist": [
+      "কয়েক দিনের তারিখ, সময় আর শব্দের ভিডিও রাখুন",
+      "প্রতিবেশীকে ভদ্রভাবে আস্তে বাজাতে বলুন",
+      "না থামলে অন্য প্রতিবেশীদের নিয়ে থানায় বা পরিবেশ অধিদপ্তরে লিখিত অভিযোগ দিন",
+      "অভিযোগ লিখতে সাহায্য লাগলে 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "penal-268",
+      "penal-290",
+      "env-8"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "Losing sleep every night is hard.",
+     "answer": "Talk to them calmly first; that often works. If it does not stop, the law can help. Under Section 268 of the Penal Code, 1860, an act that annoys people living nearby is a public nuisance, and under Section 290 the person making it can be fined up to 200 taka. The fine is small, so an application to the Department of Environment is also useful; Section 8 of the Environment Conservation Act, 1995 allows it. Your complaint is stronger if other neighbours are disturbed too.",
+     "checklist": [
+      "Keep a few days of dates, times and videos of the noise",
+      "Politely ask the neighbour to turn it down",
+      "If it goes on, complain in writing with other neighbours to the police or the Department of Environment",
+      "For help writing the complaint, call 16699"
+     ],
+     "sourceIds": [
+      "penal-268",
+      "penal-290",
+      "env-8"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "online_gambling",
+   "category": "consumer",
+   "titles": {
+    "bn": "অনলাইন জুয়ায় টাকা হেরেছি, এখন কী করব?",
+    "en": "I lost money in online gambling. What should I do now?"
+   },
+   "drafts": [],
+   "phrases": [
+    "অনলাইন জুয়ায় টাকা হেরেছি, এখন কী করব?",
+    "I lost money in online gambling. What should I do now?",
+    "বেটিং অ্যাপে টাকা হেরেছি",
+    "অনলাইন জুয়া খেলার শাস্তি কী",
+    "ভাই অনলাইন বেটিংয়ে আসক্ত",
+    "online juay taka herechi",
+    "betting app e taka gese",
+    "online jua khelle ki shasti",
+    "I lost money on a betting app",
+    "Is online betting illegal in Bangladesh?",
+    "What is the punishment for online gambling?"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "টাকা হারানোর চাপটা অনেক বড়, আগে নিজেকে সামলান।",
+     "answer": "হারানো টাকা তুলতে আবার খেলবেন না, এতেই ক্ষতি সবচেয়ে বাড়ে। বাংলাদেশে অনলাইন জুয়া ও বেটিং দুটোই নিষিদ্ধ। জুয়া প্রতিরোধ আইন, 2026-এর ধারা 16 অনুযায়ী অনলাইন জুয়ার শাস্তি 5 বছর পর্যন্ত জেল, বা 1 কোটি টাকা পর্যন্ত জরিমানা, বা দুটোই। অনলাইন বেটিংয়ে ধারা 17 অনুযায়ী শাস্তি আরও বেশি, 7 বছর পর্যন্ত জেল বা 5 কোটি টাকা পর্যন্ত জরিমানা। তাই থানায় যাওয়ার আগে একজন আইনজীবীর সাথে কথা বলে নেওয়া ভালো।",
+     "checklist": [
+      "এখনই টাকা পাঠানো বন্ধ করুন আর অ্যাপটা মুছে ফেলুন",
+      "কেউ মিথ্যা বলে টাকা নিয়ে থাকলে লেনদেন আর মেসেজের প্রমাণ রাখুন; সেটা প্রতারণা হতে পারে",
+      "নেশার মতো হয়ে গেলে পরিবারের কাউকে জানান, একা সামলানো কঠিন",
+      "থানায় যাওয়ার আগে 16699 নম্বরে ফোন করে পরামর্শ নিন"
+     ],
+     "sourceIds": [
+      "gambling-5",
+      "gambling-6",
+      "gambling-16",
+      "gambling-17",
+      "penal-420",
+      "legalaid-16"
+     ],
+     "origin": "online_guided_fallback",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "Losing money this way is a heavy weight to carry.",
+     "answer": "Do not play again to win it back; that is how losses grow most. Online gambling and betting are both banned in Bangladesh. Under Section 16 of the Prevention of Gambling Act, 2026, online gambling can bring up to 5 years in prison, a fine of up to 1 crore taka, or both. For online betting, Section 17 goes up to 7 years in prison or a fine of up to 5 crore taka. So it is wise to speak to a lawyer before going to the police.",
+     "checklist": [
+      "Stop sending money now and delete the app",
+      "If someone took your money with a lie, keep the payment records and messages; that may be cheating",
+      "If it has become a habit, tell someone in your family; it is hard to stop alone",
+      "Call 16699 for advice before going to the police"
+     ],
+     "sourceIds": [
+      "gambling-5",
+      "gambling-6",
+      "gambling-16",
+      "gambling-17",
+      "penal-420",
+      "legalaid-16"
+     ],
+     "origin": "online_guided_fallback",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "ngo_loan_pressure",
+   "category": "threats",
+   "titles": {
+    "bn": "কিস্তির টাকা দিতে পারছি না, এনজিও হুমকি দিচ্ছে",
+    "en": "I cannot pay my loan instalments and the NGO is threatening me"
+   },
+   "drafts": [],
+   "phrases": [
+    "কিস্তির টাকা দিতে পারছি না, এনজিও হুমকি দিচ্ছে",
+    "I cannot pay my loan instalments and the NGO is threatening me",
+    "এনজিওর লোক কিস্তির জন্য বাড়িতে এসে চাপ দেয়",
+    "কিস্তি দিতে না পারায় ঘরের জিনিস নিয়ে যেতে চায়",
+    "সমিতির কিস্তি দিতে পারছি না",
+    "kistir taka dite parchi na ngo humki dicche",
+    "ngo er lok kistir jonno bari ese chap dey",
+    "somitir kisti dite pari na",
+    "NGO staff come to my house to pressure me for the instalment",
+    "I missed a microcredit instalment and they threaten to take my things",
+    "I cannot repay my microcredit loan"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "কিস্তির চাপ আর হুমকি একসাথে সামলানো খুব কঠিন।",
+     "answer": "কিস্তির টাকা চাওয়া এক জিনিস, ভয় দেখানো আরেক জিনিস। টাকাটা দেনা থাকবে, কিন্তু এজন্য কেউ আপনাকে হুমকি দিতে পারে না। দণ্ডবিধি, 1860-এর ধারা 503 অনুযায়ী শরীর, সুনাম বা সম্পত্তির ক্ষতির হুমকি দেওয়া অপরাধ, আর ধারা 506 অনুযায়ী যে হুমকি দেয় তার 2 বছর পর্যন্ত জেল হতে পারে। মাইক্রোক্রেডিট আইনের ধারা 15 অনুযায়ী MRA-এর সনদ ছাড়া কোনো প্রতিষ্ঠান কিস্তির ঋণ দিতেই পারে না, তাই সনদ আছে কি না দেখে নিন।",
+     "checklist": [
+      "এনজিওর অফিসে লিখিতভাবে সময় বা ছোট কিস্তি চান এবং কপি রাখুন",
+      "কে, কবে, কী বলেছে লিখে রাখুন; কল, মেসেজ বা ভিডিও থাকলে রাখুন",
+      "হুমকি দিলে থানায় জিডি করুন; জোর করে ঘরে ঢুকলে বা জিনিস নিতে চাইলে 999-এ ফোন করুন",
+      "অফিস কথা না শুনলে মাইক্রোক্রেডিট রেগুলেটরি অথরিটিতে (MRA) অভিযোগ করুন",
+      "টাকার অভাবে আইনজীবী নিতে না পারলে সরকারি বিনামূল্যের আইনি সহায়তার 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "penal-506",
+      "penal-503",
+      "police-44-gd",
+      "mra-15",
+      "legalaid-16"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "Facing instalments and threats together is very hard.",
+     "answer": "Asking for an instalment is one thing; threatening you is another. You still owe the money, but no one may threaten you for it. Under Section 503 of the Penal Code, 1860, threatening to harm a person, their reputation or property is an offence, and under Section 506 the person who threatens can face up to 2 years in prison. Under Section 15 of the microcredit law, no organisation may run instalment loans without an MRA licence, so check that it has one.",
+     "checklist": [
+      "Ask the NGO office in writing for more time or smaller instalments, and keep a copy",
+      "Write down who said what and when; keep calls, messages or video",
+      "If they threaten you, file a GD; if they force their way in or try to take your things, call 999",
+      "If the office will not listen, complain to the Microcredit Regulatory Authority (MRA)",
+      "If you cannot afford a lawyer, call the free government legal aid line 16699"
+     ],
+     "sourceIds": [
+      "penal-503",
+      "penal-506",
+      "police-44-gd",
+      "mra-15",
+      "legalaid-16"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "sim_in_my_name",
+   "category": "digital",
+   "titles": {
+    "bn": "আমার এনআইডি দিয়ে অন্য কেউ সিম তুলেছে, কী করব?",
+    "en": "Someone registered a SIM with my NID. What should I do?"
+   },
+   "drafts": [],
+   "phrases": [
+    "আমার এনআইডি দিয়ে অন্য কেউ সিম তুলেছে, কী করব?",
+    "Someone registered a SIM with my NID. What should I do?",
+    "আমার নামে কয়টা সিম আছে কীভাবে জানব",
+    "অন্যের নামে সিম রেজিস্ট্রেশন করা",
+    "অজানা সিম আমার এনআইডিতে নিবন্ধন করা",
+    "amar nid diye onno keu sim tulse",
+    "amar name koyta sim ache",
+    "onner name sim registration",
+    "How many SIM cards are registered under my NID?",
+    "An unknown SIM is registered in my name",
+    "My SIM is registered under another person"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "নিজের নামে অচেনা সিম থাকলে চিন্তা হওয়াই স্বাভাবিক।",
+     "answer": "আগে দেখে নিন আপনার নামে কোন কোন সিম আছে। যেকোনো চালু মোবাইল থেকে *16001# ডায়াল করে এনআইডির শেষ 4টি সংখ্যা দিলে এসএমএসে তালিকা চলে আসবে, টাকা লাগবে না। অচেনা নম্বর পেলে সেই অপারেটরের কাস্টমার কেয়ারে গিয়ে সিমটা বাতিল করান। বিটিআরসির নিয়মে একটি এনআইডিতে সব অপারেটর মিলিয়ে সর্বোচ্চ 10টি সিম রাখা যায়।",
+     "checklist": [
+      "*16001# ডায়াল করে এনআইডির শেষ 4টি সংখ্যা দিন, তালিকাটা রেখে দিন",
+      "এনআইডি নিয়ে অপারেটরের কাস্টমার কেয়ারে গিয়ে অচেনা সিম বাতিল করুন",
+      "সেই নম্বর উল্লেখ করে থানায় জিডি করুন, যাতে অপব্যবহারের দায় আপনার ওপর না আসে",
+      "কাজ না হলে বিটিআরসির 100 নম্বরে অভিযোগ করুন"
+     ],
+     "sourceIds": [
+      "btrc-sim-verification-16001",
+      "btrc-sim-limit",
+      "btrc-harassment-helpline-100"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "An unknown SIM in your name is a real worry.",
+     "answer": "First see which SIMs are in your name. Dial *16001# from any active mobile and enter the last 4 digits of your NID; a free SMS will list them. If you find a number you do not know, go to that operator's customer care and have it cancelled. Under BTRC rules, one NID can hold at most 10 SIMs across all operators.",
+     "checklist": [
+      "Dial *16001#, enter the last 4 digits of your NID and save the list",
+      "Take your NID to the operator's customer care and cancel the unknown SIM",
+      "File a GD at the police station with that number, so you are not blamed for its misuse",
+      "If that does not work, complain to BTRC on 100"
+     ],
+     "sourceIds": [
+      "btrc-sim-verification-16001",
+      "btrc-sim-limit",
+      "btrc-harassment-helpline-100"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    }
+   }
+  },
+  {
+   "id": "hindu_inheritance",
+   "category": "land",
+   "titles": {
+    "bn": "হিন্দু পরিবারে বাবা মারা গেলে মেয়ে ও বিধবা স্ত্রী কি সম্পত্তি পায়?",
+    "en": "In a Hindu family, do daughters and the widow inherit when the father dies?"
+   },
+   "drafts": [],
+   "phrases": [
+    "হিন্দু পরিবারে বাবা মারা গেলে মেয়ে ও বিধবা স্ত্রী কি সম্পত্তি পায়?",
+    "In a Hindu family, do daughters and the widow inherit when the father dies?",
+    "হিন্দু মেয়েরা কি বাবার সম্পত্তি পায়",
+    "হিন্দু বিধবা স্বামীর সম্পত্তির কতটুকু পায়",
+    "হিন্দু আইনে মেয়ের উত্তরাধিকার",
+    "hindu meyera ki babar sompotti pay",
+    "hindu bidhoba swamir sompotti pabe",
+    "hindu uttoradhikar aine meyer ongsho",
+    "Do Hindu daughters inherit their father's property?",
+    "What share does a Hindu widow get?",
+    "Hindu inheritance law for women in Bangladesh"
+   ],
+   "answers": {
+    "bn": {
+     "understanding": "পরিবারে কাউকে হারানোর পর এই প্রশ্নটা কঠিন, কিন্তু জরুরি।",
+     "answer": "বিধবা স্ত্রী অবশ্যই ভাগ পান। হিন্দু নারীর সম্পত্তির অধিকার আইন, 1937-এর ধারা 3 অনুযায়ী স্বামী উইল না করে মারা গেলে স্ত্রী ছেলের সমান অংশ পান, আর বাটোয়ারাও চাইতে পারেন। তবে এটা জীবনস্বত্ব: তিনি যত দিন বাঁচেন ভোগ করতে পারেন, পূর্ণ মালিকানা নয়। মেয়েদের অংশের কথা এই আইনে লেখা নেই। সেটা পারিবারিক আইন আর কে কে বেঁচে আছেন তার ওপর নির্ভর করে, তাই মেয়ের অংশ জানতে আইনজীবীর সাথে কথা বলুন।",
+     "checklist": [
+      "মৃত্যু সনদ, ওয়ারিশ সনদ, খতিয়ান ও দলিলের কপি গুছিয়ে রাখুন",
+      "বাবা কোনো উইল বা দানপত্র করে গেছেন কি না খোঁজ নিন",
+      "না বুঝে কোনো কাগজে সই করবেন না",
+      "মেয়ের অংশ জানতে ও বিনামূল্যে পরামর্শ পেতে 16699 নম্বরে ফোন করুন"
+     ],
+     "sourceIds": [
+      "hindu-property-3",
+      "hindu-property-2"
+     ],
+     "origin": "online_meta",
+     "handChecked": true,
+     "humanReview": "pending human review"
+    },
+    "en": {
+     "understanding": "This is a hard question at a hard time, but an important one.",
+     "answer": "The widow does get a share. Under Section 3 of the Hindu Women's Rights to Property Act, 1937, if the husband died without a will, his widow gets the same share as a son and can ask for partition. It is a limited interest: she can use it for her lifetime, but it is not full ownership. This Act does not set a share for daughters. That depends on the family's personal law and on who is alive, so ask a lawyer about a daughter's share.",
+     "checklist": [
+      "Keep copies of the death certificate, heirship certificate, khatian and deeds",
+      "Find out whether the father left a will or gift deed",
+      "Do not sign any paper you do not understand",
+      "To learn a daughter's share and get free advice, call 16699"
+     ],
+     "sourceIds": [
+      "hindu-property-3",
+      "hindu-property-2"
      ],
      "origin": "online_meta",
      "handChecked": true,
