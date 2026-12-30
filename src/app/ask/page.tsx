@@ -91,6 +91,9 @@ import { clearPendingQuestion, readPendingQuestion, savePendingQuestion } from '
 import { urgentKind, type UrgentKind } from '@/lib/emergency';
 import { UrgentHelp } from '@/components/UrgentHelp';
 import { ModeSwitch } from '@/components/agent/ModeSwitch';
+import { DictationButton, DictationStatus, DictationText } from '@/components/dictation/Dictation';
+import { useDictation } from '@/components/dictation/useDictation';
+import { joinWords } from '@/lib/dictation/wav';
 import { clearTalk, loadAskMode, saveAskMode, type AskMode } from '@/lib/agent/talkStorage';
 import {
   getOrCreateGuestDeviceId,
@@ -313,6 +316,45 @@ function AskContent() {
   // Reference to prevent duplicate URL / demo triggers
   const hasHandledUrlRef = useRef<string | null>(null);
   const hasLoadedDemoRef = useRef<string | null>(null);
+
+  // Voice typing: the words go into the box, and the person sends them.
+  const [spoken, setSpoken] = useState<'bn' | 'en' | null>(null);
+  const voice = useDictation({
+    lang: spoken ?? lang,
+    headers: async (): Promise<Record<string, string>> => {
+      const token = user ? await getIdToken().catch(() => null) : null;
+      return token ? { Authorization: `Bearer ${token}` } : {};
+    },
+    onText: (words) => {
+      setInput((before) => joinWords(before, words));
+      setComposerFlash(true);
+      if (composerFlashTimerRef.current) window.clearTimeout(composerFlashTimerRef.current);
+      composerFlashTimerRef.current = window.setTimeout(() => setComposerFlash(false), 900);
+      window.setTimeout(() => {
+        const el = bottomInputRef.current || topInputRef.current;
+        if (!el) return;
+        el.focus();
+        el.style.height = 'auto';
+        el.style.height = `${Math.min(el.scrollHeight, 180)}px`;
+        const end = el.value.length;
+        el.setSelectionRange(end, end);
+      }, 30);
+    },
+  });
+  const { cancel: cancelVoice, clearProblem: clearVoiceProblem } = voice;
+  const dictating = voice.phase !== 'off';
+  useEffect(() => {
+    if (mode !== 'chat') cancelVoice();
+  }, [mode, cancelVoice]);
+  useEffect(() => clearVoiceProblem(), [input, clearVoiceProblem]);
+  // Spoken words make the box grow as typed ones do.
+  useEffect(() => {
+    for (const el of [topInputRef.current, bottomInputRef.current]) {
+      if (!el || voice.phase !== 'off') continue;
+      el.style.height = 'auto';
+      if (el.value) el.style.height = `${Math.min(el.scrollHeight, 180)}px`;
+    }
+  }, [voice.phase]);
 
   // Auto-resize textarea helper
   const handleTextareaInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
@@ -1419,9 +1461,13 @@ function AskContent() {
             {/* Asking Chat Box (Down on mobile like Claude, centered on desktop - unified in one div) */}
             <div className="w-full pb-2 lg:pb-0">
               {urgentPanel}
-              <div data-testid="ask-composer" className={`composer-card w-full rounded-2xl sm:rounded-3xl border border-chat-line bg-white p-3.5 sm:p-4 ${composerFlash ? 'composer-filled' : ''}`}>
+              <DictationStatus voice={voice} lang={spoken ?? lang} onLang={setSpoken} />
+              <div data-testid="ask-composer" className={`composer-card w-full rounded-2xl sm:rounded-3xl border border-chat-line bg-white p-3.5 sm:p-4 ${dictating ? 'composer-dictating' : ''} ${composerFlash ? 'composer-filled' : ''}`}>
+                <DictationText voice={voice} before={input} className="w-full max-h-[180px] p-1 text-base font-medium text-[#09131C] min-h-[56px] sm:min-h-[72px] leading-relaxed" />
                 <textarea
                   id="top-legal-input"
+                  hidden={dictating}
+                  readOnly={dictating}
                   ref={topInputRef}
                   rows={2}
                   value={input}
@@ -1430,7 +1476,7 @@ function AskContent() {
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && (typeof window === 'undefined' || window.innerWidth > 768)) {
                       e.preventDefault();
-                      if (status !== 'submitted' && status !== 'finding_sources' && input.trim()) {
+                      if (status !== 'submitted' && status !== 'finding_sources' && !dictating && input.trim()) {
                         handleAsk();
                       }
                     }
@@ -1473,8 +1519,9 @@ function AskContent() {
 
                   <div className="flex items-center gap-2.5 shrink-0">
                     <span className="hidden sm:inline text-xs text-secondary-light font-hind select-none">
-                      {t('Enter ↵ পাঠাতে', 'Enter ↵ to send')}
+                      {dictating ? t('থামতে চাপুন · Esc বাতিল', 'Stop to finish · Esc cancel') : t('Enter ↵ পাঠাতে', 'Enter ↵ to send')}
                     </span>
+                    <DictationButton voice={voice} disabled={status === 'submitted' || status === 'finding_sources'} />
                     {status === 'submitted' || status === 'finding_sources' ? (
                       <button
                         type="button"
@@ -1488,10 +1535,10 @@ function AskContent() {
                     ) : (
                       <button
                         type="button"
-                        disabled={!input.trim()}
+                        disabled={!input.trim() || dictating}
                         onClick={() => handleAsk()}
                         className={`tap-target h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 ${
-                          !input.trim()
+                          !input.trim() || dictating
                             ? 'bg-chat-soft text-chat-control border border-chat-line cursor-not-allowed'
                             : 'send-ready bg-chat-ink text-white hover:bg-chat-inkHover shadow-md hover:shadow-lg active:scale-95 cursor-pointer'
                         }`}
@@ -2489,7 +2536,7 @@ function AskContent() {
         <div className="fixed bottom-[calc(3.85rem+env(safe-area-inset-bottom,0px))] lg:bottom-0 left-0 right-0 z-30 pointer-events-none pb-1 md:pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 bg-gradient-to-t from-bg-light from-60% via-bg-light/90 via-85% to-transparent">
           <div className="relative max-w-3xl mx-auto px-2.5 sm:px-4 w-full pointer-events-auto">
             {/* Scroll To Bottom Button anchored on the right above the Send button so it never blocks sentence centers */}
-            {showScrollBottom && (
+            {showScrollBottom && !dictating && !voice.problem && (
               <button
                 type="button"
                 onClick={scrollToBottom}
@@ -2502,7 +2549,8 @@ function AskContent() {
             )}
 
             {/* Docked Asking Card */}
-            <div className="composer-card composer-dock rounded-2xl sm:rounded-3xl border border-chat-line bg-white/95 backdrop-blur-md p-2 sm:p-2.5">
+            <DictationStatus voice={voice} lang={spoken ?? lang} onLang={setSpoken} />
+            <div className={`composer-card composer-dock rounded-2xl sm:rounded-3xl border border-chat-line bg-white/95 backdrop-blur-md p-2 sm:p-2.5 ${dictating ? 'composer-dictating' : ''} ${composerFlash ? 'composer-filled' : ''}`}>
               <div className="flex items-end gap-1.5 sm:gap-2">
                 {/* Quick Action: Start New Case */}
                 <button
@@ -2519,8 +2567,11 @@ function AskContent() {
 
                 {/* Auto-expanding Input Area */}
                 <div className="flex-1 relative flex items-center min-w-0">
+                  <DictationText voice={voice} before={input} className="w-full max-h-[140px] px-2.5 py-1.5 text-base sm:text-sm font-medium text-[#09131C] min-h-[38px] leading-relaxed" />
                   <textarea
                     ref={bottomInputRef}
+                    hidden={dictating}
+                    readOnly={dictating}
                     rows={1}
                     value={input}
                     onInput={handleTextareaInput}
@@ -2528,19 +2579,20 @@ function AskContent() {
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && (typeof window === 'undefined' || window.innerWidth > 768)) {
                         e.preventDefault();
-                        if (status !== 'submitted' && status !== 'finding_sources' && input.trim()) {
+                        if (status !== 'submitted' && status !== 'finding_sources' && !dictating && input.trim()) {
                           handleAsk();
                         }
                       }
                     }}
                     placeholder={t(
-                      'অনুসরণমূলক প্রশ্ন বা তথ্য লিখুন...',
+                      'আরও প্রশ্ন বা তথ্য লিখুন...',
                       'Ask a follow-up question...'
                     )}
                     className="w-full resize-none border-none bg-transparent px-2.5 py-1.5 text-base sm:text-sm font-medium text-[#09131C] placeholder:text-secondary-light focus:outline-none min-h-[38px] max-h-[140px] leading-relaxed"
                   />
                 </div>
 
+                <DictationButton voice={voice} disabled={status === 'submitted' || status === 'finding_sources'} />
                 {/* Prominent Send / Stop Button (Always visible on the right!) */}
                 {status === 'submitted' || status === 'finding_sources' ? (
                   <button
@@ -2555,10 +2607,10 @@ function AskContent() {
                 ) : (
                   <button
                     type="button"
-                    disabled={!input.trim()}
+                    disabled={!input.trim() || dictating}
                     onClick={() => handleAsk()}
                     className={`tap-target h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 ${
-                      !input.trim()
+                      !input.trim() || dictating
                         ? 'bg-chat-soft text-chat-control border border-chat-line cursor-not-allowed'
                         : 'send-ready bg-chat-ink text-white hover:bg-chat-inkHover shadow-md hover:shadow-lg active:scale-95 cursor-pointer'
                     }`}

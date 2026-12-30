@@ -92,13 +92,13 @@ export default function HomePage() {
                 )}
 
                 {/* Phones get one sentence and one button; the steps are shown right below on the phone preview */}
-                <p className="sm:hidden font-hind text-base text-secondary-light leading-relaxed [text-wrap:pretty]">
+                <p className="sm:hidden font-editorial text-[1.0625rem] font-medium text-[#2E2A25] leading-[1.68] tracking-[-0.01em] [text-wrap:pretty]">
                   {t(
                     'সমস্যাটি লিখুন। MyLaws আপনার অধিকার ও আইন বুঝিয়ে দেবে, আর এরপর কী করবেন তা বলে দেবে।',
                     'Describe your problem. MyLaws explains your rights and the law, and tells you what to do next.'
                   )}
                 </p>
-                <p className="hidden sm:block font-hind text-base sm:text-[1.0625rem] text-secondary-light leading-relaxed max-w-[620px] [text-wrap:pretty]">
+                <p className="hidden sm:block font-editorial text-[1.0625rem] sm:text-[1.15rem] lg:text-[1.1875rem] font-medium text-[#2E2A25] leading-[1.65] tracking-[-0.01em] max-w-[630px] [text-wrap:pretty]">
                   {t(
                     'নিজের ভাষায় আপনার সমস্যাটি লিখুন। MyLaws সহজ ভাষায় আপনার অধিকার ও আইন বুঝিয়ে দেবে এবং এরপর কী করবেন তা স্পষ্টভাবে বলে দেবে। প্রয়োজনে জিডি কিংবা আবেদনপত্র তৈরিতেও সাহায্য করবে।',
                     'Describe your legal issue in your own words. MyLaws explains your rights and the relevant law clearly, walks you through what to do next, and helps draft a GD or complaint application whenever you need one.'

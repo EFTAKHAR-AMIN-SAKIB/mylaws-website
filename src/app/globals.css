@@ -102,6 +102,11 @@ html, body {
   font-family: var(--font-lora), var(--font-bn-serif), Georgia, serif;
 }
 
+.font-editorial {
+  font-family: var(--font-lora), var(--font-bn-serif), Georgia, 'Times New Roman', serif;
+  font-optical-sizing: auto;
+}
+
 .font-anek {
   font-family: var(--font-anek), system-ui, -apple-system, sans-serif;
   font-variant-numeric: tabular-nums lining-nums;
@@ -1891,6 +1896,11 @@ html[lang='bn'] .font-nav {
   text-transform: none;
   font-weight: 700;
 }
+html[lang='bn'] .font-editorial {
+  font-family: var(--font-bn-serif), var(--font-lora), Georgia, serif;
+  letter-spacing: normal;
+  line-height: 1.78;
+}
 html[lang='bn'] .uppercase { text-transform: none; }
 /* Sizes: labels 14px, reading text (text-sm, and any paragraph) 16px. :where() keeps these as light as the
    Tailwind classes they adjust, so a larger size set for wider screens (sm:text-lg) still wins. */
@@ -3160,4 +3170,201 @@ html[lang='bn'] :is(.rm-page, .rm-strip) .rm-eyebrow {
   .rm-stop-link:active .rm-stop-text,
   .rm-stop-link:hover .rm-stop-chevron,
   .rm-stop-link:active .rm-stop-chevron { transform: none; }
+}
+
+/* Voice typing in Chat: live voice capsule, smooth word-landing motion & clipboard sync (components/dictation). */
+.composer-card.composer-dictating {
+  border-color: rgba(130, 90, 35, 0.5);
+  background-color: #FFFEFB;
+  animation: dictation-card-breathe 2.6s ease-in-out infinite;
+}
+@keyframes dictation-card-breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(130, 90, 35, 0.14), 0 12px 30px -14px rgba(16, 35, 50, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.18), 0 14px 34px -12px rgba(130, 90, 35, 0.24);
+  }
+}
+
+.dictation-capsule {
+  animation: dictation-capsule-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes dictation-capsule-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dictation-receipt {
+  animation: dictation-receipt-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes dictation-receipt-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dictation-live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #C0392B;
+  flex-shrink: 0;
+}
+.dictation-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: rgba(192, 57, 43, 0.35);
+  animation: dictation-dot-pulse 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+@keyframes dictation-dot-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  75%, 100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.dictation-btn-halo {
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: rgba(130, 90, 35, 0.22);
+  pointer-events: none;
+  transform: scale(1);
+  opacity: 0.5;
+  will-change: transform, opacity;
+}
+
+.dictation-btn-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  border-top-color: #825A23;
+  border-right-color: rgba(130, 90, 35, 0.35);
+  pointer-events: none;
+  animation: dictation-ring-spin 0.9s linear infinite;
+}
+@keyframes dictation-ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+.dictation-word-settled {
+  display: inline-block;
+  border-radius: 4px;
+  padding-inline: 1px;
+  animation:
+    dictation-word-land 0.42s cubic-bezier(0.22, 1, 0.36, 1) both,
+    dictation-ink-settle 1.05s ease-out both;
+}
+@keyframes dictation-word-land {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+@keyframes dictation-ink-settle {
+  0% { background-color: rgba(184, 134, 11, 0.22); }
+  45% { background-color: rgba(184, 134, 11, 0.1); }
+  100% { background-color: transparent; }
+}
+
+.dictation-word-draft {
+  display: inline-block;
+  color: #7A5B32;
+  animation: dictation-draft-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes dictation-draft-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 0.9;
+    transform: none;
+  }
+}
+
+.dictation-text-writing {
+  opacity: 0.78;
+  transition: opacity 220ms ease;
+}
+
+.dictation-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  border-radius: 2px;
+  background: #825A23;
+  box-shadow: 0 0 8px rgba(130, 90, 35, 0.35);
+  vertical-align: -0.18em;
+  animation: dictation-caret 1.05s ease-in-out infinite;
+}
+@keyframes dictation-caret {
+  50% { opacity: 0.15; }
+}
+
+.dictation-caption-mask {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+}
+
+.dictation-shimmer-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(220, 201, 168, 0.35);
+}
+.dictation-shimmer-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, #B8860B 45%, #825A23 55%, transparent 100%);
+  animation: dictation-shimmer-slide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes dictation-shimmer-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composer-card.composer-dictating,
+  .dictation-capsule,
+  .dictation-receipt,
+  .dictation-live-dot::after,
+  .dictation-btn-ring,
+  .dictation-word-settled,
+  .dictation-word-draft,
+  .dictation-caret,
+  .dictation-shimmer-bar::after {
+    animation: none;
+  }
 }
