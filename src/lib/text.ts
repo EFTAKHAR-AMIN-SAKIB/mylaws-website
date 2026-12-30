@@ -25,11 +25,15 @@ export function detectInputLanguage(text: string, fallbackLang: 'en' | 'bn' = 'e
   for (const tok of tokens) {
     if (BANGLISH_WORDS.has(tok)) bn++;
     else if (ENGLISH_WORDS.has(tok)) en++;
+    else if (BANGLISH_VERB_ENDING.test(tok)) bn++;
   }
   if (bn > 0 && bn >= en) return 'bn';
   if (en > 0) return 'en';
   return fallbackLang;
 }
+
+/** Bangla verb endings no English word has: "diyeche", "dicche", "marchhe", "korechilo". */
+const BANGLISH_VERB_ENDING = /[a-z]{2,}(?:echh?e|echh?i|cchh?e|cchh?i|cchh?en|chh?ilo|iye)$/;
 
 /** Common Banglish words (Bangla written in Latin letters), including grammar words and spelling variants. */
 const BANGLISH_WORDS: ReadonlySet<string> = new Set(
@@ -51,7 +55,8 @@ const BANGLISH_WORDS: ReadonlySet<string> = new Set(
     'bari basha basa jomi jomin jaiga jayga dokan gari taka poisha hajar lakh beton mojuri chakri kaj ' +
     'thana mamla mamala kagoj kagojpotro proman shasti saja bichar adalot ukil durniti churi chori cori curi chintai ' +
     'lagbe lage lagse lagche dorkar proyojon parbo pari parben paren chai chacchi chaichi ' +
-    ' korben bolen bolun janaben'
+    ' korben bolen bolun janaben ' +
+    'protibeshi protibeshir pasher babar mayer meyer cheler bhaier swamir strir humki voy vul bhul kukur kamor khabar khabare ovijog abedon songshodhon nibondhon jonmo mrittu sompotti nirjaton bhara vara jore bajay basay barite oshlil ghush ferot hariye hoyrani felbe chay dokandar dokane beshi rakhse vejal mishay pathay dekhay lok pacchi pachchi tottho odhikar dolil namjari jamin talak biye biyer'
   )
     .split(/\s+/)
     .filter((w) => /^[a-z]+$/.test(w))

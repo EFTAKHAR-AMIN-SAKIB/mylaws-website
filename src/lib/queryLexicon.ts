@@ -340,6 +340,20 @@ const RULES: LexiconRule[] = [
     terms: 'premises rent control act 1991 landlord tenant eviction standard rent advance receipt controller 7 10 13 18',
   },
 
+  {
+    concept: 'landlord does not repair',
+    pattern:
+      /(?:বাড়িওয়ালা|বাড়িওয়ালা|বাসার\s*মালিক|ভাড়া\s*বাসা|ভাড়া\s*বাসা).*(?:মেরামত|ঠিক\s*কর|পানি\s*(?:নেই|নাই|পড়|পড়|দেয়\s*না|দেয়\s*না)|লাইন\s*কেটে)|\b(?:landlord|bariwala|bariola)\b.*\b(?:repair\w*|fix\w*|leak\w*|no\s+water|merama?t|thik\s*kor\w*)\b/i,
+    terms: 'premises rent control act 1991 section 21 repair maintenance landlord fails controller notice water supply tenant repair deduct',
+  },
+  {
+    concept: 'borrowed thing not returned',
+    pattern:
+      /(?:বন্ধু|আত্মীয়|আত্মীয়|পরিচিত|রুমমেট).*(?:বাইক|ল্যাপটপ|ফোন|মোবাইল|ক্যামেরা|সাইকেল|গাড়ি|গাড়ি|গয়না|গয়না).*(?:ফেরত|ফিরিয়ে|ফিরিয়ে)|\b(?:friend|cousin|roommate|bondhu)\b.*\b(?:bike|laptop|phone|camera|bicycle|car|jewell?ery|cycle)\b.*\b(?:return\w*|give\s+(?:it\s+)?back|ferot)\b/i,
+    unless: /চুরি|ছিনতাই|\b(?:stole|stolen|churi)\b/i,
+    terms: 'criminal breach of trust penal code 1860 405 406 entrusted movable property dishonestly misappropriates 403 বিশ্বাসভঙ্গ আত্মসাৎ জিম্মা',
+  },
+
   // ---------------------------------------------------------------- land
   {
     concept: 'mutation into own name',

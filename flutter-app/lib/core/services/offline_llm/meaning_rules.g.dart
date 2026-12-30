@@ -468,6 +468,64 @@ const String meaningRulesJson = r'''
       ]
     },
     {
+      "id": "medical_negligence",
+      "patterns": [
+        "ভুল চিকিৎসা",
+        "ভুল অপারেশন",
+        "চিকিৎসায় (?:ভুল|অবহেলা)",
+        "(?:ডাক্তার|হাসপাতাল|ক্লিনিক)[^।?]{0,30}(?:অবহেলা|ভুল)",
+        "\\bwrong (?:treatment|operation|surgery)\\b",
+        "\\bmedical negligence\\b",
+        "\\bmalpractice\\b",
+        "\\b(?:vul|bhul) (?:chikitsh?a|operation)"
+      ],
+      "allow": [
+        "consumer-",
+        "bmdc-",
+        "clinic-",
+        "penal-",
+        "crpc-",
+        "drugs-control-",
+        "drugs-2023-",
+        "evidence-",
+        "nhrc-",
+        "police-",
+        "pouro-"
+      ],
+      "suppresses": [
+        "inheritance",
+        "consumer"
+      ]
+    },
+    {
+      "id": "gambling",
+      "patterns": [
+        "জুয়া",
+        "বেটিং",
+        "ক্যাসিনো",
+        "\\bgambl",
+        "\\bbetting\\b",
+        "\\bcasino\\b",
+        "\\bju(?:y)?a\\b"
+      ],
+      "allow": [
+        "gambling-",
+        "penal-",
+        "crpc-",
+        "police-",
+        "cyber-",
+        "cyber-prot-",
+        "ict-",
+        "aml-",
+        "evidence-"
+      ],
+      "suppresses": [
+        "theft_loss",
+        "consumer",
+        "unsent_order"
+      ]
+    },
+    {
       "id": "child_marriage",
       "patterns": [
         "বাল্যবিবাহ",
@@ -548,7 +606,7 @@ const String meaningRulesJson = r'''
         "crpc-",
         "btrc-",
         "telecom-",
-        "dpdp-",
+        "dpdp-", "gambling-",
         "nari-shishu-",
         "hc-harass-",
         "police-",
@@ -782,7 +840,7 @@ const String meaningRulesJson = r'''
     {
       "id": "loan_debt",
       "patterns": [
-        "ধার",
+        "(?<![\\u0980-\\u09ff])ধার(?!া|ণ)",
         "ঋণ",
         "লোন",
         "টাকা ফেরত দিচ্ছে না",
@@ -792,7 +850,7 @@ const String meaningRulesJson = r'''
         "\\blent\\b",
         "\\bborrow",
         "\\bdhar\\b",
-        "\\brin\\b"
+        "\\brin\\b", "কিস্তি", "\\bkisti", "\\binstal?lments?\\b", "\\bmicrocredit\\b"
       ],
       "allow": [
         "contract-",
@@ -801,7 +859,7 @@ const String meaningRulesJson = r'''
         "ni-",
         "artharin-",
         "bank-",
-        "mra-",
+        "mra-", "money-lenders-", "gram-", "police-", "cyber-", "cyber-prot-",
         "penal-",
         "crpc-",
         "evidence-",

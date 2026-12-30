@@ -20,6 +20,7 @@ import {
   passportNoticeAnswersDetails,
   passportSectionAnswersDetails,
   sectionAnswersDetails,
+  lexiconConcepts,
 } from './queryLexicon';
 import { isPoliceRefusalText } from './followup';
 
@@ -861,6 +862,8 @@ export function intentCategories(query: string): Category[] {
   // passport) is a citizen-rights (government service) matter; "বাবার নাম" or "certificate" must not pull in
   // family, marriage or cyber statutes.
   if (isCrossDocumentMismatch(query)) return ['rights'];
+  // A lent bike or laptop that is never given back is breach of trust (Penal Code 405-406), not a contract or land suit.
+  if (lexiconConcepts(query).includes('borrowed thing not returned')) return ['threats'];
   // Wave 0.4: a birth or death registration question ("jonmo nibondhon", "জন্ম সনদ") is a citizen-rights
   // (government service) matter in any spelling, and a house named next to it ("বাড়িতে বসে") is not land.
   if (isCivilRegistration(query)) {
