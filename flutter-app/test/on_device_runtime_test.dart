@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mylaws/core/config/on_device_models.dart';
 import 'package:mylaws/core/data/legal_provisions_catalog.dart';
 import 'package:mylaws/core/services/device_capability.dart';
-import 'package:mylaws/core/services/offline_llm/edge_ai_runtime.dart';
 import 'package:mylaws/core/services/offline_llm/grounded_offline_composer.dart';
 
 import 'local_model_provider_test.dart' show phone;
@@ -77,8 +76,4 @@ void main() {
     expect(OnDeviceModelGate.check(spec, armPhone), isEmpty);
   });
 
-  test('reasoning blocks are removed from a reply', () {
-    expect(EdgeAiLocalLlmRuntime.stripThinking('<think>plan</think>\n\nউত্তর'), 'উত্তর');
-    expect(EdgeAiLocalLlmRuntime.stripThinking('plain'), 'plain');
-  });
 }

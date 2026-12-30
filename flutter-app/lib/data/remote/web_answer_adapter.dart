@@ -1,3 +1,4 @@
+import '../../core/services/offline_legal_inference_engine.dart';
 import '../../domain/models/answer_request.dart';
 import '../../domain/models/answer_response.dart';
 import '../../domain/models/checklist_step.dart';
@@ -41,7 +42,10 @@ class WebAnswerAdapter {
     return {
       'requestId': r.requestId,
       'originalMessage': r.originalMessage.trim(),
-      'language': r.language == 'en' ? 'en' : 'bn',
+      // The server uses this when it cannot tell the language itself: Banglish typed in an English app is Bangla.
+      'language': r.language == 'en' && !OfflineLegalInferenceEngine.answerIsBangla(r.originalMessage, 'en')
+          ? 'en'
+          : 'bn',
       'facts': [
         for (final f in r.facts)
           if (f.fieldId.isNotEmpty && f.value != null && '${f.value}'.trim().isNotEmpty)

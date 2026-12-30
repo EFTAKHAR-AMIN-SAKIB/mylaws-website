@@ -232,6 +232,8 @@ void main() {
   group('on-device model adapts a bank answer (D3)', () {
     const q = 'মালিক গত ৩ মাস ধরে আমার বেতন দিচ্ছে না, আমি কী করব?';
     late String verified;
+    setUp(() => OfflineLegalInferenceEngine.modelAdaptsBank = true);
+    tearDown(() => OfflineLegalInferenceEngine.modelAdaptsBank = false);
     setUpAll(() {
       final i = (bankJson['intents'] as List).cast<Map<String, dynamic>>().firstWhere((i) => i['id'] == 'wages_unpaid');
       verified = (i['answers']['bn']['answer'] as String);
@@ -289,6 +291,30 @@ void main() {
       expect(r.engineProvenance, ProcessingEngine.offlineBank);
       expect(OfflineLegalInferenceEngine.lastBankAdaptOutcome, 'timeout');
     });
+  });
+
+  test('by default a verified answer is shown exactly as stored; the phone model is neither loaded nor asked', () async {
+    expect(OfflineLegalInferenceEngine.modelAdaptsBank, false);
+    final stored = ((bankJson['intents'] as List).cast<Map<String, dynamic>>().firstWhere((i) => i['id'] == 'wages_unpaid'))['answers']['bn'];
+    var loads = 0;
+    final rt = _Runtime((_) async => 'বেতন না পেয়ে আপনি কষ্টে আছেন।');
+    OfflineLegalInferenceEngine.runtimeLoader = () async {
+      loads++;
+      return rt;
+    };
+    addTearDown(() {
+      OfflineLegalInferenceEngine.runtimeLoader = null;
+      OfflineLegalInferenceEngine.localRuntime = null;
+    });
+    for (final loaded in [false, true]) {
+      OfflineLegalInferenceEngine.localRuntime = loaded ? rt : null;
+      final r = await OfflineLegalInferenceEngine.generateOfflineAnswer(_req('মালিক গত ৩ মাস ধরে আমার বেতন দিচ্ছে না, আমি কী করব?'));
+      expect(r.engineProvenance, ProcessingEngine.offlineBank);
+      expect(r.plainLanguageExplanation!.meaning, contains(stored['answer'] as String));
+      expect(r.checklist.map((s) => s.text), containsAll((stored['checklist'] as List).cast<String>()));
+    }
+    expect(loads, 0);
+    expect(rt.calls, 0);
   });
 
   test('act names the material does not hold are caught; the ones it holds are not', () {

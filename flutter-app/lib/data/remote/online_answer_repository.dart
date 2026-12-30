@@ -22,6 +22,9 @@ class OnlineAnswerRepository implements AnswerRepository {
 
   static const answerPath = '/api/answer';
 
+  /// Pause before the single second try after a dropped connection or a server error; tests set zero.
+  static Duration retryDelay = const Duration(milliseconds: 1200);
+
   @override
   Future<AnswerResponse> sendTurn(AnswerRequest request) async {
     _cancelled.remove(request.requestId);
@@ -43,7 +46,7 @@ class OnlineAnswerRepository implements AnswerRepository {
     }
 
     try {
-      final json = await _client.post(answerPath, WebAnswerAdapter.toWebRequest(request));
+      final json = await _postWithRetry(request);
       _throwIfCancelled(request.requestId);
       return WebAnswerAdapter.fromWebJson(json);
     } on _Cancelled {
@@ -56,6 +59,26 @@ class OnlineAnswerRepository implements AnswerRepository {
       _throwIfCancelled(request.requestId);
       AppLogger.w('Online answer failed (${e.runtimeType}); using offline pack.');
       return _offline(request, noticeFor(null));
+    }
+  }
+
+  /// A phone moving between Wi-Fi and mobile data drops a request while it is still online, so one dropped
+  /// connection or server error is tried once more before the offline pack answers. Not after a timeout (the
+  /// citizen has waited long enough), a quota or rate limit, or a sign-in problem.
+  Future<Map<String, dynamic>> _postWithRetry(AnswerRequest request) async {
+    final body = WebAnswerAdapter.toWebRequest(request);
+    try {
+      return await _client.post(answerPath, body);
+    } on AppFailure catch (f) {
+      final again = switch (f) {
+        NetworkFailure(:final code) => code != 'timeout',
+        ServiceUnavailableFailure(:final code) => code != 'invalid_request',
+        _ => false,
+      };
+      if (!again) rethrow;
+      await Future<void>.delayed(retryDelay);
+      _throwIfCancelled(request.requestId);
+      return _client.post(answerPath, body);
     }
   }
 

@@ -3,8 +3,10 @@ import 'dart:convert';
 import '../../../domain/drafts/draft_template_catalog.dart';
 import '../../../domain/models/procedure_record.dart';
 import '../../../domain/models/source_record.dart';
+import '../bangla_spelling.dart';
 import '../offline_bank/offline_bank.dart';
 import '../offline_llm/offline_meaning_validator.dart';
+import '../offline_topic_guides.dart';
 import 'law_pack_manifest.dart';
 
 /// Parse-test of an unpacked pack: everything the loaders will do with it, done once in staging,
@@ -78,6 +80,32 @@ class LawPackContentCheck {
       OfflineMeaningValidator.validateRules(texts['meaning/meaning_rules.json'] ?? '');
     } catch (e) {
       throw LawPackException(LawPackError.corrupt, 'meaning rules: $e');
+    }
+
+    // Guides and spelling words are optional too, with the same rule: another schema is left alone (the app keeps
+    // its bundled copy), a broken file of a schema this app reads makes the pack corrupt.
+    bool ours(String path, String schema) {
+      if (!texts.containsKey(path)) return false;
+      final j = parse(path);
+      return j is! Map || j['schema'] == schema;
+    }
+
+    if (ours('offline_bank/guides.json', OfflineTopicGuide.schema)) {
+      try {
+        final (everyday, topics) = OfflineTopicGuide.parse(texts['offline_bank/guides.json']!);
+        for (final id in [...everyday, ...topics].expand((g) => g.sourceIds)) {
+          if (!ids.contains(id)) throw FormatException('unknown provision $id');
+        }
+      } catch (e) {
+        throw LawPackException(LawPackError.corrupt, 'guides: $e');
+      }
+    }
+    if (ours('offline_bank/spelling.json', BanglaSpelling.schema)) {
+      try {
+        BanglaSpelling.parse(texts['offline_bank/spelling.json']!);
+      } catch (e) {
+        throw LawPackException(LawPackError.corrupt, 'spelling: $e');
+      }
     }
 
     // Draft templates are optional. A file of a schema this app does not read is left alone (the app keeps

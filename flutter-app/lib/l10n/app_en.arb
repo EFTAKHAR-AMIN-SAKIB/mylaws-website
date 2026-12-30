@@ -343,7 +343,7 @@
   "settingsPreferOffline": "Always answer offline",
   "settingsPreferOfflineBody": "Uses only the law on this phone, even when you have internet",
   "settingsOfflineLink": "Offline & updates",
-  "settingsOfflineLinkBody": "Law data updates and the on-phone AI",
+  "settingsOfflineLinkBody": "Law data updates and answers kept on your phone",
   "settingsPrivacy": "Privacy and data",
   "settingsCloudHistory": "Keep my questions in my account",
   "settingsCloudHistoryBody": "Deleted after 90 days. When off, questions count toward the daily limit but are not stored.",

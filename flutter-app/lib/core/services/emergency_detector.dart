@@ -50,6 +50,31 @@ class EmergencyDetector {
     return _always.hasMatch(t) || (_now.hasMatch(t) && _danger.hasMatch(t));
   }
 
+  static final RegExp _animalBite = _re(
+    r'(?:কুকুর|বিড়াল|বানর|শিয়াল|বেজি).*(?:কামড়|আঁচড়)|\b(?:dogs?|cats?|monkeys?|fox)\b.*\b(?:bit|bites?|bitten|scratch\w*)\b|\b(?:kukur|biral|banor)\w*\b.*\b(?:kamor|kamr|achor)\w*',
+  );
+  static final RegExp _medicalEmergency = _re(
+    r'সাপে?র?\s*(?:কামড়|কেটে|দংশন)|গিলে\s*ফেল|বিষক্রিয়া|অজ্ঞান|জ্ঞান\s*হারি|জ্ঞান\s*নেই|খিঁচুনি|শ্বাস\s*(?:নিতে\s*(?:পার|কষ্ট)|বন্ধ)|শ্বাসকষ্ট|বুকে\s*(?:খুব\s*|তীব্র\s*)?ব্যথা|বিদ্যুৎস্পৃষ্ট|কারেন্টে?র?\s*শক|পানিতে\s*ডুবে|স্ট্রোক\s*কর|হার্ট\s*অ্যাটাক|'
+    r'\b(?:snake\s*bit\w*|bitten\s+by\s+a\s+snake|swallowed|poisoned|unconscious|fainted|seizure|(?:cannot|can.?t)\s+breathe|chest\s+pain|electrocuted|electric\s+shock|drown\w*|heart\s+attack|stroke|shap\w*\s+kamor\w*|shaper\s+kamor|oggan|gile\s+fel\w*)\b',
+  );
+
+  /// Fixed first aid for a bite or a medical emergency, or null. Never left to the on-device model: a garbled
+  /// sentence here can hurt someone. It only says to wash a bite and to get medical help at once.
+  static String? medicalFirstStep(String text, bool isBangla) {
+    final t = fold(text);
+    if (_medicalEmergency.hasMatch(t)) {
+      return isBangla
+          ? 'এটা জরুরি চিকিৎসার বিষয়, দেরি করবেন না। এখনই কাছের হাসপাতালের জরুরি বিভাগে নিয়ে যান। অ্যাম্বুলেন্স লাগলে ৯৯৯ নম্বরে ফোন করুন। ডাক্তার না বলা পর্যন্ত নিজে থেকে কোনো ওষুধ বা চিকিৎসা দেবেন না। কখন কী হয়েছে মনে রাখুন, ডাক্তারকে বলতে হবে।'
+          : 'This is a medical emergency, so do not wait. Go to the emergency department of the nearest hospital now. Call 999 if you need an ambulance. Do not give any medicine or treatment until a doctor says so. Remember what happened and when, so you can tell the doctor.';
+    }
+    if (_animalBite.hasMatch(t)) {
+      return isBangla
+          ? 'আগে ক্ষতটা সাবান আর প্রচুর পরিষ্কার পানি দিয়ে অন্তত ১৫ মিনিট ধরে ধুয়ে নিন। তারপর আজই কাছের সরকারি হাসপাতালে যান, ক্ষত ছোট হলেও। জলাতঙ্কের টিকা লাগবে কি না, ডাক্তার বলে দেবেন; এতে দেরি করা বিপজ্জনক। প্রাণীটা কার আর টিকা দেওয়া ছিল কি না জেনে রাখুন। চিকিৎসার কাগজ, রসিদ আর ক্ষতের ছবি রাখুন, মালিকের সাথে কথা বলতে কাজে লাগবে।'
+          : 'First wash the wound with soap and plenty of clean water for at least 15 minutes. Then go to the nearest government hospital today, even if the wound is small. The doctor will say whether a rabies vaccine is needed; waiting is dangerous. Find out whose animal it is and whether it was vaccinated. Keep the medical papers, receipts and photos of the wound; they help when you talk to the owner.';
+    }
+    return null;
+  }
+
   static bool describesViolence(String text) => _violence.hasMatch(fold(text));
 
   static ChecklistStep emergencyStep(bool isBangla) => ChecklistStep(

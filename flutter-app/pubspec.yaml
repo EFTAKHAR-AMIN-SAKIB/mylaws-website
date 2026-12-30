@@ -1,7 +1,7 @@
 name: mylaws
 description: "MyLaws - Bangladesh Legal Information and Document Preparation Assistant"
 publish_to: "none"
-version: 1.2.5+9
+version: 1.2.6+16
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -33,16 +33,12 @@ dependencies:
 
   # Platform & Helpers
   url_launcher: ^6.3.0
-  crypto: ^3.0.3 # SHA-256 of downloaded model files (Phase D)
+  crypto: ^3.0.3 # SHA-256 of model files (Phase D)
   http: ^1.2.1
   ffi: ^2.1.0 # dart.dev, BSD-3; already in the app through other packages. Strings for the speech library (voice typing)
   # Authentication & Google Sign-In
   google_sign_in: ^6.2.1
   flutter_secure_storage: ^10.3.4
-  # On-device model runtime (Phase D). MIT, pub.dev 160/160, replaces the discontinued flutter_gemma.
-  # LiteRT-LM: Android 11+ arm64 only; the app (minSdk 26) loads it only after OnDeviceModelGate.
-  flutter_edge_ai: ^2.8.0
-  flutter_edge_ai_litertlm: ^1.23.0
   archive: ">=4.6.0 <5.0.0" # already used by printing/image; pinned to the locked 4.6.0
   cryptography: ^2.9.0 # Ed25519 check of the signed law-pack manifest (OTA law packs)
   workmanager: ^0.10.10 # once-a-day background law-pack check (kill switch: LAW_PACK_BACKGROUND=false)

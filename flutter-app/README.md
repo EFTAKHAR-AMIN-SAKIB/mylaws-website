@@ -4,7 +4,7 @@ MyLaws (`আমার অধিকার ও আইন`) is a citizen-first lega
 
 - **Website:** [www.mylaws.app](https://www.mylaws.app)
 - **Version:** `1.2.4+8`
-- **Stack:** Flutter 3.27+, Dart 3.6+, Riverpod, GoRouter, LiteRT-LM (`flutter_edge_ai_litertlm`)
+- **Stack:** Flutter 3.27+, Dart 3.6+, Riverpod, GoRouter
 - **Targets:** Android 8.0+ (API 26+, target API 36) and Flutter Web
 
 ---

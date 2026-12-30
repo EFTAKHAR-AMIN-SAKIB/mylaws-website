@@ -124,7 +124,7 @@ Full details live on [`/privacy`](https://www.mylaws.app/privacy) (`src/app/priv
 Located in [`flutter-app/`](./flutter-app/):
 
 - **Offline-First Engine**: Bundles all **1,736 provisions across 115 Acts** plus a verified offline Q&A bank, running fully offline without sign-in or internet.
-- **Optional On-Device AI**: Preview builds support optional local download of Gemma 4 E2B (LiteRT-LM, SHA-256 verified, Wi-Fi default) for offline synthesis.
+- **Offline answers**: written and checked in advance, shown exactly as stored. The app ships no on-device AI model.
 - **Draft Studio & A4 PDF**: **13 standardized templates** (including board certificate, birth registration, and NID correction drafts) rendered locally to multi-page A4 PDF with embedded Bengali fonts.
 - **Low-RAM Ready**: Optimized for entry-level Android devices (Android 8.0+ / API 26+).
 

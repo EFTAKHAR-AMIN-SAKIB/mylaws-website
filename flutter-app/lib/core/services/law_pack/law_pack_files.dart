@@ -75,6 +75,18 @@ class LawPackFiles {
     return _bundle.loadString(assetPath);
   }
 
+  /// [assetPath] read by [parse]: the active pack's copy, or the bundled asset when the pack has none this app
+  /// can read (packs made before the file existed, or a later layout).
+  Future<T> loadParsed<T>(String assetPath, T Function(String text) parse) async {
+    try {
+      return parse(await loadString(assetPath));
+    } catch (e) {
+      if (_active == null) rethrow;
+      AppLogger.w('Law pack: $assetPath not usable, using the bundled copy ($e)');
+      return parse(await _bundle.loadString(assetPath));
+    }
+  }
+
   /// Meaning rules from the active pack; null = the generated constant (meaning_rules.g.dart).
   Future<String?> loadMeaningRules() async {
     await ensureReady();

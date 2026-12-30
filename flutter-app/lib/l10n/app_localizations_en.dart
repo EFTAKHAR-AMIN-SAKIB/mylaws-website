@@ -556,7 +556,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsOfflineLink => 'Offline & updates';
 
   @override
-  String get settingsOfflineLinkBody => 'Law data updates and the on-phone AI';
+  String get settingsOfflineLinkBody =>
+      'Law data updates and answers kept on your phone';
 
   @override
   String get settingsPrivacy => 'Privacy and data';

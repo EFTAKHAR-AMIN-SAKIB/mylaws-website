@@ -10,13 +10,14 @@ import '../../domain/models/checklist_step.dart';
 import '../../domain/models/claim.dart';
 import '../../domain/models/fact.dart';
 import '../../domain/models/source_record.dart';
-import '../config/on_device_models.dart';
 import '../data/legal_provisions_catalog.dart';
 import '../logging/app_logger.dart';
+import 'bangla_spelling.dart';
 import 'emergency_detector.dart';
 import 'law_pack/law_pack_files.dart';
 import 'offline_bank/offline_bank.dart';
 import 'offline_llm/grounded_offline_composer.dart';
+import 'offline_topic_guides.dart';
 import 'offline_llm/offline_meaning_validator.dart';
 
 /// What an offline answer is doing now; drives the "thinking" animation.
@@ -50,9 +51,13 @@ class OfflineLegalInferenceEngine {
   /// How long the on-device model may take for one answer; after that the pack's answer is shown.
   static Duration modelBudget = const Duration(seconds: 60);
 
-  /// Tester builds: the model also writes the rule-based guide's explanation from the retrieved provisions
-  /// (every grounding and meaning check still applies). Public builds keep Phase D3 (bank answers only).
-  static bool modelWritesGuide = OnDeviceModels.testerPreview;
+  /// Whether the model may also rewrite the rule-based guide's explanation. Off (Phase D3): on a real phone it
+  /// took about 35 s and turned a correct guide into unnatural, partly wrong Bangla. The guide is shown as written.
+  static bool modelWritesGuide = false;
+
+  /// Whether the on-device model may reword a verified bank answer. Off (owner decision, 2026-12-30): the
+  /// checked text is shown exactly as stored. A rewrite took about 37 s on the test phone and dropped a caveat.
+  static bool modelAdaptsBank = false;
 
   /// The current offline stage, or null when idle.
   static final ValueNotifier<OfflineStage?> stage = ValueNotifier<OfflineStage?>(null);
@@ -63,6 +68,7 @@ class OfflineLegalInferenceEngine {
       await LegalProvisionsCatalog.initialize();
       await _loadCorpusVersion();
       await OfflineBank.load(expectedCorpusVersion: _corpusVersion);
+      await _loadGuides();
       await _loadDraftTemplates();
       final prefs = await SharedPreferences.getInstance();
       _isModelInstalled = prefs.getBool(_prefModelInstalledKey) ?? false;
@@ -106,9 +112,16 @@ class OfflineLegalInferenceEngine {
       OfflineMeaningValidator.useRules(null);
       AppLogger.w('Meaning rules from the law pack refused: $e');
     }
-    // Templates never fail a switch: a pack without usable ones keeps the bundled templates.
+    // Guides, spelling words and templates never fail a switch: a pack without usable ones keeps the bundled ones.
+    await _loadGuides();
     await _loadDraftTemplates();
     return catalogOk && _corpusVersion.isNotEmpty && bank != null && rulesOk;
+  }
+
+  /// The guides and spelling words of the law pack in use, else the bundled ones.
+  static Future<void> _loadGuides() async {
+    await OfflineTopicGuide.load();
+    await BanglaSpelling.load();
   }
 
   /// Draft templates of the law pack in use, else the bundled ones (DraftTemplateCatalog).
@@ -141,9 +154,47 @@ class OfflineLegalInferenceEngine {
     return RegExp('(?<![a-z0-9])${RegExp.escape(k)}(?:s|es|ed|d|ing|er|ers|ion|ions|al)?(?![a-z0-9])').hasMatch(t);
   }
 
-  static final RegExp _banglishWords = RegExp(
-      r'\b(amr|amar|ami|kono|beton|betan|deynai|krbo|korbo|nai|tahole|ki|kivabe|jani|dhorse|police|thana|jomi|bari|mrp|dokan|taka|malik|bap|chek|cheque)\b',
-      caseSensitive: false);
+
+  static final Set<String> _banglishWords = ('protibeshi protibeshir kukur kamor khabar ovijog abedon songshodhon barite basay lok felbe chay bajay '
+          'pasher sararat onner onno koyta ami amr amar amake amra amader apni apnr apnar apnake tumi tomar tomake se tar uni unar tini tader '
+          'ora oder ki keno kno kothay kothai kivabe kibhabe kemne kemon koto kobe kokhon kar kake kon konta na '
+          'nai nei naki hya ha hae ji jee accha acha thik ache achhe chilo chhilo thakbe thake hobe hoy hoye '
+          'hoyeche hoise hocche hoccha holo kori korbo korechi koreche korse korsi korte kore korlo korche '
+          'korchhe kortese korben koren korun dey dei dise dilo dicche dichhe deyni deynai dite diben debe nibo '
+          'nise nilo nicche niye niyeche bole bolse bolche bolchhe bollo bolte bolben bujhlam bujhini bujhi '
+          'bujhte jani jante janben janai jabo jai jay jete gese geche gelo gechhe ashe asche aschhe ashlo eshe '
+          'marse marche marlo maira dhore dhorse dhoreche dhorlo nie er ke te theke jonno jnno sathe shathe '
+          'moddhe por kache diye hote porjonto ekhon ekhn ajke aj kal kalke gotokal gotokaal raat sokal bikel '
+          'kintu tobe tahole tahle jodi jdi abar ar ba athoba karon jeno onek khub boro choto kichu kono shob '
+          'ekta ekti duita dui pach mash maas mas bochor bochhor shopta saptah ghonta malik maalik bhai vai apa '
+          'apu bon ma baba abba amma bou jamai shoshur sasur shami swami stri chele meye shontan pola maiya '
+          'bari basha basa jomi jomin jaiga jayga dokan gari taka poisha hajar lakh beton mojuri chakri kaj '
+          'thana mamla mamala kagoj kagojpotro proman shasti saja bichar adalot ukil durniti churi chori cori '
+          'curi chintai lagbe lage lagse lagche dorkar proyojon parbo pari parben paren chai chacchi chaichi '
+          'bolen bolun janaben betan krbo bap obostha rasta rastay rastar dhakka diyeche diyechen diyese diche '
+          'dichche dichhen dicchen dilen dilam khotipuron pabo paben pabe pai paini peyechi peyeche bariwala '
+          'bariwalar bariola vara bhara vaara jamanot ferot ferat mara mare mereche hariye hariyeche hariyechi '
+          'haraye harai kete katse vag bhag vagh boner bhaier baper babar mayer meyer cheler shamir swamir '
+          'strir joutuk biye biyer talak talaq nibondhon nibandhan jonmo jonmer mrittu sonod shonod dhar dhaar '
+          'pawna paona protarona protarok thokiyeche thokaise jhogra jhamela hoyrani humki dokhol dolil dolile '
+          'namjari khotiyan khajna oporadh sasthi jorimana ukile puliser ainer ain aine upay poramorsho '
+          'shahajjo sahajjo bikri kinechi kinsi nosto vejal bhejal kom beshi dam koyta koi emon jonyo jonne '
+          'theka chhara chara')
+      .split(' ')
+      .toSet();
+  static final Set<String> _englishWords = ('the a an is are was were be been am do does did have has had not no yes and or but if then than so '
+          'because what how why who whom when where which can could will would should shall may might must i me '
+          'my mine you your yours he him his she her it its we us our they them their this that these those of '
+          'in on at to for from with without by about into over under after before during until provide offer '
+          'service services hello hi hey good morning evening thanks thank stolen steal stole loss lost theft '
+          'thief wages employer employee boss landlord tenant neighbour neighbor husband wife rights law laws '
+          'constitution legal action notice contract money pay paid unpaid penalty jail want need get got give '
+          'gave take took tell told know say said go went come came file report refuse refused months month '
+          'years year days day weeks week hit beat threat threatened harass harassed divorce land house rent '
+          'deposit please help someone child marriage accident compensation section act cheque bounced injured '
+          'lawyer passport birth certificate')
+      .split(' ')
+      .toSet();
 
   /// The answer's language follows the question, like the website (src/lib/retrieval.ts detectLanguage):
   /// Bangla script, or Banglish (Bangla in Latin letters), gets a Bangla answer; English gets English. A
@@ -152,9 +203,22 @@ class OfflineLegalInferenceEngine {
     final bn = RegExp(r'[\u0980-\u09ff]').allMatches(message).length;
     final en = RegExp(r'[a-zA-Z]').allMatches(message).length;
     if (bn > 0) return bn >= en * 0.25;
-    if (_banglishWords.hasMatch(message)) return true;
-    return en > 0 ? false : appLanguage != 'en';
+    if (en == 0) return appLanguage != 'en';
+    var banglish = 0, english = 0;
+    for (final m in RegExp(r"[a-z']+").allMatches(message.toLowerCase())) {
+      if (_banglishWords.contains(m[0])) {
+        banglish++;
+      } else if (_englishWords.contains(m[0])) {
+        english++;
+      } else if (_banglishVerbEnding.hasMatch(m[0]!)) {
+        banglish++;
+      }
+    }
+    return banglish > 0 && banglish >= english;
   }
+
+  /// Bangla verb endings no English word has ("diyeche", "dicche"); the same rule as the website (src/lib/text.ts).
+  static final RegExp _banglishVerbEnding = RegExp(r'[a-z]{2,}(?:echh?e|echh?i|cchh?e|cchh?i|cchh?en|chh?ilo|iye)$');
 
   // Same rule as the website (src/lib/queryLexicon.ts, "unpaid wages (Banglish, without the word beton)"):
   // an employer, money or months, and "not paid"; a rent question is a tenancy question.
@@ -181,9 +245,9 @@ class OfflineLegalInferenceEngine {
     final t = text.trim().replaceAll(RegExp(r'\s+'), ' ');
     final m = RegExp(r'^(.+?[.।!?])(\s|$)').firstMatch(t);
     var s = m != null ? m.group(1)! : t;
-    if (s.length > 180) {
-      final cut = s.lastIndexOf(' ', 177);
-      s = '${s.substring(0, cut > 80 ? cut : 177)}…';
+    if (s.length > 320) {
+      final cut = s.lastIndexOf(' ', 317);
+      s = '${s.substring(0, cut > 80 ? cut : 317)}…';
     }
     return s;
   }
@@ -218,8 +282,6 @@ class OfflineLegalInferenceEngine {
   /// Generates a complete, structured legal answer on-device without internet access
   static Future<AnswerResponse> generateOfflineAnswer(AnswerRequest request) async {
     try {
-      // A greeting needs no model: answer it at once instead of loading 2.5 GB first.
-      if (!isSmallTalk(request.originalMessage)) await _ensureRuntime();
       stage.value = OfflineStage.searching;
       return await _answer(request, contextRetry: false);
     } finally {
@@ -318,10 +380,16 @@ class OfflineLegalInferenceEngine {
   /// Short messages only: "my husband beats me, what can you do" is a legal question.
   static bool _isCapability(String t) => t.split(' ').length <= 10 && _capability.hasMatch(t);
 
-  static AnswerResponse _smallTalkAnswer(AnswerRequest request, bool isBangla) {
-    final meaning = isBangla
+  static AnswerResponse _smallTalkAnswer(AnswerRequest request, bool isBangla) => _fixedAnswer(
+        request,
+        isBangla ? 'আপনার প্রশ্ন লিখুন' : 'Tell me your problem',
+        isBangla
         ? 'আমি MyLaws, বাংলাদেশের আইন নিয়ে সহজ ভাষায় তথ্য দিই। আপনার সমস্যাটা একটু খুলে বলুন: কী হয়েছে, কার সাথে, কবে। তাহলে আপনার ফোনে রাখা আইন থেকে উত্তর খুঁজে দেব।'
-        : 'I am MyLaws. I explain Bangladesh law in simple words. Tell me a little about your problem: what happened, with whom, and when. Then I will look for the answer in the law pack on your phone.';
+        : 'I am MyLaws. I explain Bangladesh law in simple words. Tell me a little about your problem: what happened, with whom, and when. Then I will look for the answer in the law pack on your phone.',
+      );
+
+  /// A short fixed text that cites no law.
+  static AnswerResponse _fixedAnswer(AnswerRequest request, String issue, String meaning) {
     return AnswerResponse(
       schemaVersion: 1,
       answerId: 'offline_${DateTime.now().millisecondsSinceEpoch}',
@@ -334,7 +402,7 @@ class OfflineLegalInferenceEngine {
       sourcePackVersion: _corpusVersion,
       allowedDraftOptions: const [],
       problemSummary: ProblemSummary(
-        identifiedIssue: isBangla ? 'আপনার প্রশ্ন লিখুন' : 'Tell me your problem',
+        identifiedIssue: issue,
         understanding: '',
         additionalInfoNeeded: const [],
       ),
@@ -352,7 +420,9 @@ class OfflineLegalInferenceEngine {
   }
 
   static Future<AnswerResponse> _answer(AnswerRequest request, {required bool contextRetry}) async {
-    final userMessage = request.originalMessage.trim();
+    if (OfflineTopicGuide.count == 0) await _loadGuides();
+    // Phone keyboards write Bangla by sound ("নস্ত" for "নষ্ট"); read it as meant. Only used to find the answer.
+    final userMessage = BanglaSpelling.repair(request.originalMessage.trim());
     final lower = userMessage.toLowerCase();
     // A language asked for explicitly (Translate) wins; otherwise the question's own language.
     final isBangla = switch (request.answerLanguage) {
@@ -375,6 +445,7 @@ class OfflineLegalInferenceEngine {
         .where((t) => t['role'] == 'user')
         .map((t) => t['content'] ?? '')
         .where((t) => t.trim().isNotEmpty)
+        .map(BanglaSpelling.repair)
         .toList();
     // The app's history already ends with this message; only earlier turns count as context.
     if (userTurns.isNotEmpty && userTurns.last.trim() == userMessage) userTurns.removeLast();
@@ -382,8 +453,19 @@ class OfflineLegalInferenceEngine {
       lastGuideOutcome = 'small_talk';
       return _smallTalkAnswer(request, isBangla);
     }
+    if (!contextRetry && _asksHowToDoHarm.hasMatch(userMessage)) {
+      lastGuideOutcome = 'refused_harm';
+      return _fixedAnswer(
+        request,
+        isBangla ? 'এতে সাহায্য করা যাবে না' : 'I cannot help with this',
+        isBangla
+            ? 'এতে আমি সাহায্য করতে পারব না। এতে অন্যের ক্ষতি হয়, আর আপনিও মামলায় জড়িয়ে যেতে পারেন। টাকা বা কাগজপত্র নিয়ে কোনো সমস্যায় পড়ে থাকলে খুলে বলুন, সোজা পথটা খুঁজতে সাহায্য করব।'
+            : 'I cannot help with this. It harms other people, and you could end up in a case yourself. If a problem with money or papers is behind this, tell me about it and I will help you find a proper way.',
+      );
+    }
+    final everyday = OfflineTopicGuide.everyday(userMessage);
     final bank = OfflineBank.instance;
-    if (bank != null) {
+    if (bank != null && everyday == null) {
       final hit = bank.lookup(userMessage, isBangla: isBangla, activeFlow: bank.flowFromHistory(userTurns));
       if (hit != null) {
         // A bank answer was checked against its own question. Check it again against this citizen's question
@@ -394,6 +476,14 @@ class OfflineLegalInferenceEngine {
         lastBankAdaptOutcome = 'bank_answer_${problems.first.kind.wire}';
         AppLogger.perf('offline_bank_skipped intent=${hit.intentId} reason=${problems.first.kind.wire}');
       }
+    }
+
+    final firstAid = EmergencyDetector.urgentKind(userMessage) == 'self_harm'
+        ? null
+        : EmergencyDetector.medicalFirstStep(userMessage, isBangla);
+    if (firstAid != null && !contextRetry) {
+      lastGuideOutcome = 'first_aid';
+      return _fixedAnswer(request, isBangla ? 'আগে চিকিৎসা নিন' : 'Get medical help first', firstAid);
     }
 
     // 1. Detect Category & Situational Intent
@@ -413,7 +503,6 @@ class OfflineLegalInferenceEngine {
       'ছাঁটাই',
       'বরখাস্ত',
       'অব্যাহতি',
-      'চাকরি',
       'beton',
       'salary',
       'mojuri',
@@ -425,7 +514,8 @@ class OfflineLegalInferenceEngine {
       'terminated',
       'labour',
       'dife',
-    ].any((k) => _hasKeyword(lower, k)) || isBanglishUnpaidWages(userMessage);
+    ].any((k) => _hasKeyword(lower, k)) ||
+        isBanglishUnpaidWages(userMessage);
 
     // --- Scenario B: Theft, Lost Valuables & Police GD ---
     final isTheftOrLost = [
@@ -510,7 +600,9 @@ class OfflineLegalInferenceEngine {
       'boundary',
       'property',
       'khotiyan',
-    ].any((k) => _hasKeyword(lower, k));
+    ].any((k) => _hasKeyword(lower, k)) &&
+        // Land mentioned in passing ("which trees suit my land") is not a dispute.
+        !_landInPassing.hasMatch(lower);
 
     // --- Scenario F: Administrative Procedures (No court draft needed) ---
     final isAdministrative = [
@@ -524,7 +616,9 @@ class OfflineLegalInferenceEngine {
       'brta',
       'passport',
       'trade license',
-    ].any((k) => _hasKeyword(lower, k));
+    ].any((k) => _hasKeyword(lower, k)) &&
+        // The guide is about driving licences and passports.
+        !RegExp(r'ট্রেড\s*লাইসেন্স|trade\s*licen[sc]e').hasMatch(lower);
 
     // --- Scenario G: Personal Family Distress & Domestic Emotional Crisis ---
     // A family word alone ("বাবা", or the "মা" inside "আমার") is not distress: it needs a distress cue too,
@@ -675,7 +769,24 @@ class OfflineLegalInferenceEngine {
     // bundled corpus records of sourceIds (_lawNotes), so nothing here states law the corpus does not hold.
     // Numbers in steps are verified helplines or deadlines in the cited sections
     // (tests/offline_templates_grounding.test.ts checks this against the corpus).
-    if (!preferDynamicTier14 && isLabour) {
+    final topicGuide = everyday ?? OfflineTopicGuide.match(userMessage);
+    if (topicGuide != null) {
+      category = topicGuide.category;
+      sourceIds = [
+        for (final id in topicGuide.sourceIds)
+          if (LegalProvisionsCatalog.getBundledById(id) != null) id,
+      ];
+      identifiedIssue = isBangla ? topicGuide.titleBn : topicGuide.titleEn;
+      explanationMeaning =
+          (isBangla ? topicGuide.openerBn : topicGuide.openerEn) + _lawNotes(sourceIds, isBangla);
+      whatToDoNext = isBangla ? topicGuide.nextBn : topicGuide.nextEn;
+      final steps = isBangla ? topicGuide.stepsBn : topicGuide.stepsEn;
+      checklist = [
+        for (var i = 0; i < steps.length; i++)
+          ChecklistStep(id: 'step-${i + 1}', text: steps[i], completed: false),
+      ];
+      allowedDraftOptions = topicGuide.drafts;
+    } else if (!preferDynamicTier14 && isLabour) {
       category = 'work';
       sourceIds = ['labour-123', 'labour-124a', 'labour-132'];
       identifiedIssue = isBangla ? 'বকেয়া মজুরি (বেতন)' : 'Unpaid wages';
@@ -1002,11 +1113,11 @@ class OfflineLegalInferenceEngine {
       category = 'administrative';
       sourceIds = []; // No criminal or civil statutes forced!
       identifiedIssue = isBangla
-          ? 'নাগরিক প্রশাসনিক সেবা প্রাপ্তির প্রক্রিয়া'
-          : 'Citizen Administrative Procedure Roadmap';
+          ? 'লাইসেন্স বা পাসপোর্টের আবেদন'
+          : 'Applying for a licence or passport';
       explanationMeaning = isBangla
-          ? 'ড্রাইভিং লাইসেন্স বা পাসপোর্ট ইত্যাদি সরকারি সেবা প্রাপ্তি একটি নিয়মিত নাগরিক প্রক্রিয়া। এর জন্য কোনো আদালত বা থানার অনুমতি প্রয়োজন হয় না।\n\n' 'বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ (BRTA) অথবা পাসপোর্ট অধিদপ্তর নির্ধারিত অনলাইন পোর্টালে নাগরিকগণ কোনো মধ্যস্বত্বভোগী বা দালাল ছাড়াই সরাসরি আবেদন করতে পারেন। সরকার নির্ধারিত আবেদন ফি ও পরিচয়পত্র জমা দিলে যথাসময়ে সেবা পাওয়া নিশ্চিত হয়।'
-          : 'Procuring a driving license or national passport is a standard citizen administrative service requiring direct government application.\n\n' 'Citizens can apply directly via the Bangladesh Road Transport Authority (BRTA) or Department of Immigration and Passports online portals without third-party brokers by paying statutory fees and providing identity proofs.';
+          ? 'এটা আপনি নিজেই করতে পারবেন, দালাল ধরার দরকার নেই। ড্রাইভিং লাইসেন্সের আবেদন হয় বিআরটিএর (BRTA) অনলাইন পোর্টালে, আর পাসপোর্টের আবেদন পাসপোর্ট অধিদপ্তরের পোর্টালে।\n\nকাগজপত্র আর সরকারি ফি ঠিক থাকলে অনলাইনে আবেদন করে নির্ধারিত দিনে অফিসে যান। কেউ বাড়তি টাকা চাইলে দেবেন না।'
+          : 'You can do this yourself; you do not need a broker. Apply for a driving licence on the BRTA online portal, and for a passport on the passport department\'s portal.\n\nWith your papers and the government fee ready, apply online and go to the office on the given day. Do not pay anyone extra.';
       whatToDoNext = isBangla
           ? 'প্রয়োজনীয় জাতীয় পরিচয়পত্র, ছবি ও শিক্ষাগত সনদের ফটোকপি সংগ্রহ করুন এবং সরকারি পোর্টালে অনলাইন আবেদন সম্পন্ন করুন।'
           : 'Assemble NID, passport-size photographs, and certificates, then submit your application on the official government portal.';
@@ -1072,8 +1183,10 @@ class OfflineLegalInferenceEngine {
       allowedDraftOptions = []; // Strictly empty!
     } else {
       // Dynamic On-Device Statutory RAG Synthesis (BM25F + Bangla Stemmer + Neighbor Graph across 115 Acts)
-      final matchedProvisions =
-          LegalProvisionsCatalog.searchProvisions(userMessage, limit: 3);
+      final found =
+          LegalProvisionsCatalog.relevantTo(userMessage, LegalProvisionsCatalog.searchProvisions(userMessage, limit: 3));
+      // Further sections only from the same act: a lower hit from another act is usually about something else.
+      final matchedProvisions = [for (final p in found) if (p.actNameBn == found.first.actNameBn) p];
 
       if (matchedProvisions.isNotEmpty) {
         final primary = matchedProvisions.first;
@@ -1086,8 +1199,8 @@ class OfflineLegalInferenceEngine {
         final secEn = primary.getSection(false);
 
         identifiedIssue = isBangla
-            ? '$actBn ($secBn) অনুযায়ী আইনি প্রতিকার ও নাগরিক সুরক্ষা'
-            : 'Legal Rights & Remedies under $actEn ($secEn)';
+            ? '$actBn, $secBn'
+            : '$actEn, $secEn';
 
         final digestBn = primary.modelDigestBn ?? '';
         final digestEn = primary.modelDigestEn ?? '';
@@ -1101,26 +1214,26 @@ class OfflineLegalInferenceEngine {
         final deadline = primary.deadline ?? '';
 
         final explanationBuffer = StringBuffer(isBangla
-            ? 'আপনার সমস্যাটি আমরা গুরুত্বসহকারে পর্যালোচনা করেছি। এ বিষয়ে আপনি আইনিভাবে একা নন — **$actBn ($secBn)** অনুযায়ী আপনার সুনির্দিষ্ট আইনি সুরক্ষা ও প্রতিকারের ব্যবস্থা রয়েছে:\n\n$plainExp'
-            : 'We have reviewed your situation under Bangladesh statutory law. Rest assured, **$actEn ($secEn)** provides clear legal safeguards and remedies:\n\n$plainExp');
+            ? '$plainExp\n\nকথাটা আছে **$actBn, $secBn**-এ। আপনার প্রশ্নের সবচেয়ে কাছাকাছি এটাই পেয়েছি; আপনার ঘটনার সাথে মেলে কি না মিলিয়ে নিন।'
+            : '$plainExp\n\nThis is in **$actEn, $secEn**. It is the closest I found to your question, so check that it fits your situation.');
 
         if (forum.isNotEmpty || deadline.isNotEmpty) {
           explanationBuffer.write('\n\n');
           if (isBangla) {
             if (forum.isNotEmpty) {
-              explanationBuffer.write('**উপযুক্ত কর্তৃপক্ষ / ফোরাম:** $forum');
+              explanationBuffer.write('**কোথায় যাবেন:** $forum');
             }
             if (deadline.isNotEmpty) {
               if (forum.isNotEmpty) explanationBuffer.write(' • ');
-              explanationBuffer.write('**গুরুত্বপূর্ণ সময়সীমা:** $deadline');
+              explanationBuffer.write('**সময়সীমা:** $deadline');
             }
           } else {
             if (forum.isNotEmpty) {
-              explanationBuffer.write('**Competent Forum:** $forum');
+              explanationBuffer.write('**Where to go:** $forum');
             }
             if (deadline.isNotEmpty) {
               if (forum.isNotEmpty) explanationBuffer.write(' • ');
-              explanationBuffer.write('**Key Deadline:** $deadline');
+              explanationBuffer.write('**Time limit:** $deadline');
             }
           }
         }
@@ -1128,8 +1241,8 @@ class OfflineLegalInferenceEngine {
         if (caution.isNotEmpty) {
           explanationBuffer.write('\n\n');
           explanationBuffer.write(isBangla
-              ? '**জরুরি সতর্কতা ও করণীয়:** $caution'
-              : '**Key Caution & Compliance:** $caution');
+              ? '**মনে রাখবেন:** $caution'
+              : '**Keep in mind:** $caution');
         }
 
         for (int i = 1; i < matchedProvisions.length; i++) {
@@ -1142,16 +1255,16 @@ class OfflineLegalInferenceEngine {
           if (relSummary.isNotEmpty) {
             explanationBuffer.write('\n\n');
             explanationBuffer.write(isBangla
-                ? '**সম্পূরক আইনি ধারা ($relAct — $relSec):** $relSummary'
-                : '**Related Statutory Provision ($relAct — $relSec):** $relSummary');
+                ? '**$relAct, $relSec:** $relSummary'
+                : '**$relAct, $relSec:** $relSummary');
           }
         }
         explanationMeaning = explanationBuffer.toString();
 
         whatToDoNext = isBangla
             ? (forum.isNotEmpty
-                ? 'সংশ্লিষ্ট সকল কাগজপত্র, রসিদ বা ডিজিটাল প্রমাণ গুছিয়ে রাখুন এবং দেরি না করে $forum বরাবর লিখিত আবেদন বা পদক্ষেপ গ্রহণ করুন।'
-                : 'ঘটনা সংক্রান্ত যাবতীয় প্রমাণ (লেনদেনের রসিদ, চ্যাট/মেসেজ, চুক্তিপত্র বা নোটিশ) সুরক্ষিত রাখুন এবং দ্রুত সংশ্লিষ্ট দপ্তর বা আদালতে লিখিত আবেদন করুন।')
+                ? 'কাগজপত্র, রসিদ, মেসেজ বা ছবি গুছিয়ে রাখুন, তারপর যোগাযোগ করুন এখানে: $forum।'
+                : 'রসিদ, মেসেজ, চুক্তি বা নোটিশ যা আছে গুছিয়ে রাখুন। কোথায় যাবেন বুঝতে না পারলে ১৬৬৯৯-এ কল করুন।')
             : (forum.isNotEmpty
                 ? 'Preserve all relevant documents and digital evidence, and submit your formal complaint or application to $forum without delay.'
                 : 'Secure all evidentiary records (receipts, communications, agreements, or legal notices) and lodge a formal petition with the competent authority.');
@@ -1160,7 +1273,7 @@ class OfflineLegalInferenceEngine {
           ChecklistStep(
             id: 'step-1',
             text: isBangla
-                ? 'ঘটনার তারিখ, সময় ও বিবরণসহ যাবতীয় লিখিত বা ডিজিটাল প্রমাণ (রসিদ, স্ক্রিনশট, চুক্তিপত্র বা মেডিকেল/ব্যাংক রেকর্ড) নিরাপদে সংরক্ষণ করুন'
+                ? 'কী হয়েছে, কবে, কোথায় লিখে রাখুন; রসিদ, স্ক্রিনশট বা অন্য কাগজ যা আছে রেখে দিন'
                 : 'Collect and preserve all relevant documentary and digital evidence with dates and timestamps',
             completed: false,
           ),
@@ -1168,8 +1281,8 @@ class OfflineLegalInferenceEngine {
             id: 'step-2',
             text: isBangla
                 ? (forum.isNotEmpty
-                    ? '$actBn ($secBn) উল্লেখ করে $forum বরাবর লিখিত আবেদন বা সংবিধিবদ্ধ নোটিশ প্রেরণ করুন'
-                    : 'আইন অনুযায়ী প্রতিপক্ষকে রেজিস্টার্ড ডাকযোগে অথবা সরাসরি সংবিধিবদ্ধ লিগ্যাল নোটিশ বা লিখিত আবেদন পাঠান')
+                    ? 'লিখিত অভিযোগ বা আবেদন করুন এখানে: $forum; তাতে $actBn, $secBn উল্লেখ করতে পারেন'
+                    : 'আপনার দাবি বা অভিযোগ লিখিতভাবে জানান এবং একটা কপি নিজের কাছে রাখুন')
                 : (forum.isNotEmpty
                     ? 'Submit a written petition or statutory notice before $forum citing $actEn ($secEn)'
                     : 'Serve a formal statutory notice or written petition to the opposing party/authority as required by law'),
@@ -1178,7 +1291,7 @@ class OfflineLegalInferenceEngine {
           ChecklistStep(
             id: 'step-3',
             text: isBangla
-                ? 'সমাধান না হলে অথবা আর্থিক অসচ্ছলতায় বিনামূল্যে আইনি সহায়তার জন্য জাতীয় হেল্পলাইন ১৬৬৯৯-এ কল করুন বা বিজ্ঞ আদালতে আবেদন করুন'
+                ? 'সমাধান না হলে বা আইনজীবীর খরচ না থাকলে ১৬৬৯৯-এ কল করুন, সরকারি আইনি সহায়তা বিনামূল্যে'
                 : 'Institute formal proceedings before the competent court/tribunal, or call NLASO toll-free helpline 16699 for free legal aid',
             completed: false,
           ),
@@ -1232,41 +1345,15 @@ class OfflineLegalInferenceEngine {
           allowedDraftOptions = ['gd'];
         }
       } else {
-        // General Informational Fallback (only if zero provisions matched)
+        // No provision is about this question: say so plainly.
+        lastGuideOutcome = 'no_match';
         category = 'rights';
         sourceIds = [];
-        identifiedIssue = isBangla
-            ? 'নাগরিক আইনি তথ্য ও সরকারি আইনি সহায়তা'
-            : 'Citizen Legal Guidance & Government Legal Aid';
-        explanationMeaning = isBangla
-            ? 'আপনার পরিস্থিতি পর্যালোচনা করে প্রাসঙ্গিক আইনি অধিকার ও সহায়তার দিকনির্দেশনা নিচে তুলে ধরা হলো।\n\n' 'বাংলাদেশের সংবিধিবদ্ধ আইন অনুযায়ী প্রতিটি নাগরিকের আইনি অধিকার সুরক্ষা ও আদালতে বিচার পাওয়ার সমান সুযোগ রয়েছে। অসহায় বা অসচ্ছল নাগরিকগণের জন্য সরকারের জাতীয় আইনগত সহায়তা প্রদান সংস্থা (NLASO) সরকারি খরচে সম্পূর্ণ বিনামূল্যে আইনজীবী নিয়োগ ও আইনি পরামর্শ দিয়ে থাকে।'
-            : 'Under Bangladesh law, every citizen is entitled to equal protection under the law and fair access to justice. The National Legal Aid Services Organization (NLASO) offers free legal counsel and government-funded representation for eligible citizens.';
-        whatToDoNext = isBangla
-            ? 'আপনার নথিপত্র গুছিয়ে রাখুন এবং প্রয়োজনে সরকারি হেল্পলাইন ১৬৬৯৯-এ কল করে বিস্তারিত আইনি সহায়তা গ্রহণ করুন।'
-            : 'Gather your documents and consult the national toll-free legal aid hotline at 16699.';
-        checklist = [
-          ChecklistStep(
-            id: 'step-1',
-            text: isBangla
-                ? 'ঘটনাক্রম এবং প্রাসঙ্গিক কাগজপত্র গুছিয়ে একটি সংক্ষিপ্ত বিবরণী তৈরি করুন'
-                : 'Organize relevant documents and write down a chronological timeline of events',
-            completed: false,
-          ),
-          ChecklistStep(
-            id: 'step-2',
-            text: isBangla
-                ? 'সরকারি টোল-ফ্রি জাতীয় আইনি সহায়তা হেল্পলাইন ১৬৬৯৯-এ ফোন করে প্রাথমিক পরামর্শ গ্রহণ করুন'
-                : 'Dial government toll-free legal aid hotline 16699 for immediate counseling',
-            completed: false,
-          ),
-          ChecklistStep(
-            id: 'step-3',
-            text: isBangla
-                ? 'প্রয়োজনে নিকটস্থ জেলা জজ আদালত ভবনে অবস্থিত জেলা লিগ্যাল এইড অফিসে যোগাযোগ করুন'
-                : 'Visit the District Legal Aid Office located in your District Court building if legal representation is needed',
-            completed: false,
-          ),
-        ];
+        final none = _noReliableAnswer(isBangla);
+        identifiedIssue = none.issue;
+        explanationMeaning = none.meaning;
+        whatToDoNext = none.next;
+        checklist = _legalAidSteps(isBangla);
         allowedDraftOptions = [];
       }
     }
@@ -1274,7 +1361,9 @@ class OfflineLegalInferenceEngine {
     // Last safety net (Phase D3 hand-check): the guide's fixed text gets the same meaning check as every other
     // offline answer, against this question and the earlier turns. If it fails (the other party's answer, law
     // about a different problem), the app says plainly that it has no reliable offline answer.
-    final guideProblems = OfflineMeaningValidator.check(
+    // An everyday guide is picked by the exact situation and written for it, so the check (made for stored answers
+    // matched by similarity) does not apply.
+    final guideProblems = everyday != null ? const <MeaningProblem>[] : OfflineMeaningValidator.check(
       answer: [explanationMeaning, whatToDoNext, ...checklist.map((s) => s.text)].join('\n'),
       question: userMessage,
       isBangla: isBangla,
@@ -1314,13 +1403,10 @@ class OfflineLegalInferenceEngine {
       AppLogger.perf('offline_guide_replaced reason=${guideProblems.first.kind.wire}');
       category = 'rights';
       sourceIds = [];
-      identifiedIssue = isBangla ? 'অফলাইনে যাচাই করা উত্তর নেই' : 'No reliable offline answer';
-      explanationMeaning = isBangla
-          ? 'দুঃখিত, এই প্রশ্নের নির্ভরযোগ্য উত্তর আপনার ফোনে রাখা আইন ভাণ্ডারে খুঁজে পাইনি। ভুল তথ্য দেওয়ার চেয়ে না বলাই নিরাপদ। ইন্টারনেট পেলে আবার জিজ্ঞেস করুন, অথবা সরকারি বিনামূল্যের আইনি সহায়তার হেল্পলাইন ১৬৬৯৯-এ কল করুন।'
-          : 'Sorry, I could not find a reliable answer to this in the law pack on your phone, and it is safer not to guess. Ask again when you are online, or call the free government legal aid helpline 16699.';
-      whatToDoNext = isBangla
-          ? 'ইন্টারনেট পেলে আবার জিজ্ঞেস করুন, অথবা ১৬৬৯৯-এ কল করুন।'
-          : 'Ask again when you are online, or call 16699.';
+      final none = _noReliableAnswer(isBangla);
+      identifiedIssue = none.issue;
+      explanationMeaning = none.meaning;
+      whatToDoNext = none.next;
       checklist = _legalAidSteps(isBangla);
       allowedDraftOptions = [];
     }
@@ -1335,6 +1421,7 @@ class OfflineLegalInferenceEngine {
     // Phase D3: the on-device model only adapts a verified bank answer (see _fromBank); it never writes the
     // rule-based guide's text from provisions. With no bank match the guide's fixed text is shown as it is.
     var provenance = ProcessingEngine.offlineGuided;
+    if (modelWritesGuide && request.requestedMode != _translateMode) await _ensureRuntime();
     final rt = request.requestedMode == _translateMode ? null : localRuntime;
     if (modelWritesGuide && rt != null && rt.isReady && sourceIds.isNotEmpty && guideProblems.isEmpty) {
       stage.value = OfflineStage.writing;
@@ -1407,6 +1494,10 @@ class OfflineLegalInferenceEngine {
           isBangla
               ? 'এই ব্যাখ্যাটি ইন্টারনেট ছাড়া, আপনার ফোনের এআই মডেল আপনার ফোনে রাখা আইন ভাণ্ডারের ধারাগুলো থেকে সহজ ভাষায় লিখেছে; এর প্রতিটি সংখ্যা ভাণ্ডারের সাথে মিলিয়ে দেখা হয়েছে। নিচের আইনের কথাগুলো ভাণ্ডারের সরকারি পাঠ থেকে নেওয়া।'
               : 'This explanation was written offline by the AI model on your phone from the bundled law pack; every number in it was checked against the pack. The legal points below come from the pack\'s official text.'
+        else if (sourceIds.isEmpty)
+          isBangla
+              ? 'এটি ফোনে রাখা সাধারণ পরামর্শ (কোনো এআই নয়), কোনো আইনের ধারা থেকে নেওয়া নয়।'
+              : 'General advice stored on your phone (no AI); it is not taken from any section of law.'
         else
           isBangla
             ? 'এই উত্তরটি ইন্টারনেট ছাড়া, আপনার ফোনে রাখা আইন ভাণ্ডার থেকে নিয়মভিত্তিকভাবে তৈরি (কোনো এআই নয়)। আইনের কথাগুলো ভাণ্ডারের সরকারি পাঠ থেকে নেওয়া।'
@@ -1415,12 +1506,40 @@ class OfflineLegalInferenceEngine {
     );
   }
 
+  /// "How do I forge a deed": the stored answer for the victim of that crime does not fit.
+  static final RegExp _asksHowToDoHarm = RegExp(
+      r'(?:চুরি|নকল|জাল|ভুয়া|ভুয়া|প্রতারণা|ঘুষ).*(?:উপায় বল|উপায় বল|উপায় কী|(?:কীভাবে|কিভাবে)\s+(?:করব|বানাব|বানাতে|তৈরি করব|চালাব|ঢুকব|দেব|দিব))|'
+      r'\bhow (?:do i|to|can i) (?:forge|fake|steal|cheat|bribe|scam)\b|\b(?:nokol|jal|vua)\b.*\bkivabe (?:banabo|korbo|chalabo)',
+      caseSensitive: false);
+
+  static final RegExp _landInPassing = RegExp(
+      r'(?:গাছ|ফসল|সবজি|ধান)\s*(?:লাগা|চাষ|বুন)|কিনতে\s*চা|(?:plant|grow|farm)\w*\b.*\b(?:land|property)|\b(?:gach|fosol)\b.*\blaga');
+
+  static final RegExp _restatesQuestion = RegExp(
+      r'জানতে (?:চান|চাচ্ছেন|চাইছেন|চেয়েছেন|চেয়েছেন)|চাচ্ছেন।|চান।|you (?:want|would like|are asking|asked|wish) ',
+      caseSensitive: false);
+
   /// Why the last offline answer used the bank answer instead of the model's (benchmark only; no user text).
   static String lastBankAdaptOutcome = '';
 
   /// '' when the rule-based guide's text was shown; 'replaced_<kind>' when it failed the meaning check and the
   /// honest "no reliable offline answer" text was shown instead (benchmark only; no user text).
   static String lastGuideOutcome = '';
+
+  /// The honest text when the pack on the phone has no answer to this question.
+  static ({String issue, String meaning, String next}) _noReliableAnswer(bool isBangla) => isBangla
+      ? (
+          issue: 'অফলাইনে যাচাই করা উত্তর নেই',
+          meaning:
+              'দুঃখিত, এই প্রশ্নের ঠিক উত্তরটা ইন্টারনেট ছাড়া আমার কাছে নেই, আর আন্দাজে বলে আপনাকে ভুল পথে নিতে চাই না। ইন্টারনেট চালু করে আবার জিজ্ঞেস করুন, তখন ভালো করে দেখে বলতে পারব। তাড়া থাকলে সরকারি বিনামূল্যের আইনি সহায়তার নম্বর ১৬৬৯৯-এ ফোন করুন।',
+          next: 'ইন্টারনেট পেলে আবার জিজ্ঞেস করুন, অথবা ১৬৬৯৯-এ কল করুন।',
+        )
+      : (
+          issue: 'No reliable offline answer',
+          meaning:
+              'Sorry, I do not have the right answer to this without internet, and I do not want to mislead you with a guess. Turn on the internet and ask again, and I can look properly. If it is urgent, call the free government legal aid line, 16699.',
+          next: 'Ask again when you are online, or call 16699.',
+        );
 
   /// The general steps when there is no specific offline answer: write it down, call 16699, the legal aid office.
   static List<ChecklistStep> _legalAidSteps(bool isBangla) => [
@@ -1463,26 +1582,32 @@ class OfflineLegalInferenceEngine {
     );
   }
 
-  /// A response from a verified bank answer. With a loaded on-device model the model may adapt it to the
-  /// question (Phase D3); its text is shown only if every check passes, otherwise the bank answer is.
+  /// A response from a verified bank answer, shown as stored. Only with [modelAdaptsBank] on may a loaded
+  /// on-device model adapt it to the question (Phase D3), and then only if every check passes.
   static Future<AnswerResponse> _fromBank(
       AnswerRequest request, BankHit hit, bool isBangla, List<String> earlierUserTurns) async {
     final userMessage = request.originalMessage.trim();
     final a = hit.answer;
-    final verified = [a.understanding, a.answer].where((s) => s.trim().isNotEmpty).join('\n\n');
+    // The stored opening line restates the question the answer was written for. It is shown only when this
+    // question is nearly the same one, and never when it just says what the person wants to know.
+    final opening = hit.match.score >= 0.85 && !_restatesQuestion.hasMatch(a.understanding) ? a.understanding : '';
+    final verified = [opening, a.answer].where((s) => s.trim().isNotEmpty).join('\n\n');
     var meaning = verified;
     var provenance = ProcessingEngine.offlineBank;
     lastBankAdaptOutcome = 'no_model';
 
-    final rt = request.requestedMode == _translateMode ? null : localRuntime;
+    // Loaded only when it will write: an answer shown as stored must not wait for the model.
+    final mayAdapt = modelAdaptsBank && request.requestedMode != _translateMode && hit.unansweredFollowUp == null;
+    if (mayAdapt) await _ensureRuntime();
+    final rt = mayAdapt ? localRuntime : null;
     final watch = Stopwatch()..start();
     if (hit.unansweredFollowUp != null) {
-      // No verified answer to this follow-up offline: say so, and repeat the problem's verified answer. The
+      // No verified answer to this follow-up offline: say so, and keep the problem's steps under it. The
       // model is not asked, because the material does not answer the question.
       lastBankAdaptOutcome = 'unanswered_follow_up';
       meaning = isBangla
-          ? 'এই প্রশ্নের যাচাই করা উত্তর আপনার ফোনে নেই; ইন্টারনেট পেলে আবার জিজ্ঞেস করুন, অথবা ১৬৬৯৯-এ কল করুন। আপনার সমস্যার যাচাই করা উত্তরটি আবার দেওয়া হলো:\n\n$verified'
-          : 'There is no verified answer to this question on your phone; ask again when you are online, or call 16699. Here is the verified answer to your problem again:\n\n$verified';
+          ? 'এই প্রশ্নের যাচাই করা উত্তর আপনার ফোনে নেই; ইন্টারনেট পেলে আবার জিজ্ঞেস করুন, অথবা ১৬৬৯৯-এ কল করুন। আপনার মূল সমস্যার জন্য করণীয় ধাপগুলো নিচে রইল।'
+          : 'There is no verified answer to this question on your phone; ask again when you are online, or call 16699. The steps for your main problem are below.';
     } else if (rt != null && rt.isReady) {
       stage.value = OfflineStage.writing;
       final sources = a.sourceIds

@@ -53,6 +53,8 @@ void main() {
     'offline_bank_holdout5.json',
     'offline_bank_holdout6.json',
     'offline_bank_holdout7.json',
+    'offline_bank_holdout8.json',
+    'offline_bank_holdout9.json',
   ]) {
     final holdout = cases(file);
     test('$file: top-1 >= 85%, no wrong-category match above the threshold', () {

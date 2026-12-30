@@ -39,9 +39,10 @@ class AppConfig {
   static const String deprecatedWorkerApiBaseUrl =
       'https://mylaws-api.fork-x-master.workers.dev';
 
-  /// Maximum time the app will wait for Meta Model API online response
-  /// before handing over to the on-device Local AI model.
-  static const Duration onlineApiTimeout = Duration(seconds: 35);
+  /// How long the app waits for an online answer before it falls back to the offline pack. The server may work on
+  /// one answer for up to 60 s (maxDuration in src/app/api/answer/route.ts); a shorter wait showed an offline
+  /// answer to people who were online.
+  static const Duration onlineApiTimeout = Duration(seconds: 65);
 
   /// Standard timeout for quick metadata API calls (auth check, quota check, etc.)
   static const Duration standardApiTimeout = Duration(seconds: 15);

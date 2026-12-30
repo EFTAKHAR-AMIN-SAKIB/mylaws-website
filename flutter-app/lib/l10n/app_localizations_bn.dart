@@ -557,7 +557,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsOfflineLink => 'অফলাইন ও আপডেট';
 
   @override
-  String get settingsOfflineLinkBody => 'আইনি তথ্যের আপডেট ও ফোনে চলা এআই';
+  String get settingsOfflineLinkBody => 'আইনি তথ্যের আপডেট ও ফোনে রাখা উত্তর';
 
   @override
   String get settingsPrivacy => 'গোপনীয়তা ও তথ্য';

@@ -2,6 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mylaws/core/services/bangla_spelling.dart';
+import 'package:mylaws/core/services/offline_topic_guides.dart';
+import 'package:mylaws/domain/models/answer_request.dart';
 import 'package:mylaws/core/config/law_pack_config.dart';
 import 'package:mylaws/core/config/law_pack_public_key.dart';
 import 'package:mylaws/core/data/legal_provisions_catalog.dart';
@@ -508,6 +511,96 @@ void main() {
       await updater.rollback();
       expect(OfflineLegalInferenceEngine.corpusVersion, 'bundled-1');
       expect(LegalProvisionsCatalog.getBundledById(firstId)!.originalText, isNot(contains('OTA-LIVE')));
+    });
+  });
+
+  group('guides and spelling words from the pack', () {
+    const guidesPath = 'offline_bank/guides.json', spellingPath = 'offline_bank/spelling.json';
+    final realGuides = File('assets/$guidesPath').readAsStringSync();
+    final realSpelling = File('assets/$spellingPath').readAsStringSync();
+
+    /// The bundled guides with one more, as a later pack would carry them.
+    String withGuide({String pattern = 'উড়ন্ত চাকি', List<String> sources = const []}) {
+      final j = jsonDecode(realGuides) as Map<String, dynamic>;
+      (j['everyday'] as List).insert(0, {
+        'id': 'from_pack', 'category': 'general', 'sources': sources,
+        'when': [{'all': [pattern]}],
+        'title': {'bn': 'প্যাকের গাইড', 'en': 'Pack guide'},
+        'opener': {'bn': 'প্যাক থেকে এসেছে।', 'en': 'From the pack.'},
+        'steps': [{'bn': 'ধাপ', 'en': 'Step'}],
+      });
+      return jsonEncode(j);
+    }
+
+    Map<String, String> pack(String marker, int day, Map<String, String> extra) => packFiles(
+        corpusVersion: 'ota-$day', contentHash: 'hash-$day', corpusPublishedAt: DateTime.utc(2026, 12, day),
+        marker: marker, provisionCount: 100000)..addAll(extra);
+
+    test('a new guide and a new spelling arrive with a pack, without a new app; rollback removes them', () async {
+      final previous = LawPackFiles.instance;
+      addTearDown(() async {
+        LawPackFiles.instance = previous;
+        await OfflineLegalInferenceEngine.reloadLawData();
+      });
+      final files = await newFiles(
+          root, FakeBundle.fromPack({...bundledPack, guidesPath: realGuides, spellingPath: realSpelling}), keys);
+      LawPackFiles.instance = files;
+      final server = FakeServer();
+      final updater = LawPackUpdater(
+          files: files, reloader: OfflineLegalInferenceEngine.reloadLawData, httpClient: server.client);
+      await OfflineLegalInferenceEngine.reloadLawData();
+      const q = 'আকাশে উড়ন্ত চাকি দেখেছি';
+      expect(OfflineTopicGuide.everyday(q), isNull);
+
+      final spelling = jsonDecode(realSpelling) as Map<String, dynamic>;
+      (spelling['seen'] as List).add(['ছাকিই', 'চাকি']);
+      server.publish(await buildPack(keys, version: '2026.12.10.0900',
+          files: pack('G', 10, {guidesPath: withGuide(), spellingPath: jsonEncode(spelling)})));
+      await updater.install((await updater.check(force: true)).manifest!);
+      expect(OfflineTopicGuide.everyday(q)?.id, 'from_pack');
+      expect(BanglaSpelling.repair('ছাকিই'), 'চাকি');
+      final r = await OfflineLegalInferenceEngine.generateOfflineAnswer(
+          const AnswerRequest(requestId: 'q', originalMessage: 'আকাশে উড়ন্ত ছাকিই দেখেছি', language: 'bn', requestedMode: 'offline'));
+      expect(r.plainLanguageExplanation!.meaning, contains('প্যাক থেকে এসেছে'));
+
+      // An older pack without the files, and one of a later layout: the bundled copies are used.
+      server.publish(await buildPack(keys, version: '2026.12.11.0900',
+          publishedAt: DateTime.utc(2026, 12, 21), files: pack('H', 11, {guidesPath: '{"schema":"mylaws-offline-guides/2"}'})));
+      await updater.install((await updater.check(force: true)).manifest!);
+      expect(files.active!.version, '2026.12.11.0900');
+      expect(OfflineTopicGuide.everyday(q), isNull);
+      expect(OfflineTopicGuide.everyday('গ্যাস সিলিন্ডার থেকে গন্ধ বের হচ্ছে')?.id, 'gas_leak');
+      expect(BanglaSpelling.repair('ছাকিই'), isNot('চাকি'));
+
+      await updater.rollback();
+      expect(OfflineTopicGuide.everyday(q)?.id, 'from_pack');
+    });
+
+    test('a pack with a broken guide or word list is refused', () async {
+      final (files, updater, server) = await setup();
+      var n = 0;
+      for (final extra in [
+        {guidesPath: withGuide(pattern: '([')},
+        {guidesPath: withGuide(sources: ['no-such-section'])},
+        {guidesPath: '{"schema":"mylaws-offline-guides/1","everyday":[],"topics":[]}'},
+        {spellingPath: '{"schema":"mylaws-bangla-spelling/1","known":""}'},
+      ]) {
+        n++;
+        server.publish(await buildPack(keys, version: '2026.12.10.090$n', files: pack('B$n', 10, extra)));
+        await expectLater(updater.install((await updater.check(force: true)).manifest!),
+            throwsA(isA<LawPackException>().having((e) => e.code, 'code', LawPackError.corrupt)), reason: '$n');
+        expect(files.active, isNull);
+      }
+    });
+
+    test('a pack whose only change is the guides is offered', () async {
+      final files = await newFiles(root, FakeBundle.fromPack({...bundledPack, guidesPath: realGuides}), keys);
+      final server = FakeServer();
+      final updater = LawPackUpdater(files: files, reloader: readAll(files), httpClient: server.client);
+      server.publish(await buildPack(keys, version: '2026.12.10.0900', files: {...bundledPack, guidesPath: realGuides}));
+      expect((await updater.check(force: true)).status, LawPackCheckStatus.upToDate);
+      server.publish(await buildPack(keys, version: '2026.12.10.0901', files: {...bundledPack, guidesPath: withGuide()}));
+      expect((await updater.check(force: true)).status, LawPackCheckStatus.available);
     });
   });
 

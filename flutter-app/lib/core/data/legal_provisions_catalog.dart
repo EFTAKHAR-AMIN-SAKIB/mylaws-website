@@ -2466,6 +2466,39 @@ class LegalProvisionsCatalog {
     return results;
   }
 
+  /// Words that say nothing about which law a question needs.
+  static const Set<String> _everydayWords = {
+    'আজ', 'আজকে', 'এখন', 'কাল', 'রাতে', 'রাত', 'দিন', 'দিনে', 'খুব', 'অনেক', 'বেশি', 'কেমন', 'কতটুকু', 'আমাকে', 'আমাদেরকে',
+    'দিয়েছে', 'দিচ্ছে', 'দেয়', 'দেয়নি', 'নিয়েছে', 'হয়েছে', 'করেছে', 'করছে', 'গেছে', 'চায়', 'চাই', 'পাব', 'পাবো', 'পাবে',
+    'বলে', 'আছে', 'নেই', 'না', 'কিছু', 'লোক', 'মানুষ', 'কেউ', 'একজন', 'ki', 'amar', 'ami', 'na', 'koto', 'korbo', 'kivabe',
+    'have', 'has', 'had', 'get', 'got', 'not', 'it', 'be', 'if', 'today', 'very', 'much', 'someone', 'please',
+  };
+
+  /// How much of [query]'s own weight (rare words count more) is found, as whole words, in what [r] is about.
+  static double relevance(String query, SourceRecord r) {
+    _ensureIdf();
+    final about = _tokenize([
+      r.title, r.titleEn ?? '', r.actNameBn ?? '', r.actNameEn ?? '', r.modelDigestBn ?? '', r.modelDigestEn ?? '',
+      r.appliesWhen ?? '', r.plainExplanation ?? '', r.plainExplanationEn ?? '', r.keywords.join(' '),
+    ].join(' ')).toSet();
+    var total = 0.0, found = 0.0;
+    for (final word in query.toLowerCase().split(RegExp(r'[\s,।?!.:;"\x27()\[\]{}/\\\-–—]+'))) {
+      final forms = _tokenize(word);
+      if (forms.isEmpty || forms.any(_everydayWords.contains)) continue;
+      final weight = forms.map((f) => _idfCache[f] ?? 5.0).reduce(math.max);
+      total += weight;
+      if (forms.any(about.contains)) found += weight;
+    }
+    return total == 0 ? 0 : found / total;
+  }
+
+  /// Under this share the search only shares stray words with the question ("night", "car"), not its subject.
+  static const double minRelevance = 0.6;
+
+  /// Of [found] (best first), the provisions that are about [query]; none when the best one is not.
+  static List<SourceRecord> relevantTo(String query, List<SourceRecord> found) =>
+      [for (final r in found) if (relevance(query, r) >= minRelevance) r];
+
   /// Formats the statutory pill label identical to the official website:
   /// e.g. "Digital Commerce Operation Guidelines (Clause 3.1.8 & 3.1.9)"
   static String getSourceLabel(String id, bool isBangla) {

@@ -1097,7 +1097,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsOfflineLinkBody.
   ///
   /// In en, this message translates to:
-  /// **'Law data updates and the on-phone AI'**
+  /// **'Law data updates and answers kept on your phone'**
   String get settingsOfflineLinkBody;
 
   /// No description provided for @settingsPrivacy.

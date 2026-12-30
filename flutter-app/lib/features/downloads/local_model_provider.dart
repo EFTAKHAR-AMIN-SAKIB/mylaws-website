@@ -9,7 +9,6 @@ import '../../core/logging/app_logger.dart';
 import '../../core/services/device_capability.dart';
 import '../../core/services/model_file_storage/model_file_storage.dart';
 import '../../core/services/offline_legal_inference_engine.dart';
-import '../../core/services/offline_llm/edge_ai_runtime.dart';
 import '../../core/services/offline_llm/grounded_offline_composer.dart';
 import '../../domain/models/pack_state.dart';
 
@@ -466,14 +465,7 @@ class LocalAiModelNotifier extends StateNotifier<LocalAiModelState> {
   /// Settings → delete: unloads the model, deletes the file and frees the space.
   Future<void> removeModel() async {
     OfflineLegalInferenceEngine.localRuntime = null;
-    final rt = _runtime;
     _runtime = null;
-    if (rt is EdgeAiLocalLlmRuntime) {
-      try {
-        await rt.close();
-      } catch (_) {}
-    }
-    if (_loadRuntime != null) await EdgeAiLocalLlmRuntime.uninstall(state.spec);
     await cancelDownload();
     state = state.copyWith(isAutoConfigured: false, runtimeLoaded: false);
     try {
@@ -496,5 +488,6 @@ class LocalAiModelNotifier extends StateNotifier<LocalAiModelState> {
 }
 
 final localAiModelProvider = StateNotifierProvider<LocalAiModelNotifier, LocalAiModelState>((ref) {
-  return LocalAiModelNotifier(loadRuntime: EdgeAiLocalLlmRuntime.load);
+  // No model runtime ships with the app (owner decision, 2026-12-30); this only removes an earlier download.
+  return LocalAiModelNotifier();
 });

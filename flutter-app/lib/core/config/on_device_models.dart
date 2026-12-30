@@ -88,11 +88,9 @@ class OnDeviceModels {
 
   static const all = [gemma4E2b, qwen3_1_7b, qwen3_0_6b];
 
-  /// Beta preview, on by default since release 1.2.1: offers [gemma4E2b] for download although it has
-  /// not passed the full benchmark, so phones with 4 GB+ RAM (arm64, Android 11+) can try it.
-  /// `--dart-define=MYLAWS_TESTER_MODEL=false` turns it off. OnDeviceModelGate still checks RAM, ABI and
-  /// storage, and every answer still passes OfflineGroundingValidator and OfflineMeaningValidator first.
-  static const bool testerPreview = bool.fromEnvironment('MYLAWS_TESTER_MODEL', defaultValue: true);
+  /// No build offers a model: the runtime library (21 MB) was removed on 2026-12-30, because the model's own
+  /// legal text was wrong too often (docs/PROGRESS.md). A future model needs a runtime and a passed benchmark.
+  static const bool testerPreview = false;
 
   /// Same flag under the name the UI uses: the offered model is a Beta.
   static const bool betaPreview = testerPreview;

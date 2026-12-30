@@ -45,6 +45,7 @@ void main() {
   );
 
   test('the model is loaded on the first offline question, without the Downloads screen', () async {
+    OfflineLegalInferenceEngine.modelWritesGuide = true;
     final rt = FakeRuntime(() async => '');
     var loads = 0;
     OfflineLegalInferenceEngine.runtimeLoader = () async {
@@ -59,7 +60,19 @@ void main() {
     expect(OfflineLegalInferenceEngine.stage.value, isNull, reason: 'idle after the answer');
   });
 
+  test('a guide shown as written does not wait for the model to load', () async {
+    var loads = 0;
+    OfflineLegalInferenceEngine.runtimeLoader = () async {
+      loads++;
+      return FakeRuntime(() async => '');
+    };
+    final r = await OfflineLegalInferenceEngine.generateOfflineAnswer(wage);
+    expect(loads, 0);
+    expect(r.explanation, isNotEmpty);
+  });
+
   test('a loader that fails leaves the pack answering', () async {
+    OfflineLegalInferenceEngine.modelWritesGuide = true;
     OfflineLegalInferenceEngine.runtimeLoader = () async => throw StateError('native');
     final r = await OfflineLegalInferenceEngine.generateOfflineAnswer(wage);
     expect(r.engineProvenance, ProcessingEngine.offlineGuided);
