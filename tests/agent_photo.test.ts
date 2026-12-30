@@ -6,6 +6,7 @@ import { keyNumbers, letterForModel, letterSearches, MAX_LETTER } from '@/lib/ag
 import { addTyped, wordsOfPerson } from '@/lib/agent/transcript';
 import { searchFirst, turnsFromTalk } from '@/lib/agent/writtenTalk';
 import { EMPTY_CASE } from '@/lib/agent/caseFile';
+import { unsureClaims } from '@/lib/agent/claims';
 import { resetMemoryGuestUsage } from '@/lib/guestLimit';
 
 /** The smallest bytes our checks take for a whole JPEG: size header, picture data, end mark. */
@@ -152,6 +153,16 @@ describe('the paper in the talk', () => {
     const later = turnsFromTalk(addTyped(shown, 'টাকা না দিলে কী হবে?'), EMPTY_CASE);
     expect(JSON.stringify(later)).toContain('৩৬,০০০');
     expect(JSON.stringify(later)).not.toContain('Tell them in simple words');
+  });
+
+  it('lets the agent repeat the time limit on it, but not as what the law says', () => {
+    const says = 'এই নোটিশ পাওয়ার ১৫ (পনেরো) দিনের মধ্যে ৩৬,০০০ টাকা দিন। সাত কর্মদিবসের মধ্যে জবাব দিন।';
+    const unsure = (answer: string) => unsureClaims(answer, [], [], [says], [says]);
+    expect(unsure('১৫ দিনের মধ্যে ৩৬,০০০ টাকা দিতে বলা হয়েছে।')).toEqual([]);
+    expect(unsure('আইনি নোটিশে ৭ কর্মদিবসের মধ্যে জবাব চাওয়া হয়েছে।')).toEqual([]);
+    expect(unsure('আইন অনুযায়ী ১৫ দিনের মধ্যে দিতে হবে।')).toHaveLength(1);
+    expect(unsure('২০ দিনের মধ্যে টাকা দিন।')).toHaveLength(1);
+    expect(unsureClaims('১৫ দিনের মধ্যে টাকা দিন।', [], [], [says])).toHaveLength(1);
   });
 
   it('is always looked up in the law, also later in a talk', async () => {

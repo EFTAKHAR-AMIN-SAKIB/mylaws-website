@@ -2,6 +2,7 @@ package bd.mylaws.app
 
 import android.app.ActivityManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.os.Build
@@ -12,21 +13,32 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private var agentAudio: AgentAudio? = null
+    private var dictationMic: DictationMic? = null
+    private var paperPhoto: PaperPhoto? = null
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (paperPhoto?.onResult(requestCode, resultCode, data) == true) return
+        super.onActivityResult(requestCode, resultCode, data)
+    }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         val granted = grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED
         if (agentAudio?.onPermission(requestCode, granted) == true) return
+        if (dictationMic?.onPermission(requestCode, granted) == true) return
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
     override fun onDestroy() {
         agentAudio?.close()
+        dictationMic?.close()
         super.onDestroy()
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         agentAudio = AgentAudio(this, flutterEngine.dartExecutor.binaryMessenger)
+        dictationMic = DictationMic(this, flutterEngine.dartExecutor.binaryMessenger)
+        paperPhoto = PaperPhoto(this, flutterEngine.dartExecutor.binaryMessenger)
         // Read-only device facts for the on-device model gate (lib/core/services/device_capability.dart).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "bd.mylaws.app/device")
             .setMethodCallHandler { call, result ->

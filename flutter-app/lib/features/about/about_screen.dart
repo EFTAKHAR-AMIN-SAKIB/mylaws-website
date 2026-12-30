@@ -41,10 +41,18 @@ class AboutScreen extends ConsumerWidget {
     }
   }
 
+  static Stream<LicenseEntry> _voiceLicenses() async* {
+    final apache = await rootBundle.loadString('assets/licenses/TINYASR_LICENSE.txt');
+    yield LicenseEntryWithLineBreaks(const ['TinyASR'],
+        'https://github.com/dkaraush/tinyasr\nSpeech models trained on YODAS (ESPnet, CC BY 3.0). '
+        'Voice detection: Silero VAD (MIT), Copyright (c) 2020-present Silero Team.\n\n$apache');
+  }
+
   void _openLicenses(BuildContext context) {
     if (!_fontLicenseAdded) {
       _fontLicenseAdded = true;
       LicenseRegistry.addLicense(_fontLicenses);
+      LicenseRegistry.addLicense(_voiceLicenses);
     }
     showLicensePage(
       context: context,

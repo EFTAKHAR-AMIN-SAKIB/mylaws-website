@@ -57,12 +57,39 @@ shown with its choices; a tap sends the choice back as a confirmed fact.
   its part; the button stays on the call screen as long as there is an application.
 - Checked on a phone (Android, 29 December 2026): permission, a Bangla talk from the greeting to a filled-in GD application.
 - The rules of the call are a port of `src/components/agent/useAgentCall.ts`: change both.
-- It needs a sign-in and internet. Photographed letters, the PDF for a lawyer and calendar reminders are on the
-  website only.
+- **A photographed paper** (`paper_reader.dart`, `domain/agent/letter.dart`, `core/services/paper_camera.dart`, `PaperPhoto.kt`):
+  the website's `/api/agent/photo` and the steps of `PhotoReader.tsx`. Choose or take, look and read where it goes, send,
+  compare the dates and amounts, then explain. Nothing is sent before "Send it to be read", and the agent gets only the words
+  the person has checked. Photos only, no PDF, as on the website.
+- The photo comes from the phone's own camera app or photo picker, so there is no camera or storage permission and no new
+  package. The phone makes a new, smaller JPEG (no location, no camera details); the camera's file is deleted once read.
+- During a call the line stays open while the camera is up, with the microphone and the voice resting. If the phone closes the
+  app behind its camera, the talk is gone, as it is in memory only.
+- A time limit written in the paper may be repeated as the paper's, never in a sentence that names the law (`papers` in
+  `unsureClaims`, website and app).
+- Checked on an emulator (Android 14, 30 December 2026) with the local server and the real models: camera, photo picker, reading
+  a made-up notice, correcting it, the explanation. Not yet checked with a real paper and a phone's camera, nor on Android 8-12.
+- It needs a sign-in and internet. The PDF for a lawyer and calendar reminders are on the website only.
 
 One real talk with a running server and its language models (uses the server's model quota):
 
     flutter test test/agent_live_test.dart --dart-define=AGENT_SERVER=http://localhost:3200
 
+Add `--dart-define=AGENT_PAPER=<file.jpg>` to have a real photo of a paper read and explained.
+
 Add `--dart-define=AGENT_SPOKEN=<file.wav>` (an English question about unpaid wages, 16 kHz, 16-bit, mono) to hold a spoken
 talk too. It uses one of the day's talks.
+
+## Voice typing in Chat
+
+- The microphone in the Chat box (`features/voice_typing/`) writes what is said into the box. It never sends: the person reads the
+  words first, because a wrong amount, date or section number can change the answer.
+- It runs on the phone (TinyASR through `dart:ffi`, in its own isolate), online and offline alike. Source and build:
+  `native/tinyasr/UPSTREAM.md`. Agent Mode is separate and unchanged.
+- First use opens a sheet that downloads Bangla, English and the file that hears where speech starts (`core/config/voice_packs.dart`).
+  The files are pinned and hash-checked, and a stopped download goes on. The sheet does not show the size, by the owner's decision;
+  on mobile data it says that Wi-Fi is better.
+- It ends by itself after 12 quiet seconds or 3 minutes, and when the app goes to the background, another page opens, Agent Mode
+  is chosen or a phone call comes in. The model is let go from memory after 2 minutes without use.
+- The website uses Google's transcription instead (`src/lib/dictation/`): live words over a one-time pass from `/api/dictate/live`,
+  and the whole recording through `/api/dictate` when that line fails.

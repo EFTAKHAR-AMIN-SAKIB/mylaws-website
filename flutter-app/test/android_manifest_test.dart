@@ -14,7 +14,7 @@ void main() {
     expect(queries, contains('android:scheme="https"'));
   });
 
-  test('requests only network access, and the microphone for speaking with the agent', () {
+  test('requests only network access, and the microphone for speaking', () {
     final perms = RegExp(r'uses-permission android:name="([^"]+)"').allMatches(manifest).map((m) => m[1]).toSet();
     expect(perms.difference({
           'android.permission.INTERNET',

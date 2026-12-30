@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show SocketException;
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
@@ -61,6 +62,10 @@ class OnlineApiClient {
   Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body, {Duration? timeout}) =>
       _send('POST', path, body: body, timeout: timeout ?? AppConfig.onlineApiTimeout);
 
+  /// A photo as it is, not wrapped in JSON.
+  Future<Map<String, dynamic>> postJpeg(String path, Uint8List jpeg, {required Duration timeout}) =>
+      _send('POST', path, jpeg: jpeg, timeout: timeout);
+
   Future<Map<String, dynamic>> delete(String path, {Duration? timeout}) =>
       _send('DELETE', path, timeout: timeout ?? AppConfig.standardApiTimeout);
 
@@ -68,6 +73,7 @@ class OnlineApiClient {
     String method,
     String path, {
     Map<String, dynamic>? body,
+    Uint8List? jpeg,
     required Duration timeout,
   }) async {
     final uri = Uri.parse('$baseUrl$path');
@@ -77,6 +83,10 @@ class OnlineApiClient {
       final headers = await _headers(forceRefresh: forceRefresh, json: body != null);
       final req = http.Request(method, uri)..headers.addAll(headers);
       if (body != null) req.body = jsonEncode(body);
+      if (jpeg != null) {
+        req.headers['Content-Type'] = 'image/jpeg';
+        req.bodyBytes = jpeg;
+      }
       final streamed = await _client.send(req).timeout(timeout);
       return http.Response.fromStream(streamed).timeout(timeout);
     }
@@ -144,7 +154,7 @@ class OnlineApiClient {
     if (statusCode == 429) {
       throw RateLimitFailure(
         // The agent's daily limits are not "wait a minute": keep their name, so the screen can say which it is.
-        code: error != null && error.startsWith('agent_') ? error : 'RATE_LIMITED',
+        code: error != null && (error.startsWith('agent_') || error == 'photo_limit') ? error : 'RATE_LIMITED',
         messageBn: bn ?? 'অল্প সময়ে অনেক প্রশ্ন পাঠানো হয়েছে। এক মিনিট পর আবার চেষ্টা করুন।',
         messageEn: en ?? (error ?? 'Too many requests. Please wait a minute and try again.'),
       );

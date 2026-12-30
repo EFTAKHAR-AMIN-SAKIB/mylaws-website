@@ -1,8 +1,11 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../domain/agent/agent_talk.dart';
 import '../../domain/agent/case_file.dart';
+import '../../domain/agent/letter.dart';
 import '../../domain/models/app_failure.dart';
 import '../../domain/models/source_record.dart';
 import 'live_client.dart';
@@ -27,9 +30,14 @@ abstract class AgentService {
 
   /// A pass for one spoken talk. The server counts it, and keeps the real key.
   Future<LivePass> startCall({required String language});
+
+  /// Has the words on a photographed paper copied out. The photo is sent for this alone and kept nowhere.
+  /// Throws [AgentException]: 'unreadable', 'private_card', 'photo_limit', ...
+  Future<Letter> readPhoto(Uint8List jpeg);
 }
 
-/// The website's agent routes (/api/agent/law, /api/agent/write, /api/agent/session). Nothing is stored there; words are never logged.
+/// The website's agent routes (/api/agent/law, /write, /session and /photo). Nothing is stored there; words are never
+/// logged.
 class OnlineAgentService implements AgentService {
   final OnlineApiClient _client;
   OnlineAgentService(this._client);
@@ -83,9 +91,21 @@ class OnlineAgentService implements AgentService {
     return pass ?? (throw const AgentException('agent_unavailable'));
   }
 
-  Future<Map<String, dynamic>> _post(String path, Map<String, dynamic> body, Duration timeout) async {
+  @override
+  Future<Letter> readPhoto(Uint8List jpeg) async {
+    final j =
+        await _named(() => _client.postJpeg('/api/agent/photo', jpeg, timeout: const Duration(seconds: 58)));
+    if (j['problem'] is String) throw AgentException(j['problem'] as String);
+    return Letter.fromJson(j) ?? (throw const AgentException('agent_unavailable'));
+  }
+
+  Future<Map<String, dynamic>> _post(String path, Map<String, dynamic> body, Duration timeout) =>
+      _named(() => _client.post(path, body, timeout: timeout));
+
+  /// The server's failures by their names.
+  Future<Map<String, dynamic>> _named(Future<Map<String, dynamic>> Function() ask) async {
     try {
-      return await _client.post(path, body, timeout: timeout);
+      return await ask();
     } on AppFailure catch (f) {
       throw AgentException(switch (f) {
         AuthFailure() => 'session_expired',

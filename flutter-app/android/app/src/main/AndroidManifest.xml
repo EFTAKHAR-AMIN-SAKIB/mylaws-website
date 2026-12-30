@@ -30,6 +30,16 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- The phone's camera app writes the photo of a paper here; it is deleted once read (PaperPhoto.kt). -->
+        <provider
+            android:name=".PaperFiles"
+            android:authorities="${applicationId}.paper"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/paper_files" />
+        </provider>
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />

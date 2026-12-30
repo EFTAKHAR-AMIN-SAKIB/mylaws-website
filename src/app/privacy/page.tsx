@@ -49,7 +49,7 @@ export default function PrivacyPage() {
           </p>
 
           <p className="text-xs text-secondary-light/80 font-hind">
-            {t('সর্বশেষ হালনাগাদ: ২৮ ডিসেম্বর ২০২৬', 'Last updated: 28 December 2026')}
+            {t('সর্বশেষ হালনাগাদ: ৩০ ডিসেম্বর ২০২৬', 'Last updated: 30 December 2026')}
           </p>
         </div>
 
@@ -205,8 +205,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 {t(
-                  'ন্যূনতম অনুমতি: অ্যাপটি ইন্টারনেট ব্যবহার করে। যে সংস্করণে এজেন্টের সাথে মুখে কথা বলা যায়, সেখানে “কথা বলুন” চাপলে তবেই মাইকের অনুমতি চায়; না দিলেও লিখে সব করা যায়। লোকেশন, ক্যামেরা, কন্টাক্ট বা বাহ্যিক স্টোরেজের অনুমতি অ্যাপটি চায় না।',
-                  'Minimal permissions: the app uses the internet. In versions where you can speak with the agent, it asks for the microphone only when you press “Talk now”; without it you can do everything in writing. It does not ask for location, camera, contacts, or external storage.'
+                  'ন্যূনতম অনুমতি: অ্যাপটি ইন্টারনেট ব্যবহার করে। যে সংস্করণে মুখে কথা বলা যায়, সেখানে এজেন্টের “কথা বলুন” বা চ্যাটের মাইক চাপলে তবেই মাইকের অনুমতি চায়; না দিলেও লিখে সব করা যায়। লোকেশন, ক্যামেরা, কন্টাক্ট বা বাহ্যিক স্টোরেজের অনুমতি অ্যাপটি চায় না।',
+                  'Minimal permissions: the app uses the internet. In versions where you can speak, it asks for the microphone only when you press “Talk now” in Agent Mode or the microphone in Chat; without it you can do everything in writing. It does not ask for location, camera, contacts, or external storage.'
                 )}
               </li>
               <li>
@@ -249,8 +249,14 @@ export default function PrivacyPage() {
             </p>
             <p>
               {t(
-                'এজেন্টকে চিঠি বা নোটিশের ছবি দিলে আপনার ডিভাইস আগে সেটার ছোট একটা নতুন JPEG ছবি বানায়, তাতে লোকেশন ও ক্যামেরার তথ্য থাকে না। আপনি পাঠানোর বোতামে চাপ দিলে তবেই ছবিটা আমাদের সার্ভার হয়ে Meta-র এআই সেবায় যায়, শুধু লেখাটা পড়ার জন্য। কাগজে যা দেখা যায় (নাম, ঠিকানা, ফোন নম্বর), তা ছবির সাথে যায়। আমরা ছবি বা লেখা জমা রাখি না, লগেও লিখি না; Meta নিজের নিয়মে কিছুদিন তথ্য রাখতে পারে। পড়া লেখা থেকে পরিচয়পত্র ও ব্যাংক হিসাবের মতো লম্বা নম্বর বাদ দেওয়ার চেষ্টা করি। তারপর আপনি লেখাটা দেখে ঠিক করেন, আর রাজি হলে তা আপনার অন্য কথার মতোই এজেন্টের এআই সেবায় যায়। ছবিটা ব্রাউজারেও জমা থাকে না; পড়া লেখাটা থাকে শুধু ওই ট্যাবে। পরিচয়পত্র, পাসপোর্ট বা ব্যাংক কার্ডের ছবি দেবেন না।',
-                'When you give the agent a photo of a letter or notice, your device first makes a smaller new JPEG of it, without the location and camera details. Only when you press the send button does the photo go through our server to Meta’s AI service, just to read the words. Whatever can be seen on the paper (names, addresses, phone numbers) goes with it. We do not store or log the photo or its words; Meta may keep data for a time under its own rules. We try to remove long numbers, such as ID and bank account numbers, from the words that were read. You then check and correct the words, and if you agree they go to the agent’s AI services like the rest of what you say. The photo is not kept in your browser either; the words stay only in that tab. Please do not send photos of an ID card, passport or bank card.'
+                'চ্যাটে মাইক চেপে মুখে বলে লিখলে নিয়মটা এ রকম। অ্যাপে আপনার কণ্ঠ ফোনের ভেতরেই লেখায় বদলে যায়, কোথাও পাঠানো হয় না; এর জন্য প্রথমবার ভাষার ফাইল Hugging Face (huggingface.co) থেকে নামে। ওয়েবসাইটে বলার সাথে সাথে লেখা দেখাতে আপনার কণ্ঠ ব্রাউজার থেকে সরাসরি Google-এ (Gemini) যায়, শুধু লেখায় বদলানোর জন্য; তাই Google আপনার আইপি ঠিকানাও দেখতে পায়। সেই লাইন কাজ না করলে রেকর্ডিংটা আমাদের সার্ভার হয়ে Google-এ যায়। আমরা কণ্ঠ বা লেখা জমা রাখি না, লগেও লিখি না, আর Google-কে আপনার নাম বা অ্যাকাউন্ট জানাই না; তবে Google নিজের নিয়মে কিছুদিন তথ্য রাখতে পারে এবং সেবার ধরন অনুযায়ী তাদের পণ্য উন্নত করতে ব্যবহার করতে পারে। লেখাটা আপনার চ্যাট বক্সে আসে, আপনি পাঠালে তবেই প্রশ্ন হিসেবে যায়।',
+                'Speaking to type in Chat works like this. In the app, your voice is turned into words on the phone itself and is not sent anywhere; the first time, the language files are downloaded from Hugging Face (huggingface.co). On the website, to show the words as you speak, your voice goes straight from your browser to Google (Gemini), only to be turned into words, so Google also sees your IP address. If that line does not work, the recording goes through our server to Google. We do not store or log your voice or the words, and we do not tell Google your name or account; Google may keep data for a time under its own rules and, depending on the type of service, use it to improve its products. The words appear in your chat box and become a question only when you send them.'
+              )}
+            </p>
+            <p>
+              {t(
+                'এজেন্টকে চিঠি বা নোটিশের ছবি দিলে আপনার ডিভাইস আগে সেটার ছোট একটা নতুন JPEG ছবি বানায়, তাতে লোকেশন ও ক্যামেরার তথ্য থাকে না। আপনি পাঠানোর বোতামে চাপ দিলে তবেই ছবিটা আমাদের সার্ভার হয়ে Meta-র এআই সেবায় যায়, শুধু লেখাটা পড়ার জন্য। কাগজে যা দেখা যায় (নাম, ঠিকানা, ফোন নম্বর), তা ছবির সাথে যায়। আমরা ছবি বা লেখা জমা রাখি না, লগেও লিখি না; Meta নিজের নিয়মে কিছুদিন তথ্য রাখতে পারে। পড়া লেখা থেকে পরিচয়পত্র ও ব্যাংক হিসাবের মতো লম্বা নম্বর বাদ দেওয়ার চেষ্টা করি। তারপর আপনি লেখাটা দেখে ঠিক করেন, আর রাজি হলে তা আপনার অন্য কথার মতোই এজেন্টের এআই সেবায় যায়। ছবিটা ব্রাউজার বা অ্যাপেও জমা থাকে না; পড়া লেখাটা থাকে শুধু ওই ট্যাবে, আর অ্যাপে তা অ্যাপ বন্ধ করলেই মুছে যায়। পরিচয়পত্র, পাসপোর্ট বা ব্যাংক কার্ডের ছবি দেবেন না।',
+                'When you give the agent a photo of a letter or notice, your device first makes a smaller new JPEG of it, without the location and camera details. Only when you press the send button does the photo go through our server to Meta’s AI service, just to read the words. Whatever can be seen on the paper (names, addresses, phone numbers) goes with it. We do not store or log the photo or its words; Meta may keep data for a time under its own rules. We try to remove long numbers, such as ID and bank account numbers, from the words that were read. You then check and correct the words, and if you agree they go to the agent’s AI services like the rest of what you say. The photo is not kept in your browser or the app either; the words stay only in that tab, and in the app they are gone when you close it. Please do not send photos of an ID card, passport or bank card.'
               )}
             </p>
             <p>
@@ -342,8 +348,8 @@ export default function PrivacyPage() {
             </h2>
             <p>
               {t(
-                'MyLaws ওয়েবসাইট ও অ্যান্ড্রয়েড অ্যাপে কোনো বিজ্ঞাপন নেটওয়ার্ক, অ্যানালিটিক্স বা ব্যবহারকারীর আচরণ ট্র্যাকিং নেই। ওয়েবসাইটের ফন্টগুলো সার্ভার থেকেই পরিবেশন করা হয় এবং ব্রাউজারে ক্যামেরা, মাইক্রোফোন ও লোকেশন নীতিগতভাবে বন্ধ রাখা হয়। আবেদনে বা এজেন্টকে ছবি দিতে আপনার ফোনের নিজের ক্যামেরা অ্যাপ বা গ্যালারি খোলে; ওয়েবসাইট শুধু আপনার বেছে দেওয়া ছবিটিই পায়। আরও জানতে ',
-                'Neither the MyLaws website nor the Android app uses ad networks, analytics SDKs, or behavioral tracking. Website fonts are self hosted at build time, and browser camera, microphone, and geolocation permissions are disabled by security policy. Adding a photo to a draft, or giving one to the agent, opens your phone\'s own camera app or gallery, and the website receives only the photos you choose. You can also review our '
+                'MyLaws ওয়েবসাইট ও অ্যান্ড্রয়েড অ্যাপে কোনো বিজ্ঞাপন নেটওয়ার্ক, অ্যানালিটিক্স বা ব্যবহারকারীর আচরণ ট্র্যাকিং নেই। ওয়েবসাইটের ফন্টগুলো সার্ভার থেকেই পরিবেশন করা হয় এবং ব্রাউজারে ক্যামেরা ও লোকেশন নীতিগতভাবে বন্ধ রাখা হয়; মাইক্রোফোন চালু হয় শুধু আপনি মাইকের বোতাম চাপলে। আবেদনে বা এজেন্টকে ছবি দিতে আপনার ফোনের নিজের ক্যামেরা অ্যাপ বা গ্যালারি খোলে; ওয়েবসাইট শুধু আপনার বেছে দেওয়া ছবিটিই পায়। আরও জানতে ',
+                'Neither the MyLaws website nor the Android app uses ad networks, analytics SDKs, or behavioral tracking. Website fonts are self hosted at build time, and browser camera and geolocation permissions are disabled by security policy; the microphone turns on only when you press its button. Adding a photo to a draft, or giving one to the agent, opens your phone\'s own camera app or gallery, and the website receives only the photos you choose. You can also review our '
               )}
               <Link href="/sources" className="text-accent-light font-semibold underline underline-offset-2">
                 {t('আইন ও বিষয়', 'Laws & Topics')}
