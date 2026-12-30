@@ -3,6 +3,7 @@ import { withinAskLimits } from '@/lib/rateLimit';
 import { applyFollowUpReply, planRetrieval, requestForPlan, requestForWorkflow } from '@/lib/answerRetrieval';
 import { selfHarmStep, urgentGuidance, urgentKind, withEmergencyStep, type UrgentKind } from '@/lib/emergency';
 import { createLegalWorkflow } from '@/lib/workflow';
+import { readBanglaSpelling } from '@/lib/banglaSpelling';
 import { isSmallTalk } from '@/lib/everydayAnswers';
 import { CORPUS_VERSION } from '@/data/legal';
 import {
@@ -386,7 +387,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Check General / Casual Out-of-Scope Intent
-    if (isSmallTalk(originalMessage)) {
+    if (isSmallTalk(readBanglaSpelling(originalMessage))) {
       let generalRes = generateGeneralConversationalResponse(originalMessage, effectiveLanguage);
       let provenance: 'online_meta' | 'online_guided_fallback' = 'online_guided_fallback';
 
@@ -500,7 +501,7 @@ export async function POST(req: NextRequest) {
 
     // 2.5 Handle Follow-up Response Generation
     if (isFollowUp) {
-      applyFollowUpReply(workflowResult, request.originalMessage, effectiveLanguage, sanitizedHistory, candidateProvisions);
+      applyFollowUpReply(workflowResult, readBanglaSpelling(request.originalMessage), effectiveLanguage, sanitizedHistory, candidateProvisions);
     }
 
     // Safety-critical matters (violence at home, dowry, an arrest) keep the template's checked steps and
@@ -696,7 +697,7 @@ export async function POST(req: NextRequest) {
     }
 
     // A model-written checklist replaces the workflow's: keep "call 999" first for immediate danger.
-    withEmergencyStep(workflowResult, request.originalMessage, effectiveLanguage);
+    withEmergencyStep(workflowResult, readBanglaSpelling(request.originalMessage), effectiveLanguage);
 
     // Roadmap 3.1 + 11: when retrieval matched a procedure with a canonical draftType and grounded
     // provisions remain attached, surface that draft offer if the workflow did not already pick one.

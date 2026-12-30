@@ -6,6 +6,7 @@
  * married again" above "my husband does not pay"). A rule either names an EVERYDAY entry or returns a `hint`: a
  * problem that already has its own template in workflow.ts, whose wording net this one only widens.
  */
+import { lexiconConcepts } from './queryLexicon';
 import { nationalLegalAid, difeOffice, policeGdOffice, dncrpOffice, womenChildHelpline } from '../data/offices';
 import { provisions, type Provision } from '../data/legal';
 import type { AnswerRequest, AnswerResult, DraftOffer, ExecutionMode, FactValue } from '../types/contracts';
@@ -304,6 +305,8 @@ const LIKELY = 0.28;
 export function matchEveryday(text: string, inConversation = false): EverydayMatch {
   const t = text.normalize('NFC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
   if (!t || TECHNICAL.test(t) || KIDNAPPED.test(t)) return null;
+  // A lent laptop or bike that is kept is no theft from a home, which is the nearest thing the classifier knows.
+  if (lexiconConcepts(t).includes('borrowed thing not returned')) return { id: 'lent_thing' };
   // A confident reading of the whole message beats a keyword; a keyword beats an unsure reading.
   const read = classifyEveryday(t);
   const target = (min: number): EverydayMatch =>

@@ -6,6 +6,7 @@
 import { retrieveHybrid } from './hybridRetrieval';
 import { generateFollowUpResponse, hasFollowUpSignal, hasStrongFollowUpSignal, isFollowUpQuery, isPoliceRefusalText, isPrimaryLegalInquiry } from './followup';
 import { retrieveProcedures } from './procedures';
+import { readBanglaSpelling } from './banglaSpelling';
 import { everydaySources } from './everydayAnswers';
 import { parseSectionRequest } from './sectionLookup';
 import type { AnswerResult } from '../types/contracts';
@@ -83,16 +84,25 @@ export function requestForPlan<T extends { conversationHistory?: ChatTurn[]; fac
   return plan.topicShift ? { ...request, conversationHistory: [], facts: [] } : request;
 }
 
+/** Keyboard spellings ("জউতুক") as the words they stand for; the request itself when there are none. */
+function withReadableSpelling<T extends { originalMessage?: string; conversationHistory?: ChatTurn[] }>(request: T): T {
+  const message = request.originalMessage && readBanglaSpelling(request.originalMessage);
+  const read = (m: ChatTurn) => (m.role === 'user' ? readBanglaSpelling(m.content) : m.content);
+  const history = request.conversationHistory;
+  if (message === request.originalMessage && !history?.some((m) => read(m) !== m.content)) return request;
+  return { ...request, originalMessage: message, conversationHistory: history?.map((m) => ({ ...m, content: read(m) })) };
+}
+
 /**
  * The request the deterministic workflow routes its template on (Wave 0.2): the domain flags read the
  * current message, and earlier user turns only when this message is a true follow-up. One earlier
  * "ফেসবুক হ্যাক" message must not send a later certificate question into the cyber template.
  */
-export function requestForWorkflow<T extends { conversationHistory?: ChatTurn[]; facts?: unknown[] }>(
+export function requestForWorkflow<T extends { originalMessage?: string; conversationHistory?: ChatTurn[]; facts?: unknown[] }>(
   request: T,
   plan: Pick<RetrievalPlan, 'topicShift' | 'isFollowUp'> & { isClarificationReply?: boolean }
 ): T {
-  const base = requestForPlan(request, plan);
+  const base = withReadableSpelling(requestForPlan(request, plan));
   return plan.isFollowUp || plan.isClarificationReply ? base : { ...base, conversationHistory: [] };
 }
 
@@ -165,13 +175,13 @@ export async function planRetrieval(
   history: ChatTurn[],
   options?: { isClarificationReply?: boolean }
 ): Promise<RetrievalPlan> {
-  const message = originalMessage.trim();
+  const message = readBanglaSpelling(originalMessage.trim());
   const isClarificationReply =
     history.length > 0 && (Boolean(options?.isClarificationReply) || isClarificationMessage(message));
   if (isClarificationReply) {
     const prevQueries = history
       .filter((m) => m.role === 'user')
-      .map((m) => m.content)
+      .map((m) => readBanglaSpelling(m.content))
       .slice(-2)
       .join(' ');
     const searchContext = prevQueries ? `${prevQueries} ${message}` : message;
@@ -198,7 +208,7 @@ export async function planRetrieval(
   if (isFollowUp) {
     const prevQueries = history
       .filter((m) => m.role === 'user')
-      .map((m) => m.content)
+      .map((m) => readBanglaSpelling(m.content))
       .slice(-2)
       .join(' ');
     // Topic-shift guard: a self-contained message in an ongoing chat ("my landlord is evicting me"

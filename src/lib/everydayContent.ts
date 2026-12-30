@@ -453,6 +453,28 @@ export const EVERYDAY: Record<string, EverydayAnswer> = {
   },
 
   /* ---------- crime and police ---------- */
+  lent_thing: {
+    issue: 'breach_of_trust',
+    lead: ['penal-405', 'penal-406'],
+    bn: {
+      title: 'ব্যবহার করতে দেওয়া জিনিস ফেরত না দেওয়া',
+      understanding: 'বিশ্বাস করে জিনিস দিয়ে ফেরত না পেলে খারাপ লাগারই কথা। আগে লিখে ফেরত চান; তাতে কাজ হতে পারে, আর না হলে সেটাই আপনার প্রমাণ।',
+      meaning: 'বিশ্বাস করে কারও কাছে রাখা জিনিস সে অসৎভাবে নিজের করে নিলে বা নিজের কাজে লাগালে তা দণ্ডবিধির ধারা ৪০৫ অনুযায়ী অপরাধমূলক বিশ্বাসভঙ্গ। ধারা ৪০৬ অনুযায়ী এর শাস্তি তিন বছর পর্যন্ত জেল, বা জরিমানা, বা দুটোই।',
+    },
+    en: {
+      title: 'A lent item that is not returned',
+      understanding: 'It hurts when you lend something in trust and do not get it back. Ask for it in writing first; that may be enough, and if not it is your proof.',
+      meaning: 'If someone dishonestly keeps as their own, or uses for themselves, a thing you entrusted to them, it is criminal breach of trust under section 405 of the Penal Code. Section 406 punishes it with up to three years in prison, a fine, or both.',
+    },
+    steps: [
+      ['মেসেজে একটা তারিখ দিয়ে জিনিসটা ফেরত চান, আর উত্তরের স্ক্রিনশট রাখুন।', 'Ask for it back by message, with a date, and keep a screenshot of the reply.', []],
+      ['কেনার রসিদ, ছবি, সিরিয়াল নম্বর আর কে কে জানত তাদের নাম গুছিয়ে রাখুন।', 'Gather the receipt, photos, the serial number and the names of people who knew about it.', []],
+      ['তবু না দিলে সব কাগজ নিয়ে থানায় লিখিতভাবে জানান। নিজে জোর করে আনতে যাবেন না।', 'If it still does not come back, tell the police station in writing and bring your papers. Do not go and take it by force.', [], 'police'],
+      POLICE_REFUSE,
+    ],
+    limit: ['শুধু ফেরত দিতে দেরি হলেই অপরাধ হয় না; অসৎ উদ্দেশ্য ছিল কি না তা প্রমাণের ওপর নির্ভর করে।', 'A late return alone is not a crime; whether there was dishonest intent depends on the proof.'],
+    drafts: ['gd'],
+  },
   home_theft: {
     issue: 'police_gd_property_theft',
     lead: ['penal-380', 'penal-379'],
