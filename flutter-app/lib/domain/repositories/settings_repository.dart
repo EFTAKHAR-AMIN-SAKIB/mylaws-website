@@ -16,6 +16,7 @@ class UserSettings {
   /// Show digits in Bangla answers as ১২৩ instead of 123.
   final bool banglaNumerals;
   /// Keep signed-in questions in the account history on the server (deleted after 90 days).
+  /// Off by default: conversations stay on the phone unless the citizen turns this on.
   /// Off: questions still count toward the daily limit but are not stored.
   final bool saveCloudHistory;
 
@@ -31,7 +32,7 @@ class UserSettings {
     this.cloudHistorySync = false,
     this.hideContentInAppSwitcher = false,
     this.banglaNumerals = false,
-    this.saveCloudHistory = true,
+    this.saveCloudHistory = false,
   });
 
   UserSettings copyWith({

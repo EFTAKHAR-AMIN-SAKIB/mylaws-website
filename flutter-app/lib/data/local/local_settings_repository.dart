@@ -9,6 +9,11 @@ import '../../domain/repositories/settings_repository.dart';
 /// chosen language and theme were lost on every restart).
 class LocalSettingsRepository implements SettingsRepository {
   static const _key = 'user_settings_v1';
+
+  /// Up to 1.2.6 account history was on by default and stored as 'saveCloudHistory', so an old `true`
+  /// does not mean the citizen chose it. It is not read any more: history stays on the phone until
+  /// they turn it on in Settings.
+  static const _accountHistoryKey = 'accountHistoryOptIn';
   final _controller = StreamController<UserSettings>.broadcast();
   UserSettings? _cached;
 
@@ -53,7 +58,7 @@ class LocalSettingsRepository implements SettingsRepository {
         'cloudHistorySync': s.cloudHistorySync,
         'hideContentInAppSwitcher': s.hideContentInAppSwitcher,
         'banglaNumerals': s.banglaNumerals,
-        'saveCloudHistory': s.saveCloudHistory,
+        _accountHistoryKey: s.saveCloudHistory,
       };
 
   static T _enum<T extends Enum>(List<T> values, Object? name, T fallback) =>
@@ -73,7 +78,7 @@ class LocalSettingsRepository implements SettingsRepository {
       cloudHistorySync: j['cloudHistorySync'] as bool? ?? d.cloudHistorySync,
       hideContentInAppSwitcher: j['hideContentInAppSwitcher'] as bool? ?? d.hideContentInAppSwitcher,
       banglaNumerals: j['banglaNumerals'] as bool? ?? d.banglaNumerals,
-      saveCloudHistory: j['saveCloudHistory'] as bool? ?? d.saveCloudHistory,
+      saveCloudHistory: j[_accountHistoryKey] as bool? ?? d.saveCloudHistory,
     );
   }
 }

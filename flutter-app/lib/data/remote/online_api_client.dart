@@ -27,7 +27,7 @@ class OnlineApiClient {
 
   /// Privacy setting: when false, the server counts questions for the daily limit but does not
   /// store them (header X-MyLaws-Save-History: 0). Kept in sync with Settings by MyLawsApp.
-  bool saveHistory = true;
+  bool saveHistory = false;
 
   OnlineApiClient({
     this.baseUrl = AppConfig.apiBaseUrl,
