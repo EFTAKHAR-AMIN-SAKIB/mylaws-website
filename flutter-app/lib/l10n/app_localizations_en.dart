@@ -570,6 +570,44 @@ class AppLocalizationsEn extends AppLocalizations {
       'Deleted after 90 days. When off, questions count toward the daily limit but are not stored.';
 
   @override
+  String get settingsCloudHistoryOffBody =>
+      'Off — saved on this phone only. Online questions count toward your daily limit, not stored on our server.';
+
+  @override
+  String get settingsCloudHistoryOnBody =>
+      'On — online questions are also kept in your account for 90 days. Turn off anytime.';
+
+  @override
+  String get settingsCloudHistoryTurnedOn =>
+      'Account history is on (kept for 90 days).';
+
+  @override
+  String get settingsCloudHistoryTurnedOff =>
+      'Account history is off — new questions stay on this phone only.';
+
+  @override
+  String get settingsPrivacyFooterSignedIn =>
+      'Saved conversations and drafts always stay on this phone. This switch only applies to future online questions.';
+
+  @override
+  String get settingsPrivacyFooterGuest =>
+      'Your conversations and drafts stay on this phone only. Sign in to manage account history.';
+
+  @override
+  String get conversationsCloudOffTitle => 'Saved on this phone only';
+
+  @override
+  String get conversationsCloudOffBody =>
+      'Account history is off. Turn on to also keep online questions in your account (90 days).';
+
+  @override
+  String get conversationsCloudOnTitle => 'Also saved in your account';
+
+  @override
+  String get conversationsCloudOnBody =>
+      'Online questions are kept in your account for 90 days. Turn off to keep them on this phone only.';
+
+  @override
   String get settingsDeleteConversations => 'Delete saved conversations';
 
   @override

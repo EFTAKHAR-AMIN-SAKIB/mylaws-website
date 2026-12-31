@@ -156,15 +156,36 @@ class SettingsScreen extends ConsumerWidget {
             ),
             GroupedSection(
               title: t.settingsPrivacy,
+              footer: signedIn
+                  ? t.settingsPrivacyFooterSignedIn
+                  : t.settingsPrivacyFooterGuest,
               children: [
                 if (signedIn)
                   GroupedSwitchRow(
                     key: const Key('setting_save_cloud_history'),
+                    icon: settings.saveCloudHistory
+                        ? Icons.cloud_done_outlined
+                        : Icons.smartphone_outlined,
                     title: t.settingsCloudHistory,
-                    subtitle: t.settingsCloudHistoryBody,
+                    subtitle: settings.saveCloudHistory
+                        ? t.settingsCloudHistoryOnBody
+                        : t.settingsCloudHistoryOffBody,
                     value: settings.saveCloudHistory,
-                    onChanged: (v) =>
-                        notifier.update(settings.copyWith(saveCloudHistory: v)),
+                    onChanged: (v) {
+                      notifier.update(settings.copyWith(saveCloudHistory: v));
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(
+                            duration: const Duration(seconds: 3),
+                            content: Text(
+                              v
+                                  ? t.settingsCloudHistoryTurnedOn
+                                  : t.settingsCloudHistoryTurnedOff,
+                            ),
+                          ),
+                        );
+                    },
                   ),
                 GroupedRow(
                   key: const Key('setting_delete_conversations'),

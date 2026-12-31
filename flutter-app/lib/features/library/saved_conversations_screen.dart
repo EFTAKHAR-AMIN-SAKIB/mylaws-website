@@ -93,8 +93,12 @@ class _SavedConversationsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final isBn = ref.watch(settingsProvider).appLanguage == 'bn';
+    final settings = ref.watch(settingsProvider);
+    final isBn = settings.appLanguage == 'bn';
     final t = l10nFor(isBn);
+    final user = ref.watch(authStateProvider).value;
+    final signedIn = user != null && !user.isGuest;
+    final cloudOn = signedIn && settings.saveCloudHistory;
 
     final filtered = _conversations.where((c) {
       if (_searchQuery.isEmpty) return true;
@@ -108,6 +112,44 @@ class _SavedConversationsScreenState
       body: SafeArea(
         child: Column(
           children: [
+            if (signedIn)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                    kScreenMargin, 8, kScreenMargin, 4),
+                child: Card(
+                  key: const Key('conversations_cloud_history_card'),
+                  child: GroupedSwitchRow(
+                    key: const Key('conversations_cloud_history_switch'),
+                    icon: cloudOn
+                        ? Icons.cloud_done_outlined
+                        : Icons.smartphone_outlined,
+                    title: cloudOn
+                        ? t.conversationsCloudOnTitle
+                        : t.conversationsCloudOffTitle,
+                    subtitle: cloudOn
+                        ? t.conversationsCloudOnBody
+                        : t.conversationsCloudOffBody,
+                    value: settings.saveCloudHistory,
+                    onChanged: (v) {
+                      ref
+                          .read(settingsProvider.notifier)
+                          .update(settings.copyWith(saveCloudHistory: v));
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(
+                            duration: const Duration(seconds: 3),
+                            content: Text(
+                              v
+                                  ? t.settingsCloudHistoryTurnedOn
+                                  : t.settingsCloudHistoryTurnedOff,
+                            ),
+                          ),
+                        );
+                    },
+                  ),
+                ),
+              ),
             if (_conversations.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(
@@ -128,6 +170,7 @@ class _SavedConversationsScreenState
                       ? (_conversations.isEmpty
                           ? _EmptyHistory(
                               isBn: isBn,
+                              cloudOn: cloudOn,
                               onStart: () {
                                 ref
                                     .read(conversationProvider.notifier)
@@ -222,9 +265,14 @@ class _SavedConversationsScreenState
 
 /// First-run state: a new user has no history. It must never be filled with sample cases.
 class _EmptyHistory extends StatelessWidget {
-  const _EmptyHistory({required this.isBn, required this.onStart});
+  const _EmptyHistory({
+    required this.isBn,
+    required this.cloudOn,
+    required this.onStart,
+  });
 
   final bool isBn;
+  final bool cloudOn;
   final VoidCallback onStart;
 
   @override
@@ -233,9 +281,13 @@ class _EmptyHistory extends StatelessWidget {
         icon: Icons.forum_outlined,
         title:
             isBn ? 'এখনো কোনো সংরক্ষিত আলাপ নেই' : 'No saved conversations yet',
-        body: isBn
-            ? 'আপনার সমস্যার কথা লিখে প্রশ্ন করুন। আপনার আলাপ শুধু এই ফোনেই সংরক্ষিত থাকবে।'
-            : 'Ask about your problem. Your conversations are saved on this phone only.',
+        body: cloudOn
+            ? (isBn
+                ? 'আপনার সমস্যার কথা লিখে প্রশ্ন করুন। আপনার আলাপ এই ফোনে সংরক্ষিত থাকবে এবং অনলাইন প্রশ্ন অ্যাকাউন্টে ৯০ দিন থাকবে।'
+                : 'Ask about your problem. Your conversations are saved on this phone, and online questions are kept in your account for 90 days.')
+            : (isBn
+                ? 'আপনার সমস্যার কথা লিখে প্রশ্ন করুন। আপনার আলাপ শুধু এই ফোনেই সংরক্ষিত থাকবে।'
+                : 'Ask about your problem. Your conversations are saved on this phone only.'),
         action: FilledButton.icon(
           onPressed: onStart,
           icon: const Icon(Icons.edit_outlined, size: 20),

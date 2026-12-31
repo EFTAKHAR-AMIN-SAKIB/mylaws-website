@@ -1118,6 +1118,66 @@ abstract class AppLocalizations {
   /// **'Deleted after 90 days. When off, questions count toward the daily limit but are not stored.'**
   String get settingsCloudHistoryBody;
 
+  /// No description provided for @settingsCloudHistoryOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Off — saved on this phone only. Online questions count toward your daily limit, not stored on our server.'**
+  String get settingsCloudHistoryOffBody;
+
+  /// No description provided for @settingsCloudHistoryOnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On — online questions are also kept in your account for 90 days. Turn off anytime.'**
+  String get settingsCloudHistoryOnBody;
+
+  /// No description provided for @settingsCloudHistoryTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Account history is on (kept for 90 days).'**
+  String get settingsCloudHistoryTurnedOn;
+
+  /// No description provided for @settingsCloudHistoryTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Account history is off — new questions stay on this phone only.'**
+  String get settingsCloudHistoryTurnedOff;
+
+  /// No description provided for @settingsPrivacyFooterSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved conversations and drafts always stay on this phone. This switch only applies to future online questions.'**
+  String get settingsPrivacyFooterSignedIn;
+
+  /// No description provided for @settingsPrivacyFooterGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your conversations and drafts stay on this phone only. Sign in to manage account history.'**
+  String get settingsPrivacyFooterGuest;
+
+  /// No description provided for @conversationsCloudOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone only'**
+  String get conversationsCloudOffTitle;
+
+  /// No description provided for @conversationsCloudOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Account history is off. Turn on to also keep online questions in your account (90 days).'**
+  String get conversationsCloudOffBody;
+
+  /// No description provided for @conversationsCloudOnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also saved in your account'**
+  String get conversationsCloudOnTitle;
+
+  /// No description provided for @conversationsCloudOnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Online questions are kept in your account for 90 days. Turn off to keep them on this phone only.'**
+  String get conversationsCloudOnBody;
+
   /// No description provided for @settingsDeleteConversations.
   ///
   /// In en, this message translates to:

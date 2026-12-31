@@ -570,6 +570,44 @@ class AppLocalizationsBn extends AppLocalizations {
       '৯০ দিন পর মুছে যায়। বন্ধ থাকলে প্রশ্ন শুধু দৈনিক সীমায় গোনা হয়, রাখা হয় না।';
 
   @override
+  String get settingsCloudHistoryOffBody =>
+      'বন্ধ আছে — প্রশ্ন শুধু এই ফোনেই থাকে। অনলাইন প্রশ্ন দৈনিক সীমায় গোনা হয়, আমাদের সার্ভারে রাখা হয় না।';
+
+  @override
+  String get settingsCloudHistoryOnBody =>
+      'চালু আছে — অনলাইন প্রশ্নগুলো আপনার অ্যাকাউন্টেও ৯০ দিন পর্যন্ত রাখা হয়। যেকোনো সময় বন্ধ করতে পারবেন।';
+
+  @override
+  String get settingsCloudHistoryTurnedOn =>
+      'অ্যাকাউন্টে প্রশ্ন সংরক্ষণ চালু হয়েছে (৯০ দিন থাকবে)।';
+
+  @override
+  String get settingsCloudHistoryTurnedOff =>
+      'অ্যাকাউন্টে প্রশ্ন সংরক্ষণ বন্ধ — নতুন প্রশ্ন শুধু এই ফোনেই থাকবে।';
+
+  @override
+  String get settingsPrivacyFooterSignedIn =>
+      'সংরক্ষিত আলাপ ও খসড়া সবসময় এই ফোনেই থাকে। এই সুইচ শুধু ভবিষ্যতের অনলাইন প্রশ্নের জন্য কাজ করে।';
+
+  @override
+  String get settingsPrivacyFooterGuest =>
+      'আপনার আলাপ ও খসড়া শুধু এই ফোনেই থাকে। অ্যাকাউন্ট হিস্ট্রি চালু বা বন্ধ করতে সাইন ইন করুন।';
+
+  @override
+  String get conversationsCloudOffTitle => 'শুধু এই ফোনেই সংরক্ষিত';
+
+  @override
+  String get conversationsCloudOffBody =>
+      'অ্যাকাউন্ট হিস্ট্রি বন্ধ আছে। চাইলে অনলাইন প্রশ্ন অ্যাকাউন্টেও (৯০ দিন) রাখতে চালু করুন।';
+
+  @override
+  String get conversationsCloudOnTitle => 'আপনার অ্যাকাউন্টেও সংরক্ষিত';
+
+  @override
+  String get conversationsCloudOnBody =>
+      'অনলাইন প্রশ্ন অ্যাকাউন্টে ৯০ দিন থাকে। শুধু ফোনে রাখতে চাইলে বন্ধ করুন।';
+
+  @override
   String get settingsDeleteConversations => 'সংরক্ষিত আলাপ মুছুন';
 
   @override
