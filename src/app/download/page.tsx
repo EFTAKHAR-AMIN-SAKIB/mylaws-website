@@ -830,8 +830,8 @@ export default function ApplicationPage() {
                     </span>
                     <p className="text-secondary-light leading-relaxed text-xs">
                       {t(
-                        'অফলাইন ব্যবহার ফোনেই থাকে। অনলাইন প্রশ্ন উত্তর দেওয়ার জন্য আমাদের সার্ভারে যায় এবং আপনি বন্ধ না করলে ৯০ দিন অ্যাকাউন্টের ইতিহাসে থাকে।',
-                        'Offline use stays on the phone. Online questions go to our server to be answered and stay in your account history for 90 days unless you turn that off.'
+                        'ডিফল্টভাবে আপনার প্রশ্ন ফোনেই থাকে। আপনি নিজে চালু করলেই কেবল ক্লাউড ইতিহাসে (৯০ দিন) রাখা হয়। ১.২.৬ ও তার আগের সংস্করণে এটি ডিফল্টভাবে চালু ছিল।',
+                        'Saved on your phone by default. Cloud history (90 days) only if you turn it on. Versions 1.2.6 and earlier had it on by default.'
                       )}{' '}
                       <Link href="/privacy" className="underline hover:text-primary-light">
                         {t('গোপনীয়তা নীতি', 'Privacy policy')}

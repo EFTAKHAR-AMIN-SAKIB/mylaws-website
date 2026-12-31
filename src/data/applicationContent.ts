@@ -358,9 +358,9 @@ export const applicationPageContent: ApplicationPageContent = {
         questionBn: 'আমার প্রশ্ন কোথায় যায়?',
         questionEn: 'Where do my questions go?',
         answerBn:
-          'অফলাইন ব্যবহার ফোনেই থাকে। অনলাইনে প্রশ্ন করলে উত্তর দেওয়ার জন্য তা আমাদের সার্ভারে যায়, এবং আপনি বন্ধ না করলে আপনার অ্যাকাউন্টের ইতিহাসে ৯০ দিন রাখা হয়। বিস্তারিত গোপনীয়তা নীতিতে।',
+          'অফলাইন ব্যবহার ফোনেই থাকে। অনলাইনে প্রশ্ন করলে উত্তর দেওয়ার জন্য তা আমাদের সার্ভারে যায়; ডিফল্টভাবে প্রশ্ন আপনার ফোনেই থাকে, এবং আপনি নিজে চালু করলেই কেবল অ্যাকাউন্টের ক্লাউড ইতিহাসে ৯০ দিন রাখা হয় (১.২.৬ ও তার আগের সংস্করণে এটি ডিফল্টভাবে চালু ছিল)। বিস্তারিত গোপনীয়তা নীতিতে।',
         answerEn:
-          'Offline use stays on the phone. Questions you ask online go to our server to be answered and are kept in your account history for 90 days unless you turn that off. Details are in the privacy policy.',
+          'Offline use stays on the phone. Questions you ask online go to our server to be answered; they are saved on your phone by default, and kept in your account cloud history for 90 days only if you turn it on (versions 1.2.6 and earlier had it on by default). Details are in the privacy policy.',
       },
       {
         id: 'what_can_i_use_today',

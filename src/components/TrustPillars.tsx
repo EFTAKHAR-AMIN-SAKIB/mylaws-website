@@ -6,7 +6,7 @@
  *   - the section of the Act as it is written, and the MyLaws answer drawn from the same words
  *   - what stays on the device and what an account keeps, with a copy of the real "account history" switch
  * What this section says about privacy must match src/app/privacy/page.tsx. Account history is off by default on
- * the website only; the Android app has its own setting, so do not widen that claim.
+ * the website and Android app 1.2.7+ (versions 1.2.6 and earlier had it on by default).
  */
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -103,7 +103,7 @@ function PrivacyExhibit({ t }: { t: T }) {
       <button type="button" role="switch" aria-checked={kept} onClick={() => setKept((v) => !v)} className="tr-switch-row">
         <span>
           <b>{t('অ্যাকাউন্টে ইতিহাস রাখুন', 'Keep history in my account')}</b>
-          <small>{kept ? t('চালু। যেকোনো সময় বন্ধ করা যায়।', 'On. Turn it off any time.') : t('ওয়েবসাইটে শুরু থেকেই বন্ধ থাকে।', 'Off by default on the website.')}</small>
+          <small>{kept ? t('চালু। যেকোনো সময় বন্ধ করা যায়।', 'On. Turn it off any time.') : t('ডিফল্টভাবে ফোনে বা ব্রাউজারেই থাকে; আপনি চালু করলেই ক্লাউডে যায় (অ্যাপ ১.২.৬ ও আগে চালু ছিল)।', 'Saved on your phone or browser by default. Cloud history only if you turn it on (app 1.2.6 and earlier had it on).')}</small>
         </span>
         <span className="tr-switch" aria-hidden="true" />
       </button>
@@ -135,8 +135,8 @@ export function TrustPillars() {
       exhibit: <PrivacyExhibit t={t} />,
       title: t('আপনার ইতিহাস থাকে আপনার ডিভাইসেই', 'Your history stays on your device'),
       body: t(
-        'ওয়েবসাইটে আপনার কথোপকথন থাকে নিজের ব্রাউজারেই। অন্য ডিভাইস থেকে দেখতে চাইলে অ্যাকাউন্টে ইতিহাস রাখা চালু করতে পারেন।',
-        'On the website, conversations are saved in your own browser. Want to see them on another device? You can turn on account history.'
+        'ওয়েবসাইট ও অ্যান্ড্রয়েড অ্যাপ (১.২.৭+)-এ কথোপকথন ডিফল্টভাবে আপনার ডিভাইসেই থাকে। আপনি নিজে চালু করলেই কেবল ক্লাউড ইতিহাসে রাখা হয় (১.২.৬ ও আগের অ্যাপে এটি ডিফল্টভাবে চালু ছিল)।',
+        'On the website and Android app (1.2.7+), conversations are saved on your device by default. Cloud history is kept only if you turn it on (app versions 1.2.6 and earlier had it on by default).'
       ),
       facts: [
         t('দরখাস্ত ও প্রমাণের ছবি আমাদের সার্ভারে রাখা হয় না', 'Drafts and evidence photos are never stored on our servers'),

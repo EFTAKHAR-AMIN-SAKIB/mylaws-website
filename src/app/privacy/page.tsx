@@ -49,7 +49,7 @@ export default function PrivacyPage() {
           </p>
 
           <p className="text-xs text-secondary-light/80 font-hind">
-            {t('সর্বশেষ হালনাগাদ: ৩০ ডিসেম্বর ২০২৬', 'Last updated: 30 December 2026')}
+            {t('সর্বশেষ হালনাগাদ: ৩১ ডিসেম্বর ২০২৬', 'Last updated: 31 December 2026')}
           </p>
         </div>
 
@@ -267,8 +267,8 @@ export default function PrivacyPage() {
             </p>
             <p>
               {t(
-                'সাইন ইন করা ব্যবহারকারীর জন্য Cloudflare D1-এ দুটি অংশ থাকে: (ক) প্রোফাইল ও দৈনিক কোটা রেকর্ড (UID, ইমেইল, নাম, দৈনিক/মোট প্রশ্নের সংখ্যা), এবং (খ) অ্যাকাউন্ট ইতিহাস (ওয়েবসাইটে কেবল আপনি চালু করলে; অ্যাপে তার Settings অনুযায়ী: আপনার প্রশ্ন ও উত্তরের সংক্ষিপ্ত অংশ)। সাধারণ সম্ভাষণ বা সক্ষমতা-সংক্রান্ত প্রশ্ন কোটায় গোনা হয় না এবং সংরক্ষিতও হয় না। অনুগ্রহ করে প্রশ্নে সংবেদনশীল এনআইডি নম্বর, পাসওয়ার্ড বা ব্যাংক পিন দেবেন না।',
-                'For signed in users, Cloudflare D1 stores: (a) your profile and quota record (Firebase UID, email, display name, provider, and daily or total query counts), and (b) your account history (on the website only if you turn it on; in the app as set in its Settings: your question up to 2,000 characters and a short answer snippet up to 1,000 characters). Greetings and capability questions are neither counted nor saved. Please avoid entering sensitive NID numbers, passwords, or banking PINs in prompts.'
+                'সাইন ইন করা ব্যবহারকারীর জন্য Cloudflare D1-এ দুটি অংশ থাকে: (ক) প্রোফাইল ও দৈনিক কোটা রেকর্ড (UID, ইমেইল, নাম, দৈনিক/মোট প্রশ্নের সংখ্যা), এবং (খ) অ্যাকাউন্ট ইতিহাস (ওয়েবসাইট ও অ্যান্ড্রয়েড অ্যাপ ১.২.৭+-এ ডিফল্টভাবে বন্ধ, কেবল আপনি চালু করলে: আপনার প্রশ্ন ও উত্তরের সংক্ষিপ্ত অংশ; অ্যাপ ১.২.৬ ও তার আগের সংস্করণে এটি ডিফল্টভাবে চালু ছিল)। সাধারণ সম্ভাষণ বা সক্ষমতা-সংক্রান্ত প্রশ্ন কোটায় গোনা হয় না এবং সংরক্ষিতও হয় না। অনুগ্রহ করে প্রশ্নে সংবেদনশীল এনআইডি নম্বর, পাসওয়ার্ড বা ব্যাংক পিন দেবেন না।',
+                'For signed in users, Cloudflare D1 stores: (a) your profile and quota record (Firebase UID, email, display name, provider, and daily or total query counts), and (b) your account history (off by default on the website and Android app 1.2.7+, saved only if you turn it on: your question up to 2,000 characters and a short answer snippet up to 1,000 characters; app versions 1.2.6 and earlier had it on by default). Greetings and capability questions are neither counted nor saved. Please avoid entering sensitive NID numbers, passwords, or banking PINs in prompts.'
               )}
             </p>
           </section>
@@ -325,8 +325,8 @@ export default function PrivacyPage() {
                 </span>
                 <span className="block text-xs text-secondary-light mt-0.5">
                   {t(
-                    'ডিফল্টভাবে বন্ধ। চালু করলে এই ব্রাউজার থেকে করা নতুন প্রশ্ন আপনার অ্যাকাউন্টে (Cloudflare D1) রাখা হয় এবং ৯০ দিন পর মুছে যায়। অ্যান্ড্রয়েড অ্যাপে Settings থেকে আলাদাভাবে নিয়ন্ত্রণ করুন।',
-                    'Off by default. When on, new questions asked from this browser are kept in your account (Cloudflare D1) and deleted after 90 days. In the Android app, control this separately in Settings.'
+                    'ডিফল্টভাবে বন্ধ। চালু করলে এই ব্রাউজার থেকে করা নতুন প্রশ্ন আপনার অ্যাকাউন্টে (Cloudflare D1) রাখা হয় এবং ৯০ দিন পর মুছে যায়। অ্যান্ড্রয়েড অ্যাপ (১.২.৭+)-এও ডিফল্টভাবে প্রশ্ন ফোনেই থাকে এবং কেবল আপনি Settings বা Saved Conversations থেকে চালু করলে ক্লাউডে রাখা হয় (১.২.৬ ও তার আগের সংস্করণে এটি ডিফল্টভাবে চালু ছিল)।',
+                    'Off by default. When on, new questions asked from this browser are kept in your account (Cloudflare D1) and deleted after 90 days. On the Android app (1.2.7+), questions are also saved on your phone by default and cloud history is kept only if you turn it on in Settings or Saved Conversations (versions 1.2.6 and earlier had it on by default).'
                   )}
                 </span>
               </span>

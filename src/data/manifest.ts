@@ -40,31 +40,29 @@ export const legalPackManifest: PackState = {
 
 /**
  * The APK offered on /download. Built with the release upload keystore and distributed as a direct
- * download from GitHub Releases (tag release-1.2.6) ahead of the Play Store release.
+ * download from GitHub Releases (tag release-1.2.7) ahead of the Play Store release.
  * The file is a GitHub Release asset, not part of the Vercel build, so a Git-triggered deployment
  * serves the same download as a CLI one. fileSizeBytes and sha256Checksum are checked against the
  * local build in release/<file> by tests/audit_regression.test.ts when it is present, and against
  * the downloaded asset by scripts/smoke_deployment.mjs.
  */
 export const androidReleaseManifest: AndroidReleaseManifest = {
-  version: '1.2.6',
-  versionCode: 17,
+  version: '1.2.7',
+  versionCode: 18,
   releaseDate: '2026-12-31',
   status: 'available',
   signing: 'release',
   distribution: 'direct_download_preview',
-  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.6/MyLaws-1.2.6-release.apk',
-  fileSizeBytes: 52437108,
-  sha256Checksum: '1996616da45de6cd4b17b4d196d82d37ede22bcaf0baffe3a605d493efa5f7df',
+  apkUrl: 'https://github.com/EFTAKHAR-AMIN-SAKIB/mylaws-website/releases/download/release-1.2.7/MyLaws-1.2.7-release.apk',
+  fileSizeBytes: 52453672,
+  sha256Checksum: '44ebd8b6ae55c377004c2baa823e69ecbac53f2e9d967c4873cfa6c516a79089',
   minimumAndroidVersion: 'Android 8.0 (API level 26)',
   recommendedRam: 'Not yet measured on low-RAM phones',
   // Only devices this exact build was actually run on.
-  testedDevices: ['Xiaomi 24116RACCG, Android 16 (arm64), Wi-Fi: installed as an update (sign-in kept); an online answer checked'],
+  testedDevices: ['Xiaomi 24116RACCG, Android 16 (arm64): installed as an update over 1.2.6 (sign-in kept); account history started off and toggling on/off persisted'],
   changeLog: [
-    'More offline answers: everyday guides (an intruder at home, a gas leak, repairs, dowry and more) and more stored answers, all from text written in advance.',
-    'Offline, the app understands Bangla typed with a phone keyboard and common misspellings.',
-    'New offline questions and guides now arrive with the law data update, without a new app.',
-    'The optional on-phone AI model is removed. If you downloaded it earlier, free its space under Offline & updates.',
-    'Installs as an update over 1.2.5 and keeps your conversations and sign-in.',
+    'Account (cloud) history is now off by default: your questions stay on your phone unless you turn it on.',
+    'Clearer privacy controls in Settings and Saved Conversations to see where questions are saved and toggle account history in one tap.',
+    'Installs as an update over 1.2.6 and keeps your conversations and sign-in (account history resets to off until you opt in).',
   ],
 };
