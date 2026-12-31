@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   AGENT_CONCEPT,
+  currentPhase,
   journeySentence,
-  nextPhase,
   PHASES,
   PLANNED_NOTE,
   READY_EXAMPLE,
@@ -28,10 +28,10 @@ describe('roadmap data', () => {
     expect(PHASES.map((p) => p.id)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
-  it('runs complete, then exactly one next, then planned', () => {
-    expect(PHASES.map((p) => p.status)).toEqual(['complete', 'complete', 'next', 'planned', 'planned', 'planned']);
-    expect(PHASES.filter((p) => p.status === 'next')).toHaveLength(1);
-    expect(nextPhase()?.title.en).toBe('Agent Mode');
+  it('runs complete, then exactly one current, then planned', () => {
+    expect(PHASES.map((p) => p.status)).toEqual(['complete', 'complete', 'current', 'planned', 'planned', 'planned']);
+    expect(PHASES.filter((p) => p.status === 'current')).toHaveLength(1);
+    expect(currentPhase()?.title.en).toBe('Agent Mode');
   });
 
   it('counts the completed phases', () => {
@@ -42,8 +42,8 @@ describe('roadmap data', () => {
 
   it('writes the summary sentence from the data', () => {
     expect(journeySentence()).toEqual({
-      bn: '৬টা ধাপের ২টা শেষ। এরপর আসছে এজেন্ট মোড।',
-      en: '2 of 6 phases complete. Agent Mode is next.',
+      bn: '৬টা ধাপের ২টা শেষ। এখন কাজ চলছে: এজেন্ট মোড।',
+      en: '2 of 6 phases complete. Agent Mode is in progress.',
     });
   });
 
@@ -72,8 +72,12 @@ describe('roadmap data', () => {
     }
   });
 
-  it('offers a link only for what works today', () => {
-    for (const p of PHASES) expect(Boolean(p.link), `phase ${p.id}`).toBe(p.status === 'complete');
+  it('offers a link only for what can be tried today', () => {
+    for (const p of PHASES) expect(Boolean(p.link), `phase ${p.id}`).toBe(p.status !== 'planned');
+  });
+
+  it('ticks nothing in a planned phase', () => {
+    for (const p of PHASES.filter((x) => x.status === 'planned')) expect(p.tasks.some((task) => task.done), `phase ${p.id}`).toBe(false);
   });
 
   it('keeps the note about the planned phases true', () => {

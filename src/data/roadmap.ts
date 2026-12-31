@@ -7,10 +7,11 @@ import { toBanglaNum } from '@/lib/text';
  *
  * The Bangla is written the way people talk: short, everyday words, no office language.
  *
- * Rules for this text: no launch dates, no percentages, no database sizes (they keep growing), and nothing in a phase that is not complete may
+ * Rules for this text: no launch dates, no percentages, no database sizes (they keep growing), and nothing in a planned phase may
  * read as if it can be used today. Checked by tests/roadmap.test.ts.
  */
-export type PhaseStatus = 'complete' | 'next' | 'planned';
+/** `current`: the one phase being worked on now. Parts of it may already work (tasks marked done). */
+export type PhaseStatus = 'complete' | 'current' | 'planned';
 
 export interface PhaseTask {
   text: Pair;
@@ -25,13 +26,13 @@ export interface Phase {
   caption: Pair;
   summary: Pair;
   tasks: readonly PhaseTask[];
-  /** Where to try it. Only complete phases have one. */
+  /** Where to try it. Planned phases have none. */
   link?: { href: string; label: Pair };
 }
 
 export const STATUS_LABEL: Record<PhaseStatus, Pair> = {
   complete: { bn: 'হয়ে গেছে', en: 'Complete' },
-  next: { bn: 'এরপর', en: 'Next' },
+  current: { bn: 'কাজ চলছে', en: 'In progress' },
   planned: { bn: 'পরে আসবে', en: 'Planned' },
 };
 
@@ -73,32 +74,35 @@ export const PHASES: readonly Phase[] = [
   },
   {
     id: 3,
-    status: 'next',
+    status: 'current',
     title: { bn: 'এজেন্ট মোড', en: 'Agent Mode' },
-    caption: { bn: 'আপনি বলবেন, এজেন্ট গুছিয়ে দেবে', en: 'You talk, the agent prepares everything' },
+    caption: { bn: 'আপনি বলবেন, এজেন্ট গুছিয়ে দেবে', en: 'You talk, the agent prepares it' },
     summary: {
-      bn: 'এখন আপনি লিখে প্রশ্ন করেন। এরপর এজেন্ট আপনার সাথে কথা বলবে, সমস্যাটা বুঝে সব কাগজ গুছিয়ে দেবে।',
-      en: 'Today MyLaws has chat. Next, an agent will talk with you in real time, understand the problem and prepare everything.',
+      bn: 'এজেন্ট আপনার সাথে কথা বলে, সমস্যাটা বুঝে কেস ফাইল গুছিয়ে দেয়। এখন আমরা এটাকে আরও শক্তিশালী আর নির্ভুল করছি।',
+      en: 'The agent talks with you, understands the problem and builds your case file. We are now making it more powerful and more accurate.',
     },
     tasks: [
       {
-        done: false,
-        text: { bn: 'কী কী জানা দরকার, নিজেই জিজ্ঞেস করবে', en: 'Asks questions to collect the facts and papers' },
+        done: true,
+        text: { bn: 'কী কী জানা দরকার, নিজেই জিজ্ঞেস করে', en: 'Asks questions to collect the facts and papers' },
       },
       {
-        done: false,
+        done: true,
         text: {
           bn: 'আবেদন, কাগজের লিস্ট আর শেষ তারিখ, সব এক ফাইলে',
           en: 'One case file: application, document list, deadlines',
         },
       },
-      { done: false, text: { bn: 'বাংলায় মুখে কথা বলা যাবে', en: 'Live voice conversation in Bangla' } },
+      { done: true, text: { bn: 'বাংলায় মুখে কথা বলা যায়', en: 'Live voice conversation in Bangla' } },
+      { done: false, text: { bn: 'কথাবার্তা আরও সাবলীল হবে', en: 'Smoother conversation' } },
+      { done: false, text: { bn: 'কেস ফাইল আরও নির্ভুল হবে', en: 'More accurate case files' } },
       {
         done: false,
         text: { bn: 'আইনের লেখাগুলো আইনজীবীরা দেখে দেবেন', en: 'Legal content reviewed by practising lawyers' },
       },
       { done: false, text: { bn: 'অ্যাপ পাওয়া যাবে গুগল প্লেতে', en: 'App published on Google Play' } },
     ],
+    link: { href: '/ask?mode=agent', label: { bn: 'এজেন্ট মোড চালু করুন', en: 'Try Agent Mode' } },
   },
   {
     id: 4,
@@ -181,11 +185,11 @@ export const READY_EXAMPLE = {
   print: { bn: 'প্রিন্টের জন্য রেডি', en: 'Ready to print' },
 } as const;
 
-/** The Agent Mode illustration: a concept, never a working feature. */
+/** The Agent Mode illustration: a drawn example, not a recording of the real thing. */
 export const AGENT_CONCEPT = {
-  label: { bn: 'এটা শুধু ধারণা, এখনো চালু হয়নি', en: 'Concept, not available yet' },
+  label: { bn: 'উদাহরণ', en: 'Example' },
   promise: {
-    bn: 'এজেন্ট সব গুছিয়ে দেবে। তবে কী জমা দেবেন বা পাঠাবেন, সেটা ঠিক করবেন আপনি।',
+    bn: 'এজেন্ট সব গুছিয়ে দেয়। তবে কী জমা দেবেন বা পাঠাবেন, সেটা ঠিক করবেন আপনি।',
     en: 'The agent prepares. You decide what is submitted or sent.',
   },
   agent: { bn: 'এজেন্ট', en: 'Agent' },
@@ -212,15 +216,15 @@ export function roadmapProgress(phases: readonly Phase[] = PHASES): { total: num
   return { total: phases.length, done: phases.filter((p) => p.status === 'complete').length };
 }
 
-export const nextPhase = (phases: readonly Phase[] = PHASES): Phase | undefined =>
-  phases.find((p) => p.status === 'next');
+export const currentPhase = (phases: readonly Phase[] = PHASES): Phase | undefined =>
+  phases.find((p) => p.status === 'current');
 
-/** "2 of 6 phases complete. Agent Mode is next." The one sentence a visitor must leave with. */
+/** "2 of 6 phases complete. Agent Mode is in progress." The one sentence a visitor must leave with. */
 export function journeySentence(phases: readonly Phase[] = PHASES): Pair {
   const { total, done } = roadmapProgress(phases);
-  const next = nextPhase(phases);
+  const current = currentPhase(phases);
   return {
-    bn: `${toBanglaNum(total)}টা ধাপের ${toBanglaNum(done)}টা শেষ।${next ? ` এরপর আসছে ${next.title.bn}।` : ''}`,
-    en: `${done} of ${total} phases complete.${next ? ` ${next.title.en} is next.` : ''}`,
+    bn: `${toBanglaNum(total)}টা ধাপের ${toBanglaNum(done)}টা শেষ।${current ? ` এখন কাজ চলছে: ${current.title.bn}।` : ''}`,
+    en: `${done} of ${total} phases complete.${current ? ` ${current.title.en} is in progress.` : ''}`,
   };
 }

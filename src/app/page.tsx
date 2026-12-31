@@ -12,12 +12,8 @@ import { RoadmapStrip } from '@/components/roadmap/RoadmapStrip';
 import { TOPIC_ICONS } from '@/components/topicIcons';
 import { HOME_TOPIC_IDS, TOPICS } from '@/data/topics';
 import {
-  ArrowRight,
-  BookOpen,
   CheckCircle2,
   ChevronRight,
-  FileText,
-  ListChecks,
   MessageSquare,
   PhoneCall,
   Smartphone,
@@ -43,12 +39,6 @@ export default function HomePage() {
   const { lang, t } = useApp();
   const turntableContainerRef = useRef<HTMLDivElement | null>(null);
   const isDesktop = useIsDesktop();
-
-  const promises = [
-    { icon: BookOpen, title: t('আইন বুঝুন', 'Understand'), caption: t('সহজ ভাষায়', 'in plain words') },
-    { icon: ListChecks, title: t('করণীয় জানুন', 'Next steps'), caption: t('ধাপে ধাপে', 'one by one') },
-    { icon: FileText, title: t('আবেদন নিন', 'Application'), caption: t('জমার জন্য তৈরি', 'ready to print') },
-  ];
 
   const homeTopics = TOPICS.filter((topic) => HOME_TOPIC_IDS.includes(topic.id));
 
@@ -105,64 +95,19 @@ export default function HomePage() {
                   )}
                 </p>
 
-                <ul className="hidden sm:grid grid-cols-3 max-w-xl rounded-2xl border border-border-light bg-surface-cardLight py-3 shadow-2xs divide-x divide-border-light">
-                  {promises.map(({ icon: Icon, title, caption }) => (
-                    <li key={title} className="flex flex-col items-center px-1 text-center">
-                      <span className="mb-1.5 grid h-9 w-9 place-items-center rounded-xl bg-accent-light/10 text-accent-light" aria-hidden="true">
-                        <Icon className="h-[18px] w-[18px]" />
-                      </span>
-                      <span className="font-anek text-[15px] sm:text-base font-bold text-primary-light leading-snug">{title}</span>
-                      <span className="font-hind text-sm text-secondary-light leading-snug">{caption}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href="/ask"
-                  className="sm:hidden flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-accent-light px-5 py-3 font-hind text-base font-bold text-white transition-colors hover:bg-[#6E4B1C] active-press"
-                >
-                  {t('প্রশ্ন করুন', 'Ask a question')}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-
-                {/* Assistant and app buttons (tablet and desktop) */}
-                <div className="hidden sm:flex flex-row items-center gap-3.5 pt-1">
-                  <Link
-                    href="/ask"
-                    className="glassy-action-btn group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-wider transition-all shadow-sm hover:scale-[1.02] active:scale-95"
-                    title={t('অনলাইন এআই সহকারী খুলুন', 'Open Online AI Assistant')}
-                  >
-                    <span className="glassy-shimmer-beam" aria-hidden="true" />
-                    <span className="relative z-10 flex items-center gap-2">
-                      <MessageSquare className="h-4 w-4 text-accent-light group-hover:scale-110 transition-transform shrink-0" />
-                      <span className={lang === 'bn' ? 'font-hind font-bold text-xs text-primary-light' : 'font-cinzel font-bold text-xs tracking-wider text-primary-light'}>
-                        {t('অনলাইন সহকারী', 'OPEN ASSISTANT')}
-                      </span>
-                      <span className="ml-0.5 rounded px-1.5 py-0.5 text-[10px] font-bold tracking-tight bg-black text-white shadow-2xs">
-                        AI
-                      </span>
-                    </span>
+                {/* One filled button; the header and the sections below use the same pair */}
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:pt-1">
+                  <Link href="/ask" className="btn-ink">
+                    <MessageSquare className="h-[18px] w-[18px] text-[#E8CF9C]" aria-hidden="true" />
+                    {t('প্রশ্ন করুন', 'Ask a question')}
                   </Link>
-
-                  <Link
-                    href="/download"
-                    className="glassy-action-btn glassy-delay group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-wider transition-all shadow-sm hover:scale-[1.02] active:scale-95"
-                    title={t('অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করুন', 'Download Android App (APK)')}
-                  >
-                    <span className="glassy-shimmer-beam" aria-hidden="true" />
-                    <span className="relative z-10 flex items-center gap-2">
-                      <Smartphone className="h-4 w-4 text-accent-light group-hover:scale-110 transition-transform shrink-0" />
-                      <span className={lang === 'bn' ? 'font-hind font-bold text-xs text-primary-light' : 'font-cinzel font-bold text-xs tracking-wider text-primary-light'}>
-                        {t('অফলাইন অ্যাপ', 'GET APP')}
-                      </span>
-                      <span className="ml-0.5 rounded px-1.5 py-0.5 text-[10px] font-bold tracking-tight bg-black text-white shadow-2xs">
-                        APK
-                      </span>
-                    </span>
+                  <Link href="/download" className="btn-line max-sm:!hidden">
+                    <Smartphone className="h-[18px] w-[18px]" aria-hidden="true" />
+                    {t('অ্যান্ড্রয়েড অ্যাপ নিন', 'Get the Android app')}
                   </Link>
                 </div>
 
-                <p className="flex items-start gap-1.5 font-hind text-sm text-secondary-light">
+                <p className="flex items-start gap-1.5 font-hind text-base text-secondary-light">
                   <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-accent-light" aria-hidden="true" />
                   <span>
                     {t(
@@ -187,15 +132,17 @@ export default function HomePage() {
         {/* Three plain reasons to trust it */}
         <TrustPillars />
 
-        {/* Where MyLaws stands, and the way to /roadmap */}
-        <RoadmapStrip />
-
         {/* Topics: short links into "আইন ও বিষয়" */}
-        <section aria-labelledby="home-topics-title" className="border-b border-border-light/80 bg-white py-10 sm:py-16">
+        <section aria-labelledby="home-topics-title" className="border-b border-border-light/80 bg-white py-10 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 id="home-topics-title" className="font-display sm:text-center text-2xl sm:text-4xl font-bold text-primary-light [text-wrap:balance]">
-              {t('কোন বিষয়ে জানতে চান?', 'What do you need help with?')}
-            </h2>
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+              <h2 id="home-topics-title" className="home-title">
+                {t('কোন বিষয়ে জানতে চান?', 'What do you need help with?')}
+              </h2>
+              <Link href="/sources" className="home-link tap-target max-sm:!hidden">
+                {t('সব আইন ও বিষয় দেখুন', 'See all laws and topics')}
+              </Link>
+            </div>
             {/* Phones: one list with thin dividers. Wider screens: separate cards. */}
             <ul className="mt-5 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4 max-sm:divide-y max-sm:divide-border-light max-sm:overflow-hidden max-sm:rounded-2xl max-sm:border max-sm:border-border-light max-sm:bg-surface-cardLight">
               {homeTopics.map((topic) => {
@@ -204,47 +151,51 @@ export default function HomePage() {
                   <li key={topic.id}>
                     <Link
                       href={`/sources?topic=${topic.id}`}
-                      className="group flex min-h-[56px] sm:min-h-[52px] items-center gap-3 sm:rounded-xl sm:border border-border-light bg-surface-cardLight px-4 sm:px-3.5 py-2.5 transition-colors hover:border-accent-light"
+                      className="group flex h-full min-h-[56px] items-center sm:items-start gap-3 sm:gap-4 sm:rounded-2xl sm:border border-border-light bg-surface-cardLight px-4 py-2.5 sm:p-5 transition-colors hover:border-accent-light"
                     >
-                      <Icon className="h-5 w-5 shrink-0 text-accent-light" aria-hidden="true" />
-                      <span className="min-w-0 flex-1 font-hind text-base font-semibold text-primary-light">{t(topic.title.bn, topic.title.en)}</span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-accent-light transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <Icon className="h-5 w-5 sm:mt-0.5 sm:h-6 sm:w-6 shrink-0 text-accent-light" aria-hidden="true" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-hind text-base sm:text-lg font-semibold text-primary-light leading-snug">{t(topic.title.bn, topic.title.en)}</span>
+                        <span className="mt-1 hidden sm:block font-hind text-base text-secondary-light leading-relaxed">{t(topic.summary.bn, topic.summary.en)}</span>
+                      </span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-accent-light sm:hidden" aria-hidden="true" />
                     </Link>
                   </li>
                 );
               })}
             </ul>
-            <p className="mt-4 sm:mt-5 sm:text-center">
-              <Link href="/sources" className="tap-target inline-flex items-center gap-1.5 font-hind text-base font-semibold text-accent-light hover:underline">
+            <p className="mt-4 sm:hidden">
+              <Link href="/sources" className="home-link tap-target">
                 {t('সব আইন ও বিষয় দেখুন', 'See all laws and topics')}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </p>
           </div>
         </section>
 
         {/* Government legal aid strip */}
-        <aside aria-label={t('সরকারি আইনি সহায়তা', 'Government legal aid')} className="bg-white">
-          <div className="mx-auto flex max-w-7xl flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-6 px-4 py-5 sm:px-6 lg:px-8">
-            <p className="font-hind text-base text-secondary-light">
+        <aside aria-label={t('সরকারি আইনি সহায়তা', 'Government legal aid')} className="border-b border-border-light/80 bg-white">
+          <div className="mx-auto flex max-w-7xl flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 px-4 py-7 sm:px-6 lg:px-8">
+            <p className="font-hind text-base sm:text-lg text-secondary-light">
               <strong className="font-bold text-primary-light">{t('আইনজীবী দরকার, কিন্তু টাকা নেই?', 'Need a lawyer but can’t afford one?')}</strong>{' '}
               {t('সরকারি খরচে আইনজীবী পেতে ফোন করুন।', 'Call to ask for a government-paid lawyer.')}
             </p>
-            <div className="flex shrink-0 items-center gap-5">
+            <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-3">
               <a
                 href="tel:16699"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#5C3F17] px-4 py-2.5 font-hind text-base font-bold text-[#FFF9E6] transition-colors hover:bg-[#3F2A0E] whitespace-nowrap"
+                className="btn-line"
               >
-                <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                <PhoneCall className="h-[18px] w-[18px]" aria-hidden="true" />
                 {t('১৬৬৯৯-এ কল করুন', 'Call 16699')}
               </a>
-              <Link href="/lawyers" className="tap-target inline-flex items-center gap-1 font-hind text-base font-semibold text-[#5C3F17] underline underline-offset-4 whitespace-nowrap">
+              <Link href="/lawyers" className="home-link tap-target whitespace-nowrap">
                 {t('কোথায় যাবেন', 'Where to go')}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
         </aside>
+
+        {/* Where MyLaws stands, and the way to /roadmap */}
+        <RoadmapStrip />
       </main>
 
       <Footer />

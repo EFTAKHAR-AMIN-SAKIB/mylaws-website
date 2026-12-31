@@ -8,7 +8,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { JourneyOverview } from '@/components/roadmap/JourneyOverview';
 import { ReadyPhases } from '@/components/roadmap/ReadyPhases';
-import { NextPhasePanel } from '@/components/roadmap/NextPhasePanel';
+import { CurrentPhasePanel } from '@/components/roadmap/CurrentPhasePanel';
 import { PlannedPhases } from '@/components/roadmap/PlannedPhases';
 
 /**
@@ -54,7 +54,7 @@ export default function RoadmapPage() {
       <main className="flex-1">
         <JourneyOverview />
         <ReadyPhases />
-        <NextPhasePanel />
+        <CurrentPhasePanel />
         <PlannedPhases />
 
         <section aria-labelledby="rm-close-title" className="border-t border-border-light">

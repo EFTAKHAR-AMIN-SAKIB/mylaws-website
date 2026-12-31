@@ -10,10 +10,10 @@ const START = 150;
 const STEP = 700;
 const INK_AFTER_TICK = 200;
 
-// The next phase gets the widest column: it is what the visitor should look at.
-const COLUMNS = PHASES.map((p) => `minmax(0, ${p.status === 'next' ? 1.45 : 1}fr)`).join(' ');
+// The current phase gets the widest column: it is what the visitor should look at.
+const COLUMNS = PHASES.map((p) => `minmax(0, ${p.status === 'current' ? 1.45 : 1}fr)`).join(' ');
 
-/** The first screen. It has to work alone, as one slide: 2 done, Agent Mode next, and a plan after that. */
+/** The first screen. It has to work alone, as one slide: 2 done, Agent Mode in progress, and a plan after that. */
 export function JourneyOverview() {
   const { lang, t, num } = useApp();
   const sentence = journeySentence();

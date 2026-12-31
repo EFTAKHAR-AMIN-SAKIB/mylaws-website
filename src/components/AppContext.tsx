@@ -25,8 +25,8 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  // Bangla is the default; a saved or ?lang= English choice switches after mount (see langBoot.ts).
-  const [lang, setLangState] = useState<Lang>('bn');
+  // English is the default; a saved or ?lang= Bangla choice switches after mount (see langBoot.ts).
+  const [lang, setLangState] = useState<Lang>('en');
   const [mounted, setMounted] = useState(false);
   // Bangla mode shows Bangla digits (১২৩); the header toggle was removed on 2026-12-09.
   const [numerals, setNumeralsState] = useState<Numerals>('bangla');
@@ -52,7 +52,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         if (savedLang && (savedLang === 'bn' || savedLang === 'en')) {
           setLangState(savedLang);
         } else {
-          setLangState('bn');
+          setLangState('en');
         }
       }
     } catch {

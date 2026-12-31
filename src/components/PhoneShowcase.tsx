@@ -1,11 +1,12 @@
 'use client';
 
 /**
- * Interactive 3D phone preview for the landing page: the MyLaws flow (ask → cited answer → checklist →
- * draft) played on a phone with real thickness that follows the pointer (or a finger drag)
- * and turns to a new pose for each step. Pure CSS 3D and one rAF loop, no 3D library: nothing heavy
+ * "From your story to a ready application": the four steps on a stitched rail, beside a stage where the
+ * case file (a sheet of paper) fills in as the same step plays on a 3D phone. The phone has real thickness,
+ * follows the pointer (or a finger drag) and turns to a new pose for each step. Pure CSS 3D and one rAF loop, no 3D library: nothing heavy
  * on the landing page. Autoplay pauses on hover/focus, when the section is off screen or the tab is
- * hidden; with prefers-reduced-motion nothing moves on its own.
+ * hidden, and stops for good once the visitor picks a step; with prefers-reduced-motion nothing moves
+ * on its own.
  *
  * The screen is an illustration of the app's flow. Its example (a stolen wallet: Penal Code s.379,
  * up to 3 years, a fine or both; a GD at the police station) matches the verified corpus answer.
@@ -31,7 +32,6 @@ import {
   Mic,
   RotateCcw,
   Scale,
-  Smartphone,
   X,
 } from 'lucide-react';
 import { useApp } from '@/components/AppContext';
@@ -40,63 +40,52 @@ type SceneId = 'ask' | 'answer' | 'casefile' | 'draft';
 
 interface Scene {
   id: SceneId;
-  icon: React.ComponentType<{ className?: string }>;
   title: [string, string];
   body: [string, string];
   /** Resting pose of the phone for this step, in degrees. */
   pose: { rx: number; ry: number };
-  /** Floating label next to the phone. */
-  callout: [string, string];
 }
 
 const SCENES: Scene[] = [
   {
     id: 'ask',
-    icon: Mic,
     title: ['বলুন, লিখুন বা চিঠির ছবি দিন', 'Speak, write, or snap a notice'],
     body: [
       'এজেন্ট মোডে মুখে কথা বলুন, নিজের ভাষায় লিখুন, কিংবা কোনো চিঠি বা নোটিশের ছবি তুলে দিন।',
       'Talk live in Agent Mode, type in your own words, or snap a photo of a letter or legal notice.',
     ],
-    pose: { rx: 6, ry: -18 },
-    callout: ['কণ্ঠ · লেখা · ছবির পাঠক', 'Voice · Text · Photo reader'],
+    pose: { rx: 3, ry: -13 },
   },
   {
     id: 'answer',
-    icon: BookOpen,
     title: ['সহজ ব্যাখ্যা ও যাচাইকৃত আইন', 'Plain answer & verified law'],
     body: [
       'বাংলাদেশ কোডের আসল ধারা ও আপনার অধিকার সহজ কথায় বুঝিয়ে দেয়, যাচাইকৃত উৎসসহ।',
       'Explains your rights and exact Bangladesh Code sections in plain words, linked straight to the statute.',
     ],
-    pose: { rx: 4, ry: -6 },
-    callout: ['দণ্ডবিধি ১৮৬০ · ধারা ৩৭৯', 'Penal Code 1860 · s.379'],
+    pose: { rx: 3, ry: -8 },
   },
   {
     id: 'casefile',
-    icon: FolderOpen,
     title: ['স্বয়ংক্রিয় লাইভ কেস ফাইল', 'Live case file built as you talk'],
     body: [
       'কথা এগোলেই ঘটনা, প্রয়োজনীয় কাগজ, সরকারি ফি আর করণীয় তালিকা এক ফাইলে গুছিয়ে নেয়।',
       'Facts, required papers, official fees, and your action checklist fill in automatically in one private file.',
     ],
-    pose: { rx: 5, ry: 10 },
-    callout: ['কাগজ · সরকারি ফি · করণীয়', 'Papers · Fees · Checklist'],
+    pose: { rx: 3, ry: -11 },
   },
   {
     id: 'draft',
-    icon: FileText,
     title: ['আবেদন ও কেস শিট প্রস্তুত', 'Ready application & case sheet'],
     body: [
-      'কেস ফাইলের তথ্য থেকেই জিডি বা অভিযোগপত্র তৈরি হয় — এক ক্লিকে প্রিন্ট বা পিডিএফ নিন।',
-      'Your GD or complaint auto-fills from the case file — copy, print, or download a clean A4 PDF in one tap.',
+      'কেস ফাইলের তথ্য থেকেই জিডি বা অভিযোগপত্র তৈরি হয়। এক ক্লিকে প্রিন্ট বা পিডিএফ নিন।',
+      'Your GD or complaint auto-fills from the case file. Copy, print, or download a clean A4 PDF in one tap.',
     ],
-    pose: { rx: 7, ry: -12 },
-    callout: ['অটো-ফিলড · A4 PDF · বাংলা', 'Auto-filled · A4 PDF · Bangla'],
+    pose: { rx: 4, ry: -7 },
   },
 ];
 
-const SCENE_MS = 5600;
+const SCENE_MS = 4200;
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -121,9 +110,9 @@ export function PhoneShowcase() {
   const [inView, setInView] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [started, setStarted] = useState(false); // after mount: no autoplay state in the prerender
+  const [chosen, setChosen] = useState(false); // the visitor picked a step: stop playing on our own
 
   const sectionRef = useRef<HTMLElement | null>(null);
-  const tablistRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const phoneRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLSpanElement | null>(null);
@@ -138,29 +127,22 @@ export function PhoneShowcase() {
 
   useEffect(() => setStarted(true), []);
 
-  useEffect(() => {
-    const list = tablistRef.current;
-    if (!list || list.scrollWidth <= list.clientWidth + 4) return;
-    const btn = list.children[active] as HTMLElement | undefined;
-    if (btn) list.scrollTo({ left: Math.max(0, btn.offsetLeft - 16), behavior: reduced ? 'auto' : 'smooth' });
-  }, [active, reduced]);
-
   // In view?
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.25 });
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.15 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  const paused = !started || reduced || hovering || dragging || !inView;
+  const paused = !started || chosen || reduced || hovering || dragging || !inView;
 
-  // Autoplay with a progress bar driven by rAF (pauses keep the elapsed time).
+  // Autoplay; the thread to the next step is stitched by rAF (pauses keep the elapsed time).
   const elapsed = useRef(0);
   useEffect(() => {
     elapsed.current = 0;
-    if (progressRef.current) progressRef.current.style.transform = 'scaleX(0)';
+    progressRef.current?.style.setProperty('--sewn', '0%');
   }, [active]);
   useEffect(() => {
     if (paused) return;
@@ -175,7 +157,7 @@ export function PhoneShowcase() {
       elapsed.current += now - last;
       last = now;
       const p = Math.min(1, elapsed.current / SCENE_MS);
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`;
+      progressRef.current?.style.setProperty('--sewn', `${(p * 100).toFixed(1)}%`);
       if (p >= 1) {
         setActive((a) => (a + 1) % SCENES.length);
         return;
@@ -191,23 +173,38 @@ export function PhoneShowcase() {
     if (!inView) return;
     let raf = 0;
     const t0 = performance.now();
+    let prev = t0;
+    let lastRx = Number.NaN;
+    let lastRy = Number.NaN;
     const small = window.matchMedia('(max-width: 639px)');
     const loop = (now: number) => {
+      if (document.hidden) {
+        prev = now;
+        raf = requestAnimationFrame(loop);
+        return;
+      }
+      const dt = Math.min(0.05, Math.max(0.001, (now - prev) / 1000));
+      prev = now;
       // On a small screen the phone stands almost straight: easier to read, and less movement beside the text.
       const full = SCENES[activeRef.current].pose;
       const pose = small.matches ? { rx: full.rx * 0.3, ry: full.ry * 0.3 } : full;
       const float = reduced ? 0 : Math.sin((now - t0) / 1400) * (small.matches ? 0.4 : 1.2);
       const goalRx = pose.rx + target.current.rx + dragOffset.current.rx + float * 0.5;
       const goalRy = pose.ry + target.current.ry + dragOffset.current.ry + float;
-      const k = reduced ? 1 : drag.current ? 0.35 : 0.075;
+      const speed = drag.current ? 18 : 6.5;
+      const k = reduced ? 1 : 1 - Math.exp(-dt * speed);
       current.current.rx += (goalRx - current.current.rx) * k;
       current.current.ry += (goalRy - current.current.ry) * k;
       const phone = phoneRef.current;
       if (phone) {
         const { rx, ry } = current.current;
-        phone.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-        phone.style.setProperty('--glare-x', `${50 - ry * 2.2}%`);
-        phone.style.setProperty('--shadow-x', `${ry * 1.4}px`);
+        if (Number.isNaN(lastRx) || Math.abs(rx - lastRx) > 0.005 || Math.abs(ry - lastRy) > 0.005) {
+          lastRx = rx;
+          lastRy = ry;
+          phone.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          phone.style.setProperty('--glare-x', `${50 - ry * 2.2}%`);
+          phone.style.setProperty('--shadow-x', `${ry * 1.4}px`);
+        }
       }
       raf = requestAnimationFrame(loop);
     };
@@ -250,7 +247,18 @@ export function PhoneShowcase() {
     dragOffset.current = { rx: 0, ry: 0 };
   };
 
-  const go = (i: number) => setActive(((i % SCENES.length) + SCENES.length) % SCENES.length);
+  const go = (i: number) => {
+    setChosen(true);
+    setActive(i);
+  };
+  const onTabKey = (e: React.KeyboardEvent) => {
+    const step = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (active + step + SCENES.length) % SCENES.length;
+    go(next);
+    document.getElementById(`ps-tab-${SCENES[next].id}`)?.focus();
+  };
   const scene = SCENES[active];
 
   return (
@@ -258,154 +266,99 @@ export function PhoneShowcase() {
       ref={sectionRef}
       id="see-it-work"
       aria-labelledby="see-it-work-title"
-      className="ps-section relative overflow-hidden border-b border-border-light/80 py-8 sm:py-16 scroll-mt-16"
+      className="ps-section border-b border-border-light/80 py-10 sm:py-16 lg:py-20 scroll-mt-16"
     >
-      <div className="ps-aurora" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-sm:text-left space-y-2.5 mb-4 sm:mb-8 max-w-2xl mx-auto">
-          <div className="flex sm:justify-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DEC9] bg-[#FAF8F4] px-3 py-1 text-xs font-bold text-[#5C3F17] font-hind">
-              <AudioLines className="h-3.5 w-3.5 text-accent-light" aria-hidden="true" />
-              {t('চ্যাট ও এজেন্ট মোড · কণ্ঠ, লেখা ও ছবি', 'Chat & Agent Mode · Voice, text & photo')}
-            </span>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="ps-layout">
+          <div className="ps-intro">
+            <h2 id="see-it-work-title" className="home-title">
+              {t('কথা বলা থেকে আবেদন তৈরি, চার ধাপে', 'From your story to a ready application, in four steps')}
+            </h2>
+            <p className="home-lead hidden sm:block">
+              {t(
+                'আপনি শুধু ঘটনাটা বলুন। প্রতি ধাপে কেস ফাইল নিজে থেকেই ভরে ওঠে।',
+                'You tell the story. The case file fills itself in at every step.'
+              )}
+            </p>
           </div>
-          <h2
-            id="see-it-work-title"
-            className={`${bn ? 'font-anek font-extrabold leading-[1.3]' : 'font-display font-bold leading-tight'} text-2xl sm:text-4xl text-primary-light tracking-tight [text-wrap:balance]`}
-          >
-            {t('কথা বলা থেকে আবেদন তৈরি, চার ধাপে', 'From your story to a ready application, in four steps')}
-          </h2>
-          <p className="hidden sm:block text-base text-secondary-light font-hind">
-            {t('যেকোনো ধাপে চাপ দিয়ে দেখুন MyLaws কীভাবে পুরো কেস ফাইল গুছিয়ে দেয়।', 'Tap any step to see how MyLaws builds your case file.')}
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
-          {/* Steps */}
           <div
-            className="order-2 lg:order-1 lg:col-span-5"
+            className="ps-controls"
             onMouseEnter={() => setHovering(true)}
             onMouseLeave={() => setHovering(false)}
             onFocus={() => setHovering(true)}
             onBlur={() => setHovering(false)}
           >
-            <div
-              ref={tablistRef}
-              role="tablist"
-              aria-label={t('MyLaws যেভাবে কাজ করে', 'How MyLaws works')}
-              className="ps-steps relative max-sm:grid max-sm:grid-cols-4 max-sm:gap-2 sm:flex lg:flex-col gap-2.5 sm:overflow-x-auto lg:overflow-visible snap-x snap-mandatory sm:-mx-4 sm:px-4 lg:mx-0 lg:px-0 sm:pb-2 lg:pb-0"
-              onKeyDown={(e) => {
-                if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-                  e.preventDefault();
-                  go(active + 1);
-                } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-                  e.preventDefault();
-                  go(active - 1);
-                }
-              }}
-            >
+            <div role="tablist" aria-label={t('MyLaws যেভাবে কাজ করে', 'How MyLaws works')} className="ps-rail" onKeyDown={onTabKey}>
               {SCENES.map((s, i) => {
-                const Icon = s.icon;
                 const on = i === active;
                 return (
                   <button
                     key={s.id}
+                    type="button"
                     role="tab"
                     id={`ps-tab-${s.id}`}
                     aria-selected={on}
                     aria-controls="ps-screen"
                     tabIndex={on ? 0 : -1}
                     onClick={() => go(i)}
-                    className={`ps-step group relative sm:shrink-0 snap-start sm:w-[46%] lg:w-full text-left rounded-xl sm:rounded-2xl border max-sm:shadow-none px-2 py-2 sm:px-4 sm:py-3.5 transition-all duration-300 ${
-                      on
-                        ? 'border-accent-light/40 bg-surface-cardLight shadow-[0_10px_30px_-12px_rgba(130,90,35,0.35)]'
-                        : 'border-border-light bg-surface-light/60 hover:bg-surface-cardLight hover:border-border-accentLight'
-                    }`}
+                    className="ps-stop"
+                    data-state={on ? 'on' : i < active ? 'done' : 'ahead'}
                   >
-                    <div className="flex items-start justify-center sm:justify-start gap-3">
-                      <span
-                        className={`sm:mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-colors duration-300 ${
-                          on ? 'bg-[#141210] text-[#E8CF9C]' : 'bg-accent-light/10 text-accent-light'
-                        }`}
-                      >
-                        <Icon className="h-4 w-4" />
+                    <span className="ps-node">{digits(i + 1, bn)}</span>
+                    {i < SCENES.length - 1 && (
+                      <span className="ps-thread" aria-hidden="true">
+                        <span ref={on ? progressRef : undefined} className="ps-thread-sewn" />
                       </span>
-                      <span className="min-w-0 sr-only sm:not-sr-only">
-                        <span className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-accent-light">
-                            {digits(i + 1, bn)}
-                          </span>
-                          <span className={`${bn ? 'font-anek' : 'font-display'} text-base font-bold text-primary-light leading-snug`}>
-                            {L(s.title)}
-                          </span>
-                        </span>
-                        <span
-                          className={`ps-step-body block font-hind text-base leading-relaxed text-secondary-light ${on ? 'is-open' : ''}`}
-                        >
-                          {L(s.body)}
-                        </span>
+                    )}
+                    <span className="ps-stop-text">
+                      <span className={`${bn ? 'font-anek' : 'font-display'} ps-stop-title`}>{L(s.title)}</span>
+                      <span className="ps-stop-body">
+                        <span>{L(s.body)}</span>
                       </span>
-                    </div>
-                    <span className="absolute left-4 right-4 bottom-0 h-[2px] overflow-hidden rounded-full bg-transparent" aria-hidden="true">
-                      {on && <span ref={progressRef} className="ps-progress block h-full w-full origin-left bg-accent-light" />}
                     </span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Phones: the tabs above are icons only, and the open step's words appear once, here. The height is
-                fixed so the page does not jump when the steps play. */}
+            {/* Phones: the rail above shows numbers only, and the open step's words appear once, here. The
+                height is fixed so the page does not jump when the steps play. */}
             <div className="sm:hidden mt-4 min-h-[6.75rem]" aria-hidden="true">
-              <p className={`${bn ? 'font-anek' : 'font-display'} text-lg font-bold leading-snug text-primary-light`}>
-                {digits(active + 1, bn)}. {L(scene.title)}
-              </p>
+              <p className={`${bn ? 'font-anek' : 'font-display'} text-lg font-bold leading-snug text-primary-light`}>{L(scene.title)}</p>
               <p className="mt-1 font-hind text-base leading-relaxed text-secondary-light">{L(scene.body)}</p>
-            </div>
-
-            <div className="mt-1 sm:mt-5 flex flex-wrap sm:justify-center lg:justify-start gap-2.5">
-              <Link
-                href="/ask?mode=agent"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#102332] min-h-[48px] sm:min-h-[44px] max-sm:w-full px-4 py-2.5 text-base font-bold text-white font-hind shadow-sm hover:bg-[#1F4560] transition-colors active-press"
-              >
-                <AudioLines className="h-4 w-4 text-[#E8CF9C]" />
-                {t('এজেন্ট মোড চালু করুন', 'Try Agent Mode')}
-                <ArrowRight className="h-3.5 w-3.5 text-white/75" />
-              </Link>
-              <Link
-                href="/ask"
-                className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-border-light bg-surface-cardLight min-h-[44px] px-4 py-2.5 text-base font-bold text-primary-light font-hind hover:border-accent-light hover:text-accent-light transition-colors active-press"
-              >
-                <MessageSquare className="h-4 w-4 text-accent-light" />
-                {t('চ্যাটে প্রশ্ন করুন', 'Ask in Chat')}
-              </Link>
-              <Link
-                href="/download"
-                className="inline-flex items-center gap-2 rounded-xl border border-border-light bg-surface-cardLight min-h-[48px] sm:min-h-[44px] max-sm:w-full max-sm:justify-center px-4 py-2.5 text-base font-bold text-primary-light font-hind hover:border-accent-light hover:text-accent-light transition-colors active-press"
-              >
-                <Smartphone className="h-4 w-4 text-accent-light" />
-                {t('অ্যান্ড্রয়েড অ্যাপ', 'Android app')}
-              </Link>
             </div>
           </div>
 
-          {/* Phone stage */}
-          <div className="order-1 lg:order-2 lg:col-span-7">
-            <div
-              ref={stageRef}
-              className={`ps-stage relative mx-auto select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
-              onPointerMove={onPointerMove}
-              onPointerLeave={() => {
-                target.current = { rx: 0, ry: 0 };
-              }}
-              onPointerDown={onPointerDown}
-              onPointerUp={endDrag}
-              onPointerCancel={endDrag}
-              onMouseEnter={() => setHovering(true)}
-              onMouseLeave={() => setHovering(false)}
-            >
-              <div className="ps-floor" aria-hidden="true" />
+          <div className="ps-actions-row">
+            <Link href="/ask?mode=agent" className="btn-ink max-sm:w-full">
+              <AudioLines className="h-[18px] w-[18px] text-[#E8CF9C]" aria-hidden="true" />
+              {t('এজেন্ট মোড চালু করুন', 'Try Agent Mode')}
+            </Link>
+            <Link href="/ask" className="btn-line max-sm:w-full">
+              <MessageSquare className="h-[18px] w-[18px]" aria-hidden="true" />
+              {t('চ্যাটে প্রশ্ন করুন', 'Ask in Chat')}
+            </Link>
+          </div>
 
+          {/* Stage: the case file on paper, and the phone in front of it */}
+          <div
+            ref={stageRef}
+            className={`ps-stage select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+            onPointerMove={onPointerMove}
+            onPointerLeave={() => {
+              target.current = { rx: 0, ry: 0 };
+            }}
+            onPointerDown={onPointerDown}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            onMouseEnter={() => setHovering(true)}
+            onMouseLeave={() => setHovering(false)}
+          >
+            <CaseSheet bn={bn} step={active} />
+
+            <div className="ps-phone-spot">
+              <div className="ps-floor" aria-hidden="true" />
               <div ref={phoneRef} className="ps-phone">
                 {/* Body thickness: stacked edge layers */}
                 {Array.from({ length: 9 }, (_, i) => (
@@ -433,28 +386,57 @@ export function PhoneShowcase() {
                   </div>
                   <div className="ps-island" aria-hidden="true" />
                 </div>
-
-                {/* Floating callouts in front of the glass */}
-                {SCENES.map((s, i) => (
-                  <div key={s.id} aria-hidden="true" className={`ps-callout ps-callout-${s.id} ${i === active ? 'is-active' : ''}`}>
-                    <span className="ps-callout-dot" />
-                    {L(s.callout)}
-                  </div>
-                ))}
               </div>
-
             </div>
+
             {!reduced && (
               <div className="ps-hint" aria-hidden="true">
-                <Hand className="h-3.5 w-3.5" />
-                {t('টেনে ঘোরান', 'Drag to turn')}
+                <Hand className="h-4 w-4" />
+                {t('ফোনটা টেনে ঘোরান', 'Drag the phone to turn it')}
               </div>
             )}
-
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * The case file as a sheet of paper. Its four parts have the names used in Agent Mode (CaseFilePanel) and are
+ * written in as the steps play. Decorative: the phone panel and the step text say the same for screen readers.
+ */
+function CaseSheet({ bn, step }: { bn: boolean; step: number }) {
+  const parts: Array<{ label: string; lines: string[] }> = bn
+    ? [
+        { label: 'যা হয়েছে', lines: ['মানিব্যাগ চুরি, ভেতরে ব্যাংক কার্ড ছিল'] },
+        { label: 'যে আইন কাজে লাগবে', lines: ['দণ্ডবিধি, ১৮৬০: ধারা ৩৭৯ (চুরি)'] },
+        { label: 'এরপর যা করবেন', lines: ['কার্ড বন্ধ করুন', 'থানায় জিডি করুন, ফি লাগে না', 'সিলযুক্ত কপি রাখুন'] },
+        { label: 'দরখাস্ত', lines: ['জিডির আবেদন, প্রিন্টের জন্য তৈরি'] },
+      ]
+    : [
+        { label: 'What happened', lines: ['Wallet stolen, with bank cards inside'] },
+        { label: 'Law that applies', lines: ['Penal Code, 1860: section 379 (theft)'] },
+        { label: 'What to do next', lines: ['Block the cards', 'File a GD at the police station, no fee', 'Keep the stamped copy'] },
+        { label: 'Application', lines: ['GD application, ready to print'] },
+      ];
+  return (
+    <div className="cs-sheet" aria-hidden="true">
+      <p className="cs-title">{bn ? 'কেস ফাইল' : 'Case file'}</p>
+      {parts.map((part, i) => (
+        <div key={part.label} className="cs-part" data-written={i <= step} data-now={i === step}>
+          <p className="cs-label">
+            <span>{part.label}</span>
+            <Check className="h-4 w-4" />
+          </p>
+          {part.lines.map((line, n) => (
+            <p key={line} className="cs-line" style={{ ['--d' as string]: `${250 + n * 240}ms` } as React.CSSProperties}>
+              <span>{line}</span>
+            </p>
+          ))}
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -516,15 +498,15 @@ function useTyping(text: string, run: boolean, reduced: boolean): string {
     const startDelay = window.setTimeout(function step() {
       i += 1;
       setN(i);
-      if (i < text.length) timer = window.setTimeout(step, 42);
-    }, 450);
+      if (i < text.length) timer = window.setTimeout(step, 28);
+    }, 220);
     let timer = startDelay;
     return () => window.clearTimeout(timer);
   }, [text, run, reduced]);
   return text.slice(0, n);
 }
 
-/** Steps ticked so far on the checklist screen, in time with the CSS ticks (400 ms + 700 ms per step). */
+/** Steps ticked so far on the checklist screen, in time with the CSS ticks (450 ms + 500 ms per step). */
 function useTicked(total: number, run: boolean, reduced: boolean): number {
   const [n, setN] = useState(0);
   useEffect(() => {
@@ -537,7 +519,7 @@ function useTicked(total: number, run: boolean, reduced: boolean): number {
       return;
     }
     setN(0);
-    const timers = Array.from({ length: total }, (_, i) => window.setTimeout(() => setN(i + 1), 750 + i * 700));
+    const timers = Array.from({ length: total }, (_, i) => window.setTimeout(() => setN(i + 1), 450 + i * 500));
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [total, run, reduced]);
   return n;
@@ -637,13 +619,13 @@ function SceneScreen({ id, bn, active, reduced }: { id: SceneId; bn: boolean; ac
         </div>
         <div className="ps-talk-scroll">
           <div className="ps-you ps-pop">{q}</div>
-          <div className="ps-agent-msg ps-rise" style={{ animationDelay: '160ms' }}>
+          <div className="ps-agent-msg ps-rise" style={{ animationDelay: '120ms' }}>
             <p>
               {bn
                 ? 'অসৎ উদ্দেশ্যে মানিব্যাগ নেওয়া দণ্ডবিধির ধারা ৩৭৯ অনুযায়ী চুরি (সর্বোচ্চ ৩ বছর কারাদণ্ড বা জরিমানা)। আগে ব্যাংক কার্ড বন্ধ করুন, এরপর থানায় জিডি করুন।'
                 : 'Taking your wallet dishonestly is theft under Penal Code s.379 (up to 3 years or fine). Block your cards first, then file a GD at your nearest police station.'}
             </p>
-            <div className="ps-laws ps-rise" style={{ animationDelay: '360ms' }}>
+            <div className="ps-laws ps-rise" style={{ animationDelay: '260ms' }}>
               <span className="ps-law-act">{bn ? 'দণ্ডবিধি, ১৮৬০' : 'Penal Code, 1860'}</span>
               <span className="ps-law-pill">{bn ? 'ধারা ৩৭৯' : 'Section 379'}</span>
             </div>
@@ -758,7 +740,7 @@ function SceneScreen({ id, bn, active, reduced }: { id: SceneId; bn: boolean; ac
             <small className="ps-doc-subj">{bn ? 'বিষয়: মানিব্যাগ চুরি প্রসঙ্গে' : 'Subject: Theft of my wallet'}</small>
             <div className="ps-lines">
               {[92, 80, 95, 68, 86, 52].map((w, i) => (
-                <i key={i} style={{ ['--w' as string]: `${w}%`, ['--d' as string]: `${180 + i * 110}ms` } as React.CSSProperties} />
+                <i key={i} style={{ ['--w' as string]: `${w}%`, ['--d' as string]: `${120 + i * 80}ms` } as React.CSSProperties} />
               ))}
             </div>
             <div className="ps-sign">
@@ -768,7 +750,7 @@ function SceneScreen({ id, bn, active, reduced }: { id: SceneId; bn: boolean; ac
           </div>
           <span className="ps-app-primary">{bn ? 'দরখাস্ত খুলে পড়ুন' : 'Open and read it'}</span>
         </div>
-        <div className="ps-take-row ps-rise" style={{ animationDelay: '900ms' }}>
+        <div className="ps-take-row ps-rise" style={{ animationDelay: '620ms' }}>
           <span className="ps-app-outline ps-app-outline-wide">
             <Download className="h-3 w-3 shrink-0" />
             <span>{bn ? 'উকিলকে দেখানোর পিডিএফ' : 'PDF for a lawyer'}</span>

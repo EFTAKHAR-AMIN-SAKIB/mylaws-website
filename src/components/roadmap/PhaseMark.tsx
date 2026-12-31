@@ -22,7 +22,7 @@ export function PhaseMark({
   const style = delay === undefined ? undefined : ({ '--rm-delay': `${delay}ms` } as React.CSSProperties);
   return (
     <span className={`rm-mark rm-mark-${status} ${className}`} style={style} aria-hidden="true">
-      {status === 'next' && <span className="rm-pulse" />}
+      {status === 'current' && <span className="rm-pulse" />}
       <svg viewBox="0 0 48 48" fill="none">
         {status === 'complete' && (
           <>
@@ -40,7 +40,7 @@ export function PhaseMark({
             />
           </>
         )}
-        {status === 'next' && (
+        {status === 'current' && (
           <>
             <path
               d="M27.6 3.4C15.4 1.8 4.4 10.4 3.4 22.6C2.4 35 11.4 44.8 23.6 45C36 45.2 45 36 44.8 24C44.6 12.4 36.4 3.6 24.4 3.4"

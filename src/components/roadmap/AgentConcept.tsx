@@ -41,7 +41,7 @@ function usePlayOnce<T extends Element>() {
   return { ref, playing };
 }
 
-/** A short conversation turning into a case file. A drawing of the idea, with nothing to press. */
+/** A short conversation turning into a case file. A drawn example, with nothing to press. */
 export function AgentConcept() {
   const { t } = useApp();
   const { ref, playing } = usePlayOnce<HTMLElement>();

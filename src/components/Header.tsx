@@ -10,7 +10,6 @@ import { useAuth } from './AuthContext';
 import { BrandLogo } from './BrandLogo';
 import {
   Menu,
-  MessageSquare,
   X,
   Globe,
   User as UserIcon,
@@ -22,7 +21,6 @@ import {
   FileText,
   BookOpen,
   Smartphone,
-  Home,
   ShieldCheck,
   Clock,
   ArrowRight,
@@ -120,10 +118,10 @@ export function Header() {
   }, [mobileOpen, mobileProfileOpen, user, getIdToken]);
 
   const navLinks = [
-    { href: '/', label: t('হোম', 'HOME'), icon: Home },
     { href: '/ask', label: t('সহকারী', 'ASSISTANT'), icon: Sparkles },
     { href: '/drafts', label: t('খসড়া', 'DRAFTS'), icon: FileText },
-    { href: '/sources', label: t('আইন ও বিষয়', 'LAWS & TOPICS'), icon: BookOpen },
+    { href: '/sources', label: t('আইন', 'LAWS'), icon: BookOpen },
+    { href: '/download', label: t('অ্যান্ড্রয়েড অ্যাপ', 'ANDROID APP'), icon: Smartphone },
     { href: '/roadmap', label: t('আমাদের যাত্রা', 'ROADMAP'), icon: Route },
   ];
 
@@ -150,8 +148,8 @@ export function Header() {
   };
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-border-light/80 bg-white/95 backdrop-blur-md transition-colors">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-3 py-2.5 sm:px-6 lg:px-8">
+    <header className="no-print sticky top-0 z-40 border-b border-zinc-200/80 bg-white/95 backdrop-blur-md transition-colors">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-3 py-3 sm:px-6 lg:px-8">
         
         {/* Left Section: Mobile Menu Trigger + Brand Logo */}
         <div className="flex items-center gap-2 sm:gap-4">
@@ -168,7 +166,7 @@ export function Header() {
         </div>
 
         {/* Center Nav Items (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-4 xl:gap-7 2xl:gap-9 mx-4 min-w-0" aria-label={t('প্রধান মেনু', 'Main Navigation')}>
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-7 2xl:gap-9 mx-2 xl:mx-4 min-w-0" aria-label={t('প্রধান মেনু', 'Main Navigation')}>
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -178,11 +176,11 @@ export function Header() {
                 className={`whitespace-nowrap transition-colors relative py-1 ${
                   lang === 'bn'
                     ? 'font-nav text-[15px] tracking-normal'
-                    : 'font-nav text-[13px] tracking-[0.06em] xl:tracking-[0.14em] uppercase'
+                    : 'font-nav text-[13px] tracking-[0.06em] xl:tracking-[0.13em] uppercase'
                 } ${
                   isActive
                     ? 'text-black font-extrabold'
-                    : 'text-black font-bold hover:text-[#825A23]'
+                    : 'text-[#102332] font-bold hover:text-[#825A23]'
                 }`}
               >
                 {link.label}
@@ -195,34 +193,22 @@ export function Header() {
         </nav>
 
         {/* Right Section: Desktop Controls */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-2.5 xl:gap-4 shrink-0">
           {/* 1. Language Switch */}
           <button
             onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg border border-zinc-300 bg-white/85 hover:bg-white text-black hover:border-zinc-500 transition-all shadow-2xs cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[#102332] hover:text-black hover:bg-zinc-100/80 transition-colors cursor-pointer whitespace-nowrap"
             title={lang === 'bn' ? 'Switch to English' : 'বাংলা সংস্করণে যান'}
             // The accessible name starts with the visible word (WCAG 2.5.3, label in name).
             aria-label={lang === 'bn' ? 'English: switch language' : 'বাংলা: ভাষা পরিবর্তন'}
           >
-            <Globe className="h-3.5 w-3.5 text-black" />
-            <span className={lang === 'bn' ? 'font-cinzel text-xs font-bold tracking-wider text-black' : 'font-hind font-bold text-xs text-black'}>
-              {lang === 'bn' ? 'ENGLISH' : 'বাংলা'}
+            <Globe className="h-4 w-4 text-zinc-600 shrink-0" aria-hidden="true" />
+            <span className={lang === 'bn' ? 'font-sans font-semibold text-[13.5px]' : 'font-hind font-semibold text-[13.5px]'}>
+              {lang === 'bn' ? 'English' : 'বাংলা'}
             </span>
           </button>
 
-          {/* 3. Main action: ask MyLaws */}
-          <Link
-            href="/ask"
-            className="bracket-btn glassy-action-btn text-primary-light hover:text-black px-3.5 py-1.5 transition-all cursor-pointer"
-          >
-            <span className="glassy-shimmer-beam" aria-hidden="true" />
-            <span className="relative z-10 flex items-center gap-1.5 font-hind text-xs font-bold text-primary-light">
-              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{t('প্রশ্ন করুন', 'Ask MyLaws')}</span>
-            </span>
-          </Link>
-
-          {/* 4. User Auth Section */}
+          {/* 2. User Auth Section */}
           {!authLoading && (
             <>
               {user ? (
@@ -332,16 +318,21 @@ export function Header() {
               ) : (
                 <Link
                   href="/login"
-                  className="bracket-btn glassy-action-btn glassy-delay text-primary-light hover:text-black px-3.5 py-1.5 transition-all"
+                  className="px-2.5 py-1.5 rounded-lg font-sans text-[13.5px] font-semibold text-[#102332] hover:text-[#825A23] transition-colors whitespace-nowrap"
                 >
-                  <span className="glassy-shimmer-beam" aria-hidden="true" />
-                  <span className="relative z-10 flex items-center gap-1.5 text-primary-light">
-                    <span className="font-hind font-bold text-xs">{t('লগইন', 'Log in')}</span>
-                  </span>
+                  {t('লগইন', 'Log in')}
                 </Link>
               )}
             </>
           )}
+
+          {/* 3. Primary CTA button: ask a question */}
+          <Link
+            href="/ask"
+            className="inline-flex items-center justify-center rounded-[14px] bg-chat-ink hover:bg-chat-inkHover text-white px-4 xl:px-5 py-2.5 font-sans text-[13.5px] font-semibold tracking-tight transition-colors shadow-2xs active-press whitespace-nowrap"
+          >
+            {t('প্রশ্ন করুন', 'Ask a question')}
+          </Link>
         </div>
 
         {/* Mobile Right Controls: Language + Profile */}
@@ -430,44 +421,32 @@ export function Header() {
                 {navLinks.map((link) => {
                   const isActive = pathname === link.href;
                   const Icon = link.icon;
+                  const isDownload = link.href === '/download';
                   return (
                     <Link
                       key={link.href}
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide transition-all active-press ${
+                      className={`flex items-center ${isDownload ? 'justify-between' : 'gap-3'} px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide transition-all active-press ${
                         isActive
                           ? 'bg-accent-light/15 text-accent-light font-bold'
                           : 'text-primary-light hover:bg-bg-light'
                       }`}
                     >
-                      <Icon className="h-4 w-4 shrink-0 text-accent-light" />
-                      <span className={lang === 'bn' ? 'font-hind font-semibold text-sm' : 'font-cinzel'}>
-                        {link.label}
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <Icon className="h-4 w-4 shrink-0 text-accent-light" />
+                        <span className={lang === 'bn' ? 'font-hind font-semibold text-sm' : 'font-cinzel'}>
+                          {link.label}
+                        </span>
+                      </div>
+                      {isDownload && (
+                        <span className="rounded px-1.5 py-0.5 text-xs font-bold tracking-tight bg-accent-light/15 text-accent-light border border-accent-light/30">
+                          v{appVersion} APK
+                        </span>
+                      )}
                     </Link>
                   );
                 })}
-
-                <Link
-                  href="/download"
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide transition-all active-press ${
-                    pathname === '/download'
-                      ? 'bg-accent-light/15 text-accent-light font-bold'
-                      : 'text-primary-light hover:bg-bg-light'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <Smartphone className="h-4 w-4 shrink-0 text-accent-light" />
-                    <span className={lang === 'bn' ? 'font-hind font-semibold text-sm' : 'font-cinzel'}>
-                      {t('অফলাইন অ্যাপ', 'GET APP')}
-                    </span>
-                  </div>
-                  <span className="rounded px-1.5 py-0.5 text-xs font-bold tracking-tight bg-accent-light/15 text-accent-light border border-accent-light/30">
-                    v{appVersion} APK
-                  </span>
-                </Link>
               </div>
 
               {/* Recent Question History Section */}
@@ -658,7 +637,7 @@ export function Header() {
               >
                 <div className="flex items-center gap-2.5">
                   <BookOpen className="h-4 w-4 text-accent-light" />
-                  <span className="font-hind text-xs">{t('আইন ও বিষয়', 'Laws & Topics')}</span>
+                  <span className="font-hind text-xs">{t('আইন', 'Laws')}</span>
                 </div>
                 <ArrowRight className="h-3.5 w-3.5 text-secondary-light" />
               </Link>

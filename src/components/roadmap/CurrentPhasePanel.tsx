@@ -1,16 +1,17 @@
 import React from 'react';
+import Link from 'next/link';
 import { useApp } from '@/components/AppContext';
-import { AGENT_CONCEPT, nextPhase } from '@/data/roadmap';
+import { AGENT_CONCEPT, currentPhase } from '@/data/roadmap';
 import { AgentConcept } from './AgentConcept';
 import { PhaseMark, StatusLabel } from './PhaseMark';
 import { TaskList } from './TaskList';
 
 const AGENT_PHASE = 3;
 
-/** The one bold spot on the page: navy, the assistant's colour. Nothing in it may look available today. */
-export function NextPhasePanel() {
+/** The one bold spot on the page: navy, the assistant's colour. What works already has a tick; the rest does not. */
+export function CurrentPhasePanel() {
   const { lang, t, num } = useApp();
-  const phase = nextPhase();
+  const phase = currentPhase();
   if (!phase) return null;
   const isAgent = phase.id === AGENT_PHASE;
 
@@ -32,6 +33,11 @@ export function NextPhasePanel() {
             </h2>
             <p className="rm-panel-summary">{t(phase.summary.bn, phase.summary.en)}</p>
             <TaskList phase={phase} className="mt-7" />
+            {phase.link && (
+              <Link href={phase.link.href} className="rm-btn rm-btn-light mt-8">
+                {t(phase.link.label.bn, phase.link.label.en)}
+              </Link>
+            )}
           </div>
           {isAgent && <AgentConcept />}
         </div>

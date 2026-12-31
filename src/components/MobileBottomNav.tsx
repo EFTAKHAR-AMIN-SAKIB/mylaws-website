@@ -42,7 +42,7 @@ export function MobileBottomNav() {
     },
     {
       href: '/sources',
-      label: t('আইন ও বিষয়', 'Laws'),
+      label: t('আইন', 'Laws'),
       icon: BookOpen,
       exact: false,
     },
